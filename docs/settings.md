@@ -88,31 +88,56 @@ started markers. Driver packages such as `hplip` or `gutenprint` are not
 shipped and install on demand.
 
 NVIDIA Graphics installs the open NVIDIA driver, which is published as the
-optional `uflinux-nvidia` package rather than shipped on the ISO. One switch runs
-`apk add`, and because the package pins `linux-uflinux-nvidia-nvidia-open` to its
-own version, the transaction also pulls the matching `nvidia` kernel flavour, so
-the shared libraries and the GPU kernel modules always agree. The page asks for a
-restart afterwards: the running kernel is still the stock one until the machine
-boots the new flavour. Removing the driver runs `apk del` on that one package
-name, and apk prunes the `nvidia` kernel flavour with it because the flavour was
-pulled in as a dependency and is now orphaned; the stock kernel was part of the
-image, so it is no orphan and stays. The machine therefore returns to nouveau on
-the next start. The page lists each detected card with its PCI id and
-says whether the open module supports it. The open kernel module only drives
-Turing and newer GPUs, so a Maxwell, Pascal or Volta card is matched against a
-vendored denylist of PCI device ids, the page recommends staying on nouveau, and
-the switch is disabled. The kernel-side package it pulls in also carries the
-gpu-unlock module, which restores the full tensor core rate on RTX 20, 30 and 40
-cards. It stays inert until the machine opts in twice, by adding the `gpu-unlock`
-mkinitfs feature and `gpu_unlock.targets=` on the kernel command line, and the
-page edits neither the feature list nor the boot entries, so it neither offers
-nor needs that. The driver is built for 64-bit x86 alone, so on the other
-architectures the page reports that no driver is published instead of offering an
-install that cannot resolve. Reading state costs the daemon one sysfs listing and
-one read-only round trip; installing and removing go through
-`org.uflinux.settings.nvidia`, and the kernel-side modeset requirement is
-satisfied by a modprobe drop-in rather than a boot-entry change, which is what
-makes removal a plain package operation.
+optional `uflinux-nvidia` package rather than shipped on the ISO. One switch
+runs `apk add`, and because the package pins `linux-uflinux-nvidia-nvidia-open`
+to its own version, the transaction also pulls the matching `nvidia` kernel
+flavour, so the shared libraries and the GPU kernel modules always agree. The
+page is the supported way to install the package: an `apk add` in a terminal
+resolves and runs the triggers, but it adds no boot entry, so the machine keeps
+booting the stock kernel and the driver stays unloaded. Nothing else in the
+system can pick that kernel up: the boot partition is only mounted while the
+machine is being installed, and the boot entries are a static file the
+installer wrote for the one kernel the image shipped with, so the same switch
+also copies the new kernel and initramfs onto the boot partition and adds an
+entry for them. That entry comes from the same generator the installer used, so
+it offers the same three boot modes, reuses the root device, microcode files
+and arguments of the entry already there, and picks up the mitigation policy
+the Performance page maintains. It is inserted as a fenced block ahead of the
+stock entries, and that position is what makes it the entry GRUB selects: the
+configuration opens with `set default=0`, and that index counts entries in the
+order they are defined, so the first defined entry is the default. Nothing else
+in the file is rewritten, the three stock entries are left alone, and the fence
+is replaced rather than added again, so installing twice does not offer the
+kernel twice. Removing the block restores the previous default on its own. The
+page asks for a restart afterwards: the running kernel is still the stock one
+until the machine boots the new flavour. Removing the driver takes the entry
+and the two files away before it runs `apk del` on that one package name, and
+apk prunes the `nvidia` kernel flavour with it because the flavour was pulled
+in as a dependency and is now orphaned; the stock kernel was part of the image,
+so it is no orphan and stays. The machine therefore returns to nouveau on the
+next start. A boot partition that cannot be written does not hold up the
+removal, since a machine left on the stock kernel with the package gone is a
+working machine. The page lists each detected card with its PCI id and says
+whether the open module supports it. The open kernel module only drives Turing
+and newer GPUs, so a Maxwell, Pascal or Volta card is matched against a
+vendored denylist of PCI device ids, the page recommends staying on nouveau,
+and the switch is disabled. The kernel-side package it pulls in also carries
+the gpu-unlock module, which restores the full tensor core rate on RTX 20, 30
+and 40 cards. It stays inert until the machine opts in twice, by adding the
+`gpu-unlock` mkinitfs feature and `gpu_unlock.targets=` on the kernel command
+line, and the page edits neither the feature list nor the arguments of the
+entries it writes, so it neither offers nor needs that. The driver is built for
+64-bit x86 alone, so on the other architectures the page reports that no driver
+is published instead of offering an install that cannot resolve. Reading state
+costs the daemon one sysfs listing and one read-only round trip; installing and
+removing go through `org.uflinux.settings.nvidia`, and the kernel-side modeset
+requirement is satisfied by a modprobe drop-in rather than a boot argument,
+which is what keeps the new entry a copy of the stock one. Suspend works the
+same way: the driver ships an elogind `sleep.conf.d` drop-in that turns on
+elogind's own `HandleNvidiaSleep`, so the GPU is quiesced before sleep without
+a vendor sleep hook, and `apk del` takes the drop-in away again. An option left
+enabled with the driver unloaded makes elogind abort the suspend, which is why
+the file belongs to the driver package rather than to the base system.
 
 ## Services and authorization
 

@@ -15,27 +15,39 @@
 # establishes the file layout, the module configuration and the firmware; the GL
 # path still needs that work before it is usable.
 pkgname=uflinux-nvidia
-# Newest driver series whose open kernel modules cover every supported GPU.
-_driverver=580.105.08
+# Newest driver series whose open kernel modules cover every supported GPU. Bump
+# this in step with the kernel repository: the exact pin below turns a lag into a
+# failed install rather than a broken system.
+_driverver=620.73.04
 pkgver=$_driverver
 pkgrel=0
 pkgdesc="NVIDIA open kernel module userspace driver"
 url="https://www.nvidia.com/Download/index.aspx"
 arch="x86_64"
 license="LicenseRef-NVIDIA"
-# The exact kernel pin is the version-coupling requirement. nvidia-firmware is the
-# name the vendor libraries ask for, and the firmware split below provides it.
-depends="linux-uflinux-nvidia-nvidia-open=$_driverver nvidia-firmware"
+# The exact kernel pin is the version-coupling requirement; nvidia-firmware is the
+# name the modules ask for, and the firmware split below provides it. The split
+# pins keep a partial upgrade from leaving the tools and the libraries at
+# different driver versions.
+depends="
+	linux-uflinux-nvidia-nvidia-open=$_driverver
+	nvidia-firmware
+	uflinux-nvidia-libs=$pkgver-r$pkgrel
+	uflinux-nvidia-utils=$pkgver-r$pkgrel
+	uflinux-nvidia-firmware=$pkgver-r$pkgrel
+	uflinux-nvidia-opencl=$pkgver-r$pkgrel
+"
 # The vendor ships pre-linked, already stripped binaries: stripping them again
 # would only disturb the notes the loader reads, and a -dbg split of third-party
-# blobs has nothing to debug. Both would also add published packages that the
-# release gate has never seen.
-options="!check !strip !dbg"
+# blobs has nothing to debug. Neither -dbg nor -doc is in the published package
+# list, so both have to be switched off here.
+options="!check !strip !dbg !doc"
 subpackages="uflinux-nvidia-libs:libs uflinux-nvidia-utils:utils uflinux-nvidia-firmware:firmware uflinux-nvidia-opencl:opencl"
 _runname="NVIDIA-Linux-x86_64-${_driverver}.run"
 source="https://us.download.nvidia.com/XFree86/Linux-x86_64/${_driverver}/$_runname
 	nvidia.conf
-	70-nvidia.rules"
+	70-nvidia.rules
+	50-nvidia-sleep.conf"
 builddir="$srcdir/NVIDIA-Linux-x86_64-${_driverver}"
 
 # The installer is a shell archive rather than a tarball, so abuild only links it
@@ -46,59 +58,171 @@ prepare() {
 	sh "./$_runname" -x
 }
 
-# Lay the vendor tree out in the FHS shape the split functions expect. The
-# unpacked installer keeps its files in per-component directories, and which
-# components exist differs between driver series and GPUs, so every step is
-# guarded: a component the vendor did not ship must not fail the build.
+# Lay the vendor tree out in the FHS shape the split functions expect.
+#
+# The unpacked installer is a flat directory: every shared object and every
+# program sits at the top level, and the directory names in the vendor's own
+# manifest (vdpau, extensions, gbm, ...) are install destinations rather than
+# source paths. So the files are listed by name instead of copied by glob, which
+# also stops the tree from silently growing new contents into the package on a
+# version bump.
+#
+# Deliberately left out of the package:
+#
+#   * The vendor's bundled libglvnd (libGL.so.1.7.0, libEGL.so*, libGLESv*.so*,
+#     libGLdispatch.so.0, libGLX.so.0, libOpenGL.so.0) and its OpenCL loader
+#     (libOpenCL.so.1.0.0), plus libglvnd_install_checker/. Alpine has no libglvnd
+#     package: mesa-gl, mesa-egl and mesa-gles own those library names, so
+#     shipping the vendor copies would be a file conflict, and no shipped file has
+#     a load-time dependency on them. The *_nvidia libraries are GLVND *vendors*:
+#     libglvnd loads them, they do not link against it.
+#   * The 32-bit compatibility tree (32/), the kernel module sources (kernel/,
+#     kernel-open/), the HTML docs, supported-gpus/, pkg-history.txt and the
+#     release notes.
+#   * nvidia-settings and its GTK libraries: the control panel is out of scope.
+#   * libnvidia-pkcs11.so (though not the -openssl3 variant), which asks for
+#     libcrypto.so.1.1, and libnvidia-sandboxutils, which nothing references.
+#   * nvidia-networking-bug-report.py, an optional python3 companion of
+#     nvidia-bug-report.sh; the script detects its absence and skips the section.
+#   * nvidia-installer, nvidia-uninstall, makeself.sh and mkprecompiled.
+#   * The systemd units and the systemd system-sleep hook: UFLinux has no
+#     systemd, and the hook is a bash script that calls systemctl, so elogind's
+#     own HandleNvidiaSleep option replaces it. See 50-nvidia-sleep.conf.
+#   * The Wine/Proton NGX DLLs and ngx-builtins/ (about 110 MB). libnvidia-ngx
+#     carries the DLSS-D frame generator as a builtin blob, so DLSS-D does not
+#     need them.
 package() {
 	local run="$builddir"
-	local f
-	install -d -m755 "$pkgdir/usr/bin" "$pkgdir/usr/lib"
-	# Every 64-bit shared object, wherever the vendor put it, lands in /usr/lib;
-	# the splits below pick out the ones that belong to another package. The
-	# 32-bit compatibility tree, the kernel module sources and the HTML docs are
-	# deliberately left out.
-	find "$run" \( -name '*.so' -o -name '*.so.*' \) \
-		-not -path "$run/32/*" -not -path "$run/kernel/*" -not -path "$run/html/*" |
-	while read -r f; do
-		cp -a "$f" "$pkgdir/usr/lib/"
+	local f lib
+
+	install -d -m755 "$pkgdir/usr/bin" "$pkgdir/usr/lib" \
+		"$pkgdir/usr/lib/gbm" "$pkgdir/usr/lib/vdpau" \
+		"$pkgdir/usr/lib/xorg/modules/drivers" \
+		"$pkgdir/usr/lib/xorg/modules/extensions" \
+		"$pkgdir/usr/share/nvidia" \
+		"$pkgdir/usr/share/nvidia/nvidia-powerd"
+
+	for lib in \
+		libcuda.so.$_driverver libcudadebugger.so.$_driverver \
+		libnvidia-ml.so.$_driverver libnvidia-nvvm.so.$_driverver \
+		libnvidia-nvvm70.so.4 libnvidia-ptxjitcompiler.so.$_driverver \
+		libnvidia-tileiras.so.$_driverver libnvidia-fmdrv.so.$_driverver \
+		libnvidia-imex.so.$_driverver libnvidia-api.so.1 \
+		libnvidia-tls.so.$_driverver libnvidia-glcore.so.$_driverver \
+		libnvidia-eglcore.so.$_driverver libnvidia-glsi.so.$_driverver \
+		libnvidia-glvkspirv.so.$_driverver libnvidia-gpucomp.so.$_driverver \
+		libnvidia-rtcore.so.$_driverver libnvidia-ngx.so.$_driverver \
+		libnvidia-present.so.$_driverver \
+		libnvidia-ngx-builtin-dlssd.so.310.9.0 \
+		libEGL_nvidia.so.$_driverver libGLESv1_CM_nvidia.so.$_driverver \
+		libGLESv2_nvidia.so.$_driverver libGLX_nvidia.so.$_driverver \
+		libnvidia-egl-gbm.so.1.1.3 libnvidia-egl-wayland.so.1.1.20 \
+		libnvidia-egl-wayland2.so.1.0.2 libnvidia-egl-xcb.so.1.0.6 \
+		libnvidia-egl-xlib.so.1.0.6 libnvidia-vksc-core.so.$_driverver \
+		libnvoptix.so.$_driverver libnvcuvid.so.$_driverver \
+		libnvidia-opticalflow.so.$_driverver libnvidia-encode.so.$_driverver \
+		libnvidia-fbc.so.$_driverver libnvidia-allocator.so.$_driverver \
+		libnvidia-pkcs11-openssl3.so.$_driverver \
+		libnvidia-cfg.so.$_driverver libnvidia-opencl.so.$_driverver; do
+		install -m755 "$run/$lib" "$pkgdir/usr/lib/$lib"
 	done
-	for f in nvidia-smi nvidia-modprobe nvidia-persistenced nvidia-debugdump nvidia-xconfig; do
-		if [ -f "$run/bin/$f" ]; then
-			install -m755 "$run/bin/$f" "$pkgdir/usr/bin/$f"
-		elif [ -f "$run/$f" ]; then
-			install -m755 "$run/$f" "$pkgdir/usr/bin/$f"
-		fi
+	install -m755 "$run/libvdpau_nvidia.so.$_driverver" "$pkgdir/usr/lib/vdpau/"
+	install -m755 "$run/libglxserver_nvidia.so.$_driverver" \
+		"$pkgdir/usr/lib/xorg/modules/extensions/"
+	install -m755 "$run/nvidia_drv.so" "$pkgdir/usr/lib/xorg/modules/drivers/"
+
+	for f in nvidia-smi nvidia-modprobe nvidia-persistenced nvidia-debugdump \
+		nvidia-xconfig nvidia-powerd nvidia-cuda-mps-control \
+		nvidia-cuda-mps-server nvidia-bug-report.sh; do
+		install -m755 "$run/$f" "$pkgdir/usr/bin/$f"
 	done
-	if [ -d "$run/firmware" ]; then
-		install -d -m755 "$pkgdir/usr/lib/firmware"
-		cp -a "$run/firmware" "$pkgdir/usr/lib/firmware/nvidia"
-	fi
-	if [ -f "$run/egl/10_nvidia.json" ]; then
-		install -Dm644 "$run/egl/10_nvidia.json" "$pkgdir/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
-	fi
-	if [ -f "$run/vulkan/10_nvidia.json" ]; then
-		install -Dm644 "$run/vulkan/10_nvidia.json" "$pkgdir/usr/share/vulkan/icd.d/nvidia_icd.json"
-	fi
-	if [ -f "$run/vulkan/10_nvidia_layers.json" ]; then
-		install -Dm644 "$run/vulkan/10_nvidia_layers.json" "$pkgdir/usr/share/vulkan/implicit_layer.d/nvidia_layers.json"
-	fi
-	if [ -f "$run/opencl/nvidia.icd" ]; then
-		install -Dm644 "$run/opencl/nvidia.icd" "$pkgdir/etc/OpenCL/vendors/nvidia.icd"
-	fi
-	if [ -f "$run/nvidia_drv.so" ]; then
-		install -Dm755 "$run/nvidia_drv.so" "$pkgdir/usr/lib/xorg/modules/drivers/nvidia_drv.so"
-	fi
-	if [ -f "$run/10-nvidia-drm-outputclass.conf" ]; then
-		install -Dm644 "$run/10-nvidia-drm-outputclass.conf" "$pkgdir/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf"
-	fi
-	if [ -f "$run/systemd/system-sleep/nvidia" ]; then
-		# Upstream writes this hook for systemd's system-sleep directory; elogind,
-		# which is what UFLinux runs, reads the same layout under /usr/lib/elogind.
-		install -Dm755 "$run/systemd/system-sleep/nvidia" "$pkgdir/usr/lib/elogind/system-sleep/nvidia-sleep.sh"
-	fi
-	install -Dm644 "$srcdir/nvidia.conf" "$pkgdir/etc/modprobe.d/nvidia.conf"
-	install -Dm644 "$srcdir/70-nvidia.rules" "$pkgdir/etc/udev/rules.d/70-nvidia.rules"
+	# nvidia-modprobe is setuid root: it creates /dev/nvidia-uvm and the rest of
+	# the device nodes on demand, which is how the driver works without systemd's
+	# device manager. The vendor ships it 4755.
+	chmod 4755 "$pkgdir/usr/bin/nvidia-modprobe"
+
+	# The vendor ships no SONAME links at all, so they are recreated here from the
+	# SONAME recorded in each object. The .so.N names are what the driver's own
+	# JSON files and the applications that read them ask for; the plain .so names
+	# are the conventional development aliases. Most libraries ask for .so.1, but
+	# the pair below differs, so the names are spelled out rather than derived.
+	for lib in cuda cudadebugger nvidia-ml nvidia-ptxjitcompiler nvidia-tileiras \
+		nvidia-fmdrv nvidia-imex nvidia-ngx nvidia-vksc-core nvcuvid \
+		nvidia-opticalflow nvidia-encode nvidia-fbc nvidia-allocator nvidia-cfg \
+		nvidia-opencl; do
+		ln -sf "lib$lib.so.$_driverver" "$pkgdir/usr/lib/lib$lib.so.1"
+	done
+	ln -sf "libnvidia-nvvm.so.$_driverver" "$pkgdir/usr/lib/libnvidia-nvvm.so.4"
+	for lib in cuda nvidia-ml nvidia-ptxjitcompiler nvcuvid nvidia-opticalflow \
+		nvidia-encode nvidia-fbc nvidia-allocator nvidia-cfg; do
+		ln -sf "lib$lib.so.1" "$pkgdir/usr/lib/lib$lib.so"
+	done
+	ln -sf libnvidia-nvvm.so.4 "$pkgdir/usr/lib/libnvidia-nvvm.so"
+	ln -sf "libEGL_nvidia.so.$_driverver" "$pkgdir/usr/lib/libEGL_nvidia.so.0"
+	ln -sf "libGLESv1_CM_nvidia.so.$_driverver" \
+		"$pkgdir/usr/lib/libGLESv1_CM_nvidia.so.1"
+	ln -sf "libGLESv2_nvidia.so.$_driverver" "$pkgdir/usr/lib/libGLESv2_nvidia.so.2"
+	ln -sf "libGLX_nvidia.so.$_driverver" "$pkgdir/usr/lib/libGLX_nvidia.so.0"
+	# libGLX_indirect is the alias an indirect-rendering setup looks for in place
+	# of the vendor's GLX driver.
+	ln -sf libGLX_nvidia.so.0 "$pkgdir/usr/lib/libGLX_indirect.so.0"
+	ln -sf "libnvoptix.so.$_driverver" "$pkgdir/usr/lib/libnvoptix.so.1"
+	ln -sf libnvidia-egl-gbm.so.1.1.3 "$pkgdir/usr/lib/libnvidia-egl-gbm.so.1"
+	ln -sf libnvidia-egl-wayland.so.1.1.20 "$pkgdir/usr/lib/libnvidia-egl-wayland.so.1"
+	ln -sf libnvidia-egl-wayland2.so.1.0.2 "$pkgdir/usr/lib/libnvidia-egl-wayland2.so.1"
+	ln -sf libnvidia-egl-xcb.so.1.0.6 "$pkgdir/usr/lib/libnvidia-egl-xcb.so.1"
+	ln -sf libnvidia-egl-xlib.so.1.0.6 "$pkgdir/usr/lib/libnvidia-egl-xlib.so.1"
+	ln -sf "libvdpau_nvidia.so.$_driverver" "$pkgdir/usr/lib/vdpau/libvdpau_nvidia.so.1"
+	ln -sf "vdpau/libvdpau_nvidia.so.$_driverver" "$pkgdir/usr/lib/libvdpau_nvidia.so"
+	ln -sf "libglxserver_nvidia.so.$_driverver" \
+		"$pkgdir/usr/lib/xorg/modules/extensions/libglxserver_nvidia.so"
+	# The GBM backend is the allocator library under the name the GBM loader looks
+	# for, so it is a relative link out of /usr/lib/gbm.
+	ln -sf ../libnvidia-allocator.so.1 "$pkgdir/usr/lib/gbm/nvidia-drm_gbm.so"
+
+	install -Dm644 "$run/10_nvidia.json" \
+		"$pkgdir/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+	# The EGL external-platform libraries are a separate mechanism from the EGL
+	# vendor ICD above and have their own directory.
+	for f in 09_nvidia_wayland2 10_nvidia_wayland 15_nvidia_gbm 20_nvidia_xcb \
+		20_nvidia_xlib; do
+		install -Dm644 "$run/$f.json" \
+			"$pkgdir/usr/share/egl/egl_external_platform.d/$f.json"
+	done
+	install -Dm644 "$run/nvidia_icd.json" "$pkgdir/usr/share/vulkan/icd.d/nvidia_icd.json"
+	install -Dm644 "$run/nvidia_layers.json" \
+		"$pkgdir/usr/share/vulkan/implicit_layer.d/nvidia_layers.json"
+	install -Dm644 "$run/nvidia_icd_vksc.json" \
+		"$pkgdir/usr/share/vulkansc/icd.d/nvidia_icd_vksc.json"
+	install -Dm644 "$run/nvidia.icd" "$pkgdir/etc/OpenCL/vendors/nvidia.icd"
+	# The source file has no 10- prefix; the vendor adds it on install.
+	install -Dm644 "$run/nvidia-drm-outputclass.conf" \
+		"$pkgdir/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf"
+	install -Dm644 "$run/nvidia-dbus.conf" \
+		"$pkgdir/usr/share/dbus-1/system.d/nvidia-powerd.conf"
+	install -Dm644 "$run/nvoptix.bin" "$pkgdir/usr/share/nvidia/nvoptix.bin"
+	install -Dm644 "$run/dlsnetparams.csv" "$pkgdir/usr/share/nvidia/nvidia-powerd/"
+	install -m644 "$run"/nvidia-application-profiles-"$_driverver"-* \
+		"$pkgdir/usr/share/nvidia/"
+	for f in nvidia-smi nvidia-modprobe nvidia-persistenced nvidia-cuda-mps-control \
+		nvidia-xconfig; do
+		install -Dm644 "$run/$f.1.gz" "$pkgdir/usr/share/man/man1/$f.1.gz"
+	done
+
+	# The GSP firmware path is compiled into the modules as
+	# "nvidia/<driver version>/<name>.bin", so the version directory is required.
+	# Alpine's linux-firmware-nvidia ships per-chip directories only, so the two
+	# never collide.
+	install -d -m755 "$pkgdir/usr/lib/firmware/nvidia"
+	cp -a "$run/firmware" "$pkgdir/usr/lib/firmware/nvidia/$_driverver"
+
+	# udev rules and modprobe fragments live under /usr/lib, the vendor path, so
+	# that a local file in /etc always wins.
+	install -Dm644 "$srcdir/nvidia.conf" "$pkgdir/usr/lib/modprobe.d/nvidia.conf"
+	install -Dm644 "$srcdir/70-nvidia.rules" "$pkgdir/usr/lib/udev/rules.d/70-nvidia.rules"
+	install -Dm644 "$srcdir/50-nvidia-sleep.conf" \
+		"$pkgdir/usr/lib/elogind/sleep.conf.d/50-nvidia.conf"
+
 	# The main package keeps the licence, which also keeps it non-empty once every
 	# split has moved its files out.
 	install -d -m755 "$pkgdir/usr/share/licenses/$pkgname"
@@ -112,37 +236,43 @@ package() {
 
 libs() {
 	pkgdesc="NVIDIA driver userspace libraries"
-	depends="libglvnd gcompat musl-nvidia"
-	if [ -d "$pkgdir/usr/lib/gbm" ]; then
-		amove usr/lib/gbm
-	fi
-	if [ -d "$pkgdir/usr/lib/vdpau" ]; then
-		amove usr/lib/vdpau
-	fi
-	if [ -d "$pkgdir/usr/lib/xorg/modules" ]; then
-		amove usr/lib/xorg/modules
-	fi
-	if [ -f "$pkgdir/usr/share/glvnd/egl_vendor.d/10_nvidia.json" ]; then
-		amove usr/share/glvnd/egl_vendor.d/10_nvidia.json
-	fi
-	if [ -f "$pkgdir/usr/share/vulkan/icd.d/nvidia_icd.json" ]; then
-		amove usr/share/vulkan/icd.d/nvidia_icd.json
-	fi
-	if [ -f "$pkgdir/usr/share/vulkan/implicit_layer.d/nvidia_layers.json" ]; then
-		amove usr/share/vulkan/implicit_layer.d/nvidia_layers.json
-	fi
-	if [ -f "$pkgdir/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf" ]; then
-		amove usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf
-	fi
-	if [ -f "$pkgdir/usr/lib/elogind/system-sleep/nvidia-sleep.sh" ]; then
-		amove usr/lib/elogind/system-sleep/nvidia-sleep.sh
-	fi
+	# gcompat supplies the glibc loader and the compatibility objects the
+	# unmodified vendor ELFs ask for. The rest are the libraries the shipped
+	# objects have load-time dependencies on.
+	depends="
+		gcompat
+		libdrm
+		libgcc
+		libstdc++
+		libvdpau
+		libx11
+		libxext
+		libxcb
+		libcrypto3
+		mesa-gbm
+		wayland-libs-client
+		wayland-libs-server
+	"
+	mkdir -p "$subpkgdir"
+	# The top-level VDPAU alias points into usr/lib/vdpau, so it has to move out
+	# before that directory does; moving it afterwards would leave it dangling.
+	amove \
+		usr/lib/libvdpau_nvidia.so \
+		usr/lib/gbm \
+		usr/lib/vdpau \
+		usr/lib/xorg \
+		usr/share/glvnd \
+		usr/share/egl \
+		usr/share/vulkan \
+		usr/share/vulkansc \
+		usr/share/X11 \
+		usr/share/nvidia
 	# Everything left in /usr/lib is a GL, EGL, Vulkan, VDPAU or NVML library. The
 	# OpenCL ICD is the one exception: it is its own package, so a machine that
 	# never runs OpenCL does not carry the largest blob in the driver.
 	for f in "$pkgdir"/usr/lib/*.so "$pkgdir"/usr/lib/*.so.*; do
 		case "${f##*/}" in
-		libnvidia-opencl.so|libnvidia-opencl.so.*) ;;
+		libnvidia-opencl.so*) ;;
 		*) amove "usr/lib/${f##*/}" ;;
 		esac
 	done
@@ -150,35 +280,39 @@ libs() {
 
 utils() {
 	pkgdesc="NVIDIA driver management tools and module configuration"
-	depends="eudev"
-	if [ -d "$pkgdir/usr/share/ncurses" ]; then
-		amove usr/share/ncurses*
-	fi
-	if [ -f "$pkgdir/etc/logrotate.d/nvidia-persistenced" ]; then
-		amove etc/logrotate.d/nvidia-persistenced
-	fi
-	amove usr/bin etc/modprobe.d/nvidia.conf etc/udev/rules.d/70-nvidia.rules
-	# nvidia-modprobe is setuid root: it creates /dev/nvidia-uvm and the rest of the
-	# device nodes on demand, which is how the driver works without systemd's udev
-	# device manager.
-	chmod 4755 "$pkgdir/usr/bin/nvidia-modprobe"
+	depends="eudev uflinux-nvidia-libs=$pkgver-r$pkgrel"
+	mkdir -p "$subpkgdir"
+	# The whole configuration directories move, not just the files, so that the
+	# meta package does not ship the empty parents.
+	amove \
+		usr/bin \
+		usr/share/man \
+		usr/lib/modprobe.d \
+		usr/lib/udev \
+		usr/lib/elogind \
+		usr/share/dbus-1
 }
 
 firmware() {
 	pkgdesc="NVIDIA GPU firmware"
 	provides="nvidia-firmware"
+	mkdir -p "$subpkgdir"
 	amove usr/lib/firmware/nvidia
 }
 
 opencl() {
 	pkgdesc="NVIDIA OpenCL ICD"
-	depends="uflinux-nvidia-libs=$pkgver-r$pkgrel"
-	amove etc/OpenCL/vendors/nvidia.icd
-	amove usr/lib/libnvidia-opencl.so usr/lib/libnvidia-opencl.so.*
+	depends="gcompat uflinux-nvidia-libs=$pkgver-r$pkgrel"
+	mkdir -p "$subpkgdir"
+	# etc moves as a directory for the same reason. The two library names are
+	# spelled out because the plain .so alias is deliberately not created here: no
+	# OpenCL application dlopens it, the ICD loader reads it from the .icd file.
+	amove etc/OpenCL usr/lib/libnvidia-opencl.so.1 usr/lib/libnvidia-opencl.so.$_driverver
 }
 
 sha512sums="
-4aa4e456801507d161fbefc66338a0289e2fc1e501bb17772adca721f02772b2ad7e2ac1b7da7aafc2496c96a64de9f057df7c5b562056c18805589c411b5837  NVIDIA-Linux-x86_64-580.105.08.run
+9c960eea40ec043874852fd81002fbed8f64c467842387c99f0a40a0de7cf9d9ce891ae03d34c0f9983031e268a764ed01e8370457d2067c4d7d228e15ae2569  NVIDIA-Linux-x86_64-620.73.04.run
 ee4c0eadc2d6ad188ba4276006a661c6443174d286897b60dc1556040061a04f9d1dfb43382b339816ae373b435baa1d916fbeb9e8e010191256c14b4226d2df  nvidia.conf
 0447c5423621be7dfde404ec35cbc1787d75e99d8897c530fb09f3535af9fa0d4dcc4d1f672edc86da090e0406c8352e8e32a9f3efcbfffe61c16c4202890621  70-nvidia.rules
+89f11d06c3981dfd2811a3bfc72046a4926ac3aab753598ecb374336dc319107cdb4e63efbb48cd88124aab3daaf1189ef3a4eccfcd6f55e1fb08ed15a3710cc  50-nvidia-sleep.conf
 "
