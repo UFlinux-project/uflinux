@@ -185,6 +185,18 @@ assert state()['printing'] == {'installed': True, 'enabled': False, 'running': F
                                'shared': False, 'discovery': False, 'queues': [],
                                'devices': [], 'scanners': [], 'default': '',
                                'error': None}, state()['printing']
+# The NVIDIA driver is an opt-in package, so a fresh image has none of it and the
+# page reports the state a machine without an NVIDIA card should show.
+assert subprocess.run(['apk', 'info', '-e', 'uflinux-nvidia'],
+                      capture_output=True).returncode != 0, \
+    'The NVIDIA driver must not be on the image'
+assert state()['nvidia'] == {'available': False, 'installed': False,
+                             'driver_version': None, 'kernel_flavour': None,
+                             'gpus': [], 'open_compatible': True,
+                             'modules_loaded': False, 'reboot_required': False,
+                             'error': None}, state()['nvidia']
+assert 'org.uflinux.settings.nvidia' in printing_policy, \
+    "The NVIDIA polkit action is not installed"
 system_entry = Path('/usr/share/applications/org.gnome.SimpleScan.desktop')
 scanner_entry = Path(user.pw_dir) / '.local/share/applications/org.gnome.SimpleScan.desktop'
 assert system_entry.is_file(), 'The image does not ship the Document Scanner'
@@ -197,7 +209,7 @@ for _ in range(60):
 else:
     raise AssertionError('The Document Scanner is not hidden for the account')
 for page in ('network', 'displays', 'audio', 'power', 'performance', 'default-apps',
-             'datetime', 'appearance', 'screen-capture', 'printing', 'about'):
+             'datetime', 'appearance', 'screen-capture', 'printing', 'nvidia', 'about'):
     run('uflinux-settings', '--page', page)
     time.sleep(.4)
 full_pss = pss(gui_pid())

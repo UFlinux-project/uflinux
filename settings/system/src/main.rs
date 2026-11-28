@@ -1,4 +1,5 @@
 mod boot;
+mod nvidia;
 mod operations;
 mod power;
 mod printing;

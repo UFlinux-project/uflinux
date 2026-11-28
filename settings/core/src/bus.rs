@@ -11,6 +11,41 @@ pub const SYSTEM_XML: &str = r#"<node><interface name="org.uflinux.Settings.Syst
 <method name="Execute"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>
 </interface></node>"#;
 
+/// Default per-call timeout. Every verb in the helper finishes in a few seconds,
+/// so a call that takes longer than this is stuck rather than busy.
+const TIMEOUT: i32 = 120_000;
+/// Timeout for a call that can drive a package transaction. Installing the
+/// NVIDIA driver downloads and unpacks a whole kernel plus the driver, and the
+/// helper allows 600 s for it, so both bus legs crossing that call get a budget
+/// above the helper's own, letting the helper report its own failure instead of
+/// the bus reporting a timeout.
+pub const LONG_TIMEOUT: i32 = 660_000;
+
+/// The bus budget one action needs. Only the NVIDIA verbs run a package
+/// transaction; every other action must keep the short timeout, which is what
+/// turns a stuck helper into a visible error.
+pub fn timeout_for(action: &crate::Action) -> i32 {
+    match action {
+        crate::Action::NvidiaSystem { operation } => {
+            timeout_for_system(&crate::SystemAction::Nvidia {
+                nvidia: operation.clone(),
+            })
+        }
+        _ => TIMEOUT,
+    }
+}
+
+/// The same budget for the daemon-to-helper leg, which carries the bare
+/// `SystemAction` rather than the session-level `Action`.
+pub fn timeout_for_system(operation: &crate::SystemAction) -> i32 {
+    match operation {
+        crate::SystemAction::Nvidia {
+            nvidia: crate::NvidiaSystemAction::Install {} | crate::NvidiaSystemAction::Remove {},
+        } => LONG_TIMEOUT,
+        _ => TIMEOUT,
+    }
+}
+
 pub async fn call(
     connection: &gio::DBusConnection,
     name: &str,
@@ -18,6 +53,21 @@ pub async fn call(
     interface: &str,
     method: &str,
     parameters: Option<&glib::Variant>,
+) -> Result<glib::Variant> {
+    call_with_timeout(
+        connection, name, path, interface, method, parameters, TIMEOUT,
+    )
+    .await
+}
+
+pub async fn call_with_timeout(
+    connection: &gio::DBusConnection,
+    name: &str,
+    path: &str,
+    interface: &str,
+    method: &str,
+    parameters: Option<&glib::Variant>,
+    timeout: i32,
 ) -> Result<glib::Variant> {
     connection
         .call_future(
@@ -28,23 +78,31 @@ pub async fn call(
             parameters,
             None,
             gio::DBusCallFlags::NONE,
-            120_000,
+            timeout,
         )
         .await
         .map_err(|e| e.message().to_string())
 }
 pub async fn session(method: &str, request: Option<&str>) -> Result<String> {
+    session_with_timeout(method, request, TIMEOUT).await
+}
+pub async fn session_with_timeout(
+    method: &str,
+    request: Option<&str>,
+    timeout: i32,
+) -> Result<String> {
     let bus = gio::bus_get_future(gio::BusType::Session)
         .await
         .map_err(|e| e.to_string())?;
     let args = request.map(|s| (s,).to_variant());
-    let reply = call(
+    let reply = call_with_timeout(
         &bus,
         SESSION_NAME,
         SESSION_PATH,
         SESSION_NAME,
         method,
         args.as_ref(),
+        timeout,
     )
     .await?;
     reply
@@ -54,7 +112,7 @@ pub async fn session(method: &str, request: Option<&str>) -> Result<String> {
 }
 pub async fn execute(action: &crate::Action) -> Result<serde_json::Value> {
     let raw = serde_json::to_string(action).map_err(|e| e.to_string())?;
-    let result = session("Execute", Some(&raw)).await?;
+    let result = session_with_timeout("Execute", Some(&raw), timeout_for(action)).await?;
     serde_json::from_str(&result).map_err(|e| e.to_string())
 }
 pub type Properties = HashMap<String, glib::Variant>;
@@ -101,4 +159,56 @@ pub fn request_name(connection: &gio::DBusConnection, name: &str) -> Result<()> 
         return Err("Settings service is already running".into());
     }
     Ok(())
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use crate::{Action, NvidiaSystemAction, SystemAction};
+
+    #[test]
+    fn only_a_package_transaction_gets_the_long_timeout() {
+        for operation in [
+            NvidiaSystemAction::Install {},
+            NvidiaSystemAction::Remove {},
+        ] {
+            assert_eq!(
+                timeout_for(&Action::NvidiaSystem {
+                    operation: operation.clone()
+                }),
+                LONG_TIMEOUT
+            );
+            assert_eq!(
+                timeout_for_system(&SystemAction::Nvidia { nvidia: operation }),
+                LONG_TIMEOUT
+            );
+        }
+        // A status read must not inherit the install budget: it is what tells the
+        // user that the helper is wedged.
+        assert_eq!(
+            timeout_for(&Action::NvidiaSystem {
+                operation: NvidiaSystemAction::Status {}
+            }),
+            TIMEOUT
+        );
+        assert_eq!(
+            timeout_for_system(&SystemAction::Nvidia {
+                nvidia: NvidiaSystemAction::Status {}
+            }),
+            TIMEOUT
+        );
+        assert_eq!(timeout_for(&Action::Refresh {}), TIMEOUT);
+        assert_eq!(
+            timeout_for_system(&SystemAction::SetTime { utc_seconds: 0 }),
+            TIMEOUT
+        );
+    }
+
+    #[test]
+    fn the_long_timeout_outlives_the_helper_it_calls() {
+        // `uflinux-nvidia` install allows 600 s inside the helper, so the bus
+        // budget has to be larger or the UI reports a timeout instead of the
+        // helper's own answer.
+        assert!(LONG_TIMEOUT > 600_000);
+    }
 }

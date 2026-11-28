@@ -31,6 +31,11 @@ pub struct Snapshot {
     /// installed rather than failing to parse the whole state.
     #[serde(default)]
     pub printing: Printing,
+    /// NVIDIA driver view. Absent from a snapshot produced by a daemon without
+    /// the nvidia page, in which case the page shows the driver as unavailable
+    /// rather than failing to parse the whole state.
+    #[serde(default)]
+    pub nvidia: Nvidia,
     pub about: BTreeMap<String, String>,
     pub error: Option<String>,
 }
@@ -1003,6 +1008,67 @@ pub struct PrintingObservation {
     pub error: Option<String>,
 }
 
+/// The NVIDIA open-kernel-module driver view. UFLinux offers the driver as an
+/// opt-in package, so `installed` is false on every machine until the user asks
+/// for it, and `available` is false when there is no NVIDIA card the open
+/// module could ever drive.
+///
+/// `open_compatible` is the answer to the question the page is really asking:
+/// can this machine take the open module at all? It is false when any detected
+/// card predates Turing, which is when the page recommends nouveau instead.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct Nvidia {
+    /// False while no NVIDIA card is present, or the page cannot tell.
+    pub available: bool,
+    /// True while the driver package is installed.
+    pub installed: bool,
+    /// Version of the installed driver, e.g. `575.57.08`; None when not
+    /// installed or not readable.
+    pub driver_version: Option<String>,
+    /// The kernel flavour the running kernel came from, e.g. `nvidia`. The
+    /// driver only loads on the flavour that carries it, so a mismatch is what
+    /// `reboot_required` reports after an install.
+    pub kernel_flavour: Option<String>,
+    /// The NVIDIA cards in the machine, empty when none was detected.
+    pub gpus: Vec<NvidiaGpu>,
+    /// False when at least one card must stay on nouveau.
+    pub open_compatible: bool,
+    /// True while nvidia.ko is loaded, i.e. the driver is actually in use.
+    pub modules_loaded: bool,
+    /// The installed package and the running kernel disagree.
+    pub reboot_required: bool,
+    /// Last helper or backend failure, shown verbatim on the page.
+    pub error: Option<String>,
+}
+impl Default for Nvidia {
+    fn default() -> Self {
+        Self {
+            available: false,
+            installed: false,
+            driver_version: None,
+            kernel_flavour: None,
+            gpus: Vec::new(),
+            // Nothing detected means nothing is holding the driver back; see
+            // nvidia::all_compatible.
+            open_compatible: true,
+            modules_loaded: false,
+            reboot_required: false,
+            error: None,
+        }
+    }
+}
+
+/// One NVIDIA PCI function, as sysfs reports it.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct NvidiaGpu {
+    /// The four-digit PCI device id, lowercase, e.g. `2204`.
+    pub device_id: String,
+    /// Human-readable card name when something could supply one.
+    pub name: Option<String>,
+    /// False for a pre-Turing card, which has to stay on nouveau.
+    pub open_compatible: bool,
+}
+
 /// Exhaustive actions, not an arbitrary D-Bus proxy or command runner.
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "action", rename_all = "kebab-case", deny_unknown_fields)]
@@ -1183,6 +1249,14 @@ pub enum Action {
     PrintingSystem {
         operation: PrintingSystemAction,
     },
+    /// Re-reads the driver package, sysfs and the loaded modules; the answer is
+    /// the whole Nvidia section.
+    NvidiaStatus {},
+    /// Privileged NVIDIA driver operations, forwarded to the Settings system
+    /// service, which is the only process allowed to run apk.
+    NvidiaSystem {
+        operation: NvidiaSystemAction,
+    },
     System {
         operation: SystemAction,
     },
@@ -1240,6 +1314,21 @@ pub enum RdpSystemAction {
     /// Installs the configured certificate/key and restarts the gateway.
     ApplyCertificate {},
 }
+/// What the NVIDIA driver page is allowed to ask the system helper to do.
+/// Exhaustive for the same reason as SystemAction: the helper never runs an
+/// arbitrary command.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(tag = "operation", rename_all = "kebab-case", deny_unknown_fields)]
+pub enum NvidiaSystemAction {
+    /// Re-reads the package database, sysfs and the loaded modules; read-only,
+    /// so it needs no polkit action.
+    Status {},
+    /// `apk add` of the driver package, which pulls in the kernel flavour that
+    /// carries the open modules.
+    Install {},
+    /// `apk del` of the driver package, which leaves the stock kernel behind.
+    Remove {},
+}
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "operation", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum SystemAction {
@@ -1282,6 +1371,12 @@ pub enum SystemAction {
     /// payload is called `printing` because `operation` is this enum's tag.
     Printing {
         printing: PrintingSystemAction,
+    },
+    /// NVIDIA driver installation and removal. Its own variant so that the
+    /// polkit action, not the datetime fallback, decides who may run it. The
+    /// payload is called `nvidia` because `operation` is this enum's tag.
+    Nvidia {
+        nvidia: NvidiaSystemAction,
     },
     Enterprise {
         profile: Enterprise,
@@ -1758,5 +1853,115 @@ mod rdp_tests {
             .unwrap(),
             r#"["h264-vaapi","h264-software","remote-fx","qoi","qoi-z"]"#
         );
+    }
+}
+
+#[cfg(test)]
+mod nvidia_tests {
+    use super::*;
+
+    #[test]
+    fn nvidia_section_defaults_to_no_driver_and_no_card() {
+        let nvidia = Nvidia::default();
+        assert!(!nvidia.available);
+        assert!(!nvidia.installed);
+        assert_eq!(nvidia.driver_version, None);
+        assert_eq!(nvidia.kernel_flavour, None);
+        assert!(nvidia.gpus.is_empty());
+        assert!(nvidia.open_compatible);
+        assert!(!nvidia.modules_loaded);
+        assert!(!nvidia.reboot_required);
+        assert_eq!(nvidia.error, None);
+    }
+
+    #[test]
+    fn snapshots_without_nvidia_still_parse() {
+        let mut value = serde_json::to_value(Snapshot::default()).unwrap();
+        value.as_object_mut().unwrap().remove("nvidia");
+        let snapshot: Snapshot = serde_json::from_value(value).unwrap();
+        assert_eq!(snapshot.nvidia, Nvidia::default());
+    }
+
+    #[test]
+    fn nvidia_system_actions_round_trip_with_kebab_case_tags() {
+        for (operation, nested) in [
+            (
+                NvidiaSystemAction::Status {},
+                r#"{"operation":"nvidia","nvidia":{"operation":"status"}}"#,
+            ),
+            (
+                NvidiaSystemAction::Install {},
+                r#"{"operation":"nvidia","nvidia":{"operation":"install"}}"#,
+            ),
+            (
+                NvidiaSystemAction::Remove {},
+                r#"{"operation":"nvidia","nvidia":{"operation":"remove"}}"#,
+            ),
+        ] {
+            assert_eq!(
+                serde_json::to_string(&SystemAction::Nvidia {
+                    nvidia: operation.clone()
+                })
+                .unwrap(),
+                nested
+            );
+            // SystemAction has no PartialEq, so compare it through its encoding.
+            let parsed = serde_json::from_str::<SystemAction>(nested).unwrap();
+            assert_eq!(serde_json::to_string(&parsed).unwrap(), nested);
+        }
+    }
+
+    #[test]
+    fn unknown_nvidia_operations_are_rejected() {
+        assert!(serde_json::from_str::<NvidiaSystemAction>(r#"{"operation":"reboot"}"#).is_err());
+        assert!(
+            serde_json::from_str::<NvidiaSystemAction>(
+                r#"{"operation":"install","command":"rm -rf /"}"#
+            )
+            .is_err()
+        );
+        assert!(
+            serde_json::from_str::<SystemAction>(
+                r#"{"operation":"nvidia","nvidia":{"operation":"install","command":"id"}}"#
+            )
+            .is_err()
+        );
+        // The payload key is `nvidia`; `operation` is the enum's own tag.
+        assert!(
+            serde_json::from_str::<SystemAction>(
+                r#"{"operation":"nvidia","action":{"operation":"install"}}"#
+            )
+            .is_err()
+        );
+    }
+
+    #[test]
+    fn a_detected_card_serialises_its_compatibility() {
+        let nvidia = Nvidia {
+            available: true,
+            installed: true,
+            driver_version: Some("575.57.08".into()),
+            kernel_flavour: Some("nvidia".into()),
+            gpus: vec![
+                NvidiaGpu {
+                    device_id: "1b00".into(),
+                    name: None,
+                    open_compatible: false,
+                },
+                NvidiaGpu {
+                    device_id: "2204".into(),
+                    name: Some("NVIDIA GeForce RTX 3080".into()),
+                    open_compatible: true,
+                },
+            ],
+            open_compatible: false,
+            modules_loaded: false,
+            reboot_required: true,
+            error: None,
+        };
+        let json = serde_json::to_string(&nvidia).unwrap();
+        assert!(json.contains(r#""device_id":"1b00""#));
+        assert!(json.contains(r#""open_compatible":false"#));
+        assert_eq!(serde_json::from_str::<Nvidia>(&json).unwrap(), nvidia);
     }
 }

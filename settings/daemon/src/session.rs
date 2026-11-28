@@ -1,4 +1,4 @@
-use crate::{audio, bluetooth, capture, devices, display, network, printing, rdp, vpn};
+use crate::{audio, bluetooth, capture, devices, display, network, nvidia, printing, rdp, vpn};
 use futures_util::future::join3;
 use gio::prelude::*;
 use glib::variant::ToVariant;
@@ -201,6 +201,11 @@ pub fn run() -> Result<()> {
         let probed=app.clone();glib::MainContext::default().spawn_local(async move{
             let state = printing::query(&probed.system).await;
             probed.view.borrow_mut().printing=state;
+            probed.publish();
+        });
+        let probed=app.clone();glib::MainContext::default().spawn_local(async move{
+            let state = nvidia::query(&probed.system).await;
+            probed.view.borrow_mut().nvidia=state;
             probed.publish();
         });
         app.refresh_boot();
@@ -499,6 +504,10 @@ impl App {
         let state = printing::query(&self.system).await;
         self.view.borrow_mut().printing = state;
     }
+    async fn refresh_nvidia(self: &Rc<Self>) {
+        let state = nvidia::query(&self.system).await;
+        self.view.borrow_mut().nvidia = state;
+    }
     async fn execute(self: &Rc<Self>, action: Action, caller: &str) -> Result<serde_json::Value> {
         match &action {
             Action::Refresh {} => {
@@ -522,6 +531,7 @@ impl App {
                 self.refresh_power();
                 self.refresh_boot();
                 self.refresh_printing().await;
+                self.refresh_nvidia().await;
                 self.queue_brightness(true);
                 self.publish();
             }
@@ -846,6 +856,23 @@ impl App {
                     state = printing::query(&self.system).await;
                 }
                 self.view.borrow_mut().printing = state;
+                self.publish();
+                return Ok(value);
+            }
+            Action::NvidiaStatus {} => {
+                let state = nvidia::query(&self.system).await;
+                let value = serde_json::to_value(&state).map_err(|_| "Invalid NVIDIA state")?;
+                self.view.borrow_mut().nvidia = state;
+                self.publish();
+                return Ok(value);
+            }
+            Action::NvidiaSystem { operation } => {
+                // Install and Remove are apk transactions and can take a while;
+                // unlike the printer spooler there is nothing to poll, so the
+                // probe simply re-reads once after the helper has returned.
+                let value = nvidia::system(&self.system, operation).await?;
+                let state = nvidia::query(&self.system).await;
+                self.view.borrow_mut().nvidia = state;
                 self.publish();
                 return Ok(value);
             }

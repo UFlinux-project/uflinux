@@ -5,6 +5,9 @@
 //! rewrite is rolled back when the entries do not come back as expected. A
 //! device image ships without its boot partition mounted, so the helper
 //! mounts it for the duration of one operation and unmounts it afterwards.
+//! The NVIDIA page reuses the partition handling here to add and remove its
+//! own boot entries, and both share `LOCK` so the two rewriters cannot
+//! interleave.
 use crate::operations::command;
 use settings_core::{
     boot::{arguments_value, parse_policy, read_policy, render_policy, rewrite_arguments, POLICY},
@@ -16,7 +19,7 @@ use std::{
     sync::Mutex,
 };
 
-static LOCK: Mutex<()> = Mutex::new(());
+pub(crate) static LOCK: Mutex<()> = Mutex::new(());
 /// Scratch mount point for a boot partition that is not mounted at boot.
 const MOUNT_POINT: &str = "/run/uflinux-settings/esp";
 const FAT: &[&str] = &["vfat", "fat32", "msdos"];
@@ -26,12 +29,12 @@ const UMOUNT: &str = "/usr/bin/umount";
 /// One kernel command line per file kind: GRUB and extlinux keep their boot
 /// arguments on labelled lines, a Raspberry Pi command line is the whole file.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
-enum Kind {
+pub(crate) enum Kind {
     Bare,
     Grub,
     Extlinux,
 }
-fn kind(path: &Path) -> Kind {
+pub(crate) fn kind(path: &Path) -> Kind {
     let name = path
         .file_name()
         .and_then(|name| name.to_str())
@@ -44,7 +47,7 @@ fn kind(path: &Path) -> Kind {
     }
     Kind::Grub
 }
-fn command_line(line: &str, kind: Kind) -> bool {
+pub(crate) fn command_line(line: &str, kind: Kind) -> bool {
     let first = line.split_whitespace().next();
     match kind {
         Kind::Bare => !line.trim().is_empty(),
@@ -70,7 +73,7 @@ fn rewrite_text(text: &str, kind: Kind, wanted: Mitigations) -> String {
 }
 
 /// The boot-entry files a boot partition carries, whichever layout it uses.
-fn entries(root: &Path) -> Vec<PathBuf> {
+pub(crate) fn entries(root: &Path) -> Vec<PathBuf> {
     let mut found = Vec::new();
     for relative in [
         "grub/grub.cfg",
@@ -98,9 +101,15 @@ fn entries(root: &Path) -> Vec<PathBuf> {
 }
 
 /// A boot partition holding at least one boot entry, mounted if it was not.
-struct Directory {
+pub(crate) struct Directory {
     root: PathBuf,
     temporary: bool,
+}
+impl Directory {
+    /// Where the partition is reachable for as long as this handle lives.
+    pub(crate) fn root(&self) -> &Path {
+        &self.root
+    }
 }
 impl Drop for Directory {
     fn drop(&mut self) {
@@ -191,7 +200,7 @@ fn unmounted() -> Option<Directory> {
     }
     None
 }
-fn locate(writable: bool) -> Result<Directory> {
+pub(crate) fn locate(writable: bool) -> Result<Directory> {
     mounted(writable).or_else(unmounted).ok_or_else(|| {
         "The boot partition could not be found, or it is mounted read-only".to_string()
     })

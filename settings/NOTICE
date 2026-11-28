@@ -1,0 +1,18 @@
+Attribution for third-party material in the UFLinux Settings app.
+
+data/nvidia-noopen-pciids.txt
+    A list of PCI device ids of NVIDIA GPUs that the open NVIDIA kernel module
+    does not support. The open module needs the GSP firmware, which is only
+    present on Turing and newer cards, so everything older stays on nouveau.
+
+    Derived from RPM Fusion's nvidia-kmod-noopen-pciids.txt, the upstream
+    packaging rule this list is meant to reproduce:
+    https://github.com/rpmfusion/nvidia-kmod/blob/master/nvidia-kmod-noopen-pciids.txt
+
+    Copyright (C) RPM Fusion contributors, licensed under the GNU Affero
+    General Public License, version 3.0 only (AGPL-3.0-only). The upstream
+    file is data, not code, and is redistributed here unmodified apart from
+    the removal of the redundant "10de:" vendor prefix and the sorting of the
+    entries; see the header of the file itself. The AGPL does not extend to
+    the rest of the Settings app, which reads the list as an ordinary data
+    file.

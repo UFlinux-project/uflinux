@@ -84,6 +84,10 @@ async fn authorized(
             settings_core::PrintingSystemAction::Status {} => return Ok(()),
             _ => "org.uflinux.settings.printing",
         },
+        SystemAction::Nvidia { nvidia } => match nvidia {
+            settings_core::NvidiaSystemAction::Status {} => return Ok(()),
+            _ => "org.uflinux.settings.nvidia",
+        },
         _ => "org.uflinux.settings.datetime",
     };
     let details: HashMap<String, String> = HashMap::new();
@@ -205,7 +209,9 @@ pub fn run() -> Result<()> {
             None,
             None,
             gio::DBusSignalFlags::NONE,
-            move |gio::DBusSignalRef { connection: bus, .. }| {
+            move |gio::DBusSignalRef {
+                      connection: bus, ..
+                  }| {
                 if !routes::configured() || in_progress.replace(true) {
                     return;
                 }
@@ -292,6 +298,7 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
             Ok(serde_json::json!({"ok":true}))
         }
         SystemAction::Printing{printing}=>crate::printing::execute(printing),
+        SystemAction::Nvidia{nvidia}=>crate::nvidia::execute(&nvidia),
         _=>Err("Unknown operation".into()),
     }).await.map_err(|_|"System worker failed".to_string())?
 }

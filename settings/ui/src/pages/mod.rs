@@ -1,6 +1,7 @@
 mod audio;
 mod displays;
 mod network;
+mod nvidia;
 mod performance;
 mod power;
 mod preferences;
@@ -36,6 +37,7 @@ pub fn build(app: &Rc<App>, page: &str, parent: &gtk::Box) {
         "screen-capture" => screen_capture::page(app, parent),
         "remote-desktop" => remote_desktop::page(app, parent),
         "printing" => printing::page(app, parent),
+        "nvidia" => nvidia::page(app, parent),
         "about" => preferences::about(app, parent),
         _ => {}
     }

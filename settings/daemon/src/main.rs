@@ -4,6 +4,7 @@ mod capture;
 mod devices;
 mod display;
 mod network;
+mod nvidia;
 mod printing;
 mod rdp;
 mod session;

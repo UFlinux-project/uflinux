@@ -2,7 +2,7 @@
 
 Settings is a Rust workspace using plain GTK4, application-local CSS and the
 user's GTK theme. It does not depend on libadwaita, GNOME Settings or GNOME
-Settings Daemon. Super+I opens the twelve-page interface: the navigation sidebar stays
+Settings Daemon. Super+I opens the thirteen-page interface: the navigation sidebar stays
 visible and the header bar carries the settings search field plus minimize, maximize
 and close. Dynamic network
 lists use GtkListView; pages are constructed on demand and discarded when left.
@@ -23,7 +23,7 @@ uflinux-settingsctl mitigations status
 ```
 
 Other page names are `displays`, `audio`, `power`, `performance`, `default-apps`, `datetime`, `appearance`,
-`remote-desktop`, `printing`, `screen-capture` and `about`. The Network panel provides connection selection, credentials and
+`remote-desktop`, `printing`, `nvidia`, `screen-capture` and `about`. The Network panel provides connection selection, credentials and
 radio controls, split into Wi-Fi, Ethernet, Bluetooth and VPN tabs. Audio and the
 Sound panel split devices into Output and Input tabs;
 Power provides battery status, brightness and power modes. Tabs share one fixed
@@ -86,6 +86,33 @@ their own password in the same graphical prompt the other pages use; reading
 status needs no polkit action because the daemon only stats the runlevel and
 started markers. Driver packages such as `hplip` or `gutenprint` are not
 shipped and install on demand.
+
+NVIDIA Graphics installs the open NVIDIA driver, which is published as the
+optional `uflinux-nvidia` package rather than shipped on the ISO. One switch runs
+`apk add`, and because the package pins `linux-uflinux-nvidia-nvidia-open` to its
+own version, the transaction also pulls the matching `nvidia` kernel flavour, so
+the shared libraries and the GPU kernel modules always agree. The page asks for a
+restart afterwards: the running kernel is still the stock one until the machine
+boots the new flavour. Removing the driver runs `apk del` on that one package
+name, and apk prunes the `nvidia` kernel flavour with it because the flavour was
+pulled in as a dependency and is now orphaned; the stock kernel was part of the
+image, so it is no orphan and stays. The machine therefore returns to nouveau on
+the next start. The page lists each detected card with its PCI id and
+says whether the open module supports it. The open kernel module only drives
+Turing and newer GPUs, so a Maxwell, Pascal or Volta card is matched against a
+vendored denylist of PCI device ids, the page recommends staying on nouveau, and
+the switch is disabled. The kernel-side package it pulls in also carries the
+gpu-unlock module, which restores the full tensor core rate on RTX 20, 30 and 40
+cards. It stays inert until the machine opts in twice, by adding the `gpu-unlock`
+mkinitfs feature and `gpu_unlock.targets=` on the kernel command line, and the
+page edits neither the feature list nor the boot entries, so it neither offers
+nor needs that. The driver is built for 64-bit x86 alone, so on the other
+architectures the page reports that no driver is published instead of offering an
+install that cannot resolve. Reading state costs the daemon one sysfs listing and
+one read-only round trip; installing and removing go through
+`org.uflinux.settings.nvidia`, and the kernel-side modeset requirement is
+satisfied by a modprobe drop-in rather than a boot-entry change, which is what
+makes removal a plain package operation.
 
 ## Services and authorization
 

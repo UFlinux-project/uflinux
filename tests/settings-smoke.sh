@@ -106,7 +106,7 @@ grep -q org.uflinux.Settings "$results/windows.txt"
 sh "$(dirname "$0")/build-ui-driver.sh" /tmp/uflinux-ui-driver
 python3 "$(dirname "$0")/settings-ui-protocol.py"
 python3 "$(dirname "$0")/start-menu-ui.py"
-for page in network displays audio power default-apps datetime appearance screen-capture printing about; do
+for page in network displays audio power default-apps datetime appearance screen-capture printing nvidia about; do
 	/usr/bin/uflinux-settings --page "$page"
 	sleep 1
 	kill -0 "$gui"

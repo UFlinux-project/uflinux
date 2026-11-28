@@ -150,6 +150,14 @@ in this document.
   administration requests. Enabling, starting, adding or removing a queue,
   sharing and the test page all go through `org.uflinux.settings.printing` and
   the same polkit agent; a snapshot without the printing surface still parses.
+- The NVIDIA driver ships as an optional package, so the installed-image checks
+  confirm `uflinux-nvidia` is absent from a fresh install while the page still
+  renders, and that `org.uflinux.settings.nvidia` is in the installed policy. The
+  boot entry is built from the stock entry and inserted ahead of it, so unit
+  tests cover the inserted block, its removal back to the installer's bytes, and
+  the fact that the stock entries and the `set default=0` line are untouched.
+  The pre-Turing verdict is decided by the vendored PCI-id denylist in unit tests
+  rather than on hardware, and a snapshot without the nvidia surface still parses.
 - UFLinux-owned code and packages use GPL-3.0-only. Third-party packages and
   patches retain their respective licenses.
 

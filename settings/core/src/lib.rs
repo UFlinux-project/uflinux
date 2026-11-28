@@ -6,6 +6,7 @@ pub mod files;
 pub mod image;
 pub mod layout;
 pub mod model;
+pub mod nvidia;
 pub mod panel;
 pub mod power;
 pub mod validate;

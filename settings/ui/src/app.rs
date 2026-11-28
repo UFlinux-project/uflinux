@@ -61,6 +61,7 @@ pub const PAGES: &[(&str, &str)] = &[
     ("screen-capture", "Screen Capture"),
     ("remote-desktop", "Remote Desktop"),
     ("printing", "Printing"),
+    ("nvidia", "NVIDIA Graphics"),
     ("about", "About"),
 ];
 pub fn run() {
@@ -594,6 +595,7 @@ impl App {
                             "datetime" => "clock timezone calendar sntp synchronization",
                             "appearance" => "wallpaper background picture color",
                             "about" => "system information memory processor cpu kernel version storage graphics",
+                            "nvidia" => "graphics gpu driver nouveau open kernel module turing cuda geforce quadro",
                             _ => "",
                         };
                         name.to_lowercase().contains(&query) || id.contains(&query) || keywords.contains(&query)
