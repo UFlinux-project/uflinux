@@ -1,5 +1,11 @@
 """Import signed kernel release packages for use by stock Alpine apk-tools.
 
+Each flavour is published as two or three packages: the kernel itself and the
+modules it loads, which the kernel package depends on by exact version, plus,
+for a flavour that carries an out-of-tree driver, that driver's modules. All of
+them are staged, since a repository holding only the kernel cannot satisfy the
+dependency, and a driver left behind would never install.
+
 The kernel is not pinned: the newest published release of the kernel repository
 is used, and each asset is checked against the SHA-256 digest GitHub publishes
 with it. Set UFLINUX_KERNEL_TAG to use one release explicitly, which is how a
@@ -54,23 +60,53 @@ def describe(release):
     tag = release["tag_name"]
     assets = {asset["name"]: asset for asset in release.get("assets", [])}
     packages = {}
+    drivers = CONFIG.get("driver", {})
     for arch, targets in CONFIG["targets"].items():
         entries = {}
         for target in targets:
             prefix = f"linux-uflinux-{target}-"
-            name = next((name for name in assets
-                         if name.startswith(prefix) and name.endswith(".apk")), None)
-            if name is None:
+            driver = drivers.get(target)
+            # The modules package shares the prefix, so the kernel is whichever
+            # asset is not it; the modules name is then built from the version
+            # rather than guessed at, which keeps both lookups exact. A driver
+            # package is named after the kernel it was built for, so it shares
+            # the prefix as well and is excluded here too.
+            kernel = next((name for name in assets
+                           if name.startswith(prefix) and name.endswith(".apk")
+                           and not name[len(prefix):].startswith("modules-")
+                           and not (driver and name.startswith(driver))), None)
+            if kernel is None:
                 raise RuntimeError(f"Kernel release {tag} has no {arch}/{target} package")
-            digest = assets[name].get("digest", "")
-            if not digest.startswith("sha256:"):
-                raise RuntimeError(f"Kernel release {tag} publishes no checksum for {name}")
-            entries[target] = {"name": name, "sha256": digest.removeprefix("sha256:")}
+            modules = prefix + "modules-" + kernel[len(prefix):]
+            if modules not in assets:
+                raise RuntimeError(f"Kernel release {tag} has no {arch}/{target} modules package")
+            entries[target] = {"name": kernel, "sha256": _digest(assets, tag, kernel),
+                               "modules": {"name": modules,
+                                           "sha256": _digest(assets, tag, modules)}}
+            # A driver is versioned by what it drives, not by the kernel, so its
+            # name cannot be built from the kernel's and it is found by prefix
+            # instead, under the "nvidia" key that names the driver itself. The
+            # release may carry the flavour without it, when the out-of-tree
+            # build is the part that failed, so a missing driver only leaves the
+            # entry out rather than refusing the release.
+            if driver:
+                package = next((name for name in assets
+                                if name.startswith(driver) and name.endswith(".apk")), None)
+                if package is not None:
+                    entries[target]["nvidia"] = {"name": package,
+                                                 "sha256": _digest(assets, tag, package)}
         packages[arch] = entries
     return {"tag": tag,
             "base": f"https://github.com/{REPOSITORY}/releases/download/{tag}",
             "key": CONFIG["key"],
             "packages": packages}
+
+
+def _digest(assets, tag, name):
+    digest = assets[name].get("digest", "")
+    if not digest.startswith("sha256:"):
+        raise RuntimeError(f"Kernel release {tag} publishes no checksum for {name}")
+    return digest.removeprefix("sha256:")
 
 
 def resolve(tag=None):
@@ -92,7 +128,8 @@ def kernel_fingerprint():
     The release moves on its own, so hashing the resolved index would make an
     existing workdir look stale the moment the kernel repository publishes.
     """
-    return {"repository": REPOSITORY, "key": CONFIG["key"], "targets": CONFIG["targets"]}
+    return {"repository": REPOSITORY, "key": CONFIG["key"], "targets": CONFIG["targets"],
+            "driver": CONFIG.get("driver", {})}
 
 
 def live_flavor(arch):
@@ -170,20 +207,26 @@ def stage_kernels(builder, arch, directory, targets=None):
     for target, item in index["packages"][arch].items():
         if targets is not None and target not in targets:
             continue
-        name = item["name"]
-        source = builder.cache / "downloads" / "kernels" / index["tag"] / name
-        download_pinned(f"{index['base']}/{name}", item["sha256"], "sha256", source)
-        with tempfile.TemporaryDirectory(dir=directory) as temporary:
-            converted = Path(temporary) / name
-            deflate_package(source, converted)
-            converted.replace(directory / name)
-        # The ownership rewrite invalidates the release signature, and the
-        # release key is not one this build can sign with. adbsign keeps the
-        # deflate framing of its input and always exits zero, so the following
-        # verification is what decides.
-        builder.chroot("apk", "adbsign", "--allow-untrusted", "--reset-signatures",
-                       "--sign-key", SIGNING_PRIVATE, f"{relative}/{name}")
-        packages.append(f"{relative}/{name}")
+        # The kernel depends on its own modules by exact version, so both have
+        # to land in the same repository or the install is unresolvable, and a
+        # driver staged anywhere else could never be pulled in with the kernel
+        # it was built for, so the three travel together.
+        driver = item.get("nvidia")
+        for asset in [item, item["modules"]] + ([driver] if driver else []):
+            name = asset["name"]
+            source = builder.cache / "downloads" / "kernels" / index["tag"] / name
+            download_pinned(f"{index['base']}/{name}", asset["sha256"], "sha256", source)
+            with tempfile.TemporaryDirectory(dir=directory) as temporary:
+                converted = Path(temporary) / name
+                deflate_package(source, converted)
+                converted.replace(directory / name)
+            # The ownership rewrite invalidates the release signature, and the
+            # release key is not one this build can sign with. adbsign keeps the
+            # deflate framing of its input and always exits zero, so the following
+            # verification is what decides.
+            builder.chroot("apk", "adbsign", "--allow-untrusted", "--reset-signatures",
+                           "--sign-key", SIGNING_PRIVATE, f"{relative}/{name}")
+            packages.append(f"{relative}/{name}")
     builder.chroot("apk", "verify", *packages)
     builder.chroot("apk", "mkndx", "--sign-key", SIGNING_PRIVATE,
                    "--output", relative + "/Packages.adb", *packages)

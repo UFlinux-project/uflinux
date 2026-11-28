@@ -67,7 +67,8 @@ x86_64 legacy BIOS and `native` for PowerPC firmware.
 The live ISO and fresh installation use the matching UFlinux project kernel
 on x86_64 and aarch64. The generic riscv64 and ppc64le ISOs and installers use
 Alpine's `linux-lts`. The SpacemiT K1 device image uses the Orange Pi RV2
-kernel. Each ISO includes its kernel package for offline installations.
+kernel. Each ISO includes its kernel package, with the modules package the
+kernel depends on, for offline installations.
 
 While installing from media, the installer temporarily selects its package
 repositories and restores the live repository file on success or failure. The

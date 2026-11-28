@@ -35,8 +35,8 @@ import urllib.request
 
 from builder import (APPS_BUNDLED_KEY, ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_APORTS,
                      CLANG_APORT_PROFILES, LOCK, MUSL_BOLT_ARCHES, PACKAGE_NAMES, archive_tree,
-                     package_output, package_revision, package_version, repository_url, sha,
-                     unsigned_digest)
+                     origins_for, package_output, package_revision, package_version,
+                     repository_url, sha, unsigned_digest)
 import sbom
 
 # Origins whose published packages can stand in for a compile: every origin,
@@ -48,7 +48,7 @@ import sbom
 # already published release.
 REUSABLE_ORIGINS = ("musl", "connman", "gpu-screen-recorder", "uflinux-regreet",
                     "uflinux-settings", "uflinux-rds", "xdg-desktop-portal-gtk4",
-                    "simp1e-cursors", "uflinux")
+                    "simp1e-cursors", "uflinux", "uflinux-nvidia")
 APK_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+~-]*\.apk")
 RELEASES_LIMIT = 1024 * 1024
 
@@ -111,6 +111,9 @@ def plan(repository, arch, version, origins=REUSABLE_ORIGINS):
     for origin in origins:
         if origin not in PACKAGE_NAMES:
             raise ValueError("Unknown origin " + origin)
+        if origin not in origins_for(arch):
+            # An arch-limited origin is never published for this architecture.
+            continue
         expected = expected_files(origin, version)
         missing = expected - available
         if missing:

@@ -123,13 +123,17 @@ class MatrixTests(unittest.TestCase):
             for job in result['packages']['include']:
                 self.assertEqual(job['cargo_jobs'],expected[job['arch']])
 
-    def test_each_architecture_has_nine_independent_jobs(self):
-        for event,ref,full,count in [('pull_request','refs/heads/main',False,9),
-                                     ('workflow_dispatch','refs/heads/main',True,36)]:
+    def test_each_architecture_has_the_origins_that_exist_on_it(self):
+        # Every architecture compiles the nine portable origins; x86_64 alone also
+        # compiles the NVIDIA driver, whose kernel modules are x86_64-only.
+        portable={'musl','connman','gpu-screen-recorder','simp1e-cursors','uflinux-regreet','uflinux-rds','uflinux-settings','uflinux','xdg-desktop-portal-gtk4'}
+        for event,ref,full,count in [('pull_request','refs/heads/main',False,10),
+                                     ('workflow_dispatch','refs/heads/main',True,37)]:
             result=ci.configuration(event,ref,full)
             jobs=result['packages']['include']
             self.assertEqual(len(jobs),count)
             for architecture in result['matrix']['include']:
                 selected=[job for job in jobs if job['arch']==architecture['arch']]
-                self.assertEqual({job['package'] for job in selected},{'musl','connman','gpu-screen-recorder','simp1e-cursors','uflinux-regreet','uflinux-rds','uflinux-settings','uflinux','xdg-desktop-portal-gtk4'})
+                expected=set(portable)|({'uflinux-nvidia'} if architecture['arch']=='x86_64' else set())
+                self.assertEqual({job['package'] for job in selected},expected)
                 self.assertTrue(all(job['runner']==architecture['runner'] for job in selected))

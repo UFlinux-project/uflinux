@@ -38,6 +38,18 @@ that decision, and retries a transient 5xx from any index before reporting it.
 Kernel packages are fetched from the [kernel releases](https://github.com/UFlinux-project/kernel/releases)
 and are not pinned by tag either: a build resolves the newest release and checks
 each asset against the SHA-256 digest GitHub publishes with it.
+Each flavour publishes two packages, `linux-uflinux-<target>` and
+`linux-uflinux-<target>-modules`, and the kernel depends on its own modules by
+exact version, so a build stages both: a repository holding only the kernel
+cannot satisfy that dependency. The `nvidia` flavour publishes a third package
+carrying the open kernel modules, versioned by the driver rather than the kernel,
+so its asset name is matched by prefix and its absence is tolerated: a failed
+module build costs only that package, and `uflinux-nvidia` then simply fails to
+resolve until the kernel repository publishes it. That third package also carries
+the gpu-unlock module, the firmware it requests and the `gpu-unlock` mkinitfs
+feature, since all three are carved out of the driver and are pointless without
+it; they live under `/lib/firmware/gpu-unlock` and `/etc/mkinitfs/features.d`, so
+they do not overlap the firmware in `uflinux-nvidia-firmware`.
 `config/kernels.json` names the repository, the kernel signing key hash, and
 the package target required per architecture, and `scripts/check.py` validates it
 offline. `python3 scripts/kernel-release.py` prints what would be selected, and
@@ -65,9 +77,11 @@ restores a cache directory cannot read those files otherwise.
 
 GitHub compiles nine independent origins per architecture: `connman`,
 `gpu-screen-recorder`, `musl`, `simp1e-cursors`, `uflinux`, `uflinux-rds`,
-`uflinux-regreet`, `uflinux-settings` and `xdg-desktop-portal-gtk4`. PR/main builds schedule
-nine compile jobs (x86_64 only). A release tag or a full-matrix manual run schedules one job
-per architecture and origin, with at most eight compile jobs running together.
+`uflinux-regreet`, `uflinux-settings` and `xdg-desktop-portal-gtk4`, plus
+`uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
+architecture alone. PR/main builds schedule ten compile jobs (x86_64 only).
+A release tag or a full-matrix manual run schedules one job per architecture and
+origin, with at most eight compile jobs running together.
 Each origin has its own VM, development signing key, timeout and cache. Heavy Rust
 builds and their native clean-rebuild comparisons run independently. Signing and
 ISO assembly wait for a complete validated set of APKs. An origin whose published
@@ -83,7 +97,8 @@ sudo --preserve-env=APK_REPOSITORY_URL python3 scripts/reproducibility.py \
   --arch x86_64 --version 0.1.0 --package uflinux-settings
 ```
 
-Repeat independently for the other eight origins. `--package` automatically uses
+Repeat independently for the other origins, nine on x86_64 and eight elsewhere.
+`--package` automatically uses
 `.state/ORIGIN` and `.cache/build/ORIGIN`, writing below
 `out/package-shards/ARCH/ORIGIN`. Explicit work/cache directory overrides must
 remain distinct for concurrent builds. Shards support only `packages`/`bootstrap`
@@ -162,11 +177,15 @@ compiling, and skips the compiler cache, the musl profiling tools, the compile a
 the clean-rebuild steps when the fetch produced a complete shard. Every job still
 uploads a shard, so image assembly is unaffected.
 
-Thirty-four custom APKs are built: patched ConnMan (runtime/OpenRC/dev/docs/debug, seven),
+Forty-seven custom APKs are built on the non-x86_64 architectures, and fifty-two
+on x86_64: patched ConnMan (runtime/OpenRC/dev/docs/debug, seven),
 ReGreet (one), the GTK4 portal backend (one), the simp1e cursor theme (two: the
 Simp1e scheme and the Adwaita-dark variant), patched gpu-screen-recorder (runtime/dev/docs/debug, four), the Settings
 origin (nine: GUI, desktop shell, screencapture tool, installer UI, daemon/CLI, system
-helper, OpenRC, documentation and debug symbols) and the distribution packages (ten).
+helper, OpenRC, documentation and debug symbols) and the distribution packages (eleven).
+The x86_64 extra is the NVIDIA driver origin (five: meta, libraries, utilities,
+firmware and OpenCL), which is published but not on the ISO, so it reaches an
+installed system through the Settings app rather than the image.
 ConnMan's pinned
 upstream source and Alpine compatibility patches are retained with build inputs.
 

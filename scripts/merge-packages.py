@@ -6,18 +6,19 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from builder import ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, LOCK, MUSL_BOLT_ARCHES, PACKAGE_NAMES, link_or_copy, package_revision, package_version, sha, unsigned_digest
+from builder import ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, LOCK, MUSL_BOLT_ARCHES, PACKAGE_NAMES, link_or_copy, origins_for, package_revision, package_version, sha, unsigned_digest
 from sbom import apk_metadata
 
 
 def collect(out, arch, version):
     out = Path(out).resolve()
     shards = out / 'package-shards' / arch
-    if {p.name for p in shards.iterdir()} != set(PACKAGE_NAMES):
+    # An arch-limited origin (see builder.PACKAGE_ARCHES) has no shard at all here.
+    if {p.name for p in shards.iterdir()} != set(origins_for(arch)):
         raise ValueError('All package shards are required')
     keys, packages, records, baseline, reused = {}, {}, {}, {}, []
     identity = None
-    for origin, expected_names in PACKAGE_NAMES.items():
+    for origin, expected_names in ((name, PACKAGE_NAMES[name]) for name in origins_for(arch)):
         shard = shards / origin
         source = shard / 'packages' / arch
         record = json.loads((shard / 'metadata' / arch / 'compile.json').read_text())
@@ -90,7 +91,7 @@ def collect(out, arch, version):
         # TemporaryDirectory tolerates the renamed directory during cleanup.
     metadata = out / 'metadata' / arch
     metadata.mkdir(parents=True, exist_ok=True)
-    for origin in PACKAGE_NAMES:
+    for origin in origins_for(arch):
         shard = shards / origin
         shutil.copytree(shard / 'metadata' / arch, metadata / 'package-shards' / origin, dirs_exist_ok=True)
         target = out / 'inputs' / arch / origin
@@ -98,7 +99,7 @@ def collect(out, arch, version):
             shutil.rmtree(target)
         shutil.copytree(shard / 'inputs' / arch, target)
     merged = dict(next(iter(records.values())))
-    merged.update(package=None, package_shards=list(PACKAGE_NAMES), reused=reused, files={
+    merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, files={
         'packages/' + arch + '/' + name: {'sha256': sha(package), 'bytes': package.stat().st_size}
         for name, package in packages.items()})
     (metadata / 'compile.json').write_text(json.dumps(merged, indent=2) + '\n')
@@ -106,8 +107,8 @@ def collect(out, arch, version):
         (metadata / 'reproducibility.json').write_text(json.dumps({
             'arch': arch, 'version': version, 'fresh_compiler_target': True,
             'signature_streams_excluded': True, 'baseline': baseline, 'rebuilt': baseline,
-            'matched': True, 'package_shards': list(PACKAGE_NAMES), 'reused': reused}, indent=2) + '\n')
-    compiled = len(PACKAGE_NAMES) - len(reused)
+            'matched': True, 'package_shards': list(origins_for(arch)), 'reused': reused}, indent=2) + '\n')
+    compiled = len(origins_for(arch)) - len(reused)
     print(f'Collected {len(packages)} APKs from {compiled} independent {arch} jobs'
           + (f' and {len(reused)} reused origins' if reused else ''))
 

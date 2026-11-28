@@ -4,7 +4,7 @@ import argparse
 import json
 from pathlib import Path
 
-from builder import ARCHES, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, MUSL_BOLT_ARCHES, PACKAGE_NAMES, check_asset_size, link_or_copy, sha
+from builder import ARCHES, CARGO_ORIGINS, CLANG_APORT_PROFILES, CLANG_APORTS, MUSL_BOLT_ARCHES, check_asset_size, link_or_copy, origins_for, sha
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--arch", choices=ARCHES, required=True)
@@ -17,7 +17,7 @@ if (directory / "build-apks.tar.gz").exists():
     expected = {"build-apks.tar.gz", "image-apks.tar.gz", "cargo-sources.tar.gz", "sources.tar.gz", CLANG_APORT_PROFILES}
 else:
     expected = {"image-apks.tar.gz"}
-    for origin in PACKAGE_NAMES:
+    for origin in origins_for(args.arch):
         expected.update({origin + "/build-apks.tar.gz", origin + "/sources.tar.gz"})
         if origin in CARGO_ORIGINS:
             expected.add(origin + "/cargo-sources.tar.gz")
@@ -25,7 +25,7 @@ else:
             expected.add(origin + "/" + CLANG_APORT_PROFILES)
     # Non-Rust jobs may retain an existing Cargo cache during local builds.
     expected.update(str(p.relative_to(directory)) for p in inputs
-                    if p.name == "cargo-sources.tar.gz" and p.parent.name in PACKAGE_NAMES)
+                    if p.name == "cargo-sources.tar.gz" and p.parent.name in origins_for(args.arch))
 if args.arch in MUSL_BOLT_ARCHES:
     expected.add("musl-bolt-profiles.tar.gz" if (directory / "build-apks.tar.gz").exists()
                  else "musl/musl-bolt-profiles.tar.gz")

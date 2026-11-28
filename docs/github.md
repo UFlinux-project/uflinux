@@ -44,8 +44,10 @@ Only push events for valid version tags can publish. Manual runs never become
 release builds by supplying a private key. Protect the default branch and release
 tags according to the maintainer access you intend to grant.
 
-Compilation uses nine independent package-origin jobs per architecture, with
-separate caches and development keys and a maximum of eight concurrent jobs. Each job
+Compilation uses one independent job per package-origin published for the
+architecture, so nine per architecture plus a tenth for `uflinux-nvidia` on
+x86_64, with separate caches and development keys and a maximum of eight
+concurrent jobs. Each job
 first tries to reuse the origin's published packages, and only compiles when the
 repository has nothing matching to offer, so an unchanged origin costs a download
 instead of a build (see
@@ -88,7 +90,9 @@ one, and checks every asset against the SHA-256 digest GitHub publishes with it.
 `config/kernels.json` holds what that release has to provide — the repository,
 the kernel signing key hash, and the required package target per architecture — so a
 newest release that stops carrying one of them fails the build instead of silently
-dropping a board. `scripts/kernel-release.py` prints the release that would be used;
+dropping a board. Each target is published as two packages, the kernel and its
+modules, and a release missing either half is refused for the same reason.
+`scripts/kernel-release.py` prints the release that would be used;
 the workflow resolves it once and hands the tag to every later job through
 `UFLINUX_KERNEL_TAG`, so a kernel published mid-run cannot give the ISO and the
 repository different packages. Set that variable to build against one release
@@ -100,7 +104,10 @@ package — which aborts an installation whose `/boot` is the vfat ESP. The buil
 therefore rewrites that one owner name to `root` in the package descriptor and
 re-signs the package with the build key, since the rewrite drops the release
 signature and the release key is not one the build holds. The signed contents are
-otherwise preserved. The current kernel generation is indexed in
+otherwise preserved. Each flavour is published as a kernel package and a modules
+package that the kernel pins by exact version, and both are staged, so the
+conversion, ownership rewrite and re-signing are applied to each of them.
+The current kernel generation is indexed in
 `<arch>/Packages.adb` beside the existing distro index.
 New installations configure both indexes and include the kernel public key.
 Existing installations can add the full URL to their architecture's

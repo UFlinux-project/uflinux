@@ -10,11 +10,13 @@ import tarfile
 import tempfile
 
 from builder import (ARCHES, Builder, ISO_EXCLUDED_PACKAGES, LOCK, PROJECT, SIGNING_KEY, sha,
-                     unsigned_digest, PACKAGE_NAMES)
+                     unsigned_digest, PACKAGE_NAMES, allowed_packages)
 from sbom import apk_metadata
 from kernel_packages import KEY, KEY_FILE, kernels, stage_kernels
 
 ALLOWED = set().union(*PACKAGE_NAMES.values())
+# ALLOWED is the union over every architecture; a single architecture only has to
+# publish the subset of origins that exists on it (see builder.PACKAGE_ARCHES).
 if not ISO_EXCLUDED_PACKAGES <= ALLOWED:
     raise ValueError("Excluded packages must be custom packages: " + ", ".join(sorted(ISO_EXCLUDED_PACKAGES - ALLOWED)))
 
@@ -108,7 +110,7 @@ def main():
                     names.add(info["pkgname"])
                     if required_in_iso(info["pkgname"]) and included.get((info["pkgname"], info["pkgver"])) != sha(package):
                         raise ValueError("The ISO does not contain the current custom package: " + package.name)
-                if names != ALLOWED:
+                if names != allowed_packages(arch):
                     raise ValueError("Incomplete or unexpected custom package set for " + arch)
                 for mode in boot_modes(arch):
                     result = json.loads((out / "vm" / arch / mode / "verified.json").read_text())

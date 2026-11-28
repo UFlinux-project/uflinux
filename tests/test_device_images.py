@@ -168,8 +168,12 @@ class DeviceRootfsTests(unittest.TestCase):
         packages = device_packages(DEVICES["vm"], "x86_64")
         for required in ("uflinux-desktop-meta", "uflinux-device", "alpine-base", "zstd",
                          "e2fsprogs-extra", "cloud-utils-growpart", "linux-uflinux-virt-x86_64=7.3.6-r14",
+                         "linux-uflinux-virt-x86_64-modules=7.3.6-r14",
                          "musl-locales", "labwc-lang", "firefox", "vulkan-loader"):
             self.assertIn(required, packages)
+        # The kernel package depends on its modules package by exact version, so
+        # an image that installed only the kernel would be unresolvable.
+        self.assertEqual(packages.count("linux-uflinux-virt-x86_64-modules=7.3.6-r14"), 1)
         # The minirootfs already carries Alpine's musl, so only an exact version
         # makes apk replace it with the UFLinux build.
         musl = builder.LOCK["musl"]["version"] + "-r" + builder.LOCK["musl"]["revision"]
@@ -194,6 +198,7 @@ class DeviceRootfsTests(unittest.TestCase):
         self.assertNotIn("dtbloader", qcom_packages)
         self.assertNotIn("linux-postmarketos-qcom-sc7280", qcom_packages)
         self.assertIn("linux-uflinux-dragon-q6a=7.0.11-r14", qcom_packages)
+        self.assertIn("linux-uflinux-dragon-q6a-modules=7.0.11-r14", qcom_packages)
         self.assertNotIn("linux-lts", qcom_packages)
         self.assertNotIn("efibootmgr", device_packages(DEVICES["spacemit-k1"], "riscv64"))
 

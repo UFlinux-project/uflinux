@@ -312,10 +312,15 @@ Modules were already compressed, but with gzip; the kernel's own
 support, so `modprobe` reads `.ko.zst` with no new dependency, and mkinitfs
 `*.ko*` globs match the new suffix unchanged. Measured on the shipped x86_64
 module set (top 120 modules by size, gzip vs zstd level 19): **44 MiB → 34 MiB,
-−22.8 %**, which projects to roughly 20 MiB off both the kernel APK's module
+−22.8 %**, which projects to roughly 20 MiB off both the kernel's module
 tree and the signed modloop, and the same delta off the RAM the modloop holds
 while mounted. Decompression at `request_module` time is several times faster
 than gzip, so demand-loading gets quicker too.
+
+The module tree now ships in its own `linux-uflinux-<target>-modules` package,
+which the kernel package requires by exact version, so the figure above applies
+to that package rather than to the kernel one. Both halves are staged into the
+kernel index; see [GitHub releases and the APK repository](github.md).
 
 x86 targets additionally flip `KERNEL_ZSTD`: the bzImage embeds its own zstd
 decompressor, so this is independent of the bootloader (GRUB 2.14 also supports

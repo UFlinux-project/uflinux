@@ -172,7 +172,11 @@ def device_packages(device, arch):
     item = kernels()["packages"][arch][target]
     kernel = "linux-uflinux-" + target
     version = item["name"].removeprefix(kernel + "-").removesuffix(".apk")
-    packages = ["uflinux-desktop-meta", "uflinux-device", f"{kernel}={version}"] + list(device["packages"])
+    # The modules are a separate package that the kernel pins by version; asking
+    # for it too keeps the requirement in the image manifest rather than only in
+    # the solver.
+    packages = ["uflinux-desktop-meta", "uflinux-device", f"{kernel}={version}",
+                f"{kernel}-modules={version}"] + list(device["packages"])
     # The same desktop the live ISO installs, minus the live-only pieces.
     packages += ["musl-locales", "musl-locales-lang", "glib-lang", "gtk4.0-lang",
                  "labwc-lang", "vulkan-loader", "xfsprogs"]
@@ -194,6 +198,13 @@ def device_packages(device, arch):
         packages.append("f2fs-tools")
     if arch in ("x86_64", "aarch64") and "efibootmgr" not in packages:
         packages.append("efibootmgr")
+    # The NVIDIA driver is published for every PC but ships on no ISO, so a device
+    # image has to install it from the repository. Only the physical x86_64 machines
+    # get it: the open kernel modules exist for x86_64 alone (the "nvidia" kernel
+    # flavour is the one that carries them), and the VM image keeps its
+    # virtio-gpu/ATI framebuffer rather than a driver it can never use.
+    if target in ("x86_64", "nvidia"):
+        packages += sorted(PACKAGE_NAMES["uflinux-nvidia"])
     return sorted(set(packages))
 
 
@@ -487,8 +498,30 @@ PACKAGE_NAMES = {
                 "uflinux-live", "uflinux-live-openrc", "uflinux-release", "uflinux-bootsplash-openrc",
                 "uflinux-initramfs", "uflinux-device", "uflinux-zram"},
     "simp1e-cursors": {"simp1e-cursors", "simp1e-cursors-adw-dark"},
+    # Userspace for the open kernel modules the kernel repository publishes. The
+    # vendor ships pre-stripped binaries, so there are no -dbg/-doc splits here.
+    "uflinux-nvidia": {"uflinux-nvidia", "uflinux-nvidia-libs", "uflinux-nvidia-utils",
+                       "uflinux-nvidia-firmware", "uflinux-nvidia-opencl"},
 }
 CARGO_ORIGINS = {"uflinux-regreet", "uflinux-settings", "uflinux-rds", "xdg-desktop-portal-gtk4"}
+# Origins that exist on some architectures only. The NVIDIA driver is published for
+# x86_64 alone because the open kernel modules the kernel repository builds for the
+# "nvidia" flavour are x86_64-only, so no other architecture may compile, merge,
+# publish or reuse it. Every origin not listed here is built for every architecture.
+PACKAGE_ARCHES = {"uflinux-nvidia": {"x86_64"}}
+
+
+def origins_for(arch):
+    """Package origins that must be compiled for one architecture."""
+    return tuple(name for name in PACKAGE_NAMES if arch in PACKAGE_ARCHES.get(name, ARCHES))
+
+
+def allowed_packages(arch):
+    """Every package name published for one architecture."""
+    names = set()
+    for origin in origins_for(arch):
+        names.update(PACKAGE_NAMES[origin])
+    return names
 
 
 def package_version(origin, distribution_version):
@@ -496,6 +529,11 @@ def package_version(origin, distribution_version):
         return distribution_version
     if origin == "uflinux-settings":
         return LOCK["settings"]["version"]
+    if origin == "uflinux-nvidia":
+        # The version is the vendor's driver version, which the recipe keeps in
+        # _driverver because it uses it in the download URL as well as in pkgver.
+        recipe = (PROJECT / "aports" / origin / "APKBUILD").read_text()
+        return re.search(r"^_driverver=([0-9.]+)$", recipe, re.M)[1]
     return LOCK[origin]["version"]
 
 
@@ -526,7 +564,11 @@ def stage_musl_aport(archive, destination):
 # Custom packages that are published to the signed repository but are not part of
 # the live ISO, so they cannot appear in the ISO's SPDX inventory. A device disk
 # image installs them from the published repository instead (device_packages).
-ISO_EXCLUDED_PACKAGES = {"uflinux-device"}
+# The NVIDIA driver is in this set because it is an opt-in install that only
+# matters on machines with an NVIDIA GPU, and the ISO boots those machines with
+# the in-kernel nouveau driver instead; shipping the vendor blob on the ISO would
+# put it on every image to serve a minority of them.
+ISO_EXCLUDED_PACKAGES = {"uflinux-device"} | PACKAGE_NAMES["uflinux-nvidia"]
 
 
 def omit_modloop_firmware(update_kernel):
@@ -1034,7 +1076,8 @@ class Builder:
         self.signing_key(owner=1000)
         source = self.root / "project/aports"
         # Only stage the Alpine port for builds that include musl.
-        selected = (self.args.package,) if getattr(self.args, "package", None) else tuple(PACKAGE_NAMES)
+        selected = ((self.args.package,) if getattr(self.args, "package", None)
+                    else origins_for(self.args.arch))
         if "musl" in selected:
             archive = download(LOCK["sources"]["aports"], self.cache / "downloads")
             stage_musl_aport(archive, source / "musl")
@@ -1424,11 +1467,13 @@ class Builder:
             self.chroot("xorriso", "-osirrox", "on", "-indev",
                         f"/image-out/uflinux-{self.args.version}-{arch}.iso",
                         "-extract", f"/apks/kernels/{arch}", "/iso-kernel")
-            expected = kernels()["packages"][arch][LIVE_TARGET[arch]]["name"]
-            for name in ("Packages.adb", expected):
+            entry = kernels()["packages"][arch][LIVE_TARGET[arch]]
+            expected = [entry["name"], entry["modules"]["name"]]
+            for name in ("Packages.adb", *expected):
                 if sha(media / name) != sha(directory / name):
                     raise RuntimeError(f"The ISO's offline kernel repository differs: {name}")
-            self.chroot("apk", "verify", "/iso-kernel/Packages.adb", "/iso-kernel/" + expected)
+            self.chroot("apk", "verify", "/iso-kernel/Packages.adb",
+                        *["/iso-kernel/" + name for name in expected])
         self.verify_musl_media(extracted, repo)
         from sbom import generate
         generate(extracted, self.out / "metadata" / self.args.arch / f"uflinux-{self.args.version}-{self.args.arch}.spdx.json", self.args.version, self.args.arch, self.epoch)

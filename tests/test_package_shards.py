@@ -27,10 +27,11 @@ spec.loader.exec_module(reuse)
 
 
 class FixtureMixin:
-    def fixture(self, out):
-        for origin, names in builder.PACKAGE_NAMES.items():
-            root = out / 'package-shards/x86_64' / origin
-            packages = root / 'packages/x86_64'
+    def fixture(self, out, arch='x86_64'):
+        for origin in builder.origins_for(arch):
+            names = builder.PACKAGE_NAMES[origin]
+            root = out / 'package-shards' / arch / origin
+            packages = root / ('packages/' + arch)
             packages.mkdir(parents=True)
             upstream = builder.package_version(origin, '0.1.0')
             revision = builder.package_revision(origin)
@@ -38,18 +39,18 @@ class FixtureMixin:
             records, payloads = {}, {}
             for name in names:
                 path = packages / (name + '-' + version + '.apk')
-                info = f'pkgname = {name}\npkgver = {version}\norigin = {origin}\narch = x86_64\n'.encode()
+                info = f'pkgname = {name}\npkgver = {version}\norigin = {origin}\narch = {arch}\n'.encode()
                 path.write_bytes(stream('.SIGN.' + builder.SIGN_STREAM + '.' + builder.SIGNING_KEY + '.pub', b'sig') + stream('.PKGINFO', info) + stream('usr/share/example', b'data'))
                 records[str(path.relative_to(root))] = {'sha256': builder.sha(path)}
                 payloads[path.name] = builder.unsigned_digest(path)
             (packages / builder.BUILD_KEY).write_text('test key for ' + origin)
-            metadata = root / 'metadata/x86_64'
+            metadata = root / ('metadata/' + arch)
             metadata.mkdir(parents=True)
-            record = {'arch': 'x86_64', 'version': '0.1.0', 'package': origin, 'sources': builder.LOCK,
+            record = {'arch': arch, 'version': '0.1.0', 'package': origin, 'sources': builder.LOCK,
                       'source_commit': 'same-commit', 'source_date_epoch': 123, 'repository_url': 'https://example.org/apk', 'files': records}
             (metadata / 'compile.json').write_text(json.dumps(record))
             (metadata / 'reproducibility.json').write_text(json.dumps({'fresh_compiler_target': True, 'matched': True, 'baseline': payloads, 'rebuilt': payloads}))
-            inputs = root / 'inputs/x86_64'
+            inputs = root / ('inputs/' + arch)
             inputs.mkdir(parents=True)
             archives = ['build-apks.tar.gz', 'sources.tar.gz', 'cargo-sources.tar.gz']
             if origin == 'musl':
@@ -113,6 +114,25 @@ class ShardTests(FixtureMixin, unittest.TestCase):
             self.assertEqual(builder.package_output(temporary, 'x86_64'), Path(temporary))
             self.assertNotEqual(builder.package_output(temporary, 'x86_64', 'connman'),
                                 builder.package_output(temporary, 'x86_64', 'uflinux-settings'))
+
+    def test_an_arch_limited_origin_is_only_required_where_it_is_published(self):
+        # The NVIDIA driver exists on x86_64 alone, so an aarch64 merge must neither
+        # demand its shard nor accept its packages, and the x86_64 merge must still
+        # demand it.
+        self.assertIn('uflinux-nvidia', builder.origins_for('x86_64'))
+        self.assertNotIn('uflinux-nvidia', builder.origins_for('aarch64'))
+        with tempfile.TemporaryDirectory() as temporary:
+            out = Path(temporary)
+            self.fixture(out, 'aarch64')
+            self.assertFalse((out / 'package-shards/aarch64/uflinux-nvidia').exists())
+            merge.collect(out, 'aarch64', '0.1.0')
+            merged = json.loads((out / 'metadata/aarch64/compile.json').read_text())
+            self.assertEqual(merged['package_shards'], list(builder.origins_for('aarch64')))
+            self.assertNotIn('uflinux-nvidia.apk',
+                             {name.rsplit('/', 1)[1] for name in merged['files']})
+            (out / 'package-shards/aarch64/uflinux-nvidia').mkdir(parents=True)
+            with self.assertRaises(ValueError):
+                merge.collect(out, 'aarch64', '0.1.0')
 
 
 class FakeResponse:
@@ -310,8 +330,8 @@ class InputArchiveTests(unittest.TestCase):
             command=[sys.executable,str(builder.PROJECT/'scripts/release-inputs.py'),'--arch','x86_64','--version','0.1.0']
             subprocess.run(command,cwd=root,check=True,capture_output=True)
             entries=(root/'out/SHA256SUMS-x86_64-inputs').read_text().splitlines()
-            self.assertEqual(len(entries),26)
-            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),26)
+            self.assertEqual(len(entries),28)
+            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),28)
             (directory/'uflinux-settings/cargo-sources.tar.gz').unlink()
             rejected=subprocess.run(command,cwd=root,capture_output=True)
             self.assertNotEqual(rejected.returncode,0)

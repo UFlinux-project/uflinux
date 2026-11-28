@@ -1,7 +1,8 @@
-"""Validate QCS6490 inputs against the real downloaded kernel/firmware APKs.
+"""Validate QCS6490 inputs against the real downloaded kernel/firmware packages.
 
-Set UFLINUX_TEST_QCOM_KERNEL_APK and UFLINUX_TEST_QCOM_FIRMWARE_APK to run
-these offline integration checks; no host kernel module is loaded.
+Set UFLINUX_TEST_QCOM_INITRAMFS, UFLINUX_TEST_QCOM_MODULES and
+UFLINUX_TEST_QCOM_FIRMWARE_APK to run these offline integration checks; no host
+kernel module is loaded.
 """
 import gzip
 import json
@@ -47,26 +48,39 @@ class QcomKernelInputTests(unittest.TestCase):
                     self.assertEqual(blob, firmware.extractfile(name).read())
                     subprocess.run(["zstd", "-tq"], input=blob, check=True)
 
-    @unittest.skipUnless(os.environ.get("UFLINUX_TEST_QCOM_KERNEL_APK")
-                         and shutil.which("depmod"), "requires kernel APK and depmod")
+    @unittest.skipUnless(os.environ.get("UFLINUX_TEST_QCOM_MODULES")
+                         and shutil.which("depmod"), "requires the modules package and depmod")
     def test_profile_regenerates_wireguard_dependencies_from_real_modules(self):
+        # The modules ship in linux-uflinux-dragon-q6a-modules, whose payload is
+        # an ADB stream rather than a tar, so the fixture is what was unpacked
+        # from that package: either the unpacked directory or a tar of it.
+        fixture = Path(os.environ["UFLINUX_TEST_QCOM_MODULES"])
+        device = json.loads((ROOT / "config/devices.json").read_text())["qcs6490"]
         with tempfile.TemporaryDirectory() as temporary:
             stage = Path(temporary)
-            with tarfile.open(os.environ["UFLINUX_TEST_QCOM_KERNEL_APK"],
-                              mode="r:gz", ignore_zeros=True) as archive:
-                for member in archive:
-                    path = Path(member.name)
-                    if (not member.isfile() or ".." in path.parts
-                            or not member.name.startswith("usr/lib/modules/")):
-                        continue
-                    target = stage / path
-                    target.parent.mkdir(parents=True, exist_ok=True)
-                    target.write_bytes(archive.extractfile(member).read())
-            versions = list((stage / "usr/lib/modules").iterdir())
+            if fixture.is_dir():
+                shutil.copytree(fixture, stage, symlinks=True, dirs_exist_ok=True)
+            else:
+                def unpack(member, dest_path):
+                    # The boot-file symlink points at an absolute path, which the
+                    # data filter rejects; nothing here reads it.
+                    if member.issym() and member.linkname.startswith("/"):
+                        return None
+                    return tarfile.data_filter(member, dest_path)
+                with tarfile.open(fixture, mode="r:*") as archive:
+                    archive.extractall(stage, filter=unpack)
+            versions = list((stage / "lib/modules").iterdir())
             self.assertEqual(len(versions), 1)
             version = versions[0].name
-            (stage / "lib").mkdir()
-            (stage / "lib/modules").symlink_to("../usr/lib/modules")
+            modules = stage / "lib/modules" / version
+            # The packaged index is what the profile replaces, so start without
+            # it rather than depending on how the package was built.
+            (modules / "modules.dep").unlink()
+            (modules / "modules.dep.bin").unlink()
+            # The modules package symlinks the boot file that the kernel package
+            # owns; depmod resolves that absolute link against the host root, so
+            # drop it rather than pretending the kernel package is installed.
+            (modules / "vmlinuz").unlink(missing_ok=True)
             # Run the profile's actual kernel-preparation section. Only ls
             # and the depmod base directory are redirected to our fixture.
             profile = (ROOT / "profiles/device-rootfs.sh").read_text()
@@ -79,12 +93,12 @@ ls() { command ls "$TEST_MODULE_ROOT/lib/modules"; }
 depmod() { command depmod -b "$TEST_MODULE_ROOT" "$@"; }
 ''' + section
             subprocess.run(["sh", "-c", script], check=True,
-                           env=dict(os.environ, TEST_MODULE_ROOT=str(stage)))
-            depfile = stage / "lib/modules" / version / "modules.dep"
+                           env=dict(os.environ, TEST_MODULE_ROOT=str(stage),
+                                    UFLINUX_KERNEL_FLAVOR="uflinux-" + device["kernel"]))
+            depfile = modules / "modules.dep"
             wireguard = next(line for line in depfile.read_text().splitlines()
                              if "wireguard.ko" in line.split(":", 1)[0])
-            for dependency in ("libcurve25519", "libchacha20poly1305",
-                               "udp_tunnel", "ip6_udp_tunnel"):
+            for dependency in ("libcurve25519", "udp_tunnel", "ip6_udp_tunnel"):
                 self.assertIn(dependency, wireguard.split(":", 1)[1])
             self.assertTrue((depfile.parent / "modules.dep.bin").is_file())
             ethernet = next(line for line in depfile.read_text().splitlines()

@@ -30,8 +30,9 @@ include the compression policy and patch checksum from `config/sources.lock.json
 The kernel build (`UFlinux-project/kernel`) compresses installed modules with
 Zstandard instead of gzip. Measured on the shipped x86_64 module set (top 120
 modules, zstd level 19 against the previous gzip): 44 MiB → 34 MiB, −22.8 %,
-which applies both to the kernel APK and to the RAM held by the mounted
-modloop, and zstd decompresses several times faster at `modprobe` time.
+which applies both to the modules APK that carries them and to the RAM held by
+the mounted modloop, and zstd decompresses several times faster at `modprobe`
+time.
 Alpine's `kmod` already supports zstd. x86 kernels additionally embed a zstd
 self-decompressor (`KERNEL_ZSTD`), so the bzImage is smaller and starts faster
 regardless of bootloader codec support. The build fails if either flip does

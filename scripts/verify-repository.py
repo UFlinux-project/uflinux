@@ -108,10 +108,22 @@ def main():
                 package = 'linux-uflinux-' + target
                 version = item['name'].removeprefix(package + '-').removesuffix('.apk')
                 # apk can fetch packages for another architecture without executing its scripts.
-                apk('--arch', arch, '--repository', index, 'fetch', '--output', '/tmp', package + '=' + version)
-                apk('verify', '/tmp/' + item['name'])
-                (root / 'tmp' / item['name']).unlink()
+                assets = [(item, f'{package}={version}'),
+                          (item['modules'], f'{package}-modules={version}')]
+                if 'nvidia' in item:
+                    # A driver is versioned by the driver rather than by the kernel,
+                    # so both halves of its specification come from its own name.
+                    driver = item['nvidia']['name'].removesuffix('.apk').rsplit('-', 2)
+                    assets.append((item['nvidia'], f'{driver[0]}={driver[1]}-{driver[2]}'))
+                for asset, spec in assets:
+                    apk('--arch', arch, '--repository', index, 'fetch', '--output', '/tmp', spec)
+                    apk('verify', '/tmp/' + asset['name'])
+                    (root / 'tmp' / asset['name']).unlink()
                 if arch == args.arch:
+                    # Installing the kernel drags in its modules package, which is
+                    # what proves the repository carries both halves. A driver is
+                    # not a dependency of the kernel, so fetching it above is what
+                    # proves the index holds it too.
                     apk('--repository', index, 'add', '--simulate', package + '=' + version)
 
         # The oldest retained generation exercises a real version upgrade after

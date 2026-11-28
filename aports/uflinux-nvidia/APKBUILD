@@ -1,0 +1,184 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+#
+# Userspace half of the NVIDIA open driver, taken from the vendor's
+# self-extracting installer. The kernel half is not built here: it comes from the
+# separate kernel repository as linux-uflinux-nvidia-nvidia-open, which the parent
+# package pins to exactly this driver version below, because the shared libraries
+# and the GPU kernel modules speak the same internal ABI and refuse to work
+# together when the two disagree.
+#
+# NOTE: milestone 1 only. The vendor binaries are installed exactly as NVIDIA
+# ships them, i.e. unmodified glibc ELFs. The ELF sanitisation pass (patchelf
+# interpreter and rpath rewrite, libnvcompat, gcompat shims) and the libglvnd/mesa
+# rebuild that makes the EGL and Vulkan vendor JSON files resolve against musl
+# libglvnd are milestone 2 and are not implemented yet, so this recipe currently
+# establishes the file layout, the module configuration and the firmware; the GL
+# path still needs that work before it is usable.
+pkgname=uflinux-nvidia
+# Newest driver series whose open kernel modules cover every supported GPU.
+_driverver=580.105.08
+pkgver=$_driverver
+pkgrel=0
+pkgdesc="NVIDIA open kernel module userspace driver"
+url="https://www.nvidia.com/Download/index.aspx"
+arch="x86_64"
+license="LicenseRef-NVIDIA"
+# The exact kernel pin is the version-coupling requirement. nvidia-firmware is the
+# name the vendor libraries ask for, and the firmware split below provides it.
+depends="linux-uflinux-nvidia-nvidia-open=$_driverver nvidia-firmware"
+# The vendor ships pre-linked, already stripped binaries: stripping them again
+# would only disturb the notes the loader reads, and a -dbg split of third-party
+# blobs has nothing to debug. Both would also add published packages that the
+# release gate has never seen.
+options="!check !strip !dbg"
+subpackages="uflinux-nvidia-libs:libs uflinux-nvidia-utils:utils uflinux-nvidia-firmware:firmware uflinux-nvidia-opencl:opencl"
+_runname="NVIDIA-Linux-x86_64-${_driverver}.run"
+source="https://us.download.nvidia.com/XFree86/Linux-x86_64/${_driverver}/$_runname
+	nvidia.conf
+	70-nvidia.rules"
+builddir="$srcdir/NVIDIA-Linux-x86_64-${_driverver}"
+
+# The installer is a shell archive rather than a tarball, so abuild only links it
+# into $srcdir; -x unpacks the tree without installing anything.
+prepare() {
+	default_prepare
+	cd "$srcdir" || return 1
+	sh "./$_runname" -x
+}
+
+# Lay the vendor tree out in the FHS shape the split functions expect. The
+# unpacked installer keeps its files in per-component directories, and which
+# components exist differs between driver series and GPUs, so every step is
+# guarded: a component the vendor did not ship must not fail the build.
+package() {
+	local run="$builddir"
+	local f
+	install -d -m755 "$pkgdir/usr/bin" "$pkgdir/usr/lib"
+	# Every 64-bit shared object, wherever the vendor put it, lands in /usr/lib;
+	# the splits below pick out the ones that belong to another package. The
+	# 32-bit compatibility tree, the kernel module sources and the HTML docs are
+	# deliberately left out.
+	find "$run" \( -name '*.so' -o -name '*.so.*' \) \
+		-not -path "$run/32/*" -not -path "$run/kernel/*" -not -path "$run/html/*" |
+	while read -r f; do
+		cp -a "$f" "$pkgdir/usr/lib/"
+	done
+	for f in nvidia-smi nvidia-modprobe nvidia-persistenced nvidia-debugdump nvidia-xconfig; do
+		if [ -f "$run/bin/$f" ]; then
+			install -m755 "$run/bin/$f" "$pkgdir/usr/bin/$f"
+		elif [ -f "$run/$f" ]; then
+			install -m755 "$run/$f" "$pkgdir/usr/bin/$f"
+		fi
+	done
+	if [ -d "$run/firmware" ]; then
+		install -d -m755 "$pkgdir/usr/lib/firmware"
+		cp -a "$run/firmware" "$pkgdir/usr/lib/firmware/nvidia"
+	fi
+	if [ -f "$run/egl/10_nvidia.json" ]; then
+		install -Dm644 "$run/egl/10_nvidia.json" "$pkgdir/usr/share/glvnd/egl_vendor.d/10_nvidia.json"
+	fi
+	if [ -f "$run/vulkan/10_nvidia.json" ]; then
+		install -Dm644 "$run/vulkan/10_nvidia.json" "$pkgdir/usr/share/vulkan/icd.d/nvidia_icd.json"
+	fi
+	if [ -f "$run/vulkan/10_nvidia_layers.json" ]; then
+		install -Dm644 "$run/vulkan/10_nvidia_layers.json" "$pkgdir/usr/share/vulkan/implicit_layer.d/nvidia_layers.json"
+	fi
+	if [ -f "$run/opencl/nvidia.icd" ]; then
+		install -Dm644 "$run/opencl/nvidia.icd" "$pkgdir/etc/OpenCL/vendors/nvidia.icd"
+	fi
+	if [ -f "$run/nvidia_drv.so" ]; then
+		install -Dm755 "$run/nvidia_drv.so" "$pkgdir/usr/lib/xorg/modules/drivers/nvidia_drv.so"
+	fi
+	if [ -f "$run/10-nvidia-drm-outputclass.conf" ]; then
+		install -Dm644 "$run/10-nvidia-drm-outputclass.conf" "$pkgdir/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf"
+	fi
+	if [ -f "$run/systemd/system-sleep/nvidia" ]; then
+		# Upstream writes this hook for systemd's system-sleep directory; elogind,
+		# which is what UFLinux runs, reads the same layout under /usr/lib/elogind.
+		install -Dm755 "$run/systemd/system-sleep/nvidia" "$pkgdir/usr/lib/elogind/system-sleep/nvidia-sleep.sh"
+	fi
+	install -Dm644 "$srcdir/nvidia.conf" "$pkgdir/etc/modprobe.d/nvidia.conf"
+	install -Dm644 "$srcdir/70-nvidia.rules" "$pkgdir/etc/udev/rules.d/70-nvidia.rules"
+	# The main package keeps the licence, which also keeps it non-empty once every
+	# split has moved its files out.
+	install -d -m755 "$pkgdir/usr/share/licenses/$pkgname"
+	if [ -f "$run/LICENSE" ]; then
+		cp "$run/LICENSE" "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	else
+		printf '%s\n' "See the LICENSE file inside $_runname." \
+			> "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	fi
+}
+
+libs() {
+	pkgdesc="NVIDIA driver userspace libraries"
+	depends="libglvnd gcompat musl-nvidia"
+	if [ -d "$pkgdir/usr/lib/gbm" ]; then
+		amove usr/lib/gbm
+	fi
+	if [ -d "$pkgdir/usr/lib/vdpau" ]; then
+		amove usr/lib/vdpau
+	fi
+	if [ -d "$pkgdir/usr/lib/xorg/modules" ]; then
+		amove usr/lib/xorg/modules
+	fi
+	if [ -f "$pkgdir/usr/share/glvnd/egl_vendor.d/10_nvidia.json" ]; then
+		amove usr/share/glvnd/egl_vendor.d/10_nvidia.json
+	fi
+	if [ -f "$pkgdir/usr/share/vulkan/icd.d/nvidia_icd.json" ]; then
+		amove usr/share/vulkan/icd.d/nvidia_icd.json
+	fi
+	if [ -f "$pkgdir/usr/share/vulkan/implicit_layer.d/nvidia_layers.json" ]; then
+		amove usr/share/vulkan/implicit_layer.d/nvidia_layers.json
+	fi
+	if [ -f "$pkgdir/usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf" ]; then
+		amove usr/share/X11/xorg.conf.d/10-nvidia-drm-outputclass.conf
+	fi
+	if [ -f "$pkgdir/usr/lib/elogind/system-sleep/nvidia-sleep.sh" ]; then
+		amove usr/lib/elogind/system-sleep/nvidia-sleep.sh
+	fi
+	# Everything left in /usr/lib is a GL, EGL, Vulkan, VDPAU or NVML library. The
+	# OpenCL ICD is the one exception: it is its own package, so a machine that
+	# never runs OpenCL does not carry the largest blob in the driver.
+	for f in "$pkgdir"/usr/lib/*.so "$pkgdir"/usr/lib/*.so.*; do
+		case "${f##*/}" in
+		libnvidia-opencl.so|libnvidia-opencl.so.*) ;;
+		*) amove "usr/lib/${f##*/}" ;;
+		esac
+	done
+}
+
+utils() {
+	pkgdesc="NVIDIA driver management tools and module configuration"
+	depends="eudev"
+	if [ -d "$pkgdir/usr/share/ncurses" ]; then
+		amove usr/share/ncurses*
+	fi
+	if [ -f "$pkgdir/etc/logrotate.d/nvidia-persistenced" ]; then
+		amove etc/logrotate.d/nvidia-persistenced
+	fi
+	amove usr/bin etc/modprobe.d/nvidia.conf etc/udev/rules.d/70-nvidia.rules
+	# nvidia-modprobe is setuid root: it creates /dev/nvidia-uvm and the rest of the
+	# device nodes on demand, which is how the driver works without systemd's udev
+	# device manager.
+	chmod 4755 "$pkgdir/usr/bin/nvidia-modprobe"
+}
+
+firmware() {
+	pkgdesc="NVIDIA GPU firmware"
+	provides="nvidia-firmware"
+	amove usr/lib/firmware/nvidia
+}
+
+opencl() {
+	pkgdesc="NVIDIA OpenCL ICD"
+	depends="uflinux-nvidia-libs=$pkgver-r$pkgrel"
+	amove etc/OpenCL/vendors/nvidia.icd
+	amove usr/lib/libnvidia-opencl.so usr/lib/libnvidia-opencl.so.*
+}
+
+sha512sums="
+4aa4e456801507d161fbefc66338a0289e2fc1e501bb17772adca721f02772b2ad7e2ac1b7da7aafc2496c96a64de9f057df7c5b562056c18805589c411b5837  NVIDIA-Linux-x86_64-580.105.08.run
+ee4c0eadc2d6ad188ba4276006a661c6443174d286897b60dc1556040061a04f9d1dfb43382b339816ae373b435baa1d916fbeb9e8e010191256c14b4226d2df  nvidia.conf
+0447c5423621be7dfde404ec35cbc1787d75e99d8897c530fb09f3535af9fa0d4dcc4d1f672edc86da090e0406c8352e8e32a9f3efcbfffe61c16c4202890621  70-nvidia.rules
+"

@@ -34,6 +34,12 @@ for arch, targets in kernels["targets"].items():
     assert targets and len(set(targets)) == len(targets), f"{arch} lists kernel targets twice"
     for target in targets:
         assert re.fullmatch(r"[a-z0-9][a-z0-9_-]*", target), f"Kernel target must be a lowercase slug: {target}"
+# A flavour can carry an out-of-tree driver whose package is named after the driver rather than the kernel, so its asset prefix has to be spelled out here.
+drivers = kernels.get("driver", {})
+assert isinstance(drivers, dict), "kernels.json driver must be an object"
+assert set(drivers) <= {target for targets in kernels["targets"].values() for target in targets}, "kernels.json driver names an undeclared kernel target"
+for target, prefix in drivers.items():
+    assert isinstance(prefix, str) and re.fullmatch(r"linux-uflinux-.+", prefix), f"Driver {target} must name a linux-uflinux- asset prefix: {prefix!r}"
 devices = json.loads((ROOT / "config/devices.json").read_text())
 device_lock = json.loads((ROOT / "config/devices.lock.json").read_text())
 assert device_lock["schema"] == 1
