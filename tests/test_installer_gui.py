@@ -5,6 +5,7 @@ import json
 import io
 import os
 import stat
+import subprocess
 import tempfile
 from types import SimpleNamespace
 from pathlib import Path
@@ -150,6 +151,26 @@ class InstallerGuiTests(unittest.TestCase):
                     backend.execute(self.request)
             commands = [call.args[0] for call in run.call_args_list]
             self.assertEqual(commands, ['mount', 'mount', 'umount', 'umount'])
+
+    def test_partition_reread_retries_while_disk_is_busy(self):
+        calls = []
+
+        def flaky_run(*args):
+            calls.append(args)
+            if len(calls) < 3:
+                raise subprocess.CalledProcessError(1, args)
+
+        with patch.object(backend.cli, 'run', side_effect=flaky_run), \
+             patch.object(backend.time, 'sleep') as sleep:
+            backend.reread_partition_table('/dev/vda')
+        self.assertEqual(len(calls), 3)
+        self.assertEqual(sleep.call_count, 2)
+
+    def test_partition_reread_gives_up_after_retries(self):
+        with patch.object(backend.cli, 'run', side_effect=subprocess.CalledProcessError(1, 'blockdev')), \
+             patch.object(backend.time, 'sleep'):
+            with self.assertRaises(subprocess.CalledProcessError):
+                backend.reread_partition_table('/dev/vda')
 
     def test_log_redacts_password(self):
         backend.secret = 'secret123'

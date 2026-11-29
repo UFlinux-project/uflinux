@@ -12,6 +12,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import time
 from types import SimpleNamespace
 
 cli_path = Path('/usr/sbin/uflinux-install')
@@ -185,6 +186,20 @@ def run_with_events(*args, **kwargs):
     return subprocess.CompletedProcess(args, result)
 
 
+def reread_partition_table(disk_path):
+    # Right after sfdisk rewrites a table, udev fires blkid probes on the fresh
+    # partitions, and blockdev then briefly fails with EBUSY. Retrying for a few
+    # seconds is enough for the holders to disappear.
+    for attempt in range(10):
+        try:
+            cli.run('blockdev', '--rereadpt', disk_path)
+            return
+        except subprocess.CalledProcessError:
+            if attempt == 9:
+                raise
+            time.sleep(1)
+
+
 def prepare_boot_directory(target):
     unexpected = {p.name for p in target.iterdir()} - {'boot', 'lost+found'}
     if unexpected:
@@ -229,7 +244,7 @@ def execute(request):
         event('phase', 'Preparing storage')
         if request['storage']['mode'] == 'erase':
             cli.run('sfdisk', '--wipe', 'always', disk['path'], input='label: gpt\n' + '\n'.join(layout) + '\n')
-            cli.run('blockdev', '--rereadpt', disk['path'])
+            reread_partition_table(disk['path'])
             cli.run('udevadm', 'settle')
             cli.run('mkfs.xfs', '-f', root)
             if state['mode'] in {'uefi', 'bios'}:
