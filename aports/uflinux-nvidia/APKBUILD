@@ -42,6 +42,11 @@ depends="
 	uflinux-nvidia-firmware=$pkgver-r$pkgrel
 	uflinux-nvidia-opencl=$pkgver-r$pkgrel
 "
+# The vendor .run is a makeself archive whose payload is zstd-compressed. The
+# script uses whatever zstd is in PATH and only falls back to the glibc binary it
+# embeds when there is none, which cannot run under musl, so zstd has to be
+# present while the tree is unpacked.
+makedepends="zstd"
 # The vendor ships pre-linked, already stripped binaries: stripping them again
 # would only disturb the notes the loader reads, and a -dbg split of third-party
 # blobs has nothing to debug. Neither -dbg nor -doc is in the published package
