@@ -51,7 +51,10 @@ makedepends="zstd"
 # would only disturb the notes the loader reads, and a -dbg split of third-party
 # blobs has nothing to debug. Neither -dbg nor -doc is in the published package
 # list, so both have to be switched off here.
-options="!check !strip !dbg !doc"
+# nvidia-modprobe is shipped setuid root by the vendor: it lets an X session
+# create /dev/nvidia* with the right ownership, and the vendor binary is built
+# that way. abuild rejects a setuid executable unless the recipe says so.
+options="!check !strip !dbg !doc suid"
 subpackages="uflinux-nvidia-libs:libs uflinux-nvidia-utils:utils uflinux-nvidia-firmware:firmware uflinux-nvidia-opencl:opencl"
 _runname="NVIDIA-Linux-x86_64-${_driverver}.run"
 source="https://us.download.nvidia.com/XFree86/Linux-x86_64/${_driverver}/$_runname
