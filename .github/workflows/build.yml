@@ -47,6 +47,10 @@ jobs:
       # published mid-run give the ISO and the repository different packages.
       - name: Select the kernel release
         id: kernel
+        env:
+          # The release server is the GitHub API, which answers an anonymous
+          # request only until the runner's shared IP uses up the quota.
+          GH_TOKEN: ${{ github.token }}
         run: echo "tag=$(python3 scripts/kernel-release.py)" >> "$GITHUB_OUTPUT"
       - name: Check Alpine package availability across all targets
         env:
