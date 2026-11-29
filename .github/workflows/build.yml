@@ -57,6 +57,7 @@ jobs:
           EVENT: ${{ github.event_name }}
           REF: ${{ github.ref }}
           UFLINUX_KERNEL_TAG: ${{ steps.kernel.outputs.tag }}
+          GH_TOKEN: ${{ github.token }}
         run: python3 scripts/check-packages.py
       - name: Validate shell and Actions workflows
         run: |
