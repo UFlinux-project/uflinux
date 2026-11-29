@@ -25,13 +25,15 @@ pkgdesc="NVIDIA open kernel module userspace driver"
 url="https://www.nvidia.com/Download/index.aspx"
 arch="x86_64"
 license="LicenseRef-NVIDIA"
-# The exact kernel pin is the version-coupling requirement; nvidia-firmware is the
-# name the modules ask for, and the firmware split below provides it. The split
-# pins keep a partial upgrade from leaving the tools and the libraries at
-# different driver versions.
+# The exact kernel pin is the version-coupling requirement. The firmware split
+# below provides nvidia-firmware, but that name cannot be depended on directly:
+# abuild resolves the main package's depends before any split exists, and apk
+# does not consider a virtual provided by the recipe being built, so the exact
+# pin on the split is what pulls the firmware in. The split pins also keep a
+# partial upgrade from leaving the tools and the libraries at different driver
+# versions.
 depends="
 	linux-uflinux-nvidia-nvidia-open=$_driverver
-	nvidia-firmware
 	uflinux-nvidia-libs=$pkgver-r$pkgrel
 	uflinux-nvidia-utils=$pkgver-r$pkgrel
 	uflinux-nvidia-firmware=$pkgver-r$pkgrel

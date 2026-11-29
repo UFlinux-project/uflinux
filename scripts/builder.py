@@ -1048,6 +1048,29 @@ class Builder:
         finally:
             self.chroot("sh", "-ec", directory + "abuild -F undeps", extra_env=dependency_env)
 
+    def stage_compile_kernels(self):
+        """Make the kernel flavour a driver recipe depends on installable.
+
+        The compile chroot only knows the Alpine suites, so a recipe that pins a
+        kernel package cannot resolve its dependencies: abuild runs `abuild -F
+        deps` before anything is built, and the kernel repository is otherwise
+        wired in only when an image or a device rootfs is assembled. Stage the
+        flavour the driver is pinned to, exactly as the image stage does, and
+        list it as a repository, so dependency resolution sees the same packages
+        the installed system will.
+        """
+        arch = self.args.arch
+        if "nvidia" not in kernels()["packages"].get(arch, {}):
+            raise RuntimeError(f"The kernel release has no {arch}/nvidia flavour to build against")
+        directory = self.root / "compile-kernels" / arch
+        if directory.exists():
+            shutil.rmtree(directory)
+        stage_kernels(self, arch, directory, {"nvidia"})
+        repositories = self.root / "etc/apk/repositories"
+        # apk reads an index file named as a repository directly, so the line is
+        # enough on its own; the image stage passes the same path to mkimage.
+        repositories.write_text(repositories.read_text() + kernel_index("/compile-kernels", arch) + "\n")
+
     def build_origins(self, selected, env):
         try:
             for origin in selected:
@@ -1199,6 +1222,8 @@ class Builder:
                     archive.extractall(rds_profile_dir, filter="data")
                 self.chroot("chown", "-R", "builder:builder", rds_profiles)
                 env["UFLINUX_RDS_PGO_REPLAY"] = "1"
+        if "uflinux-nvidia" in selected:
+            self.stage_compile_kernels()
         clang_origins = CLANG_APORTS.intersection(selected)
         if clang_origins:
             clang_profile_dir = self.root / "home/builder/aport-profiles"
