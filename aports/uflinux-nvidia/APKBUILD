@@ -26,17 +26,17 @@ url="https://www.nvidia.com/Download/index.aspx"
 arch="x86_64"
 license="LicenseRef-NVIDIA"
 # The kernel pin is the version-coupling requirement. It uses the fuzzy operator
-# because apk reads "=" as a match on the whole version including the revision,
-# and the kernel repository bumps that revision whenever it rebuilds a driver it
-# has already published; "~=" pins the driver version, which is what the ABI
-# actually depends on. The firmware split below provides nvidia-firmware, but
+# "~" because apk reads "=" as a match on the whole version including the
+# revision, and the kernel repository bumps that revision whenever it rebuilds a
+# driver it has already published; "~" pins the driver version, which is what the
+# ABI actually depends on. The firmware split below provides nvidia-firmware, but
 # that name cannot be depended on directly: abuild resolves the main package's
 # depends before any split exists, and apk does not consider a virtual provided
 # by the recipe being built, so the exact pin on the split is what pulls the
 # firmware in. The split pins also keep a partial upgrade from leaving the tools
 # and the libraries at different driver versions.
 depends="
-	linux-uflinux-nvidia-nvidia-open~=$_driverver
+	linux-uflinux-nvidia-nvidia-open~$_driverver
 	uflinux-nvidia-libs=$pkgver-r$pkgrel
 	uflinux-nvidia-utils=$pkgver-r$pkgrel
 	uflinux-nvidia-firmware=$pkgver-r$pkgrel
