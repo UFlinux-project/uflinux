@@ -34,13 +34,19 @@ def system(operation):
     return json.loads(reply.unpack()[0])
 
 def live_environment():
-    for entry in Path('/proc').glob('[0-9]*/exe'):
-        try:
-            if entry.resolve().name == 'uflinux-settingsd' and entry.parent.stat().st_uid == user.pw_uid:
-                return dict(item.split('=', 1) for item in (entry.parent/'environ').read_bytes().decode().split('\0') if '=' in item)
-        except OSError:
-            pass
-    raise AssertionError('Live Settings session is missing')
+    # The session daemon is spawned by the desktop daemon, which the boot check
+    # already waited for; give it a moment to appear before declaring it missing.
+    deadline = time.monotonic() + 45
+    while True:
+        for entry in Path('/proc').glob('[0-9]*/exe'):
+            try:
+                if entry.resolve().name == 'uflinux-settingsd' and entry.parent.stat().st_uid == user.pw_uid:
+                    return dict(item.split('=', 1) for item in (entry.parent/'environ').read_bytes().decode().split('\0') if '=' in item)
+            except OSError:
+                pass
+        if time.monotonic() >= deadline:
+            raise AssertionError('Live Settings session is missing')
+        time.sleep(0.5)
 
 def demote():
     os.initgroups(user.pw_name, user.pw_gid)
