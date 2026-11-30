@@ -97,7 +97,13 @@ class DevicesConfigTests(unittest.TestCase):
 
     def test_images_leave_room_for_the_root_filesystem(self):
         for device_id, device in devices.items():
-            self.assertGreaterEqual(device["img_size_mib"], 4096, device_id)
+            # The pc targets carry the driver's kernel beside the image's own one,
+            # and the whole NVIDIA user space on top of the desktop, which makes
+            # the fattest root filesystem the matrix builds: it overran a 4 GiB
+            # image in mkfs.xfs and in sload.f2fs. Every other target ships one
+            # kernel and fits with far less room.
+            floor = 6144 if device["boot"] == "pc" else 4096
+            self.assertGreaterEqual(device["img_size_mib"], floor, device_id)
 
     def test_boards_use_f2fs_and_virtual_machines_use_xfs(self):
         # f2fs suits the wear-levelling of SD cards and eMMC; a virtual disk has

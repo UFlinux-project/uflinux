@@ -346,8 +346,8 @@ zstd -d < uflinux-0.1.0-rpi-aarch64.img.zst | sudo dd of=/dev/sdX bs=8M oflag=di
 sync
 ```
 
-The uncompressed image is 6144 MiB (5120 MiB for `vm`, 4096 MiB for the `pc-*`
-images), so any larger card, eMMC or disk works. Every root filesystem expands on
+The uncompressed image is 6144 MiB (5120 MiB for `vm`), so any larger card, eMMC
+or disk works. Every root filesystem expands on
 first boot: XFS online through the
 first-boot service, F2FS offline in the initramfs. Verify the checksum sidecar and the
 GitHub attestation first:
