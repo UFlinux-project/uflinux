@@ -10,7 +10,7 @@
 //! interleave.
 use crate::operations::command;
 use settings_core::{
-    boot::{POLICY, arguments_value, parse_policy, read_policy, render_policy, rewrite_arguments},
+    boot::{POLICY, arguments_value, read_policy, render_policy, rewrite_arguments},
     files, *,
 };
 use std::{
@@ -350,6 +350,9 @@ pub fn set(enabled: bool) -> Result<Boot> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    // Only a test reads a record back; the helper itself writes one and reads the
+    // running kernel's.
+    use settings_core::boot::parse_policy;
 
     const GRUB: &str = "\
 menuentry 'UFLinux' {

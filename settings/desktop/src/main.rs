@@ -16,6 +16,7 @@ mod recording_bus;
 mod recording_indicator;
 mod start_search;
 mod supervisor;
+mod textures;
 mod thumbnails;
 mod tray;
 mod tray_menu;

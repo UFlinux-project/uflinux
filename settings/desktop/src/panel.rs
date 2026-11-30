@@ -1,5 +1,5 @@
 //! Experimental panel surface; the installed session remains on Ironbar.
-use crate::{app::App, catalog, notifications, tray::Tray};
+use crate::{app::App, catalog, notifications, textures, tray::Tray};
 use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use std::{
@@ -49,6 +49,20 @@ fn arm_preview_grace(grace: &Rc<std::cell::Cell<Option<glib::SourceId>>>, card: 
         },
     );
     grace.set(Some(id));
+}
+
+/// Points the clock popover's calendar at a day.
+///
+/// `Calendar::set_date` is spelled two ways: the bindings take an optional date
+/// while the build asks nothing of GTK past 4.18 and a required one from GTK 4.20
+/// on, and which of the two is decided by the highest feature any crate in this
+/// build asks of GTK rather than by what this crate asks. The three setters a
+/// Calendar has carried since 4.14 do the same job behind a signature that has not
+/// moved, so the shell asks for that floor and writes a date with them.
+fn show_day(calendar: &gtk::Calendar, date: &glib::DateTime) {
+    calendar.set_year(date.year());
+    calendar.set_month(date.month() as i32 - 1);
+    calendar.set_day(date.day_of_month());
 }
 
 /// Panel logo size in device-independent pixels.
@@ -1439,8 +1453,10 @@ impl Panel {
             LOGO_PIXELS * scale,
             LOGO_PIXELS * scale,
             true,
-        ) {
-            Ok(pixbuf) => logo.set_paintable(Some(&gtk::gdk::Texture::for_pixbuf(&pixbuf))),
+        )
+        .and_then(|pixbuf| textures::for_pixbuf(&pixbuf))
+        {
+            Ok(texture) => logo.set_paintable(Some(&texture)),
             Err(error) => eprintln!("Could not load the panel logo: {error}"),
         }
         start_content.append(&logo);
@@ -1625,15 +1641,13 @@ impl Panel {
         let previous = gtk::Button::from_icon_name("pan-start-symbolic");
         previous.set_tooltip_text(Some("Previous month"));
         previous.add_css_class("flat");
-        // The Calendar heading is hidden in favour of the popover header;
-        // month navigation is driven manually because the Calendar month
-        // setters need the gtk v4_14 feature, which this image lacks.
+        // The Calendar heading is hidden in favour of the popover header.
         let calendar = gtk::Calendar::builder()
             .show_heading(false)
             .show_day_names(true)
             .build();
         if let Some(today) = today.as_ref() {
-            calendar.set_date(Some(today));
+            show_day(&calendar, today);
         }
         calendar.set_hexpand(true);
         let next = gtk::Button::from_icon_name("pan-end-symbolic");
@@ -1663,7 +1677,7 @@ impl Panel {
                     return;
                 };
                 month_state.set((year, month));
-                calendar.set_date(Some(&date));
+                show_day(&calendar, &date);
                 heading.set_label(&format_date(&date));
             }
         };

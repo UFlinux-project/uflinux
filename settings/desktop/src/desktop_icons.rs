@@ -1,4 +1,5 @@
 //! Desktop1 client. The file manager owns the files and their placements.
+use crate::textures;
 use glib::variant::ToVariant;
 use gtk::{cairo, gdk, prelude::*};
 use gtk4_layer_shell::{KeyboardMode, LayerShell};
@@ -646,8 +647,10 @@ impl DesktopIcons {
             let bus = bus.clone();
             glib::MainContext::default().spawn_local(async move {
                 if let Some(picture) = thumbnail(&bus, &job).await {
-                    if let Some(image) = job.image.upgrade() {
-                        image.set_paintable(Some(&gdk::Texture::for_pixbuf(&picture)));
+                    if let (Some(image), Ok(texture)) =
+                        (job.image.upgrade(), textures::for_pixbuf(&picture))
+                    {
+                        image.set_paintable(Some(&texture));
                     }
                 }
                 if let Some(icons) = weak.upgrade() {
