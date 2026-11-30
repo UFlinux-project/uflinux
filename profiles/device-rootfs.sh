@@ -204,9 +204,9 @@ rm -f "/boot/initramfs-$kflavor"
 mkdir -p "$esp/boot"
 kernel_image="/boot/vmlinuz-$kflavor"
 case "$(head -c 4 "$kernel_image" | od -An -tx1 | tr -d ' \n')" in
-28b52ffd) decompressor="zstd -dcq" ;;
-1f8b*) decompressor="gzip -dc" ;;
-*) decompressor="" ;;
+	28b52ffd) decompressor="zstd -dcq" ;;
+	1f8b*) decompressor="gzip -dc" ;;
+	*) decompressor="" ;;
 esac
 if [ "$boot" = efi ] && [ -n "$decompressor" ] &&
 	$decompressor "$kernel_image" > "$esp/boot/vmlinuz.tmp" 2>/dev/null &&
