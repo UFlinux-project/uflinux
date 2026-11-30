@@ -77,10 +77,14 @@ create_image_iso() {
 	1f8b*) decompressor="gzip -dc" ;;
 	*) decompressor="" ;;
 	esac
-	if [ -n "$decompressor" ]; then
-		$decompressor "$kernel" > "$kernel.efi" || return 1
-		[ "$(head -c 2 "$kernel.efi")" = MZ ] || return 1
+	# A compressed file is only unwrapped when that reveals an EFI stub: an
+	# architecture whose kernel is not an EFI binary keeps its container.
+	if [ -n "$decompressor" ] &&
+		$decompressor "$kernel" > "$kernel.efi" 2>/dev/null &&
+		[ "$(head -c 2 "$kernel.efi")" = MZ ]; then
 		mv "$kernel.efi" "$kernel"
+	else
+		rm -f "$kernel.efi"
 	fi
 	rm -f "$DESTDIR"/boot/System.map-* "$DESTDIR"/boot/config-*
 	mkdir -p "$DESTDIR/boot/grub/themes/uflinux"

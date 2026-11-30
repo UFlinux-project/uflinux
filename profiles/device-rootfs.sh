@@ -208,10 +208,12 @@ case "$(head -c 4 "$kernel_image" | od -An -tx1 | tr -d ' \n')" in
 1f8b*) decompressor="gzip -dc" ;;
 *) decompressor="" ;;
 esac
-if [ "$boot" = efi ] && [ -n "$decompressor" ]; then
-	$decompressor "$kernel_image" > "$esp/boot/vmlinuz"
-	[ "$(head -c 2 "$esp/boot/vmlinuz")" = MZ ]
+if [ "$boot" = efi ] && [ -n "$decompressor" ] &&
+	$decompressor "$kernel_image" > "$esp/boot/vmlinuz.tmp" 2>/dev/null &&
+	[ "$(head -c 2 "$esp/boot/vmlinuz.tmp")" = MZ ]; then
+	mv "$esp/boot/vmlinuz.tmp" "$esp/boot/vmlinuz"
 else
+	rm -f "$esp/boot/vmlinuz.tmp"
 	cp -a "$kernel_image" "$esp/boot/vmlinuz"
 fi
 cp -a "/boot/initramfs-$kflavor" "$esp/boot/initramfs"
