@@ -1,0 +1,30 @@
+[package]
+name = "uflinux-settings"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+build = "build.rs"
+
+# The full Settings window. libadwaita belongs here and nowhere else in this
+# workspace: the same page sources are compiled a second time, without it, for
+# the resident desktop shell (../ui), which links no Adwaita at all.
+[dependencies]
+settings-core.workspace = true
+glib.workspace = true
+gio.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }
+# 0.9 is the first release that pairs with the gtk4 0.11 / glib 0.22 set this
+# workspace resolves; the file manager stays on 0.8 for reasons of its own, and
+# both bindings link the one system libadwaita-1.so.0. v1_9 is the API floor the
+# image ships (GNOME 50), matching the file manager's floor.
+adw = { package = "libadwaita", version = "0.9", features = ["v1_9", "gtk_v4_20"] }
+gtk4-layer-shell = "0.8"
+gdk-pixbuf = "0.22"
+
+[build-dependencies]
+cc = "1"
+pkg-config = "0.3"

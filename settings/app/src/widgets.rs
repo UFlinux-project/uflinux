@@ -1,0 +1,636 @@
+//! The controls Settings draws, in libadwaita.
+//!
+//! This is the Settings window's backend. The desktop shell compiles the same
+//! page sources against `shared/widgets.rs`, which answers the same calls with
+//! plain GTK4, so that a process resident for a whole session need not map
+//! libadwaita. A page therefore never names a widget class or calls a widget
+//! method it has not been given here: the aliases below and the functions that
+//! follow them are the whole interface between the two backends. Where the two
+//! share a property name (`text`, `selected`, `active`) that name is read and
+//! written as a property, which is the one thing both widget sets agree on.
+// The contract below is shared with the plain GTK backend, and the pages each
+// binary compiles differ: an item only the other side's pages call is still part
+// of the contract.
+#![allow(dead_code)]
+use crate::app::{App, Surface};
+pub use crate::append::Append;
+use adw::prelude::*;
+use settings_core::*;
+use std::{cell::Cell, rc::Rc, time::Duration};
+
+/// A one-line text field. `AdwPasswordEntryRow` is a subclass of this, so a
+/// secret field and a plain one stay one type to the pages.
+pub type Field = adw::EntryRow;
+/// A text field that must not echo.
+pub type Secret = adw::EntryRow;
+/// A pick-one list.
+pub type Combo = adw::ComboRow;
+/// A 0-100 value with a readout: a core widget, in a row of its own.
+pub type Slider = gtk::Scale;
+/// A titled box of rows.
+pub type Group = adw::PreferencesGroup;
+/// One label and its control. The rows libadwaita draws all inherit this, so a
+/// page can hold on to one without knowing which kind it was given.
+pub type Row = adw::PreferencesRow;
+
+/// Rows go in a group with `add` here and `append` in a plain box, which is what
+/// the GTK backend does. Pages call `append` on whatever `group()` returned, so
+/// this makes the two agree at the call site; a box's own method still wins.
+pub trait AppendRows {
+    fn append(&self, row: &impl IsA<gtk::Widget>);
+}
+
+/// Where a window's toasts go. The bindings do not expose libadwaita's
+/// `AdwToastable` interface, so a toast can only be handed to an
+/// `AdwToastOverlay`; `full_window` puts one around the page area and hangs a
+/// weak pointer to it off the window, which keeps `toast` the same one call the
+/// plain GTK backend can ignore.
+#[derive(Default)]
+struct ToastSlot(std::cell::RefCell<Option<glib::WeakRef<adw::ToastOverlay>>>);
+const TOAST_KEY: &str = "uflinux-toasts";
+
+impl Append for adw::PreferencesGroup {
+    fn append_row(&self, row: &impl IsA<gtk::Widget>) {
+        self.add(row.as_ref());
+    }
+}
+impl Append for adw::ExpanderRow {
+    fn append_row(&self, row: &impl IsA<gtk::Widget>) {
+        ExpanderRowExt::add_row(self, row);
+    }
+}
+impl AppendRows for adw::PreferencesGroup {
+    fn append(&self, row: &impl IsA<gtk::Widget>) {
+        self.append_row(row);
+    }
+}
+impl AppendRows for adw::ExpanderRow {
+    fn append(&self, row: &impl IsA<gtk::Widget>) {
+        ExpanderRowExt::add_row(self, row);
+    }
+}
+
+/// The full-window chrome: header, error strip and the page stack with one
+/// empty page per entry in `App::PAGES`.
+pub struct Shell {
+    pub window: gtk::Window,
+    pub stack: gtk::Stack,
+    pub banner: Banner,
+}
+
+/// The strip that shows a service or action failure. `AdwBanner` reveals itself
+/// while its title is set, so an empty message is a hidden strip.
+#[derive(Clone)]
+pub struct Banner(glib::WeakRef<adw::Banner>);
+
+impl Banner {
+    pub fn set_message(&self, message: &str) {
+        if let Some(banner) = self.0.upgrade() {
+            banner.set_title(message);
+        }
+    }
+    pub fn is_alive(&self) -> bool {
+        self.0.upgrade().is_some()
+    }
+}
+
+pub fn column() -> gtk::Box {
+    gtk::Box::new(gtk::Orientation::Vertical, 12)
+}
+pub fn tr(text: &str) -> glib::GString {
+    glib::dgettext(Some("uflinux-settings"), text)
+}
+pub fn description(text: &str) -> gtk::Label {
+    let label = gtk::Label::new(Some(&tr(text)));
+    label.set_wrap(true);
+    label.set_xalign(0.);
+    label.add_css_class("dim-label");
+    label
+}
+pub fn title(text: &str) -> gtk::Label {
+    let label = gtk::Label::new(Some(&tr(text)));
+    label.set_xalign(0.);
+    label.add_css_class("title-2");
+    label
+}
+/// A heading between groups. A group's own title usually says this already, so
+/// pages use it only to split a long page.
+pub fn section<W: Append + ?Sized>(parent: &W, text: &str) {
+    let label = gtk::Label::new(Some(&tr(text)));
+    label.set_xalign(0.);
+    label.add_css_class("heading");
+    parent.append_row(&label);
+}
+/// A label and the control that belongs to it, for a control that is not a row
+/// of its own: a slider, a button, a file chooser's path box.
+pub fn row(text: &str, control: &impl IsA<gtk::Widget>) -> Row {
+    // A screen reader reaches the control, not the row, so it has to carry the
+    // label the way it does in the plain GTK interface.
+    control
+        .as_ref()
+        .update_property(&[gtk::accessible::Property::Label(tr(text).as_ref())]);
+    let row = adw::ActionRow::builder().title(tr(text)).build();
+    row.add_suffix(control);
+    row.set_activatable_widget(Some(control));
+    row.upcast()
+}
+/// A titled box of rows, not yet placed. The name is the group's own title,
+/// which libadwaita draws as the heading above the card; an empty name leaves
+/// the card on its own.
+pub fn group_box(name: &str) -> Group {
+    let group = adw::PreferencesGroup::new();
+    if !name.is_empty() {
+        group.set_title(tr(name).as_ref());
+    }
+    group
+}
+/// A titled box of rows, placed on the page.
+pub fn entry<W: Append + ?Sized>(parent: &W, name: &str, value: &str) -> Field {
+    entry_row(parent, name, value).0
+}
+/// A field and the row that holds it. A libadwaita field is its own row, so the
+/// two are the same widget: hiding the field hides its title too.
+pub fn entry_row<W: Append + ?Sized>(parent: &W, name: &str, value: &str) -> (Field, Row) {
+    let field = Field::builder().title(tr(name)).text(value).build();
+    parent.append_row(&field);
+    let row = field.clone().upcast();
+    (field, row)
+}
+pub fn secret<W: Append + ?Sized>(parent: &W, name: &str, value: &str) -> Secret {
+    secret_row(parent, name, value).0
+}
+pub fn secret_row<W: Append + ?Sized>(parent: &W, name: &str, value: &str) -> (Secret, Row) {
+    let field = adw::PasswordEntryRow::builder()
+        .title(tr(name))
+        .text(value)
+        .build();
+    parent.append_row(&field);
+    let row = field.clone().upcast();
+    (field.upcast(), row)
+}
+pub fn field_text(field: &Field) -> String {
+    field.property::<glib::GString>("text").into()
+}
+pub fn set_field_text(field: &Field, text: &str) {
+    field.set_property("text", text);
+}
+pub fn on_field_changed(field: &Field, changed: impl Fn() + 'static) {
+    field.connect_notify_local(Some("text"), move |_, _| changed());
+}
+/// A row's title doubles as its placeholder, so there is nothing to say here.
+pub fn set_placeholder(field: &Field, text: &str) {
+    let _ = (field, text);
+}
+pub fn focus(field: &Field) {
+    field.grab_focus();
+}
+/// A field that holds a number rather than a word, and needs little width.
+pub fn field_number(field: &Field, width: i32) {
+    field.set_property("width-chars", width);
+    field.set_property("input-purpose", gtk::InputPurpose::Digits);
+}
+/// A pick-one list with its own label row. libadwaita draws the whole row: the
+/// name on the left, the chosen item on the right, the list in a sheet.
+pub fn combo_row<W: Append + ?Sized>(
+    parent: &W,
+    name: &str,
+    items: &[&str],
+    selected: u32,
+) -> Combo {
+    let combo = adw::ComboRow::builder()
+        .title(tr(name))
+        .model(&gtk::StringList::new(items))
+        .build();
+    combo.set_selected(selected);
+    parent.append_row(&combo);
+    combo
+}
+/// The text a pick-one list is showing.
+pub fn combo_text(combo: &Combo) -> String {
+    combo
+        .selected_item()
+        .and_downcast::<gtk::StringObject>()
+        .map(|item| item.string().into())
+        .unwrap_or_default()
+}
+/// Search inside a long list, when there is one. The property arrived in
+/// libadwaita 1.8; asking for it by name keeps the call harmless on a system
+/// that predates it, which is the same floor the package depends on.
+pub fn combo_enable_search(combo: &Combo, enabled: bool) {
+    if combo.find_property("enable-search").is_some() {
+        combo.set_property("enable-search", enabled);
+    }
+}
+/// A pick-one list whose contents change while the page stays open: the page
+/// holds the model and splices it, and the row shows what is in it now. No
+/// factory is needed: the items are strings, as they are for `GtkDropDown`.
+pub fn combo_model<W: Append + ?Sized>(parent: &W, name: &str, model: &gtk::StringList) -> Combo {
+    let combo = adw::ComboRow::builder()
+        .title(tr(name))
+        .model(model)
+        .build();
+    parent.append_row(&combo);
+    combo
+}
+/// A page or section with nothing in it yet: libadwaita draws the sentence as a
+/// status page, at the head of the space the list would have filled.
+pub fn empty(text: &str) -> gtk::Widget {
+    let status = adw::StatusPage::builder().title(tr(text)).build();
+    status.set_valign(gtk::Align::Start);
+    status.set_margin_top(18);
+    status.set_margin_bottom(18);
+    status.upcast()
+}
+/// Confirmation of a write, slid up from the bottom of the window the user is
+/// looking at. It says the write reached the service; what the service then did
+/// is on the page, which refreshes from the same snapshot.
+pub fn toast(window: &gtk::Window, message: &str) {
+    let slot = unsafe {
+        window
+            .data::<ToastSlot>(TOAST_KEY)
+            .and_then(|slot| slot.as_ref().0.borrow().as_ref().cloned())
+    };
+    if let Some(overlay) = slot.and_then(|slot| slot.upgrade()) {
+        overlay.add_toast(adw::Toast::builder().title(tr(message).as_str()).build());
+    }
+}
+/// The user's own dark or light choice, applied to this process. The image's
+/// GSettings override is what `ColorScheme::Default` follows, so a choice here
+/// has to be an explicit one to take precedence over it.
+pub fn apply_color_scheme(scheme: &str) {
+    let want = match scheme {
+        "force-dark" => adw::ColorScheme::ForceDark,
+        "force-light" => adw::ColorScheme::ForceLight,
+        "prefer-dark" => adw::ColorScheme::PreferDark,
+        _ => adw::ColorScheme::Default,
+    };
+    let manager = adw::StyleManager::default();
+    if manager.color_scheme() != want {
+        manager.set_color_scheme(want);
+    }
+}
+pub fn button(app: &Rc<App>, text: &str, action: impl Fn() -> Action + 'static) -> gtk::Button {
+    let button = gtk::Button::with_label(&tr(text));
+    let weak = Rc::downgrade(app);
+    button.connect_clicked(move |button| {
+        if let Some(app) = weak.upgrade() {
+            app.execute(action(), Some(button.clone().upcast()));
+        }
+    });
+    button
+}
+pub fn toggle<W: Append + ?Sized>(
+    app: &Rc<App>,
+    surface: Surface,
+    parent: &W,
+    name: &str,
+    get: impl Fn(&Snapshot) -> bool + 'static,
+    action: impl Fn(bool) -> Action + 'static,
+) {
+    let switch = adw::SwitchRow::builder().title(tr(name)).build();
+    let guard = Rc::new(Cell::new(false));
+    let weak = Rc::downgrade(app);
+    let flag = guard.clone();
+    switch.connect_active_notify(move |switch| {
+        if !flag.get() {
+            if let Some(app) = weak.upgrade() {
+                app.execute(action(switch.is_active()), None);
+            }
+        }
+    });
+    let target = switch.downgrade();
+    app.bind_for(surface, &switch, move |s| {
+        if let Some(widget) = target.upgrade() {
+            guard.set(true);
+            widget.set_active(get(s));
+            guard.set(false);
+        }
+    });
+    parent.append_row(&switch);
+}
+pub fn slider<W: Append + ?Sized>(
+    app: &Rc<App>,
+    surface: Surface,
+    parent: &W,
+    name: &str,
+    get: impl Fn(&Snapshot) -> f64 + 'static,
+    action: impl Fn(f64) -> Action + 'static,
+) {
+    let scale = slider_control(app, surface, name, get, action);
+    let row = adw::ActionRow::builder().title(tr(name)).build();
+    row.add_suffix(&scale);
+    parent.append_row(&row);
+}
+
+/// A bare slider, for the pages that put it in a row of their own making.
+pub fn slider_control(
+    app: &Rc<App>,
+    surface: Surface,
+    name: &str,
+    get: impl Fn(&Snapshot) -> f64 + 'static,
+    action: impl Fn(f64) -> Action + 'static,
+) -> Slider {
+    let scale = gtk::Scale::with_range(gtk::Orientation::Horizontal, 0., 100., 1.);
+    scale.set_valign(gtk::Align::Center);
+    scale.set_hexpand(true);
+    scale.set_width_request(150);
+    scale.set_draw_value(true);
+    scale.set_digits(0);
+    scale.update_property(&[gtk::accessible::Property::Label(&tr(name))]);
+    let guard = Rc::new(Cell::new(false));
+    let serial = Rc::new(Cell::new(0u64));
+    let weak = Rc::downgrade(app);
+    let flag = guard.clone();
+    let action = Rc::new(action);
+    scale.connect_value_changed(move |scale| {
+        if flag.get() {
+            return;
+        }
+        let next = serial.get() + 1;
+        serial.set(next);
+        let serial = serial.clone();
+        let weak = weak.clone();
+        let value = scale.value();
+        let action = action.clone();
+        glib::timeout_add_local_once(Duration::from_millis(180), move || {
+            if serial.get() == next {
+                if let Some(app) = weak.upgrade() {
+                    app.execute(action(value), None);
+                }
+            }
+        });
+    });
+    let target = scale.downgrade();
+    app.bind_for(surface, &scale, move |state| {
+        if let Some(widget) = target.upgrade() {
+            if !widget.has_focus() && !widget.state_flags().contains(gtk::StateFlags::ACTIVE) {
+                guard.set(true);
+                widget.set_value(get(state));
+                guard.set(false);
+            }
+        }
+    });
+    scale
+}
+pub fn choose<W: Append + ?Sized>(
+    parent: &W,
+    label: &str,
+    values: &[(&str, &str)],
+    selected: &str,
+) -> Combo {
+    let texts = values.iter().map(|(_, label)| *label).collect::<Vec<_>>();
+    let combo = Combo::builder()
+        .title(tr(label))
+        .model(&gtk::StringList::new(
+            &texts.iter().map(|t| *t).collect::<Vec<_>>(),
+        ))
+        .build();
+    combo.set_selected(
+        values
+            .iter()
+            .position(|(id, _)| *id == selected)
+            .unwrap_or(0) as u32,
+    );
+    parent.append_row(&combo);
+    combo
+}
+pub fn clear(parent: &gtk::Box) {
+    while let Some(child) = parent.first_child() {
+        parent.remove(&child);
+    }
+}
+/// A sheet that asks for something before the page continues: an `AdwDialog`,
+/// which libadwaita presents inside the Settings window, complete with its own
+/// header, title and close button, rather than as a second top-level.
+#[derive(Clone)]
+pub struct Dialog(adw::Dialog, Option<gtk::Window>);
+
+/// A dialog that may already be gone.
+pub struct WeakDialog(glib::WeakRef<adw::Dialog>, Option<gtk::Window>);
+
+impl WeakDialog {
+    pub fn upgrade(&self) -> Option<Dialog> {
+        self.0
+            .upgrade()
+            .map(|dialog| Dialog(dialog, self.1.clone()))
+    }
+}
+
+impl Dialog {
+    pub fn present(&self) {
+        self.0.present(self.1.as_ref());
+    }
+    pub fn close(&self) {
+        self.0.close();
+    }
+    /// Take the sheet away. An `AdwDialog` belongs to its window and is shown
+    /// again rather than destroyed, so this is the same as closing it.
+    pub fn destroy(&self) {
+        self.0.close();
+    }
+    pub fn downgrade(&self) -> WeakDialog {
+        WeakDialog(self.0.downgrade(), self.1.clone())
+    }
+    pub fn set_height(&self, height: i32) {
+        self.0.set_content_height(height);
+    }
+    /// The sheet went away, however the user dismissed it.
+    pub fn on_close(&self, closed: impl Fn() + 'static) {
+        self.0.connect_closed(move |_| closed());
+    }
+}
+
+/// A titled sheet and the box its contents go in.
+pub fn dialog(app: &Rc<App>, name: &str) -> (Dialog, gtk::Box) {
+    let content = column();
+    content.set_margin_start(12);
+    content.set_margin_end(12);
+    content.set_margin_top(6);
+    content.set_margin_bottom(6);
+    let scroller = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .child(&content)
+        .build();
+    let dialog = adw::Dialog::builder()
+        .title(name)
+        .content_width(520)
+        .content_height(420)
+        .child(&scroller)
+        .build();
+    (Dialog(dialog, app.parent()), content)
+}
+
+/// The error strip and the widget that carries it. `AdwBanner` belongs in a
+/// window's top bars, so the caller places it.
+pub fn error_banner() -> (Banner, gtk::Widget) {
+    let banner = adw::Banner::builder().build();
+    (Banner(banner.downgrade()), banner.upcast())
+}
+
+/// The scrollable column a page is built in: the box the page appends to, and
+/// the widget the stack page holds. A clamp keeps a group's lines to a readable
+/// width on a wide window, which a plain box lets run to the horizon.
+pub fn page_body() -> (gtk::Box, gtk::Widget) {
+    let content = column();
+    content.set_margin_start(24);
+    content.set_margin_end(24);
+    content.set_margin_top(18);
+    content.set_margin_bottom(24);
+    let clamp = adw::Clamp::builder()
+        .maximum_size(760)
+        .tightening_threshold(600)
+        .child(&content)
+        .build();
+    let scroller = gtk::ScrolledWindow::builder()
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .hexpand(true)
+        .child(&clamp)
+        .build();
+    (content, scroller.upcast())
+}
+
+/// The window frame, the error strip and the page stack. Every page starts empty
+/// and is filled by `App::build_page` when it becomes visible.
+pub fn full_window(app: &Rc<App>) -> Shell {
+    let window = adw::ApplicationWindow::builder()
+        .application(&app.application)
+        .title("Settings")
+        .default_width(960)
+        .default_height(680)
+        .icon_name("preferences-system")
+        .build();
+    // No `uflinux-settings` class here: the stylesheet that class pulls in draws
+    // the hand-built cards, rows and banners of the desktop shell's copy of these
+    // pages, and libadwaita draws all of those itself. The class stays on the
+    // quick panels, which are still hand-built in both interfaces.
+    window.set_widget_name("settings-window");
+    let view = adw::ToolbarView::new();
+    // The banner sits above the header: a failure is about the page, not about
+    // one control on it, and a banner pushes the content down as it appears.
+    let (banner, strip) = error_banner();
+    view.add_top_bar(&strip.downcast::<adw::Banner>().unwrap());
+    let heading = adw::WindowTitle::new("Settings", "");
+    let header = adw::HeaderBar::builder().title_widget(&heading).build();
+    let search = gtk::SearchEntry::new();
+    search.set_placeholder_text(Some("Search settings"));
+    search.set_width_request(200);
+    search.update_property(&[gtk::accessible::Property::Label("Search settings")]);
+    header.pack_start(&search);
+    view.add_top_bar(&header);
+    let stack = page_stack();
+    let navigation = gtk::ListBox::new();
+    navigation.add_css_class("navigation-sidebar");
+    navigation.set_selection_mode(gtk::SelectionMode::Single);
+    navigation.set_activate_on_single_click(true);
+    for (_, name) in crate::app::PAGES {
+        navigation.append(&adw::ActionRow::builder().title(tr(name)).build());
+    }
+    let sidebar = gtk::ScrolledWindow::builder()
+        .child(&navigation)
+        .hscrollbar_policy(gtk::PolicyType::Never)
+        .vexpand(true)
+        .build();
+    sidebar.set_size_request(220, -1);
+    // A split view's two halves are navigation pages, so each carries a title of
+    // its own; the content page's is the page the stack is showing.
+    let sidebar_page = adw::NavigationPage::builder()
+        .title("Settings")
+        .child(&sidebar)
+        .build();
+    let toasts = adw::ToastOverlay::new();
+    toasts.set_child(Some(&stack));
+    let content_page = adw::NavigationPage::builder()
+        .title("Settings")
+        .child(&toasts)
+        .build();
+    let split = adw::NavigationSplitView::new();
+    split.set_sidebar(Some(&sidebar_page));
+    split.set_content(Some(&content_page));
+    view.set_content(Some(&split));
+    window.set_content(Some(&view));
+    let slot = ToastSlot::default();
+    *slot.0.borrow_mut() = Some(toasts.downgrade());
+    unsafe { window.set_data(TOAST_KEY, slot) };
+    // Selecting a page goes either way: the sidebar drives the stack, and a
+    // search or a `--page` argument drives the sidebar back.
+    let weak = Rc::downgrade(app);
+    navigation.connect_row_selected(move |_, row| {
+        let (Some(app), Some(row)) = (weak.upgrade(), row) else {
+            return;
+        };
+        if let Some((id, _)) = crate::app::PAGES.get(row.index() as usize) {
+            app.open_page(id);
+        }
+    });
+    let weak = Rc::downgrade(app);
+    search.connect_search_changed(move |search| {
+        if let Some(app) = weak.upgrade() {
+            app.search_match(&search.text().to_lowercase());
+        }
+    });
+    stack_connect(app, &stack, &navigation, &heading);
+    let weak = Rc::downgrade(app);
+    window.connect_close_request(move |_| {
+        if let Some(app) = weak.upgrade() {
+            app.close_full();
+        }
+        glib::Propagation::Proceed
+    });
+    Shell {
+        window: window.upcast(),
+        stack,
+        banner,
+    }
+}
+
+/// One empty page per entry in `App::PAGES`, shared by both backends.
+fn page_stack() -> gtk::Stack {
+    let stack = gtk::Stack::new();
+    stack.set_hexpand(true);
+    stack.set_vexpand(true);
+    stack.set_transition_type(gtk::StackTransitionType::None);
+    for (id, name) in crate::app::PAGES {
+        let placeholder = gtk::Box::new(gtk::Orientation::Vertical, 0);
+        stack.add_titled(&placeholder, Some(id), name);
+        stack.page(&placeholder).set_visible(true);
+    }
+    stack
+}
+
+/// Pages are built on entry and destroyed on leave; see `App::build_page`. The
+/// sidebar selection and the header title follow the stack, so `--page`, a
+/// search and a quick panel's "Settings…" button all land highlighted.
+fn stack_connect(
+    app: &Rc<App>,
+    stack: &gtk::Stack,
+    navigation: &gtk::ListBox,
+    heading: &adw::WindowTitle,
+) {
+    let sidebar = navigation.downgrade();
+    let heading = heading.downgrade();
+    stack.connect_visible_child_name_notify(move |stack| {
+        let Some(name) = stack.visible_child_name() else {
+            return;
+        };
+        let Some(index) = crate::app::PAGES.iter().position(|(id, _)| *id == name) else {
+            return;
+        };
+        if let Some(list) = sidebar.upgrade() {
+            if list.selected_row().map(|row| row.index()) != Some(index as i32) {
+                list.select_row(list.row_at_index(index as i32).as_ref());
+            }
+        }
+        if let Some(heading) = heading.upgrade() {
+            heading.set_title(&tr(crate::app::PAGES[index].1));
+        }
+    });
+    let weak = Rc::downgrade(app);
+    stack.connect_visible_child_name_notify(move |stack| {
+        if let Some(app) = weak.upgrade() {
+            if let Some(page) = stack.visible_child_name() {
+                app.build_page(&page);
+            }
+        }
+    });
+}
