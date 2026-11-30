@@ -116,18 +116,38 @@ fi
 
 write_mkinitfs_conf
 
-# One kernel per device image; the package set is what selects it.
-kversion=$(ls /lib/modules)
+# One kernel boots each device image, and the package set is what selects it.
+# The only other module tree an image may carry is a flavour that exists to
+# carry an out-of-tree driver: the NVIDIA driver package depends on the driver
+# the "nvidia" flavour ships, so a PC image that installs it gets that kernel as
+# well. It is not the image's own kernel and nothing here boots it; the Settings
+# Graphics page adds a menu entry for it, which is what makes the driver
+# reachable, and the stock kernel staying installed is what keeps the machine
+# bootable in both directions of that transaction.
+kflavor=${UFLINUX_KERNEL_FLAVOR:?}
+kversion=""
+foreign=""
+for tree in /lib/modules/*; do
+	[ -d "$tree" ] || continue
+	case "${tree##*/}" in
+	*-"$kflavor")
+		if [ -n "$kversion" ]; then
+			foreign="$foreign ${tree##*/}"
+		else
+			kversion=${tree##*/}
+		fi ;;
+	*-uflinux-nvidia) ;;
+	*) foreign="$foreign ${tree##*/}" ;;
+	esac
+done
 [ -n "$kversion" ] || {
-	echo "device-rootfs: no kernel modules installed for $device" >&2
+	echo "device-rootfs: no $kflavor kernel installed for $device" >&2
 	exit 1
 }
-if [ "$(printf '%s\n' "$kversion" | wc -l)" != 1 ]; then
-	echo "device-rootfs: expected exactly one kernel for $device, got: $kversion" >&2
+if [ -n "$foreign" ]; then
+	echo "device-rootfs: more than one $kflavor kernel, or an unrelated one, for $device:$foreign" >&2
 	exit 1
 fi
-kflavor=${UFLINUX_KERNEL_FLAVOR:?}
-case "$kversion" in *-"$kflavor") ;; *) echo "Unexpected kernel ABI: $kversion" >&2; exit 1 ;; esac
 
 depmod -a "$kversion"
 
