@@ -113,6 +113,31 @@ def settle(timeout=60):
     raise AssertionError('The output layout never settled after the hotplug cycles')
 
 
+def adopted(name, timeout=60):
+    """Wait until the shell has drawn a named wallpaper for one compositor head.
+
+    GDK binds a freshly announced output the moment it sees it, and the head's
+    geometry comes back only as a reply to that bind, so a head removed before
+    the compositor has read the bind is never adopted and the failed bind is a
+    fatal registry error inside GDK. An emulated shell lags far behind the
+    compositor here: the head is in the compositor's own state, which is what the
+    Settings reads report, long before the shell has been allowed to bind it. A
+    named surface is the first observation a test can make of the bind having
+    been answered, so this is what has to be waited for before the head is
+    removed again; sleeping for a guess instead leaves the removal free to race
+    the bind, which is what used to kill the session on riscv64.
+    """
+    deadline = time.time() + timeout
+    while time.time() < deadline:
+        dead = died()
+        if dead:
+            raise AssertionError(dead)
+        if name in (layout()[1] or []):
+            return
+        time.sleep(.25)
+    raise AssertionError('The shell never drew a wallpaper for ' + name)
+
+
 before=config(state()['displays']['outputs'])
 assert before
 invalid=[{**o,'enabled':False} for o in before]
@@ -158,7 +183,7 @@ call({'action':'confirm-displays','id':identifier})
 # Private labwc test bindings create and remove a real headless output.
 subprocess.run(['wtype','-M','ctrl','-M','alt','-k','F10','-m','alt','-m','ctrl'],check=True)
 wait(lambda s:any(o['name']=='UF-TEST' for o in s['displays']['outputs']))
-time.sleep(.5) # Let the startup restore transaction finish.
+adopted('UF-TEST')
 with_virtual=config(state()['displays']['outputs'])
 virtual_only=[dict(o,enabled=o['name']=='UF-TEST') for o in with_virtual]
 identifier=call({'action':'apply-displays','outputs':virtual_only,'hdr':False})['id']
@@ -168,7 +193,7 @@ wait(lambda s:len(s['displays']['outputs'])==len(before) and any(o['enabled'] fo
 # A disappearing output during an unconfirmed change must also release the transaction.
 subprocess.run(['wtype','-M','ctrl','-M','alt','-k','F10','-m','alt','-m','ctrl'],check=True)
 wait(lambda s:any(o['name']=='UF-TEST' for o in s['displays']['outputs']))
-time.sleep(.5)
+adopted('UF-TEST')
 temporary=config(state()['displays']['outputs'])
 temporary[-1]['x']+=40
 call({'action':'apply-displays','outputs':temporary,'hdr':False})
