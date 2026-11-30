@@ -33,10 +33,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 
 /// Headline, the "not installed" explanation and the last broker error. The second
 /// column holds the service switch and is hidden together with the other sections.
-fn status(app: &Rc<App>) -> (gtk::Box, gtk::Box) {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Status");
+fn status(app: &Rc<App>) -> (Group, gtk::Box) {
+    let group = group_box("Status");
     let headline = description("");
     group.append(&headline);
     let problem = note("");
@@ -91,10 +89,8 @@ fn status(app: &Rc<App>) -> (gtk::Box, gtk::Box) {
 }
 
 /// RDP port, browser client, its port, and HTTPS.
-fn connectivity(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Connectivity");
+fn connectivity(app: &Rc<App>) -> Group {
+    let group = group_box("Connectivity");
     group.append(&description(
         "Both ports are reachable from every network this machine is joined to, so a non-standard port only hides the service.",
     ));
@@ -119,15 +115,17 @@ fn connectivity(app: &Rc<App>) -> gtk::Box {
     let live = warning.downgrade();
     let rdp_text = rdp_port.clone();
     let web_text = web_port.clone();
-    rdp_port.connect_changed(move |_| {
-        check_ports(&weak, &live, &rdp_text, &web_text);
+    on_field_changed(&rdp_port, {
+        let (weak, live, rdp_text, web_text) = (weak, live, rdp_text, web_text);
+        move || check_ports(&weak, &live, &rdp_text, &web_text)
     });
     let weak = Rc::downgrade(app);
     let live = warning.downgrade();
     let rdp_text = rdp_port.clone();
     let web_text = web_port.clone();
-    web_port.connect_changed(move |_| {
-        check_ports(&weak, &live, &rdp_text, &web_text);
+    on_field_changed(&web_port, {
+        let (weak, live, rdp_text, web_text) = (weak, live, rdp_text, web_text);
+        move || check_ports(&weak, &live, &rdp_text, &web_text)
     });
 
     let apply = gtk::Button::with_label(&tr("Apply port settings"));
@@ -140,8 +138,10 @@ fn connectivity(app: &Rc<App>) -> gtk::Box {
         let Some(app) = weak.upgrade() else {
             return;
         };
-        let (Some(rdp), Some(web)) = (parse_port(&rdp_entry.text()), parse_port(&web_entry.text()))
-        else {
+        let (Some(rdp), Some(web)) = (
+            parse_port(&field_text(&rdp_entry)),
+            parse_port(&field_text(&web_entry)),
+        ) else {
             show_warning(&trouble, "A port between 1 and 65535 is required");
             return;
         };
@@ -181,7 +181,7 @@ fn connectivity(app: &Rc<App>) -> gtk::Box {
                 .map(|app| app.state.borrow().rdp.web_port);
             Action::SetRdpWeb {
                 enabled,
-                port: parse_port(&web_entry.text())
+                port: parse_port(&field_text(&web_entry))
                     .or(current)
                     .unwrap_or(DEFAULT_RDP_WEB_PORT),
             }
@@ -211,12 +211,12 @@ fn connectivity(app: &Rc<App>) -> gtk::Box {
         if let Some(entry) = rdp_target.upgrade()
             && !entry.has_focus()
         {
-            entry.set_text(&state.rdp.rdp_port.to_string());
+            set_field_text(&entry, &state.rdp.rdp_port.to_string());
         }
         if let Some(entry) = web_target.upgrade()
             && !entry.has_focus()
         {
-            entry.set_text(&state.rdp.web_port.to_string());
+            set_field_text(&entry, &state.rdp.web_port.to_string());
         }
         if let Some(row) = row_target.upgrade() {
             row.set_sensitive(state.rdp.web_enabled);
@@ -226,10 +226,8 @@ fn connectivity(app: &Rc<App>) -> gtk::Box {
 }
 
 /// Certificate source, the two custom paths, and the privileged apply step.
-fn certificate(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Certificate");
+fn certificate(app: &Rc<App>) -> Group {
+    let group = group_box("Certificate");
     group.append(&description(
         "The certificate is what browser clients see when they connect. A self-signed certificate shows a warning the first time each browser is used.",
     ));
@@ -311,8 +309,8 @@ fn certificate(app: &Rc<App>) -> gtk::Box {
             return;
         };
         let custom = mode.selected() == 1;
-        let certificate = cert.text().trim().to_string();
-        let key_path = private.text().trim().to_string();
+        let certificate = field_text(&cert).trim().to_string();
+        let key_path = field_text(&private).trim().to_string();
         if custom && (certificate.is_empty() || key_path.is_empty()) {
             app.error("A certificate file and a private key file are both required");
             return;
@@ -388,13 +386,16 @@ fn certificate(app: &Rc<App>) -> gtk::Box {
         let usable = state.rdp.https;
         if let Some(entry) = cert_target.upgrade() {
             if !entry.has_focus() {
-                entry.set_text(state.rdp.custom_certificate_path.as_deref().unwrap_or(""));
+                set_field_text(
+                    &entry,
+                    state.rdp.custom_certificate_path.as_deref().unwrap_or(""),
+                );
             }
             cert_row.set_sensitive(usable);
         }
         if let Some(entry) = key_target.upgrade() {
             if !entry.has_focus() {
-                entry.set_text(state.rdp.custom_key_path.as_deref().unwrap_or(""));
+                set_field_text(&entry, state.rdp.custom_key_path.as_deref().unwrap_or(""));
             }
             key_row.set_sensitive(usable);
         }
@@ -408,10 +409,8 @@ fn certificate(app: &Rc<App>) -> gtk::Box {
 }
 
 /// Encoder policy for the host and what the probe found.
-fn codec_section(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Codecs");
+fn codec_section(app: &Rc<App>) -> Group {
+    let group = group_box("Codecs");
     group.append(&description(
         "H.264 gives the smoothest picture but only native clients use it. A browser client never negotiates H.264 and always falls back to QOI or RemoteFX.",
     ));
@@ -518,10 +517,8 @@ fn codec_section(app: &Rc<App>) -> gtk::Box {
 }
 
 /// Session limit and the live roster.
-fn session_section(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Sessions");
+fn session_section(app: &Rc<App>) -> Group {
+    let group = group_box("Sessions");
     group.append(&description(
         "Every session holds a logged-in desktop. More sessions means more memory and more CPU shared between them.",
     ));
@@ -596,7 +593,7 @@ fn session_section(app: &Rc<App>) -> gtk::Box {
         };
         clear(&list);
         if state.rdp.sessions.is_empty() {
-            list.append(&description("Nobody is connected right now."));
+            list.append(&empty("Nobody is connected right now."));
             return;
         }
         let Some(app) = weak.upgrade() else {
@@ -658,9 +655,9 @@ fn session_row(app: &Rc<App>, session: &RdpSession) -> gtk::Box {
 
 /// A labelled switch over the shared codec draft, like the Screen Capture page's
 /// whole-section resubmit.
-fn codec_switch(
+fn codec_switch<W: Append + ?Sized>(
     app: &Rc<App>,
-    parent: &gtk::Box,
+    parent: &W,
     draft: &Rc<RefCell<RdpCodecs>>,
     send: &Rc<dyn Fn()>,
     name: &str,
@@ -671,7 +668,7 @@ fn codec_switch(
     control.set_valign(gtk::Align::Center);
     control.update_property(&[gtk::accessible::Property::Label(name)]);
     control.set_active(get(&draft.borrow()));
-    parent.append(&row(name, &control));
+    parent.append_row(&row(name, &control));
     let guard = Rc::new(Cell::new(false));
     let send = send.clone();
     let draft = draft.clone();
@@ -694,31 +691,22 @@ fn codec_switch(
 }
 
 /// A labelled port entry that only accepts digits. Returns the entry and its row.
-fn port_field(parent: &gtk::Box, name: &str, value: &str) -> (gtk::Entry, gtk::Box) {
-    let field = gtk::Entry::builder().text(value).width_chars(8).build();
-    field.set_valign(gtk::Align::Center);
-    field.set_input_purpose(gtk::InputPurpose::Digits);
-    let row = row(name, &field);
-    parent.append(&row);
+fn port_field<W: Append + ?Sized>(parent: &W, name: &str, value: &str) -> (Field, Row) {
+    let (field, row) = entry_row(parent, name, value);
+    field_number(&field, 8);
     (field, row)
 }
 
-/// A labelled path entry with a file chooser next to it. Returns the entry and its
-/// row so the caller can hide the pair together.
-fn path_field(
+/// A labelled path entry with a file chooser beside it. Returns the entry and
+/// its row so the caller can hide the pair together.
+fn path_field<W: Append + ?Sized>(
     app: &Rc<App>,
-    parent: &gtk::Box,
+    parent: &W,
     name: &str,
     chooser: &str,
     value: &str,
-) -> (gtk::Entry, gtk::Box) {
-    let field = gtk::Entry::builder()
-        .text(value)
-        .hexpand(true)
-        .width_chars(28)
-        .build();
-    field.set_valign(gtk::Align::Center);
-    field.update_property(&[gtk::accessible::Property::Label(&tr(name))]);
+) -> (Field, Row) {
+    let (field, row) = entry_row(parent, name, value);
     let browse = gtk::Button::with_label(&tr("Browse…"));
     browse.set_valign(gtk::Align::Center);
     let weak = Rc::downgrade(app);
@@ -735,15 +723,13 @@ fn path_field(
             if let Ok(file) = dialog.open_future(app.parent().as_ref()).await
                 && let Some(path) = file.path().map(|path| path.to_string_lossy().to_string())
             {
-                field.set_text(&path);
+                set_field_text(&field, &path);
             }
         });
     });
-    let pair = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-    pair.append(&field);
-    pair.append(&browse);
-    let row = row(name, &pair);
-    parent.append(&row);
+    // The chooser belongs inside the row rather than beside it: one line, and
+    // the button travels with the text it fills.
+    field.add_suffix(&browse);
     (field, row)
 }
 
@@ -772,11 +758,13 @@ fn hide_warning(target: &glib::WeakRef<gtk::Label>) {
 fn check_ports(
     app: &Weak<App>,
     warning: &glib::WeakRef<gtk::Label>,
-    rdp_port: &gtk::Entry,
-    web_port: &gtk::Entry,
+    rdp_port: &Field,
+    web_port: &Field,
 ) {
-    let (Some(rdp), Some(web)) = (parse_port(&rdp_port.text()), parse_port(&web_port.text()))
-    else {
+    let (Some(rdp), Some(web)) = (
+        parse_port(&field_text(&rdp_port)),
+        parse_port(&field_text(&web_port)),
+    ) else {
         show_warning(warning, "A port between 1 and 65535 is required");
         return;
     };

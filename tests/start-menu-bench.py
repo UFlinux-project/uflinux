@@ -30,7 +30,11 @@ def ticks(pid):
 
 command('--hide')
 wait(lambda: status()['ready'] and status()['popup'] is None, 'Desktop did not prepare its hidden menus')
-assert 'libpulse' not in Path(f'/proc/{desktop}/maps').read_text(), 'Desktop links the audio backend'
+maps = Path(f'/proc/{desktop}/maps').read_text()
+assert 'libpulse' not in maps, 'Desktop links the audio backend'
+# The shell lives for the whole session and draws its own plain GTK4 panels.
+# libadwaita belongs to the Settings window, which is a separate process.
+assert 'libadwaita' not in maps, 'Desktop shell links libadwaita'
 baseline = pss(desktop)
 # The log holds GTK warnings with multi-byte characters, so the byte offset
 # must slice bytes, not the decoded text, or the marker loses its prefix.

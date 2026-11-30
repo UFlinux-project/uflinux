@@ -28,7 +28,8 @@ reads the desktop schemas when installed, taking precedence over `settings.ini`;
 the packaged schema override keeps the theme, icons, cursor and font consistent and
 selects the dark color scheme. User GSettings preferences for GTK3 and personal
 `settings.ini` files for GTK4 still take precedence. This is a CSS theme;
-UFLinux Settings remains a plain GTK4 app without a libadwaita dependency.
+UFLinux Settings draws its window with libadwaita and its taskbar popups with plain
+GTK4, both from one set of pages, and both follow this theme rather than their own.
 No global `GTK_THEME` override is set,
 so personal themes and accessibility preferences can take precedence. The theme
 package version and hashes are recorded with the image's resolved APK inventory.

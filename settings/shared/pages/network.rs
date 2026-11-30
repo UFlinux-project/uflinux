@@ -169,7 +169,7 @@ fn bluetooth_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
         *signature.borrow_mut() = now;
         clear(&devices);
         if listed.is_empty() {
-            devices.append(&description(
+            devices.append(&empty(
                 "No Bluetooth devices found. Scan to look for nearby devices.",
             ));
             return;
@@ -299,7 +299,7 @@ fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
         *signature.borrow_mut() = now;
         clear(&tunnels);
         if listed.is_empty() {
-            tunnels.append(&description(
+            tunnels.append(&empty(
                 "No VPN connections yet. Import a WireGuard client configuration to add one.",
             ));
             return;
@@ -498,7 +498,7 @@ fn vpn_import(app: &Rc<App>) {
         let profile = entry(&parent, "Name", &name);
         let endpoint = entry(&parent, "Endpoint host", &host);
         let mut fields = Vec::new();
-        for (key, label, secret) in [
+        for (key, label, hidden) in [
             ("WireGuard.PrivateKey", "Private key", true),
             ("WireGuard.PublicKey", "Server public key", false),
             ("WireGuard.Address", "Tunnel address", false),
@@ -513,11 +513,8 @@ fn vpn_import(app: &Rc<App>) {
             ),
         ] {
             let value = keys.get(key).map(String::as_str).unwrap_or("");
-            let input = if secret {
-                let input = entry(&parent, label, value);
-                input.set_visibility(false);
-                input.set_input_purpose(gtk::InputPurpose::Password);
-                input
+            let input = if hidden {
+                secret(&parent, label, value)
             } else {
                 entry(&parent, label, value)
             };
@@ -526,14 +523,14 @@ fn vpn_import(app: &Rc<App>) {
         parent.append(&button(&app, "Save VPN connection", move || {
             let mut keys = BTreeMap::new();
             for (key, input) in &fields {
-                let value = input.text().trim().to_string();
+                let value = field_text(&input).trim().to_string();
                 if !value.is_empty() {
                     keys.insert((*key).to_string(), value);
                 }
             }
             Action::VpnImport {
-                name: profile.text().to_string(),
-                host: endpoint.text().to_string(),
+                name: field_text(&profile).to_string(),
+                host: field_text(&endpoint).to_string(),
                 keys,
             }
         }));
@@ -690,7 +687,7 @@ pub fn authentication(app: &Rc<App>, request: AuthRequest) {
     let mut fields = Vec::new();
     for field in &request.fields {
         let input = if field.secret {
-            secret(&parent, &field.name)
+            secret(&parent, &field.name, "")
         } else {
             entry(&parent, &field.name, "")
         };
@@ -709,7 +706,7 @@ pub fn authentication(app: &Rc<App>, request: AuthRequest) {
         if let Some(app) = weak.upgrade() {
             let response = values
                 .iter()
-                .map(|(name, entry)| (name.clone(), entry.text().to_string()))
+                .map(|(name, entry)| (name.clone(), field_text(&entry).to_string()))
                 .collect();
             done.set(true);
             app.execute(
@@ -720,7 +717,7 @@ pub fn authentication(app: &Rc<App>, request: AuthRequest) {
                 Some(button.clone().upcast()),
             );
             for (_, entry) in values.iter() {
-                entry.set_text("");
+                set_field_text(entry, "");
             }
         }
     });
@@ -729,7 +726,7 @@ pub fn authentication(app: &Rc<App>, request: AuthRequest) {
     parent.append(&buttons);
     if let Some(window) = window {
         let weak = Rc::downgrade(app);
-        window.connect_close_request(move |_| {
+        window.on_close(move || {
             if !submitted.get() {
                 if let Some(app) = weak.upgrade() {
                     if app
@@ -744,24 +741,23 @@ pub fn authentication(app: &Rc<App>, request: AuthRequest) {
                     }
                 }
             }
-            glib::Propagation::Proceed
         });
         window.present();
     }
     if let Some((_, entry)) = fields.first() {
-        entry.grab_focus();
+        focus(entry);
     }
 }
 fn hidden_network(app: &Rc<App>) {
     let (window, parent) = dialog(app, "Join hidden Wi-Fi");
     let ssid = entry(&parent, "Network name (SSID)", "");
-    let password = secret(&parent, "Password");
+    let password = secret(&parent, "Password", "");
     parent.append(&description(
         "Leave the password empty for an open network. The exact network name is required.",
     ));
     parent.append(&button(app, "Connect", move || Action::ConnectHidden {
-        ssid: ssid.text().to_string(),
-        passphrase: password.text().to_string(),
+        ssid: field_text(&ssid).to_string(),
+        passphrase: field_text(&password).to_string(),
     }));
     window.present();
 }
@@ -934,9 +930,9 @@ fn connection(app: &Rc<App>, service: Service) {
         )]);
         if v4method.selected() == 1 {
             for (key, value) in [
-                ("Address", v4address.text()),
-                ("Netmask", v4mask.text()),
-                ("Gateway", v4gateway.text()),
+                ("Address", field_text(&v4address)),
+                ("Netmask", field_text(&v4mask)),
+                ("Gateway", field_text(&v4gateway)),
             ] {
                 if !value.is_empty() {
                     ipv4.insert(key.into(), value.to_string());
@@ -949,9 +945,9 @@ fn connection(app: &Rc<App>, service: Service) {
         )]);
         if v6method.selected() == 1 {
             for (key, value) in [
-                ("Address", v6address.text()),
-                ("PrefixLength", v6prefix.text()),
-                ("Gateway", v6gateway.text()),
+                ("Address", field_text(&v6address)),
+                ("PrefixLength", field_text(&v6prefix)),
+                ("Gateway", field_text(&v6gateway)),
             ] {
                 if !value.is_empty() {
                     ipv6.insert(key.into(), value.to_string());
@@ -963,13 +959,13 @@ fn connection(app: &Rc<App>, service: Service) {
             config: ConnectionConfig {
                 ipv4,
                 ipv6,
-                dns: split(&dns.text()),
-                domains: split(&domains.text()),
+                dns: split(&field_text(&dns)),
+                domains: split(&field_text(&domains)),
                 proxy: Proxy {
                     method: ["direct", "auto", "manual"][proxy.selected().min(2) as usize].into(),
-                    url: proxyurl.text().to_string(),
-                    servers: split(&servers.text()),
-                    excludes: split(&excludes.text()),
+                    url: field_text(&proxyurl).to_string(),
+                    servers: split(&field_text(&servers)),
+                    excludes: split(&field_text(&excludes)),
                 },
             },
         }
@@ -1004,9 +1000,7 @@ fn route_dialog(app: &Rc<App>, service: &Service) {
     parent.append(&description("Routes are saved for this connection and restored when it connects. Only routes created by UFLinux Settings are removed."));
     let current = route_summary(&service.interface);
     parent.append(&description(&current));
-    let rows = Rc::new(RefCell::new(
-        Vec::<(gtk::Entry, gtk::Entry, gtk::Entry)>::new(),
-    ));
+    let rows = Rc::new(RefCell::new(Vec::<(Field, Field, Field)>::new()));
     let group = column();
     parent.append(&group);
     let add = gtk::Button::with_label("Add route");
@@ -1024,13 +1018,13 @@ fn route_dialog(app: &Rc<App>, service: &Service) {
                     .borrow()
                     .iter()
                     .map(|(destination, gateway, metric)| Route {
-                        destination: destination.text().to_string(),
-                        gateway: if gateway.text().is_empty() {
+                        destination: field_text(&destination).to_string(),
+                        gateway: if field_text(&gateway).is_empty() {
                             None
                         } else {
-                            Some(gateway.text().to_string())
+                            Some(field_text(&gateway).to_string())
                         },
-                        metric: metric.text().parse().unwrap_or(u32::MAX),
+                        metric: field_text(&metric).parse().unwrap_or(u32::MAX),
                     })
                     .collect(),
             },
@@ -1064,11 +1058,10 @@ fn route_dialog(app: &Rc<App>, service: &Service) {
 }
 fn add_route(
     parent: &gtk::Box,
-    rows: &Rc<RefCell<Vec<(gtk::Entry, gtk::Entry, gtk::Entry)>>>,
+    rows: &Rc<RefCell<Vec<(Field, Field, Field)>>>,
     route: Option<Route>,
 ) {
-    let group = column();
-    group.add_css_class("settings-group");
+    let group = group_box("");
     let destination = entry(
         &group,
         "Destination (CIDR)",
@@ -1228,26 +1221,26 @@ fn enterprise_network(app: &Rc<App>) {
     );
     let identity = entry(&parent, "Identity", "");
     let anonymous = entry(&parent, "Anonymous identity (optional)", "");
-    let password = secret(&parent, "Password");
+    let password = secret(&parent, "Password", "");
     let domain = entry(&parent, "Server domain", "");
     let ca = certificate(app, &parent, "CA certificate");
     let cert = certificate(app, &parent, "Client certificate (TLS)");
     let key = certificate(app, &parent, "Client key (TLS)");
-    let key_password = secret(&parent, "Key password (optional)");
+    let key_password = secret(&parent, "Key password (optional)", "");
     parent.append(&button(app, "Save enterprise profile", move || {
         Action::System {
             operation: SystemAction::Enterprise {
                 profile: Enterprise {
-                    ssid: ssid.text().to_string(),
+                    ssid: field_text(&ssid).to_string(),
                     method: ["PEAP", "TTLS", "TLS"][method.selected().min(2) as usize].into(),
-                    identity: identity.text().to_string(),
-                    anonymous_identity: anonymous.text().to_string(),
-                    password: password.text().to_string(),
-                    server_domain: domain.text().to_string(),
+                    identity: field_text(&identity).to_string(),
+                    anonymous_identity: field_text(&anonymous).to_string(),
+                    password: field_text(&password).to_string(),
+                    server_domain: field_text(&domain).to_string(),
                     ca_pem: ca.borrow().clone(),
                     client_certificate_pem: cert.borrow().clone(),
                     private_key_pem: key.borrow().clone(),
-                    key_password: key_password.text().to_string(),
+                    key_password: field_text(&key_password).to_string(),
                 },
             },
         }

@@ -16,7 +16,9 @@ No GitHub Release or public Pages repository has been published from this worksp
 
 - 33 repository tests, ShellCheck and actionlint pass. A QMP regression test
   ensures successive power-button control connections release their sockets.
-- 21 Rust tests pass with frozen Cargo resolution and no libadwaita dependency.
+- 21 Rust tests pass with frozen Cargo resolution. libadwaita is a dependency of the
+  Settings window's crate alone; the desktop shell's library, the service and the
+  privileged helper do not link it, and the build gate checks all four binaries.
 - 31 selected-feature Ironbar tests and six ConnMan C tests pass.
 - Fresh signed-package installation checks ELF architecture, PIE, shared-library
   resolution, rejection of damaged signatures and preservation of edited defaults.

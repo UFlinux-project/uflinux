@@ -1,7 +1,16 @@
 # UFLinux Settings
 
-Plain GTK4 and Rust; no libadwaita, webview or GNOME settings daemon. The GUI exits
-when its last window closes. A separate GLib/GIO service maintains user-session
+Rust, and two interfaces of one codebase: the window is libadwaita, the taskbar
+popups are plain GTK4. Neither pulls in a webview or a GNOME settings daemon, and
+the window exits when its last page closes.
+
+The window (`app/`) and the library the resident desktop shell links (`ui/`)
+compile the same page sources (`shared/`) twice, against two widget backends of
+one contract in `widgets.rs`. That is what keeps libadwaita out of the process
+that lives for a whole login session: a feature could not, because cargo unifies
+features across the dependency graph, so the boundary had to be a crate boundary.
+
+A separate GLib/GIO service maintains user-session
 state, ConnMan authentication and display rollback. The privileged system helper
 uses polkit and normally exits after 45 idle seconds; saved additional routes keep
 its ConnMan subscription alive. Authentication uses libpolkit-agent-1 and PAM.
@@ -66,7 +75,11 @@ from the repository root after editing sources. Hardware and memory claims requi
 the integration/VM tests; a successful compile is not hardware certification.
 
 The window keeps its navigation sidebar visible at all times and puts the settings
-search field in the header bar, where it also pins minimize, maximize and close.
+search field in the header bar, with minimize, maximize and close. The libadwaita
+header takes that button layout from the desktop's `button-layout` setting rather
+than hard-coding it, so the image sets the layout in its GSettings override; the
+plain GTK shell, which has no such convention to follow, pins the same layout in
+code.
 The application icon is the themed `preferences-system` gear, so it follows the
 user's icon theme (Papirus-Dark by default) instead of branded artwork; the UFLinux
 leaf logo remains on the taskbar Start button and the boot splash, with its source

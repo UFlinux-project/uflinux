@@ -1,12 +1,22 @@
 # UFLinux Settings
 
-Settings is a Rust workspace using plain GTK4, application-local CSS and the
-user's GTK theme. It does not depend on libadwaita, GNOME Settings or GNOME
-Settings Daemon. Super+I opens the thirteen-page interface: the navigation sidebar stays
-visible and the header bar carries the settings search field plus minimize, maximize
-and close. Dynamic network
+Settings is a Rust workspace that draws one set of pages two ways. The window uses
+libadwaita at the same API floor as the file manager: `AdwPreferencesGroup` cards of
+`AdwActionRow`s inside an `AdwNavigationSplitView`, `AdwDialog` for the questions a
+page asks halfway through, and the user's GTK theme throughout. The taskbar popups
+and the resident desktop shell compile the same page sources against a plain GTK4
+backend with application-local CSS, so the process that stays up for a whole session
+links no Adwaita; the split is by crate, because a cargo feature cannot keep a
+dependency out of a library another crate in the same build already pulls in.
+Neither interface depends on GNOME Settings or GNOME Settings Daemon. Super+I opens
+the thirteen-page interface: the navigation sidebar stays visible and the header bar
+carries the settings search field plus minimize, maximize and close. Dynamic network
 lists use GtkListView; pages are constructed on demand and discarded when left.
 Image previews are bounded; arbitrary remote wallpapers are not downloaded.
+The Appearance page holds the wallpaper, the accent and the colour scheme. A scheme
+chosen there is saved with the rest of the appearance and applied to the window by
+`AdwStyleManager`, the one route that takes precedence over the image's own
+`color-scheme` setting; the taskbar popups follow the session theme either way.
 
 ```sh
 uflinux-settings --page network

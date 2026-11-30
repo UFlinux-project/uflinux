@@ -248,6 +248,10 @@ pub struct Appearance {
     pub window_previews: bool,
     pub wallpapers: Vec<Wallpaper>,
     pub color: String,
+    /// `"default"`, `"prefer-dark"`, `"force-dark"` or `"force-light"`. The
+    /// window applies it to itself; the desktop shell's panels follow the theme.
+    #[serde(default = "follow_desktop")]
+    pub color_scheme: String,
 }
 impl Default for Appearance {
     fn default() -> Self {
@@ -259,8 +263,12 @@ impl Default for Appearance {
                 fit: "fill".into(),
             }],
             color: "#102c46".into(),
+            color_scheme: "default".into(),
         }
     }
+}
+fn follow_desktop() -> String {
+    "default".into()
 }
 fn previews_enabled() -> bool {
     true

@@ -70,11 +70,9 @@ impl App {
         root.set_child(Some(&empty));
         let content = widgets::column();
         content.add_css_class("quick");
-        let banner = widgets::description("");
-        banner.set_visible(false);
-        banner.add_css_class("error");
-        content.append(&banner);
-        self.banner.borrow_mut().push(banner.downgrade());
+        let (banner, strip) = widgets::error_banner();
+        content.append(&strip);
+        self.banner.borrow_mut().push(banner);
         pages::quick(self, &content, panel);
         let scroll = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)

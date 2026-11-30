@@ -1540,10 +1540,8 @@ impl Panel {
             let button = gtk::Button::from_icon_name(fallback);
             button.set_tooltip_text(Some(name));
             let target = button.downgrade();
-            app.quick.bind_for(
-                uflinux_settings::app::Surface::Full,
-                &button,
-                move |snapshot| {
+            app.quick
+                .bind_for(settings_ui::app::Surface::Full, &button, move |snapshot| {
                     if let Some(button) = target.upgrade() {
                         let values = settings_core::panel::status(snapshot);
                         button.set_icon_name(&values[index].0);
@@ -1551,8 +1549,7 @@ impl Panel {
                         button
                             .update_property(&[gtk::accessible::Property::Label(&values[index].1)]);
                     }
-                },
-            );
+                });
             let weak = self.app.clone();
             let output = monitor
                 .connector()
@@ -1579,7 +1576,7 @@ impl Panel {
         let weak_panel = Rc::downgrade(self);
         let last_zone = RefCell::new(String::new());
         app.quick.bind_for(
-            uflinux_settings::app::Surface::Full,
+            settings_ui::app::Surface::Full,
             &clock_label,
             move |snapshot| {
                 if *last_zone.borrow() != snapshot.datetime.timezone {

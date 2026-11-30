@@ -31,10 +31,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 }
 
 /// Headline, the last helper error, the master switch and the service controls.
-fn status(app: &Rc<App>) -> (gtk::Box, gtk::Box) {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Status");
+fn status(app: &Rc<App>) -> (Group, gtk::Box) {
+    let group = group_box("Status");
     let headline = description("");
     group.append(&headline);
     let problem = note("");
@@ -123,10 +121,8 @@ fn status(app: &Rc<App>) -> (gtk::Box, gtk::Box) {
 
 /// Configured queues with their per-printer controls, plus the entry point for
 /// adding a printer.
-fn printer_section(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Printers");
+fn printer_section(app: &Rc<App>) -> Group {
+    let group = group_box("Printers");
     let list = column();
     group.append(&list);
     let last = Rc::new(RefCell::new(String::new()));
@@ -163,7 +159,7 @@ fn printer_section(app: &Rc<App>) -> gtk::Box {
             return;
         };
         if state.printing.queues.is_empty() {
-            list.append(&description("No printers are configured yet."));
+            list.append(&empty("No printers are configured yet."));
         }
         for queue in &state.printing.queues {
             list.append(&printer_row(&app, queue));
@@ -290,10 +286,8 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> gtk::Box {
 }
 
 /// Sharing, and the devices that were found but have no queue yet.
-fn discovery_section(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Sharing and discovery");
+fn discovery_section(app: &Rc<App>) -> Group {
+    let group = group_box("Sharing and discovery");
     group.append(&description(
         "Discovery finds network printers advertised on the local network. Sharing offers your printers to other machines on it.",
     ));
@@ -350,7 +344,7 @@ fn discovery_section(app: &Rc<App>) -> gtk::Box {
         };
         clear(&list);
         if state.printing.devices.is_empty() {
-            list.append(&description("No unconfigured devices were found."));
+            list.append(&empty("No unconfigured devices were found."));
             return;
         }
         let Some(app) = weak.upgrade() else {
@@ -389,10 +383,8 @@ fn discovered_row(app: &Rc<App>, device: &DiscoveredDevice) -> gtk::Box {
 
 /// The scanner list. A scanner needs no queue, so this section reports what
 /// SANE found and points at the application that uses it.
-fn scanner_section(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Scanners");
+fn scanner_section(app: &Rc<App>) -> Group {
+    let group = group_box("Scanners");
     group.append(&description(
         "Document Scanner opens any device listed here. A USB scanner has to be connected before the service starts.",
     ));
@@ -417,12 +409,16 @@ fn scanner_section(app: &Rc<App>) -> gtk::Box {
         };
         clear(&list);
         if state.printing.scanners.is_empty() {
-            list.append(&description("No scanners were detected."));
+            list.append(&empty("No scanners were detected."));
             return;
         }
         for scanner in &state.printing.scanners {
             let line = column();
-            line.append(&description(&format!("{} · {}", scanner.title(), scanner.kind.label())));
+            line.append(&description(&format!(
+                "{} · {}",
+                scanner.title(),
+                scanner.kind.label()
+            )));
             line.append(&muted(&scanner.name));
             list.append(&line);
         }
@@ -463,8 +459,7 @@ fn add_printer(app: &Rc<App>, device: Option<&DiscoveredDevice>) {
             .collect::<Vec<_>>();
         let mut labels = vec!["Another discovered device…"];
         labels.extend(texts.iter().map(String::as_str));
-        let pick = gtk::DropDown::from_strings(&labels);
-        parent.append(&row("Another discovered device", &pick));
+        let pick = combo_row(&parent, "Another discovered device", &labels, 0);
         let address = uri.clone();
         let field = name.clone();
         pick.connect_selected_notify(move |pick| {
@@ -494,8 +489,8 @@ fn add_printer(app: &Rc<App>, device: Option<&DiscoveredDevice>) {
         let Some(app) = weak.upgrade() else {
             return;
         };
-        let queue = name_field.text().trim().to_string();
-        let address = uri_field.text().trim().to_string();
+        let queue = field_text(&name_field).trim().to_string();
+        let address = field_text(&uri_field).trim().to_string();
         if let Some(text) = problem_with(&queue, &address) {
             if let Some(label) = trouble_ref.upgrade() {
                 label.set_text(&text);
@@ -508,7 +503,7 @@ fn add_printer(app: &Rc<App>, device: Option<&DiscoveredDevice>) {
                 operation: PrintingSystemAction::AddPrinter {
                     name: queue,
                     uri: address,
-                    driver: driver_field.text().trim().to_string(),
+                    driver: field_text(&driver_field).trim().to_string(),
                 },
             },
             Some(button.clone().upcast()),
@@ -545,7 +540,8 @@ fn problem_with(name: &str, uri: &str) -> Option<String> {
     let scheme = uri.split(':').next().unwrap_or("");
     if !matches!(
         scheme,
-        "ipp" | "ipps"
+        "ipp"
+            | "ipps"
             | "https"
             | "http"
             | "socket"

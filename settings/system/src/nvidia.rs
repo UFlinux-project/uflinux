@@ -168,7 +168,9 @@ pub fn execute(action: &NvidiaSystemAction) -> Result<Value> {
 /// writers must not interleave, so they share one lock rather than each keeping
 /// its own.
 fn boot_lock() -> Result<std::sync::MutexGuard<'static, ()>> {
-    boot::LOCK.lock().map_err(|_| "Boot configuration is busy".to_string())
+    boot::LOCK
+        .lock()
+        .map_err(|_| "Boot configuration is busy".to_string())
 }
 
 /// Takes the partition down to the state a machine without the driver should be
@@ -636,9 +638,11 @@ mod tests {
         assert!(stock_entry("linux /vmlinuz\n", Kind::Grub).is_none());
         // No microcode on the partition is ordinary on a machine with neither
         // CPU vendor's package installed.
-        let (ucode, _) =
-            stock_entry("linux /vmlinuz root=/dev/sda2\n\tinitrd /initramfs\n", Kind::Grub)
-                .unwrap();
+        let (ucode, _) = stock_entry(
+            "linux /vmlinuz root=/dev/sda2\n\tinitrd /initramfs\n",
+            Kind::Grub,
+        )
+        .unwrap();
         assert!(ucode.is_empty());
     }
 
@@ -659,7 +663,9 @@ mod tests {
         // The body is untouched, so the entry still boots the driver kernel
         // with the microcode the stock entry uses.
         assert!(text.contains("\tlinux /vmlinuz-uflinux-nvidia root=UUID=1f6c"));
-        assert!(text.contains("\tinitrd /amd-ucode.img /intel-ucode.img /initramfs-uflinux-nvidia"));
+        assert!(
+            text.contains("\tinitrd /amd-ucode.img /intel-ucode.img /initramfs-uflinux-nvidia")
+        );
     }
 
     #[test]
@@ -704,10 +710,7 @@ mod tests {
             "set default=0\n{}\nmenuentry 'Other' {{ }}\n",
             entry_block(GENERATED).join("\n")
         );
-        assert_eq!(
-            strip_block(&text),
-            "set default=0\nmenuentry 'Other' { }\n"
-        );
+        assert_eq!(strip_block(&text), "set default=0\nmenuentry 'Other' { }\n");
     }
 
     #[test]
@@ -740,7 +743,8 @@ mod tests {
 
     #[test]
     fn a_partition_without_entries_has_no_layout() {
-        let root = std::env::temp_dir().join(format!("uflinux-nvidia-empty-{}", std::process::id()));
+        let root =
+            std::env::temp_dir().join(format!("uflinux-nvidia-empty-{}", std::process::id()));
         let _ = fs::remove_dir_all(&root);
         fs::create_dir_all(root.join("lost+found")).unwrap();
         assert_eq!(layout(&root), None);

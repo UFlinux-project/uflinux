@@ -192,12 +192,10 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         configurations.replace(s.displays.outputs.iter().map(Output::config).collect());
         changed.set(false);
         for output in &s.displays.outputs {
-            let form = column();
-            form.add_css_class("settings-group");
-            section(
-                &form,
-                &format!("{} · {} {}", output.name, output.make, output.model),
-            );
+            let form = group_box(&format!(
+                "{} · {} {}",
+                output.name, output.make, output.model
+            ));
             let enabled = gtk::CheckButton::with_label("Enabled");
             enabled.set_active(output.enabled);
             form.append(&enabled);
@@ -215,8 +213,10 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                 })
                 .collect::<Vec<_>>();
             let strings = modes.iter().map(String::as_str).collect::<Vec<_>>();
-            let mode = gtk::DropDown::from_strings(&strings);
-            mode.set_selected(
+            let mode = combo_row(
+                &form,
+                "Resolution and refresh rate",
+                &strings,
                 output
                     .current
                     .as_ref()
@@ -229,7 +229,6 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                     })
                     .unwrap_or(0) as u32,
             );
-            form.append(&row("Resolution and refresh rate", &mode));
             let scale = gtk::SpinButton::with_range(0.5, 4., 0.25);
             scale.set_digits(2);
             scale.set_value(output.scale);
@@ -458,7 +457,7 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
 }
 pub fn confirmation(app: &Rc<App>, id: u64) {
     let (window, parent) = dialog(app, "Keep these display settings?");
-    window.set_default_height(180);
+    window.set_height(180);
     parent.append(&description(
         "The previous configuration returns automatically in 15 seconds if you do not confirm.",
     ));

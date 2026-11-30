@@ -72,7 +72,7 @@ fn screenshots(
     });
 
     let folder = entry(parent, "Screenshot folder", &draft.borrow().screenshot_dir);
-    folder.set_placeholder_text(Some("Pictures/Screenshots"));
+    set_placeholder(&folder, "Pictures/Screenshots");
     let picker = gtk::Button::with_label(&tr("Choose…"));
     picker.set_valign(gtk::Align::Center);
     parent.append(&row("Change folder", &picker));
@@ -103,7 +103,7 @@ fn screenshots(
     let send4 = send.clone();
     let draft4 = draft.clone();
     folder.connect_changed(move |entry| {
-        draft4.borrow_mut().screenshot_dir = entry.text().to_string();
+        draft4.borrow_mut().screenshot_dir = field_text(&entry).to_string();
         send4();
     });
 
@@ -497,19 +497,17 @@ fn option(
     });
 }
 
-/// A labelled DropDown over a fixed set of strings.
-fn dropdown(parent: &gtk::Box, label: &str, strings: &[String]) -> gtk::DropDown {
+/// A labelled pick-one list over a fixed set of strings.
+fn dropdown<W: Append + ?Sized>(parent: &W, label: &str, strings: &[String]) -> Combo {
     let refs = strings
         .iter()
         .map(|string| string.as_str())
         .collect::<Vec<_>>();
-    let drop = gtk::DropDown::from_strings(&refs);
-    parent.append(&row(label, &drop));
-    drop
+    combo_row(parent, label, &refs, 0)
 }
 
-/// Refresh a DropDown's selection from state without echoing the change back.
-fn bind_dropdown(app: &Rc<App>, drop: &gtk::DropDown, index: impl Fn(&Snapshot) -> u32 + 'static) {
+/// Refresh a pick-one list's selection from state without echoing the change back.
+fn bind_dropdown(app: &Rc<App>, drop: &Combo, index: impl Fn(&Snapshot) -> u32 + 'static) {
     let target = drop.downgrade();
     app.bind_for(Surface::Full, drop, move |state| {
         if let Some(drop) = target.upgrade() {
@@ -557,13 +555,7 @@ fn switch(
     });
 }
 
-fn spin(
-    parent: &gtk::Box,
-    name: &str,
-    min: f64,
-    max: f64,
-    value: f64,
-) -> (gtk::SpinButton, gtk::Box) {
+fn spin(parent: &gtk::Box, name: &str, min: f64, max: f64, value: f64) -> (gtk::SpinButton, Row) {
     let spin = gtk::SpinButton::with_range(min, max, 1.);
     spin.set_value(value);
     spin.set_valign(gtk::Align::Center);

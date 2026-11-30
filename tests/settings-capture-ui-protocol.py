@@ -31,8 +31,22 @@ def tree():
 
 
 def find(name, roles=()):
-    return next((a for a in tree()
-                 if a.name == name and (not roles or a.getRoleName() in roles)), None)
+    """A control by its visible label. Plain GTK4 puts a label beside the
+    control and names the control with it; a libadwaita row carries the title
+    itself and holds the control inside. Accept either shape."""
+    nodes = tree()
+    exact = next((a for a in nodes
+                  if a.name == name and (not roles or a.getRoleName() in roles)), None)
+    if exact is not None or not roles:
+        return exact
+    for row in (a for a in nodes if a.name == name):
+        queue = [row]
+        while queue:
+            child = queue.pop()
+            if child.getRoleName() in roles:
+                return child
+            queue.extend(c for c in child if c)
+    return None
 
 
 def click(a):
@@ -62,12 +76,12 @@ def active(a):
 
 # The page is already showing, and the whole section is written back on each change.
 before = state()['screen_capture']
-# Rows are looked up by their visible label. GTK4 exposes a DropDown's accessible
-# name differently across versions, but the row label itself is always there, and
-# the control is appended with it.
-wait(lambda: find('Image format', ('label',)), 'Screenshot controls are missing')
-wait(lambda: find('Video quality', ('label',)), 'Recording controls are missing')
-wait(lambda: find('GPU screen recorder', ('label',)), 'Backend status is missing')
+# Rows are looked up by their visible label, whichever widget set drew them:
+# GTK4 exposes a DropDown's accessible name differently across versions, and a
+# libadwaita row names itself rather than its parts, so only the label is fixed.
+wait(lambda: find('Image format'), 'Screenshot controls are missing')
+wait(lambda: find('Video quality'), 'Recording controls are missing')
+wait(lambda: find('GPU screen recorder'), 'Backend status is missing')
 wait(lambda: find('Copy to clipboard', SWITCH_ROLES), 'Clipboard switch is missing')
 click(find('Copy to clipboard', SWITCH_ROLES))
 wait(lambda: state()['screen_capture']['copy_to_clipboard'] != before['copy_to_clipboard'],

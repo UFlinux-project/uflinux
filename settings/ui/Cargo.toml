@@ -1,13 +1,18 @@
 [package]
-name = "uflinux-settings"
+name = "settings-ui"
 version.workspace = true
 edition.workspace = true
 rust-version.workspace = true
 license.workspace = true
 build = "build.rs"
 
+# The controls the resident desktop shell draws: quick panels, the Start menu's
+# neighbours and the polkit prompt. Deliberately free of libadwaita, so the
+# process that stays resident for the whole session does not map it; the full
+# Settings window (../app) is the libadwaita interface.
 [lib]
-path = "../shared/settings_ui.rs"
+name = "settings_ui"
+path = "src/lib.rs"
 
 [dependencies]
 settings-core.workspace = true

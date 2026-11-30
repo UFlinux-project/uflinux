@@ -21,9 +21,9 @@ class PageTests(unittest.TestCase):
     """The Printing page has to be reachable and covered by the tests."""
 
     def test_page_is_registered(self):
-        self.assertIn('("printing", "Printing")', read(ROOT / 'settings/ui/src/app.rs'))
+        self.assertIn('("printing", "Printing")', read(ROOT / 'settings/shared/app.rs'))
         self.assertIn('"printing" => printing::page(app, parent)',
-                      read(ROOT / 'settings/ui/src/pages/mod.rs'))
+                      read(ROOT / 'settings/app/src/pages/mod.rs'))
 
     def test_smoke_and_vm_tests_cover_the_page(self):
         self.assertIn('printing', read(ROOT / 'tests/settings-smoke.sh'))

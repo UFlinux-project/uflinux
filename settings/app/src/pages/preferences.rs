@@ -33,9 +33,11 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
             .map(|a| a.display_name().to_string())
             .collect::<Vec<_>>();
         let refs = names.iter().map(String::as_str).collect::<Vec<_>>();
-        let drop = gtk::DropDown::from_strings(&refs);
         let current = gio::AppInfo::default_for_type(types[0], false);
-        drop.set_selected(
+        let drop = combo_row(
+            parent,
+            name,
+            &refs,
             current
                 .as_ref()
                 .and_then(|c| choices.iter().position(|a| a.equal(c)))
@@ -55,7 +57,6 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
                 }
             }
         });
-        parent.append(&row(name, &drop));
     }
     let mime = entry(parent, "Another MIME type", "");
     let choose = gtk::Button::with_label("Choose application…");
@@ -64,7 +65,7 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
         let Some(app) = weak.upgrade() else {
             return;
         };
-        let content = mime.text();
+        let content = field_text(&mime);
         if content.is_empty() || !content.contains('/') || content.chars().any(char::is_whitespace)
         {
             app.error("Enter a MIME type such as text/markdown");
@@ -80,9 +81,8 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
             .map(|a| a.display_name().to_string())
             .collect::<Vec<_>>();
         let refs = names.iter().map(String::as_str).collect::<Vec<_>>();
-        let select = gtk::DropDown::from_strings(&refs);
-        select.set_enable_search(true);
-        parent.append(&select);
+        let select = combo_row(&parent, "Application", &refs, 0);
+        combo_enable_search(&select, true);
         let save = gtk::Button::with_label("Use this application");
         let weak = Rc::downgrade(&app);
         let mime = content.to_string();
@@ -169,22 +169,20 @@ pub fn datetime(app: &Rc<App>, parent: &gtk::Box) {
     zones.sort();
     zones.dedup();
     let names = zones.iter().map(String::as_str).collect::<Vec<_>>();
-    let timezone = gtk::DropDown::from_strings(&names);
-    timezone.set_enable_search(true);
-    timezone.set_selected(
+    let timezone = combo_row(
+        parent,
+        "Region / city",
+        &names,
         zones
             .iter()
             .position(|z| z == &app.state.borrow().datetime.timezone)
             .unwrap_or_else(|| zones.iter().position(|z| z == "UTC").unwrap_or(0)) as u32,
     );
-    parent.append(&row("Region / city", &timezone));
-    let choices = zones.clone();
+    // Several hundred zones: the list has to be searched, not scrolled.
+    combo_enable_search(&timezone, true);
     parent.append(&button(app, "Apply timezone", move || Action::System {
         operation: SystemAction::SetTimezone {
-            timezone: choices
-                .get(timezone.selected() as usize)
-                .cloned()
-                .unwrap_or_else(|| "UTC".into()),
+            timezone: combo_text(&timezone),
         },
     }));
     section(parent, "Manual date and time");
@@ -262,6 +260,29 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
             Action::SetAppearance { appearance }
         },
     );
+    let schemes = [
+        ("default", "Follow the desktop"),
+        ("prefer-dark", "Dark, if the theme allows"),
+        ("force-dark", "Always dark"),
+        ("force-light", "Always light"),
+    ];
+    let scheme = choose(
+        parent,
+        "Colour scheme",
+        &schemes,
+        &app.state.borrow().appearance.color_scheme,
+    );
+    let picker = Rc::downgrade(app);
+    let ids = schemes.iter().map(|(id, _)| *id).collect::<Vec<_>>();
+    scheme.connect_selected_notify(move |pick| {
+        let (Some(app), Some(id)) = (picker.upgrade(), ids.get(pick.selected() as usize)) else {
+            return;
+        };
+        let mut appearance = app.appearance();
+        appearance.color_scheme = (*id).to_string();
+        app.execute(Action::SetAppearance { appearance }, None);
+    });
+    parent.append(&description("The desktop’s own scheme is dark. A choice here wins over it and is saved with the wallpaper."));
     parent.append(&description("Choose a local wallpaper. Images are limited to 16 megapixels and 32 MiB to keep memory use predictable."));
     let mut outputs = vec![("*".to_string(), "All displays".to_string())];
     outputs.extend(
@@ -384,7 +405,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
             .upgrade()
             .map(|a| a.state.borrow().appearance.clone())
             .unwrap_or_default();
-        appearance.color = color.text().to_string();
+        appearance.color = field_text(&color).to_string();
         appearance.wallpapers.retain(|w| w.output != id);
         appearance.wallpapers.push(Wallpaper {
             output: id,

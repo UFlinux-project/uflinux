@@ -51,6 +51,28 @@ def click(a):
     action=a.queryAction()
     assert action.nActions, 'Control has no keyboard/accessibility action: '+a.name
     assert action.doAction(0)
+def row_named(name):
+    # A row of hand-built GTK is a box whose label child carries the title; a
+    # libadwaita row is one node that carries its own title. Either way this
+    # returns the node the control lives under.
+    nodes=tree()
+    label=next((a for a in nodes if a.name==name and a.getRoleName()=='label'),None)
+    if label is not None:return label.parent
+    return next((a for a in nodes if a.name==name
+                 and a.getRoleName() in ('list item','panel','row')),None)
+def control_in(node,roles):
+    # The control inside a row, however deep the widget set nests it.
+    queue=[node]
+    while queue:
+        a=queue.pop()
+        if a.getRoleName() in roles:return a
+        queue.extend([c for c in a if c])
+    return None
+def sheet(name):
+    # A sheet is its own window in the desktop shell's copy of these pages and a
+    # dialog node inside the frame in the libadwaita one.
+    return next((a for a in tree() if a.name==name
+                 and a.getRoleName() in ('frame','dialog')),None)
 current=['network']
 def page(name):
     command('uflinux-settings','--page',name);current[0]=name;time.sleep(.2)
@@ -140,7 +162,7 @@ wait(lambda:state()['displays']['pending'],'Dragging was not applied')
 wait(lambda:next(o['x'] for o in state()['displays']['outputs'] if o['name']==first['name'])==new_x,'Numeric field and applied layout differ')
 click(wait(lambda:find('Revert','button'),'Missing display confirmation dialog'))
 wait(lambda:state()['displays']['pending'] is None,'Display revert did not finish')
-wait(lambda:find('Keep these display settings?','frame') is None,'Display confirmation dialog did not close')
+wait(lambda:sheet('Keep these display settings?') is None,'Display confirmation dialog did not close')
 time.sleep(.3)
 
 # Install two harmless fixture applications, preserving a third association.
@@ -152,10 +174,11 @@ a=DesktopAppInfo.new('uflinux-test-A.desktop')
 assert a and a.set_as_default_for_type('x-scheme-handler/http')
 assert a.set_as_default_for_type('application/x-uflinux-unrelated')
 page('default-apps')
-label=wait(lambda:find('Web browser','label'),'Default browser row is missing')
-row=label.parent
-combo=next(child for child in row if child.getRoleName()=='combo box')
-click(next(child for child in combo if child.getRoleName()=='toggle button'))
+row=wait(lambda:row_named('Web browser'),'Default browser row is missing')
+row=row_named('Web browser')
+combo=control_in(row,('combo box',))
+assert combo is not None,'The browser row has no picker: '+diagnostics()
+click(control_in(combo,('toggle button','button','push button')) or combo)
 wait(lambda:find('UFLinux Test B','label'),'The browser dropdown did not open')
 target=find('UFLinux Test B','label')
 while target.getRoleName()!='list item':
@@ -177,8 +200,8 @@ print('GTK display drag/numeric synchronization, apply/revert and default-app as
 # and joining the shared page frame must not resize the window.
 before=window_size()
 page('performance')
-row=wait(lambda:find('Workarounds for CPU vulnerabilities','label'),'Mitigations row is missing')
-switch=next((child for child in row.parent if child.getRoleName() in ('switch','toggle button','check box')),None)
+row=wait(lambda:row_named('Workarounds for CPU vulnerabilities'),'Mitigations row is missing')
+switch=control_in(row,('switch','toggle button','check box'))
 assert switch is not None,'Mitigations row has no control: '+diagnostics()
 assert wait(lambda:any('Configured:' in (a.name or '') for a in tree() if a.getRoleName()=='label'),
             'The page never reports what the boot entries are configured to do')

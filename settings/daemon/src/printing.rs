@@ -12,9 +12,7 @@
 
 use glib::variant::ToVariant;
 use serde_json::Value;
-use settings_core::{
-    Printing, PrintingObservation, PrintingSystemAction, bus,
-};
+use settings_core::{Printing, PrintingObservation, PrintingSystemAction, bus};
 
 /// Presence of the package. Nothing is probed while the scheduler is missing.
 const CUPSD_BINARY: &str = "/usr/sbin/cupsd";

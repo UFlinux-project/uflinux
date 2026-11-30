@@ -22,18 +22,18 @@ pub struct App {
     pub authorization_active: Cell<bool>,
     pub submenu_open: Cell<bool>,
     pub submenu_epoch: Cell<u64>,
-    full: RefCell<Option<gtk::ApplicationWindow>>,
+    full: RefCell<Option<gtk::Window>>,
     quick: RefCell<Option<gtk::ApplicationWindow>>,
     pub stack: RefCell<Option<gtk::Stack>>,
     full_bindings: RefCell<Vec<Binding>>,
     quick_bindings: RefCell<Vec<Binding>>,
-    banner: RefCell<Vec<glib::WeakRef<gtk::Label>>>,
+    banner: RefCell<Vec<widgets::Banner>>,
     quick_output: RefCell<String>,
     quick_panel: RefCell<String>,
     started: Instant,
     auth_id: Cell<u64>,
     pub quick_auth: RefCell<Option<gtk::Box>>,
-    pub auth_window: RefCell<Option<gtk::ApplicationWindow>>,
+    pub auth_window: RefCell<Option<widgets::Dialog>>,
     activation: Cell<Instant>,
     first_frame: Cell<bool>,
     loaded: Cell<bool>,
@@ -77,7 +77,7 @@ pub fn run() {
         css.load_from_string(&format!(
             "{}\n{}",
             crate::popup::CSS,
-            include_str!("../assets/style.css")
+            include_str!("style.css")
         ));
         if let Some(display) = gtk::gdk::Display::default() {
             gtk::style_context_add_provider_for_display(
@@ -174,13 +174,36 @@ pub fn run() {
     application.run();
     controller.borrow_mut().take();
 }
+/// What a write that succeeded says, when the page it came from shows no answer
+/// of its own. Everything not listed here refreshes from the service's snapshot,
+/// which is the answer; a toast on top of it would only be noise.
+fn confirmation(action: &Action) -> Option<&'static str> {
+    use Action::*;
+    match action {
+        SetPowerProfile { .. } => Some("Power mode saved"),
+        SetProfile { .. } => Some("Device profile saved"),
+        SetAppearance { .. } => Some("Appearance saved"),
+        SetScreenCapture { .. } => Some("Recorder settings saved"),
+        System {
+            operation: SystemAction::SetTimezone { .. },
+        } => Some("Timezone updated"),
+        System {
+            operation: SystemAction::SetTime { .. },
+        } => Some("Clock updated"),
+        System {
+            operation: SystemAction::SetMitigations { .. },
+        } => Some("Kernel mitigations updated"),
+        _ => None,
+    }
+}
+
 impl App {
     /// Create quick controls inside the desktop's GTK process. Full Settings
     /// remains an independently launched application.
     pub fn for_desktop(application: &gtk::Application) -> Rc<Self> {
         let began = Instant::now();
         let css = gtk::CssProvider::new();
-        css.load_from_string(include_str!("../assets/style.css"));
+        css.load_from_string(include_str!("style.css"));
         if let Some(display) = gtk::gdk::Display::default() {
             gtk::style_context_add_provider_for_display(
                 &display,
@@ -348,6 +371,7 @@ impl App {
             return;
         };
         let previous = self.state.replace(state.clone());
+        widgets::apply_color_scheme(&state.appearance.color_scheme);
         if self.desktop_mode && previous.appearance != state.appearance {
             if let Some(request) = self.background_request.borrow().as_ref() {
                 request();
@@ -416,15 +440,19 @@ impl App {
                 break;
             }
         }
-        self.banner.borrow_mut().retain(|target| {
-            if let Some(label) = target.upgrade() {
-                label.set_text(message);
-                label.set_visible(!message.is_empty());
-                true
-            } else {
-                false
-            }
+        self.banner.borrow_mut().retain(|banner| {
+            banner.set_message(message);
+            banner.is_alive()
         });
+    }
+    /// Confirmation of a write, on the window the user is looking at. Only the
+    /// actions whose result is not on the page get one: everywhere else the page
+    /// refreshes from the service's own snapshot, and a toast on every switch
+    /// would be noise over an answer the user can already see.
+    pub fn toast(&self, message: &str) {
+        if let Some(window) = &*self.full.borrow() {
+            widgets::toast(window, message);
+        }
     }
     pub fn execute(self: &Rc<Self>, action: Action, button: Option<gtk::Widget>) {
         if let Some(widget) = &button {
@@ -467,6 +495,9 @@ impl App {
                 match result {
                     Err(error) => app.error(&error),
                     Ok(value) => {
+                        if let Some(message) = confirmation(&action) {
+                            app.toast(message);
+                        }
                         if matches!(action, Action::ApplyDisplays { .. }) {
                             if let Some(id) = value.get("id").and_then(|v| v.as_u64()) {
                                 pages::display_confirmation(&app, id);
@@ -514,110 +545,45 @@ impl App {
         self.close_start();
     }
     fn create_full(self: &Rc<Self>) {
-        let window = gtk::ApplicationWindow::builder()
-            .application(&self.application)
-            .title("Settings")
-            .default_width(880)
-            .default_height(640)
-            .icon_name("preferences-system")
-            .build();
-        window.add_css_class("uflinux-settings");
-        let root = widgets::column();
-        root.set_spacing(0);
-        let header = gtk::HeaderBar::new();
-        let search = gtk::SearchEntry::new();
-        search.set_placeholder_text(Some("Search settings"));
-        search.set_width_request(200);
-        search.set_hexpand(true);
-        search.update_property(&[gtk::accessible::Property::Label("Search settings")]);
-        header.pack_start(&search);
-        // The navigation sidebar is permanent, so the header's start slot holds the
-        // search field. Pin the whole control set here instead of trusting the
-        // environment: a theme or window manager with a "menu:close" default would
-        // otherwise drop minimize and maximize.
-        header.set_show_title_buttons(true);
-        header.set_decoration_layout(Some("icon:minimize,maximize,close"));
-        window.set_titlebar(Some(&header));
-        let banner = widgets::description("");
-        banner.add_css_class("error");
-        banner.set_visible(false);
-        root.append(&banner);
-        self.banner.borrow_mut().push(banner.downgrade());
-        let body = gtk::Paned::new(gtk::Orientation::Horizontal);
-        body.set_vexpand(true);
-        body.set_resize_start_child(false);
-        body.set_shrink_start_child(false);
-        let sidebar = widgets::column();
-        sidebar.set_width_request(180);
-        sidebar.add_css_class("sidebar");
-        let stack = gtk::Stack::new();
-        stack.set_hexpand(true);
-        stack.set_vexpand(true);
-        stack.set_transition_type(gtk::StackTransitionType::None);
-        for (id, name) in PAGES {
-            let placeholder = widgets::column();
-            placeholder.set_visible(true);
-            stack.add_titled(&placeholder, Some(id), name);
-            stack.page(&placeholder).set_visible(true);
-        }
-        let navigation = gtk::StackSidebar::new();
-        navigation.set_stack(&stack);
-        navigation.set_vexpand(true);
-        sidebar.append(&navigation);
-        body.set_start_child(Some(&sidebar));
-        body.set_end_child(Some(&stack));
-        body.set_position(200);
-        root.append(&body);
-        window.set_child(Some(&root));
-        self.stack.replace(Some(stack.clone()));
-        self.full.replace(Some(window.clone()));
-        let weak = Rc::downgrade(self);
-        stack.connect_visible_child_name_notify(move |stack| {
-            if let Some(app) = weak.upgrade() {
-                if let Some(page) = stack.visible_child_name() {
-                    app.build_page(&page);
-                }
-            }
-        });
-        let weak = Rc::downgrade(self);
-        search.connect_search_changed(move |search| {
-            if let Some(app) = weak.upgrade() {
-                let query = search.text().to_lowercase();
-                if !query.is_empty() {
-                    if let Some((id, _)) = PAGES.iter().find(|(id, name)| {
-                        let keywords = match *id {
-                            "network" => "wifi wi-fi ethernet internet dns proxy routes addressing",
-                            "displays" => "screen resolution refresh scale rotation brightness hdr vrr monitors",
-                            "audio" => "sound volume microphone speakers headphones mute",
-                            "power" => "battery energy power saver suspend sleep button shutdown tlp",
-                            "performance" => "cpu vulnerabilities mitigations speculative speed slowdown boot restart spectre meltdown",
-                            "default-apps" => "browser mail email files documents music video associations",
-                            "datetime" => "clock timezone calendar sntp synchronization",
-                            "appearance" => "wallpaper background picture color",
-                            "about" => "system information memory processor cpu kernel version storage graphics",
-                            "nvidia" => "graphics gpu driver nouveau open kernel module turing cuda geforce quadro",
-                            _ => "",
-                        };
-                        name.to_lowercase().contains(&query) || id.contains(&query) || keywords.contains(&query)
-                    }) {
-                        app.open_page(id);
-                    }
-                }
-            }
-        });
-        let weak = Rc::downgrade(self);
-        window.connect_close_request(move |_| {
-            if let Some(app) = weak.upgrade() {
-                app.full.borrow_mut().take();
-                app.stack.borrow_mut().take();
-                app.full_bindings.borrow_mut().clear();
-            }
-            glib::Propagation::Proceed
-        });
+        let shell = widgets::full_window(self);
+        self.stack.replace(Some(shell.stack.clone()));
+        self.full.replace(Some(shell.window.clone()));
+        self.banner.borrow_mut().push(shell.banner);
         self.build_page("network");
-        self.report_first_frame(&window);
+        self.report_first_frame(&shell.window);
     }
-    fn build_page(self: &Rc<Self>, page: &str) {
+    /// The header's search field jumps to the first page whose name, id or
+    /// keywords contain the query.
+    pub fn search_match(self: &Rc<Self>, query: &str) {
+        if query.is_empty() {
+            return;
+        }
+        if let Some((id, _)) = PAGES.iter().find(|(id, name)| {
+            let keywords = match *id {
+                "network" => "wifi wi-fi ethernet internet dns proxy routes addressing",
+                "displays" => "screen resolution refresh scale rotation brightness hdr vrr monitors",
+                "audio" => "sound volume microphone speakers headphones mute",
+                "power" => "battery energy power saver suspend sleep button shutdown tlp",
+                "performance" => "cpu vulnerabilities mitigations speculative speed slowdown boot restart spectre meltdown",
+                "default-apps" => "browser mail email files documents music video associations",
+                "datetime" => "clock timezone calendar sntp synchronization",
+                "appearance" => "wallpaper background picture color",
+                "about" => "system information memory processor cpu kernel version storage graphics",
+                "nvidia" => "graphics gpu driver nouveau open kernel module turing cuda geforce quadro",
+                _ => "",
+            };
+            name.to_lowercase().contains(query) || id.contains(query) || keywords.contains(query)
+        }) {
+            self.open_page(id);
+        }
+    }
+    /// The window is gone: drop the pages it held and every binding with them.
+    pub fn close_full(&self) {
+        self.full.borrow_mut().take();
+        self.stack.borrow_mut().take();
+        self.full_bindings.borrow_mut().clear();
+    }
+    pub fn build_page(self: &Rc<Self>, page: &str) {
         self.full_bindings.borrow_mut().clear();
         let Some(stack) = self.stack.borrow().clone() else {
             return;
@@ -631,17 +597,7 @@ impl App {
                 widgets::clear(&old);
             }
         }
-        let content = widgets::column();
-        content.set_margin_start(24);
-        content.set_margin_end(24);
-        content.set_margin_top(20);
-        content.set_margin_bottom(20);
-        let scroller = gtk::ScrolledWindow::builder()
-            .hscrollbar_policy(gtk::PolicyType::Never)
-            .vexpand(true)
-            .hexpand(true)
-            .child(&content)
-            .build();
+        let (content, scroller) = widgets::page_body();
         container.append(&scroller);
         if !self.loaded.get() {
             content.append(&widgets::description("Loading settings…"));
@@ -730,11 +686,9 @@ impl App {
         root.set_child(Some(&empty));
         let content = widgets::column();
         content.add_css_class("quick");
-        let banner = widgets::description("");
-        banner.set_visible(false);
-        banner.add_css_class("error");
-        content.append(&banner);
-        self.banner.borrow_mut().push(banner.downgrade());
+        let (banner, strip) = widgets::error_banner();
+        content.append(&strip);
+        self.banner.borrow_mut().push(banner);
         pages::quick(self, &content, panel);
         let scroll = gtk::ScrolledWindow::builder()
             .hscrollbar_policy(gtk::PolicyType::Never)
@@ -865,7 +819,7 @@ impl App {
             self.activation.get()
         }
     }
-    fn report_first_frame(self: &Rc<Self>, window: &gtk::ApplicationWindow) {
+    fn report_first_frame<W: IsA<gtk::Widget>>(self: &Rc<Self>, window: &W) {
         let began = self.frame_start();
         let panel = self.quick_panel.borrow().clone();
         let app = Rc::downgrade(self);
@@ -939,4 +893,4 @@ fn remote_action(name: &'static str, path: &'static str, action: &'static str) {
     });
 }
 
-include!("../../shared/desktop_quick.rs");
+include!("desktop_quick.rs");

@@ -106,8 +106,12 @@ pub fn profile(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
         PowerProfile::Performance,
     ];
     let labels = profiles.iter().map(|p| tr(p.label())).collect::<Vec<_>>();
-    let drop = gtk::DropDown::from_strings(&labels.iter().map(|s| s.as_str()).collect::<Vec<_>>());
-    parent.append(&row("Power mode", &drop));
+    let drop = combo_row(
+        parent,
+        "Power mode",
+        &labels.iter().map(|s| s.as_str()).collect::<Vec<_>>(),
+        0,
+    );
     let guard = Rc::new(Cell::new(false));
     let flag = guard.clone();
     let weak = Rc::downgrade(app);

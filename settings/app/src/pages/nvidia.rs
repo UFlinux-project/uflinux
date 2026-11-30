@@ -36,10 +36,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
 }
 
 /// Headline, the last helper error, the install switch and why it may be off.
-fn status(app: &Rc<App>) -> (gtk::Box, gtk::Box) {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Status");
+fn status(app: &Rc<App>) -> (Group, gtk::Box) {
+    let group = group_box("Status");
     let headline_label = description("");
     group.append(&headline_label);
     let problem = note("");
@@ -122,10 +120,8 @@ fn status(app: &Rc<App>) -> (gtk::Box, gtk::Box) {
 
 /// The detected cards, read-only. A card is listed even when the open module
 /// cannot drive it, because the reason it cannot is the page's main answer.
-fn card_section(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "NVIDIA graphics cards");
+fn card_section(app: &Rc<App>) -> Group {
+    let group = group_box("NVIDIA graphics cards");
     group.append(&description(
         "Every NVIDIA PCI function in the machine, with the driver UFLinux recommends for it.",
     ));
@@ -157,7 +153,7 @@ fn card_section(app: &Rc<App>) -> gtk::Box {
         };
         clear(&list);
         if state.nvidia.gpus.is_empty() {
-            list.append(&description("No NVIDIA graphics card was detected."));
+            list.append(&empty("No NVIDIA graphics card was detected."));
         }
         for gpu in &state.nvidia.gpus {
             list.append(&gpu_row(gpu));
@@ -187,10 +183,8 @@ fn gpu_row(gpu: &NvidiaGpu) -> gtk::Box {
 /// Removal, which is also the way back to the stock kernel. It is a button
 /// rather than only the switch's off position because it does more than the
 /// switch implies: it drops the kernel flavour the machine may be running.
-fn removal_section(app: &Rc<App>) -> gtk::Box {
-    let group = column();
-    group.add_css_class("settings-group");
-    section(&group, "Removal");
+fn removal_section(app: &Rc<App>) -> Group {
+    let group = group_box("Removal");
     group.append(&description(
         "Removing the driver also removes the kernel flavour that carries it, which is the kernel the computer boots after an install.",
     ));

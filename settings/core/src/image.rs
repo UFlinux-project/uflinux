@@ -52,8 +52,7 @@ pub fn probe_file(path: &Path) -> Result<ImageDimensions> {
     const UNAVAILABLE: &str = "Wallpaper file is unavailable";
     let mut file = File::open(path).map_err(|_| UNAVAILABLE.to_string())?;
     let mut header = vec![0u8; PROBE_WINDOW];
-    let read =
-        read_up_to(&mut file, &mut header).map_err(|_| UNAVAILABLE.to_string())?;
+    let read = read_up_to(&mut file, &mut header).map_err(|_| UNAVAILABLE.to_string())?;
     header.truncate(read);
     if let Some(dimensions) = dimensions_from_header(&header) {
         return Ok(dimensions);
@@ -207,9 +206,7 @@ fn is_svg(header: &[u8]) -> bool {
     // enough, since the root element always opens within the first few bytes.
     let text = match std::str::from_utf8(head) {
         Ok(text) => text,
-        Err(error) => {
-            std::str::from_utf8(&head[..error.valid_up_to()]).unwrap_or_default()
-        }
+        Err(error) => std::str::from_utf8(&head[..error.valid_up_to()]).unwrap_or_default(),
     };
     let text = text.trim_start();
     text.starts_with("<?xml") || text.starts_with("<svg")
@@ -271,7 +268,10 @@ mod tests {
         lossy.extend_from_slice(b"\x9d\x01\x2a");
         lossy.extend_from_slice(&3840u16.to_le_bytes());
         lossy.extend_from_slice(&2160u16.to_le_bytes());
-        assert_eq!(dimensions_from_header(&webp_chunk(b"VP8 ", &lossy)), Some(SIZE));
+        assert_eq!(
+            dimensions_from_header(&webp_chunk(b"VP8 ", &lossy)),
+            Some(SIZE)
+        );
 
         let mut lossless = vec![0x21];
         lossless.extend_from_slice(&(((2160u32 - 1) << 14) | (3840 - 1)).to_le_bytes());

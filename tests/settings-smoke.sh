@@ -136,6 +136,8 @@ records['first_usable_frame_ms']={name:[int(n) for n in re.findall(r'UFLINUX_FIR
 Path(sys.argv[3]).write_text(json.dumps(records,indent=2)+'\n')
 maps=Path('/proc',sys.argv[1],'maps').read_text()
 assert 'libgtk-4' not in maps and 'libadwaita' not in maps
+# The window is the one process in this test that does draw libadwaita.
+assert 'libadwaita' in Path('/proc',sys.argv[2],'maps').read_text()
 PY
 uflinux-desktop --panel network --output HEADLESS-1
 wlrctl toplevel close app_id:org.uflinux.Settings

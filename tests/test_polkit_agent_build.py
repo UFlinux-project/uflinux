@@ -1,12 +1,12 @@
-"""Keep the polkit agent compiled once, inside the settings UI library.
+"""Keep the polkit agent down to one C source and one compile per interface.
 
-`ui/src/polkit-agent.c` used to be compiled a third time by a duplicate
-`start-menu` crate and a second time by `desktop`'s own build script. Both
-extra copies are gone: `desktop` links the static library that `ui`'s build
-script produces, and the launcher sources live in `start-menu/src` only as
-`#[path]` modules of `desktop`. These assertions fail closed if either copy
-comes back, because the duplication costs a C compile and a link per extra
-crate on every architecture.
+`polkit-agent.c` used to be compiled a third time by a duplicate `start-menu`
+crate and a second time by `desktop`'s own build script. Both extra copies are
+gone. The two Settings interfaces each compile it once, through the one script
+in `shared/build.rs`: the desktop shell links the copy that `settings-ui` builds
+into its library, and the libadwaita window builds its own. These assertions
+fail closed if a second source or a third compile comes back, because the
+duplication costs a C compile and a link per extra crate on every architecture.
 """
 from pathlib import Path
 import tomllib
@@ -15,25 +15,42 @@ import unittest
 ROOT = Path(__file__).resolve().parents[1]
 SETTINGS = ROOT / 'settings'
 UI_BUILD = SETTINGS / 'ui/build.rs'
+APP_BUILD = SETTINGS / 'app/build.rs'
+SHARED_BUILD = SETTINGS / 'shared/build.rs'
 DESKTOP_MANIFEST = SETTINGS / 'desktop/Cargo.toml'
 DESKTOP_MAIN = SETTINGS / 'desktop/src/main.rs'
-UI_MAIN = SETTINGS / 'ui/src/main.rs'
+WINDOW_MAIN = SETTINGS / 'app/src/main.rs'
 LAUNCHER = SETTINGS / 'start-menu/src'
 
 
 class PolkitAgentBuildTests(unittest.TestCase):
-    def test_only_the_ui_library_compiles_the_agent(self):
+    def test_there_is_one_agent_source(self):
+        sources = sorted(p.relative_to(SETTINGS).as_posix()
+                         for p in SETTINGS.rglob('polkit-agent.c'))
+        self.assertEqual(sources, ['shared/polkit-agent.c'],
+                         'the agent must exist in exactly one copy')
+        self.assertIn('polkit-agent.c', SHARED_BUILD.read_text(),
+                      'the shared build script is the only one that names the source')
+
+    def test_only_the_two_interfaces_compile_the_agent(self):
+        # A crate compiles the agent when its own build script calls the shared
+        # recipe; the recipe itself lives in shared/build.rs, which is included,
+        # not run, and only defines the function.
         builders = sorted(p.relative_to(SETTINGS).as_posix()
                           for p in SETTINGS.glob('*/build.rs')
-                          if 'polkit-agent.c' in p.read_text())
-        self.assertEqual(builders, ['ui/build.rs'],
-                         'the polkit agent must be compiled by exactly one build script')
+                          if p != SHARED_BUILD and 'polkit_agent()' in p.read_text())
+        self.assertEqual(builders, ['app/build.rs', 'ui/build.rs'],
+                         'each interface compiles the agent exactly once, and no other crate does')
+        self.assertIn('pub fn polkit_agent()', SHARED_BUILD.read_text(),
+                      'the recipe is defined once')
+        for build in (UI_BUILD, APP_BUILD):
+            self.assertIn('include!("../shared/build.rs")', build.read_text(),
+                          'both interfaces share one script')
 
     def test_the_desktop_links_the_agent_without_its_own_compiler(self):
         manifest = tomllib.loads(DESKTOP_MANIFEST.read_text())
         self.assertNotIn('build-dependencies', manifest,
                          'desktop no longer compiles C, so it must not carry cc or pkg-config')
-        self.assertTrue((SETTINGS / 'ui/src/polkit-agent.c').is_file())
 
     def test_the_launcher_stays_a_module_of_the_desktop(self):
         self.assertFalse((SETTINGS / 'start-menu/Cargo.toml').exists(),
@@ -48,7 +65,7 @@ class PolkitAgentBuildTests(unittest.TestCase):
                           f'desktop must still build {name} into the panel binary')
 
     def test_the_legacy_start_menu_command_reaches_the_desktop(self):
-        body = UI_MAIN.read_text()
+        body = WINDOW_MAIN.read_text()
         self.assertIn('"--start-menu"', body)
         self.assertIn('Command::new("uflinux-desktop")', body,
                       'key bindings for uflinux-start-menu must be handed to the desktop binary')

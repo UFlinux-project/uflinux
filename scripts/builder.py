@@ -1815,6 +1815,13 @@ class Builder:
             results = self.root / "tmp/uflinux-settings-smoke-results"
             if results.exists():
                 shutil.copytree(results, report / "settings", dirs_exist_ok=True)
+        # The desktop shell is resident for a whole session and draws plain GTK4
+        # panels, so libadwaita must not reach its address space; only the
+        # Settings window, which the user opens and closes, pays for it.
+        shell_libraries = self.chroot("ldd", "/usr/bin/uflinux-desktop",
+                                      stdout=subprocess.PIPE).stdout.decode()
+        if "libadwaita" in shell_libraries:
+            raise RuntimeError("The resident desktop shell links libadwaita")
         self.chroot("python3", "-m", "unittest", "discover", "-s", "/project/tests", "-p", "test_installer*.py")
         self.chroot("python3", "/project/tests/power-acpid-smoke.py")
         self.chroot("scanelf", "--needed", "/usr/bin/uflinux-desktop", stdout=(report / "elf.txt").open("w"))
@@ -1841,6 +1848,8 @@ class Builder:
             libraries = self.chroot("ldd", "/" + relative, stdout=subprocess.PIPE).stdout.decode()
             if relative.startswith("usr/libexec/") and any(name in libraries for name in ("libgtk-4", "libadwaita")):
                 raise RuntimeError("A background settings service links GTK")
+            if relative == "usr/bin/uflinux-settings" and "libadwaita" not in libraries:
+                raise RuntimeError("The Settings window does not link libadwaita")
             (report / (path.name + "-libraries.txt")).write_text(libraries)
             settings_binaries[path.name] = {"sha256": sha(path), "bytes": path.stat().st_size}
         (report / "verified.json").write_text(json.dumps({"arch": self.args.arch, "version": self.args.version,

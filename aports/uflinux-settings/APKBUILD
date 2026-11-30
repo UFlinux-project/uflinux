@@ -1,13 +1,17 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=15
+pkgrel=16
 pkgdesc="UFLinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="GPL-3.0-only"
-depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-daemon=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel"
-makedepends="cargo cargo-auditable gtk4.0-dev gtk4-layer-shell-dev pulseaudio-dev polkit-dev
+# libadwaita is the Settings window's toolkit alone; the desktop shell, the
+# daemon and the privileged helper in the other subpackages link neither it nor
+# GTK, so the dependency belongs to this package and not to them.
+depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-daemon=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
+	libadwaita"
+makedepends="cargo cargo-auditable gtk4.0-dev libadwaita-dev gtk4-layer-shell-dev pulseaudio-dev polkit-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev pkgconf"
 subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:system
 	$pkgname-system-openrc:system_openrc uflinux-installer-ui:installer_ui uflinux-desktop:desktop
@@ -37,8 +41,8 @@ prepare() {
 		sh "$builddir/scripts/build-bolt.sh" "$srcdir"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	cargo clean -p uflinux-desktop -p uflinux-installer -p settings-core -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
-	cargo clean --release -p uflinux-desktop -p uflinux-installer -p settings-core -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean -p uflinux-desktop -p uflinux-installer -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean --release -p uflinux-desktop -p uflinux-installer -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
 }
 build() {
 	# abuild enables Rust debug info when a -dbg subpackage exists.

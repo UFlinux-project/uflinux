@@ -10,7 +10,7 @@
 //! interleave.
 use crate::operations::command;
 use settings_core::{
-    boot::{arguments_value, parse_policy, read_policy, render_policy, rewrite_arguments, POLICY},
+    boot::{POLICY, arguments_value, parse_policy, read_policy, render_policy, rewrite_arguments},
     files, *,
 };
 use std::{
@@ -432,8 +432,7 @@ menuentry 'UFLinux' {
         assert_eq!(boot.applied, Some(Mitigations::Off));
         assert!(!boot.reboot_required);
         assert_eq!(
-            view(Some(&root), Mitigations::Auto, None, Some(Mitigations::Off))
-                .reboot_required,
+            view(Some(&root), Mitigations::Auto, None, Some(Mitigations::Off)).reboot_required,
             true
         );
         // The entries are in order, but a kernel started without the token has

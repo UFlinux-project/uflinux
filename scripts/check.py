@@ -202,13 +202,19 @@ assert "modules sysctl" in device_rootfs, \
     "device rootfs must enable modules and sysctl at boot for the tuning to apply"
 # Settings owns the search field in its header bar, so it cannot rely on the
 # environment for its buttons either: a theme or window manager that ships the
-# built-in "menu:close" layout would hide minimize and maximize. The window pins
-# the same layout the desktop installs above.
-settings_app = (ROOT / "settings/ui/src/app.rs").read_text()
-assert 'header.set_decoration_layout(Some("icon:minimize,maximize,close"))' in settings_app, \
+# built-in "menu:close" layout would hide minimize and maximize. The plain GTK
+# shell pins the same layout the desktop installs above; the libadwaita window
+# asks the toolkit for the layout, which is why the image has to set it.
+settings_shell = (ROOT / "settings/shared/widgets.rs").read_text()
+assert 'header.set_decoration_layout(Some("icon:minimize,maximize,close"))' in settings_shell, \
     "The Settings header bar must pin all three window buttons"
-assert "set_show_title_buttons(true)" in settings_app, \
+assert "set_show_title_buttons(true)" in settings_shell, \
     "The Settings header bar must show its window buttons"
+override = (ROOT / "aports/uflinux/90-uflinux.gschema.override").read_text()
+assert "button-layout='icon:minimize,maximize,close'" in override, \
+    "the image must set the window-button layout the libadwaita header follows"
+assert "color-scheme='prefer-dark'" in override, \
+    "the image must set the colour scheme AdwStyleManager and GTK both read"
 portal = (ROOT / "aports/xdg-desktop-portal-gtk4/APKBUILD").read_text()
 portal_source = lock["sources"]["xdg-desktop-portal-gtk4"]
 assert portal_source["sha512"] in portal
@@ -231,7 +237,20 @@ assert 'subpackages="$pkgname-adw-dark:adw_dark"' in cursors
 assert 'depends="$pkgname=$pkgver-r$pkgrel"' in cursors.split("adw_dark() {", 1)[1]
 # The generator sanitizes scheme names, so the built directory is hyphenated.
 assert 'mv "$pkgdir"/usr/share/icons/Simp1e-Adw-Dark ' in cursors
-assert "libadwaita" not in (ROOT / "settings/Cargo.lock").read_text()
+# libadwaita belongs to the Settings window and nowhere else in the settings
+# tree: the window's crate requires it at the same API floor as the file
+# manager, the library the resident desktop shell links stays free of it, and so
+# do the daemon and the privileged helper.
+settings_lock = (ROOT / "settings/Cargo.lock").read_text()
+assert "libadwaita" in settings_lock, "the Settings window must depend on libadwaita"
+assert 'features = ["v1_9", "gtk_v4_20"]' in (ROOT / "settings/app/Cargo.toml").read_text(), \
+    "the Settings window must keep the file manager's libadwaita API floor"
+for manifest in ("settings/ui/Cargo.toml", "settings/desktop/Cargo.toml", "settings/daemon/Cargo.toml",
+                 "settings/system/Cargo.toml"):
+    dependencies = tomllib.loads((ROOT / manifest).read_text()).get("dependencies", {})
+    linked = {name for name, spec in dependencies.items()
+              if "adwaita" in name or "adwaita" in str(spec)}
+    assert not linked, f"{manifest} must not depend on libadwaita, links {linked}"
 musl = (ROOT / "aports/musl/APKBUILD").read_text()
 for variable, key in (("pkgver", "version"), ("pkgrel", "revision"), ("_upstreamver", "upstream_version"),
                       ("_mimallocver", "mimalloc_version"),

@@ -361,7 +361,7 @@ fn profiles(app: &Rc<App>, parent: &gtk::Box) {
                 .iter()
                 .map(|p| p.1.as_str())
                 .collect::<Vec<_>>();
-            let dropdown = gtk::DropDown::from_strings(&labels);
+            let dropdown = combo_row(&group, &card.description, &labels, 0);
             let profiles = card.profiles.clone();
             let id = card.index;
             let guard = Rc::new(Cell::new(false));
@@ -395,7 +395,6 @@ fn profiles(app: &Rc<App>, parent: &gtk::Box) {
                     }
                 }
             });
-            group.append(&row(&card.description, &dropdown));
         }
     });
 }
@@ -629,8 +628,7 @@ fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
         };
         clear(&group);
         for device in devices {
-            let controls = column();
-            controls.add_css_class("settings-group");
+            let controls = group_box("");
             controls.append(&description(&device.description));
             let name = device.name.clone();
             let id = name.clone();

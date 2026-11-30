@@ -94,9 +94,9 @@ class PageTests(unittest.TestCase):
     """The Screen Capture page has to be reachable and covered by the tests."""
 
     def test_page_is_registered(self):
-        self.assertIn('("screen-capture", "Screen Capture")', read(ROOT / 'settings/ui/src/app.rs'))
+        self.assertIn('("screen-capture", "Screen Capture")', read(ROOT / 'settings/shared/app.rs'))
         self.assertIn('"screen-capture" => screen_capture::page(app, parent)',
-                      read(ROOT / 'settings/ui/src/pages/mod.rs'))
+                      read(ROOT / 'settings/app/src/pages/mod.rs'))
 
     def test_smoke_and_vm_tests_cover_the_page(self):
         self.assertIn('screen-capture', read(ROOT / 'tests/settings-smoke.sh'))

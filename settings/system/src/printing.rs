@@ -15,7 +15,7 @@
 use crate::operations::command;
 use serde_json::{Value, json};
 use settings_core::{
-    DeviceKind, DiscoveredDevice, PrintingObservation, PrinterQueue, PrinterState,
+    DeviceKind, DiscoveredDevice, PrinterQueue, PrinterState, PrintingObservation,
     PrintingSystemAction, Result, ScannerDevice, ScannerKind, split_scanner_description,
 };
 use std::{
@@ -158,9 +158,7 @@ fn valid_printer(name: &str) -> Result<()> {
         .bytes()
         .all(|byte| byte.is_ascii_alphanumeric() || b"._-".contains(&byte))
     {
-        return Err(
-            "Use only letters, digits, dot, underscore or hyphen in a printer name".into(),
-        );
+        return Err("Use only letters, digits, dot, underscore or hyphen in a printer name".into());
     }
     Ok(())
 }
@@ -174,13 +172,11 @@ fn valid_uri(uri: &str) -> Result<()> {
     if uri.len() > 1024 || uri.chars().any(|c| c.is_control() || c.is_whitespace()) {
         return Err("The device address is not usable".into());
     }
-    let scheme = uri
-        .split_once(':')
-        .map(|(scheme, _)| scheme)
-        .unwrap_or("");
+    let scheme = uri.split_once(':').map(|(scheme, _)| scheme).unwrap_or("");
     if !matches!(
         scheme,
-        "ipp" | "ipps"
+        "ipp"
+            | "ipps"
             | "https"
             | "http"
             | "socket"
@@ -216,13 +212,19 @@ fn service(name: &str, verb: &str) {
 fn group_members(group: &str) -> Option<BTreeSet<String>> {
     let text = fs::read_to_string("/etc/group").ok()?;
     let prefix = format!("{group}:");
-    text.lines().find_map(|line| line.strip_prefix(&prefix)).map(|rest| {
-        let mut members = BTreeSet::new();
-        if let Some(list) = rest.split(':').nth(1) {
-            members.extend(list.split(',').filter(|m| !m.is_empty()).map(str::to_string));
-        }
-        members
-    })
+    text.lines()
+        .find_map(|line| line.strip_prefix(&prefix))
+        .map(|rest| {
+            let mut members = BTreeSet::new();
+            if let Some(list) = rest.split(':').nth(1) {
+                members.extend(
+                    list.split(',')
+                        .filter(|m| !m.is_empty())
+                        .map(str::to_string),
+                );
+            }
+            members
+        })
 }
 
 fn group_exists(group: &str) -> bool {
@@ -315,7 +317,12 @@ fn sync_document_scanner(enabled: bool) {
         if account.home.as_os_str().is_empty() || account.home == Path::new("/") {
             continue;
         }
-        sync_desktop(&account.home, template, enabled, Some((account.uid, account.gid)));
+        sync_desktop(
+            &account.home,
+            template,
+            enabled,
+            Some((account.uid, account.gid)),
+        );
     }
 }
 
@@ -439,7 +446,11 @@ fn add_printer(name: &str, uri: &str, driver: &str) -> Result<()> {
         return Ok(());
     }
     if driver.is_empty() && uri.contains(':') {
-        command("/usr/sbin/lpadmin", &["-p", name, "-E", "-v", uri, "-m", "raw"], 60)?;
+        command(
+            "/usr/sbin/lpadmin",
+            &["-p", name, "-E", "-v", uri, "-m", "raw"],
+            60,
+        )?;
         return Ok(());
     }
     Err("CUPS rejected the printer. Check the address and try again.".into())
@@ -712,11 +723,7 @@ fn prepare_sane_config() -> Option<PathBuf> {
         .iter()
         .map(|(backend, _)| format!("{backend}\n"))
         .collect();
-    if fs::read_to_string(root.join("dll.conf"))
-        .ok()
-        .as_deref()
-        != Some(wanted.as_str())
-    {
+    if fs::read_to_string(root.join("dll.conf")).ok().as_deref() != Some(wanted.as_str()) {
         rebuild_sane_dir(root, system, &backends, &wanted).ok()?;
     }
     Some(root.to_path_buf())
@@ -804,7 +811,10 @@ mod tests {
     #[test]
     fn a_device_line_fills_the_uri_and_the_transport() {
         let mut observed = queues("printer NetQ is idle.  enabled since now\n");
-        parse_devices("device for NetQ: ipp://192.0.2.10/ipp/print\n", &mut observed);
+        parse_devices(
+            "device for NetQ: ipp://192.0.2.10/ipp/print\n",
+            &mut observed,
+        );
         assert_eq!(observed.queues[0].uri, "ipp://192.0.2.10/ipp/print");
         assert_eq!(observed.queues[0].kind, DeviceKind::Network);
     }
@@ -812,7 +822,10 @@ mod tests {
     #[test]
     fn discovered_devices_keep_the_description_and_drop_bare_backends() {
         let mut observed = queues("printer NetQ is idle.  enabled since now\n");
-        parse_devices("device for NetQ: ipp://192.0.2.10/ipp/print\n", &mut observed);
+        parse_devices(
+            "device for NetQ: ipp://192.0.2.10/ipp/print\n",
+            &mut observed,
+        );
         parse_discovered(
             "Device: uri = ipp://192.0.2.10/ipp/print\n        class = network\n\
              \x20       info = IPP Print Queue\n        make-and-model = EPSON WF-4820\n\
