@@ -197,12 +197,19 @@ rm -f "/boot/initramfs-$kflavor"
 	-i /project/aports/uflinux/uflinux-initramfs-init \
 	-o "/boot/initramfs-$kflavor" "$kversion"
 
-# GRUB needs the uncompressed EFI stub from gzip-wrapped ARM64 images.
+# GRUB needs the bare EFI stub, and an ARM64 kernel ships wrapped in a
+# compression container: gzip in older kernel releases, a zstd frame in newer
+# ones. The container is picked from the file's own magic rather than from the
+# architecture, so a flavour that ships uncompressed is copied unchanged.
 mkdir -p "$esp/boot"
 kernel_image="/boot/vmlinuz-$kflavor"
-if [ "$boot" = efi ] && [ "$arch" = aarch64 ] &&
-	[ "$(head -c 2 "$kernel_image")" != MZ ]; then
-	gzip -dc "$kernel_image" > "$esp/boot/vmlinuz"
+case "$(head -c 4 "$kernel_image" | od -An -tx1 | tr -d ' \n')" in
+28b52ffd) decompressor="zstd -qc" ;;
+1f8b*) decompressor="gzip -dc" ;;
+*) decompressor="" ;;
+esac
+if [ "$boot" = efi ] && [ -n "$decompressor" ]; then
+	$decompressor "$kernel_image" > "$esp/boot/vmlinuz"
 	[ "$(head -c 2 "$esp/boot/vmlinuz")" = MZ ]
 else
 	cp -a "$kernel_image" "$esp/boot/vmlinuz"
@@ -270,7 +277,21 @@ efi|pc)
 		"$cmdline$consoleargs $rootargs" /boot/grub > "$esp/boot/grub/grub.cfg"
 	touch "$esp/boot/grub/$root_partuuid"
 	early=/tmp/uflinux-grub-early.cfg
-	printf '%s\n' "search --file --set=root /boot/grub/$root_partuuid" > "$early"
+	# grub-mkstandalone embeds every module in its memdisk but
+	# preloads only its default set, which has no partition or
+	# filesystem drivers. Without them the ESP is invisible and
+	# the search below can never resolve $root.
+	printf '%s\n' \
+		"insmod part_gpt" \
+		"insmod part_msdos" \
+		"insmod fat" \
+		"insmod ext2" \
+		"insmod xfs" \
+		"insmod f2fs" \
+		"insmod search_fs_uuid" \
+		"insmod search_fs_file" \
+		"search --file --set=root /boot/grub/$root_partuuid" \
+		>"$early"
 	set -- -O "$platform"
 	if [ -n "${UFLINUX_DTBLOADER:-}" ]; then
 		set -- "$@" -d /opt/uflinux/grub-q6a/grub-core

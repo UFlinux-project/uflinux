@@ -1642,7 +1642,13 @@ class Builder:
         kernel_repo = self.root / "device-kernels" / arch
         if kernel_repo.exists():
             shutil.rmtree(kernel_repo)
-        stage_kernels(self, arch, kernel_repo, {device["kernel"].format(arch=arch)})
+        kernel_targets = {device["kernel"].format(arch=arch)}
+        # device_packages() installs the NVIDIA driver set on the PC images, and
+        # the driver package is carried by the "nvidia" kernel flavour, so that
+        # flavour has to be in the staged repository or the rootfs install fails.
+        if kernel_targets & {"x86_64", "nvidia"} and "nvidia" in kernels()["packages"].get(arch, {}):
+            kernel_targets.add("nvidia")
+        stage_kernels(self, arch, kernel_repo, kernel_targets)
         root.device_bootstrap(device, kernel_repo)
         root.stage_memtest()
         with root.mounted():

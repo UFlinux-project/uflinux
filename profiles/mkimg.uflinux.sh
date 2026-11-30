@@ -72,8 +72,13 @@ create_image_iso() {
 		mkdir -p "$DESTDIR/apks/kernels/$ARCH" || return 1
 		cp /image-kernels/"$ARCH"/* "$DESTDIR/apks/kernels/$ARCH/" || return 1
 	fi
-	if [ "$ARCH" = aarch64 ] && [ "$(head -c 2 "$kernel")" != MZ ]; then
-		gzip -dc "$kernel" > "$kernel.efi" || return 1
+	case "$(head -c 4 "$kernel" | od -An -tx1 | tr -d ' \n')" in
+	28b52ffd) decompressor="zstd -qc" ;;
+	1f8b*) decompressor="gzip -dc" ;;
+	*) decompressor="" ;;
+	esac
+	if [ -n "$decompressor" ]; then
+		$decompressor "$kernel" > "$kernel.efi" || return 1
 		[ "$(head -c 2 "$kernel.efi")" = MZ ] || return 1
 		mv "$kernel.efi" "$kernel"
 	fi
