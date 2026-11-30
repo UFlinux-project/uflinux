@@ -190,6 +190,16 @@ identifier=call({'action':'apply-displays','outputs':virtual_only,'hdr':False})[
 call({'action':'confirm-displays','id':identifier})
 subprocess.run(['wtype','-M','ctrl','-M','alt','-k','F11','-m','alt','-m','ctrl'],check=True)
 wait(lambda s:len(s['displays']['outputs'])==len(before) and any(o['enabled'] for o in s['displays']['outputs']))
+# The confirmed change above leaves the stored configuration describing a head that
+# has just gone away, and the recovery of the last enabled output is still in flight.
+# A head that arrives into that churn is rebuilt by the daemon as soon as it is
+# announced, and labwc then takes the wl_output global back before an emulated
+# shell's bind has been read: GDK treats a global it can no longer bind as fatal.
+# Restoring the original layout and waiting for the session to go quiet is what
+# makes the next head one the daemon has no reason to touch.
+identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']
+call({'action':'confirm-displays','id':identifier})
+settle()
 # A disappearing output during an unconfirmed change must also release the transaction.
 subprocess.run(['wtype','-M','ctrl','-M','alt','-k','F10','-m','alt','-m','ctrl'],check=True)
 wait(lambda s:any(o['name']=='UF-TEST' for o in s['displays']['outputs']))
