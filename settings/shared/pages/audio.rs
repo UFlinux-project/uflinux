@@ -530,7 +530,15 @@ fn applications(app: &Rc<App>, parent: &gtk::Box, surface: Surface, direction: b
 
 fn selector(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
     let model = gtk::StringList::new(&[]);
-    let dropdown = gtk::DropDown::new(Some(model.clone()), gtk::Expression::NONE);
+    let dropdown = combo_model(
+        parent,
+        if input {
+            "Input device"
+        } else {
+            "Output device"
+        },
+        &model,
+    );
     let guard = Rc::new(Cell::new(false));
     let ids = Rc::new(RefCell::new(Vec::<String>::new()));
     let weak = Rc::downgrade(app);
@@ -586,14 +594,6 @@ fn selector(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
             guard.set(false);
         }
     });
-    parent.append(&row(
-        if input {
-            "Input device"
-        } else {
-            "Output device"
-        },
-        &dropdown,
-    ));
 }
 fn devices(app: &Rc<App>, parent: &gtk::Box, surface: Surface, input: bool) {
     section(

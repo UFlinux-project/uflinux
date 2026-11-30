@@ -93,9 +93,11 @@ pub fn row(text: &str, control: &impl IsA<gtk::Widget>) -> Row {
     row.append(control);
     row
 }
-/// A titled box of rows, not yet placed. Pages that fill a group before they
-/// know where it goes build one of these and append it themselves; an empty
-/// name leaves the box without a heading.
+/// A titled box of rows, not yet placed. Pages fill one and append it where it
+/// belongs, because several of them rebuild the rows before they know the order;
+/// an empty name leaves the box without a heading. A page that rebuilds the rows
+/// of a group keeps a plain box inside it and clears that, which is what both
+/// interfaces can do to a box.
 pub fn group_box(name: &str) -> Group {
     let group = column();
     group.add_css_class("settings-group");
@@ -105,17 +107,6 @@ pub fn group_box(name: &str) -> Group {
     group
 }
 /// A titled box of rows, placed on the page. The name is its heading.
-pub fn group(page: &gtk::Box, name: &str) -> Group {
-    let group = group_box(name);
-    page.append(&group);
-    group
-}
-pub fn group_add<W: Append + ?Sized>(group: &W, row: &impl IsA<gtk::Widget>) {
-    group.append_row(row);
-}
-pub fn group_clear(group: &Group) {
-    clear(group);
-}
 pub fn entry<W: Append + ?Sized>(parent: &W, name: &str, value: &str) -> Field {
     entry_row(parent, name, value).0
 }
@@ -184,12 +175,12 @@ pub fn combo_text(combo: &Combo) -> String {
 pub fn combo_enable_search(combo: &Combo, enabled: bool) {
     combo.set_enable_search(enabled);
 }
-/// Which item of a pick-one list is showing, counting from zero.
-pub fn combo_index(combo: &Combo) -> u32 {
-    combo.selected()
-}
-pub fn set_combo_selected(combo: &Combo, index: u32) {
-    combo.set_selected(index);
+/// A pick-one list whose contents change while the page stays open: the page
+/// holds the model and splices it, and the row shows what is in it now.
+pub fn combo_model<W: Append + ?Sized>(parent: &W, name: &str, model: &gtk::StringList) -> Combo {
+    let combo = gtk::DropDown::new(Some(model.clone()), gtk::Expression::NONE);
+    parent.append_row(&row(name, &combo));
+    combo
 }
 /// A page or section with nothing in it yet: the one sentence that says so, on
 /// its own rather than as another line of the list that is missing.
