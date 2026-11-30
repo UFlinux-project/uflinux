@@ -249,6 +249,12 @@ jobs:
             ppc64le) packages=(qemu-system-ppc) ;;
             riscv64) packages=(qemu-system-riscv opensbi qemu-efi-riscv64) ;;
           esac
+          # Every one of these emulators gets a default virtio NIC, and UEFI
+          # loads that NIC's option ROM before it will boot: without the ROM
+          # qemu refuses to start at all. Only qemu-system-x86 pulls the ROMs in
+          # by hard dependency; the rest merely recommend them, which a
+          # --no-install-recommends run ignores.
+          packages+=(ipxe-qemu)
           sudo apt-get install --no-install-recommends -y python3-pexpect "${packages[@]}"
       - name: Verify boot through GRUB
         run: |
@@ -324,7 +330,7 @@ jobs:
         run: |
           arch='${{ matrix.arch }}'
           if [ "$arch" = aarch64 ]; then
-            sudo apt-get install --no-install-recommends -y qemu-system-arm qemu-efi-aarch64 python3-pexpect
+            sudo apt-get install --no-install-recommends -y qemu-system-arm qemu-efi-aarch64 python3-pexpect ipxe-qemu
           else
             sudo apt-get install --no-install-recommends -y qemu-system-x86 ovmf python3-pexpect
           fi
