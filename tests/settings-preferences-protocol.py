@@ -64,7 +64,12 @@ for enabled in (False, True):
 call('Execute', {'action':'set-appearance', 'appearance':previous})
 wait(lambda: call('GetState')['appearance'] == previous)
 
-wallpaper={'wallpapers':[{'output':'*','file':'/usr/share/backgrounds/uflinux/Dark_Ivy.jpg','fit':'fit'}],'color':'#153658','window_previews':previous['window_previews']}
+# Derived from the state the service just reported, with the two fields under
+# test replaced. Written out field by field here, the comparison quietly stops
+# matching as soon as the appearance record grows a field, which libadwaita's
+# colour scheme did: the wallpaper was drawn and stored, and only the equality
+# failed.
+wallpaper=dict(previous, wallpapers=[{'output':'*','file':'/usr/share/backgrounds/uflinux/Dark_Ivy.jpg','fit':'fit'}], color='#153658')
 call('Execute',{'action':'set-appearance','appearance':wallpaper})
 wait(lambda:call('GetState')['appearance']==wallpaper)
 stored=Path(os.environ['XDG_CONFIG_HOME'])/'uflinux/appearance.json'
