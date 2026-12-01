@@ -132,6 +132,15 @@ pub fn row(text: &str, control: &impl IsA<gtk::Widget>) -> Row {
     let row = adw::ActionRow::builder().title(tr(text)).build();
     row.add_suffix(control);
     row.set_activatable_widget(Some(control));
+    // Making a control the row's activatable widget also labels it with the
+    // row's title, and a labelled-by relation outranks a label in the name
+    // computation. Those are the same words here, but a page that names a
+    // control past its row title would be silently ignored: the displays page
+    // names each position field after the output it belongs to, so two
+    // monitors would leave a screen reader with four controls that answer to
+    // "Horizontal position". The label this function just set is the one that
+    // says which field and which output, so the relation the row added goes.
+    control.as_ref().reset_relation(gtk::AccessibleRelation::LabelledBy);
     row.upcast()
 }
 /// A titled box of rows, not yet placed. The name is the group's own title,

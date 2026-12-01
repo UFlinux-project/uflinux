@@ -19,6 +19,9 @@ def command(*args):
     subprocess.run(args,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=15)
 def state(): return json.loads(subprocess.check_output(['uflinux-settingsctl','status'],text=True,timeout=15))
 def wait(predicate,description):
+    # A description can be a function, which is only called when the wait fails:
+    # a probe of what the interface looks like has to run then, not before the
+    # controls had a chance to appear.
     for _ in range(80):
         while GLib.MainContext.default().pending(): GLib.MainContext.default().iteration(False)
         try:
@@ -26,7 +29,7 @@ def wait(predicate,description):
             if value:return value
         except (RuntimeError,LookupError,AttributeError,GLib.GError):pass
         time.sleep(.05)
-    raise AssertionError(description)
+    raise AssertionError(description() if callable(description) else description)
 def tree():
     root=pyatspi.Registry.getDesktop(0)
     queue=[a for a in root if a.name=='uflinux-settings']
@@ -144,7 +147,8 @@ page('displays')
 canvas=wait(lambda:find('Display layout'),'The layout preview must have an accessible name')
 outputs=state()['displays']['outputs']
 first=next(o for o in outputs if o['enabled'])
-field=wait(lambda:find('Horizontal position · '+first['name'],'spin button'),'Horizontal position is unavailable')
+field=wait(lambda:find('Horizontal position · '+first['name'],'spin button'),
+           lambda:'Horizontal position is unavailable: '+diagnostics())
 before=field.queryValue().currentValue
 # The frame contains the fitted layout; choose a point within its first monitor.
 rect=canvas.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
