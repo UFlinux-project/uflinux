@@ -54,15 +54,6 @@ def click(a):
     action=a.queryAction()
     assert action.nActions, 'Control has no keyboard/accessibility action: '+a.name
     assert action.doAction(0)
-def row_named(name):
-    # A row of hand-built GTK is a box whose label child carries the title; a
-    # libadwaita row is one node that carries its own title. Either way this
-    # returns the node the control lives under.
-    nodes=tree()
-    label=next((a for a in nodes if a.name==name and a.getRoleName()=='label'),None)
-    if label is not None:return label.parent
-    return next((a for a in nodes if a.name==name
-                 and a.getRoleName() in ('list item','panel','row')),None)
 def control_in(node,roles):
     # The control inside a row, however deep the widget set nests it.
     queue=[node]
@@ -70,6 +61,23 @@ def control_in(node,roles):
         a=queue.pop()
         if a.getRoleName() in roles:return a
         queue.extend([c for c in a if c])
+    return None
+def control_for(name,roles):
+    # The control a row is for, whichever backend drew it. A row of hand-built
+    # GTK is a box whose label child carries the title, with the control beside
+    # that label, so the search descends from the label's parent. A libadwaita
+    # preference row carries its own title, and a combo row *is* the combo box:
+    # its picker has no node below the title, so the named node itself is
+    # checked first and the search then climbs through the row's ancestors.
+    nodes=tree()
+    for a in nodes:
+        if a.name==name and a.getRoleName() in roles:return a
+    label=next((a for a in nodes if a.name==name and a.getRoleName()=='label'),None)
+    node=label.parent if label is not None else None
+    while node is not None:
+        found=control_in(node,roles)
+        if found is not None:return found
+        node=getattr(node,'parent',None)
     return None
 def sheet(name):
     # A sheet is its own window in the desktop shell's copy of these pages and a
@@ -178,11 +186,19 @@ a=DesktopAppInfo.new('uflinux-test-A.desktop')
 assert a and a.set_as_default_for_type('x-scheme-handler/http')
 assert a.set_as_default_for_type('application/x-uflinux-unrelated')
 page('default-apps')
-row=wait(lambda:row_named('Web browser'),'Default browser row is missing')
-row=row_named('Web browser')
-combo=control_in(row,('combo box',))
-assert combo is not None,'The browser row has no picker: '+diagnostics()
-click(control_in(combo,('toggle button','button','push button')) or combo)
+combo=wait(lambda:control_for('Web browser',('combo box',)),
+           lambda:'The browser row has no picker: '+diagnostics())
+picker=control_in(combo,('toggle button','button','push button'))
+if picker is None:
+    # A hand-built picker is a combo box with a toggle button inside it. A
+    # libadwaita one is a list box row: nothing button-shaped inside it, and no
+    # AT-SPI action on it either, so the probe presses it with the virtual
+    # pointer, the way a user does.
+    rect=combo.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+    x=str(rect.x+rect.width//2);y=str(rect.y+rect.height//2)
+    command(driver,x,y,x,y,str(int(width)),str(int(height)))
+else:
+    click(picker)
 wait(lambda:find('UFLinux Test B','label'),'The browser dropdown did not open')
 target=find('UFLinux Test B','label')
 while target.getRoleName()!='list item':
@@ -204,9 +220,9 @@ print('GTK display drag/numeric synchronization, apply/revert and default-app as
 # and joining the shared page frame must not resize the window.
 before=window_size()
 page('performance')
-row=wait(lambda:row_named('Workarounds for CPU vulnerabilities'),'Mitigations row is missing')
-switch=control_in(row,('switch','toggle button','check box'))
-assert switch is not None,'Mitigations row has no control: '+diagnostics()
+switch=wait(lambda:control_for('Workarounds for CPU vulnerabilities',
+                               ('switch','toggle button','check box')),
+            lambda:'Mitigations row has no control: '+diagnostics())
 assert wait(lambda:any('Configured:' in (a.name or '') for a in tree() if a.getRoleName()=='label'),
             'The page never reports what the boot entries are configured to do')
 assert window_size()==before,'The Performance page changed the window size'
