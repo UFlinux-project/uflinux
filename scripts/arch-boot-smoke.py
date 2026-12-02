@@ -94,7 +94,9 @@ def main():
                            "-drive", f"if=pflash,unit=0,format=raw,readonly=on,file={firmware}",
                            "-drive", f"if=pflash,unit=1,format=raw,file={variables}"]
             else:
-                command = ["qemu-system-ppc64", "-machine", "pseries"]
+                # pseries keeps a standard VGA device, and QEMU only ships the
+                # x86 BIOS image that its model asks for.
+                command = ["qemu-system-ppc64", "-machine", "pseries", "-vga", "none"]
             with boot(command, disk, args.iso, log) as child:
                 run_install(child, mode)
             with boot(command, disk, None, log) as child:
