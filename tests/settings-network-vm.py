@@ -33,19 +33,41 @@ def system(operation):
                           Gio.DBusCallFlags.NONE, 45000, None)
     return json.loads(reply.unpack()[0])
 
+def environment_of(process):
+    return dict(item.split('=', 1) for item in (process/'environ').read_bytes().decode().split('\0') if '=' in item)
+
+def snapshot():
+    # A session that will not answer is only worth a failing run if the failure
+    # says what the session was doing instead, the way the installed stage dumps.
+    # Busybox's ps knows these fields and no others, so the whole table is printed
+    # rather than one account's: a daemon under the wrong owner is the point.
+    parts = [command('ps', '-o', 'pid,user,comm,args'),
+             'session runtime: ' + command('ls', '-al', str(Path('/run/user')/str(user.pw_uid)))]
+    log = Path('/run/user')/str(user.pw_uid)/'uflinux-desktop.log'
+    if log.is_file():
+        parts.append(f'{log} tail:\n{log.read_text(errors="replace")[-4000:]}')
+    return '\n'.join(parts)
+
 def live_environment():
-    # The session daemon is spawned by the desktop daemon, which the boot check
-    # already waited for; give it a moment to appear before declaring it missing.
+    # The live session's own environment. The daemon's is the first choice, and
+    # the compositor's is the same environment the session bus hands a daemon it
+    # activates, which is how every client that starts later reaches it, so a
+    # daemon that had already exited is re-activated rather than mourned: the
+    # requests below are what prove the session answers. The boot check has
+    # already waited for both processes, and autostart starts the daemon as a
+    # background child nothing supervises, so waiting for that one process alone
+    # failed the run with no word about the session still around it.
     deadline = time.monotonic() + 45
     while True:
-        for entry in Path('/proc').glob('[0-9]*/exe'):
-            try:
-                if entry.resolve().name == 'uflinux-settingsd' and entry.parent.stat().st_uid == user.pw_uid:
-                    return dict(item.split('=', 1) for item in (entry.parent/'environ').read_bytes().decode().split('\0') if '=' in item)
-            except OSError:
-                pass
+        for name in ('uflinux-settingsd', 'labwc'):
+            for entry in Path('/proc').glob('[0-9]*/exe'):
+                try:
+                    if entry.resolve().name == name and entry.parent.stat().st_uid == user.pw_uid:
+                        return environment_of(entry.parent)
+                except OSError:
+                    pass
         if time.monotonic() >= deadline:
-            raise AssertionError('Live Settings session is missing')
+            raise AssertionError('Live Settings session is missing\n' + snapshot())
         time.sleep(0.5)
 
 def demote():
