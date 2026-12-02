@@ -75,19 +75,20 @@ def pressure():
     return result or {PSI_ABSENT: 'unavailable'}
 
 
-def pending_timers():
+def pending_timers(path=Path('/proc/timer_list')):
     """Armed kernel timers, or None where the list says nothing usable.
 
-    The marker is the entry line every timer gets, not a phrase inside one entry.
-    Counting the wording of a classic timer reported zero on the reference VM,
-    where an idle dyntick-idle kernel holds its armed timers as hrtimers and the
-    file prints those in their own form.
+    The marker is the entry line every timer gets, in either of the forms the
+    kernel prints them: a classic timer and an hrtimer each start one with the
+    entry number, indented by one space, and only the text after it differs.
+    Matching the wording of one form reported zero on the reference VM, where an
+    idle dyntick-idle kernel holds its armed timers as hrtimers.
     """
     try:
-        text = Path('/proc/timer_list').read_text()
+        text = path.read_text()
     except OSError:
         return None
-    armed = len(re.findall(r'(?m)^#\d+:', text))
+    armed = len(re.findall(r'(?m)^[ \t]*#[ \t]*\d+:', text))
     # Nothing listed at all means this reader stopped recognising the file, not
     # that no timer is armed: a live kernel always has some, so an honest zero
     # and a failed parse would otherwise be the same number.
