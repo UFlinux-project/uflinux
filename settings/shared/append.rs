@@ -7,9 +7,3 @@ use gtk::prelude::*;
 pub trait Append {
     fn append_row(&self, row: &impl IsA<gtk::Widget>);
 }
-
-impl Append for gtk::Box {
-    fn append_row(&self, row: &impl IsA<gtk::Widget>) {
-        self.append(row);
-    }
-}

@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=33
+pkgrel=34
 pkgdesc="Minimal Alpine desktop with labwc"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -20,7 +20,7 @@ source="uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-u
 	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-theme-sync uflinux-printing-sync uflinux-install uflinux-install-gui-backend
 	uflinux-live.initd uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE labwc-rc.xml labwc-menu.xml
 	labwc-autostart labwc-environment mako.conf
-	gtk-settings.ini 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
+	gtk-settings.ini uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	labwc-portals.conf xdg-desktop-portal-wlr-labwc regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
 	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux3.ec384.pub uflinux-kernel.ec.pem.pub
 	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules
@@ -142,6 +142,8 @@ package() {
 	# riscv64 ships firefox-esr instead of firefox (Alpine has no riscv64 firefox).
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox-esr/browser/defaults/preferences/uflinux.js"
 	install -Dm644 "$srcdir/45-uflinux-fonts.conf" "$pkgdir/etc/fonts/conf.d/45-uflinux-fonts.conf"
+	install -Dm644 "$srcdir/uflinux-mimeapps.list" "$pkgdir/etc/xdg/mimeapps.list"
+	install -Dm644 "$srcdir/uflinux-alpine-package.xml" "$pkgdir/usr/share/mime/packages/uflinux-alpine-package.xml"
 	install -Dm644 "$srcdir/gtk-settings.ini" "$pkgdir/etc/xdg/gtk-3.0/settings.ini"
 	install -Dm644 "$srcdir/gtk-settings.ini" "$pkgdir/etc/xdg/gtk-4.0/settings.ini"
 	# Same file under the sysconfdir. Both toolkits read it unconditionally and
@@ -191,7 +193,7 @@ release() {
 defaults() {
 	pkgdesc="UFLinux labwc desktop defaults"
 	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND CC0-1.0"
-	depends="adw-gtk3 papirus-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel"
+	depends="shared-mime-info adw-gtk3 papirus-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel"
 	replaces="plymouth greetd greetd-agreety-config connman connman-openrc iwd busybox-openrc"
 	replaces_priority=100
 	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-theme-sync usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
@@ -202,7 +204,7 @@ defaults() {
 	amove etc/fonts etc/rc.conf.d etc/xdg etc/greetd etc/pam.d etc/connman etc/iwd etc/conf.d/connman usr/bin \
 		usr/lib/sysctl.d usr/lib/udev/rules.d usr/lib/modules-load.d \
 		etc/profile.d/30-uflinux-prompt.sh \
-		usr/share/wayland-sessions usr/share/backgrounds usr/share/themes usr/share/dbus-1 \
+		usr/share/wayland-sessions usr/share/backgrounds usr/share/themes usr/share/dbus-1 usr/share/mime \
 		usr/share/icons usr/share/glib-2.0/schemas usr/lib/firefox usr/lib/firefox-esr usr/share/licenses/uflinux-defaults
 }
 
@@ -242,7 +244,7 @@ desktop() {
 		x86_64) vaapi_drivers="libva-intel-driver intel-media-driver" ;;
 	esac
 	depends="$depends $vaapi_drivers"
-	depends="$depends uflinux-files uflinux-files-desktop uflinux-files-searchd"
+	depends="$depends uflinux-files uflinux-files-desktop uflinux-files-searchd uflinux-software"
 	# Remote Desktop Services (IronRDP). The broker ships disabled, so the image
 	# only carries the binaries until the user enables the service in Settings.
 	# uflinux-rds-vaapi adds the out-of-process ffmpeg H.264 encoder; it is a
@@ -313,6 +315,8 @@ installer() {
 }
 
 sha512sums="
+a6ecba69bbbf82fa9104275c4845499909ab04ab4d373ef5a46170e9cf3672163d7df7216d784612d476a96b5f31238b8d8b9c3d87904e3d253a67714e0bc021  uflinux-mimeapps.list
+4df98903c55a8587047a267a2fed42ac0ab19eb30e265572417f9a7cca8428ebd34733dca756d0c14bcf6e770a97d33da6a25f9074663ea230f30363fb473a9b  uflinux-alpine-package.xml
 2b001f122a19807b65c8f53162d6a34956f467d284e60a898cb2c602d64f237d73b0b61e01707510578cd6dd0a48ef79834c5896c65657cebe5bd752c1438af2  uflinux-boot-menu
 94ab8415bd7806eba5212afa6ca0df9faaa863ff435a0e44ecbae1d6a192ce54e8404b9e7a57a9dc0fcde10c9bfa4d2858d5242cd4da40782f5f18fe20ecfa80  Ubuntu.pf2
 3ce0f7942ed389fa01615fe77177f8649d3c717b45ab65e855953acb7cdcb37c19415d2de6e1e2b1275ae4a2ecf0803490cfca382f63ac78221f36c03b34932c  theme.txt

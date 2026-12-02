@@ -30,6 +30,12 @@ pub type Group = gtk::Box;
 /// One label and its control.
 pub type Row = gtk::Box;
 
+impl Append for gtk::Box {
+    fn append_row(&self, row: &impl IsA<gtk::Widget>) {
+        self.append(row);
+    }
+}
+
 /// The full-window chrome: header, error strip and the page stack with one
 /// empty page per entry in `App::PAGES`.
 pub struct Shell {

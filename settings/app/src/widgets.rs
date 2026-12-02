@@ -49,6 +49,19 @@ pub trait AppendRows {
 struct ToastSlot(std::cell::RefCell<Option<glib::WeakRef<adw::ToastOverlay>>>);
 const TOAST_KEY: &str = "uflinux-toasts";
 
+impl Append for gtk::Box {
+    fn append_row(&self, row: &impl IsA<gtk::Widget>) {
+        if row.as_ref().is::<Combo>() {
+            // AdwComboRow relies on its parent list box to dispatch activation.
+            let group = group_box("");
+            group.add(row.as_ref());
+            self.append(&group);
+        } else {
+            self.append(row);
+        }
+    }
+}
+
 impl Append for adw::PreferencesGroup {
     fn append_row(&self, row: &impl IsA<gtk::Widget>) {
         self.add(row.as_ref());
