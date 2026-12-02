@@ -15,6 +15,15 @@ priorities 10 and 11. Priority 12 was measured and rejected. Those numbers come
 from the Alpine SDK container rather than a guest boot, so they compare two
 builds of this tree against each other and are not a hardware benchmark.
 
+A fourth round added the measurement that the earlier rounds kept asking for, as
+priority 16, and checked every claim below against this working tree rather than
+against an earlier document. The collector and comparator are written and run
+against the development host, which is not UFLinux and not a guest boot, so this
+round publishes no UFLinux memory figure either: the first real numbers arrive with
+the next `scripts/vm-test.py` run. Priorities 13 to 15 describe the kernel
+configuration, and the kernel sources are not part of this checkout, so those three
+remain read from documents and not verified here.
+
 ## Priorities
 
 | Priority | Opportunity | Main benefit | Effort |
@@ -34,6 +43,14 @@ builds of this tree against each other and are not a hardware benchmark.
 | 13 | Zstd-compress kernel modules and the x86 kernel image | Smaller kernel APK, modloop and faster module load | Done |
 | 14 | Move chipset glue and niche drivers out of the kernel image | Smaller resident kernel text | Done |
 | 15 | Slim the initramfs KMS/SCSI module sets | Lower RAM held by the initramfs | Done |
+| 16 | Measure the whole idle session instead of a fixture | Every later item ranked by real numbers | Done (no guest run yet) |
+| 17 | Share one decoded wallpaper between identical outputs | Up to 23.7 MiB per additional 4K output | Low |
+| 18 | Narrow the ConnMan signal match rule | One round trip instead of three on any state change | Low |
+| 19 | Delete the unreferenced standalone Start menu | One Start menu implementation instead of two | Low |
+| 20 | Drop no-op tuning keys and scope BFQ to rotating disks | Less misleading tuning, cheaper NVMe scheduling | Low |
+| 21 | Add `upower` and `uflinux-rds-vaapi` to item 3's split | Smaller installed footprint, no idle change | Low |
+| 22 | Compress the modloop for size rather than boot speed | About 10.5 MiB per live image | Low |
+| 23 | Establish what an installed machine actually mounts | Correct kernel updates, a place for `noatime` | Low (needs hardware) |
 
 ### 1. Select firmware per device
 
@@ -362,15 +379,182 @@ an installed system rebuilds the same slim initramfs; the builder already
 searches `aports/uflinux` first, so ISO and device builds pick the override up
 with no builder change.
 
+### 16. Measure the whole idle session before optimising it
+
+Implemented in this repository. Every earlier memory figure here comes from a
+fixture that excludes the compositor and replaces the system services with mocks,
+which is why items 1, 3, 6 and 7 each end on measurement left open.
+`tests/session-idle-baseline.py` now runs as root inside the installed 512 MiB
+reference VM, driven by `scripts/vm-test.py` immediately after the installed
+Settings stage and before the interactive launcher, authorization and power tests
+perturb the session. It accounts for every process that has an executable, splits
+the result between the graphical session and the rest of the system by owner, and
+reports `MemTotal` minus `MemAvailable` alongside `Slab`, `SUnreclaim`,
+`KernelStack` and `PageTables`, so the kernel's own contribution is a number
+rather than an assumption. Context-switch deltas over the idle window are the
+wakeup detector: a stray periodic timer becomes a per-executable figure with no
+ftrace and no profiling kernel. `scripts/vm-test.py` writes the artifact to
+`out/vm/x86_64/<mode>/session-idle-512m.json`, which the `vm` job already
+publishes.
+
+`scripts/session-idle-summary.py` compares two sets of sessions, three each, and
+rejects a set whose kernel, command line, package set, runlevels, output geometry
+or wallpaper set differs. Every rule is a regression rule; no absolute MiB or
+wake-per-second budget is asserted, because the first baseline has nothing to be
+compared against. It also records the spread across a set, which is what says how
+much of a later delta is only noise. `tests/test_session_idle_summary.py` covers
+the comparator. The reference VM has one output, so this measurement cannot see
+per-output duplication at all, which is the reason for item 17 being ranked by
+reasoning rather than by data.
+
+```sh
+python3 scripts/vm-test.py --arch x86_64 --mode bios \
+  --iso out/images/x86_64/uflinux-0.1.0-x86_64.iso
+python3 scripts/session-idle-summary.py \
+  --baseline previous/session-idle-512m.json --baseline … --baseline … \
+  --replacement out/vm/x86_64/bios/session-idle-512m.json --replacement … \
+  --replacement … --output out/checks/session-idle.json
+```
+
+Inside the guest the collector is
+`python3 /run/uflinux-session-idle.py --settle-seconds 30`, which writes
+`/run/uflinux-session-idle.json`. It needs root, and its idle window refuses to run
+under 30 seconds, because a window that short cannot separate one timer from another.
+
+### 17. Stop holding one decoded wallpaper per output
+
+`settings/desktop/src/background.rs:34` gives every `Surface` its own
+`image: RefCell<Option<(String, gdk_pixbuf::Pixbuf)>>`, and `:353` decodes with
+`Pixbuf::from_file_at_scale` at the size `decode_target` derived from that one
+output's mode. The decoded buffer is therefore per output, not per wallpaper: two
+monitors showing the same picture hold two copies, and a monitor that is on but
+shows nothing still holds its copy until the appearance changes, which is the only
+thing that drops it (`retarget`).
+
+A GdkPixbuf is three bytes a pixel when the file carries no alpha and four when it
+does, so an opaque wallpaper costs **5.9 MiB per 1080p output** and **23.7 MiB per
+4K output**, a third more with alpha. `MAX_EDGE` (`:14`, applied by `clamp` at
+`:418`) limits the decode request to a 4096-pixel longest edge, which is what stops
+a 12-megapixel wallpaper being decoded to its own size instead of the monitor's; it
+does not limit the number of copies. Sharing one buffer between outputs that resolve
+to the same file, fit and geometry, and dropping the buffer of an output that is
+off, is the whole change. The cost scales with displays, so it is invisible at the
+single-output reference size and the largest single item in the session on a
+multi-monitor machine.
+
+### 18. Narrow the ConnMan signal match rule
+
+`settings/daemon/src/network.rs:60-67` subscribes with only a sender match rule,
+`Some(NAME), None, None, None, None`, so every signal ConnMan emits wakes the
+daemon, including every `PropertiesChanged` on every node and service. The handler
+calls `schedule()`, which correctly coalesces a burst into one `reload()`
+(`:99-113`), but `reload()` itself (`:160-178`) is three round trips,
+`GetProperties`, `GetTechnologies` and `GetServices`, and rebuilds the whole model.
+
+Idle cost is low, because a connected ConnMan is quiet; the cost is burst-shaped and
+falls on association, roaming and any state change, when the session is least able
+to absorb it. Matching `org.freedesktop.DBus.Properties.PropertiesChanged` plus
+`InterfacesAdded` and `InterfacesRemoved`, and updating the changed object instead
+of re-reading the tree, turns three round trips into one. The second subscription
+at `:75` already shows the narrow form, with all five match rules filled in.
+
+### 19. Remove the unreferenced standalone Start menu
+
+`settings/start-menu/` holds 1,444 lines in four files (`catalog.rs`, `menu.rs`,
+`widgets.rs`, `style.css`) from the earlier separate Start menu process. It is in no
+`members` list in `settings/Cargo.toml:2`, in no `APKBUILD` subpackage, and
+referenced nowhere in `aports/`, `scripts/` or `.github/`. The shipped Start menu is
+the one inside `uflinux-desktop`, which `docs/start-menu.md:5` and
+`docs/settings.md:360` describe correctly, so this is stale source rather than a
+wrong document. It costs nothing at idle and nothing in the image; it costs the next
+reader, who has to work out which of two Start menus is live. Delete it.
+
+### 20. Drop the tuning keys the kernel already defaults
+
+`aports/uflinux/uflinux-sysctl.conf` sets `vm.watermark_boost_factor = 15000`,
+`vm.compaction_proactiveness = 20` and `vm.dirty_writeback_centisecs = 500`, all
+three of which are already the kernel's built-in values. They are not free: a reader
+reasoning about the tuning has to look up each one to find out it does nothing, and
+`watermark_boost_factor` in particular looks like a deliberate choice when it is
+nothing. The keys that do change something are `vm.watermark_scale_factor = 50`
+(five times the default of 10, so roughly 20 MiB held out of reach on a 4 GiB
+machine and reclaimed by kswapd more often), `vm.vfs_cache_pressure = 75`, the
+`vm.dirty_background_bytes`/`vm.dirty_bytes` pair, `vm.dirty_expire_centisecs =
+1500`, and the three network keys. Item 16 measures `pgscan_kswapd`,
+`pgscan_direct` and the `allocstall_*` counters, which is the direct test of whether
+the five-times watermark earns its keep; nothing here should change before that
+number exists.
+
+`aports/uflinux/uflinux-bfq.rules:9` selects bfq for `sd*|nvme*n*|mmcblk*`. Its
+guard, `ATTR{queue/scheduler}=="*bfq*"`, does not restrict it to drives already
+using bfq: the glob matches an unbracketed entry as readily as a bracketed one, so
+the rule fires on anything that merely offers bfq, including NVMe, where bfq's
+per-queue bookkeeping costs CPU and caps queue depth against `none`. Keying the rule
+on `ATTR{queue/rotational}=="1"`, as the read-ahead rule two lines below already
+does, keeps bfq where it earns its cost. That read-ahead rule sets
+`read_ahead_kb=128`, which is also the block layer default, so it is a no-op too.
+
+### 21. Add the two packages nothing talks to to item 3's split
+
+`aports/uflinux/APKBUILD:230` makes `upower` part of the desktop dependency set. No
+source file in `settings/`, `rds/`, `scripts/` or `aports/uflinux` mentions
+`UPower` or `upower`: the daemon reads `/sys/class/power_supply` directly, in
+`settings/daemon/src/devices.rs` and `settings/system/src/power.rs`. It is D-Bus
+activated, so it is not resident and costs no idle memory; the cost is one package
+in every image. `uflinux-rds-vaapi` at `:250` is a deliberate trade rather than an
+oversight, and its comment says so, but it pulls ffmpeg, openh264 and libva into the
+default image for a broker that ships disabled. Both belong on item 3's list of
+candidates for a core-versus-full desktop profile, and neither is an idle-memory
+item.
+
+### 22. Compress the modloop for size rather than for boot speed
+
+`docs/compression.md:60` records the modloop growing from 289.78 to 300.30 MiB under
+Zstandard, a **10.52 MiB** loss, while the initramfs gained 13.58 MiB. The modloop is
+not on the boot decompression path the way the initramfs is: it is mounted read-only
+and pages are decompressed on demand, so its size is worth more than its decode
+latency. `xz`, or `zstd --ultra -22 --long`, recovers the loss on the component where
+the trade was the wrong way round. Separately, `config/devices.json:6` still gives
+`qcs6490` a gzip initramfs while every other target uses Zstandard; the reason for
+that exception is not recorded, and if it is stale it is the cheapest device win
+available.
+
+### 23. Find out what an installed machine actually mounts
+
+Neither `aports/uflinux/uflinux-install` nor any profile writes `/etc/fstab`, and
+`localmount` is in no runlevel in either list (`uflinux-install:267-277`,
+`profiles/genapkovl-uflinux.sh:44-47`, `profiles/device-rootfs.sh:170-172`). Root is
+mounted by the initramfs, so booting does not depend on it, but nothing here mounts
+an EFI system partition at `/boot` after boot. If that is what happens, a kernel
+update writes to `/boot` inside the rootfs while GRUB keeps loading the old kernel
+from the ESP, and the image carries the kernel and initramfs twice. There is also no
+place to set `noatime` on `/`, which is the usual reason a minimal distro wants an
+fstab. `scripts/vm-test.py` checks `/mnt/boot` during installation and never after a
+reboot, so the current test cannot see this. Verify on real hardware with
+`findmnt /boot`, `findmnt -no OPTIONS /`, and `kernel-install` or an apk kernel
+upgrade before treating either half of this as fact.
+
 ## Recommended first implementation
 
-Start with per-device firmware lists: it has a specific cause and bounded scope.
-The shared firmware list already covers the generic PC case, so the remaining
-firmware work is a small VM and board list. Follow with wallpaper loading and an optional
-small desktop profile. Treat the compressed live root as a separate prototype.
+Take the baseline first, from the next `scripts/vm-test.py` run, and read the
+category split before changing anything: `cost_bytes` against the summed process
+figures, and `Slab`, `KernelStack` and `PageTables` inside it. That single artifact
+says which of the remaining items is worth the work, and it is the input items 1, 3,
+6, 7 and 20 have all been waiting for. Three comparable sessions are needed before
+the comparator has anything to say, and the `vm` job publishes one per x86_64 mode
+per run, so two arrive per run and a third from a re-run or a local
+`scripts/vm-test.py`.
+
+At the 512 MiB reference size with one output, expect the always-on services and the
+configuration layer to dominate and the wallpaper to be worth about 6 MiB, so items
+20 to 22 outrank item 17 there and item 17 outranks them on any real machine with
+more than one display. Item 19 is a deletion with no measurement dependency and can
+go in whenever it is convenient. Item 23 needs a machine, not a VM. Item 1 is the
+largest remaining installed-footprint win and is already bounded: the generic PC case
+is done and what is left is a VM and board list.
 
 The unified desktop, on-demand screen capture, capped/on-demand preview capture,
 OpenRC parallel startup, and Zstandard boot-image compression already exist in
 the current code. Recommending those as new work would duplicate existing work.
 Collect fresh baselines for the current binaries before attributing older
-Ironbar-versus-desktop measurements to this working tree.
+Ironbar-versus-desktop measurements to this working tree. Priority 16 is how.

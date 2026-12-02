@@ -1,0 +1,289 @@
+#!/usr/bin/env python3
+"""Whole-session idle memory and wakeup baseline; root, inside the installed VM.
+
+Every earlier figure in this repository comes from a fixture that excludes the
+compositor and replaces the system services with mocks. This collector draws no
+such line: it accounts for every process that has an executable, splits the
+result between the graphical session and the rest of the system, and reports what
+the kernel and the filesystem together cost as the difference between installed
+and available memory. Context-switch deltas are the wakeup detector, so a stray
+periodic timer shows up as a number without needing ftrace or a profiling kernel.
+
+Emits one `UFLINUX_SESSION_METRICS:{json}` line in the report file, the same shape
+the installed Settings harness uses, so the host can scrape it off the console.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import time
+
+# Everything the comparator has to agree on across a set of sessions.
+MEMINFO = ('MemTotal', 'MemAvailable', 'MemFree', 'Buffers', 'Cached', 'Slab', 'SReclaimable',
+           'SUnreclaim', 'KernelStack', 'PageTables', 'VmallocUsed', 'SwapTotal', 'Committed_AS')
+VMSTAT = ('pgscan_kswapd', 'pgscan_direct', 'pgsteal_kswapd', 'allocstall_normal',
+          'allocstall_movable', 'pgfault', 'pswpin', 'pswpout', 'compact_stall',
+          'compact_fail', 'pgmajfault')
+PRESSURE = ('memory', 'io', 'cpu')
+# The shipped kernel does not set CONFIG_PSI, so stall figures are absent rather
+# than zero on a reference VM; the collector says which, instead of reporting none.
+PSI_ABSENT = 'CONFIG_PSI'
+# smaps_rollup reports proportional fields, not the per-VMA RssAnon and RssFile.
+# Pss divides a shared page between its sharers, so these sum without double
+# counting, which is what makes a whole-session total mean anything.
+ROLLUP = {'Pss': 'pss_bytes', 'Pss_Anon': 'pss_anon_bytes', 'Pss_File': 'pss_file_bytes',
+          'Pss_Shmem': 'pss_shmem_bytes'}
+FIELDS = ('pss_bytes', 'pss_anon_bytes', 'pss_file_bytes', 'pss_shmem_bytes')
+TICKS = os.sysconf('SC_CLK_TCK')
+
+
+def meminfo():
+    values = {}
+    for line in Path('/proc/meminfo').read_text().splitlines():
+        key, _, rest = line.partition(':')
+        if key in MEMINFO:
+            values[key] = int(rest.split()[0]) * 1024
+    return values
+
+
+def counters():
+    """Kernel counters that only ever grow, from /proc/stat and /proc/vmstat."""
+    values = {}
+    for path in ('/proc/stat', '/proc/vmstat'):
+        for line in Path(path).read_text().splitlines():
+            name, _, rest = line.partition(' ')
+            if name in VMSTAT or name in ('ctxt', 'processes'):
+                values[name] = int(rest.split()[0])
+    return values
+
+
+def pressure():
+    """Milliseconds each resource has spent fully stalled, from PSI."""
+    result = {}
+    for resource in PRESSURE:
+        try:
+            text = Path(f'/proc/pressure/{resource}').read_text()
+        except OSError:
+            continue
+        for line in text.splitlines():
+            if line.startswith('full'):
+                result[resource] = int(next(field.split('=', 1)[1] for field in line.split()
+                                           if field.startswith('total='))) // 1000
+    return result or {PSI_ABSENT: 'unavailable'}
+
+
+def pending_timers():
+    """Armed kernel timers, or None where the kernel does not expose them."""
+    try:
+        return Path('/proc/timer_list').read_text().count('expires in')
+    except OSError:
+        return None
+
+
+def account(pid):
+    """One process: memory, context switches, CPU time, threads and descriptors."""
+    try:
+        stat = Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()
+        status = Path(f'/proc/{pid}/status').read_text()
+        rollup = Path(f'/proc/{pid}/smaps_rollup').read_text()
+        uid = os.stat(f'/proc/{pid}').st_uid
+    except (OSError, ValueError, IndexError):
+        # A process that exits mid-read is not worth losing the whole window over.
+        return None
+    try:
+        name = os.readlink(f'/proc/{pid}/exe')
+    except OSError:
+        # Kernel threads have no executable and no memory of their own, but their
+        # context switches are the signature of a timer going off. They share one
+        # bucket, because a kworker's name carries a volatile workqueue suffix.
+        name = '[kthread]'
+    entry = {'identity': name, 'uid': uid,
+             # Field n of stat is index n-3 once the parenthesised name is removed.
+             'ticks': int(stat[11]) + int(stat[12]),
+             'voluntary': 0, 'involuntary': 0, 'threads': 0, 'file_descriptors': 0}
+    entry.update(dict.fromkeys(FIELDS, 0))
+    for line in status.splitlines():
+        name, _, value = line.partition(':')
+        if name == 'voluntary_ctxt_switches':
+            entry['voluntary'] = int(value)
+        elif name == 'involuntary_ctxt_switches':
+            entry['involuntary'] = int(value)
+        elif name == 'Threads':
+            entry['threads'] = int(value)
+    for line in rollup.splitlines():
+        name, _, value = line.partition(':')
+        if name in ROLLUP:
+            entry[ROLLUP[name]] = int(value.split()[0]) * 1024
+    try:
+        entry['file_descriptors'] = len(os.listdir(f'/proc/{pid}/fd'))
+    except OSError:
+        pass
+    return entry
+
+
+def visible():
+    """This collector and everything above it, so it never measures itself."""
+    excluded, pid = set(), os.getpid()
+    while pid > 1:
+        excluded.add(pid)
+        try:
+            pid = int(Path(f'/proc/{pid}/stat').read_text().rsplit(')', 1)[1].split()[1])
+        except (OSError, ValueError, IndexError):
+            break
+    return excluded
+
+
+def snapshot():
+    skip = visible()
+    processes = {}
+    for entry in Path('/proc').iterdir():
+        if entry.name.isdigit() and int(entry.name) not in skip:
+            record = account(int(entry.name))
+            if record:
+                processes[int(entry.name)] = record
+    return {'memory': meminfo(), 'counters': counters(), 'pressure': pressure(),
+            'timers': pending_timers(), 'processes': processes}
+
+
+def difference(first, second):
+    """Deltas of counters that only ever grow; a marker string passes through."""
+    result = {}
+    for name, value in second.items():
+        result[name] = value if isinstance(value, str) else value - first.get(name, value)
+    return result
+
+
+def digest(text):
+    return hashlib.sha256(text.encode()).hexdigest()
+
+
+def environment():
+    """The inputs a set of sessions has to agree on before their figures compare."""
+    packages = subprocess.run(['apk', 'info'], text=True, stdout=subprocess.PIPE, check=True)
+    runlevels = sorted(str(path.relative_to('/etc/runlevels'))
+                       for path in Path('/etc/runlevels').glob('*/*'))
+    modes = sorted(f'{path.parent.name}={mode}'
+                   for path in Path('/sys/class/drm').glob('*/modes')
+                   # A disconnected connector exists with an empty modes file.
+                   for mode in (path.read_text(errors='replace').split('\n', 1)[0],) if mode)
+    artwork = sorted(f'{path.name}:{path.stat().st_size}'
+                     for path in Path('/usr/share/backgrounds/uflinux').glob('*'))
+    return {'kernel': os.uname().release, 'machine': os.uname().machine,
+            'cmdline': Path('/proc/cmdline').read_text().strip(),
+            'packages_sha256': digest('\n'.join(sorted(packages.stdout.split()))),
+            'runlevels_sha256': digest('\n'.join(runlevels)),
+            'outputs_sha256': digest('\n'.join(modes)),
+            'wallpapers_sha256': digest('\n'.join(artwork))}
+
+
+def session_uid(processes):
+    """The account that owns the compositor, or None with no graphical session."""
+    for record in processes.values():
+        if record['identity'].endswith('/labwc'):
+            return record['uid']
+    return None
+
+
+def summarize(first, second, seconds):
+    """Group the second snapshot by executable and owner, with the first as base."""
+    session = session_uid(second['processes'])
+    groups, churned = {}, []
+    for pid, now in sorted(second['processes'].items()):
+        before = first['processes'].get(pid)
+        if before is None or before['identity'] != now['identity']:
+            # Born inside the window: its counters start at their present value.
+            # Anything appearing during a window meant to be idle is worth naming.
+            churned.append(now['identity'])
+            before = {name: now[name] for name in ('voluntary', 'involuntary', 'ticks')}
+        owner = 'session' if session is not None and now['uid'] == session else 'system'
+        group = groups.get((now['identity'], owner))
+        if group is None:
+            group = groups[(now['identity'], owner)] = {
+                'identity': now['identity'], 'owner': owner, 'instances': 0, 'threads': 0,
+                'file_descriptors': 0, 'voluntary': 0, 'involuntary': 0, 'ticks': 0,
+                **dict.fromkeys(FIELDS, 0)}
+        group['instances'] += 1
+        for field in FIELDS + ('threads', 'file_descriptors'):
+            group[field] += now[field]
+        for field in ('voluntary', 'involuntary', 'ticks'):
+            group[field] += now[field] - before[field]
+    rows = []
+    for group in groups.values():
+        row = dict(group)
+        row.update({
+            'voluntary_switches_per_second': round(group['voluntary'] / seconds, 3),
+            'involuntary_switches_per_second': round(group['involuntary'] / seconds, 3),
+            'cpu_percent': round(group['ticks'] * 100 / TICKS / seconds, 3)})
+        rows.append(row)
+    rows.sort(key=lambda row: -row['pss_bytes'])
+    return rows, sorted(set(churned))
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--idle-seconds', type=float, default=120)
+    parser.add_argument('--settle-seconds', type=float, default=10)
+    parser.add_argument('--report', type=Path, default=Path('/run/uflinux-session-idle.json'))
+    args = parser.parse_args()
+    assert os.geteuid() == 0, 'The session baseline has to read every process'
+    assert args.idle_seconds >= 30, 'An idle window under 30 s cannot separate timers'
+    time.sleep(args.settle_seconds)
+    first = snapshot()
+    began = time.monotonic()
+    time.sleep(args.idle_seconds)
+    elapsed = time.monotonic() - began
+    second = snapshot()
+    processes, churned = summarize(first, second, elapsed)
+    memory = second['memory']
+    cost = memory['MemTotal'] - memory['MemAvailable']
+    owned = sum(row['pss_anon_bytes'] + row['pss_shmem_bytes'] for row in processes)
+    result = {
+        'accounting_version': 1,
+        'scope': 'whole installed session at the 512 MiB reference size, idle with no input',
+        'environment': environment(),
+        'idle_seconds': round(elapsed, 3),
+        'memory': {'mem_total_bytes': memory['MemTotal'],
+                   'mem_available_bytes': memory['MemAvailable'], 'cost_bytes': cost,
+                   'slab_bytes': memory['Slab'], 's_unreclaim_bytes': memory['SUnreclaim'],
+                   'kernel_stack_bytes': memory['KernelStack'],
+                   'page_tables_bytes': memory['PageTables'],
+                   'vmalloc_used_bytes': memory['VmallocUsed'],
+                   'swap_total_bytes': memory['SwapTotal']},
+        'processes': processes,
+        'process_count': sum(row['instances'] for row in processes),
+        'process_pss_total_bytes': sum(row['pss_bytes'] for row in processes),
+        'session_pss_bytes': sum(row['pss_bytes'] for row in processes if row['owner'] == 'session'),
+        'system_pss_bytes': sum(row['pss_bytes'] for row in processes if row['owner'] == 'system'),
+        # What no process owns: kernel text and data, slab, page tables, and files in
+        # tmpfs that nothing has mapped. The whole-system cost, minus double counting.
+        'unattributed_bytes': max(0, cost - owned),
+        'wakes_per_second': round(sum(row['voluntary_switches_per_second']
+                                      + row['involuntary_switches_per_second']
+                                      for row in processes), 3),
+        'pressure_stalled_ms': difference(first['pressure'], second['pressure']),
+        'counters': difference(first['counters'], second['counters']),
+        'pending_timers': second['timers'],
+        'process_churn': len(churned),
+        'churned_processes': churned,
+        'limitations': ['A process is charged to the graphical session when it shares the '
+                        'compositor account, which includes a shell an operator left open',
+                        'unattributed_bytes covers kernel text, slab, page tables and unmapped '
+                        'tmpfs contents together, not the kernel alone',
+                        'One output on the reference VM, so per-output duplication is invisible',
+                        'Measured after the desktop settled, not during login or first paint',
+                        'Stall figures stay absent until the kernel sets CONFIG_PSI']}
+    # The marker lives in the file rather than only on the console, the way the
+    # installed Settings harness does it: one long line through the serial console
+    # is the easiest thing to lose.
+    Path(args.report).write_text('UFLINUX_SESSION_METRICS:' + json.dumps(result, separators=(',', ':')) + '\n')
+    print('session idle: %d MiB of %d MiB installed, %d MiB in %d processes, %.2f wake/s'
+          % (cost // 1048576, memory['MemTotal'] // 1048576,
+             result['process_pss_total_bytes'] // 1048576, result['process_count'],
+             result['wakes_per_second']))
+    return 0
+
+
+if __name__ == '__main__':
+    raise SystemExit(main())

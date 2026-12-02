@@ -368,6 +368,17 @@ def main():
                 raise RuntimeError("Installed Settings metrics were not recorded")
             settings_metrics = json.loads(records.group(1))
             (out / "settings-512m.json").write_text(json.dumps(settings_metrics, indent=2) + "\n")
+            # The whole-session baseline runs here, before the interactive launcher,
+            # authorization and power tests perturb the session. The settle window
+            # absorbs the Settings harness that has just closed its windows.
+            transfer(child, ROOT / "tests/session-idle-baseline.py", "/run/uflinux-session-idle.py")
+            guest(child, "python3 /run/uflinux-session-idle.py --settle-seconds 30")
+            idle = guest(child, "cat /run/uflinux-session-idle.json")
+            baseline = re.search(r"UFLINUX_SESSION_METRICS:(\{[^\r\n]*\})", idle)
+            if not baseline:
+                raise RuntimeError("The session idle baseline was not recorded")
+            (out / "session-idle-512m.json").write_text(
+                json.dumps(json.loads(baseline.group(1)), indent=2) + "\n")
             # A real modifier-release opens the installed launcher on the
             # compositor-selected monitor; preserve a clean desktop screenshot.
             with qmp(state) as request:
