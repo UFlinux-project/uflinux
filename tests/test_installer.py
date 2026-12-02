@@ -169,6 +169,25 @@ class InstallerTests(unittest.TestCase):
         self.assertIn("firefox", arm)
         self.assertIn("ublock-origin", arm)
 
+    def test_world_carries_the_decompressor_for_the_kernel_container(self):
+        # The release kernel reaches the installed system as a Zstandard
+        # container on every architecture but x86_64, and the hook that writes
+        # the loader's copy of it runs again at every later kernel update, so the
+        # tool has to be a package of the installed system rather than something
+        # only the live image happens to hold.
+        def world_for(arch):
+            with tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                with patch.object(Path, "glob", return_value=[]), \
+                     patch.object(installer, "firmware_world", return_value="linux-firmware\n"):
+                    installer.make_overlay(root, self.args("/mnt", arch=arch),
+                                           "https://example.org/apk\n")
+                    return (root / "etc/apk/world").read_text().splitlines()
+
+        self.assertIn("zstd", world_for("aarch64"))
+        self.assertIn("zstd", world_for("ppc64le"))
+        self.assertNotIn("zstd", world_for("x86_64"))
+
     def test_gpt_bios_validates_a_dedicated_partition(self):
         part = {"type": installer.BIOS_BOOT_GUID, "size": 2048}
         table = {"label": "gpt", "sectorsize": 512, "partitions": [part]}
