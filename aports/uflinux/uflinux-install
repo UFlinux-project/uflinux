@@ -249,6 +249,11 @@ def make_overlay(directory, args, repositories=None, uefi=False):
         world += "grub-ieee1275\n"
     if args.arch == "x86_64":
         world += "amd-ucode\nintel-ucode\n"
+    else:
+        # The release kernel is a Zstandard container on every architecture but
+        # x86_64, and the hook that turns it into the loader's EFI binary runs on
+        # every later kernel update.
+        world += "zstd\n"
     if getattr(args, "gui_locale", False):
         world += "musl-locales\nmusl-locales-lang\nglib-lang\ngtk4.0-lang\nlabwc-lang\n"
     write(directory, "etc/apk/world", world)
@@ -312,11 +317,13 @@ source=/boot/vmlinuz-FLAVOR
 [ -s "$source" ] || exit 1
 temporary=$(mktemp /boot/.uflinux-kernel.XXXXXX)
 trap 'unlink "$temporary" 2>/dev/null || :' EXIT
-if [ "$(head -c 2 "$source")" = MZ ]; then
-    cp "$source" "$temporary"
-else
-    gzip -dc "$source" > "$temporary"
-fi
+# The package ships the kernel as its architecture's loader wants it, and the
+# release kernel is a Zstandard container on every architecture but x86_64.
+case $(head -c 4 "$source" | od -An -tx1 | tr -d ' \\n') in
+    28b52ffd) zstd -dcq "$source" > "$temporary" ;;
+    1f8b*) gzip -dc "$source" > "$temporary" ;;
+    *) cp "$source" "$temporary" ;;
+esac
 [ "$(head -c 2 "$temporary")" = MZ ]
 mv "$temporary" /boot/vmlinuz-FLAVOR.efi
 """.replace("FLAVOR", flavor))

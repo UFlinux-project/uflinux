@@ -31,6 +31,11 @@ profile_uflinux() {
 	modloop_addons="$modloop_addons uflinux-initramfs"
 	apks="$apks musl musl-utils uflinux uflinux-live uflinux-installer uflinux-installer-ui musl-locales musl-locales-lang glib-lang gtk4.0-lang labwc-lang $(grep -v '^#' /project/config/firmware-packages.txt)
 		grub mkinitfs kmod xfsprogs e2fsprogs dosfstools util-linux vulkan-loader mesa-vulkan-ati"
+	# create_image_iso unwraps the kernel as it builds media, and the release
+	# kernel is a Zstandard container on every architecture but x86_64. Alpine's
+	# standard profile brings gzip, which is why only the x86_64 image worked
+	# without this.
+	apks="$apks zstd"
 	# Alpine builds firefox for every target architecture except riscv64, which
 	# only gets firefox-esr. ublock-origin is a noarch xpi that installs into
 	# /usr/lib/firefox/browser/extensions, so it ships with firefox only.
@@ -72,20 +77,35 @@ create_image_iso() {
 		mkdir -p "$DESTDIR/apks/kernels/$ARCH" || return 1
 		cp /image-kernels/"$ARCH"/* "$DESTDIR/apks/kernels/$ARCH/" || return 1
 	fi
+	# Media carries the kernel as the bootloader's loader wants it, so unwrap a
+	# container here. Fail rather than write media with a kernel that its loader
+	# will refuse: a silent container leaves a media set that boots no further
+	# than the loader menu.
+	local container="" decompressor=""
 	case "$(head -c 4 "$kernel" | od -An -tx1 | tr -d ' \n')" in
-	28b52ffd) decompressor="zstd -dcq" ;;
-	1f8b*) decompressor="gzip -dc" ;;
-	*) decompressor="" ;;
+	28b52ffd) container="$kernel.zst" decompressor="zstd -dcq" ;;
+	1f8b*) container="$kernel.gz" decompressor="gzip -dc" ;;
 	esac
-	# A compressed file is only unwrapped when that reveals an EFI stub: an
-	# architecture whose kernel is not an EFI binary keeps its container.
-	if [ -n "$decompressor" ] &&
-		$decompressor "$kernel" > "$kernel.efi" 2>/dev/null &&
-		[ "$(head -c 2 "$kernel.efi")" = MZ ]; then
-		mv "$kernel.efi" "$kernel"
-	else
-		rm -f "$kernel.efi"
+	if [ -n "$container" ]; then
+		if ! $decompressor "$kernel" > "$container" 2>/dev/null; then
+			echo ">>> $kernel is a compressed container; $decompressor failed to unpack it" >&2
+			return 1
+		fi
+		if [ "$(head -c 2 "$container")" = MZ ]; then
+			mv "$container" "$kernel"
+		fi
+		rm -f "$container"
 	fi
+	case "$ARCH" in
+	x86_64 | aarch64)
+		# Both boot the kernel from media through GRUB's EFI loader, which only
+		# accepts a PE image with an EFI stub.
+		if [ "$(head -c 2 "$kernel")" != MZ ]; then
+			echo ">>> $kernel is not an EFI binary: GRUB cannot load it" >&2
+			return 1
+		fi
+		;;
+	esac
 	rm -f "$DESTDIR"/boot/System.map-* "$DESTDIR"/boot/config-*
 	mkdir -p "$DESTDIR/boot/grub/themes/uflinux"
 	cp /project/aports/uflinux/Ubuntu.pf2 /project/aports/uflinux/theme.txt /project/aports/uflinux/splash.png "$DESTDIR/boot/grub/themes/uflinux/"
