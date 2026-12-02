@@ -84,7 +84,8 @@ jobs:
       max-parallel: 8
       matrix: ${{ fromJSON(needs.checks.outputs.packages) }}
     runs-on: ${{ matrix.runner }}
-    timeout-minutes: 350
+    # GitHub's own ceiling for one job: the emulated builds need every minute of it.
+    timeout-minutes: 360
     env:
       SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
       APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
@@ -128,7 +129,14 @@ jobs:
           args=()
           if [ "${{ matrix.settings_pgo }}" = true ]; then args+=(--settings-pgo); fi
           if [ "${{ matrix.rds_pgo }}" = true ]; then args+=(--rds-pgo); fi
-          timeout --signal=INT --kill-after=60s ${{ (matrix.settings_pgo || matrix.rds_pgo) && '210m' || '300m' }} sudo --preserve-env=SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage packages --package '${{ matrix.package }}' "${args[@]}"
+          # A cold emulated build is the longest thing in a release: a dependency
+          # cache never crosses from one tag to the next, so every tag rebuilds every
+          # crate under qemu-user, and the slowest architecture was measured at 294
+          # minutes for uflinux-rds on one release and over 300 with no cache hit on
+          # the next, on runners of the same speed class. The allowance covers the
+          # slow end of that spread; the profiled builds are given a smaller one
+          # because they compile a second time over a warm tree.
+          timeout --signal=INT --kill-after=60s ${{ (matrix.settings_pgo || matrix.rds_pgo) && '210m' || '345m' }} sudo --preserve-env=SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage packages --package '${{ matrix.package }}' "${args[@]}"
       - name: Compare a clean native rebuild
         if: matrix.arch == 'x86_64' && steps.reuse.outputs.reused != 'true'
         run: |

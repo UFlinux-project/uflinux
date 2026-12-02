@@ -112,8 +112,13 @@ class MatrixTests(unittest.TestCase):
 
     def test_native_architectures_compile_with_more_cargo_jobs_than_emulated_ones(self):
         # Native runners have spare cores; the QEMU-emulated ones do not, and an
-        # over-subscribed emulator is slower than a serialized build.
-        expected={'x86_64':4,'aarch64':4,'ppc64le':2,'riscv64':2}
+        # over-subscribed emulator is slower than a serialized build. Two is too few
+        # to finish the release's longest package at all: a cold emulated build of
+        # uflinux-rds compiles 1062 crates and was measured at 294 minutes on one
+        # release and still unfinished at 297 on the next, with nothing between the
+        # runs but runner speed, so the emulated architectures take the third core
+        # they were leaving idle and stay one below the native count.
+        expected={'x86_64':4,'aarch64':4,'ppc64le':3,'riscv64':3}
         self.assertEqual({arch:config['jobs'] for arch,config in ci.arches.items()},expected)
         for full,selected in ((False,{'x86_64'}),(True,set(expected))):
             result=ci.configuration('workflow_dispatch','refs/heads/main',full)
