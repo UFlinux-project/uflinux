@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import time
 
@@ -75,11 +76,22 @@ def pressure():
 
 
 def pending_timers():
-    """Armed kernel timers, or None where the kernel does not expose them."""
+    """Armed kernel timers, or None where the list says nothing usable.
+
+    The marker is the entry line every timer gets, not a phrase inside one entry.
+    Counting the wording of a classic timer reported zero on the reference VM,
+    where an idle dyntick-idle kernel holds its armed timers as hrtimers and the
+    file prints those in their own form.
+    """
     try:
-        return Path('/proc/timer_list').read_text().count('expires in')
+        text = Path('/proc/timer_list').read_text()
     except OSError:
         return None
+    armed = len(re.findall(r'(?m)^#\d+:', text))
+    # Nothing listed at all means this reader stopped recognising the file, not
+    # that no timer is armed: a live kernel always has some, so an honest zero
+    # and a failed parse would otherwise be the same number.
+    return armed or None
 
 
 def account(pid):
@@ -273,7 +285,9 @@ def main():
                         'tmpfs contents together, not the kernel alone',
                         'One output on the reference VM, so per-output duplication is invisible',
                         'Measured after the desktop settled, not during login or first paint',
-                        'Stall figures stay absent until the kernel sets CONFIG_PSI']}
+                        'Stall figures stay absent until the kernel sets CONFIG_PSI',
+                        'Pending timers are absent where the kernel lists no timer entries, so a '
+                        'stray periodic timer can then show only in the wake rate']}
     # The marker lives in the file rather than only on the console, the way the
     # installed Settings harness does it: one long line through the serial console
     # is the easiest thing to lose.
