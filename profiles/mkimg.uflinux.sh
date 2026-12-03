@@ -71,31 +71,33 @@ section_syslinux_cfg() { return 0; }
 section_grub_efi() { return 0; }
 section_grubieee1275() { return 0; }
 
+# Media carries the kernel the way its bootloader loads it, and our kernels are
+# compressed containers on every architecture but x86_64. The input is read on
+# stdin because mkimage assembles the image root out of links, and zstd refuses a
+# symbolic link it is handed as a file name: it warns, writes nothing, and exits
+# non-zero, which would otherwise read as a missing decompressor.
+unwrap_kernel_container() {
+	local kernel="$1" container="" decompressor=""
+	case "$(head -c 4 "$kernel" | od -An -tx1 | tr -d ' \n')" in
+	28b52ffd) container="$kernel.zst" decompressor="zstd -dcq" ;;
+	1f8b*) container="$kernel.gz" decompressor="gzip -dc" ;;
+	esac
+	[ -n "$container" ] || return 0
+	if ! $decompressor < "$kernel" > "$container"; then
+		echo ">>> $kernel is a compressed container; $decompressor failed to unpack it" >&2
+		rm -f "$container"
+		return 1
+	fi
+	mv "$container" "$kernel"
+}
+
 create_image_iso() {
 	local flavor="$kernel_flavors" kernel="$DESTDIR/boot/vmlinuz-$kernel_flavors"
 	if [ "$flavor" != lts ]; then
 		mkdir -p "$DESTDIR/apks/kernels/$ARCH" || return 1
 		cp /image-kernels/"$ARCH"/* "$DESTDIR/apks/kernels/$ARCH/" || return 1
 	fi
-	# Media carries the kernel as the bootloader's loader wants it, so unwrap a
-	# container here. Fail rather than write media with a kernel that its loader
-	# will refuse: a silent container leaves a media set that boots no further
-	# than the loader menu.
-	local container="" decompressor=""
-	case "$(head -c 4 "$kernel" | od -An -tx1 | tr -d ' \n')" in
-	28b52ffd) container="$kernel.zst" decompressor="zstd -dcq" ;;
-	1f8b*) container="$kernel.gz" decompressor="gzip -dc" ;;
-	esac
-	if [ -n "$container" ]; then
-		if ! $decompressor "$kernel" > "$container" 2>/dev/null; then
-			echo ">>> $kernel is a compressed container; $decompressor failed to unpack it" >&2
-			return 1
-		fi
-		if [ "$(head -c 2 "$container")" = MZ ]; then
-			mv "$container" "$kernel"
-		fi
-		rm -f "$container"
-	fi
+	unwrap_kernel_container "$kernel" || return 1
 	case "$ARCH" in
 	x86_64 | aarch64)
 		# Both boot the kernel from media through GRUB's EFI loader, which only
