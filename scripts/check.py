@@ -95,7 +95,7 @@ assert set(nura["arches"]) <= set(arches)
 # release branch's index regularly, so device packages are checked against the
 # live index of the pinned branch instead (see scripts/check-packages.py).
 assert "index_sha256" not in nura, "The Nura repository index must not be pinned by sha256"
-# Every image uses the apps repository for the file manager.
+# Every image uses the apps repository for the desktop's own software.
 apps = lock["apps"]
 assert apps["url"].startswith("https://") and not apps["url"].endswith("/")
 assert apps["repository_key"] == apps["url"] + "/uflinux3.ec384.pub"
@@ -103,8 +103,8 @@ assert re.fullmatch(r"[0-9a-f]{64}", apps["repository_key_sha256"])
 assert set(apps["arches"]) == set(arches)
 # Like the Nura suite, the apps index is deliberately not pinned by hash: the
 # repository is republished whenever its packages are rebuilt, so the URL is the
-# stable input and uflinux-files is checked against the live index instead (see
-# scripts/check-packages.py).
+# stable input and the desktop's own software is checked against the live index
+# instead (see scripts/check-packages.py).
 assert "index_sha256" not in apps, "The apps repository index must not be pinned by sha256"
 # uflinux-release ships the copy of the key that apk trusts on disk, so it has to
 # be byte-identical to the key published next to the repository index.

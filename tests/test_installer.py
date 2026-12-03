@@ -150,8 +150,10 @@ class InstallerTests(unittest.TestCase):
             self.assertIn("linux-firmware", world)
 
     def test_overlay_world_names_a_browser_the_architecture_has(self):
-        # Alpine has no riscv64 firefox, so an installed riscv64 system must
-        # carry firefox-esr in its world file or the first apk fix fails.
+        # The installed system keeps the stand-in browser the live image carried:
+        # Alpine's firefox-esr is the one browser every target architecture has,
+        # so an installed system of any architecture resolves its world file, and
+        # the ublock-origin xpi that only /usr/lib/firefox loads stays out of it.
         def world_for(arch):
             with tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
@@ -166,8 +168,9 @@ class InstallerTests(unittest.TestCase):
         self.assertNotIn("firefox", riscv)
         self.assertNotIn("ublock-origin", riscv)
         arm = world_for("aarch64")
-        self.assertIn("firefox", arm)
-        self.assertIn("ublock-origin", arm)
+        self.assertIn("firefox-esr", arm)
+        self.assertNotIn("firefox", arm)
+        self.assertNotIn("ublock-origin", arm)
 
     def test_world_carries_the_decompressor_for_the_kernel_container(self):
         # The release kernel reaches the installed system as a Zstandard

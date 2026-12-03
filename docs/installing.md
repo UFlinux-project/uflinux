@@ -105,8 +105,9 @@ not copied by the installer.
 
 The installed repository list contains UFLinux's signed custom repository, the
 matching Alpine stable `main` and `community` repositories, and UFLinux's apps
-repository (`https://apps-repo.uflinux.org/`, which publishes `uflinux-files` and
-is signed by its own `uflinux3.ec384.pub` key that `uflinux-release` installs).
+repository (`https://apps-repo.uflinux.org/`, which publishes the desktop's own
+software and is signed by its own `uflinux3.ec384.pub` key that
+`uflinux-release` installs).
 
 ```sh
 doas apk update

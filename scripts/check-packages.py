@@ -62,6 +62,16 @@ for recipe in (root / "aports").glob("*/APKBUILD"):
 required -= local
 
 
+# The desktop's own software is not Alpine's either: uflinux-desktop-meta asks for
+# it, and only the apps repository carries it, so these names are held against that
+# index by check_apps() below instead of against Alpine's. The uflinux- prefixed
+# ones were already dropped by the rule that built `required`; mission-center is
+# the one this list saves from a demand Alpine cannot satisfy.
+APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
+                 "uflinux-software", "uflinux-hardinfo2", "mission-center"}
+required -= APPS_PACKAGES
+
+
 # Every index below is a live URL, so a mirror briefly returning 503 has to be
 # retried rather than fail the whole gate. A 404 is a real problem and is
 # reported immediately.
@@ -139,11 +149,12 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         print(result)
 
 
-# uflinux-desktop-meta depends on uflinux-files, which only the apps repository
-# carries, so its index has to stay reachable and keep providing it. The index
-# is deliberately not pinned by hash: the repository is republished whenever its
-# packages are rebuilt, so the URL itself is the stable input and the packages
-# are checked against the live index (same policy as the Nura suite).
+# uflinux-desktop-meta depends on the desktop's own software, which only the apps
+# repository carries, so its index has to stay reachable and keep providing every
+# one of those names. The index is deliberately not pinned by hash: the repository
+# is republished whenever its packages are rebuilt, so the URL itself is the stable
+# input and the packages are checked against the live index (same policy as the
+# Nura suite).
 #
 # Only a release tag is gated on the result. The apps repository is published
 # independently of this one, so an ordinary check build must not fail because it
@@ -166,7 +177,7 @@ def check_apps(arch):
             ) from error
         raise
     found = set(re.findall(r"^P:(.+)$", index, re.M))
-    missing = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd"} - found
+    missing = APPS_PACKAGES - found
     if missing:
         raise RuntimeError(f"{arch}: apps packages unavailable: {', '.join(sorted(missing))}")
     return f"{arch}: apps index provides {len(found)} packages"

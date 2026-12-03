@@ -248,8 +248,8 @@ is a build artefact and is excluded from the image; the shipped
 `/etc/apk/repositories` lists the published UFLinux repository, Alpine and the apps
 repository, so `apk update` on the board works as soon as the release is public.
 
-The apps repository is listed because `uflinux-desktop-meta` depends on
-`uflinux-files`, which only it carries. It indexes few architectures, and apk 3
+The apps repository is listed because `uflinux-desktop-meta` depends on the
+desktop's own software, which only it carries. It indexes few architectures, and apk 3
 fails the whole transaction on a repository line whose index 404s, so the line is
 written only for the architectures pinned in the `apps` section of
 `config/sources.lock.json`. Its packages are signed by a separate key that apk

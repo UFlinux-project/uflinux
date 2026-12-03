@@ -36,14 +36,14 @@ profile_uflinux() {
 	# standard profile brings gzip, which is why only the x86_64 image worked
 	# without this.
 	apks="$apks zstd"
-	# Alpine builds firefox for every target architecture except riscv64, which
-	# only gets firefox-esr. ublock-origin is a noarch xpi that installs into
-	# /usr/lib/firefox/browser/extensions, so it ships with firefox only.
 	if [ "$kernel_flavors" = lts ]; then apks="$apks linux-lts"; fi
-	case "$ARCH" in
-		x86_64|aarch64|ppc64le) apks="$apks firefox ublock-origin" ;;
-		riscv64) apks="$apks firefox-esr" ;;
-	esac
+	# The image's browser is the UFLinux web browser, and until the apps
+	# repository publishes it for every architecture Alpine's firefox-esr stands
+	# in: it is the one browser Alpine builds for all four targets, and it is what
+	# the taskbar's default favourites name. ublock-origin would not apply to it,
+	# being an xpi for /usr/lib/firefox, and the UFLinux browser ships its own.
+	# Keep this in step with browser_packages() in scripts/builder.py.
+	apks="$apks firefox-esr"
 	case "$ARCH" in
 		x86_64|aarch64|riscv64) apks="$apks efibootmgr" ;;
 	esac

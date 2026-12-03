@@ -322,23 +322,21 @@ class DesktopDependencyTests(unittest.TestCase):
                 continue
             self.assertIn(line, builder.FIRMWARE_PACKAGES)
 
-    def test_iso_profile_picks_a_browser_every_architecture_has(self):
-        # Alpine builds firefox for every target architecture except riscv64,
-        # which only gets firefox-esr; ublock-origin installs into
-        # /usr/lib/firefox, so it must not be added on its own. The live image
-        # and the device images share scripts/builder.py's browser set.
+    def test_iso_profile_installs_the_shared_browser_set(self):
+        # The image's browser is the UFLinux web browser, and until the apps
+        # repository publishes it for every architecture Alpine's firefox-esr
+        # stands in, because it is the one browser Alpine builds for all four.
+        # ublock-origin installs into /usr/lib/firefox, so it must not be asked
+        # for on a firefox-esr that cannot load it. The live image and the device
+        # images share scripts/builder.py's browser set, so the profile lists
+        # exactly that, and lists it for every architecture at once.
         profile = (Path(builder.PROJECT) / "profiles/mkimg.uflinux.sh").read_text()
-        browser_arms = {}
-        for case in re.findall(r"case \"\$ARCH\" in\n(.*?)\n\tesac\n", profile, re.S):
-            for patterns, apks in re.findall(r"\t\t([^\)]*)\) (.*?) ;;", case):
-                if "firefox" in apks:
-                    for pattern in patterns.split("|"):
-                        browser_arms[pattern] = apks
-        self.assertEqual(set(browser_arms), set(builder.ARCHES),
-                         "every architecture needs a browser in the live image")
-        for arch, apks in browser_arms.items():
-            packages = apks.replace('apks="$apks ', "").rstrip('"').split()
-            self.assertEqual(packages, builder.browser_packages(arch),
+        browsers = {name
+                    for line in re.findall(r'apks="\$apks ([^"]+)"', profile)
+                    for name in line.split()
+                    if name.startswith("firefox") or name == "ublock-origin"}
+        for arch in builder.ARCHES:
+            self.assertEqual(browsers, set(builder.browser_packages(arch)),
                              f"{arch} ships the wrong browser set")
 
 

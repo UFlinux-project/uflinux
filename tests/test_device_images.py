@@ -169,7 +169,7 @@ class DeviceRootfsTests(unittest.TestCase):
         for required in ("uflinux-desktop-meta", "uflinux-device", "alpine-base", "zstd",
                          "e2fsprogs-extra", "cloud-utils-growpart", "linux-uflinux-virt-x86_64=7.3.6-r14",
                          "linux-uflinux-virt-x86_64-modules=7.3.6-r14",
-                         "musl-locales", "labwc-lang", "firefox", "vulkan-loader"):
+                         "musl-locales", "labwc-lang", "firefox-esr", "vulkan-loader"):
             self.assertIn(required, packages)
         # The kernel package depends on its modules package by exact version, so
         # an image that installed only the kernel would be unresolvable.
@@ -185,16 +185,18 @@ class DeviceRootfsTests(unittest.TestCase):
         # dtbloader and the Nura kernel reach the image through
         # UFLINUX_NURA_PACKAGES (fetched and unpacked by the profile), never
         # through the installed package set.
-        # Alpine has no riscv64 firefox, so that architecture gets the Extended
-        # Support Release instead, without the ublock-origin xpi that only
-        # installs into /usr/lib/firefox.
+        # Every architecture takes the same stand-in browser: the UFLinux web
+        # browser is not published for all four yet, and Alpine's Extended
+        # Support Release is the one it carries everywhere. Neither architecture
+        # gets the ublock-origin xpi, which only installs into /usr/lib/firefox.
         riscv = device_packages(DEVICES["spacemit-k1"], "riscv64")
         self.assertIn("firefox-esr", riscv)
         self.assertNotIn("firefox", riscv)
         self.assertNotIn("ublock-origin", riscv)
         qcom_packages = device_packages(DEVICES["qcs6490"], "aarch64")
-        self.assertIn("firefox", qcom_packages)
-        self.assertIn("ublock-origin", qcom_packages)
+        self.assertIn("firefox-esr", qcom_packages)
+        self.assertNotIn("firefox", qcom_packages)
+        self.assertNotIn("ublock-origin", qcom_packages)
         self.assertNotIn("dtbloader", qcom_packages)
         self.assertNotIn("linux-postmarketos-qcom-sc7280", qcom_packages)
         self.assertIn("linux-uflinux-dragon-q6a=7.0.11-r14", qcom_packages)

@@ -212,12 +212,13 @@ def write(root, name, value, mode=0o644):
 
 
 def browser_world(arch):
-    """The browser lines of etc/apk/world, which must name a package the
-    architecture's repositories actually carry: Alpine has no riscv64 firefox,
-    only firefox-esr, and ublock-origin installs into /usr/lib/firefox."""
-    if arch == "riscv64":
-        return "firefox-esr\n"
-    return "firefox\nublock-origin\n"
+    """The browser lines of etc/apk/world.
+
+    The installed system takes the same stand-in the live image carries: the
+    UFLinux web browser is not published for every architecture yet, and Alpine's
+    Extended Support Release is the one browser it publishes for all four.
+    ublock-origin installs into /usr/lib/firefox, so it does not belong here."""
+    return "firefox-esr\n"
 
 
 def firmware_world():

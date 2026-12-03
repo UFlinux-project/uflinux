@@ -115,10 +115,10 @@ def device_repositories(source, arch):
     Alpine mkinitfs that uflinux-initramfs requires, so a visible Nura line
     makes any install that pulls in a kernel unresolvable. The profile reaches
     Nura through `apk fetch --repository` instead (device_nura_repository).
-    The apps repository is listed, because uflinux-desktop-meta depends on
-    uflinux-files, which only it carries. It indexes few architectures and apk 3
-    fails the whole transaction on a line whose index 404s, so the line is
-    omitted elsewhere.
+    The apps repository is listed, because uflinux-desktop-meta depends on the
+    desktop's own software, which only it carries. It indexes few architectures
+    and apk 3 fails the whole transaction on a line whose index 404s, so the
+    line is omitted elsewhere.
     """
     alpine = LOCK["alpine"]
     lines = [source, f"{alpine['mirror']}/{alpine['branch']}/main",
@@ -139,14 +139,19 @@ def device_nura_repository():
 def browser_packages(arch):
     """The web browser set an architecture's image can actually install.
 
-    Alpine builds firefox for every architecture we target except riscv64,
-    where only the Extended Support Release is published. ublock-origin is a
-    noarch xpi that installs into /usr/lib/firefox/browser/extensions, so it
-    only rides along with firefox and not with firefox-esr.
+    The desktop's own browser is `uflinux-webbrowser`, which the apps repository
+    indexes for x86_64 and aarch64 alone, so no architecture can take it as the
+    default yet. Alpine's Extended Support Release stands in for it everywhere:
+    it is the one browser Alpine publishes for all four target architectures, and
+    the taskbar's default favourites name its desktop entry, so the pin resolves
+    on every image. ublock-origin is deliberately not asked for: it is a noarch
+    xpi that installs into /usr/lib/firefox, which firefox-esr does not use, and
+    the UFLinux browser carries its own copy as `uflinux-webbrowser-ublock`.
+    Switching the stand-in out is this function, the profile's one line and the
+    installer's world line; `arch` stays a parameter for the day the browser
+    itself becomes the thing that differs per architecture.
     """
-    if arch == "riscv64":
-        return ["firefox-esr"]
-    return ["firefox", "ublock-origin"]
+    return ["firefox-esr"]
 
 
 FIRMWARE_PACKAGES = tuple(
@@ -1439,10 +1444,10 @@ class Builder:
                    "--repository", "/repo", "--repository", f"{LOCK['alpine']['mirror']}/{LOCK['alpine']['branch']}/main",
                    "--repository", f"{LOCK['alpine']['mirror']}/{LOCK['alpine']['branch']}/community"]
         if self.args.arch in LOCK["apps"]["arches"]:
-            # uflinux-desktop-meta pulls uflinux-files, which only the apps
-            # repository carries. mkimage seeds the APKROOT keyring from the
-            # chroot, so trust the apps key there for the run; uflinux-release
-            # ships the same file in the installed system.
+            # uflinux-desktop-meta pulls the desktop's own software, which only
+            # the apps repository carries. mkimage seeds the APKROOT keyring from
+            # the chroot, so trust the apps key there for the run;
+            # uflinux-release ships the same file in the installed system.
             self.put(APPS_TRUSTED_KEY, APPS_BUNDLED_KEY.read_text())
             command += ["--repository", LOCK["apps"]["url"], "--hostkeys"]
         arch = self.args.arch
@@ -1577,8 +1582,9 @@ class Builder:
             raise RuntimeError("Missing signed repository; run the sign stage first")
         self.put(TRUSTED_KEY, public.read_text())
         if arch in LOCK["apps"]["arches"]:
-            # uflinux-desktop-meta pulls uflinux-files from the apps repository,
-            # so the device rootfs needs its index and signing key up front.
+            # uflinux-desktop-meta pulls the desktop's own software from the apps
+            # repository, so the device rootfs needs its index and signing key up
+            # front.
             apps = LOCK["apps"]
             key = self.cache / "downloads" / ("apps-" + APPS_KEY)
             download_pinned(apps["repository_key"], apps["repository_key_sha256"], "sha256", key)
@@ -1763,8 +1769,9 @@ class Builder:
             shutil.rmtree(repo)
         shutil.copytree(self.out / "repository" / self.args.arch, repo)
         if self.args.arch in LOCK["apps"]["arches"]:
-            # uflinux-desktop-meta pulls uflinux-files, which only the apps
-            # repository carries, and the build chroot lists Alpine alone.
+            # uflinux-desktop-meta pulls the desktop's own software, which only
+            # the apps repository carries, and the build chroot lists Alpine
+            # alone.
             self.put(APPS_TRUSTED_KEY, APPS_BUNDLED_KEY.read_text())
             repositories = self.root / "etc/apk/repositories"
             text = repositories.read_text()

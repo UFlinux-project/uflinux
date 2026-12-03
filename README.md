@@ -21,8 +21,10 @@ sudo env APK_REPOSITORY_URL=https://repo.uflinux.org/apk/v3.24/uflinux \
 a `github.io` URL from `GITHUB_REPOSITORY`).
 
 Images additionally subscribe to UFLinux's apps repository
-`https://apps-repo.uflinux.org/`, which publishes `uflinux-files`, the desktop's
-file manager, on the four architectures it indexes. It has its own signing key and
+`https://apps-repo.uflinux.org/`, which publishes the desktop's own software —
+`uflinux-files`, the software centre `uflinux-software`, the hardware inspector
+`uflinux-hardinfo2` and the system monitor `mission-center` — and installs it by
+default on the four architectures it indexes. It has its own signing key and
 its own pins in `config/sources.lock.json` (see `docs/building.md`).
 
 Run privileged builds on a disposable Linux host. Other architectures require
@@ -40,19 +42,25 @@ supplementary artifact and cannot block a release. A configured test is not evid
 successful run: use the workflow results and attached build records to determine
 which architectures have actually passed.
 
-The desktop includes Ptyxis, UFLinux Files, Loupe, htop, Mako, Transmission, Celluloid, GNOME Disks, File Roller,
+The desktop includes Ptyxis, UFLinux Files, the UFLinux Software centre, Hardinfo2, Mission Center, Loupe, htop, Mako, Transmission, Celluloid, GNOME Disks, File Roller,
 and ConnMan with iwd, PipeWire with
 pipewire-pulse, WirePlumber, and UFLinux Settings in Rust and plain GTK4. ConnMan's
 SNTP client handles time synchronization. The taskbar opens a combined quick-settings
 flyout with Wi-Fi, Ethernet, Bluetooth and WireGuard VPN tabs, and separate Output and
 Input audio tabs. Mako shows GNOME-like notification cards above the clock at the bottom
 right, and the clock opens a calendar with a notification centre. Taskbar buttons can be
-pinned, reordered by dragging and previewed on hover. Print Screen opens a GNOME-style screenshot and recording tool that saves WebP
+pinned, reordered by dragging and previewed on hover, and a first session starts with the
+web browser, Files and Software pinned, in that order. Print Screen opens a GNOME-style screenshot and recording tool that saves WebP
 images to your Pictures folder, copies them to the clipboard and records video through a
 patched GPU screen recorder; only the Settings tab for it is always available, the capture
 tool itself runs on demand. GTK3 and GTK4 apps use Alpine’s adw-gtk3 dark theme.
-Firefox and uBlock Origin are included on x86_64, aarch64, and ppc64le. The
-riscv64 image ships Firefox ESR. Firefox uses a streamlined toolbar with horizontal tabs and a hidden
+Every image installs Alpine's Firefox ESR as its web browser: the UFLinux web
+browser is the desktop's own, but the apps repository builds it for `x86_64` and
+`aarch64` alone, so Firefox ESR, which Alpine publishes for all four target
+architectures, stands in until that gap closes. Alpine's uBlock Origin xpi fits only
+`/usr/lib/firefox`, so no ad blocker is installed for now; the UFLinux browser brings its
+own as `uflinux-webbrowser-ublock`.
+Firefox uses a streamlined toolbar with horizontal tabs and a hidden
 bookmarks bar; users can change these defaults.
 Settings offers TLP Power saver, Balanced and Performance modes. Physical
 power-button actions are configured in Settings and handled by BusyBox acpid.

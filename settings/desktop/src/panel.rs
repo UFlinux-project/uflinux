@@ -22,9 +22,18 @@ struct TaskbarConfig {
 impl Default for TaskbarConfig {
     fn default() -> Self {
         Self {
+            // The three apps the image ships in a fixed order: the web browser,
+            // the file manager and the software centre. The browser entry is
+            // Alpine's Extended Support Release, which stands in for the UFLinux
+            // web browser until the apps repository publishes it for every
+            // architecture; when it ships, this becomes `webbrowser.desktop`.
+            // A favourite whose desktop file is absent still draws, as a button
+            // with a generic icon and the bare id as its label, so this list has
+            // to name what every image actually installs.
             pinned: vec![
-                "org.gnome.Ptyxis.desktop".into(),
+                "org.mozilla.firefox-esr.desktop".into(),
                 "org.uflinux.Files.desktop".into(),
+                "org.uflinux.Software.desktop".into(),
             ],
         }
     }

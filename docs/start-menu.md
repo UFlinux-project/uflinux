@@ -65,8 +65,10 @@ controls. Open a panel directly with `uflinux-desktop --panel network|sound|powe
 after device changes. Desktop systems use a bolt icon.
 
 Beside the Start button, application buttons come from the pinned favourites in
-`$XDG_CONFIG_HOME/uflinux/taskbar.json` plus the running-window groups. Right
-click opens a menu listing the group's windows with a close button each, and,
+`$XDG_CONFIG_HOME/uflinux/taskbar.json` plus the running-window groups. A first
+session, which has no such file yet, starts from the web browser, Files and
+Software, in that order. Right click opens a menu listing the group's windows with
+a close button each, and,
 for applications, entries to launch another window, pin or unpin the button and
 close all windows. Resting the pointer on a running app opens thumbnail cards
 with activation and close controls. Each card uses the same bordered,

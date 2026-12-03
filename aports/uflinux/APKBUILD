@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=34
+pkgrel=35
 pkgdesc="Minimal Alpine desktop with labwc"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -138,8 +138,9 @@ package() {
 	# "config" file, and Alpine's xdg-desktop-portal-wlr package owns
 	# /etc/xdg/xdg-desktop-portal-wlr/config (apk refuses to overwrite it).
 	install -Dm644 "$srcdir/xdg-desktop-portal-wlr-labwc" "$pkgdir/etc/xdg/xdg-desktop-portal-wlr/labwc"
+	# The Firefox defaults go under both trees: an image installs firefox-esr,
+	# while anyone who later installs Alpine's firefox gets the same defaults.
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox/browser/defaults/preferences/uflinux.js"
-	# riscv64 ships firefox-esr instead of firefox (Alpine has no riscv64 firefox).
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox-esr/browser/defaults/preferences/uflinux.js"
 	install -Dm644 "$srcdir/45-uflinux-fonts.conf" "$pkgdir/etc/fonts/conf.d/45-uflinux-fonts.conf"
 	install -Dm644 "$srcdir/uflinux-mimeapps.list" "$pkgdir/etc/xdg/mimeapps.list"
@@ -244,7 +245,15 @@ desktop() {
 		x86_64) vaapi_drivers="libva-intel-driver intel-media-driver" ;;
 	esac
 	depends="$depends $vaapi_drivers"
-	depends="$depends uflinux-files uflinux-files-desktop uflinux-files-searchd uflinux-software"
+	# The desktop's own software, published by the apps repository that
+	# uflinux-release subscribes to: the file manager, the software centre, the
+	# hardware inspector and the system monitor. The web browser is the one app of
+	# that set an image still borrows from Alpine, because the apps repository
+	# builds it for two of the four architectures; see browser_packages() in
+	# scripts/builder.py, and note that the taskbar's default favourites name
+	# whichever browser an image installs (settings/desktop/src/panel.rs).
+	depends="$depends uflinux-files uflinux-files-desktop uflinux-files-searchd uflinux-software
+		uflinux-hardinfo2 mission-center"
 	# Remote Desktop Services (IronRDP). The broker ships disabled, so the image
 	# only carries the binaries until the user enables the service in Settings.
 	# uflinux-rds-vaapi adds the out-of-process ffmpeg H.264 encoder; it is a
@@ -347,7 +356,7 @@ d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8
 f6438670c22148023d9131db66f4a958636d4232df6e05b2784ea213ff57a213cd86f34a401bc3be2627d2ddbd038645465526f7d497d516ab5734f0a09f7011  uflinux-autostart
 0c37806c49629bb84275ed096c735d37d879483bdf4e1320fdc7ab0a0755bf376544c023227ed1d2321997c27a26128139e1865d6caac291aaf09a145a62c367  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
-b6277c4441556c96cfa163498ef015cc109fdd6cdc895acfc9a1e1cf88ed59742b444f435f12ebc52f086e7956823b48d0b6591a5a8da036ecaf0e47e58f584f  uflinux-install
+e43146ad837be1c4f9f1f540a45ea6df269018172544979bb797bd679bc02fe1ab00b498666f85235adc111fa9267ab4622f16f6897ea26486102f8cdd7bfffb  uflinux-install
 742fc7e410f61992fc7ab3a73b62c34b62d313b8a33f4a0b0410192d5981c0df9939fe607ea759200ad1ef2edaa3166f688b83be18d592c9d0d29d38d8bad617  uflinux-install-gui-backend
 7153126defd63a0b0a46cd40080194b8435f751413e9ac97eaa9fc66f81b661d7f5f5b6398931fcab52adac8e609f560dcb461700575f0c84a5d85c36f664ef8  uflinux-live.initd
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd
