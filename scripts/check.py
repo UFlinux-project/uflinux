@@ -296,14 +296,38 @@ menu = (ROOT / "aports/uflinux/uflinux-boot-menu").read_text()
 assert "printf 'mitigations=%s ' \"$(mitigations_policy)\"" in menu, \
     "boot_arguments must append the mitigation policy for every boot mode"
 assert "mitigations=*)" in menu, "boot_arguments must strip an inherited mitigations word"
+# Whether the entries are drawn at all is one rewriteable line, so the privileged
+# helper can change it without touching an entry, and everything that repaints
+# the screen has to sit behind it rather than beside it.
+assert "set uflinux_menu=$visible" in menu, \
+    "the generator must record the menu decision on the line the helper rewrites"
+assert '$uflinux_menu" = 1' in menu, "the menu decision must guard a conditional block"
+for repaint in ("set timeout=5", "set gfxmode=", "loadfont", "gfxterm", "set theme="):
+    assert menu.index('$uflinux_menu" = 1') < menu.index(repaint), \
+        f"{repaint} must sit behind the menu guard, or a hidden menu still repaints"
 shipped_policy = (ROOT / "settings/data/uflinux-boot.conf").read_text()
 assert "mitigations=off" in shipped_policy, \
     "The shipped boot policy must disable the mitigations"
-# The file explains both tokens in comments, so the checks that run inside the
-# VM have to count assignments rather than occurrences of the literal.
-assert [line.partition("=")[2].strip() for line in shipped_policy.splitlines()
-        if line.partition("=")[0].strip() == "mitigations"] == ["off"], \
+# The file explains both tokens in comments, so the checks that run inside the VM
+# have to count assignments rather than occurrences of the literal.
+records = {key: value for key, _, value in
+           (line.partition("=") for line in shipped_policy.splitlines()) if key.strip()}
+assert records.get("mitigations") == "off", \
     "The shipped boot policy must carry exactly one mitigations assignment"
+assert records.get("boot_menu") == "menu", \
+    "The media the policy ships on is the machine worth choosing an entry on"
+installer = (ROOT / "aports/uflinux/uflinux-install").read_text()
+assert "UFLINUX_BOOT_MENU=boot_menu(target)" in installer, \
+    "The installer must decide the menu of the machine it installs"
+assert 'write(target, "etc/uflinux/boot.conf", boot_policy(target))' in installer, \
+    "The installer must record the whole policy of the machine it installs"
+# The installer writes the record without the help of the Settings helper, so the
+# two explanations of it are two copies of one sentence; a change to either has to
+# change the other, or an installed machine explains itself differently forever.
+explains = "boots straight through GRUB; boot_menu=menu shows the entries."
+assert explains in installer, "the installer must explain the token it records"
+assert explains in (ROOT / "settings/core/src/boot.rs").read_text(), \
+    "the Settings helper must explain the token the way the installer does"
 settings_recipe = (ROOT / "aports/uflinux-settings/APKBUILD").read_text()
 assert 'install -Dm644 data/uflinux-boot.conf "$pkgdir/etc/uflinux/boot.conf"' in settings_recipe, \
     "uflinux-settings must install the default boot policy"

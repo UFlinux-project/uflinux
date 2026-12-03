@@ -1362,15 +1362,24 @@ class Builder:
         self.chroot("apk", "del", ".uflinux-q6a-build")
 
     def stage_memtest(self):
+        """Stage the memory tester a menu chainloads, for the media that offers it.
+
+        The payload is named after the locked version without its dot and after
+        the architecture, which upstream spells like the Alpine one since 9.10
+        renamed `arm64`, so a release bump changes nothing but the source lock.
+        """
         arch = self.args.arch
-        variant = {"x86_64": "x86_64", "aarch64": "arm64"}.get(arch)
-        if not variant:
+        if arch not in {"x86_64", "aarch64"}:
             return
-        archive = download(LOCK["sources"]["memtest86plus"], self.cache / "downloads")
+        source = LOCK["sources"]["memtest86plus"]
+        member = "mt86p_" + source["version"].replace(".", "") + "_" + arch
+        archive = download(source, self.cache / "downloads")
         with zipfile.ZipFile(archive) as payload:
+            if member not in payload.namelist():
+                raise RuntimeError("The Memtest86+ archive has no " + member)
             target = self.root / "opt/uflinux/memtest86plus"
             target.parent.mkdir(parents=True, exist_ok=True)
-            target.write_bytes(payload.read("mt86p_900_" + variant))
+            target.write_bytes(payload.read(member))
 
     def image(self):
         arch = self.args.arch
@@ -1521,6 +1530,10 @@ class Builder:
         for mode in ("standard", "debug", "tty"):
             if f"--id uflinux-{mode} " not in menu:
                 raise RuntimeError(f"{arch}: installer ISO is missing GRUB mode {mode}")
+        # The media is the machine worth choosing an entry on, so it keeps the
+        # five second menu even though a machine it installs stops showing one.
+        if "set uflinux_menu=1" not in menu:
+            raise RuntimeError(f"{arch}: installer media stopped offering its menu")
         if (destination / "themes/uflinux/splash.png").read_bytes() != (
                 PROJECT / "aports/uflinux/splash.png").read_bytes():
             raise RuntimeError(f"{arch}: GRUB splash differs from the packaged theme")

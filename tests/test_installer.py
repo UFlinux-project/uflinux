@@ -234,5 +234,43 @@ class InstallerTests(unittest.TestCase):
             self.assertEqual(path.read_text(), "https://original.example/apk\n")
 
 
+class TargetBootPolicyTests(unittest.TestCase):
+    """The policy an installed machine is left with, which the generator reads."""
+
+    def test_a_recorded_choice_survives_a_reinstall(self):
+        # The machine's own file wins over the media's, so a machine told to show
+        # its entries keeps doing so, and one that enabled the workarounds does
+        # not silently lose them.
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            installer.write(target, "etc/uflinux/boot.conf",
+                            "# comment\nmitigations=auto\nboot_menu=menu\n")
+            self.assertEqual(installer.boot_mitigations(target), "auto")
+            self.assertEqual(installer.boot_menu(target), "menu")
+
+    def test_a_fresh_machine_hides_the_menu(self):
+        # The media always shows its menu, so the installed default cannot be
+        # inherited from the running system the way the mitigations can.
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            self.assertEqual(installer.boot_menu(target), "hidden")
+
+    def test_the_written_policy_carries_one_record_of_each_choice(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            target = Path(tmp)
+            installer.write(target, "etc/uflinux/boot.conf", "boot_menu=menu\n")
+            policy = installer.boot_policy(target)
+            records = {key: value for key, _, value in
+                       (line.partition("=") for line in policy.splitlines()) if key.strip()}
+            self.assertEqual(records["boot_menu"], "menu")
+            self.assertIn(records["mitigations"], ("off", "auto"))
+            # The installer's own reader has to agree with the generator's on what
+            # it wrote, or a reinstall would change the machine's behaviour.
+            installer.write(target, "etc/uflinux/boot.conf", policy)
+            self.assertEqual(installer.boot_menu(target), "menu")
+            self.assertEqual(installer.boot_mitigations(target), records["mitigations"])
+            self.assertTrue(policy.startswith("#"), "the file has to explain itself")
+
+
 if __name__ == "__main__":
     unittest.main()

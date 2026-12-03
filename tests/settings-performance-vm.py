@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Verify the boot-time CPU mitigation toggle against the real boot entries."""
+"""Verify the two boot-time decisions against the real boot entries.
+
+The Performance page owns both of them: whether the kernel applies its CPU
+vulnerability workarounds, and whether the entries are drawn at all. Each is
+changed, read back from the boot partition, and restored, so a page can never
+report a choice the boot loader does not carry.
+"""
 import json
 import os
 from pathlib import Path
@@ -102,26 +108,35 @@ def tokens(path):
     return found
 
 
-def assigned_mitigations():
-    """Values assigned in the boot policy, ignoring the explanatory comments.
+def menu_lines(path):
+    """The digits the configuration records its menu choice as."""
+    return re.findall(r"^set uflinux_menu=(\S+)$", path.read_text(), re.M)
+
+
+def assigned(key):
+    """Values assigned to one key of the boot policy, ignoring the comments.
 
     Both the shipped file and the one Settings writes explain the two tokens in
     comments, so a plain substring count cannot tell a policy line from prose.
     """
     values = []
     for line in POLICY.read_text().splitlines():
-        key, separator, value = line.partition("=")
-        if separator and key.strip() == "mitigations":
+        key_name, separator, value = line.partition("=")
+        if separator and key_name.strip() == key:
             values.append(value.strip())
     return values
 
 
-def wait_for_configured(wanted):
+def wait_for(key, wanted):
+    """Waits for the signed-in user's service to see a rewritten policy."""
     for _ in range(100):
-        if shared_boot().get("configured") == wanted:
+        page = shared_boot()
+        if key == "configured" and page.get(key) == wanted:
+            return
+        if key == "menu" and page["menu"].get("configured") == wanted:
             return
         time.sleep(0.1)
-    raise AssertionError("The running service still reports the old mitigation policy")
+    raise AssertionError(f"The running service still reports the old {key} policy")
 
 
 root, temporary = boot_partition()
@@ -134,20 +149,42 @@ try:
     assert original["applied"] == "off", original
     assert original["reboot_required"] is False, original
     assert tokens(entry) == {"off"}, entry
-    assert assigned_mitigations() == ["off"], POLICY.read_text()
+    assert assigned("mitigations") == ["off"], POLICY.read_text()
 
     enabled = operation({"operation": "set-mitigations", "enabled": True})
     assert enabled["configured"] == "auto", enabled
     assert enabled["applied"] == "off", enabled
     assert enabled["reboot_required"] is True, enabled
-    assert assigned_mitigations() == ["auto"], POLICY.read_text()
+    assert assigned("mitigations") == ["auto"], POLICY.read_text()
     assert tokens(entry) == {"auto"}, entry
-    wait_for_configured("auto")
+    wait_for("configured", "auto")
 
     operation({"operation": "set-mitigations", "enabled": False})
     assert tokens(entry) == {"off"}, entry
     assert operation({"operation": "boot-status"}) == original
-    wait_for_configured("off")
+    wait_for("configured", "off")
+
+    # The menu half. An installed machine reaches this point having booted
+    # straight through the boot loader, which is what its entries record.
+    hidden = {"available": True, "configured": "hidden", "reason": ""}
+    assert original["menu"] == hidden, original
+    assert menu_lines(entry) == ["0"], entry
+    assert assigned("boot_menu") == ["hidden"], POLICY.read_text()
+
+    shown = operation({"operation": "set-boot-menu", "visible": True})
+    assert shown["menu"]["configured"] == "menu", shown
+    assert menu_lines(entry) == ["1"], entry
+    assert assigned("boot_menu") == ["menu"], POLICY.read_text()
+    # The entries the other switch owns are left alone, so a machine is never
+    # asked to pay for a workaround it did not ask for.
+    assert tokens(entry) == {"off"}, entry
+    wait_for("menu", "menu")
+
+    operation({"operation": "set-boot-menu", "visible": False})
+    assert menu_lines(entry) == ["0"], entry
+    assert assigned("boot_menu") == ["hidden"], POLICY.read_text()
+    assert operation({"operation": "boot-status"}) == original
+    wait_for("menu", "hidden")
     print(
         "UFLINUX_PERFORMANCE_VM:"
         + json.dumps(
@@ -155,6 +192,8 @@ try:
                 "default_policy": "off",
                 "boot_entries_rewritten": str(entry),
                 "reboot_required_reported": True,
+                "menu_hidden_by_default": True,
+                "menu_line_rewritten": True,
                 "settings_service_synchronized": True,
             }
         ),

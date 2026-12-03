@@ -599,7 +599,8 @@ mod tests {
 
     /// What the boot menu generator writes for an x86_64 machine with both
     /// microcode files on the partition, trimmed to the parts that matter.
-    const GRUB: &str = "set default=0\n\tset timeout=5\n\
+    const GRUB: &str = "set default=0\n\tset timeout=0\n\tset uflinux_menu=1\n\
+        \tif [ \"$uflinux_menu\" = 1 ]; then\n\t    set timeout=5\n\tfi\n\
         menuentry 'UFLinux (Standard)' --id uflinux-standard --hotkey=s {\n\
         \tlinux /vmlinuz-uflinux-x86_64 root=UUID=1f6c rootfstype=xfs rw mitigations=off quiet splash\n\
         \tinitrd /amd-ucode.img /intel-ucode.img /initramfs-uflinux-x86_64\n\
@@ -613,6 +614,8 @@ mod tests {
     /// The `menuentry` part of a fresh generator run, i.e. what the new
     /// block is built from.
     const GENERATED: &str = "set default=0\n\
+        set timeout=0\n\
+        set uflinux_menu=0\n\
         menuentry 'UFLinux (Standard)' --id uflinux-standard --hotkey=s {\n\
         \tlinux /vmlinuz-uflinux-nvidia root=UUID=1f6c rootfstype=xfs rw mitigations=off quiet splash\n\
         \tinitrd /amd-ucode.img /intel-ucode.img /initramfs-uflinux-nvidia\n\
@@ -621,7 +624,7 @@ mod tests {
         \tlinux /vmlinuz-uflinux-nvidia root=UUID=1f6c rootfstype=xfs rw mitigations=off rc_runlevel=tty\n\
         \tinitrd /amd-ucode.img /intel-ucode.img /initramfs-uflinux-nvidia\n\
         }\n\
-        menuentry 'Memtest86+ 9.00' --id memtest { linux16 /grub/memtest86plus; }\n";
+        menuentry 'Memtest86+' --id memtest --hotkey=m { linux16 /grub/memtest86plus; }\n";
 
     #[test]
     fn the_stock_entry_supplies_the_arguments_and_microcode() {
@@ -653,8 +656,12 @@ mod tests {
         assert_eq!(block.last().map(String::as_str), Some(END));
         let text = block.join("\n");
         // The preamble and the memtest entry are dropped, because the file
-        // already has both.
+        // already has both. The menu line matters most of all here: a second
+        // copy would override the choice the Performance page recorded for the
+        // machine, and a driver install must not make that choice twice.
         assert!(!text.contains("set default=0"));
+        assert!(!text.contains("set timeout"));
+        assert!(!text.contains("uflinux_menu"));
         assert!(!text.contains("memtest"));
         // Every entry is rebranded, so no id or hotkey appears twice.
         assert_eq!(text.matches("--id uflinux-nvidia-").count(), 2);
@@ -677,9 +684,11 @@ mod tests {
     fn a_new_entry_becomes_the_default_and_leaves_no_trace_when_removed() {
         let block = entry_block(GENERATED);
         let updated = insert_block(GRUB, &block);
-        // The block sits ahead of every stock entry, so the `set default=0`
-        // the installer wrote now selects the driver kernel.
-        assert!(updated.contains(&format!("set timeout=5\n{BEGIN}")));
+        // The block goes in under the installer's own preamble, so the `set
+        // default=0` the installer wrote now selects the driver kernel while the
+        // menu line in that same preamble still decides whether any of it is
+        // drawn at all.
+        assert!(updated.find("set uflinux_menu=").unwrap() < updated.find(BEGIN).unwrap());
         assert!(updated.find(BEGIN).unwrap() < updated.find("uflinux-standard").unwrap());
         // The stock entry follows the block with no blank line in between, so
         // the file gained exactly the block and nothing else.

@@ -6,6 +6,14 @@ the original UFLinux logotype sits below the spinner. The layout follows what
 UEFI machines report through the ACPI BGRT table, so the vendor logo is never
 moved, scaled or overpainted.
 
+An installed machine draws nothing before that composition. Its boot entries
+hide the boot menu by default, and a GRUB configuration with the menu hidden
+loads no font, no video driver and no theme, so the firmware's own picture
+survives until the animation takes the display over. There is no mode change and
+no repaint in between, which is what makes the handoff flickerless. Showing the
+menu again in Settings → Performance brings back the themed five second choice,
+and with it the picture changing once on the way in.
+
 The theme uses Plymouth's `two-step` module with `UseFirmwareBackground=true`,
 which is the only Plymouth plugin that reads
 `/sys/firmware/acpi/bgrt/{status,xoffset,yoffset,image}`. On machines without

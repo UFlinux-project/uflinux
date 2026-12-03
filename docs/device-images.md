@@ -111,7 +111,11 @@ id and architecture, so a rebuild produces the same GUIDs. The kernel command li
 uses `root=UUID=<ROOT filesystem UUID> rootwait rootfstype=<fs> rootflags=ro`, plus
 the CPU mitigation token from `mitigations_policy` in `uflinux-boot-menu`
 (`mitigations=off` unless `/etc/uflinux/boot.conf` asks for the kernel's own
-choice).
+choice). The other token in that file, `boot_menu`, changes nothing on a device
+image: an image keeps the shipped `menu`, so a board that boots through GRUB
+still lists its entries, and on the boards whose entries are an extlinux menu or
+a Raspberry Pi command line Settings reports the switch unavailable rather than
+recording a choice the boot loader would ignore.
 The formatters set the filesystem UUID to the root partition GUID too. Alpine's
 initramfs passes root to BusyBox `mount`, which resolves filesystem `UUID=` and
 `LABEL=` but not `PARTUUID=`. The explicit type means the initramfs carries only

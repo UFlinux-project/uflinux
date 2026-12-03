@@ -376,10 +376,17 @@ impl App {
                         Err(_) => break,
                     },
                     // The helper may be unreachable, or the boot partition may be
-                    // unreadable; what the user chose is still worth showing.
+                    // unreadable; what the user chose is still worth showing, both
+                    // halves of it, rather than a switch snapping to a state the
+                    // machine was never told to be in.
                     Err(error) => Boot {
                         configured: app.view.borrow().boot.configured,
-                        reason: error,
+                        reason: error.clone(),
+                        menu: BootMenuState {
+                            configured: app.view.borrow().boot.menu.configured,
+                            reason: error,
+                            ..BootMenuState::default()
+                        },
                         ..Boot::default()
                     },
                 };
@@ -902,7 +909,9 @@ impl App {
                 }
                 if matches!(
                     operation,
-                    SystemAction::BootStatus {} | SystemAction::SetMitigations { .. }
+                    SystemAction::BootStatus {}
+                        | SystemAction::SetMitigations { .. }
+                        | SystemAction::SetBootMenu { .. }
                 ) {
                     self.view.borrow_mut().boot =
                         serde_json::from_value(value.clone()).map_err(|_| "Invalid boot state")?;

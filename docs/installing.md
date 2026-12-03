@@ -135,15 +135,24 @@ larger rollbacks, use the immutable signed repository snapshot from that UFLinux
 release. Installed XFS roots have no automatic filesystem snapshots.
 
 
-The boot menu offers Standard (Plymouth and desktop), Debug (verbose startup
-and desktop), and TTY only (local and serial login). Compatible systems also
-show Memtest86+ 9.00 and supported UEFI systems offer Firmware Settings.
-[Memtest86+ source](https://memtest.org/download/v9.00/mt86plus_9.00.src.zip)
+An installed machine shows no boot menu at all: the firmware hands over, the
+kernel starts, and the startup animation is the first thing drawn. The entries
+still exist — Standard (Plymouth and desktop), Debug (verbose startup and
+desktop), and TTY only (local and serial login), plus Firmware Settings on
+compatible UEFI systems — and `Show the boot menu` in Settings → Performance,
+or `doas uflinux-settingsctl boot-menu show`, lists them for five seconds on the
+next restart. Hiding them again is what makes the boot flickerless, since GRUB
+then loads no font, video driver or theme on the way.
+
+Memtest86+ is a feature of the installation media rather than of an installed
+machine: the media always shows its menu, because a machine that has not been
+installed yet is the one worth testing the memory of.
+[Memtest86+ source](https://memtest.org/download/v9.10/mt86plus_9.10.src.zip)
 
 Every entry also carries `mitigations=off`, UFLinux's default, which trades
 speculative-execution workarounds for speed. Turn the workarounds back on in
 Settings → Performance, or with `doas uflinux-settingsctl mitigations on`; either
 way the choice is recorded in `/etc/uflinux/boot.conf`, the boot entries are
 rewritten at once, and the new setting applies on the next restart. Reinstalling
-keeps the choice already recorded in the target. See
+keeps the choices already recorded in the target. See
 [Settings](settings.md#cpu-vulnerability-mitigations) for what each state means.

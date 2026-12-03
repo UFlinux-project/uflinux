@@ -1353,6 +1353,11 @@ pub enum SystemAction {
     SetMitigations {
         enabled: bool,
     },
+    /// Shows or hides the boot menu. The boot entries are rewritten at once, so
+    /// the change is visible on the next restart rather than at once.
+    SetBootMenu {
+        visible: bool,
+    },
     SetTimezone {
         timezone: String,
     },
@@ -1503,10 +1508,65 @@ impl Mitigations {
     }
 }
 
+/// Whether the boot entries are drawn at all. An installed machine hides them,
+/// which is what lets the firmware's own picture survive until the startup
+/// animation takes the display over; the installation media shows them, because
+/// a machine that has not been installed yet is the one worth choosing an entry
+/// on. The generator treats anything but `hidden` as a menu, so a hand-edited
+/// policy cannot hide the recovery entries by accident.
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "kebab-case")]
+pub enum BootMenu {
+    /// The entries are listed and the default one boots after five seconds.
+    #[default]
+    Menu,
+    /// `set uflinux_menu=0`: the default entry boots without a screen change.
+    Hidden,
+}
+impl BootMenu {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Menu => "menu",
+            Self::Hidden => "hidden",
+        }
+    }
+    pub fn label(self) -> &'static str {
+        match self {
+            Self::Menu => "Shown",
+            Self::Hidden => "Hidden",
+        }
+    }
+    /// The digit the generated configuration records this state as.
+    pub fn digit(self) -> &'static str {
+        match self {
+            Self::Menu => "1",
+            Self::Hidden => "0",
+        }
+    }
+    pub fn from_digit(digit: &str) -> crate::Result<Self> {
+        match digit.trim() {
+            "1" => Ok(Self::Menu),
+            "0" => Ok(Self::Hidden),
+            _ => Err("Choose boot-menu show or hide".into()),
+        }
+    }
+    pub fn from_visible(visible: bool) -> Self {
+        if visible { Self::Menu } else { Self::Hidden }
+    }
+    pub fn parse(s: &str) -> crate::Result<Self> {
+        match s.trim() {
+            "menu" => Ok(Self::Menu),
+            "hidden" => Ok(Self::Hidden),
+            _ => Err("Choose boot_menu menu or hidden".into()),
+        }
+    }
+}
+
 #[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct BootPolicy {
     pub mitigations: Mitigations,
+    pub boot_menu: BootMenu,
 }
 
 /// What the system was configured to do, and what the running kernel was
@@ -1522,6 +1582,10 @@ pub struct Boot {
     pub reboot_required: bool,
     #[serde(default)]
     pub reason: String,
+    /// The menu half of the same record, reported apart because its availability
+    /// is narrower: only a GRUB configuration has a menu to show.
+    #[serde(default)]
+    pub menu: BootMenuState,
 }
 impl Default for Boot {
     fn default() -> Self {
@@ -1530,6 +1594,30 @@ impl Default for Boot {
             configured: Mitigations::Off,
             applied: None,
             reboot_required: false,
+            reason: "Boot configuration has not been read yet".into(),
+            menu: BootMenuState::default(),
+        }
+    }
+}
+
+/// What the boot menu was configured to do. There is no running-kernel state to
+/// compare it against, since the entries are the whole story: the helper writes
+/// them and reads them back, so what is recorded is what the next restart does.
+/// The entries of a device image are an extlinux menu or a bare command line,
+/// which have no menu to hide, so those machines report the switch unavailable
+/// rather than accepting a change nothing will act on.
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct BootMenuState {
+    pub available: bool,
+    pub configured: BootMenu,
+    #[serde(default)]
+    pub reason: String,
+}
+impl Default for BootMenuState {
+    fn default() -> Self {
+        Self {
+            available: false,
+            configured: BootMenu::Menu,
             reason: "Boot configuration has not been read yet".into(),
         }
     }

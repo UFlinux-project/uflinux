@@ -193,6 +193,9 @@ fn confirmation(action: &Action) -> Option<&'static str> {
         System {
             operation: SystemAction::SetMitigations { .. },
         } => Some("Kernel mitigations updated"),
+        System {
+            operation: SystemAction::SetBootMenu { .. },
+        } => Some("Boot menu updated"),
         _ => None,
     }
 }

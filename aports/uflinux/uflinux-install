@@ -332,6 +332,26 @@ mv "$temporary" /boot/vmlinuz-FLAVOR.efi
     run("chroot", str(target), "/etc/apk/commit_hooks.d/uflinux-efi-kernel", "post-commit")
 
 
+def policy_file(path):
+    """The records of one boot policy file, the last assignment to a key winning.
+
+    A missing or unreadable file reads as no records at all, which is how a
+    target that has never had the package installed asks for the defaults.
+    """
+    try:
+        lines = path.read_text().splitlines()
+    except OSError:
+        return {}
+    records = {}
+    for line in lines:
+        if line.lstrip().startswith("#"):
+            continue
+        key, _, value = line.partition("=")
+        if key.strip():
+            records[key.strip()] = value.strip()
+    return records
+
+
 def boot_mitigations(target):
     """The mitigations token for the generated entries.
 
@@ -340,27 +360,50 @@ def boot_mitigations(target):
     the running system, which is the live session during an installation.
     """
     for path in (target / "etc/uflinux/boot.conf", Path("/etc/uflinux/boot.conf")):
-        try:
-            lines = path.read_text().splitlines()
-        except OSError:
-            continue
-        for line in lines:
-            key, _, value = line.partition("=")
-            if key.strip() == "mitigations":
-                return "auto" if value.strip() == "auto" else "off"
+        records = policy_file(path)
+        if "mitigations" in records:
+            return "auto" if records["mitigations"] == "auto" else "off"
     return "off"
 
 
-def install_grub(target, plan, media):
+def boot_menu(target):
+    """The menu choice for a machine that has just been installed.
+
+    Only the target's own record counts, because the media always shows its
+    menu: the fallback is therefore the installed default rather than the live
+    system's value, and a machine that was told to show the entries keeps doing
+    so across a reinstall.
+    """
+    recorded = policy_file(target / "etc/uflinux/boot.conf").get("boot_menu")
+    return "menu" if recorded == "menu" else "hidden"
+
+
+# The same record the Settings helper renders, so an installed machine and one
+# whose settings have since changed present the same file to the generator.
+POLICY_HEADER = (
+    "# UFLinux boot policy, applied by /usr/libexec/uflinux-boot-menu on the\n"
+    "# next restart. mitigations=off favours throughput; mitigations=auto lets\n"
+    "# the kernel enable its CPU vulnerability mitigations. boot_menu=hidden\n"
+    "# boots straight through GRUB; boot_menu=menu shows the entries.\n"
+)
+
+
+def boot_policy(target):
+    """The whole policy file, with both tokens recorded explicitly."""
+    return (POLICY_HEADER + f"mitigations={boot_mitigations(target)}\n"
+            + f"boot_menu={boot_menu(target)}\n")
+
+
+def install_grub(target, plan):
     arch, mode = plan["arch"], plan["mode"]
     boot = target / "boot"
     grub = boot / "grub"
     shutil.copytree(target / "usr/share/uflinux/grub-theme", grub / "themes/uflinux", dirs_exist_ok=True)
-    for repository in map(Path, media):
-        memtest = repository.parent / "boot/grub/memtest86plus"
-        if memtest.is_file():
-            shutil.copy2(memtest, grub)
-            break
+    # The memory tester belongs to the media's menu rather than to an installed
+    # machine's, so it is not copied over, and a payload an earlier release left
+    # on the partition goes: the entries offer the tester whenever the file is
+    # there, and they would otherwise offer one that no release maintains.
+    (grub / "memtest86plus").unlink(missing_ok=True)
     flavor = kernel_flavor(arch)
     extension = ".efi" if arch == "aarch64" else ""
     initrds = ["/" + name for name in ("amd-ucode.img", "intel-ucode.img") if (boot / name).is_file()]
@@ -369,8 +412,10 @@ def install_grub(target, plan, media):
     config = output("chroot", str(target), "/usr/libexec/uflinux-boot-menu",
                     f"/vmlinuz-{flavor}{extension}", " ".join(initrds), "",
                     f"root=UUID={plan['root']['uuid']} rootfstype=xfs rw console=tty0 console={serial},115200", "/grub",
-                    env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(target)))
+                    env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(target),
+                             UFLINUX_BOOT_MENU=boot_menu(target)))
     write(boot, "grub/grub.cfg", config + "\n")
+    write(target, "etc/uflinux/boot.conf", boot_policy(target))
     write(target, "etc/update-grub.conf", "disable_trigger=1\n")
     if mode == "bios":
         run("grub-install", "--target=i386-pc", "--boot-directory=" + str(boot), plan["boot_disk"])
@@ -450,7 +495,7 @@ def install(args, plan, password):
     run("chroot", str(target), "mkinitfs", "-o", f"/boot/initramfs-{flavor}", kernels[-1].name)
     if plan["mode"] == "uefi" and args.arch == "aarch64":
         install_arm64_efi_hook(target, flavor)
-    install_grub(target, plan, media)
+    install_grub(target, plan)
     write(target, "etc/apk/repositories", full_repositories)
     user_command = ["chroot", str(target), "adduser", "-D", "-s", "/bin/ash", "-G", "users"]
     if getattr(args, "display_name", None):

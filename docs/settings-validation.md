@@ -90,8 +90,11 @@ observe Settings/Ironbar synchronization, and press the virtual ACPI power butto
 with Do nothing and Shut down policies. Suspend policy validation is distinct
 from physical suspend/resume certification. Its performance checks read the
 installed boot entries, switch CPU vulnerability mitigations on and off through
-the system service, and confirm that `/etc/uflinux/boot.conf`, the rewritten
-`grub.cfg` and the running service agree, including the restart-required state.
+the system service, hide and show the boot menu the same way, and confirm that
+`/etc/uflinux/boot.conf`, the rewritten `grub.cfg` and the running service agree,
+including the restart-required state. The installed boot that reaches those
+checks is itself the fast path: no key is sent, and the machine is expected to
+arrive at the default entry without drawing a menu.
 
 The native firmware test additionally uses two mac80211_hwsim radios with
 hostapd and DHCP for personal, hidden and enterprise Wi-Fi, plus a controlled

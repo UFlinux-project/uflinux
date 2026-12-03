@@ -327,6 +327,13 @@ def main():
             if args.mode == "uefi":
                 guest(child, "test -s /mnt/boot/EFI/BOOT/BOOT*.EFI; test -s /mnt/boot/grub/grub.cfg; ls -lh /mnt/boot/initramfs-uflinux-x86_64; efibootmgr -v")
             guest(child, "grep -q uflinux-debug /mnt/boot/grub/grub.cfg; grep -q rc_runlevel=tty /mnt/boot/grub/grub.cfg; test -s /mnt/boot/grub/themes/uflinux/splash.png")
+            # A machine that has just been installed boots straight through the
+            # boot loader, and the memory tester belongs to the media it came
+            # from rather than to the disk it was written to.
+            guest(child, "grep -q '^set uflinux_menu=0$' /mnt/boot/grub/grub.cfg; "
+                         "grep -q '^boot_menu=hidden$' /mnt/etc/uflinux/boot.conf; "
+                         "! grep -qi memtest /mnt/boot/grub/grub.cfg; "
+                         "test ! -e /mnt/boot/grub/memtest86plus")
             # Install only the measurement harness interpreter from the signed
             # media. Opening the complete online index can pull kernel firmware
             # recommendations unrelated to this controlled memory test.
@@ -337,6 +344,11 @@ def main():
             child = start(args, state, log, installed=True)
             login(child, "alice", "uflinux-test-password")
             guest(child, 'case "$(uname -r)" in *-uflinux-x86_64) ;; *) exit 1 ;; esac', admin=False)
+            # No key was sent on the way in, so this shell being on the default
+            # entry is the fast path: the boot loader drew no menu and the machine
+            # never stopped between the firmware and the startup animation.
+            guest(child, "grep -qw splash /proc/cmdline; ! grep -qw loglevel=7 /proc/cmdline",
+                  admin=False)
             guest(child, f"apk info -e musl={musl} musl-utils={musl}", admin=False)
             guest(child, root_filesystem("xfs") + "; test ! -e /run/uflinux-live; ! id live; apk info -e uflinux uflinux-desktop labwc linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k", admin=False)
             # Authenticate doas normally before invoking the root-only test harness.
@@ -428,6 +440,9 @@ def main():
             power_report["gtk_authorization_cancel_and_grant"] = True
             # Password-authenticated doas is exercised after installation.
             guest(child, f"test $(id -un) = root; printf '%s\\n' '{preserved_hash}  /dev/vda{keep_part}' | sha256sum -c -")
+            # The command line verb is the other way back to the menu, and the hotkey
+            # the next boot presses is what proves the entries offer it again.
+            guest(child, "uflinux-settingsctl boot-menu show")
             with qmp(state) as request:
                 request("system_powerdown")
             child.expect(pexpect.EOF)
@@ -452,6 +467,7 @@ def main():
             "installed_memory_mib": memory_mib(installed=True),
             "musl": musl,
             "iso_boot": True, "grub_usb_tty": True, "grub_installed_debug": True, "gui_install_reboot": True, "xfs_install_reboot": True, "unrelated_partition_preserved": True,
+            "boot_menu_hidden_on_install": True, "boot_menu_restored_by_cli": True,
             "bootsplash": splash_report,
             "settings_512m": settings_metrics, "network_clock": network_clock, "power": power_report,
             "performance": performance_report}, indent=2) + "\n")

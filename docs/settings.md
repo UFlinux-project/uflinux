@@ -116,9 +116,10 @@ the Performance page maintains. It is inserted as a fenced block ahead of the
 stock entries, and that position is what makes it the entry GRUB selects: the
 configuration opens with `set default=0`, and that index counts entries in the
 order they are defined, so the first defined entry is the default. Nothing else
-in the file is rewritten, the three stock entries are left alone, and the fence
-is replaced rather than added again, so installing twice does not offer the
-kernel twice. Removing the block restores the previous default on its own. The
+in the file is rewritten: the preamble the installer wrote, including the line
+that decides whether a menu is drawn at all, is left alone rather than
+duplicated, the three stock entries are left alone, and the fence is replaced
+rather than added again, so installing twice does not offer the kernel twice. Removing the block restores the previous default on its own. The
 page asks for a restart afterwards: the running kernel is still the stock one
 until the machine boots the new flavour. Removing the driver takes the entry
 and the two files away before it runs `apk del` on that one package name, and
@@ -301,6 +302,33 @@ A boot entry with no token at all is reported as the kernel default rather than
 as **Off**, and a system whose entries disagree about the token shows the
 setting as unavailable instead of guessing. Editing the boot entries by hand
 remains possible; the next change from Settings rewrites them from the policy.
+
+## Startup menu
+
+The same page owns the second decision the boot entries carry: whether they are
+drawn at all. An installed machine records `boot_menu=hidden`, which is what lets
+the firmware's own picture survive until the startup animation takes the display
+over — a GRUB configuration with the menu hidden loads no font, no video driver
+and no theme, so nothing is painted between the firmware and the kernel. `Show
+the boot menu` lists the entries for five seconds on the next restart, which is
+how you reach the verbose startup, a text-only start when the graphics driver
+misbehaves, or the firmware's own setup screen. `uflinux-settingsctl boot-menu
+status|show|hide` reads and changes the same state through the same polkit
+action.
+
+The two halves of `/etc/uflinux/boot.conf` are changed apart, so switching the
+menu never rewrites the mitigation token and vice versa. The installation media
+records `boot_menu=menu`, because a machine that has not been installed yet is
+the one worth choosing an entry on; its menu also offers Memtest86+, which is a
+feature of the media rather than of an installed machine.
+
+The menu line is a GRUB idea, so a device image whose entries are an extlinux
+menu or a Raspberry Pi `cmdline.txt` reports the switch unavailable with the
+reason, rather than recording a choice no boot loader would act on. A
+configuration written before the switch existed is refused the same way, with a
+message saying so; regenerating the entries from the installer puts the line
+there. Anything in the file but `hidden` is read as a menu, so a hand-edited
+policy cannot hide the recovery entries by accident.
 
 ## Displays and other panels
 

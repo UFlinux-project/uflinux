@@ -124,7 +124,10 @@ def main():
                     if not result.get("xfs_install_reboot") or result.get("iso_sha256") != sha(iso):
                         raise ValueError("Missing installed-system boot verification for " + arch)
                     if arch == "x86_64":
-                        if not all(result.get(key) for key in ("grub_usb_tty", "grub_installed_debug", "gui_install_reboot")):
+                        if not all(result.get(key) for key in ("grub_usb_tty", "grub_installed_debug",
+                                                               "gui_install_reboot",
+                                                               "boot_menu_hidden_on_install",
+                                                               "boot_menu_restored_by_cli")):
                             raise ValueError("Missing GRUB boot-mode verification for " + mode)
                         memory = result.get("settings_512m") or {}
                         if memory.get("ram_mib") != 512 or memory.get("swap") is not False or memory.get("oom") is not False:

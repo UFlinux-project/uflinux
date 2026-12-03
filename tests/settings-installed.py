@@ -152,21 +152,28 @@ for _ in range(180):
     time.sleep(.5)
 else:
     raise AssertionError('Settings did not render its first frame')
-def assigned_mitigations():
-    """Values assigned in the boot policy, ignoring the explanatory comments."""
+def assigned(key):
+    """Values assigned to one key of the boot policy, ignoring the comments."""
     values = []
     for line in Path('/etc/uflinux/boot.conf').read_text().splitlines():
-        key, separator, value = line.partition('=')
-        if separator and key.strip() == 'mitigations':
+        key_name, separator, value = line.partition('=')
+        if separator and key_name.strip() == key:
             values.append(value.strip())
     return values
 
-assert assigned_mitigations() == ['off'], \
+assert assigned('mitigations') == ['off'], \
     "The installed boot policy must disable the mitigations by default"
+# A fresh install boots straight through the boot loader: the menu that lets you
+# choose an entry is a feature of the media it was installed from, and the
+# Performance page is what brings it back.
+assert assigned('boot_menu') == ['hidden'], \
+    "An installed machine must boot without drawing the menu"
 assert 'org.uflinux.settings.boot-options' in \
     Path('/usr/share/polkit-1/actions/org.uflinux.settings.policy').read_text(), \
     "The boot options action is not installed"
 assert state()['boot']['configured'] == 'off', state()['boot']
+assert state()['boot']['menu'] == {'available': True, 'configured': 'hidden', 'reason': ''}, \
+    state()['boot']
 # The printing stack ships installed but inert: no print service may be in a
 # runlevel, and the Document Scanner must stay hidden for the unprivileged
 # account until the toggle is used.

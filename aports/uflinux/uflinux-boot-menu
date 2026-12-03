@@ -22,6 +22,23 @@ mitigations_policy() {
 	[ "$value" = auto ] || value=off
 	printf '%s' "$value"
 }
+# The themed menu is what the installation media needs, where the machine can
+# still be tested before anything is written to it. An installed machine records
+# boot_menu=hidden, and GRUB then boots the default entry without setting a
+# video mode at all, so the firmware's own picture survives until the startup
+# animation takes the display over. Anything but the one token the Settings
+# helper writes shows the menu, since that is the choice which cannot hide a
+# recovery entry. Callers building for another root pass UFLINUX_BOOT_MENU.
+menu_visibility() {
+	local value="${UFLINUX_BOOT_MENU-}" key setting
+	if [ -z "$value" ] && [ -r /etc/uflinux/boot.conf ]; then
+		while IFS== read -r key setting || [ -n "$key" ]; do
+			[ "$key" = boot_menu ] && value="$setting"
+		done < /etc/uflinux/boot.conf
+	fi
+	[ "$value" = hidden ] || value=menu
+	printf '%s' "$value"
+}
 
 boot_arguments() {
 	local mode="$1" word
@@ -38,25 +55,34 @@ boot_arguments() {
 }
 
 grub_menu() {
-	local kernel="$1" initrds="$2" dtb="$3" options="$4" dir="$5" mode hotkey
+	local kernel="$1" initrds="$2" dtb="$3" options="$4" dir="$5" mode hotkey visible
+	case "$(menu_visibility)" in hidden) visible=0 ;; *) visible=1 ;; esac
 	cat <<CONFIG
 set default=0
-set timeout=5
+set timeout=0
+set uflinux_menu=$visible
 if [ "\$grub_cpu" = i386 -o "\$grub_cpu" = x86_64 ]; then
     if serial --unit=0 --speed=115200; then
         terminal_input --append serial
         terminal_output --append serial
     fi
 fi
-set gfxmode=1024x768,800x600,640x480,auto
-if loadfont (\$root)$dir/themes/uflinux/Ubuntu.pf2; then
-    insmod all_video
-    insmod png
-    insmod gfxmenu
-    if terminal_output --append gfxterm; then
-        terminal_output --remove console
-        set theme=(\$root)$dir/themes/uflinux/theme.txt
-        export theme
+# Everything that repaints the screen sits behind this one line, which is the
+# only line the Settings helper rewrites. The timeout lives in here too, so a
+# hidden menu loads no font, no video driver and no theme: nothing is drawn
+# between the firmware and the kernel.
+if [ "\$uflinux_menu" = 1 ]; then
+    set timeout=5
+    set gfxmode=1024x768,800x600,640x480,auto
+    if loadfont (\$root)$dir/themes/uflinux/Ubuntu.pf2; then
+        insmod all_video
+        insmod png
+        insmod gfxmenu
+        if terminal_output --append gfxterm; then
+            terminal_output --remove console
+            set theme=(\$root)$dir/themes/uflinux/theme.txt
+            export theme
+        fi
     fi
 fi
 CONFIG
@@ -72,10 +98,10 @@ if [ "\$grub_platform" = efi ]; then
         menuentry 'UEFI Firmware Settings' --id firmware { fwsetup; }
     fi
     if [ -f $dir/memtest86plus ]; then
-        menuentry 'Memtest86+ 9.00' --id memtest { chainloader $dir/memtest86plus; }
+        menuentry 'Memtest86+' --id memtest --hotkey=m { chainloader $dir/memtest86plus; }
     fi
 elif [ "\$grub_platform" = pc -a -f $dir/memtest86plus ]; then
-    menuentry 'Memtest86+ 9.00' --id memtest { linux16 $dir/memtest86plus; }
+    menuentry 'Memtest86+' --id memtest --hotkey=m { linux16 $dir/memtest86plus; }
 fi
 CONFIG
 }

@@ -10,7 +10,10 @@
 //! interleave.
 use crate::operations::command;
 use settings_core::{
-    boot::{POLICY, arguments_value, read_policy, render_policy, rewrite_arguments},
+    boot::{
+        MENU_LINE, POLICY, arguments_value, menu_line_value, read_policy, render_policy,
+        rewrite_arguments, rewrite_menu_line,
+    },
     files, *,
 };
 use std::{
@@ -55,21 +58,54 @@ pub(crate) fn command_line(line: &str, kind: Kind) -> bool {
         Kind::Extlinux => first.is_some_and(|word| word.eq_ignore_ascii_case("append")),
     }
 }
-/// Applies the policy to every command line of one boot-entry file.
-fn rewrite_text(text: &str, kind: Kind, wanted: Mitigations) -> String {
+/// The line by which a GRUB configuration says whether it draws a menu. Only
+/// GRUB has one: an extlinux menu and a Raspberry Pi command line have no menu
+/// to hide, so a device image reports the switch as unavailable rather than
+/// accepting a change no boot loader would act on. The test is on the line's
+/// shape rather than on its digit, so a line that makes no sense is still found
+/// and reported instead of being quietly ignored.
+pub(crate) fn menu_line(line: &str, kind: Kind) -> bool {
+    kind == Kind::Grub && line.trim().starts_with(MENU_LINE)
+}
+/// Rebuilds one boot-entry file with `rewrite` applied to every line `selected`
+/// picks out, which is what lets both the mitigation token and the menu line
+/// leave everything else, indentation and line breaks included, untouched.
+fn rewrite_lines(
+    text: &str,
+    selected: impl Fn(&str) -> bool,
+    rewrite: impl Fn(&str) -> Option<String>,
+) -> String {
     let mut updated = String::with_capacity(text.len());
     for (index, line) in text.split('\n').enumerate() {
         if index > 0 {
             updated.push('\n');
         }
         updated.push_str(
-            &command_line(line, kind)
-                .then(|| rewrite_arguments(line, wanted))
+            &selected(line)
+                .then(|| rewrite(line))
                 .flatten()
                 .unwrap_or_else(|| line.to_string()),
         );
     }
     updated
+}
+/// Applies the policy to every command line of one boot-entry file.
+fn rewrite_text(text: &str, kind: Kind, wanted: Mitigations) -> String {
+    rewrite_lines(
+        text,
+        |line| command_line(line, kind),
+        |line| rewrite_arguments(line, wanted),
+    )
+}
+/// Applies the menu choice to the menu line of one boot-entry file. A file of
+/// another layout comes back unchanged, so a caller may hand it every entry the
+/// partition carries.
+fn rewrite_menu(text: &str, kind: Kind, wanted: BootMenu) -> String {
+    rewrite_lines(
+        text,
+        |line| menu_line(line, kind),
+        |line| rewrite_menu_line(line, wanted),
+    )
 }
 
 /// The boot-entry files a boot partition carries, whichever layout it uses.
@@ -232,6 +268,9 @@ fn booted() -> Option<Mitigations> {
         .as_deref()
         .and_then(arguments_value)
 }
+/// The mitigation half of the record of one boot partition. `record` below is
+/// what the operations return: it adds the menu half, which needs a second
+/// reading of the same files.
 fn view(
     root: Option<&Path>,
     configured: Mitigations,
@@ -271,29 +310,120 @@ fn view(
         applied: booted,
         reboot_required: booted.is_some_and(|applied| applied != configured),
         reason,
+        menu: BootMenuState::default(),
+    }
+}
+
+/// What the menu lines of one partition ask for, and whether the partition
+/// carries a GRUB configuration at all. The two are reported apart because an
+/// extlinux menu and a Raspberry Pi command line have no such line by design,
+/// while a GRUB configuration without one is merely older than the setting, and
+/// only the second of those is something the user can do anything about.
+fn observed_menu(root: &Path) -> Result<(bool, Vec<Option<BootMenu>>)> {
+    let mut grub = false;
+    let mut values = Vec::new();
+    for path in entries(root) {
+        let kind = kind(&path);
+        if kind != Kind::Grub {
+            continue;
+        }
+        grub = true;
+        let text = fs::read_to_string(&path).map_err(|e| e.to_string())?;
+        values.extend(
+            text.split('\n')
+                .filter(|line| menu_line(line, kind))
+                .map(menu_line_value),
+        );
+    }
+    Ok((grub, values))
+}
+
+/// What the record says about the menu. There is no running-kernel state to
+/// compare the entries against, because the entries are the whole story: the
+/// helper writes them and reads them back in the same operation, so what they
+/// record is exactly what the next restart will do.
+fn menu_view(root: Option<&Path>, failure: Option<String>, configured: BootMenu) -> BootMenuState {
+    let (grub, values, unreadable) = match root.filter(|_| failure.is_none()) {
+        Some(root) => match observed_menu(root) {
+            Ok((grub, values)) => (grub, values, String::new()),
+            Err(error) => (false, Vec::new(), error),
+        },
+        None => (false, Vec::new(), failure.unwrap_or_default()),
+    };
+    let recorded = values
+        .first()
+        .filter(|first| values.iter().all(|value| value == *first))
+        .copied()
+        .flatten();
+    let reason = if recorded.is_some() {
+        String::new()
+    } else if values.iter().any(|value| value.is_some()) {
+        "The boot entries disagree about the boot menu".to_string()
+    } else if !unreadable.is_empty() {
+        unreadable
+    } else if !grub {
+        "This boot loader has no menu to show".to_string()
+    } else if values.is_empty() {
+        "The boot entries were written before the menu could be hidden".to_string()
+    } else {
+        "The boot entries do not record a boot menu setting".to_string()
+    };
+    BootMenuState {
+        available: recorded.is_some(),
+        configured,
+        reason,
+    }
+}
+
+/// Both halves of the record of one boot partition, read from one listing so the
+/// two settings cannot disagree about which partition they were read from.
+fn record(root: Option<&Path>, policy: BootPolicy, failure: Option<String>) -> Boot {
+    Boot {
+        menu: menu_view(root, failure.clone(), policy.boot_menu),
+        ..view(root, policy.mitigations, failure, booted())
     }
 }
 
 pub fn status() -> Boot {
-    let configured = read_policy(Path::new(POLICY)).mitigations;
+    let policy = read_policy(Path::new(POLICY));
     match locate(false) {
-        Ok(directory) => view(Some(&directory.root), configured, None, booted()),
-        Err(error) => view(None, configured, Some(error), booted()),
+        Ok(directory) => record(Some(&directory.root), policy, None),
+        Err(error) => record(None, policy, Some(error)),
     }
 }
 
 /// Rewrites one boot-entry file, returning its previous contents when changed.
-fn rewrite(path: &Path, wanted: Mitigations) -> Result<Option<Vec<u8>>> {
+fn rewrite(path: &Path, change: impl Fn(&str, Kind) -> String) -> Result<Option<Vec<u8>>> {
     let original = fs::read(path).map_err(|e| e.to_string())?;
     let text = String::from_utf8(original.clone())
         .map_err(|_| format!("{} is not text", path.to_string_lossy()))?;
-    let updated = rewrite_text(&text, kind(path), wanted);
+    let updated = change(&text, kind(path));
     if updated == text {
         return Ok(None);
     }
     files::atomic(path, updated.as_bytes(), 0o644)
         .map_err(|e| format!("The boot partition rejected the change: {e}"))?;
     Ok(Some(original))
+}
+/// Rewrites every entry of a mounted partition, collecting the originals of the
+/// files that changed and the first failure, if there was one.
+fn rewrite_all(
+    root: &Path,
+    change: impl Fn(&str, Kind) -> String,
+) -> (Vec<(PathBuf, Vec<u8>)>, Option<String>) {
+    let mut changed = Vec::new();
+    let mut failure = None;
+    for path in entries(root) {
+        match rewrite(&path, &change) {
+            Ok(Some(original)) => changed.push((path, original)),
+            Ok(None) => {}
+            Err(error) => {
+                failure = Some(error);
+                break;
+            }
+        }
+    }
+    (changed, failure)
 }
 fn revert(changed: &[(PathBuf, Vec<u8>)], previous: BootPolicy) {
     for (path, original) in changed {
@@ -310,41 +440,75 @@ pub fn set(enabled: bool) -> Result<Boot> {
         Mitigations::Off
     };
     let previous = read_policy(Path::new(POLICY));
+    // The two settings are changed apart, so each write leaves the half of the
+    // record it does not own exactly as it found it.
+    let policy = BootPolicy {
+        mitigations: wanted,
+        boot_menu: previous.boot_menu,
+    };
     let directory = locate(true)?;
     if entries(&directory.root).is_empty() {
         return Err("No boot entries were found on the boot partition".into());
     }
-    files::atomic(
-        Path::new(POLICY),
-        render_policy(BootPolicy {
-            mitigations: wanted,
-        })
-        .as_bytes(),
-        0o644,
-    )?;
-    let mut changed: Vec<(PathBuf, Vec<u8>)> = Vec::new();
-    let mut failure = None;
-    for path in entries(&directory.root) {
-        match rewrite(&path, wanted) {
-            Ok(Some(original)) => changed.push((path, original)),
-            Ok(None) => {}
-            Err(error) => {
-                failure = Some(error);
-                break;
-            }
+    files::atomic(Path::new(POLICY), render_policy(policy).as_bytes(), 0o644)?;
+    let (changed, mut failure) = rewrite_all(&directory.root, |text, kind| {
+        rewrite_text(text, kind, wanted)
+    });
+    if failure.is_none() {
+        let values = observed(&directory.root).unwrap_or_default();
+        if values.is_empty() || !values.iter().all(|value| *value == Some(wanted)) {
+            failure = Some("The boot loader did not accept the mitigation setting".into());
         }
-    }
-    let values = observed(&directory.root).unwrap_or_default();
-    if failure.is_none()
-        && (values.is_empty() || !values.iter().all(|value| *value == Some(wanted)))
-    {
-        failure = Some("The boot loader did not accept the mitigation setting".into());
     }
     if let Some(error) = failure {
         revert(&changed, previous);
         return Err(error);
     }
-    Ok(view(Some(&directory.root), wanted, None, booted()))
+    Ok(record(Some(&directory.root), policy, None))
+}
+
+/// Shows or hides the boot menu. A partition whose entries carry no menu line is
+/// refused before anything is written: a recorded choice no boot loader can act
+/// on would be reported as applied forever, while a refusal says what to do,
+/// which on a device image is nothing at all.
+pub fn set_menu(visible: bool) -> Result<Boot> {
+    let _lock = LOCK.lock().map_err(|_| "Boot configuration is busy")?;
+    let wanted = BootMenu::from_visible(visible);
+    let previous = read_policy(Path::new(POLICY));
+    let policy = BootPolicy {
+        mitigations: previous.mitigations,
+        boot_menu: wanted,
+    };
+    let directory = locate(true)?;
+    if entries(&directory.root).is_empty() {
+        return Err("No boot entries were found on the boot partition".into());
+    }
+    let (grub, recorded) = observed_menu(&directory.root)?;
+    if !grub {
+        return Err("This boot loader has no menu to show".into());
+    }
+    if recorded.iter().all(|value| value.is_none()) {
+        return Err(if recorded.is_empty() {
+            "The boot entries were written before the menu could be hidden".to_string()
+        } else {
+            "The boot entries do not record a boot menu setting".to_string()
+        });
+    }
+    files::atomic(Path::new(POLICY), render_policy(policy).as_bytes(), 0o644)?;
+    let (changed, mut failure) = rewrite_all(&directory.root, |text, kind| {
+        rewrite_menu(text, kind, wanted)
+    });
+    if failure.is_none() {
+        let (_, values) = observed_menu(&directory.root).unwrap_or((true, Vec::new()));
+        if values.is_empty() || !values.iter().all(|value| *value == Some(wanted)) {
+            failure = Some("The boot loader did not accept the boot menu setting".into());
+        }
+    }
+    if let Some(error) = failure {
+        revert(&changed, previous);
+        return Err(error);
+    }
+    Ok(record(Some(&directory.root), policy, None))
 }
 
 #[cfg(test)]
@@ -464,7 +628,70 @@ menuentry 'UFLinux' {
 
     #[test]
     fn a_policy_record_still_parses_after_a_partial_write() {
-        assert_eq!(parse_policy("mitigations=au"), Mitigations::Off);
-        assert_eq!(parse_policy("mitigations=auto"), Mitigations::Auto);
+        assert_eq!(parse_policy("mitigations=au").mitigations, Mitigations::Off);
+        assert_eq!(
+            parse_policy("mitigations=auto").mitigations,
+            Mitigations::Auto
+        );
+        assert_eq!(parse_policy("boot_menu=hid").boot_menu, BootMenu::Menu);
+    }
+
+    #[test]
+    fn the_menu_line_of_a_grub_configuration_is_rewritten() {
+        let source = "set default=0\nset timeout=0\nset uflinux_menu=1\n\
+             menuentry 'UFLinux' {\n\tlinux /vmlinuz root=UUID=1 mitigations=off\n}";
+        let updated = rewrite_menu(source, Kind::Grub, BootMenu::Hidden);
+        assert!(updated.contains("set uflinux_menu=0\n"));
+        // The entries and the mitigation token are not the menu's business, so a
+        // menu change cannot disturb the half of the file the other page owns.
+        assert!(updated.contains("set timeout=0"));
+        assert!(updated.contains("linux /vmlinuz root=UUID=1 mitigations=off"));
+        // An extlinux menu and a Raspberry Pi command line have no menu to hide,
+        // so handing them to the same rewrite changes nothing at all.
+        assert_eq!(
+            rewrite_menu(source, Kind::Extlinux, BootMenu::Hidden),
+            source
+        );
+        assert_eq!(rewrite_menu(source, Kind::Bare, BootMenu::Hidden), source);
+        assert_eq!(
+            rewrite_menu(&updated, Kind::Grub, BootMenu::Hidden),
+            updated
+        );
+    }
+
+    #[test]
+    fn the_menu_switch_is_only_offered_where_a_menu_line_exists() {
+        let root = std::env::temp_dir().join(format!("uflinux-menu-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("boot/grub")).unwrap();
+        // A configuration written by a release that always drew its menu records
+        // nothing, and saying so beats offering a switch that would be applied to
+        // a line that does not exist.
+        fs::write(root.join("boot/grub/grub.cfg"), GRUB).unwrap();
+        let menu = menu_view(Some(&root), None, BootMenu::Menu);
+        assert!(!menu.available);
+        assert!(menu.reason.contains("before the menu could be hidden"));
+        // With the line present the state is read back and reported as available.
+        fs::write(
+            root.join("boot/grub/grub.cfg"),
+            format!("{GRUB}\nset uflinux_menu=0\n"),
+        )
+        .unwrap();
+        let menu = menu_view(Some(&root), None, BootMenu::Hidden);
+        assert!(menu.available);
+        assert_eq!(menu.configured, BootMenu::Hidden);
+        assert!(menu.reason.is_empty());
+        // Device images boot through extlinux, whose menu has nothing to hide.
+        fs::remove_dir_all(root.join("boot/grub")).unwrap();
+        fs::create_dir_all(root.join("extlinux")).unwrap();
+        fs::write(
+            root.join("extlinux/extlinux.conf"),
+            "LABEL Linux\n\tAPPEND root=/dev/mmcblk0p2\n",
+        )
+        .unwrap();
+        let menu = menu_view(Some(&root), None, BootMenu::Hidden);
+        assert!(!menu.available);
+        assert!(menu.reason.contains("no menu to show"));
+        fs::remove_dir_all(root).unwrap();
     }
 }
