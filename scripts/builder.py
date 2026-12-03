@@ -1158,12 +1158,10 @@ class Builder:
             recipe = source / "uflinux-settings/APKBUILD"
             checksums = f"{settings_digest}  uflinux-settings-{settings_version}.tar\n"
             if getattr(self.args, "settings_pgo", False):
-                llvm_name = "llvm-project-22.1.3.src.tar.xz"
-                llvm_digest = ("3557a955d55471671ae2f7b9c809affd59a29a6fb1e70a2a5d040dc1c6376246de"
-                               "b0635be8ca36cae09112981760e9afb128c822e5554bd722589fb8dee3f0df")
-                llvm_archive = download_pinned(
-                    "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.3/" + llvm_name,
-                    llvm_digest, "sha512", self.cache / "downloads" / llvm_name)
+                llvm_spec = LOCK["sources"]["llvm-bolt"]
+                llvm_name, llvm_digest = Path(llvm_spec["url"]).name, llvm_spec["sha512"]
+                llvm_archive = download_pinned(llvm_spec["url"], llvm_digest, "sha512",
+                                               self.cache / "downloads" / llvm_name)
                 shutil.copy2(llvm_archive, self.root / "var/cache/distfiles" / llvm_name)
                 shutil.copy2(llvm_archive, recipe.parent / llvm_name)
                 checksums += f"{llvm_digest}  {llvm_name}\n"
@@ -1184,12 +1182,10 @@ class Builder:
             recipe = source / "uflinux-rds/APKBUILD"
             checksums = f"{rds_digest}  uflinux-rds-{rds_version}.tar\n"
             if getattr(self.args, "rds_pgo", False):
-                llvm_name = "llvm-project-22.1.3.src.tar.xz"
-                llvm_digest = ("3557a955d55471671ae2f7b9c809affd59a29a6fb1e70a2a5d040dc1c6376246de"
-                               "b0635be8ca36cae09112981760e9afb128c822e5554bd722589fb8dee3f0df")
-                llvm_archive = download_pinned(
-                    "https://github.com/llvm/llvm-project/releases/download/llvmorg-22.1.3/" + llvm_name,
-                    llvm_digest, "sha512", self.cache / "downloads" / llvm_name)
+                llvm_spec = LOCK["sources"]["llvm-bolt"]
+                llvm_name, llvm_digest = Path(llvm_spec["url"]).name, llvm_spec["sha512"]
+                llvm_archive = download_pinned(llvm_spec["url"], llvm_digest, "sha512",
+                                               self.cache / "downloads" / llvm_name)
                 shutil.copy2(llvm_archive, self.root / "var/cache/distfiles" / llvm_name)
                 shutil.copy2(llvm_archive, recipe.parent / llvm_name)
                 checksums += f"{llvm_digest}  {llvm_name}\n"
@@ -1244,8 +1240,8 @@ class Builder:
             self.chroot("chown", "-R", "builder:builder", "/home/builder/aport-profiles")
         if self.args.arch in CLANG_APORT_BOLT_ARCHES and clang_origins:
             self.chroot("apk", "add", "--no-progress", "--virtual", ".uflinux-aport-bolt",
-                        "clang22", "cmake", "samurai", "llvm22-dev", "llvm22-static",
-                        "llvm22-gtest", "zlib-dev", "zstd-dev", "libxml2-dev")
+                        "clang23", "cmake", "samurai", "llvm23-dev", "llvm23-static",
+                        "llvm23-gtest", "zlib-dev", "zstd-dev", "libxml2-dev")
             try:
                 env["UFLINUX_APORT_BOLT_DIR"] = self.build_clang_aport_bolt()
                 self.build_origins(selected, env)

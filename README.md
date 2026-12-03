@@ -1,7 +1,7 @@
 # UFLinux
 
 A minimal Alpine Linux desktop with labwc and a Windows 10-inspired taskbar built in
-plain GTK4. The initial source baseline is Alpine **3.24.4**.
+plain GTK4. The initial source baseline is Alpine **3.25.0**.
 
 The repository builds Alpine packages and ISO images for `x86_64`, `aarch64`,
 `ppc64le`, and `riscv64`.
@@ -12,12 +12,12 @@ The [startup animation](docs/bootsplash.md) uses the simplified leaf logo from [
 
 ```sh
 python3 scripts/check.py
-sudo env APK_REPOSITORY_URL=https://repo.uflinux.org/apk/v3.24/uflinux \
+sudo env APK_REPOSITORY_URL=https://repo.uflinux.org/apk/v3.25/uflinux \
   bash scripts/build.sh --arch x86_64 --version 0.1.0 --outdir out
 ```
 
 `APK_REPOSITORY_URL` is optional: builds default to the custom Pages domain
-`https://repo.uflinux.org/apk/v3.24/uflinux` for this repository (forks derive
+`https://repo.uflinux.org/apk/v3.25/uflinux` for this repository (forks derive
 a `github.io` URL from `GITHUB_REPOSITORY`).
 
 Images additionally subscribe to UFLinux's apps repository

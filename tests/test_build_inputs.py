@@ -284,9 +284,13 @@ class DesktopDependencyTests(unittest.TestCase):
             self.assertIn(package, self.depends, f"desktop depends is missing {package}")
 
     def test_desktop_pins_connman_with_vpnd(self):
-        # The VPN subpackage needs the UFLinux WireGuard-enabled recipe.
-        self.assertIn("connman=2.0-r5", self.pinned)
-        self.assertIn("connman-vpn=2.0-r5", self.pinned)
+        # The VPN subpackage needs the UFLinux WireGuard-enabled recipe, so the
+        # pin names the recipe's own revision rather than Alpine's.
+        recipe = (Path(builder.PROJECT) / "aports/connman/APKBUILD").read_text()
+        revision = "-r" + re.search(r"^pkgrel=([0-9]+)$", recipe, re.M).group(1)
+        version = re.search(r"^pkgver=([0-9.]+)$", recipe, re.M).group(1)
+        for package in ("connman", "connman-vpn"):
+            self.assertIn(f"{package}={version}{revision}", self.pinned)
 
     def test_live_iso_profile_keeps_the_release_asset_within_its_limit(self):
         profile = (Path(builder.PROJECT) / "profiles/mkimg.uflinux.sh").read_text()

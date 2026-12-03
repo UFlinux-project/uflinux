@@ -44,7 +44,7 @@ and source/input archives are retained under `out/`. Build caches remain under
 `.cache/build`. Generated outputs and caches are excluded from Git.
 
 This ISO uses a **development signing key** and the example update URL
-`https://example.github.io/uflinux/apk/v3.24/uflinux`. Rebuild with your actual
+`https://example.github.io/uflinux/apk/v3.25/uflinux`. Rebuild with your actual
 repository URL and persistent signing key before distributing a release. Follow
 [GitHub setup](github.md) to configure secrets and Pages. No release has been
 published from this workspace. Physical GPU/Wi-Fi/suspend coverage, other CPU

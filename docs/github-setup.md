@@ -3,9 +3,9 @@
 Repository: https://github.com/UFlinux-project/uflinux
 
 The build points images at the custom Pages domain by default:
-`https://repo.uflinux.org/apk/v3.24/uflinux`. Point the `repo` DNS record at
+`https://repo.uflinux.org/apk/v3.25/uflinux`. Point the `repo` DNS record at
 GitHub Pages and set the same custom domain in Settings → Pages. Forks and
-other repositories fall back to `https://OWNER.github.io/REPO/apk/v3.24/uflinux`
+other repositories fall back to `https://OWNER.github.io/REPO/apk/v3.25/uflinux`
 inferred from `GITHUB_REPOSITORY`, and an `APK_REPOSITORY_URL` Actions variable
 can override either default.
 

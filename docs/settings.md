@@ -240,8 +240,8 @@ DNS lookup or a running daemon.
 ## Power modes and the physical power button
 
 The three modes are **Power saver**, **Balanced** and **Performance**, using TLP's
-profile commands introduced in 1.9. Alpine 3.24 supplies TLP 1.10.1; this integration
-tracks the 1.10 series and its observed runtime state. Balanced is the default.
+profile commands introduced in 1.9. Alpine 3.25 supplies TLP 1.11.0; this integration
+tracks that series and its observed runtime state. Balanced is the default.
 The selection persists across reboot and charger changes using
 `/etc/tlp.d/90-uflinux-profile.conf`; unsupported hardware tunables are left to TLP.
 An active profile is reported only when TLP's runtime record confirms it. The

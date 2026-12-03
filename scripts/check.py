@@ -281,7 +281,7 @@ for origin in ("uflinux-regreet",):
         f"{origin} must build with -Os"
 for origin in ("connman", "gpu-screen-recorder"):
     recipe = (ROOT / "aports" / origin / "APKBUILD").read_text()
-    for flag in ("clang-22", "-O3", "-flto=full", "-fprofile-generate", "-fprofile-use=", "llvm-bolt"):
+    for flag in ("clang-23", "-O3", "-flto=full", "-fprofile-generate", "-fprofile-use=", "llvm-bolt"):
         assert flag in recipe, f"{origin} recipe is missing {flag}"
 assert "debug" not in profile, "Settings release profile must use Cargo's default debug level"
 for origin in ("uflinux-settings",):

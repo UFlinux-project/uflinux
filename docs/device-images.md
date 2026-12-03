@@ -62,7 +62,7 @@ already contain the corresponding boot files.
 ## Building one locally
 
 ```sh
-sudo env APK_REPOSITORY_URL=https://repo.uflinux.org/apk/v3.24/uflinux \
+sudo env APK_REPOSITORY_URL=https://repo.uflinux.org/apk/v3.25/uflinux \
   bash scripts/build.sh --arch aarch64 --version 0.1.0 --device rpi --stage all
 ```
 

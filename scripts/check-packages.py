@@ -41,9 +41,9 @@ required.update({"autoconf", "automake", "dbus-dev", "glib-dev", "libmnl-dev", "
 # browser client, and the out-of-process ffmpeg H.264 encoder used by the vaapi
 # subpackage. Only aports/uflinux/APKBUILD is scanned above, so the RDS-specific
 # names are listed here instead.
-required.update({"clang22-dev", "linux-pam-dev", "cmake", "perl", "rust-wasm", "wasm-bindgen",
+required.update({"clang23-dev", "linux-pam-dev", "cmake", "perl", "rust-wasm", "wasm-bindgen",
                  "zlib-dev", "zstd-dev", "openh264", "ffmpeg", "libva",
-                 "llvm22", "llvm22-dev", "llvm22-static", "llvm22-gtest", "clang22", "samurai",
+                 "llvm23", "llvm23-dev", "llvm23-static", "llvm23-gtest", "clang23", "samurai",
                  "libxml2-dev", "coreutils", "font-dejavu"})
 
 # Packages built from this repository's own aports tree are not in the Alpine
@@ -139,8 +139,8 @@ def check(arch):
     missing = wanted - found
     if missing:
         raise RuntimeError(f"{arch}: unavailable packages: {', '.join(sorted(missing))}")
-    if not versions.get("tlp", "").startswith("1.10."):
-        raise RuntimeError(f"{arch}: Settings expects the tested TLP 1.10 series")
+    if not versions.get("tlp", "").startswith("1.11."):
+        raise RuntimeError(f"{arch}: Settings expects the tested TLP 1.11 series")
     return f"{arch}: {len(wanted)} required Alpine packages available"
 
 

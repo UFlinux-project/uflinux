@@ -2,7 +2,7 @@
 # Upstream 6.1.7 plus the UFLinux patch series (V4L2 mem2mem encoder, WebP screenshots).
 pkgname=gpu-screen-recorder
 pkgver=6.1.7
-pkgrel=4
+pkgrel=5
 pkgdesc="GPU screen capture backend for uflinux-screencapture"
 url="https://git.dec05eba.com/gpu-screen-recorder/about/"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -10,7 +10,7 @@ license="GPL-3.0-only"
 depends="dbus-libs ffmpeg-libs libcap2 libcap-setcap libdrm libpulse libturbojpeg libwebp
 	libx11 libxcomposite libxdamage libxfixes libxrandr mesa-egl mesa-gbm mesa-gl
 	pipewire-libs wayland-libs-client wayland-libs-egl vulkan-loader"
-makedepends="clang22 lld22 llvm22 compiler-rt build-base meson abuild-meson ninja pkgconfig linux-headers vulkan-headers
+makedepends="clang23 lld23 llvm23 compiler-rt build-base meson abuild-meson ninja pkgconfig linux-headers vulkan-headers
 	ffmpeg-dev libx11-dev libxcomposite-dev libxrandr-dev libxfixes-dev libxdamage-dev
 	wayland-dev libdrm-dev dbus-dev pulseaudio-dev libva-dev libcap-dev mesa-dev
 	pipewire-dev libjpeg-turbo-dev libwebp-dev"
@@ -73,7 +73,7 @@ _train() {
 build() {
 	local work="$srcdir/optimization" profiles flags
 	profiles=${UFLINUX_APORT_PROFILES:-"$work/profiles"}
-	export CC=clang-22 CC_LD=lld
+	export CC=clang-23 CC_LD=lld
 	export CFLAGS="$CFLAGS -O3 -flto=full"
 	export LDFLAGS="$LDFLAGS -O3 -flto=full"
 	case "$CARCH" in
@@ -101,7 +101,7 @@ build() {
 		meson compile -C build
 		GSR_PROFILE_PRELOAD="$work/pgo-flush.so" LLVM_PROFILE_FILE="$work/raw/%m-%p.profraw" \
 			_train "$builddir/build" "$work"
-		/usr/lib/llvm22/bin/llvm-profdata merge -o "$profiles/pgo.profdata" "$work/raw/"*.profraw
+		/usr/lib/llvm23/bin/llvm-profdata merge -o "$profiles/pgo.profdata" "$work/raw/"*.profraw
 		flags="-fprofile-use=$profiles/pgo.profdata"
 		meson configure build -Dc_args="$CFLAGS $flags" -Dc_link_args="$LDFLAGS $flags"
 	fi
