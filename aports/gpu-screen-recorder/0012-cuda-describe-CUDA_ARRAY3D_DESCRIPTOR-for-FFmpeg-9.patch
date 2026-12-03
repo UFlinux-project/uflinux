@@ -1,0 +1,53 @@
+From 0000000000000000000000000000000000000012 Mon Sep 17 00:00:00 2001
+From: UFLinux contributors <noreply@example.invalid>
+Date: Wed, 3 Dec 2026 23:50:00 +0000
+Subject: [PATCH] cuda: describe CUDA_ARRAY3D_DESCRIPTOR, which FFmpeg 9 needs
+
+The stub cuda.h exists so that the build does not need the CUDA toolkit: it
+defines CUDA_VERSION, which is what stops FFmpeg's hwcontext_cuda.h from
+including the real header, and declares the handful of types that header then
+refers to. FFmpeg 9 grew AVCUDAFramesContext, whose cuarray_desc member is a
+CUDA_ARRAY3D_DESCRIPTOR, so the stub has to describe that type too or the
+header no longer parses. The recorder never reads the field, but the struct
+has to exist with the size and layout the toolkit uses, because
+AVHWFramesContext.hwctx is laid out by libavutil.
+
+diff --git a/include/cuda.h b/include/cuda.h
+--- a/include/cuda.h
++++ b/include/cuda.h
+@@ -23,6 +23,32 @@
+ typedef struct CUstream_st *CUstream;
+ typedef struct CUarray_st *CUarray;
+ 
++// FFmpeg 9 declares AVCUDAFramesContext.cuarray_desc with this type, so the
++// stub has to describe it even though the recorder never reads it. The layout
++// is the one the CUDA toolkit uses.
++typedef enum CUarray_format_enum {
++    CU_ARRAY_FORMAT_UNSIGNED_INT8  = 0x0,
++    CU_ARRAY_FORMAT_UNSIGNED_INT16 = 0x1,
++    CU_ARRAY_FORMAT_UNSIGNED_INT32 = 0x2,
++    CU_ARRAY_FORMAT_HALF_FLOAT     = 0x3,
++    CU_ARRAY_FORMAT_FLOAT          = 0x4
++} CUarray_format;
++
++#define CUDA_ARRAY3D_LAYERED        0x01
++#define CUDA_ARRAY3D_2DARRAY        0x01
++#define CUDA_ARRAY3D_SURFACE_LDST   0x02
++#define CUDA_ARRAY3D_CUBEMAP        0x04
++#define CUDA_ARRAY3D_TEXTURE_GATHER 0x08
++
++typedef struct CUDA_ARRAY3D_DESCRIPTOR_st {
++    size_t Width;
++    size_t Height;
++    size_t Depth;
++    CUarray_format Format;
++    unsigned int NumChannels;
++    unsigned int Flags;
++} CUDA_ARRAY3D_DESCRIPTOR;
++
+ #define CUDA_SUCCESS 0
+ 
+ typedef enum CUgraphicsMapResourceFlags_enum {
+-- 
+3.4.2
+
