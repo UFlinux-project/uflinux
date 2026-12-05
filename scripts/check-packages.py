@@ -72,6 +72,63 @@ APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-search
 required -= APPS_PACKAGES
 
 
+# A dependency can name a version, and when it does, the version Alpine ships has to
+# satisfy it: `tlp~1.10` in the Settings recipe held the whole image build hostage for
+# one release because Alpine 3.25 moved to 1.11.0 and nothing compared the operator to
+# the index. Availability alone was never enough, and the check below reads every
+# recipe in this repository rather than a list of names someone has to remember.
+CONSTRAINT = re.compile(r"^([^<>~=]+)(>=|<=|~|=|>|<)(.+)$")
+
+
+def versioned_constraints():
+    """Every dependency in our own recipes that carries a version operator."""
+    found = []
+    for recipe in sorted((root / "aports").glob("*/APKBUILD")):
+        for field in ("depends", "makedepends", "install_if"):
+            for block in re.findall(rf'\b{field}="([^"]*)"', recipe.read_text()):
+                for item in shlex.split(block):
+                    # `!pkgname` forbids a package and anything holding a `$` is a
+                    # self-reference to this recipe's own version, which apk resolves
+                    # against the package being built rather than against a index.
+                    if item.startswith("!") or "$" in item:
+                        continue
+                    match = CONSTRAINT.match(item)
+                    if match:
+                        found.append((recipe.relative_to(root), *match.groups()))
+    return found
+
+
+CONSTRAINTS = versioned_constraints()
+
+
+def apk_parts(version):
+    """apk's ordering key: dotted numbers, an optional letter, a suffix, a patch."""
+    match = re.match(r"^(\d+(?:\.\d+)*)([a-z]?)(?:_(alpha|beta|rc|cvs|svn|git)?(\d+))?(_p\d+)?",
+                     version.split("-")[0])
+    if not match:
+        return ([0, 0, 0, 0], "", 9, 0, 0)
+    numbers = [int(number) for number in match[1].split(".")]
+    numbers += [0] * (4 - len(numbers))
+    rank = {"cvs": 1, "svn": 2, "git": 3, "alpha": 4, "beta": 5, "rc": 6}.get(match[3] or "", 9)
+    if match[5]:
+        rank = 10
+    return (numbers, match[2] or "", rank, int(match[4] or 0),
+            int(match[5][2:]) if match[5] else 0)
+
+
+def satisfies(have, operator, wanted):
+    """Whether the version in an index satisfies one constraint."""
+    if operator == "~":
+        # apk matches a prefix at a component boundary, so 1.11 satisfies ~1.11 and
+        # ~1.11.0 does too, but 1.11.0 does not satisfy ~1.1.
+        version = have.split("-")[0]
+        return version == wanted or version.startswith(wanted + ".")
+    ours, theirs = apk_parts(have), apk_parts(wanted)
+    order = (ours > theirs) - (ours < theirs)
+    return {">=": order >= 0, "<=": order <= 0, ">": order > 0, "<": order < 0,
+            "=": order == 0}[operator]
+
+
 # Every index below is a live URL, so a mirror briefly returning 503 has to be
 # retried rather than fail the whole gate. A 404 is a real problem and is
 # reported immediately.
@@ -139,8 +196,18 @@ def check(arch):
     missing = wanted - found
     if missing:
         raise RuntimeError(f"{arch}: unavailable packages: {', '.join(sorted(missing))}")
-    if not versions.get("tlp", "").startswith("1.11."):
-        raise RuntimeError(f"{arch}: Settings expects the tested TLP 1.11 series")
+    # Names this repository builds, and the ones the apps repository publishes, carry
+    # versions of our own, so only Alpine's packages are held to a constraint here.
+    unsatisfied = []
+    for recipe, name, operator, version in CONSTRAINTS:
+        have = versions.get(name)
+        if have is None or name in local or name in APPS_PACKAGES:
+            continue
+        if not satisfies(have, operator, version):
+            unsatisfied.append(f"{recipe}: {name}{operator}{version}, Alpine has {have}")
+    if unsatisfied:
+        raise RuntimeError("versioned dependencies Alpine 3.25 cannot satisfy:\n  "
+                           + "\n  ".join(sorted(set(unsatisfied))))
     return f"{arch}: {len(wanted)} required Alpine packages available"
 
 

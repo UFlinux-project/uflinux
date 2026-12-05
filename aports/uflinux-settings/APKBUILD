@@ -119,7 +119,7 @@ daemon() {
 }
 system() {
 	pkgdesc="Authorized UFLinux system settings helper"
-	depends="polkit-elogind ddcutil tzdata openssl busybox-openrc lsblk tlp~1.10 tlp-openrc tlp-udev
+	depends="polkit-elogind ddcutil tzdata openssl busybox-openrc lsblk tlp~1.11 tlp-openrc tlp-udev
 		!tlp-pd !power-profiles-daemon !acpid !acpid-openrc $pkgname-system-openrc=$pkgver-r$pkgrel"
 	amove usr/libexec/uflinux-settings-system usr/share/dbus-1/system-services usr/share/dbus-1/system.d
 	amove usr/share/polkit-1 usr/lib/modules-load.d
