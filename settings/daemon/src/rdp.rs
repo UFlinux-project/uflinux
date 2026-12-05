@@ -49,13 +49,17 @@ pub async fn query(system: &gio::DBusConnection) -> Rdp {
     if !broker_installed() {
         return Rdp::default();
     }
-    match helper(system, &json!({"operation": "broker-state"})).await {
+    let mut state = match helper(system, &json!({"operation": "broker-state"})).await {
         Ok(reply) => match serde_json::from_value::<BrokerState>(reply["state"].clone()) {
             Ok(state) => state_to_rdp(state),
             Err(_) => unavailable("The broker reported an unreadable state".into()),
         },
         Err(error) => unavailable(error),
+    };
+    if let Ok(value) = helper(system, &json!({"operation": "moonlight-status"})).await {
+        state.moonlight = serde_json::from_value(value).unwrap_or_default();
     }
+    state
 }
 
 fn unavailable(error: String) -> Rdp {
@@ -150,6 +154,12 @@ fn helper_request(operation: &RdpSystemAction, current: &Rdp) -> Value {
         RdpSystemAction::Disable {} => json!({"operation": "disable"}),
         RdpSystemAction::Start {} => json!({"operation": "start"}),
         RdpSystemAction::Stop {} => json!({"operation": "stop"}),
+        RdpSystemAction::MoonlightRefresh {} => json!({"operation": "moonlight-status"}),
+        RdpSystemAction::MoonlightEnable { .. }
+        | RdpSystemAction::MoonlightPin {}
+        | RdpSystemAction::MoonlightPair { .. }
+        | RdpSystemAction::MoonlightRevoke { .. }
+        | RdpSystemAction::MoonlightDisconnect { .. } => json!(operation),
         RdpSystemAction::ApplyCertificate {} => match current.certificate_mode {
             CertificateMode::SelfSigned => {
                 json!({"operation": "apply-certificate", "mode": "self-signed"})
@@ -455,6 +465,7 @@ fn state_to_rdp(state: BrokerState) -> Rdp {
             detected_device: config.codec.vaapi_device,
         },
         sessions: state.sessions.into_iter().map(session_from_info).collect(),
+        moonlight: Default::default(),
         error: state.fault,
     }
 }

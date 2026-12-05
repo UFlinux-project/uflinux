@@ -653,6 +653,8 @@ pub struct Rdp {
     pub max_sessions: u16,
     pub codecs: RdpCodecs,
     pub sessions: Vec<RdpSession>,
+    #[serde(default)]
+    pub moonlight: Moonlight,
     /// Last broker or helper failure, shown verbatim on the page.
     pub error: Option<String>,
 }
@@ -671,9 +673,39 @@ impl Default for Rdp {
             max_sessions: DEFAULT_RDP_MAX_SESSIONS,
             codecs: RdpCodecs::default(),
             sessions: Vec::new(),
+            moonlight: Moonlight::default(),
             error: None,
         }
     }
+}
+
+#[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(default)]
+pub struct Moonlight {
+    pub installed: bool,
+    pub enabled: bool,
+    pub listening: bool,
+    pub pending: Vec<MoonlightPairRequest>,
+    pub clients: Vec<MoonlightClient>,
+    pub sessions: Vec<MoonlightSession>,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MoonlightPairRequest {
+    pub pair_secret: String,
+    pub client_ip: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MoonlightClient {
+    pub client_id: String,
+}
+
+#[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
+pub struct MoonlightSession {
+    pub id: String,
+    pub username: Option<String>,
+    pub state: String,
 }
 
 pub const DEFAULT_RDP_PORT: u16 = 3389;
@@ -1321,6 +1353,12 @@ pub enum RdpSystemAction {
     Stop {},
     /// Installs the configured certificate/key and restarts the gateway.
     ApplyCertificate {},
+    MoonlightEnable { enabled: bool },
+    MoonlightPin {},
+    MoonlightRefresh {},
+    MoonlightPair { request: String, pin: String },
+    MoonlightRevoke { client: String },
+    MoonlightDisconnect { session: String },
 }
 /// What the NVIDIA driver page is allowed to ask the system helper to do.
 /// Exhaustive for the same reason as SystemAction: the helper never runs an

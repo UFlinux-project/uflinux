@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=35
+pkgrel=36
 pkgdesc="Minimal Alpine desktop with labwc"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -260,7 +260,7 @@ desktop() {
 	# the binaries until the user enables the service in Settings, and
 	# uflinux-rds-vaapi adds the out-of-process ffmpeg H.264 encoder as a separate
 	# package so that a system that never enables RDP can drop it.
-	depends="$depends uflinux-rds uflinux-rds-vaapi"
+	depends="$depends uflinux-rds uflinux-rds-vaapi uflinux-rds-moonlight"
 	# Printing and scanning (CUPS + SANE). Everything is installed but inert:
 	# cupsd and avahi-daemon are in no runlevel and the Document Scanner stays
 	# hidden until the "Enable printing" toggle in Settings turns the stack on.

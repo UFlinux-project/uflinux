@@ -69,7 +69,7 @@ required -= local
 # the one this list saves from a demand Alpine cannot satisfy.
 APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
                  "uflinux-software", "uflinux-hardinfo2", "mission-center",
-                 "uflinux-rds", "uflinux-rds-vaapi"}
+                 "uflinux-rds", "uflinux-rds-vaapi", "uflinux-rds-moonlight"}
 required -= APPS_PACKAGES
 
 
@@ -248,6 +248,15 @@ def check_apps(arch):
     missing = APPS_PACKAGES - found
     if missing:
         raise RuntimeError(f"{arch}: apps packages unavailable: {', '.join(sorted(missing))}")
+    for entry in index.split("\n\n"):
+        fields = dict(line.split(":", 1) for line in entry.splitlines() if ":" in line)
+        if fields.get("P") == "uflinux-rds-server" and any(
+            name.partition("=")[0] == "uflinux-rds-moonlight-session"
+            for name in fields.get("p", "").split()
+        ):
+            break
+    else:
+        raise RuntimeError(f"{arch}: publish uflinux-rds-server with the Moonlight session provider")
     return f"{arch}: apps index provides {len(found)} packages"
 
 

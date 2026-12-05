@@ -77,6 +77,19 @@ custom certificate instead of the generated self-signed one. Changes are written
 sessions. Enabling the service, starting it and disconnecting a session go through
 `org.uflinux.rds.configure` and therefore through polkit.
 
+**Moonlight streaming**
+
+In **Remote Desktop**, enable **Moonlight (GameStream)** and start pairing in
+Moonlight. Enter its PIN on the corresponding request in Settings. To use the
+Moonlight Qt command line, select **Show PIN** and run
+`moonlight pair HOST --pin PIN` on the client before the PIN expires.
+
+Moonlight lists **Desktop**. Start it to sign in through ReGreet with a UFLinux
+account. Disconnecting leaves the desktop running for five minutes so the same
+paired client can resume it. Quit in Moonlight or log out to end the desktop.
+The settings for account access and maximum sessions apply to Moonlight and RDP.
+
+
 Printing administers CUPS and SANE, which ship installed but completely inert:
 `cupsd` and `avahi-daemon` are in no runlevel, and GNOME Document Scanner is
 hidden. One "Enable printing" switch adds the interactive accounts to the `lp`

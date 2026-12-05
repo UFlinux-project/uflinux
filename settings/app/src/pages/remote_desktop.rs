@@ -17,6 +17,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let codecs = codec_section(app);
     let sessions = session_section(app);
     parent.append(&status_group);
+    parent.append(&moonlight(app));
     for group in [&connectivity, &certificate, &codecs, &sessions] {
         parent.append(group);
     }
@@ -27,6 +28,146 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         body.set_visible(state.rdp.installed);
         for group in &sections {
             group.set_visible(state.rdp.installed);
+        }
+    });
+}
+
+fn moonlight(app: &Rc<App>) -> Group {
+    let group = group_box("Moonlight (GameStream)");
+    let status = description("");
+    group.append(&status);
+    let controls = column();
+    group.append(&controls);
+    toggle(
+        app,
+        Surface::Full,
+        &controls,
+        "Enable Moonlight",
+        |state| state.rdp.moonlight.enabled,
+        |enabled| Action::RdpSystem {
+            operation: RdpSystemAction::MoonlightEnable { enabled },
+        },
+    );
+
+    let pairing = column();
+    controls.append(&pairing);
+    let pin = description("");
+    let show_pin = gtk::Button::with_label("Show PIN");
+    pairing.append(&show_pin);
+    pairing.append(&pin);
+    let refresh = gtk::Button::with_label("Refresh pairing requests");
+    pairing.append(&refresh);
+    let pending = column();
+    pairing.append(&pending);
+    let clients = column();
+    pairing.append(&clients);
+
+    let weak = Rc::downgrade(app);
+    let label = pin.downgrade();
+    show_pin.connect_clicked(move |_| {
+        let weak = weak.clone();
+        let label = label.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let result = bus::execute(&Action::RdpSystem { operation: RdpSystemAction::MoonlightPin {} }).await;
+            if let (Ok(reply), Some(label)) = (&result, label.upgrade()) {
+                let code = reply["pin"].as_str().unwrap_or_default();
+                let message = format!("Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin {code}.");
+                label.set_text(&message);
+                let label = label.downgrade();
+                glib::timeout_add_local_once(std::time::Duration::from_secs(60), move || {
+                    if let Some(label) = label.upgrade().filter(|label| label.text() == message) {
+                        label.set_text("");
+                    }
+                });
+            }
+            if let (Err(error), Some(app)) = (result, weak.upgrade()) {
+                app.error(&error);
+            }
+        });
+    });
+    let weak = Rc::downgrade(app);
+    refresh.connect_clicked(move |_| moonlight_action(&weak, RdpSystemAction::MoonlightRefresh {}));
+
+    let weak = Rc::downgrade(app);
+    let old_pairing = RefCell::new(None);
+    app.bind_for(Surface::Full, &group, move |state| {
+        let live = &state.rdp.moonlight;
+        status.set_text(if live.listening {
+            "Ready for Moonlight connections"
+        } else if live.enabled {
+            "Moonlight is enabled. Waiting for Wolf."
+        } else if live.installed {
+            "Moonlight is off"
+        } else {
+            "Install uflinux-rds-moonlight to use Moonlight."
+        });
+        controls.set_visible(live.installed);
+        pairing.set_visible(live.listening);
+        if !live.listening {
+            pin.set_text("");
+        }
+        if old_pairing.borrow().as_ref() == Some(live) {
+            return;
+        }
+        *old_pairing.borrow_mut() = Some(live.clone());
+        while let Some(child) = pending.first_child() {
+            pending.remove(&child);
+        }
+        while let Some(child) = clients.first_child() {
+            clients.remove(&child);
+        }
+        for request in &live.pending {
+            pending.append(&description(&format!(
+                "Pairing request from {}",
+                request.client_ip
+            )));
+            let entry = gtk::Entry::builder()
+                .placeholder_text("PIN shown in Moonlight")
+                .max_length(4)
+                .build();
+            let button = gtk::Button::with_label("Enter client PIN");
+            let input = entry.downgrade();
+            let request = request.pair_secret.clone();
+            let weak = weak.clone();
+            button.connect_clicked(move |_| {
+                if let Some(input) = input.upgrade() {
+                    moonlight_action(
+                        &weak,
+                        RdpSystemAction::MoonlightPair {
+                            request: request.clone(),
+                            pin: input.text().to_string(),
+                        },
+                    );
+                }
+            });
+            pending.append(&entry);
+            pending.append(&button);
+        }
+        for client in &live.clients {
+            let client = client.client_id.clone();
+            let button = gtk::Button::with_label(&format!("Revoke client {client}"));
+            let weak = weak.clone();
+            button.connect_clicked(move |_| {
+                moonlight_action(
+                    &weak,
+                    RdpSystemAction::MoonlightRevoke {
+                        client: client.clone(),
+                    },
+                );
+            });
+            clients.append(&button);
+        }
+    });
+    group
+}
+
+fn moonlight_action(app: &Weak<App>, operation: RdpSystemAction) {
+    let app = app.clone();
+    glib::MainContext::default().spawn_local(async move {
+        if let Err(error) = bus::execute(&Action::RdpSystem { operation }).await {
+            if let Some(app) = app.upgrade() {
+                app.error(&error);
+            }
         }
     });
 }
@@ -563,7 +704,7 @@ fn session_section(app: &Rc<App>) -> Group {
     section(&group, "Connected now");
     let roster = column();
     group.append(&roster);
-    let last = Rc::new(RefCell::new(String::new()));
+    let last = Rc::new(RefCell::new(None));
     let list = roster.downgrade();
     let weak = Rc::downgrade(app);
     app.bind_for(Surface::Full, &roster, move |state| {
@@ -584,15 +725,16 @@ fn session_section(app: &Rc<App>) -> Group {
             })
             .collect::<Vec<_>>()
             .join("\u{2}");
-        if *last.borrow() == signature {
+        let signature = (signature, state.rdp.moonlight.sessions.clone());
+        if last.borrow().as_ref() == Some(&signature) {
             return;
         }
-        last.replace(signature);
+        last.replace(Some(signature));
         let Some(list) = list.upgrade() else {
             return;
         };
         clear(&list);
-        if state.rdp.sessions.is_empty() {
+        if state.rdp.sessions.is_empty() && state.rdp.moonlight.sessions.is_empty() {
             list.append(&empty("Nobody is connected right now."));
             return;
         }
@@ -601,6 +743,29 @@ fn session_section(app: &Rc<App>) -> Group {
         };
         for session in &state.rdp.sessions {
             list.append(&session_row(&app, session));
+        }
+        for session in &state.rdp.moonlight.sessions {
+            let client_state = match session.state.as_str() {
+                "connected" => "Connected",
+                "disconnected" => "Waiting for reconnect",
+                _ => "Waiting for login",
+            };
+            let name = session.username.as_deref().unwrap_or("Moonlight");
+            let button = gtk::Button::with_label("End session");
+            let weak = Rc::downgrade(&app);
+            let session_id = session.id.clone();
+            button.connect_clicked(move |_| {
+                moonlight_action(
+                    &weak,
+                    RdpSystemAction::MoonlightDisconnect {
+                        session: session_id.clone(),
+                    },
+                )
+            });
+            list.append(&row(
+                &format!("{name} · Moonlight · {client_state}"),
+                &button,
+            ));
         }
     });
     group
