@@ -497,7 +497,7 @@ does, keeps bfq where it earns its cost. That read-ahead rule sets
 ### 21. Add the two packages nothing talks to to item 3's split
 
 `aports/uflinux/APKBUILD:230` makes `upower` part of the desktop dependency set. No
-source file in `settings/`, `rds/`, `scripts/` or `aports/uflinux` mentions
+source file in `settings/`, `scripts/` or `aports/uflinux` mentions
 `UPower` or `upower`: the daemon reads `/sys/class/power_supply` directly, in
 `settings/daemon/src/devices.rs` and `settings/system/src/power.rs`. It is D-Bus
 activated, so it is not resident and costs no idle memory; the cost is one package

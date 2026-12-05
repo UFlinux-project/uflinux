@@ -247,17 +247,19 @@ desktop() {
 	depends="$depends $vaapi_drivers"
 	# The desktop's own software, published by the apps repository that
 	# uflinux-release subscribes to: the file manager, the software centre, the
-	# hardware inspector and the system monitor. The web browser is the one app of
-	# that set an image still borrows from Alpine, because the apps repository
-	# builds it for two of the four architectures; see browser_packages() in
-	# scripts/builder.py, and note that the taskbar's default favourites name
-	# whichever browser an image installs (settings/desktop/src/panel.rs).
+	# hardware inspector, the system monitor and Remote Desktop Services. The web
+	# browser is the one app of that set an image still borrows from Alpine, because
+	# the apps repository builds it for two of the four architectures; see
+	# browser_packages() in scripts/builder.py, and note that the taskbar's default
+	# favourites name whichever browser an image installs
+	# (settings/desktop/src/panel.rs).
 	depends="$depends uflinux-files uflinux-files-desktop uflinux-files-searchd uflinux-software
 		uflinux-hardinfo2 mission-center"
-	# Remote Desktop Services (IronRDP). The broker ships disabled, so the image
-	# only carries the binaries until the user enables the service in Settings.
-	# uflinux-rds-vaapi adds the out-of-process ffmpeg H.264 encoder; it is a
-	# separate package so that a system that never enables RDP can drop it.
+	# Remote Desktop Services (IronRDP), same repository and same release as the rest
+	# of the desktop's software. The broker ships disabled, so the image only carries
+	# the binaries until the user enables the service in Settings, and
+	# uflinux-rds-vaapi adds the out-of-process ffmpeg H.264 encoder as a separate
+	# package so that a system that never enables RDP can drop it.
 	depends="$depends uflinux-rds uflinux-rds-vaapi"
 	# Printing and scanning (CUPS + SANE). Everything is installed but inert:
 	# cupsd and avahi-daemon are in no runlevel and the Document Scanner stays

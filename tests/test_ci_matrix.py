@@ -62,21 +62,6 @@ class MatrixTests(unittest.TestCase):
                 {(arch, 'uflinux-settings') for arch in expected},
             )
 
-    def test_rds_pgo_is_limited_to_native_release_shards(self):
-        for event, ref, full, expected in (
-            ('push', 'refs/tags/v0.1.0', False, {'x86_64', 'aarch64'}),
-            ('push', 'refs/heads/main', False, set()),
-            ('workflow_dispatch', 'refs/tags/v0.1.0', True, set()),
-        ):
-            optimized = ci.configuration(event, ref, full)['packages']['include']
-            self.assertEqual(
-                {(job['arch'], job['package']) for job in optimized if job['rds_pgo']},
-                {(arch, 'uflinux-rds') for arch in expected},
-            )
-            # The two optimized crates never share a shard, so a job can only
-            # ever replay one profile set.
-            self.assertFalse([job for job in optimized if job['settings_pgo'] and job['rds_pgo']])
-
     def test_full_matrix_covers_each_boot_platform(self):
         expected = {("x86_64", "bios"), ("x86_64", "uefi"), ("aarch64", "uefi"),
                     ("ppc64le", "native"), ("riscv64", "uefi")}
@@ -113,11 +98,12 @@ class MatrixTests(unittest.TestCase):
     def test_native_architectures_compile_with_more_cargo_jobs_than_emulated_ones(self):
         # Native runners have spare cores; the QEMU-emulated ones do not, and an
         # over-subscribed emulator is slower than a serialized build. Two is too few
-        # to finish the release's longest package at all: a cold emulated build of
-        # uflinux-rds compiles 1062 crates and was measured at 294 minutes on one
-        # release and still unfinished at 297 on the next, with nothing between the
-        # runs but runner speed, so the emulated architectures take the third core
-        # they were leaving idle and stay one below the native count.
+        # to finish the release's longest package at all: when this repository still
+        # compiled uflinux-rds, a cold emulated build of it took 1062 crates and was
+        # measured at 294 minutes on one release and still unfinished at 297 on the
+        # next, with nothing between the runs but runner speed, so the emulated
+        # architectures take the third core they were leaving idle and stay one below
+        # the native count.
         expected={'x86_64':4,'aarch64':4,'ppc64le':3,'riscv64':3}
         self.assertEqual({arch:config['jobs'] for arch,config in ci.arches.items()},expected)
         for full,selected in ((False,{'x86_64'}),(True,set(expected))):
@@ -129,11 +115,11 @@ class MatrixTests(unittest.TestCase):
                 self.assertEqual(job['cargo_jobs'],expected[job['arch']])
 
     def test_each_architecture_has_the_origins_that_exist_on_it(self):
-        # Every architecture compiles the nine portable origins; x86_64 alone also
+        # Every architecture compiles the eight portable origins; x86_64 alone also
         # compiles the NVIDIA driver, whose kernel modules are x86_64-only.
-        portable={'musl','connman','gpu-screen-recorder','simp1e-cursors','uflinux-regreet','uflinux-rds','uflinux-settings','uflinux','xdg-desktop-portal-gtk4'}
-        for event,ref,full,count in [('pull_request','refs/heads/main',False,10),
-                                     ('workflow_dispatch','refs/heads/main',True,37)]:
+        portable={'musl','connman','gpu-screen-recorder','simp1e-cursors','uflinux-regreet','uflinux-settings','uflinux','xdg-desktop-portal-gtk4'}
+        for event,ref,full,count in [('pull_request','refs/heads/main',False,9),
+                                     ('workflow_dispatch','refs/heads/main',True,33)]:
             result=ci.configuration(event,ref,full)
             jobs=result['packages']['include']
             self.assertEqual(len(jobs),count)

@@ -37,12 +37,12 @@ required.update({"rsvg-convert", "glycin-thumbnailer", "libx11-dev", "make"})
 required.update({"tlp", "tlp-openrc", "tlp-udev"})
 required.update({"py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils", "wlr-randr"})
 required.update({"autoconf", "automake", "dbus-dev", "glib-dev", "libmnl-dev", "libnftnl-dev", "libtool", "readline-dev", "linux-headers"})
-# aports/uflinux-rds: bindgen against libpam, aws-lc-sys' CMake builder, the wasm
-# browser client, and the out-of-process ffmpeg H.264 encoder used by the vaapi
-# subpackage. Only aports/uflinux/APKBUILD is scanned above, so the RDS-specific
-# names are listed here instead.
-required.update({"clang23-dev", "linux-pam-dev", "cmake", "perl", "rust-wasm", "wasm-bindgen",
-                 "zlib-dev", "zstd-dev", "openh264", "ffmpeg", "libva",
+# The profiling toolchain and the display stack the Settings, ConnMan and GPU Screen
+# Recorder recipes ask for. Only aports/uflinux/APKBUILD is scanned above, so the names
+# those recipes depend on are listed here instead; Remote Desktop's own build
+# requirements left with the package, and what remains is what the recipes still in
+# this repository actually install.
+required.update({"cmake", "zlib-dev", "zstd-dev", "ffmpeg", "libva",
                  "llvm23", "llvm23-dev", "llvm23-static", "llvm23-gtest", "clang23", "samurai",
                  "libxml2-dev", "coreutils", "font-dejavu"})
 
@@ -68,7 +68,8 @@ required -= local
 # ones were already dropped by the rule that built `required`; mission-center is
 # the one this list saves from a demand Alpine cannot satisfy.
 APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
-                 "uflinux-software", "uflinux-hardinfo2", "mission-center"}
+                 "uflinux-software", "uflinux-hardinfo2", "mission-center",
+                 "uflinux-rds", "uflinux-rds-vaapi"}
 required -= APPS_PACKAGES
 
 

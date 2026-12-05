@@ -330,8 +330,8 @@ class InputArchiveTests(unittest.TestCase):
             command=[sys.executable,str(builder.PROJECT/'scripts/release-inputs.py'),'--arch','x86_64','--version','0.1.0']
             subprocess.run(command,cwd=root,check=True,capture_output=True)
             entries=(root/'out/SHA256SUMS-x86_64-inputs').read_text().splitlines()
-            self.assertEqual(len(entries),28)
-            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),28)
+            self.assertEqual(len(entries),25)
+            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),25)
             (directory/'uflinux-settings/cargo-sources.tar.gz').unlink()
             rejected=subprocess.run(command,cwd=root,capture_output=True)
             self.assertNotEqual(rejected.returncode,0)

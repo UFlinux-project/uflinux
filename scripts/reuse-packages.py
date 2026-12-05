@@ -41,13 +41,13 @@ import sbom
 
 # Origins whose published packages can stand in for a compile: every origin,
 # including the ones that publish optimisation or profile inputs (musl,
-# ConnMan, gpu-screen-recorder, uflinux-settings, uflinux-rds), since a job
+# ConnMan, gpu-screen-recorder, uflinux-settings), since a job
 # that does not compile generates no profile to hand on. The distribution meta
 # package is listed too, but its version is the distribution version rather
 # than a lockfile entry, so it only matches on a release tag that reuses an
 # already published release.
 REUSABLE_ORIGINS = ("musl", "connman", "gpu-screen-recorder", "uflinux-regreet",
-                    "uflinux-settings", "uflinux-rds", "xdg-desktop-portal-gtk4",
+                    "uflinux-settings", "xdg-desktop-portal-gtk4",
                     "simp1e-cursors", "uflinux", "uflinux-nvidia")
 APK_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+~-]*\.apk")
 RELEASES_LIMIT = 1024 * 1024

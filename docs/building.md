@@ -77,11 +77,11 @@ After each compile the Cargo and compiler caches are made world-readable: abuild
 leaves them owned by uid 1000 with mode 640, and the host user that archives or
 restores a cache directory cannot read those files otherwise.
 
-GitHub compiles nine independent origins per architecture: `connman`,
-`gpu-screen-recorder`, `musl`, `simp1e-cursors`, `uflinux`, `uflinux-rds`,
+GitHub compiles eight independent origins per architecture: `connman`,
+`gpu-screen-recorder`, `musl`, `simp1e-cursors`, `uflinux`,
 `uflinux-regreet`, `uflinux-settings` and `xdg-desktop-portal-gtk4`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
-architecture alone. PR/main builds schedule ten compile jobs (x86_64 only).
+architecture alone. PR/main builds schedule nine compile jobs (x86_64 only).
 A release tag or a full-matrix manual run schedules one job per architecture and
 origin, with at most eight compile jobs running together.
 Each origin has its own VM, development signing key, timeout and cache. Heavy Rust
@@ -311,11 +311,13 @@ the matching architecture, add `--settings-pgo` to the package-stage command.
 The compile artifact includes `settings-pgo-profiles.tar.gz`. The native x86_64
 clean rebuild replays that archive with a fresh compiler target directory.
 
-The Remote Desktop origin is optimized the same way, with `--rds-pgo`: its five
-executables are trained by starting the broker, logging in through the web
-gateway and opening a headless session. Its profiles travel as
-`rds-pgo-profiles.tar.gz` and replay identically. The two optimized origins
-never share a shard, so a job replays at most one profile set.
+Remote Desktop Services is optimized the same way, but no longer here: the workspace
+has its own repository and the apps repository builds it, trained by starting the
+broker, logging in through the web gateway and driving the control client, because
+that repository already builds the `llvm23-bolt` package this kind of build needs and
+this one would otherwise have had to compile BOLT out of the LLVM sources on every
+native shard. The images still install `uflinux-rds` by default; the `apps` section of
+`config/sources.lock.json`, described above, is what pins the repository that does it.
 
 Settings, the desktop shell and the screencapture tool share `settings/Cargo.lock`. Their UIs link GTK4;
 the session service and privileged helper do not. `cargo auditable` records dependency data.

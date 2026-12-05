@@ -63,7 +63,8 @@ Dragon Q6A), the capture buffer is aligned to 128 by 32 before it reaches the en
 which is what that device requires and what removes the padding artefact seen at other
 alignments.
 
-Remote Desktop administers `uflinux-rds`, the IronRDP-based server that ships disabled. The
+Remote Desktop administers `uflinux-rds`, the IronRDP-based server the apps repository
+publishes and every image installs, disabled until this page turns it on. The
 page turns the service on and off, sets the native RDP port and the web-client port, restricts
 logins to a user or group list, and caps concurrent sessions; each connected user gets a private
 headless `labwc` session inside `cage`, so the machine behaves like a terminal server rather than
