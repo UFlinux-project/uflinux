@@ -94,9 +94,18 @@ cargo pgo info
 if [ "$replay" = 1 ]; then
     cp -R "$profiles/pgo-profiles" "$profiles/bolt-profiles" "$work/"
 else
-    cargo clean --release --target "$target" --target-dir "$work" \
-        -p settings-core -p uflinux-settings -p uflinux-desktop -p uflinux-installer \
-        -p uflinux-screencapture -p uflinux-settings-daemon -p uflinux-settings-system
+    # The clean keeps a reused build cache from handing cargo-pgo workspace
+    # artifacts built without instrumentation. cargo 1.100, Alpine 3.25's rust,
+    # will not clean a directory that does not carry the marker file that says it
+    # is a target directory, and it writes that marker only when it builds: $work
+    # exists by now because the wrapper above lives in it, so on a cold cache the
+    # clean was told to clean something that has never been built. There is
+    # nothing to reuse in that case, which is all the clean is for.
+    if [ -f "$work/CACHEDIR.TAG" ]; then
+        cargo clean --release --target "$target" --target-dir "$work" \
+            -p settings-core -p uflinux-settings -p uflinux-desktop -p uflinux-installer \
+            -p uflinux-screencapture -p uflinux-settings-daemon -p uflinux-settings-system
+    fi
     cargo pgo build -- "$@"
     mkdir -p "$work/pgo-profiles"
     # shellcheck disable=SC2086
