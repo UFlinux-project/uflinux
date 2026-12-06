@@ -18,8 +18,15 @@ vm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(vm)
 
 
-def boot(command, disk, iso, log):
-    args = command + ["-m", "4096", "-smp", "2", "-nographic", "-no-reboot"]
+def boot(command, disk, iso, log, arch):
+    # What the live session may use. The media holds the packages it is
+    # installing in its own memory rather than on the target, so what an
+    # installation costs is a function of the download set, not of the disk it
+    # writes: ppc64le's binaries are considerably larger than the 4 KiB page
+    # architectures', and its install stopped inside the icon theme with `No
+    # space left on device' on a target that still had 19 GiB free.
+    memory = "8192" if arch == "ppc64le" else "4096"
+    args = command + ["-m", memory, "-smp", "2", "-nographic", "-no-reboot"]
     if disk is not None:
         args += ["-drive", f"if=none,id=target,format=raw,file={disk}",
                  "-device", "virtio-blk-pci,drive=target,bootindex=2"]
@@ -94,7 +101,7 @@ def main():
                                   "/usr/share/qemu-efi-riscv64/*.fd"], "RISC-V UEFI firmware")
             command = ["qemu-system-riscv64", "-machine", "virt", "-bios", "default",
                        "-drive", f"if=pflash,unit=0,format=raw,readonly=on,file={firmware}"]
-            with boot(command, None, args.iso, log) as child:
+            with boot(command, None, args.iso, log, args.arch) as child:
                 child.expect_exact("UFLinux (Standard)")
             result["grub_menu"] = True
         else:
@@ -110,9 +117,9 @@ def main():
                 # pseries keeps a standard VGA device, and QEMU only ships the
                 # x86 BIOS image that its model asks for.
                 command = ["qemu-system-ppc64", "-machine", "pseries", "-vga", "none"]
-            with boot(command, disk, args.iso, log) as child:
+            with boot(command, disk, args.iso, log, args.arch) as child:
                 result["installed_root_used_mib"] = run_install(child, mode)
-            with boot(command, disk, None, log) as child:
+            with boot(command, disk, None, log, args.arch) as child:
                 vm.login(child, "alice", "uflinux-test-password")
                 musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
                 vm.guest(child, f"apk info -e musl={musl} musl-utils={musl}; "

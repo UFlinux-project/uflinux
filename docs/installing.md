@@ -15,6 +15,14 @@ Installation
 uses the signed media repository by default. Add
 `--online` to allow official Alpine mirrors for packages absent from the media.
 
+An installation needs memory as well as disk. The live session holds the packages
+it is installing in its own memory, on the target's behalf, and a desktop is well
+over a gigabyte of them; the target only receives the files at the end of each
+package. 4 GiB is enough to install x86_64, and the same set costs more where the
+binaries are larger: a PowerPC installation stopped inside the icon theme with `No
+space left on device' on a target that still had 19 GiB free, because the media had
+run out of memory rather than the disk of room. 8 GiB installs anywhere.
+
 The graphical installer opens automatically in the live desktop. You can also open
 **Install UFLinux** from the application menu. Choose a language, keyboard, source,
 disk, account and time zone, then review the proposed changes. Nothing is written
@@ -37,11 +45,9 @@ commands destroy data; the CLI installer intentionally does not run them.
 
 Required layout:
 
-- `/mnt`: a writable, empty XFS filesystem, normally at least 8 GiB for use. A
-  machine whose kernel uses 64 KiB pages (PowerPC) unpacks the same packages into
-  considerably more blocks, and 9 GiB was not enough for the 0.3.0 desktop there:
-  give such a machine 16 GiB or more. The VM smokes record how much an installed
-  root actually occupies, per architecture, in `installed_root_used_mib`.
+- `/mnt`: a writable, empty XFS filesystem, normally at least 8 GiB for use. The
+  VM smokes record how much an installed root actually occupies, per
+  architecture, in `installed_root_used_mib`.
 - UEFI: a FAT32 EFI system partition mounted at `/mnt/boot`; 1 GiB is a practical default.
 - BIOS: FAT32 at `/mnt/boot` and a separate 1 MiB BIOS boot partition on GPT. MBR disks need 1 MiB before the first partition.
 - PowerPC: a separate ext4 filesystem at `/mnt/boot` and a PReP partition.
