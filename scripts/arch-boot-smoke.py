@@ -19,12 +19,12 @@ spec.loader.exec_module(vm)
 
 
 def boot(command, disk, iso, log, arch):
-    # What the live session may use. The media holds the packages it is
-    # installing in its own memory rather than on the target, so what an
-    # installation costs is a function of the download set, not of the disk it
-    # writes: ppc64le's binaries are considerably larger than the 4 KiB page
-    # architectures', and its install stopped inside the icon theme with `No
-    # space left on device' on a target that still had 19 GiB free.
+    # What the live session may use. ppc64le asks for more than the others, whose
+    # medium carries a repository the installer reads where it stands: that one
+    # still goes to the network for every package, so its desktop is downloaded
+    # package by package while the desktop is also running, and its binaries are
+    # larger. The installer now keeps apk's staging on the target, so this is room
+    # to work in rather than the size of the download set.
     memory = "8192" if arch == "ppc64le" else "4096"
     args = command + ["-m", memory, "-smp", "2", "-nographic", "-no-reboot"]
     if disk is not None:
@@ -40,8 +40,18 @@ def boot(command, disk, iso, log, arch):
     return child
 
 
-def run_install(child, mode):
+def run_install(child, mode, result):
     vm.login(child, "live", "live")
+    # What the medium offers decides what an installation fetches, and where the
+    # packages therefore have to be unpacked: a machine that finds a repository on
+    # its own medium reads them where they stand, and one that does not asks the
+    # network for every package and holds the whole desktop set in the live
+    # session until the installer puts it somewhere. It goes in the log because the
+    # failure that says only `No space left on device' does not say where.
+    vm.guest(child, "ls /media; cat /etc/apk/repositories; df -h; "
+                    "for m in /media/*/apks/.boot_repository; do [ -e $m ] && echo ${m%/.boot_repository}; done "
+                    "> /tmp/media-repo")
+    result["media_repository"] = vm.guest(child, "wc -c < /tmp/media-repo").strip().splitlines()[-1].strip() != "0"
     if mode == "uefi":
         layout = ["size=1G,type=U", "type=L"]
         boot_part, root_part = 1, 2
@@ -66,9 +76,8 @@ def run_install(child, mode):
     # mounted and read back from a file rather than from the command's own echo,
     # which the 80-column console would wrap. The number belongs in the record:
     # the size of the installed desktop is what decides whether a machine has room
-    # for it, an architecture whose kernel uses 64 KiB pages unpacks the same
-    # packages into considerably more blocks, and a failure that says only `No
-    # space left on device' does not say by how much the target was too small.
+    # for it, and a failure that says only `No space left on device' does not say
+    # by how much the target was too small.
     vm.guest(child, "df -m /mnt | awk 'NR == 2 { print $3 }' > /tmp/used-mib")
     used = vm.guest(child, "cat /tmp/used-mib")
     vm.guest(child, "test -s /mnt/boot/grub/grub.cfg; sync; umount -R /mnt")
@@ -88,13 +97,21 @@ def main():
     record.unlink(missing_ok=True)
     digest = sha(args.iso)
     result = {"arch": args.arch, "mode": mode, "iso_sha256": digest}
+    # The target is a sparse file on the runner, so the room the guest counts is
+    # only half the picture: a write the runner's own volume cannot make arrives
+    # in the guest as `No space left on device', however much space the guest's
+    # filesystem reports. What the volume holds is what an installation can write.
+    result["runner_free_mib"] = shutil.disk_usage(out).free // 1024**2
+    print(f"{args.arch}: {result['runner_free_mib']} MiB free on the runner's volume, "
+          "which holds the ISO and the sparse target image")
     with tempfile.TemporaryDirectory(prefix="uflinux-arch-vm-") as temporary, (out / "console.log").open("w") as log:
         disk = Path(temporary) / "target.img"
         with disk.open("wb") as stream:
             # Sparse, so the runner writes only what the installation puts there.
-            # The root filesystem is everything left after the boot partitions, and
-            # an installed desktop takes more room on an architecture whose kernel
-            # uses 64 KiB pages: 9 GiB of root was not enough for ppc64le.
+            # The root filesystem is everything left after the boot partitions. The
+            # installed desktop is what decides how much room a machine needs, and
+            # an installation writes its whole download set to the target before it
+            # commits any of it, so 9 GiB of root was not enough for ppc64le.
             stream.truncate(20 * 1024**3)
         if args.arch == "riscv64":
             firmware = vm.locate(["/usr/share/qemu-efi-riscv64/RISCV_VIRT_CODE.fd",
@@ -118,7 +135,7 @@ def main():
                 # x86 BIOS image that its model asks for.
                 command = ["qemu-system-ppc64", "-machine", "pseries", "-vga", "none"]
             with boot(command, disk, args.iso, log, args.arch) as child:
-                result["installed_root_used_mib"] = run_install(child, mode)
+                result["installed_root_used_mib"] = run_install(child, mode, result)
             with boot(command, disk, None, log, args.arch) as child:
                 vm.login(child, "alice", "uflinux-test-password")
                 musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]

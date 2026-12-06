@@ -15,13 +15,13 @@ Installation
 uses the signed media repository by default. Add
 `--online` to allow official Alpine mirrors for packages absent from the media.
 
-An installation needs memory as well as disk. The live session holds the packages
-it is installing in its own memory, on the target's behalf, and a desktop is well
-over a gigabyte of them; the target only receives the files at the end of each
-package. 4 GiB is enough to install x86_64, and the same set costs more where the
-binaries are larger: a PowerPC installation stopped inside the icon theme with `No
-space left on device' on a target that still had 19 GiB free, because the media had
-run out of memory rather than the disk of room. 8 GiB installs anywhere.
+An installation needs room for the packages twice: once as the `.apk` copies that
+apk keeps in its cache, and once as the installed files. The installer pins that
+cache to the target and clears the copies when it finishes, so they cost disk and
+do not stay behind, and a machine installs with 4 GiB of RAM. Mediums that carry
+no repository of their own fetch every package from the network while the live
+desktop is running, which is slower and asks for more memory: the PowerPC media is
+one of those today, and its smoke runs with 8 GiB.
 
 The graphical installer opens automatically in the live desktop. You can also open
 **Install UFLinux** from the application menu. Choose a language, keyboard, source,

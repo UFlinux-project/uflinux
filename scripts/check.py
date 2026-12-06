@@ -328,6 +328,15 @@ assert 'boot_records = policy_file(target / "etc/uflinux/boot.conf")' in install
     "The installer must read the target's own boot policy before its packages land"
 assert "install_grub(target, plan, boot_records)" in installer, \
     "The boot loader must be generated from what was read, not from what arrived"
+# apk keeps a copy of every package it installs in its cache directory, so an
+# installation needs room for its whole download set as well as for the files
+# themselves, and where that room is depends on how the installer was reached: a
+# PowerPC machine ran out of space against a target with 19 GiB free. The cache
+# therefore belongs to the target while setup-disk runs, and the copies go with it.
+assert 'run("mount", "--bind", str(target_cache), str(live_cache))' in installer, \
+    "The installer must keep apk's package copies on the machine it installs"
+assert 'subprocess.run(["umount", str(live_cache)], check=False)' in installer, \
+    "The installer must put the live system's own cache back whatever setup-disk did"
 # The installer writes the record without the help of the Settings helper, so the
 # two explanations of it are two copies of one sentence; a change to either has to
 # change the other, or an installed machine explains itself differently forever.

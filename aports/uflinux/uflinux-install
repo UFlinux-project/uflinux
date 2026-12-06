@@ -484,12 +484,38 @@ def install(args, plan, password):
         env = dict(os.environ, ROOTFS="xfs", BOOTFS="vfat" if plan["mode"] in {"uefi", "bios"} else "ext4")
         if plan["mode"] == "uefi":
             env["USE_EFI"] = "1"
+        # apk keeps a copy of every package it installs in its cache directory, and
+        # an installation therefore needs room for the whole download set as well
+        # as for the files themselves. Which directory that is depends on how the
+        # installer was reached: a PowerPC installation died of `No space left on
+        # device' against a target that still held 19 GiB of free XFS, with the set
+        # spread over the live session's memory and the image's own backing store
+        # rather than over the filesystem that was being written. The cache is
+        # pinned to the target for the duration, so the copies cost disk - which an
+        # installation is already planning to fill - and are deleted afterwards,
+        # because a machine that has just been installed has no more use for them
+        # than any other installation's cache would have.
+        live_cache = Path("/var/cache/apk")
+        live_cache.mkdir(parents=True, exist_ok=True)
+        target_cache = target / "var/cache/apk"
+        target_cache.mkdir(parents=True, exist_ok=True)
         with temporary_repositories(source_repositories, install_repositories):
+            run("mount", "--bind", str(target_cache), str(live_cache))
             try:
                 run(*command, env=env)
             except subprocess.CalledProcessError:
                 describe_apk_log(target)
                 raise
+            finally:
+                # Nothing that follows reads packages, and leaving the target's
+                # directory mounted over the live one would hide it from whatever
+                # runs apk on this machine next.
+                subprocess.run(["umount", str(live_cache)], check=False)
+    # The cached copies are what the installation fetched on the target's behalf.
+    # An installed machine starts without them, the way it would after any other
+    # installation; the index files stay, because apk would only fetch them again.
+    for cached in target_cache.glob("*.apk"):
+        cached.unlink()
     # setup-disk generates its own mkinitfs.conf, so extend it after installation.
     initfs_conf = target / "etc/mkinitfs/mkinitfs.conf"
     kernels = sorted((target / "lib/modules").glob("*-" + flavor))
