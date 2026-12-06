@@ -185,6 +185,12 @@ def device_packages(device, arch):
     # The same desktop the live ISO installs, minus the live-only pieces.
     packages += ["musl-locales", "musl-locales-lang", "glib-lang", "gtk4.0-lang",
                  "labwc-lang", "vulkan-loader", "xfsprogs"]
+    # An XFS root is grown online, after the first boot, by uflinux-device, and
+    # Alpine ships xfs_growfs in xfsprogs-extra rather than in the xfsprogs that
+    # carries mkfs.xfs. Without it the service reports the growth as failed and
+    # the machine keeps the few gigabytes of the image it was written to.
+    if device.get("rootfs", "ext4") == "xfs":
+        packages.append("xfsprogs-extra")
     packages += browser_packages(arch)
     # The rootfs starts from Alpine's minirootfs, which already carries Alpine's
     # own musl, and `apk add` only ever installs what is missing: an unversioned

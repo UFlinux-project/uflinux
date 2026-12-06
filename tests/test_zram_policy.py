@@ -114,7 +114,8 @@ class ZramPolicyTests(unittest.TestCase):
         self.assertIsNone(result["swapfile"])
         self.assertEqual(result["zswap"]["enabled"], "N")
         self.assertEqual([line for line in result["log"] if line.startswith("swapon -p 10 ")], [])
-        self.assertEqual(result["log"], ["swapon -p 100 /dev/zram0"])
+        self.assertEqual(result["log"], ["mkswap -L uflinux-zram /dev/zram0",
+                                         "swapon -p 100 /dev/zram0"])
 
     def test_large_board_gets_zstd_zram_swapfile_and_zswap(self):
         result = self.run_service(memory_kib=16_777_216, processors=8, machine="x86_64")
@@ -127,7 +128,8 @@ class ZramPolicyTests(unittest.TestCase):
         self.assertIsNotNone(swapfile)
         self.assertEqual(result["zswap"], {"enabled": "1", "compressor": "zstd",
                                           "max_pool_percent": "20"})
-        self.assertEqual(result["log"], ["swapon -p 100 /dev/zram0",
+        self.assertEqual(result["log"], ["mkswap -L uflinux-zram /dev/zram0",
+                                         "swapon -p 100 /dev/zram0",
                                          "fallocate -l 8192M %s" % swapfile,
                                          "mkswap -L uflinux-swap %s" % swapfile,
                                          "swapon -p 10 %s" % swapfile])
@@ -162,6 +164,21 @@ class ZramPolicyTests(unittest.TestCase):
         result = self.run_service(memory_kib=16_777_216, processors=8, machine="x86_64",
                                   zram_control=False, expect_success=False)
         self.assertIn("failed 1 cannot create a zram device", result["log"])
+
+    def test_the_compressor_is_chosen_while_the_device_is_still_unsized(self):
+        # Sizing a zram device is what initialises it, and an initialised device
+        # answers a compressor write with EBUSY, so an attribute list in the
+        # wrong order ships every machine on the kernel's own default. An empty
+        # fake sysfs cannot show that: the write is accepted by a file. What the
+        # service has to honour is the kernel's rule that the algorithm is fixed
+        # by `disksize', that `mem_limit' only exists afterwards, and that the
+        # device carries a swap header before swapon will read it.
+        service = SERVICE.read_text()
+        position = service.index("set_zram_attribute comp_algorithm")
+        self.assertLess(position, service.index("set_zram_attribute disksize"))
+        self.assertLess(position, service.index("set_zram_attribute mem_limit"))
+        self.assertLess(service.index("mkswap -L uflinux-zram"),
+                        service.index("swapon -p 100"))
 
     def test_service_fits_alpines_boot_order(self):
         # Relevant edges from Alpine's own sysinit and boot services. 'clock' is

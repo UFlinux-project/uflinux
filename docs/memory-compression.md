@@ -55,6 +55,15 @@ board and a 64 GiB board both get something sensible:
 further writes fail instead of pushing the system deeper into pressure.
 `max_pool_percent` plays the same role for zswap.
 
+**The device itself.** The three attributes are written in the order the kernel
+will accept them: `comp_algorithm` first, because sizing the device is what
+initialises it and an initialised zram answers a compressor write with `EBUSY`,
+then `disksize`, then `mem_limit`, which only exists once the device is sized.
+The device is then marked with `mkswap -L uflinux-zram`: it is an empty block
+device until something writes a swap header, and `swapon` reads that header
+before it accepts the device. The label keeps it distinct from the swapfile's,
+so a `LABEL=` reference still names one thing.
+
 ## The swapfile
 
 A machine with more than 4 GiB gets a `/swapfile` because no UFLinux image

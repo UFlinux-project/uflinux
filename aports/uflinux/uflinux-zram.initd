@@ -197,9 +197,20 @@ start() {
 		return 1
 	fi
 	ZRAM_DEVICE="zram$ZRAM_SLOT"
-	set_zram_attribute disksize "$ZRAM_DISKSIZE"
+	# Sizing the device is what initialises it, and an initialised zram answers a
+	# compressor write with EBUSY, so the algorithm has to be the first attribute:
+	# the other order leaves zram on the kernel's own default and reports a
+	# rejection for a choice that was never possible. mem_limit is the opposite
+	# case, an attribute that only exists once the device is sized.
 	set_zram_attribute comp_algorithm "$ZRAM_COMP"
+	set_zram_attribute disksize "$ZRAM_DISKSIZE"
 	set_zram_attribute mem_limit "$ZRAM_MEM_LIMIT"
+	# A zram device is an empty block device until something writes a swap header
+	# to it, and swapon reads that header before it accepts the device.
+	if ! mkswap -L uflinux-zram "/dev/$ZRAM_DEVICE" >/dev/null 2>&1; then
+		eend 1 "cannot format /dev/$ZRAM_DEVICE as swap"
+		return 1
+	fi
 	if ! swapon -p 100 "/dev/$ZRAM_DEVICE"; then
 		eend 1 "cannot activate /dev/$ZRAM_DEVICE"
 		return 1

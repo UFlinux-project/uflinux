@@ -288,6 +288,9 @@ on an ordinary installed system; a device image writes that file with the board 
 For XFS/ext4 it runs `growpart` on the root partition once, then
 `xfs_growfs /` or `resize2fs`, and records `/var/lib/uflinux/device-resized`, so
 a later partition change is not undone and a reboot does not repeat the work.
+`growpart` comes from `cloud-utils-growpart`, which every device rootfs
+installs, and `xfs_growfs` from `xfsprogs-extra`, which the profiles add to an
+XFS root: the `xfsprogs` package that carries `mkfs.xfs` does not carry it.
 Failures are warnings, not boot failures.
 
 **F2FS roots are expanded offline in the initramfs.** `resize.f2fs` rewrites
