@@ -55,10 +55,19 @@ def run_install(child, mode):
     child.expect("Repeat password:")
     child.sendline("uflinux-test-password")
     child.expect(SHELL_PROMPT)
+    # What the installation actually occupies, measured while the target is still
+    # mounted and read back from a file rather than from the command's own echo,
+    # which the 80-column console would wrap. The number belongs in the record:
+    # the size of the installed desktop is what decides whether a machine has room
+    # for it, an architecture whose kernel uses 64 KiB pages unpacks the same
+    # packages into considerably more blocks, and a failure that says only `No
+    # space left on device' does not say by how much the target was too small.
+    vm.guest(child, "df -m /mnt | awk 'NR == 2 { print $3 }' > /tmp/used-mib")
+    used = vm.guest(child, "cat /tmp/used-mib")
     vm.guest(child, "test -s /mnt/boot/grub/grub.cfg; sync; umount -R /mnt")
     child.sendline("doas poweroff")
     child.expect(pexpect.EOF)
-
+    return int(used.strip().splitlines()[-1])
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
@@ -75,7 +84,11 @@ def main():
     with tempfile.TemporaryDirectory(prefix="uflinux-arch-vm-") as temporary, (out / "console.log").open("w") as log:
         disk = Path(temporary) / "target.img"
         with disk.open("wb") as stream:
-            stream.truncate(10 * 1024**3)
+            # Sparse, so the runner writes only what the installation puts there.
+            # The root filesystem is everything left after the boot partitions, and
+            # an installed desktop takes more room on an architecture whose kernel
+            # uses 64 KiB pages: 9 GiB of root was not enough for ppc64le.
+            stream.truncate(20 * 1024**3)
         if args.arch == "riscv64":
             firmware = vm.locate(["/usr/share/qemu-efi-riscv64/RISCV_VIRT_CODE.fd",
                                   "/usr/share/qemu-efi-riscv64/*.fd"], "RISC-V UEFI firmware")
@@ -98,7 +111,7 @@ def main():
                 # x86 BIOS image that its model asks for.
                 command = ["qemu-system-ppc64", "-machine", "pseries", "-vga", "none"]
             with boot(command, disk, args.iso, log) as child:
-                run_install(child, mode)
+                result["installed_root_used_mib"] = run_install(child, mode)
             with boot(command, disk, None, log) as child:
                 vm.login(child, "alice", "uflinux-test-password")
                 musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]

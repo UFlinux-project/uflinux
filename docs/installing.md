@@ -37,7 +37,11 @@ commands destroy data; the CLI installer intentionally does not run them.
 
 Required layout:
 
-- `/mnt`: a writable, empty XFS filesystem, normally at least 8 GiB for use.
+- `/mnt`: a writable, empty XFS filesystem, normally at least 8 GiB for use. A
+  machine whose kernel uses 64 KiB pages (PowerPC) unpacks the same packages into
+  considerably more blocks, and 9 GiB was not enough for the 0.3.0 desktop there:
+  give such a machine 16 GiB or more. The VM smokes record how much an installed
+  root actually occupies, per architecture, in `installed_root_used_mib`.
 - UEFI: a FAT32 EFI system partition mounted at `/mnt/boot`; 1 GiB is a practical default.
 - BIOS: FAT32 at `/mnt/boot` and a separate 1 MiB BIOS boot partition on GPT. MBR disks need 1 MiB before the first partition.
 - PowerPC: a separate ext4 filesystem at `/mnt/boot` and a PReP partition.

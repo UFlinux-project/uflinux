@@ -45,15 +45,23 @@ with tempfile.TemporaryDirectory(prefix="uflinux-device-vm-") as temporary:
     command = ["qemu-system-" + args.arch, *platform, "-m", "2048", "-smp", "2",
                "-nographic", "-no-reboot", "-snapshot",
                "-drive", f"if=virtio,format=raw,file={disk}"]
-    with args.log.open("w") as log, pexpect.spawn(
-        command[0], command[1:], encoding="utf-8", codec_errors="replace", timeout=300
-    ) as guest:
-        guest.logfile_read = log
-        guest.expect("login:")
-        guest.sendline("user")
-        guest.expect("Password:")
-        guest.sendline("user")
-        guest.expect(SHELL_PROMPT)
-        guest.sendline(f'test "$(uname -r)" = "{abi}" && test -b /dev/vda && '
-                       f'test "$(findmnt -no FSTYPE /)" = {filesystem} && printf "UFLINUX_%s\\n" BOOT_OK')
-        guest.expect("UFLINUX_BOOT_OK")
+    with args.log.open("w") as log:
+        # Not `with pexpect.spawn(...)`: the context manager's teardown sends
+        # SIGHUP and waits three seconds, and a qemu that is still emulating a
+        # board ignores that signal. The child then outlives the wait, the
+        # teardown raises, and the failure buries the result of a test that had
+        # already passed. Ask nothing of it and kill it.
+        guest = pexpect.spawn(command[0], command[1:], encoding="utf-8",
+                              codec_errors="replace", timeout=300)
+        try:
+            guest.logfile_read = log
+            guest.expect("login:")
+            guest.sendline("user")
+            guest.expect("Password:")
+            guest.sendline("user")
+            guest.expect(SHELL_PROMPT)
+            guest.sendline(f'test "$(uname -r)" = "{abi}" && test -b /dev/vda && '
+                           f'test "$(findmnt -no FSTYPE /)" = {filesystem} && printf "UFLINUX_%s\\n" BOOT_OK')
+            guest.expect("UFLINUX_BOOT_OK")
+        finally:
+            guest.close(force=True)

@@ -257,6 +257,7 @@ def main():
     began = time.monotonic()
     child = None
     settings_metrics = None
+    installed_root_mib = None
     network_clock = None
     power_report = None
     performance_report = None
@@ -270,7 +271,13 @@ def main():
             iso_digest=sha(snapshot);iso_bytes=snapshot.stat().st_size
             args.iso=str(snapshot)
             with (state / "target.raw").open("wb") as disk:
-                disk.truncate(8 * 1024**3)
+                # Sparse, so this costs the runner only what the installation
+                # writes. The root partition below is sized from the minimum
+                # docs/installing.md tells a user to give an installed machine:
+                # a desktop that does not fit in less than that is a real install
+                # failure rather than a fixture detail, and on the architectures
+                # with the largest binaries it is a close one.
+                disk.truncate(12 * 1024**3)
             child = start(args, state, log)
             login(child, "live", "live")
             boot_seconds = time.monotonic() - began
@@ -299,10 +306,11 @@ def main():
                                  "clock": json.loads(re.search(r"UFLINUX_CLOCK_VM:(\{[^\r\n]*\})", clock).group(1))}
                 (out / "network-clock.json").write_text(json.dumps(network_clock, indent=2) + "\n")
             if args.mode == "uefi":
-                layout = ["size=512M,type=U", "size=1G,type=L", "size=4G,type=L", "size=64M,type=L"]
+                layout = ["size=512M,type=U", "size=1G,type=L", "size=8G,type=L", "size=64M,type=L"]
                 root_part, boot_part, keep_part = 3, 2, 4
             else:
-                layout = ["size=1M,type=21686148-6449-6e6f-744e-656564454649", "size=1G,type=L", "size=4G,type=L", "size=64M,type=L"]
+                layout = ["size=1M,type=21686148-6449-6e6f-744e-656564454649", "size=1G,type=L",
+                          "size=8G,type=L", "size=64M,type=L"]
                 root_part, boot_part, keep_part = 3, 2, 4
             guest(child, "test -b /dev/vda; printf '%s\\n' " + " ".join(shlex.quote(x) for x in ["label: gpt", *layout]) + " | sfdisk /dev/vda")
             if args.mode == "uefi":
@@ -324,15 +332,25 @@ def main():
             if child.match.group(1) != "0":
                 raise RuntimeError(f"Installer exited with status {child.match.group(1)}\n{child.before[-8000:]}")
             guest(child, "test $(findmnt -n -o FSTYPE /mnt) = xfs; ! grep -q '^live:' /mnt/etc/passwd; ! grep -q initial_session /mnt/etc/greetd/config.toml; sha256sum -c /tmp/preserved.sha256; sfdisk --dump /dev/vda > /tmp/table.after; cmp /tmp/table.before /tmp/table.after")
+            # The measurement arch-boot-smoke.py records on the other
+            # architectures, so the two can be compared against the size the
+            # installer documents. Read back from a file: the console is 80
+            # columns wide and wraps a long line wherever it happens to fall.
+            guest(child, "df -m /mnt | awk 'NR == 2 { print $3 }' > /tmp/used-mib")
+            installed_root_mib = int(guest(child, "cat /tmp/used-mib").strip().splitlines()[-1])
             if args.mode == "uefi":
                 guest(child, "test -s /mnt/boot/EFI/BOOT/BOOT*.EFI; test -s /mnt/boot/grub/grub.cfg; ls -lh /mnt/boot/initramfs-uflinux-x86_64; efibootmgr -v")
             guest(child, "grep -q uflinux-debug /mnt/boot/grub/grub.cfg; grep -q rc_runlevel=tty /mnt/boot/grub/grub.cfg; test -s /mnt/boot/grub/themes/uflinux/splash.png")
             # A machine that has just been installed boots straight through the
             # boot loader, and the memory tester belongs to the media it came
-            # from rather than to the disk it was written to.
+            # from rather than to the disk it was written to: the installer never
+            # copies the payload over, and it drops one an earlier release left
+            # behind. The generator still writes the entry, behind a GRUB-side
+            # `if [ -f ]` on the payload, so what is checked here is that no entry
+            # is offered unconditionally rather than that the word is absent.
             guest(child, "grep -q '^set uflinux_menu=0$' /mnt/boot/grub/grub.cfg; "
                          "grep -q '^boot_menu=hidden$' /mnt/etc/uflinux/boot.conf; "
-                         "! grep -qi memtest /mnt/boot/grub/grub.cfg; "
+                         "! grep -q '^menuentry.*[Mm]emtest' /mnt/boot/grub/grub.cfg; "
                          "test ! -e /mnt/boot/grub/memtest86plus")
             # Install only the measurement harness interpreter from the signed
             # media. Opening the complete online index can pull kernel firmware
@@ -462,6 +480,7 @@ def main():
                 raise RuntimeError("The ISO changed while the VM was being tested")
         (out / "verified.json").write_text(json.dumps({"arch": args.arch, "mode": args.mode,
             "boot_seconds": round(boot_seconds, 2), "iso_bytes": iso_bytes,
+            "installed_root_used_mib": installed_root_mib,
             "iso_sha256": iso_digest,
             "live_memory_mib": memory_mib(),
             "installed_memory_mib": memory_mib(installed=True),
