@@ -22,7 +22,18 @@ sys.excepthook=diagnostics
 assert os.geteuid() == 0
 user = pwd.getpwnam("alice")
 DESKTOP_LOG = Path(f"/run/user/{user.pw_uid}/uflinux-desktop.log")
-assert len(Path("/proc/swaps").read_text().splitlines()) == 1, "Swap must be disabled"
+# Compressed swap is what an installed machine has: the service is in the boot
+# runlevel precisely for this machine. The reference case was never 'no swap' -
+# it is zram on its own, at the priority that makes it the device pages reach
+# before anything else, and no swapfile, because 512 MiB is under the split above
+# which a real device is worth a second compression layer in front of. Checking
+# this here is what noticed that sizing before choosing the compressor left zram
+# unformatted and therefore absent on every installed machine.
+swaps = [line.split() for line in Path("/proc/swaps").read_text().splitlines()[1:]]
+assert [s[0] for s in swaps] == ["/dev/zram0"], f"zram must be the only swap device: {swaps}"
+assert swaps[0][1] == 'partition' and int(swaps[0][4]) == 100, f"zram must be the preferred swap: {swaps}"
+assert int(swaps[0][2]) >= 200 * 1024, f"zram must be half of 512 MiB: {swaps}"
+assert not Path("/swapfile").exists(), "512 MiB of RAM is under the split, so no swapfile"
 memory = int(next(l.split()[1] for l in Path("/proc/meminfo").read_text().splitlines() if l.startswith("MemTotal:")))
 assert memory <= 512 * 1024, "Run the reference test with 512 MiB RAM"
 

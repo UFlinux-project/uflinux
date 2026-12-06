@@ -5,8 +5,9 @@ UFLinux compresses swapped-out memory with the kernel's own mechanisms: **zram**
 cache in front of a real swap device). Both come from the `uflinux-zram`
 OpenRC service, which ships in the `uflinux` package and is enabled in the
 `boot` runlevel of installed systems and device images. The live session
-installs the package but does not enable it, so a live system keeps the
-512 MiB/no-swap reference case.
+installs the package but does not enable it, so a live system has no swap at
+all; the installed 512 MiB reference VM is where the service is checked, and what
+it must find there is zram on its own, at priority 100, with no swapfile.
 
 Everything below this line is about compressed *swap*. Compression that reduces
 the always-resident footprint — zstd kernel modules, the zstd x86 kernel image,
