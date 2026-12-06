@@ -109,12 +109,29 @@ grep -q zwlr_foreign_toplevel_manager_v1 "$results/wayland.txt"
 # xdg-desktop-portal-wlr initializes its screencast source when it is first
 # activated; with no audio server yet it gives up and never re-publishes
 # org.freedesktop.portal.ScreenCast, so the portal checks below would fail.
-/usr/libexec/pipewire-launcher > "$results/audio.log" 2>&1 &
+# Alpine 3.25 removed the pipewire-launcher shim that stood here, so this starts
+# what the session's own autostart starts: the server, then the policy, then the
+# PulseAudio endpoint.
+{
+	/usr/bin/pipewire &
+	for _attempt in $(seq 1 30); do
+		[ ! -S "$XDG_RUNTIME_DIR/pipewire-0" ] || break
+		sleep 0.5
+	done
+	/usr/bin/wireplumber &
+	/usr/bin/pipewire-pulse &
+} >"$results/audio.log" 2>&1
 for _attempt in $(seq 1 30); do
 	pactl info > "$results/pulse.txt" 2>/dev/null && break
 	sleep 1
 done
-pactl info | grep -q 'PipeWire'
+if ! pactl info | grep -q 'PipeWire'; then
+	# The launcher's own output is the only account of why the server did not
+	# come up, and it goes to a file the run would otherwise throw away.
+	cat "$results/audio.log" >&2
+	ls -l "$XDG_RUNTIME_DIR" >&2
+	exit 1
+fi
 python3 /project/tests/artwork-smoke.py > "$results/artwork.txt"
 # Record Wayland setup and guest syscalls. The trace distinguishes a stalled
 # compositor handshake from a D-Bus connection failure and identifies the
