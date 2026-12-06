@@ -348,10 +348,14 @@ def main():
             # behind. The generator still writes the entry, behind a GRUB-side
             # `if [ -f ]` on the payload, so what is checked here is that no entry
             # is offered unconditionally rather than that the word is absent.
-            guest(child, "grep -q '^set uflinux_menu=0$' /mnt/boot/grub/grub.cfg; "
-                         "grep -q '^boot_menu=hidden$' /mnt/etc/uflinux/boot.conf; "
-                         "! grep -q '^menuentry.*[Mm]emtest' /mnt/boot/grub/grub.cfg; "
-                         "test ! -e /mnt/boot/grub/memtest86plus")
+            # One check per call, because four ways to fail in one command is one
+            # message about four different things, and what the machine will
+            # actually do at its next boot is worth having in the log either way.
+            guest(child, "cat /mnt/etc/uflinux/boot.conf; ls -l /mnt/boot/grub")
+            guest(child, "grep -q '^set uflinux_menu=0$' /mnt/boot/grub/grub.cfg")
+            guest(child, "grep -q '^boot_menu=hidden$' /mnt/etc/uflinux/boot.conf")
+            guest(child, "! grep -q '^menuentry.*[Mm]emtest' /mnt/boot/grub/grub.cfg")
+            guest(child, "test ! -e /mnt/boot/grub/memtest86plus")
             # Install only the measurement harness interpreter from the signed
             # media. Opening the complete online index can pull kernel firmware
             # recommendations unrelated to this controlled memory test.

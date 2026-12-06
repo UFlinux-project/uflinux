@@ -235,40 +235,57 @@ class InstallerTests(unittest.TestCase):
 
 
 class TargetBootPolicyTests(unittest.TestCase):
-    """The policy an installed machine is left with, which the generator reads."""
+    """The policy an installed machine is left with, which the generator reads.
+
+    The installer reads the target's own record before its packages land, so
+    these tests hand the functions what that read returned rather than a
+    directory: by the time the boot loader is written the target has a policy
+    file whether or not anybody ever chose anything, because the settings
+    package ships one.
+    """
+
+    SHIPPED = Path(__file__).resolve().parents[1] / "settings/data/uflinux-boot.conf"
+
+    def recorded(self, target, text):
+        installer.write(target, "etc/uflinux/boot.conf", text)
+        return installer.policy_file(target / "etc/uflinux/boot.conf")
 
     def test_a_recorded_choice_survives_a_reinstall(self):
-        # The machine's own file wins over the media's, so a machine told to show
-        # its entries keeps doing so, and one that enabled the workarounds does
-        # not silently lose them.
+        # What the machine itself recorded wins, so a machine told to show its
+        # entries keeps doing so across a reinstall, and one that enabled the
+        # workarounds does not silently lose them.
         with tempfile.TemporaryDirectory() as tmp:
-            target = Path(tmp)
-            installer.write(target, "etc/uflinux/boot.conf",
-                            "# comment\nmitigations=auto\nboot_menu=menu\n")
-            self.assertEqual(installer.boot_mitigations(target), "auto")
-            self.assertEqual(installer.boot_menu(target), "menu")
+            records = self.recorded(Path(tmp), "# comment\nmitigations=auto\nboot_menu=menu\n")
+            self.assertEqual(installer.boot_mitigations(records), "auto")
+            self.assertEqual(installer.boot_menu(records), "menu")
 
     def test_a_fresh_machine_hides_the_menu(self):
-        # The media always shows its menu, so the installed default cannot be
-        # inherited from the running system the way the mitigations can.
+        # Nothing recorded is the installed default rather than the running
+        # system's value, because the media always shows its menu - and the file
+        # the media installs says so, which is exactly the trap: reading the
+        # target after the packages land takes that for a choice.
+        self.assertEqual(installer.policy_file(self.SHIPPED).get("boot_menu"), "menu")
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)
-            self.assertEqual(installer.boot_menu(target), "hidden")
+            self.assertEqual(installer.boot_menu(installer.policy_file(
+                target / "etc/uflinux/boot.conf")), "hidden")
+            self.assertEqual(installer.boot_menu(installer.policy_file(self.SHIPPED)), "menu")
 
     def test_the_written_policy_carries_one_record_of_each_choice(self):
         with tempfile.TemporaryDirectory() as tmp:
             target = Path(tmp)
-            installer.write(target, "etc/uflinux/boot.conf", "boot_menu=menu\n")
-            policy = installer.boot_policy(target)
-            records = {key: value for key, _, value in
+            records = self.recorded(target, "boot_menu=menu\n")
+            policy = installer.boot_policy(records)
+            written = {key: value for key, _, value in
                        (line.partition("=") for line in policy.splitlines()) if key.strip()}
-            self.assertEqual(records["boot_menu"], "menu")
-            self.assertIn(records["mitigations"], ("off", "auto"))
+            self.assertEqual(written["boot_menu"], "menu")
+            self.assertIn(written["mitigations"], ("off", "auto"))
             # The installer's own reader has to agree with the generator's on what
             # it wrote, or a reinstall would change the machine's behaviour.
             installer.write(target, "etc/uflinux/boot.conf", policy)
-            self.assertEqual(installer.boot_menu(target), "menu")
-            self.assertEqual(installer.boot_mitigations(target), records["mitigations"])
+            landed = installer.policy_file(target / "etc/uflinux/boot.conf")
+            self.assertEqual(installer.boot_menu(landed), "menu")
+            self.assertEqual(installer.boot_mitigations(landed), written["mitigations"])
             self.assertTrue(policy.startswith("#"), "the file has to explain itself")
 
 

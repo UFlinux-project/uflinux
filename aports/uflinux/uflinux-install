@@ -352,30 +352,31 @@ def policy_file(path):
     return records
 
 
-def boot_mitigations(target):
+def boot_mitigations(records):
     """The mitigations token for the generated entries.
 
     The installed system's own policy wins, so reinstalling keeps the choice
-    made in Settings. A target without a policy file inherits the choice of
+    made in Settings. A target that never recorded one inherits the choice of
     the running system, which is the live session during an installation.
     """
-    for path in (target / "etc/uflinux/boot.conf", Path("/etc/uflinux/boot.conf")):
-        records = policy_file(path)
-        if "mitigations" in records:
-            return "auto" if records["mitigations"] == "auto" else "off"
-    return "off"
+    value = records.get("mitigations") or policy_file(Path("/etc/uflinux/boot.conf")).get("mitigations")
+    return "auto" if value == "auto" else "off"
 
 
-def boot_menu(target):
+def boot_menu(records):
     """The menu choice for a machine that has just been installed.
 
-    Only the target's own record counts, because the media always shows its
-    menu: the fallback is therefore the installed default rather than the live
-    system's value, and a machine that was told to show the entries keeps doing
-    so across a reinstall.
+    Only what the target recorded for itself counts. The settings package ships
+    /etc/uflinux/boot.conf carrying the media's own choice, because the media is
+    the machine worth choosing an entry on, and a policy file that arrived with
+    a package is not a choice anybody made - reading the target after the
+    packages landed therefore told every installed machine to show the menu,
+    which is the one thing that makes the picture between the firmware and the
+    startup animation change at all. A machine that was told to show the entries
+    keeps doing so across a reinstall, because what is read is the target as it
+    was before anything was written to it.
     """
-    recorded = policy_file(target / "etc/uflinux/boot.conf").get("boot_menu")
-    return "menu" if recorded == "menu" else "hidden"
+    return "menu" if records.get("boot_menu") == "menu" else "hidden"
 
 
 # The same record the Settings helper renders, so an installed machine and one
@@ -388,13 +389,13 @@ POLICY_HEADER = (
 )
 
 
-def boot_policy(target):
+def boot_policy(records):
     """The whole policy file, with both tokens recorded explicitly."""
-    return (POLICY_HEADER + f"mitigations={boot_mitigations(target)}\n"
-            + f"boot_menu={boot_menu(target)}\n")
+    return (POLICY_HEADER + f"mitigations={boot_mitigations(records)}\n"
+            + f"boot_menu={boot_menu(records)}\n")
 
 
-def install_grub(target, plan):
+def install_grub(target, plan, records):
     arch, mode = plan["arch"], plan["mode"]
     boot = target / "boot"
     grub = boot / "grub"
@@ -412,10 +413,10 @@ def install_grub(target, plan):
     config = output("chroot", str(target), "/usr/libexec/uflinux-boot-menu",
                     f"/vmlinuz-{flavor}{extension}", " ".join(initrds), "",
                     f"root=UUID={plan['root']['uuid']} rootfstype=xfs rw console=tty0 console={serial},115200", "/grub",
-                    env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(target),
-                             UFLINUX_BOOT_MENU=boot_menu(target)))
+                    env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(records),
+                             UFLINUX_BOOT_MENU=boot_menu(records)))
     write(boot, "grub/grub.cfg", config + "\n")
-    write(target, "etc/uflinux/boot.conf", boot_policy(target))
+    write(target, "etc/uflinux/boot.conf", boot_policy(records))
     write(target, "etc/update-grub.conf", "disable_trigger=1\n")
     if mode == "bios":
         run("grub-install", "--target=i386-pc", "--boot-directory=" + str(boot), plan["boot_disk"])
@@ -462,6 +463,11 @@ def install(args, plan, password):
         install_repositories = "\n".join(repositories) + "\n"
     else:
         install_repositories = full_repositories
+    # What the machine being installed already decided about its own boot, read
+    # here rather than when the boot loader is written: the packages about to
+    # land bring their /etc/uflinux/boot.conf, and from then on there is no
+    # telling a choice somebody made in Settings from the media's own.
+    boot_records = policy_file(target / "etc/uflinux/boot.conf")
     # setup-disk receives a clean overlay, never a backup of live /etc or shadow.
     with tempfile.TemporaryDirectory(prefix="uflinux-install-") as temporary:
         temporary = Path(temporary)
@@ -495,7 +501,7 @@ def install(args, plan, password):
     run("chroot", str(target), "mkinitfs", "-o", f"/boot/initramfs-{flavor}", kernels[-1].name)
     if plan["mode"] == "uefi" and args.arch == "aarch64":
         install_arm64_efi_hook(target, flavor)
-    install_grub(target, plan)
+    install_grub(target, plan, boot_records)
     write(target, "etc/apk/repositories", full_repositories)
     user_command = ["chroot", str(target), "adduser", "-D", "-s", "/bin/ash", "-G", "users"]
     if getattr(args, "display_name", None):

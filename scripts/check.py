@@ -317,10 +317,17 @@ assert records.get("mitigations") == "off", \
 assert records.get("boot_menu") == "menu", \
     "The media the policy ships on is the machine worth choosing an entry on"
 installer = (ROOT / "aports/uflinux/uflinux-install").read_text()
-assert "UFLINUX_BOOT_MENU=boot_menu(target)" in installer, \
+assert "UFLINUX_BOOT_MENU=boot_menu(records)" in installer, \
     "The installer must decide the menu of the machine it installs"
-assert 'write(target, "etc/uflinux/boot.conf", boot_policy(target))' in installer, \
+assert 'write(target, "etc/uflinux/boot.conf", boot_policy(records))' in installer, \
     "The installer must record the whole policy of the machine it installs"
+# The media's own package ships the policy file with the media's own choice in
+# it, so the installer may only read the target's record before the packages
+# land; reading it afterwards makes every installed machine show the menu.
+assert 'boot_records = policy_file(target / "etc/uflinux/boot.conf")' in installer, \
+    "The installer must read the target's own boot policy before its packages land"
+assert "install_grub(target, plan, boot_records)" in installer, \
+    "The boot loader must be generated from what was read, not from what arrived"
 # The installer writes the record without the help of the Settings helper, so the
 # two explanations of it are two copies of one sentence; a change to either has to
 # change the other, or an installed machine explains itself differently forever.
