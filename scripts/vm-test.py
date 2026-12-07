@@ -149,6 +149,18 @@ def start(args, state, log, installed=False, usb=False):
     return child
 
 
+def console_tail(log, limit=2000):
+    """The console as the machine last wrote it, without the escapes and menu
+    padding that make a boot log unreadable. A stage waiting for a screen that
+    never appeared reports only a timeout, and the console is the one thing that
+    says why."""
+    log.flush()
+    text = Path(log.name).read_text(errors="replace")
+    text = re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]|\x1b[()][A-Za-z0-9]|\x1b[=>]", "", text)
+    text = re.sub(r"[^\S\n]+", " ", text)
+    return "\n".join(line.strip() for line in text.strip().splitlines())[-limit:]
+
+
 def grub_mode_smoke(args, state, log, installed, key, expected):
     child = start(args, state, log, installed=installed, usb=not installed)
     try:
@@ -168,7 +180,20 @@ def grub_mode_smoke(args, state, log, installed, key, expected):
         child.close(force=True)
 
 
-def serial_installer_session(child, serial, *, shut_down=True):
+def serial_installer_session(child, serial, log, *, shut_down=True):
+    """Drive the installer on a machine whose only console is a serial line.
+
+    Every wait in it is for the installer's own screen, so a timeout means the
+    console stayed blank, and the log is the only evidence of what the machine
+    sent. It goes into the job report instead of only the artifact directory."""
+    try:
+        _serial_installer_session(child, serial, shut_down=shut_down)
+    except (pexpect.TIMEOUT, pexpect.EOF):
+        raise RuntimeError("The serial installer went silent. Console said:\n"
+                           + console_tail(log)) from None
+
+
+def _serial_installer_session(child, serial, *, shut_down):
     child.expect_exact("UFLinux (Standard)")
     child.send("t")
     if child.expect([r"Language", r"login: "]) != 0:
@@ -193,7 +218,7 @@ def serial_installer_session(child, serial, *, shut_down=True):
 
 def live_installer_console_smoke(args, state, log):
     with start(args, state, log, usb=True) as child:
-        serial_installer_session(child, "ttyS0", shut_down=False)
+        serial_installer_session(child, "ttyS0", log, shut_down=False)
         guest(child, "grep -qw uflinux.installer=both /proc/cmdline; if rc-service greetd status; then exit 1; fi; "
                      "for i in $(seq 1 30); do "
                      "pid=$(pgrep -u live -f '^/usr/bin/uflinux-installer-tui --boot-console$') || { sleep 1; continue; }; "
@@ -378,7 +403,6 @@ def main():
                          "rc-status; cat /var/log/messages; "
                          "find /var/log -type f \\( -name '*greet*' -o -path '*/regreet/*' \\) "
                          "-exec tail -80 {} ';'; dmesg | tail -100; exit 1; fi")
-            splash_report = splash_smoke(child, state, out)
             if args.network_tests:
                 guest(child, "touch /run/uflinux-test-vm; apk add hostapd dnsmasq iw py3-gobject3")
                 transfer(child, ROOT / "tests/settings-network-vm.py", "/run/uflinux-settings-network.py")
@@ -388,6 +412,13 @@ def main():
                 network_clock = {"network": json.loads(re.search(r"UFLINUX_NETWORK_VM:(\{[^\r\n]*\})", radio).group(1)),
                                  "clock": json.loads(re.search(r"UFLINUX_CLOCK_VM:(\{[^\r\n]*\})", clock).group(1))}
                 (out / "network-clock.json").write_text(json.dumps(network_clock, indent=2) + "\n")
+            # The boot splash test takes the console away from whatever session is
+            # logged in on tty1, and on live media that session *is* the desktop:
+            # greetd runs it as its initial session, and an initial session runs
+            # once, so restarting the service afterwards brings the greeter back
+            # rather than the desktop. Every check that needs a live Settings
+            # session therefore belongs before this one.
+            splash_report = splash_smoke(child, state, out)
             if args.mode == "uefi":
                 layout = ["size=512M,type=U", "size=1G,type=L", "size=8G,type=L", "size=64M,type=L"]
                 root_part, boot_part, keep_part = 3, 2, 4

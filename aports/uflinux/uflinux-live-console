@@ -5,10 +5,15 @@ set -eu
 
 if [ "${1-}" = -- ]; then
 	[ -f /run/uflinux-live ] || exit 1
-	size=$(stty size) || size='0 0'
-	case "$size" in
-		0\ *|*\ 0) stty rows 24 cols 80 || : ;;
-	esac
+	# A serial line carries no window size of its own, and a terminal interface
+	# on a console that reports no rows draws nothing at all. Give such a console
+	# a geometry; a kernel console or a terminal emulator already has one.
+	size=$(stty size 2>/dev/null) || size=
+	rows=${size%% *}
+	cols=${size##* }
+	if [ "${rows:-0}" -lt 2 ] 2>/dev/null || [ "${cols:-0}" -lt 20 ] 2>/dev/null; then
+		stty rows 24 cols 80 2>/dev/null || :
+	fi
 	exec su -s /bin/sh live -c 'exec /usr/bin/uflinux-installer-tui --boot-console'
 fi
 
