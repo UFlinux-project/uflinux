@@ -42,15 +42,18 @@ def boot(command, disk, iso, log, arch):
 
 def run_install(child, mode, result):
     vm.login(child, "live", "live")
-    # What the medium offers decides what an installation fetches, and where the
-    # packages therefore have to be unpacked: a machine that finds a repository on
-    # its own medium reads them where they stand, and one that does not asks the
-    # network for every package and holds the whole desktop set in the live
-    # session until the installer puts it somewhere. It goes in the log because the
-    # failure that says only `No space left on device' does not say where.
+    # What the medium offers decides what an installation has to fetch, and the
+    # answer is different per architecture: a machine whose medium carries a
+    # repository of its own reads packages where they stand, and one that does not
+    # downloads the whole desktop while its own desktop is also running. Both the
+    # repositories and every filesystem's room go in the log, because the failure
+    # that says only `No space left on device' does not say which one ran out - and
+    # the loop is written so that a missing marker is a report rather than a failed
+    # command, since `sh -e' would otherwise make the absence the reason this one
+    # stopped.
     vm.guest(child, "ls /media; cat /etc/apk/repositories; df -h; "
-                    "for m in /media/*/apks/.boot_repository; do [ -e $m ] && echo ${m%/.boot_repository}; done "
-                    "> /tmp/media-repo")
+                    "for m in /media/*/apks/.boot_repository; do [ ! -e $m ] || "
+                    "echo ${m%/.boot_repository}; done > /tmp/media-repo")
     result["media_repository"] = vm.guest(child, "wc -c < /tmp/media-repo").strip().splitlines()[-1].strip() != "0"
     if mode == "uefi":
         layout = ["size=1G,type=U", "type=L"]
