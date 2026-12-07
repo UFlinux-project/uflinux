@@ -37,7 +37,8 @@ def environment():
     for path in Path("/proc").glob("[0-9]*/exe"):
         try:
             if (
-                path.resolve().name == "uflinux-settingsd"
+                path.resolve().name == "uflinux-desktop"
+                and b"--daemon" in (path.parent / "cmdline").read_bytes().split(b"\0")
                 and path.parent.stat().st_uid == user.pw_uid
             ):
                 return dict(

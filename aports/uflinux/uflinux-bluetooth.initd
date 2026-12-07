@@ -1,0 +1,20 @@
+#!/sbin/openrc-run
+description="Enable Bluetooth when a controller is present"
+
+depend() {
+	need dbus
+	after udev-settle
+}
+
+start() {
+	for adapter in /sys/class/bluetooth/hci*; do
+		case "${adapter##*/}" in
+			hci[0-9]*:*) continue ;;
+			hci[0-9]*) [ -d "$adapter" ] || continue ;;
+			*) continue ;;
+		esac
+		rc-service --ifnotstarted bluetooth start
+		return $?
+	done
+	return 0
+}

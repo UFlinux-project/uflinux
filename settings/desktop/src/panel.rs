@@ -1,5 +1,5 @@
 //! Experimental panel surface; the installed session remains on Ironbar.
-use crate::{app::App, catalog, notifications, textures, tray::Tray};
+use crate::{app::App, catalog, textures, tray::Tray};
 use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use std::{
@@ -1613,10 +1613,11 @@ impl Panel {
             },
         );
         let button = gtk::MenuButton::new();
-        button.set_child(Some(&clock_label));
+        let clock_contents = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+        clock_contents.append(&clock_label);
+        app.notifications.add_indicator(&clock_contents);
+        button.set_child(Some(&clock_contents));
         button.set_tooltip_text(Some("Date and time"));
-        // GNOME-style clock popover: date header, month-navigable calendar and
-        // a notification centre fed by Mako only while the popover is open.
         let clock = gtk::Popover::builder()
             .has_arrow(false)
             .position(gtk::PositionType::Top)
@@ -1646,187 +1647,28 @@ impl Panel {
         clock_time.add_css_class("uflinux-clock-time");
         clock_header.append(&clock_time);
         clock_card.append(&clock_header);
-        let nav_row = gtk::Box::new(gtk::Orientation::Horizontal, 4);
-        let previous = gtk::Button::from_icon_name("pan-start-symbolic");
-        previous.set_tooltip_text(Some("Previous month"));
-        previous.add_css_class("flat");
-        // The Calendar heading is hidden in favour of the popover header.
-        let calendar = gtk::Calendar::builder()
-            .show_heading(false)
-            .show_day_names(true)
-            .build();
+        let calendar = gtk::Calendar::builder().show_day_names(true).build();
         if let Some(today) = today.as_ref() {
             show_day(&calendar, today);
         }
-        calendar.set_hexpand(true);
-        let next = gtk::Button::from_icon_name("pan-end-symbolic");
-        next.set_tooltip_text(Some("Next month"));
-        next.add_css_class("flat");
         let today_button = gtk::Button::with_label("Today");
         today_button.add_css_class("flat");
-        nav_row.append(&previous);
-        nav_row.append(&calendar);
-        nav_row.append(&next);
-        nav_row.append(&today_button);
-        clock_card.append(&nav_row);
-        // Displayed month as (year, month from zero); the Calendar date
-        // getter returns the selected day, so the buttons track it here.
-        let month_state = std::rc::Rc::new(std::cell::Cell::new((
-            today.as_ref().map_or(2025, |date| date.year()),
-            today.as_ref().map_or(0, |date| date.month() as i32 - 1),
-        )));
-        let show_date = {
+        today_button.connect_clicked({
             let calendar = calendar.clone();
-            let heading = heading.clone();
-            let month_state = month_state.clone();
-            move |year: i32, month: i32, day: i32| {
-                let Ok(date) =
-                    glib::DateTime::new(&glib::TimeZone::local(), year, month + 1, day, 0, 0, 0.0)
-                else {
-                    return;
-                };
-                month_state.set((year, month));
-                show_day(&calendar, &date);
-                heading.set_label(&format_date(&date));
-            }
-        };
-        {
-            let show_date = show_date.clone();
-            let month_state = month_state.clone();
-            previous.connect_clicked(move |_| {
-                let (year, month) = month_state.get();
-                let (year, month) = if month == 0 {
-                    (year - 1, 11)
-                } else {
-                    (year, month - 1)
-                };
-                show_date(year, month, 1);
-            });
-        }
-        {
-            let show_date = show_date.clone();
-            let month_state = month_state.clone();
-            next.connect_clicked(move |_| {
-                let (year, month) = month_state.get();
-                let (year, month) = if month == 11 {
-                    (year + 1, 0)
-                } else {
-                    (year, month + 1)
-                };
-                show_date(year, month, 1);
-            });
-        }
-        today_button.connect_clicked(move |_| {
-            let Some(now) = glib::DateTime::now_local().ok() else {
-                return;
-            };
-            show_date(now.year(), now.month() as i32 - 1, now.day_of_month());
-        });
-        calendar.connect_day_selected({
-            let calendar = calendar.clone();
-            let heading = heading.clone();
-            let month_state = month_state.clone();
             move |_| {
-                // Clicking an adjacent-month day moves the selection there.
-                let date = calendar.date();
-                month_state.set((date.year(), date.month() as i32 - 1));
-                heading.set_label(&format_date(&date));
+                if let Ok(now) = glib::DateTime::now_local() {
+                    show_day(&calendar, &now);
+                }
             }
         });
-        clock_card.append(&gtk::Separator::new(gtk::Orientation::Horizontal));
-        let section = gtk::Box::new(gtk::Orientation::Horizontal, 6);
-        let section_title = gtk::Label::new(Some("Notifications"));
-        section_title.add_css_class("uflinux-settings-heading");
-        section_title.set_hexpand(true);
-        section_title.set_xalign(0.0);
-        section.append(&section_title);
-        let notification_list = gtk::Box::new(gtk::Orientation::Vertical, 4);
-        let placeholder = gtk::Label::new(Some("No notifications"));
-        placeholder.add_css_class("dim-label");
-        notification_list.append(&placeholder);
-        // The dismiss callbacks need the centre, which needs the callback.
-        let center_ref: std::rc::Rc<std::cell::RefCell<Option<notifications::Center>>> =
-            std::rc::Rc::new(std::cell::RefCell::new(None));
-        let center = notifications::Center::new({
-            let notification_list = notification_list.clone();
-            let placeholder = placeholder.clone();
-            let center_ref = center_ref.clone();
-            Box::new(
-                move |event: std::result::Result<Vec<notifications::Notification>, String>| {
-                    while let Some(child) = notification_list.first_child() {
-                        notification_list.remove(&child);
-                    }
-                    let unavailable = event.is_err();
-                    let items = event.unwrap_or_default();
-                    placeholder.set_text(if unavailable {
-                        "Notifications unavailable"
-                    } else {
-                        "No notifications"
-                    });
-                    placeholder.set_visible(items.is_empty());
-                    notification_list.append(&placeholder);
-                    let center = center_ref.borrow().clone();
-                    for item in items {
-                        let notification = gtk::Box::new(gtk::Orientation::Horizontal, 8);
-                        notification.add_css_class("uflinux-notification");
-                        let icon = gtk::Image::from_icon_name(if item.icon.is_empty() {
-                            "dialog-information-symbolic"
-                        } else {
-                            &item.icon
-                        });
-                        icon.set_pixel_size(24);
-                        notification.append(&icon);
-                        let text = gtk::Box::new(gtk::Orientation::Vertical, 0);
-                        text.set_hexpand(true);
-                        let name = gtk::Label::new(Some(if item.title.is_empty() {
-                            &item.app
-                        } else {
-                            &item.title
-                        }));
-                        name.set_xalign(0.0);
-                        name.set_wrap(true);
-                        name.set_lines(2);
-                        name.set_ellipsize(gtk::pango::EllipsizeMode::End);
-                        text.append(&name);
-                        if !item.body.is_empty() {
-                            let body = gtk::Label::new(Some(&item.body));
-                            body.add_css_class("dim-label");
-                            body.set_xalign(0.0);
-                            body.set_wrap(true);
-                            body.set_lines(2);
-                            body.set_ellipsize(gtk::pango::EllipsizeMode::End);
-                            text.append(&body);
-                        }
-                        notification.append(&text);
-                        let dismiss = gtk::Button::from_icon_name("window-close-symbolic");
-                        dismiss.add_css_class("flat");
-                        dismiss.set_tooltip_text(Some("Dismiss"));
-                        if let Some(center) = center.clone() {
-                            let center = center.clone();
-                            let id = item.id;
-                            dismiss.connect_clicked(move |_| center.dismiss(id));
-                        }
-                        notification_list.append(&notification);
-                    }
-                },
-            )
+        calendar.connect_day_selected(move |calendar| {
+            heading.set_label(&format_date(&calendar.date()));
         });
-        center_ref.replace(Some(center.clone()));
-        let clear = gtk::Button::with_label("Clear all");
-        clear.add_css_class("flat");
-        let center_clear = center.clone();
-        clear.connect_clicked(move |_| center_clear.clear());
-        section.append(&clear);
-        clock_card.append(&section);
-        let notification_scroll = gtk::ScrolledWindow::builder()
-            .child(&notification_list)
-            .hscrollbar_policy(gtk::PolicyType::Never)
-            .vscrollbar_policy(gtk::PolicyType::Automatic)
-            .propagate_natural_width(true)
-            .propagate_natural_height(true)
-            .max_content_height(240)
-            .build();
-        clock_card.append(&notification_scroll);
+        clock_card.append(&calendar);
+        clock_card.append(&today_button);
+        let notifications = gtk::Box::new(gtk::Orientation::Vertical, 6);
+        clock_card.prepend(&gtk::Separator::new(gtk::Orientation::Horizontal));
+        clock_card.prepend(&notifications);
         clock.set_child(Some(&clock_card));
         button.set_popover(Some(&clock));
         let weak = self.app.clone();
@@ -1835,24 +1677,40 @@ impl Panel {
             .connector()
             .map(|s| s.to_string())
             .unwrap_or_default();
-        let center_show = center.clone();
+        let shown = notifications.clone();
         clock.connect_show(move |_| {
             if let Some(app) = weak.upgrade() {
                 if let Some(clock) = clock_weak.upgrade() {
                     app.show_clock(&clock, &output);
+                    app.notifications.open(&shown);
                 }
             }
-            center_show.start();
         });
         let weak = self.app.clone();
         clock.connect_hide(move |_| {
-            center.stop();
             if let Some(app) = weak.upgrade() {
+                app.notifications.close(&notifications);
                 app.clock_closed();
             }
         });
         root.append(&button);
         window.set_child(Some(&root));
+        let weak = self.app.clone();
+        window.add_tick_callback(move |_, clock| {
+            let paint = std::rc::Rc::new(std::cell::RefCell::new(None));
+            let handler = paint.clone();
+            let weak = weak.clone();
+            let id = clock.connect_after_paint(move |clock| {
+                if let Some(id) = handler.borrow_mut().take() {
+                    clock.disconnect(id);
+                }
+                if let Some(app) = weak.upgrade() {
+                    app.refresh.painted();
+                }
+            });
+            paint.replace(Some(id));
+            glib::ControlFlow::Break
+        });
         window.present();
         Some(Surface {
             _recording: recording,

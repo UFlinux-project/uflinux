@@ -56,21 +56,27 @@ impl Client {
             })
             .build()
             .map_err(|e| e.to_string())?;
-        let weak = Rc::downgrade(&this);
-        let subscription = this.bus.subscribe_to_signal(
-            Some(NAME),
-            None,
-            None,
-            None,
-            None,
-            gio::DBusSignalFlags::NONE,
-            move |_| {
-                if let Some(this) = weak.upgrade() {
-                    this.schedule();
-                }
-            },
-        );
-        this.subscriptions.borrow_mut().push(subscription);
+        for (interface, path) in [
+            (MANAGER, Some("/")),
+            ("net.connman.Service", None),
+            ("net.connman.Technology", None),
+        ] {
+            let weak = Rc::downgrade(&this);
+            let subscription = this.bus.subscribe_to_signal(
+                Some(NAME),
+                Some(interface),
+                None,
+                path,
+                None,
+                gio::DBusSignalFlags::NONE,
+                move |_| {
+                    if let Some(this) = weak.upgrade() {
+                        this.schedule();
+                    }
+                },
+            );
+            this.subscriptions.borrow_mut().push(subscription);
+        }
         let weak = Rc::downgrade(&this);
         let subscription = this.bus.subscribe_to_signal(
             Some("org.freedesktop.DBus"),
@@ -122,21 +128,37 @@ impl Client {
             Some(&(NAME,).to_variant()),
         )
         .await;
-        *self.owner.borrow_mut() = owner
+        let owner = owner
             .ok()
             .and_then(|v| v.get::<(String,)>())
             .map(|v| v.0)
             .unwrap_or_default();
-        if self.owner.borrow().is_empty() {
+        self.owner.replace(owner.clone());
+        if owner.is_empty() {
             *self.view.borrow_mut() = Network::default();
             self.publish();
             return;
         }
+
+        // A service can claim its name before it registers the Manager object.
+        // Retry only during startup for that owner, leaving steady-state updates event-driven.
         let path = ObjectPath::try_from(AGENT).expect("constant object path");
-        let _ = self
-            .manager("RegisterAgent", Some(&(path,).to_variant()))
-            .await;
-        let _ = self.reload().await;
+        let agent = (path,).to_variant();
+        let mut registered = false;
+        for delay in [0, 100, 300, 800] {
+            if delay != 0 {
+                glib::timeout_future(std::time::Duration::from_millis(delay)).await;
+            }
+            if *self.owner.borrow() != owner {
+                return;
+            }
+            if !registered {
+                registered = self.manager("RegisterAgent", Some(&agent)).await.is_ok();
+            }
+            if self.reload().await.is_ok() {
+                return;
+            }
+        }
     }
     pub async fn manager(
         &self,

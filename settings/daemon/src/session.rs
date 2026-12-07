@@ -10,15 +10,17 @@ use std::{
     path::{Path, PathBuf},
     process::Command,
     rc::Rc,
-    time::Duration,
+    time::{Duration, Instant},
 };
 
+#[derive(Clone, serde::Deserialize, serde::Serialize)]
 struct Pending {
     id: u64,
     previous: Vec<OutputConfig>,
     hdr: bool,
     caller: String,
     previous_xml: Option<Vec<u8>>,
+    changed_hdr: bool,
 }
 struct Applying<'a>(&'a Cell<bool>);
 impl Drop for Applying<'_> {
@@ -30,6 +32,7 @@ struct App {
     bus: gio::DBusConnection,
     system: gio::DBusConnection,
     view: RefCell<Snapshot>,
+    local_change: Option<Change>,
     network: RefCell<Option<Rc<network::Client>>>,
     bluetooth: RefCell<Option<Rc<bluetooth::Client>>>,
     vpn: RefCell<Option<Rc<vpn::Client>>>,
@@ -37,6 +40,8 @@ struct App {
     audio_retry: Cell<bool>,
     display: RefCell<Option<display::Client>>,
     pending: RefCell<Option<Pending>>,
+    display_journal: PathBuf,
+    reverting: Cell<bool>,
     applying: Cell<bool>,
     publishing: Cell<bool>,
     restored: Cell<bool>,
@@ -50,6 +55,8 @@ struct App {
     reconfigure_dirty: Cell<bool>,
     /// A clock poll is already in flight; the next one waits for it.
     clock_pending: Cell<bool>,
+    last_clock_read: Cell<Option<Instant>>,
+    details_started: Cell<bool>,
     /// A power read is in flight; events during it are retried once.
     power_pending: Cell<bool>,
     /// A power event arrived while a read was in flight.
@@ -59,64 +66,229 @@ struct App {
     /// A boot event arrived while a read was in flight.
     boot_dirty: Cell<bool>,
 }
-pub fn run() -> Result<()> {
-    if std::env::var_os("XDG_RUNTIME_DIR").is_none() {
-        return Err("A user login session is required".into());
-    }
-    let (_app,_power_monitors,_device_monitor,_subscriptions,mainloop)=glib::MainContext::default().block_on(async {
-        let connection=gio::bus_get_future(gio::BusType::Session).await.map_err(|e|e.to_string())?;
-        let system=gio::bus_get_future(gio::BusType::System).await.map_err(|e|e.to_string())?;
-        let appearance=files::read_json(&files::config_dir().join("appearance.json"));
-        let screen_capture:ScreenCapture=files::read_json(&files::config_dir().join("screen-capture.json"));
-        let screen_capture=capture::validate(&screen_capture).map(|()|screen_capture).unwrap_or_default();
+type Change = Box<dyn Fn(&Snapshot)>;
+
+/// Session state and registration owned by the desktop's main context.
+pub struct Session {
+    app: Rc<App>,
+    registration: Option<gio::RegistrationId>,
+    _power_monitors: Vec<gio::FileMonitor>,
+    _devices: Option<devices::Monitor>,
+    _subscriptions: [gio::SignalSubscription; 2],
+}
+
+impl Session {
+    pub async fn start(
+        connection: gio::DBusConnection,
+        local_change: Option<Change>,
+    ) -> Result<Self> {
+        let runtime =
+            std::env::var_os("XDG_RUNTIME_DIR").ok_or("A user login session is required")?;
+        let display_journal = PathBuf::from(runtime).join(format!(
+            "uflinux-unconfirmed-display-{}.json",
+            connection.guid()
+        ));
+        let pending = files::read_json::<Option<Pending>>(&display_journal);
+        let system = gio::bus_get_future(gio::BusType::System)
+            .await
+            .map_err(|e| e.to_string())?;
+        let appearance = files::read_json(&files::config_dir().join("appearance.json"));
+        let screen_capture: ScreenCapture =
+            files::read_json(&files::config_dir().join("screen-capture.json"));
+        let screen_capture = capture::validate(&screen_capture)
+            .map(|()| screen_capture)
+            .unwrap_or_default();
         // The snapshot starts from defaults: About, clock, power and brightness are
         // probed off the main context below and published as soon as they arrive, so
         // acquiring the bus name never waits for a sysfs or /proc fan-out.
-        let app=Rc::new(App{bus:connection.clone(),system,view:RefCell::new(Snapshot{appearance,screen_capture,..Snapshot::default()}),
-            network:RefCell::new(None),bluetooth:RefCell::new(None),vpn:RefCell::new(None),audio:RefCell::new(None),audio_retry:Cell::new(false),display:RefCell::new(None),pending:RefCell::new(None),applying:Cell::new(false),publishing:Cell::new(false),restored:Cell::new(false),brightness_pending:Cell::new(false),ddc_pending:Cell::new(false),ddc_busy:Cell::new(false),ddc_dirty:Cell::new(false),reconfigure_pending:Cell::new(false),reconfigure_dirty:Cell::new(false),clock_pending:Cell::new(false),power_pending:Cell::new(false),power_dirty:Cell::new(false),boot_pending:Cell::new(false),boot_dirty:Cell::new(false)});
-        app.view.borrow_mut().displays.renderer=std::env::var("UFLINUX_RENDERER").unwrap_or_else(|_|"User-selected / compositor default".into());
-        app.view.borrow_mut().displays.hdr_requested=fs::read_to_string(hdr_path()).ok().and_then(|s|files::hdr_requested(&s)).unwrap_or(false);
+        let app = Rc::new(App {
+            bus: connection.clone(),
+            system,
+            local_change,
+            view: RefCell::new(Snapshot {
+                appearance,
+                screen_capture,
+                ..Snapshot::default()
+            }),
+            network: RefCell::new(None),
+            bluetooth: RefCell::new(None),
+            vpn: RefCell::new(None),
+            audio: RefCell::new(None),
+            audio_retry: Cell::new(false),
+            display: RefCell::new(None),
+            pending: RefCell::new(pending),
+            display_journal,
+            reverting: Cell::new(false),
+            applying: Cell::new(false),
+            publishing: Cell::new(false),
+            restored: Cell::new(false),
+            brightness_pending: Cell::new(false),
+            ddc_pending: Cell::new(false),
+            ddc_busy: Cell::new(false),
+            ddc_dirty: Cell::new(false),
+            reconfigure_pending: Cell::new(false),
+            reconfigure_dirty: Cell::new(false),
+            clock_pending: Cell::new(false),
+            last_clock_read: Cell::new(None),
+            details_started: Cell::new(false),
+            power_pending: Cell::new(false),
+            power_dirty: Cell::new(false),
+            boot_pending: Cell::new(false),
+            boot_dirty: Cell::new(false),
+        });
+        app.view.borrow_mut().displays.renderer = std::env::var("UFLINUX_RENDERER")
+            .unwrap_or_else(|_| "User-selected / compositor default".into());
+        app.view.borrow_mut().displays.hdr_requested = fs::read_to_string(hdr_path())
+            .ok()
+            .and_then(|s| files::hdr_requested(&s))
+            .unwrap_or(false);
         app.view.borrow_mut().displays.hdr_status="Labwc applies HDR automatically where supported. Per-monitor activation is not reported by this protocol; mirroring is unavailable.".into();
-        let info=gio::DBusNodeInfo::for_xml(bus::SESSION_XML).map_err(|e|e.to_string())?.interfaces()[0].clone();
-        let weak=Rc::downgrade(&app);
-        connection.register_object(SESSION_PATH,&info).method_call(move|_,sender,_,_,method,parameters,invocation|{
-            let Some(app)=weak.upgrade() else{return;};
-            if method=="GetState" {
-                invocation.return_value(Some(&(serde_json::to_string(&*app.view.borrow()).unwrap_or_default(),).to_variant()));return;
-            }
-            if method!="Execute"{invocation.return_dbus_error("org.freedesktop.DBus.Error.UnknownMethod","Unknown operation");return;}
-            let Some((request,))=parameters.get::<(String,)>() else{invocation.return_dbus_error("org.uflinux.Settings.Error.Invalid","Invalid request");return;};
-            if request.len()>MAX_REQUEST{invocation.return_dbus_error("org.uflinux.Settings.Error.Invalid","Request too large");return;}
-            let Ok(action)=serde_json::from_str::<Action>(&request) else{invocation.return_dbus_error("org.uflinux.Settings.Error.Invalid","Unknown typed operation");return;};
-            let sender=sender.unwrap_or_default().to_string();
+        let info = gio::DBusNodeInfo::for_xml(bus::SESSION_XML)
+            .map_err(|e| e.to_string())?
+            .interfaces()[0]
+            .clone();
+        let weak = Rc::downgrade(&app);
+        let registration = connection
+            .register_object(SESSION_PATH, &info)
+            .method_call(move |_, sender, _, _, method, parameters, invocation| {
+                let Some(app) = weak.upgrade() else {
+                    return;
+                };
+                if method == "GetState" {
+                    app.start_details();
+                    app.poll_clock();
+                    invocation.return_value(Some(
+                        &(serde_json::to_string(&*app.view.borrow()).unwrap_or_default(),)
+                            .to_variant(),
+                    ));
+                    return;
+                }
+                if method != "Execute" {
+                    invocation.return_dbus_error(
+                        "org.freedesktop.DBus.Error.UnknownMethod",
+                        "Unknown operation",
+                    );
+                    return;
+                }
+                let Some((request,)) = parameters.get::<(String,)>() else {
+                    invocation
+                        .return_dbus_error("org.uflinux.Settings.Error.Invalid", "Invalid request");
+                    return;
+                };
+                if request.len() > MAX_REQUEST {
+                    invocation.return_dbus_error(
+                        "org.uflinux.Settings.Error.Invalid",
+                        "Request too large",
+                    );
+                    return;
+                }
+                let Ok(action) = serde_json::from_str::<Action>(&request) else {
+                    invocation.return_dbus_error(
+                        "org.uflinux.Settings.Error.Invalid",
+                        "Unknown typed operation",
+                    );
+                    return;
+                };
+                let sender = sender.unwrap_or_default().to_string();
+                glib::MainContext::default().spawn_local(async move {
+                    let result = app.perform(action, &sender).await;
+                    match result {
+                        Ok(value) => {
+                            invocation.return_value(Some(&(value.to_string(),).to_variant()))
+                        }
+                        Err(error) => invocation
+                            .return_dbus_error("org.uflinux.Settings.Error.Failed", &error),
+                    }
+                });
+            })
+            .build()
+            .map_err(|e| e.to_string())?;
+        if let Err(error) = bus::request_name(&connection, SESSION_NAME) {
+            let _ = connection.unregister_object(registration);
+            return Err(error);
+        }
+        let weak = Rc::downgrade(&app);
+        let owner_subscription = connection.subscribe_to_signal(
+            Some("org.freedesktop.DBus"),
+            Some("org.freedesktop.DBus"),
+            Some("NameOwnerChanged"),
+            None,
+            None,
+            gio::DBusSignalFlags::NONE,
+            move |gio::DBusSignalRef {
+                      parameters: params, ..
+                  }| {
+                if let Some((name, _, new)) = params.get::<(String, String, String)>() {
+                    if new.is_empty() {
+                        if let Some(app) = weak.upgrade() {
+                            let revert = app
+                                .pending
+                                .borrow()
+                                .as_ref()
+                                .is_some_and(|p| p.caller == name);
+                            if revert {
+                                let task = app.clone();
+                                glib::MainContext::default().spawn_local(async move {
+                                    let _ = task.revert().await;
+                                });
+                            }
+                        }
+                    }
+                }
+            },
+        );
+        app.start_audio();
+        {
+            let app = app.clone();
             glib::MainContext::default().spawn_local(async move {
-                app.view.borrow_mut().error=None;app.publish();
-                let result=app.execute(action,&sender).await;
-                match result{
-                    Ok(value)=>invocation.return_value(Some(&(value.to_string(),).to_variant())),
-                    Err(error)=>{app.view.borrow_mut().error=Some(error.clone());app.publish();invocation.return_dbus_error("org.uflinux.Settings.Error.Failed",&error);}
+                let weak = Rc::downgrade(&app);
+                let network_client = network::Client::new(
+                    &app.system,
+                    Rc::new(move |network| {
+                        if let Some(app) = weak.upgrade() {
+                            app.view.borrow_mut().network = network;
+                            app.publish();
+                        }
+                    }),
+                );
+                let weak = Rc::downgrade(&app);
+                let bluetooth_client = bluetooth::Client::new(
+                    &app.system,
+                    Rc::new(move |bluetooth| {
+                        if let Some(app) = weak.upgrade() {
+                            app.view.borrow_mut().bluetooth = bluetooth;
+                            app.publish();
+                        }
+                    }),
+                );
+                let weak = Rc::downgrade(&app);
+                let vpn_client = vpn::Client::new(
+                    &app.system,
+                    Rc::new(move |vpn| {
+                        if let Some(app) = weak.upgrade() {
+                            app.view.borrow_mut().vpn = vpn;
+                            app.publish();
+                        }
+                    }),
+                );
+                // Each client only registers itself with the system bus, so the three
+                // round trips overlap instead of queueing behind each other.
+                let (network, bluetooth, vpn) =
+                    join3(network_client, bluetooth_client, vpn_client).await;
+                match network {
+                    Ok(client) => {
+                        app.network.replace(Some(client));
+                    }
+                    Err(error) => eprintln!("uflinux desktop settings: {error}"),
+                }
+                if let Ok(client) = bluetooth {
+                    app.bluetooth.replace(Some(client));
+                }
+                if let Ok(client) = vpn {
+                    app.vpn.replace(Some(client));
                 }
             });
-        }).build().map_err(|e|e.to_string())?;
-        bus::request_name(&connection,SESSION_NAME)?;
-        let weak=Rc::downgrade(&app);
-        let owner_subscription = connection.subscribe_to_signal(Some("org.freedesktop.DBus"),Some("org.freedesktop.DBus"),Some("NameOwnerChanged"),None,None,gio::DBusSignalFlags::NONE,move |gio::DBusSignalRef { parameters: params, .. }|{
-            if let Some((name,_,new))=params.get::<(String,String,String)>() {
-                if new.is_empty(){if let Some(app)=weak.upgrade(){let revert=app.pending.borrow().as_ref().is_some_and(|p|p.caller==name);if revert{let task=app.clone();glib::MainContext::default().spawn_local(async move{let _=task.revert().await;});}}}
-            }
-        });
-        let weak=Rc::downgrade(&app);
-        let network_client=network::Client::new(&app.system,Rc::new(move|network|if let Some(app)=weak.upgrade(){app.view.borrow_mut().network=network;app.publish();}));
-        let weak=Rc::downgrade(&app);
-        let bluetooth_client=bluetooth::Client::new(&app.system,Rc::new(move|bluetooth|if let Some(app)=weak.upgrade(){app.view.borrow_mut().bluetooth=bluetooth;app.publish();}));
-        let weak=Rc::downgrade(&app);
-        let vpn_client=vpn::Client::new(&app.system,Rc::new(move|vpn|if let Some(app)=weak.upgrade(){app.view.borrow_mut().vpn=vpn;app.publish();}));
-        // Each client only registers itself with the system bus, so the three
-        // round trips overlap instead of queueing behind each other.
-        let (network,bluetooth,vpn)=join3(network_client,bluetooth_client,vpn_client).await;
-        app.network.replace(Some(network?));app.start_audio();
-        if let Ok(client)=bluetooth {app.bluetooth.replace(Some(client));}
-        if let Ok(client)=vpn {app.vpn.replace(Some(client));}
+        }
         // The About page, the backlight list and the clock are not needed to answer
         // the first request; reading them inline would hold the bus name and the
         // first Get for as long as udev, /proc, timedatectl and ConnMan take.
@@ -141,42 +313,114 @@ pub fn run() -> Result<()> {
                 app.publish();
             });
         }
-        let (send,receive)=async_channel::bounded(16);
-        match display::Client::start(send){Ok(client)=>{app.display.replace(Some(client));},Err(error)=>app.view.borrow_mut().error=Some(error)}
-        let weak=Rc::downgrade(&app);
+        let (send, receive) = async_channel::bounded(16);
+        match display::Client::start(send) {
+            Ok(client) => {
+                app.display.replace(Some(client));
+            }
+            Err(error) => app.view.borrow_mut().error = Some(error),
+        }
+        let weak = Rc::downgrade(&app);
         glib::MainContext::default().spawn_local(async move {
-            while let Ok(event)=receive.recv().await {let Some(app)=weak.upgrade() else{break;};match event{
-                display::Event::Outputs(outputs)=>{
-                    let topology=|values:&[Output]|values.iter().map(|o|(o.name.clone(),o.identity(),o.modes.clone())).collect::<Vec<_>>();
-                    let changed=topology(&app.view.borrow().displays.outputs)!=topology(&outputs);
-                    {let mut view=app.view.borrow_mut();view.displays.outputs=outputs;view.displays.available=true;}
-                    let initial=!app.restored.replace(true);
-                    if changed||initial{app.queue_brightness(true);let task=app.clone();glib::MainContext::default().spawn_local(async move{if task.pending.borrow().is_some(){let _=task.revert().await;}let _=task.restore_displays().await;});}
-                    app.publish();
+            while let Ok(event) = receive.recv().await {
+                let Some(app) = weak.upgrade() else {
+                    break;
+                };
+                match event {
+                    display::Event::Outputs(outputs) => {
+                        let topology = |values: &[Output]| {
+                            values
+                                .iter()
+                                .map(|o| (o.name.clone(), o.identity(), o.modes.clone()))
+                                .collect::<Vec<_>>()
+                        };
+                        let changed =
+                            topology(&app.view.borrow().displays.outputs) != topology(&outputs);
+                        {
+                            let mut view = app.view.borrow_mut();
+                            view.displays.outputs = outputs;
+                            view.displays.available = true;
+                        }
+                        let initial = !app.restored.replace(true);
+                        if changed || initial {
+                            app.queue_brightness(true);
+                            let task = app.clone();
+                            glib::MainContext::default().spawn_local(async move {
+                                if task.pending.borrow().is_some() {
+                                    let _ = task.revert().await;
+                                }
+                                let _ = task.restore_displays().await;
+                            });
+                        }
+                        app.publish();
+                    }
+                    display::Event::Unavailable(reason) => {
+                        app.view.borrow_mut().displays.available = false;
+                        app.view.borrow_mut().displays.hdr_status = reason;
+                        app.publish();
+                    }
                 }
-                display::Event::Unavailable(reason)=>{app.view.borrow_mut().displays.available=false;app.view.borrow_mut().displays.hdr_status=reason;app.publish();}
-            }}
+            }
         });
-        let mut power_monitors=Vec::new();
-        for path in ["/run/tlp","/etc/uflinux"]{
-            if let Ok(monitor)=gio::File::for_path(path).monitor_directory(gio::FileMonitorFlags::NONE,gio::Cancellable::NONE){
+        let mut power_monitors = Vec::new();
+        for path in ["/run/tlp", "/etc/uflinux"] {
+            if let Ok(monitor) = gio::File::for_path(path)
+                .monitor_directory(gio::FileMonitorFlags::NONE, gio::Cancellable::NONE)
+            {
                 // /run/tlp only ever moves a power profile; /etc/uflinux also holds
                 // boot.conf, whose change means the next boot differs from this one.
-                let boot=path=="/etc/uflinux";
-                let weak=Rc::downgrade(&app);monitor.connect_changed(move|_,_,_,_|if let Some(app)=weak.upgrade(){app.refresh_power();if boot{app.refresh_boot();}});power_monitors.push(monitor);
+                let boot = path == "/etc/uflinux";
+                let weak = Rc::downgrade(&app);
+                monitor.connect_changed(move |_, _, _, _| {
+                    if let Some(app) = weak.upgrade() {
+                        app.refresh_power();
+                        if boot {
+                            app.refresh_boot();
+                        }
+                    }
+                });
+                power_monitors.push(monitor);
             }
         }
-        let weak=Rc::downgrade(&app);
-        let _device_monitor=devices::Monitor::new(move|event|if let Some(app)=weak.upgrade(){
-            if event.backlight||event.drm{app.queue_brightness(event.drm);}
-            if event.power{app.refresh_power();}
-        }).map_err(|error| eprintln!("uflinux-settingsd: {error}")).ok();
-        let weak=Rc::downgrade(&app);
-        let resume_subscription = app.system.subscribe_to_signal(Some("org.freedesktop.login1"),Some("org.freedesktop.login1.Manager"),Some("PrepareForSleep"),None,None,gio::DBusSignalFlags::NONE,move |gio::DBusSignalRef { parameters: params, .. }|{
-            if params.get::<(bool,)>()==Some((false,)){if let Some(app)=weak.upgrade(){app.queue_brightness(true);app.refresh_power();let task=app.clone();glib::MainContext::default().spawn_local(async move{let _=task.restore_displays().await;});}}
-        });
-        let initial=app.clone();glib::MainContext::default().spawn_local(async move{
-            let appearance=initial.view.borrow().appearance.clone();
+        let weak = Rc::downgrade(&app);
+        let _device_monitor = devices::Monitor::new(move |event| {
+            if let Some(app) = weak.upgrade() {
+                if event.backlight || event.drm {
+                    app.queue_brightness(event.drm);
+                }
+                if event.power {
+                    app.refresh_power();
+                }
+            }
+        })
+        .map_err(|error| eprintln!("uflinux-settingsd: {error}"))
+        .ok();
+        let weak = Rc::downgrade(&app);
+        let resume_subscription = app.system.subscribe_to_signal(
+            Some("org.freedesktop.login1"),
+            Some("org.freedesktop.login1.Manager"),
+            Some("PrepareForSleep"),
+            None,
+            None,
+            gio::DBusSignalFlags::NONE,
+            move |gio::DBusSignalRef {
+                      parameters: params, ..
+                  }| {
+                if params.get::<(bool,)>() == Some((false,)) {
+                    if let Some(app) = weak.upgrade() {
+                        app.queue_brightness(true);
+                        app.refresh_power();
+                        let task = app.clone();
+                        glib::MainContext::default().spawn_local(async move {
+                            let _ = task.restore_displays().await;
+                        });
+                    }
+                }
+            },
+        );
+        let initial = app.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let appearance = initial.view.borrow().appearance.clone();
             let enabled = appearance.window_previews;
             match write_window_previews(enabled) {
                 Ok(true) => initial.schedule_reconfigure(),
@@ -186,53 +430,103 @@ pub fn run() -> Result<()> {
                     initial.publish();
                 }
             }
-            let _=initial.set_appearance(appearance,false).await;
+            let _ = initial.set_appearance(appearance, false).await;
         });
-        let probed=app.clone();glib::MainContext::default().spawn_local(async move{
-            let caps=capture::probe().await;
-            probed.view.borrow_mut().capture_capabilities=caps;
-            probed.publish();
-        });
-        let probed=app.clone();glib::MainContext::default().spawn_local(async move{
-            let state = rdp::query(&probed.system).await;
-            probed.view.borrow_mut().rdp=state;
-            probed.publish();
-        });
-        let probed=app.clone();glib::MainContext::default().spawn_local(async move{
-            let state = printing::query(&probed.system).await;
-            probed.view.borrow_mut().printing=state;
-            probed.publish();
-        });
-        let probed=app.clone();glib::MainContext::default().spawn_local(async move{
-            let state = nvidia::query(&probed.system).await;
-            probed.view.borrow_mut().nvidia=state;
-            probed.publish();
-        });
-        app.refresh_boot();
-        let weak=Rc::downgrade(&app);
-        glib::timeout_add_local(Duration::from_secs(15),move||{
-            let Some(app)=weak.upgrade() else{return glib::ControlFlow::Break;};
-            // timedatectl and ConnMan are both subprocesses, so the poll runs as a
-            // task; a slow clock daemon must not stall the bus for fifteen seconds.
-            if !app.clock_pending.replace(true) {
-                let task = app.clone();
-                glib::MainContext::default().spawn_local(async move {
-                    task.refresh_clock().await;
-                    task.clock_pending.set(false);
-                });
-            }
-            app.refresh_power();
-            glib::ControlFlow::Continue
-        });
-        let mainloop=glib::MainLoop::new(None,false);
-        for signal in [libc::SIGTERM,libc::SIGINT]{let quit=mainloop.clone();glib_unix::unix_signal_add_local(signal,move||{quit.quit();glib::ControlFlow::Break});}
-        Ok::<_,String>((app,power_monitors,_device_monitor,[owner_subscription,resume_subscription],mainloop))
+        app.refresh_power();
+        app.publish();
+        Ok(Self {
+            app,
+            registration: Some(registration),
+            _power_monitors: power_monitors,
+            _devices: _device_monitor,
+            _subscriptions: [owner_subscription, resume_subscription],
+        })
+    }
+
+    pub fn refresh_clock(&self) {
+        self.app.poll_clock();
+    }
+
+    pub async fn execute(&self, action: Action) -> Result<serde_json::Value> {
+        let caller = self.app.bus.unique_name().unwrap_or_default();
+        self.app.perform(action, caller.as_str()).await
+    }
+}
+
+impl Drop for Session {
+    fn drop(&mut self) {
+        if let Some(registration) = self.registration.take() {
+            let _ = self.app.bus.unregister_object(registration);
+        }
+    }
+}
+
+pub fn run_headless() -> Result<()> {
+    let context = glib::MainContext::default();
+    let _session = context.block_on(async {
+        let connection = gio::bus_get_future(gio::BusType::Session)
+            .await
+            .map_err(|error| error.to_string())?;
+        Session::start(connection, None).await
     })?;
-    mainloop.run();
-    let _ = _app;
+    let main_loop = glib::MainLoop::new(Some(&context), false);
+    for signal in [libc::SIGTERM, libc::SIGINT] {
+        let quit = main_loop.clone();
+        glib_unix::unix_signal_add_local_once(signal, move || quit.quit());
+    }
+    main_loop.run();
     Ok(())
 }
 impl App {
+    fn start_details(self: &Rc<Self>) {
+        if self.details_started.replace(true) {
+            return;
+        }
+        let app = self;
+        let probed = app.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let caps = capture::probe().await;
+            probed.view.borrow_mut().capture_capabilities = caps;
+            probed.publish();
+        });
+        let probed = app.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let state = rdp::query(&probed.system).await;
+            probed.view.borrow_mut().rdp = state;
+            probed.publish();
+        });
+        let probed = app.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let state = printing::query(&probed.system).await;
+            probed.view.borrow_mut().printing = state;
+            probed.publish();
+        });
+        let probed = app.clone();
+        glib::MainContext::default().spawn_local(async move {
+            let state = nvidia::query(&probed.system).await;
+            probed.view.borrow_mut().nvidia = state;
+            probed.publish();
+        });
+        app.refresh_boot();
+    }
+
+    fn poll_clock(self: &Rc<Self>) {
+        if self
+            .last_clock_read
+            .get()
+            .is_some_and(|read| read.elapsed() < Duration::from_secs(15))
+            || self.clock_pending.replace(true)
+        {
+            return;
+        }
+        let app = self.clone();
+        glib::MainContext::default().spawn_local(async move {
+            app.refresh_clock().await;
+            app.last_clock_read.set(Some(Instant::now()));
+            app.clock_pending.set(false);
+        });
+    }
+
     fn queue_brightness(self: &Rc<Self>, ddc: bool) {
         if ddc {
             self.queue_ddc();
@@ -440,6 +734,9 @@ impl App {
         glib::timeout_add_local_once(Duration::from_millis(40), move || {
             this.publishing.set(false);
             let view = this.view.borrow().clone();
+            if let Some(change) = &this.local_change {
+                change(&view);
+            }
             let raw = serde_json::to_string(&view).unwrap_or_default();
             let _ = this.bus.emit_signal(
                 None,
@@ -483,6 +780,21 @@ impl App {
             }
         });
     }
+    async fn wait_for_audio(&self, default_output: bool) -> Result<Rc<audio::Client>> {
+        let deadline = std::time::Instant::now() + Duration::from_secs(5);
+        loop {
+            let audio = self.audio.borrow().clone();
+            if let Some(audio) = audio.filter(|client| {
+                client.ready() && (!default_output || client.device(false, "").is_ok())
+            }) {
+                return Ok(audio);
+            }
+            if std::time::Instant::now() >= deadline {
+                return Err("Audio is unavailable".into());
+            }
+            glib::timeout_future(Duration::from_millis(100)).await;
+        }
+    }
     async fn system(&self, operation: &SystemAction) -> Result<serde_json::Value> {
         let request =
             serde_json::to_string(operation).map_err(|_| "Cannot encode system operation")?;
@@ -515,9 +827,21 @@ impl App {
         let state = nvidia::query(&self.system).await;
         self.view.borrow_mut().nvidia = state;
     }
+    async fn perform(self: &Rc<Self>, action: Action, caller: &str) -> Result<serde_json::Value> {
+        self.view.borrow_mut().error = None;
+        self.publish();
+        let result = self.execute(action, caller).await;
+        if let Err(error) = &result {
+            self.view.borrow_mut().error = Some(error.clone());
+            self.publish();
+        }
+        result
+    }
+
     async fn execute(self: &Rc<Self>, action: Action, caller: &str) -> Result<serde_json::Value> {
         match &action {
             Action::Refresh {} => {
+                self.start_details();
                 self.view.borrow_mut().error = None;
                 // About reads /proc and several sysfs trees; keep it off the main context.
                 let about = match gio::spawn_blocking(information).await {
@@ -630,7 +954,8 @@ impl App {
                     .ok_or("Bluetooth is unavailable")?;
                 bluetooth.execute(&action).await?;
             }
-            Action::VpnConnect { .. }
+            Action::VpnActivate {}
+            | Action::VpnConnect { .. }
             | Action::VpnDisconnect { .. }
             | Action::VpnImport { .. }
             | Action::VpnRemove { .. } => {
@@ -644,14 +969,14 @@ impl App {
             | Action::SetPort { .. }
             | Action::SetProfile { .. }
             | Action::SetStream { .. } => {
-                let audio = self.audio.borrow().clone().ok_or("Audio is unavailable")?;
+                let audio = self.wait_for_audio(false).await?;
                 audio.execute(&action).await?;
             }
             Action::AdjustVolume { delta } => {
                 if !delta.is_finite() || delta.abs() > 100. {
                     return Err("Invalid volume adjustment".into());
                 }
-                let audio = self.audio.borrow().clone().ok_or("Audio is unavailable")?;
+                let audio = self.wait_for_audio(true).await?;
                 let device = audio.device(false, "")?;
                 let volume = audio
                     .view
@@ -670,7 +995,7 @@ impl App {
                     .await?;
             }
             Action::ToggleMute {} => {
-                let audio = self.audio.borrow().clone().ok_or("Audio is unavailable")?;
+                let audio = self.wait_for_audio(true).await?;
                 let device = audio.device(false, "")?;
                 let muted = !audio
                     .view
@@ -710,18 +1035,20 @@ impl App {
                 return self.apply_displays(outputs.clone(), *hdr, caller).await;
             }
             Action::ConfirmDisplays { id } => {
-                if !self
-                    .pending
-                    .borrow()
-                    .as_ref()
-                    .is_some_and(|p| p.id == *id && p.caller == caller)
+                if self.reverting.get()
+                    || !self
+                        .pending
+                        .borrow()
+                        .as_ref()
+                        .is_some_and(|p| p.id == *id && p.caller == caller)
                 {
                     return Err("Display confirmation expired or belongs to another window".into());
                 }
-                self.pending.borrow_mut().take();
-                self.view.borrow_mut().displays.pending = None;
                 let outputs = self.view.borrow().displays.outputs.clone();
                 files::save_json(&files::config_dir().join("displays.json"), &outputs, 0o600)?;
+                self.clear_display_journal()?;
+                self.pending.take();
+                self.view.borrow_mut().displays.pending = None;
                 self.publish();
             }
             Action::RevertDisplays {} => {
@@ -1019,30 +1346,41 @@ impl App {
             .collect();
         let previous_hdr = self.view.borrow().displays.hdr_requested;
         let path = hdr_path();
-        let previous_xml = fs::read(&path).ok();
-        if hdr != previous_hdr {
-            if hdr && self.view.borrow().displays.renderer != "vulkan" {
-                return Err(
-                    "HDR needs the Vulkan renderer; log in using hardware Vulkan first".into(),
-                );
-            }
-            if write_hdr(hdr)? {
-                self.schedule_reconfigure();
-            }
-        }
-        if let Err(error) = client.apply(outputs).await {
-            restore_xml(&path, &previous_xml)?;
-            let _ = Command::new("labwc").arg("--reconfigure").status();
-            return Err(error);
+        let changed_hdr = hdr != previous_hdr;
+        if changed_hdr && hdr && self.view.borrow().displays.renderer != "vulkan" {
+            return Err("HDR needs the Vulkan renderer; log in using hardware Vulkan first".into());
         }
         let id = files::unique();
-        self.pending.replace(Some(Pending {
+        let pending = Pending {
             id,
             previous,
             hdr: previous_hdr,
             caller: caller.into(),
-            previous_xml,
-        }));
+            previous_xml: changed_hdr.then(|| fs::read(&path).ok()).flatten(),
+            changed_hdr,
+        };
+        // The supervisor can restart the shell while labwc keeps the candidate
+        // layout. Preserve the prior layout before the first compositor write.
+        files::save_json(&self.display_journal, &pending, 0o600)?;
+        if changed_hdr {
+            match write_hdr(hdr) {
+                Ok(true) => self.schedule_reconfigure(),
+                Ok(false) => {}
+                Err(error) => {
+                    self.clear_display_journal()?;
+                    return Err(error);
+                }
+            }
+        }
+        if let Err(error) = client.apply(outputs).await {
+            if changed_hdr {
+                restore_xml(&path, &pending.previous_xml)?;
+                self.schedule_reconfigure();
+            }
+            self.clear_display_journal()?;
+            return Err(error);
+        }
+        self.pending.replace(Some(pending));
         {
             let mut v = self.view.borrow_mut();
             v.displays.pending = Some(id);
@@ -1077,51 +1415,62 @@ impl App {
         });
         Ok(serde_json::json!({"id":id,"confirmation_seconds":15}))
     }
+    fn clear_display_journal(&self) -> Result<()> {
+        match fs::remove_file(&self.display_journal) {
+            Ok(()) => Ok(()),
+            Err(error) if error.kind() == std::io::ErrorKind::NotFound => Ok(()),
+            Err(error) => Err(error.to_string()),
+        }
+    }
+
     async fn revert(self: &Rc<Self>) -> Result<()> {
-        let Some(pending) = self.pending.borrow_mut().take() else {
+        let Some(pending) = self.pending.borrow().clone() else {
             return Ok(());
         };
-        restore_xml(&hdr_path(), &pending.previous_xml)?;
-        let _ = Command::new("labwc").arg("--reconfigure").status();
         let current = self.view.borrow().displays.outputs.clone();
+        if current.is_empty() || self.reverting.replace(true) {
+            return Ok(());
+        }
+        let _reverting = Applying(&self.reverting);
+        if pending.changed_hdr {
+            restore_xml(&hdr_path(), &pending.previous_xml)?;
+            self.schedule_reconfigure();
+        }
         let mut configs = current
             .iter()
-            .map(|o| {
+            .map(|output| {
                 pending
                     .previous
                     .iter()
-                    .find(|c| c.name == o.name)
+                    .find(|old| old.name == output.name)
                     .cloned()
-                    .unwrap_or_else(|| o.config())
+                    .unwrap_or_else(|| output.config())
             })
             .collect::<Vec<_>>();
-        if !configs.iter().any(|c| c.enabled) {
-            if let Some(c) = configs.first_mut() {
-                c.enabled = true;
-                c.mode = current[0]
-                    .modes
-                    .iter()
-                    .find(|m| m.preferred)
-                    .or(current[0].modes.first())
-                    .cloned();
-            }
-        }
-        {
-            let mut v = self.view.borrow_mut();
-            v.displays.pending = None;
-            v.displays.hdr_requested = pending.hdr;
+        if !configs.iter().any(|config| config.enabled) {
+            configs = layout::fallback(&current)?;
         }
         let client = self
             .display
             .borrow()
             .clone()
             .ok_or("Output management disappeared")?;
-        let result = client.apply(configs).await;
+        if client.apply(configs).await.is_err() {
+            client.apply(layout::fallback(&current)?).await?;
+        }
+        self.clear_display_journal()?;
+        self.pending.take();
+        {
+            let mut view = self.view.borrow_mut();
+            view.displays.pending = None;
+            view.displays.hdr_requested = pending.hdr;
+        }
         self.publish();
-        result
+        Ok(())
     }
+
     async fn restore_displays(self: &Rc<Self>) -> Result<()> {
-        if self.applying.get() {
+        if self.applying.get() || self.reverting.get() || self.pending.borrow().is_some() {
             return Ok(());
         }
         let saved = files::read_json::<Vec<Output>>(&files::config_dir().join("displays.json"));

@@ -133,42 +133,24 @@ if ! pactl info | grep -q 'PipeWire'; then
 	exit 1
 fi
 python3 /project/tests/artwork-smoke.py > "$results/artwork.txt"
-# Record Wayland setup and guest syscalls. The trace distinguishes a stalled
-# compositor handshake from a D-Bus connection failure and identifies the
-# qemu-user socket emulation defect recognised below.
-WAYLAND_DEBUG=1 QEMU_STRACE=1 mako > "$results/notifications.log" 2>&1 &
-notifications=$!; pids="$pids $notifications"
-# A running process is not necessarily registered on D-Bus yet. Calling
-# notify-send too early can trigger a competing D-Bus activation of mako.
-notifications_ready=0
+mkdir -p /tmp/uflinux-settings-smoke-results
+G_MESSAGES_DEBUG=Gdk WAYLAND_DEBUG=client G_DEBUG=fatal-criticals UFLINUX_SETTINGS_BENCH=1 /usr/bin/uflinux-desktop --supervise > "$results/desktop.log" 2>&1 &
+supervisor=$!; pids="$pids $supervisor"
+desktop_pid() {
+	gdbus call --session --timeout 5 --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+		--method org.freedesktop.DBus.GetConnectionUnixProcessID org.uflinux.Settings1 | sed -n 's/^(uint32 \([0-9][0-9]*\),)$/\1/p'
+}
 for _attempt in $(seq 1 120); do
-	if gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner org.freedesktop.Notifications | grep -q true; then notifications_ready=1; break; fi
-	if ! kill -0 "$notifications" 2>/dev/null; then cat "$results/notifications.log" >&2; exit 1; fi
+	panel=$(desktop_pid 2>/dev/null || :)
+	if [ -n "$panel" ] && gdbus call --session --timeout 5 --dest org.freedesktop.Notifications \
+		--object-path /org/freedesktop/Notifications --method org.freedesktop.Notifications.GetServerInformation \
+		> "$results/notifications.txt" 2>/dev/null; then break; fi
+	alive "$supervisor" 'Desktop supervisor' "$results/desktop.log"
 	sleep 1
 done
-if [ "$notifications_ready" != 1 ]; then
-	for entry in status wchan syscall; do
-		{ echo "--- mako /proc/$notifications/$entry ---"; cat "/proc/$notifications/$entry"; } >> "$results/notifications-state.txt" 2>&1 || :
-	done
-	# qemu-user has no getsockopt case for SO_PEERGROUPS (SOL_SOCKET option 59),
-	# so it forwards the option through its four-byte integer path. The kernel
-	# answers ERANGE because a peer with supplementary groups needs more room, and
-	# QEMU returns from that error without writing the required length back. sd-bus
-	# only enlarges its buffer on ERANGE, so it repeats the identical call forever
-	# and never reaches D-Bus authentication. That is an emulator defect, not a
-	# desktop defect: record it and validate the rest of the session without
-	# notifications instead of failing the whole architecture.
-	if kill -0 "$notifications" 2>/dev/null &&
-		grep -qE 'getsockopt\([0-9]+, ?1, ?59,' "$results/notifications.log"; then
-		printf '%s\n' 'getsockopt(SO_PEERGROUPS) returns ERANGE without the required length, so sd-bus never authenticates' > "$results/notifications-emulation.txt"
-		kill "$notifications"
-	else
-		cat "$results/notifications-state.txt" >&2
-		tail -100 "$results/notifications.log" >&2
-		echo 'Notification service did not register on D-Bus' >&2
-		exit 1
-	fi
-fi
+test -n "$panel"
+grep -q 'UFLinux Desktop' "$results/notifications.txt"
+settings_daemon=$panel
 pactl load-module module-null-sink sink_name=uflinux_test > "$results/audio-module.txt"
 for _attempt in $(seq 1 30); do
 	if pactl set-default-sink uflinux_test 2> "$results/audio-default-error.txt" &&
@@ -248,7 +230,7 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
         echo 'ScreenCast portal interface was never exported' >&2
         exit 1
     fi
-    for backend in gtk4 wlr; do
+    for backend in uflinux wlr; do
         backend_ready=0
         for _attempt in $(seq 1 30); do
             if gdbus call --session --dest org.freedesktop.DBus \
@@ -261,22 +243,8 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
             exit 1
         fi
     done
+    python3 /project/tests/desktop-picker-protocol.py
 fi
-mkdir -p /tmp/uflinux-settings-smoke-results
-/usr/libexec/uflinux-settingsd > /tmp/uflinux-settings-smoke-results/service.log 2>&1 &
-settings_daemon=$!; pids="$pids $settings_daemon"
-for _attempt in $(seq 1 100); do
-    if gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner org.uflinux.Settings1 | grep -q true; then break; fi
-    alive "$settings_daemon" 'Settings service' /tmp/uflinux-settings-smoke-results/service.log
-    sleep .1
-done
-gdbus call --session --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner org.uflinux.Settings1 | grep -q true
-# GDK routes libwayland's error details through its debug log. Without these,
-# a protocol failure can report only EPROTO, with no interface, object or cause.
-# Keep the wire trace in the diagnostics artifact, including output hotplug and
-# fractional-scale changes, which can race differently under qemu-user.
-G_MESSAGES_DEBUG=Gdk WAYLAND_DEBUG=client G_DEBUG=fatal-criticals UFLINUX_SETTINGS_BENCH=1 /usr/bin/uflinux-desktop --daemon > "$results/desktop.log" 2>&1 &
-panel=$!; pids="$pids $panel"
 ptyxis --standalone --title=UFLinux-Smoke -x 'sleep 600' > "$results/ptyxis.log" 2>&1 &
 terminal=$!; pids="$pids $terminal"
 for _attempt in $(seq 1 60); do
@@ -306,10 +274,8 @@ if [ "$background_ready" != 1 ]; then
 	cat "$results/background.json" "$results/desktop.log" >&2
 	exit 1
 fi
-if [ "$notifications_ready" = 1 ]; then
-	kill -0 "$notifications"
-	notify-send --expire-time=3000 UFLinux 'Desktop validation passed'
-fi
+notify-send --expire-time=3000 UFLinux 'Desktop validation passed'
+python3 /project/tests/desktop-notifications-protocol.py
 for menu_name in network sound power; do
     alive "$panel" 'Resident desktop' "$results/desktop.log"
     uflinux-desktop --panel "$menu_name" --output HEADLESS-1
@@ -322,6 +288,7 @@ popup_shown start
 uflinux-desktop --hide
 UFLINUX_DESKTOP_PID=$panel UFLINUX_DESKTOP_LOG=$results/desktop.log \
     UFLINUX_SETTINGS_DAEMON_PID=$settings_daemon sh /project/tests/settings-smoke.sh
+panel=$(desktop_pid)
 if grep -Eiq 'panicked at|thread.*panicked|CRITICAL|assertion.*failed' "$results/desktop.log"; then
     cat "$results/desktop.log" >&2
     exit 1

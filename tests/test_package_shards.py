@@ -87,7 +87,7 @@ class ShardTests(FixtureMixin, unittest.TestCase):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
                 out = Path(temporary)
                 self.fixture(out)
-                shard = out / 'package-shards/x86_64/xdg-desktop-portal-gtk4'
+                shard = out / 'package-shards/x86_64/uflinux-settings'
                 if mode == 'missing-shard':
                     shard.rename(shard.with_name('unexpected-origin'))
                 elif mode == 'missing-apk':
@@ -330,8 +330,8 @@ class InputArchiveTests(unittest.TestCase):
             command=[sys.executable,str(builder.PROJECT/'scripts/release-inputs.py'),'--arch','x86_64','--version','0.1.0']
             subprocess.run(command,cwd=root,check=True,capture_output=True)
             entries=(root/'out/SHA256SUMS-x86_64-inputs').read_text().splitlines()
-            self.assertEqual(len(entries),25)
-            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),25)
+            self.assertEqual(len(entries),22)
+            self.assertEqual(len(list((root/'out').glob('uflinux-*.tar.gz'))),22)
             (directory/'uflinux-settings/cargo-sources.tar.gz').unlink()
             rejected=subprocess.run(command,cwd=root,capture_output=True)
             self.assertNotEqual(rejected.returncode,0)

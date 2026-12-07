@@ -62,6 +62,18 @@ class SessionIdleSummaryTests(unittest.TestCase):
         self.assertIn('/usr/bin/uflinux-desktop: PSS rose from 26214400 to 47185920 bytes',
                       result['failures'])
 
+    def test_accounts_for_consolidated_desktop_processes(self):
+        for record in self.baseline:
+            record['processes'].extend([row('/usr/libexec/uflinux-settingsd', 8 * MIB),
+                                        row('/usr/bin/mako', 4 * MIB),
+                                        row('/usr/libexec/xdg-desktop-portal-gtk4', 9 * MIB)])
+        for record in self.replacement:
+            record['processes'][1]['pss_bytes'] = 35 * MIB
+        result = summary.summarize(self.baseline, self.replacement)
+        self.assertTrue(result['session_idle_checks_passed'], result['failures'])
+        self.assertEqual(result['metrics']['desktop_processes']['baseline']['pss_bytes'], 46 * MIB)
+        self.assertEqual(result['metrics']['desktop_processes']['replacement']['pss_bytes'], 35 * MIB)
+
     def test_detects_a_new_timer_and_a_new_resident_service(self):
         noisier = [session(378 * MIB, [row('/usr/bin/labwc', 30 * MIB),
                                        row('/usr/bin/uflinux-desktop', 25 * MIB, 3.0),

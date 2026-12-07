@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+# Coldplug is handled by the runlevel service. Leave explicitly disabled
+# installations alone and hand the actual startup off from the udev worker.
+[ -e /etc/runlevels/default/uflinux-bluetooth ] || exit 0
+[ -e /run/openrc/started/dbus ] || exit 0
+exec /sbin/start-stop-daemon --start --background --exec /sbin/rc-service -- --ifnotstarted bluetooth start

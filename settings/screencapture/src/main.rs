@@ -311,19 +311,26 @@ fn finish(
     main_loop.quit();
 }
 
-/// Shows a desktop notification through notify-send, when available.
+/// Send errors over the notification protocol even on a minimal install.
 fn notify(title: &str, body: &str) {
-    let Some(program) = glib::find_program_in_path("notify-send") else {
+    use glib::variant::ToVariant;
+    let Ok(bus) = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE) else {
         return;
     };
-    let _ = std::process::Command::new(program)
-        .args(["-a", APP_ID, "-u", "normal"])
-        .arg(title)
-        .arg(body)
-        .stdin(std::process::Stdio::null())
-        .stdout(std::process::Stdio::null())
-        .stderr(std::process::Stdio::null())
-        .spawn();
+    let actions: Vec<String> = Vec::new();
+    let hints = std::collections::HashMap::from([("desktop-entry", APP_ID.to_variant())]);
+    let message = (APP_ID, 0u32, "", title, body, actions, hints, -1i32).to_variant();
+    let _ = bus.call_sync(
+        Some("org.freedesktop.Notifications"),
+        "/org/freedesktop/Notifications",
+        "org.freedesktop.Notifications",
+        "Notify",
+        Some(&message),
+        None,
+        gio::DBusCallFlags::NONE,
+        1500,
+        gio::Cancellable::NONE,
+    );
 }
 
 /// Stops a running recording when the session manager terminates us. The

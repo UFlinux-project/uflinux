@@ -10,7 +10,6 @@ use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use std::{
     cell::{Cell, RefCell},
-    collections::HashSet,
     path::{Path, PathBuf},
     rc::{Rc, Weak},
     time::{Duration, Instant},
@@ -25,12 +24,6 @@ enum Row {
     File(Hit),
 }
 
-impl Row {
-    fn group(&self) -> bool {
-        matches!(self, Self::File(_))
-    }
-}
-
 pub struct Menu {
     pub window: gtk::ApplicationWindow,
     output: RefCell<String>,
@@ -38,6 +31,8 @@ pub struct Menu {
     card: gtk::Box,
     root: gtk::Overlay,
     search: gtk::SearchEntry,
+    apps_filter: gtk::ToggleButton,
+    files_filter: gtk::ToggleButton,
     store: gio::ListStore,
     selection: gtk::SingleSelection,
     view: gtk::ListView,
@@ -130,16 +125,7 @@ impl Menu {
         heading.add_css_class("start-heading");
         left.append(&heading);
         let store = gio::ListStore::new::<glib::BoxedAnyObject>();
-        let grouped = gtk::SortListModel::new(Some(store.clone()), None::<gtk::Sorter>);
-        let sections = gtk::CustomSorter::new(|a, b| {
-            let a = a.downcast_ref::<glib::BoxedAnyObject>().unwrap();
-            let b = b.downcast_ref::<glib::BoxedAnyObject>().unwrap();
-            a.borrow::<Row>()
-                .group()
-                .cmp(&b.borrow::<Row>().group())
-                .into()
-        });
-        let selection = gtk::SingleSelection::new(Some(grouped.clone()));
+        let selection = gtk::SingleSelection::new(Some(store.clone()));
         let factory = gtk::SignalListItemFactory::new();
         factory.connect_setup(|_, item| {
             let item = item.downcast_ref::<gtk::ListItem>().unwrap();
@@ -216,27 +202,6 @@ impl Menu {
             }
         });
         let view = gtk::ListView::new(Some(selection.clone()), Some(factory));
-        let headers = gtk::SignalListItemFactory::new();
-        headers.connect_setup(|_, header| {
-            let header = header.downcast_ref::<gtk::ListHeader>().unwrap();
-            let label = gtk::Label::new(None);
-            label.set_xalign(0.0);
-            label.add_css_class("start-heading");
-            header.set_child(Some(&label));
-        });
-        headers.connect_bind(|_, header| {
-            let header = header.downcast_ref::<gtk::ListHeader>().unwrap();
-            let item = header
-                .item()
-                .and_downcast::<glib::BoxedAnyObject>()
-                .unwrap();
-            let label = header.child().and_downcast::<gtk::Label>().unwrap();
-            label.set_text(&tr(if item.borrow::<Row>().group() {
-                "Files and folders"
-            } else {
-                "Applications"
-            }));
-        });
         view.set_single_click_activate(true);
         view.add_css_class("start-apps");
         view.update_property(&[gtk::accessible::Property::Label(&tr("Applications"))]);
@@ -259,15 +224,22 @@ impl Menu {
         let browse = shortcut("All Applications", "go-next-symbolic");
         left.append(&browse);
         let search = gtk::SearchEntry::builder()
-            .placeholder_text(tr("Search applications and files…"))
+            .placeholder_text(tr("Search applications…"))
             .hexpand(true)
             .build();
         search.set_width_chars(6);
         search.set_max_width_chars(24);
-        search.update_property(&[gtk::accessible::Property::Label(&tr(
-            "Search applications and files",
-        ))]);
+        search.update_property(&[gtk::accessible::Property::Label(&tr("Search applications"))]);
         left.append(&search);
+        let filters = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+        filters.add_css_class("linked");
+        let apps_filter = gtk::ToggleButton::with_label(&tr("Apps"));
+        let files_filter = gtk::ToggleButton::with_label(&tr("Files"));
+        files_filter.set_group(Some(&apps_filter));
+        apps_filter.set_active(true);
+        filters.append(&apps_filter);
+        filters.append(&files_filter);
+        left.append(&filters);
         card.append(&left);
         let right = gtk::Box::new(gtk::Orientation::Vertical, 8);
         right.add_css_class("start-places");
@@ -333,6 +305,8 @@ impl Menu {
             card,
             root,
             search,
+            apps_filter,
+            files_filter,
             store,
             selection,
             view,
@@ -372,14 +346,31 @@ impl Menu {
             }
         });
         let weak = Rc::downgrade(&menu);
+        {
+            let weak = Rc::downgrade(&menu);
+            menu.files_filter.connect_toggled(move |filter| {
+                if let Some(menu) = weak.upgrade() {
+                    let placeholder = if filter.is_active() {
+                        tr("Search files…")
+                    } else {
+                        tr("Search applications…")
+                    };
+                    menu.search.set_placeholder_text(Some(&placeholder));
+                    menu.search
+                        .update_property(&[gtk::accessible::Property::Label(&placeholder)]);
+                    menu.search.emit_by_name::<()>("changed", &[]);
+                }
+            });
+        }
         menu.search.connect_changed(move |_| {
             if let Some(menu) = weak.upgrade() {
                 menu.failure("");
                 menu.search_selection_explicit.set(false);
-                menu.indexed.set_text(&menu.search.text());
-                let searching = !menu.search.text().trim().is_empty();
-                grouped.set_section_sorter(searching.then_some(&sections));
-                menu.view.set_header_factory(searching.then_some(&headers));
+                if menu.files_filter.is_active() {
+                    menu.indexed.set_text(&menu.search.text());
+                } else {
+                    menu.indexed.set_text("");
+                }
                 menu.rebuild();
                 if menu.store.n_items() != 0 {
                     menu.selection.set_selected(0);
@@ -488,6 +479,7 @@ impl Menu {
         self.dismiss_confirmation();
         self.all.set(false);
         self.search.set_text("");
+        self.apps_filter.set_active(true);
         self.failure("");
         self.rebuild();
         if self.store.n_items() > 0 {
@@ -803,51 +795,28 @@ impl Menu {
         let searching = !query.trim().is_empty();
         let mut rows = Vec::new();
         let mut status = "";
-        if searching {
-            self.indexed.results(|apps, files| {
-                let mut app_ids = HashSet::new();
-                let mut paths = HashSet::new();
-                for hit in &apps.hits {
-                    let Some(entry) = data
-                        .entries
-                        .iter()
-                        .find(|entry| entry.path.as_deref() == Some(Path::new(&hit.path)))
-                    else {
-                        continue;
+        if self.files_filter.is_active() {
+            if searching {
+                self.indexed.results(|files| {
+                    rows.extend(files.hits.iter().cloned().map(Row::File));
+                    status = if files.unavailable {
+                        "File search unavailable"
+                    } else if files.pending {
+                        "Searching…"
+                    } else {
+                        ""
                     };
-                    if app_ids.insert(entry.id.clone()) {
-                        paths.insert(hit.path.clone());
-                        rows.push(Row::App(entry.clone()));
-                    }
-                }
-                rows.extend(
-                    catalog::search(&data.entries, &query)
-                        .into_iter()
-                        .filter(|entry| app_ids.insert(entry.id.clone()))
-                        .take(20)
-                        .map(|entry| {
-                            if let Some(path) = &entry.path {
-                                paths.insert(path.to_string_lossy().into_owned());
-                            }
-                            Row::App(entry)
-                        }),
-                );
-                rows.extend(
-                    files
-                        .hits
-                        .iter()
-                        .filter(|hit| paths.insert(hit.path.clone()))
-                        .cloned()
-                        .map(Row::File),
-                );
-                status = match (apps.unavailable, files.unavailable) {
-                    (true, true) => "Indexed search unavailable",
-                    (true, false) => "Indexed application search unavailable",
-                    (false, true) => "File search unavailable",
-                    _ if apps.pending || files.pending => "Searching…",
-                    _ => "",
-                };
-            });
+                });
+            } else {
+                status = "Type a file name to search";
+            }
+        } else if searching {
+            rows.extend(
+                catalog::search(&data.entries, &query)
+                    .into_iter()
+                    .take(20)
+                    .map(Row::App),
+            );
         } else {
             let entries = if self.all.get() {
                 &data.entries

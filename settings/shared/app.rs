@@ -15,6 +15,7 @@ pub enum Surface {
     Quick,
 }
 type Binding = Box<dyn Fn(&Snapshot) -> bool>;
+type LocalAction = Rc<dyn Fn(Action) -> std::pin::Pin<Box<dyn std::future::Future<Output = Result<serde_json::Value>>>>>;
 pub struct App {
     pub application: gtk::Application,
     pub state: RefCell<Snapshot>,
@@ -48,6 +49,7 @@ pub struct App {
     /// Set by the desktop process, which draws the wallpaper. Appearance is
     /// validated and stored by the service, but the pixels belong to the shell.
     pub background_request: RefCell<Option<Rc<dyn Fn()>>>,
+    pub local_action: RefCell<Option<LocalAction>>,
 }
 pub const PAGES: &[(&str, &str)] = &[
     ("network", "Network"),
@@ -115,6 +117,7 @@ pub fn run() {
             subscriptions: RefCell::new(Vec::new()),
             agent_request: RefCell::new(None),
             background_request: RefCell::new(None),
+            local_action: RefCell::new(None),
         });
         let action = gio::SimpleAction::new("close-quick", None);
         let weak = Rc::downgrade(&app);
@@ -243,8 +246,8 @@ impl App {
             subscriptions: RefCell::new(Vec::new()),
             agent_request: RefCell::new(None),
             background_request: RefCell::new(None),
+            local_action: RefCell::new(None),
         });
-        app.connect();
         app
     }
 
@@ -373,6 +376,10 @@ impl App {
         let Ok(state) = serde_json::from_str::<Snapshot>(raw) else {
             return;
         };
+        self.receive_snapshot(&state);
+    }
+
+    pub fn receive_snapshot(self: &Rc<Self>, state: &Snapshot) {
         let previous = self.state.replace(state.clone());
         widgets::apply_color_scheme(&state.appearance.color_scheme);
         if self.desktop_mode && previous.appearance != state.appearance {
@@ -393,7 +400,7 @@ impl App {
         }
         for bindings in [&self.full_bindings, &self.quick_bindings] {
             let mut previous = std::mem::take(&mut *bindings.borrow_mut());
-            previous.retain(|callback| callback(&state));
+            previous.retain(|callback| callback(state));
             bindings.borrow_mut().extend(previous);
         }
         self.error(state.error.as_deref().unwrap_or_default());
@@ -463,11 +470,15 @@ impl App {
         }
         let weak = Rc::downgrade(self);
         let desktop_mode = self.desktop_mode;
+        let local = self.local_action.borrow().clone();
         if desktop_mode {
             self.request_agent();
         }
         glib::MainContext::default().spawn_local(async move {
             let result = async {
+                if let Some(execute) = local {
+                    return execute(action.clone()).await;
+                }
                 if !desktop_mode {
                     let connection = gio::bus_get_future(gio::BusType::Session)
                         .await

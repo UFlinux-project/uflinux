@@ -30,7 +30,7 @@ user=pwd.getpwnam('alice')
 environment=None
 for entry in Path('/proc').glob('[0-9]*/exe'):
     try:
-        if entry.resolve().name=='uflinux-settingsd' and entry.parent.stat().st_uid==user.pw_uid:
+        if entry.resolve().name=='uflinux-desktop' and b'--daemon' in (entry.parent/'cmdline').read_bytes().split(b'\0') and entry.parent.stat().st_uid==user.pw_uid:
             environment=dict(item.split('=',1) for item in (entry.parent/'environ').read_bytes().decode().split('\0') if '=' in item);break
     except OSError: pass
 assert environment, 'The installed Settings session is missing'

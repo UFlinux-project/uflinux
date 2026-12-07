@@ -48,8 +48,9 @@ def processes(name):
             pass
 
 for _ in range(90):
-    daemons = list(processes("uflinux-setting"))  # Linux comm is truncated to 15 bytes.
-    daemons = [pid for pid in daemons if Path(f"/proc/{pid}/exe").resolve().name == "uflinux-settingsd"]
+    daemons = list(processes("uflinux-desktop"))
+    daemons = [pid for pid in daemons
+               if b"--daemon" in Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")]
     if daemons:
         break
     time.sleep(1)

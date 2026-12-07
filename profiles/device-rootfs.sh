@@ -190,7 +190,7 @@ enable_service() {
 
 enable_service sysinit uflinux-splash devfs dmesg udev udev-trigger udev-settle hwdrivers
 enable_service boot hwclock modules sysctl hostname bootmisc syslog uflinux-device uflinux-zram gsr-kms-capability
-enable_service default uflinux-splash-stop dbus elogind iwd connman connman-vpn bluetooth tlp uflinux-acpid uflinux-routes greetd
+enable_service default uflinux-splash-stop dbus elogind iwd connman uflinux-bluetooth tlp uflinux-acpid uflinux-routes greetd
 mkdir -p /etc/runlevels/tty
 for service in /etc/runlevels/default/*; do
 	[ "${service##*/}" = greetd ] || cp -P "$service" /etc/runlevels/tty/

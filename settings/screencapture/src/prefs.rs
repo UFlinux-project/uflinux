@@ -1,4 +1,4 @@
-//! Reads user preferences from uflinux-settingsd over D-Bus.
+//! Reads user preferences from the desktop Settings service over D-Bus.
 //!
 //! The tool never writes preferences and never talks to the daemon again after
 //! this single call, which keeps it daemonless: if the daemon is not running the

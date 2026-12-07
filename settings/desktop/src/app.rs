@@ -33,6 +33,10 @@ pub struct App {
     panel: RefCell<Option<Rc<Panel>>>,
     background: RefCell<Option<Rc<Background>>>,
     pub quick: Rc<settings_ui::app::App>,
+    pub refresh: Rc<crate::login_refresh::Refresh>,
+    pub notifications: Rc<crate::notifications::Center>,
+    portal: RefCell<Option<uflinux_portal::Service>>,
+    session_settings: RefCell<Option<Rc<uflinux_settings_daemon::Session>>>,
     activation: RefCell<Instant>,
     output: RefCell<String>,
     clock_output: RefCell<Option<String>>,
@@ -44,6 +48,9 @@ pub struct App {
 
 pub fn run() {
     tune_allocator();
+    // GDK queries the Settings portal during startup. This process hosts that
+    // service, so read the host settings directly and avoid self-activation.
+    gtk::disable_portals();
     let application = gtk::Application::builder()
         .application_id("org.uflinux.Desktop")
         .flags(gio::ApplicationFlags::HANDLES_COMMAND_LINE)
@@ -72,10 +79,14 @@ pub fn run() {
             application: application.clone(),
             agent: RefCell::new(None),
             authorization_active: std::cell::Cell::new(false),
+            session_settings: RefCell::new(None),
             menu: RefCell::new(None),
             panel: RefCell::new(None),
             background: RefCell::new(None),
             quick: settings_ui::app::App::for_desktop(application),
+            refresh: Rc::default(),
+            notifications: crate::notifications::Center::new(application),
+            portal: RefCell::new(None),
             activation: RefCell::new(Instant::now()),
             output: RefCell::new(String::new()),
             clock_output: RefCell::new(None),
@@ -124,6 +135,54 @@ pub fn run() {
             }
         })));
         app.apply_appearance();
+        let connection = application.dbus_connection();
+        if let Some(connection) = &connection {
+            if let Err(error) = app.notifications.register(connection) {
+                eprintln!("uflinux-desktop notifications: {error}");
+            }
+        }
+        let refresh = Rc::downgrade(&app.refresh);
+        let shell = Rc::downgrade(&app);
+        let weak = Rc::downgrade(&app.quick);
+        glib::spawn_future_local(async move {
+            let Some(connection) = connection else {
+                if let Some(quick) = weak.upgrade() {
+                    quick.error("No user D-Bus session is available");
+                }
+                return;
+            };
+            let on_change = weak.clone();
+            let result = uflinux_settings_daemon::Session::start(
+                connection,
+                Some(Box::new(move |state| {
+                    if let Some(refresh) = refresh.upgrade() {
+                        refresh.network(&state.network);
+                    }
+                    if let Some(quick) = on_change.upgrade() {
+                        quick.receive_snapshot(state);
+                    }
+                })),
+            )
+            .await;
+            if let Some(quick) = weak.upgrade() {
+                match result {
+                    Ok(service) => {
+                        let service = Rc::new(service);
+                        if let Some(shell) = shell.upgrade() {
+                            shell.session_settings.replace(Some(service.clone()));
+                        }
+                        quick.local_action.replace(Some(Rc::new(move |action| {
+                            let service = service.clone();
+                            Box::pin(async move { service.execute(action).await })
+                        })));
+                    }
+                    Err(error) => {
+                        quick.error(&error);
+                        eprintln!("uflinux-desktop settings: {error}");
+                    }
+                }
+            }
+        });
         let action = gio::SimpleAction::new("hide", None);
         let weak = Rc::downgrade(&app);
         action.connect_activate(move |_, _| {
@@ -151,6 +210,14 @@ pub fn run() {
             }
         });
         application.add_action(&action);
+        let action = gio::SimpleAction::new("ensure-portal", None);
+        let weak = Rc::downgrade(&app);
+        action.connect_activate(move |_, _| {
+            if let Some(app) = weak.upgrade() {
+                app.ensure_portal();
+            }
+        });
+        application.add_action(&action);
         let action = gio::SimpleAction::new("quit", None);
         let weak = application.downgrade();
         action.connect_activate(move |_, _| {
@@ -171,7 +238,12 @@ pub fn run() {
             .iter()
             .map(|v| v.to_string_lossy().into_owned())
             .collect();
-        if args.iter().any(|arg| arg == "--quit") {
+        if args
+            .iter()
+            .any(|arg| arg == "--ensure-portal" || arg == uflinux_portal::BUS_NAME)
+        {
+            app.ensure_portal();
+        } else if args.iter().any(|arg| arg == "--quit") {
             application.quit();
         } else if args.iter().any(|arg| arg == "--hide") {
             app.hide();
@@ -190,7 +262,10 @@ pub fn run() {
                 return glib::ExitCode::FAILURE;
             }
             app.open_quick(panel, output);
-        } else if !args.iter().any(|arg| arg == "--daemon") {
+        } else if !args
+            .iter()
+            .any(|arg| arg == "--daemon" || arg == "--activate")
+        {
             let output = args
                 .iter()
                 .position(|arg| arg == "--output")
@@ -218,12 +293,30 @@ pub fn run() {
 }
 
 impl App {
+    fn ensure_portal(&self) {
+        if self
+            .portal
+            .borrow()
+            .as_ref()
+            .is_some_and(uflinux_portal::Service::is_running)
+        {
+            return;
+        }
+        match uflinux_portal::Service::start() {
+            Ok(service) => {
+                self.portal.replace(Some(service));
+            }
+            Err(error) => eprintln!("uflinux-desktop portal: {error}"),
+        }
+    }
+
     pub fn catalog_changed(&self, catalog: &crate::catalog::Catalog) {
         if let Some(panel) = self.panel.borrow().as_ref() {
             panel.set_catalog(catalog);
         }
     }
     pub fn toggle(&self, output: &str) {
+        self.notifications.set_output(output);
         // Only the other surfaces are closed, and only once this dispatch is
         // over; see `defer_close`. The start menu is either already hidden (the
         // toggle closed it) or is being presented now, so it is kept either way.
@@ -270,6 +363,7 @@ impl App {
         }
     }
     pub fn open_quick(self: &Rc<Self>, panel: &str, output: &str) {
+        self.notifications.set_output(output);
         if !["network", "sound", "power"].contains(&panel) {
             return;
         }
@@ -281,11 +375,16 @@ impl App {
         self.report_status();
     }
     pub fn show_clock(&self, clock: &gtk::Popover, output: &str) {
+        if let Some(settings) = self.session_settings.borrow().as_ref() {
+            settings.refresh_clock();
+        }
+        self.notifications.set_output(output);
         self.defer_close(None, Some(clock), None, false, false);
         self.clock_output.replace(Some(output.to_string()));
         self.report_status();
     }
     pub fn show_tray(&self, tray: &gtk::Popover, output: &str) {
+        self.notifications.set_output(output);
         self.defer_close(None, None, Some(tray), false, false);
         self.tray_output.replace(Some(output.to_string()));
         self.report_status();
@@ -295,6 +394,7 @@ impl App {
         self.report_status();
     }
     pub fn task_opened(&self, output: &str) {
+        self.notifications.set_output(output);
         self.task_output.replace(Some(output.to_string()));
         self.report_status();
     }

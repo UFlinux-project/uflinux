@@ -54,7 +54,7 @@ class WireTests(unittest.TestCase):
         self.assertIn('printing: PrintingSystemAction,', self.model)
 
     def test_the_daemon_probes_and_dispatches(self):
-        daemon = read(ROOT / 'settings/daemon/src/main.rs')
+        daemon = read(ROOT / 'settings/daemon/src/lib.rs')
         session = read(ROOT / 'settings/daemon/src/session.rs')
         self.assertIn('mod printing;', daemon)
         self.assertIn('refresh_printing', session)

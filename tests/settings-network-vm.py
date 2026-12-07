@@ -59,7 +59,7 @@ def live_environment():
     # failed the run with no word about the session still around it.
     deadline = time.monotonic() + 45
     while True:
-        for name in ('uflinux-settingsd', 'labwc'):
+        for name in ('uflinux-desktop', 'labwc'):
             for entry in Path('/proc').glob('[0-9]*/exe'):
                 try:
                     if entry.resolve().name == name and entry.parent.stat().st_uid == user.pw_uid:

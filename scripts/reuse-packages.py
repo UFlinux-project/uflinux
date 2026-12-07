@@ -47,7 +47,7 @@ import sbom
 # than a lockfile entry, so it only matches on a release tag that reuses an
 # already published release.
 REUSABLE_ORIGINS = ("musl", "connman", "gpu-screen-recorder", "uflinux-regreet",
-                    "uflinux-settings", "xdg-desktop-portal-gtk4",
+                    "uflinux-settings",
                     "simp1e-cursors", "uflinux", "uflinux-nvidia")
 APK_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+~-]*\.apk")
 RELEASES_LIMIT = 1024 * 1024

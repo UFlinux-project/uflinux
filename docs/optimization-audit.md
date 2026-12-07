@@ -558,3 +558,66 @@ OpenRC parallel startup, and Zstandard boot-image compression already exist in
 the current code. Recommending those as new work would duplicate existing work.
 Collect fresh baselines for the current binaries before attributing older
 Ironbar-versus-desktop measurements to this working tree. Priority 16 is how.
+
+## Desktop consolidation audit
+
+The desktop now hosts session Settings, the notification server, and the GTK4
+portal backend. It shares the GTK main context across panel and portal
+surfaces. The ported protocol handlers use their own single-threaded D-Bus
+executor. A picker uses the normal Files process and its location, directory
+list, and sidebar components. Opening only a picker skips thumbnails and the
+transfer queue.
+
+| Startup path | Services and decision |
+| --- | --- |
+| Early OpenRC | Keep devfs, dmesg, udev and its trigger/settle, hwdrivers, modules, sysctl, hostname, hwclock, bootmisc, and syslog. Splash, live root, resize, and zram are profile-specific boot work. Check device readiness and boot timing before changing their ordering. |
+| Core system and login | Keep D-Bus, elogind, greetd, labwc, iwd, and ConnMan available at login. Routes and TLP apply system policy and the ACPI listener handles physical buttons. Test each on installed hardware before changing startup. |
+| VPN and Bluetooth | ConnMan VPN ships activation support. Removing its boot start can affect saved tunnel reconnect and route restoration. BlueZ starts before the first Bluetooth control so previously paired input and audio devices can reconnect. Require those tests before switching either to on-demand. |
+| Session startup | Keep PipeWire, WirePlumber and the Pulse endpoint ordered for audio and screencasting, including the isolated RDS profile. Theme and scanner-menu synchronization are one-shot. Software index refresh is background work. Measure its transient memory and I/O separately from settled idle. |
+| D-Bus and optional features | Keep the portal frontend, permission store, document portal, and wlr backend available to activate. Printing, RDS, and their workers depend on their feature settings. Preserve AT-SPI activation for accessibility. Files and Search already activate on demand. The desktop icon provider has to keep the desktop folder synchronized while icons are visible. |
+| Desktop | Share decoded wallpaper pixels across equal outputs and decode off the GTK thread. Read clock status on demand, use power events, defer full Settings probes until requested, and wait on the Wayland display reply with one deadline. Notification windows and visible history rows are created on demand. |
+
+GtkListView, GtkCalendar, and GtkPopover handle list virtualization, date
+selection and anchored popovers in the shell. Libadwaita's AdwToastOverlay is
+designed for application windows. A desktop-wide banner still needs a layer
+surface, monitor placement, and notification state. AdwActionRow could replace
+some of the shell's hand-built quick controls and AdwAlertDialog fits short
+decisions such as the Files overwrite prompt. The resident shell uses GTK4 with
+theme-aware notification cards. A native-libadwaita shell comparison needs an
+installed build with the same renderer, theme, and accessibility settings before
+changing the resident dependency.
+
+Use the whole-session collector on three clean launches per build. Compare
+untouched idle, post-portal idle, and idle after 100 menu and notification
+cycles. Test a cold Files picker and a warm picker with one Files window open.
+Keep the kernel, display setup, wallpaper, and installed workload fixed.
+Report PSS by anonymous, file and shared-memory pages, plus MemAvailable, cache,
+swap and wakeups. A shared executable mapping is reclaimable while a decoded
+heap buffer remains private. The live image's tmpfs is a separate measurement
+from the installed system. Keep zram and kernel reclaim defaults until a
+pressure test demonstrates an improvement.
+
+The desktop APK requires the Apps package capability uflinux-files-picker=1.
+Build and publish the Apps package with that capability before assembling
+release images. The desktop provides a transition alias for older GTK4 portal
+configuration and takes over the session Settings service at the next login.
+
+### Headless comparison
+
+A local x86_64 Alpine container ran private labwc sessions with Cairo, the same
+wallpaper and GTK runtime, and the portal backend activated in both builds.
+The table reports median summed PSS for the desktop process set, across three
+launches per variant, sampled three seconds after D-Bus readiness.
+
+| Outputs | Previous desktop processes | Integrated desktop processes | PSS reduction |
+| --- | ---: | ---: | ---: |
+| 1 | 79.3 MiB | 62.7 MiB | 21% |
+| 2 | 82.7 MiB | 67.2 MiB | 19% |
+
+The previous set contains the shell, supervisor, settings daemon, Mako and
+GTK4 portal. The integrated set contains the shell and supervisor. Anonymous
+PSS fell from 26.3 to 18.6 MiB on one output and from 27.2 to 19.4 MiB on two.
+The fixture excludes the compositor, sandbox document FUSE, hardware drivers
+and other system services from that process total. The installed 512 MiB
+baseline, sustained wakeups, real GPU and multi-architecture boot still need
+their release validation.

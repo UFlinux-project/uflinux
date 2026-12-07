@@ -88,6 +88,8 @@ case "$name" in
     uflinux-desktop)
         run --daemon
         wait_for has_name org.uflinux.Desktop
+        wait_for has_name org.uflinux.Settings1
+        session_state >/dev/null
         "$binary" --panel sound
         "$binary" --panel power
         "$binary" --hide
@@ -111,18 +113,11 @@ case "$name" in
         kill -TERM "$app"
         wait_app
         ;;
-    uflinux-settingsd)
-        run
-        wait_for has_name org.uflinux.Settings1
-        session_state >/dev/null
-        kill -TERM "$app"
-        wait_app
-        ;;
     uflinux-settingsctl)
         # The companion can still generate its own BOLT data. Keep its LLVM
         # counters separate from the CLI's counters.
         LLVM_PROFILE_FILE="$scratch/companion.profraw" \
-            "$release/uflinux-settingsd$suffix" >"$scratch/companion.log" 2>&1 &
+            "$release/uflinux-desktop$suffix" --headless-settings >"$scratch/companion.log" 2>&1 &
         companion=$!
         wait_for has_name org.uflinux.Settings1
         "$binary" status | grep -q '^{'

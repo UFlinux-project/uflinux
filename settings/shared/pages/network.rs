@@ -44,6 +44,19 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
         .hhomogeneous(true)
         .vhomogeneous(true)
         .build();
+    let updating = Rc::new(Cell::new(false));
+    let changing = updating.clone();
+    let weak = Rc::downgrade(app);
+    stack.connect_visible_child_name_notify(move |stack| {
+        if !changing.get()
+            && stack.is_mapped()
+            && stack.visible_child_name().as_deref() == Some("vpn")
+        {
+            if let Some(app) = weak.upgrade() {
+                app.execute(Action::VpnActivate {}, None);
+            }
+        }
+    });
     let switcher = gtk::StackSwitcher::new();
     switcher.set_stack(Some(&stack));
     let frame = column();
@@ -60,11 +73,13 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
                 || s.network.wifi_software_blocked,
             s.network.technologies.iter().any(|t| t.kind == "ethernet"),
             s.bluetooth.available,
-            s.vpn.available && (matches!(surface, Surface::Full) || !s.vpn.tunnels.is_empty()),
+            (s.vpn.available || s.vpn.activatable)
+                && (matches!(surface, Surface::Full) || !s.vpn.tunnels.is_empty()),
         ];
         let Some(app) = weak.upgrade() else {
             return;
         };
+        updating.set(true);
         for (index, (id, label)) in TABS.into_iter().enumerate() {
             if !pages.borrow().contains_key(id) && present[index] {
                 let child = match id {
@@ -80,6 +95,7 @@ pub fn tabs(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool) {
                 page.set_visible(present[index]);
             }
         }
+        updating.set(false);
     });
 }
 
@@ -263,6 +279,17 @@ fn bluetooth_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
 
 fn vpn_tab(app: &Rc<App>, surface: Surface) -> gtk::Box {
     let tab = column();
+    let activate = button(app, "Start VPN service", || Action::VpnActivate {});
+    activate.set_visible(false);
+    tab.append(&activate);
+    app.bind_for(surface, &activate, {
+        let activate = activate.downgrade();
+        move |state| {
+            if let Some(activate) = activate.upgrade() {
+                activate.set_visible(state.vpn.activatable && !state.vpn.available);
+            }
+        }
+    });
     let import = gtk::Button::with_label("Import WireGuard configuration…");
     let weak = Rc::downgrade(app);
     import.connect_clicked(move |_| {

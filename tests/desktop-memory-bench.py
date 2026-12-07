@@ -82,7 +82,7 @@ def main():
     parser.add_argument('--legacy-dir', type=Path, required=True, help='Original settings release binaries')
     parser.add_argument('--ironbar', type=Path, required=True, help='Original Ironbar executable')
     parser.add_argument('--desktop', type=Path, required=True, help='Replacement executable')
-    parser.add_argument('--daemon', type=Path, required=True, help='Identical settings daemon for both sessions')
+    parser.add_argument('--daemon', type=Path, required=True, help='Standalone Settings daemon used by the legacy baseline')
     parser.add_argument('--output', type=Path, required=True)
     parser.add_argument('--cycles', type=int, default=100)
     parser.add_argument('--idle-seconds', type=float, default=60)
@@ -148,9 +148,9 @@ def main():
             spawn('login1', [sys.executable, fixtures['mock-login1.py']])
             wait_for(lambda: (runtime / 'wayland-0').is_socket(), 'Wayland socket')
             wait_for(lambda: dbus_owned('net.connman') and dbus_owned('org.freedesktop.login1'), 'device fixtures')
-            daemon = spawn('settingsd', [args.daemon])
-            wait_for(lambda: dbus_owned('org.uflinux.Settings1'), 'Settings service')
             if args.mode == 'baseline':
+                daemon = spawn('settingsd', [args.daemon])
+                wait_for(lambda: dbus_owned('org.uflinux.Settings1'), 'Settings service')
                 panel = spawn('ironbar', [args.ironbar, '-c', ROOT / 'tests/fixtures/ironbar-baseline/ironbar.toml',
                                           '-t', ROOT / 'tests/fixtures/ironbar-baseline/ironbar.css'])
                 primary = spawn('start', [args.legacy_dir / 'uflinux-start-menu', '--daemon'])
@@ -161,7 +161,8 @@ def main():
                 # needs no copy of the binary on PATH.
                 env['LABWC_PID'] = str(compositor.pid)
                 supervisor = spawn('desktop-supervisor', [args.desktop, '--supervise'])
-                accounting = [daemon, supervisor]
+                accounting = [supervisor]
+                wait_for(lambda: dbus_owned('org.uflinux.Settings1'), 'integrated Settings service')
                 wait_for(lambda: json.loads(run([args.desktop, '--status']))['ready'], 'desktop readiness')
                 reply = run(['gdbus', 'call', '--session', '--dest', 'org.freedesktop.DBus',
                              '--object-path', '/org/freedesktop/DBus', '--method',
@@ -252,7 +253,7 @@ def main():
                                         'desktop': digest(args.desktop if args.mode == 'replacement' else args.legacy_dir / 'uflinux-start-menu'),
                                         **({'ironbar': digest(args.ironbar), 'settings': digest(args.legacy_dir / 'uflinux-settings')}
                                            if args.mode == 'baseline' else {})},
-                      'accounted_processes': ['settingsd', 'ironbar', 'start'] if args.mode == 'baseline' else ['settingsd', 'supervisor and descendants'],
+                      'accounted_processes': ['settingsd', 'ironbar', 'start'] if args.mode == 'baseline' else ['supervisor and descendants'],
                       'memory': {'settled_pss_bytes': settled, 'exercised_pss_bytes': exercised,
                                  'warmed_pss_bytes': warmed, 'cycled_pss_bytes': cycled},
                       'file_descriptors': {'warmed': before_fds, 'cycled': after_fds},

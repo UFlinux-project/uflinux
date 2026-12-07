@@ -1,0 +1,159 @@
+//! Core abstractions for the XDG Desktop Portal.
+//!
+//! This module provides the central infrastructure for D-Bus communication, session
+//! management, and the Request/Response lifecycle.
+//!
+//! # Architecture
+//!
+//! The D-Bus objects (Portals, Requests, Sessions) all live within a Tokio async runtime.
+//! When a portal receives a D-Bus method call, it typically:
+//! 1. Starts a Tokio task to handle the request.
+//! 2. Uses `crate::gui::run_ui_task` to dispatch any necessary GTK operations to the main thread.
+//! 3. Creates a `Request` object on the D-Bus to allow the caller to track or cancel the operation.
+//! 4. Yields a `Response` back over D-Bus when the GTK task completes.
+//!
+//! # Invariants
+//!
+//! - All `zbus` interfaces implemented in this crate must execute their methods
+//!   without blocking the Tokio worker threads.
+//! - The `Portal` struct is the anchor. Its destruction unregisters the D-Bus name.
+//!
+use {
+    crate::gui::UiProxy,
+    thiserror::Error,
+    zbus::{Connection, fdo::RequestNameFlags},
+};
+
+#[cfg(feature = "access")]
+use crate::portals::access::dbus::Access;
+#[cfg(feature = "account")]
+use crate::portals::account::dbus::Account;
+#[cfg(feature = "app_chooser")]
+use crate::portals::app_chooser::dbus::AppChooser;
+#[cfg(feature = "clipboard")]
+use crate::portals::clipboard::dbus::ClipboardPortal;
+#[cfg(feature = "dynamic_launcher")]
+use crate::portals::dynamic_launcher::dbus::DynamicLauncher;
+#[cfg(feature = "email")]
+use crate::portals::email::dbus::Email;
+#[cfg(feature = "file_chooser")]
+use crate::portals::file_chooser::dbus::FileChooser;
+#[cfg(feature = "inhibit")]
+use crate::portals::inhibit::dbus::Inhibit;
+#[cfg(feature = "lockdown")]
+use crate::portals::lockdown::dbus::LockdownPortal;
+#[cfg(feature = "notification")]
+use crate::portals::notification::dbus::Notification;
+#[cfg(feature = "print")]
+use crate::portals::print::dbus::Print;
+#[cfg(feature = "settings")]
+use crate::portals::settings::dbus::SettingsPortal;
+#[cfg(feature = "usb")]
+use crate::portals::usb::dbus::UsbPortal;
+
+pub mod request;
+pub mod response;
+pub mod session;
+pub mod session_manager;
+
+pub(crate) const NAME: &str = "org.freedesktop.impl.portal.desktop.uflinux";
+pub(crate) const DBUS_PATH: &str = "/org/freedesktop/portal/desktop";
+
+#[derive(Debug, Error)]
+pub enum PortalError {
+    #[error("Could not connect to session bus")]
+    Connection(#[source] zbus::Error),
+    #[error("Could not acquire name {}", NAME)]
+    AcquireName(#[source] zbus::Error),
+    #[error("Could not add an interface")]
+    AddInterface(#[source] zbus::Error),
+}
+
+/// The core portal state, holding the main D-Bus connection.
+///
+/// This struct acts as the central anchor for the D-Bus lifecycle. When this is dropped,
+/// the underlying zbus `Connection` and `ObjectServer` are torn down, which unregisters
+/// our D-Bus name.
+pub struct Portal {
+    _session: Connection,
+}
+
+impl Portal {
+    /// Creates the D-Bus interfaces and attempts to acquire the portal name.
+    ///
+    /// This method registers all specific portal implementations on the session bus.
+    /// It must be called from within a Tokio async context, and typically runs on a
+    /// dedicated background thread to prevent blocking the GTK main loop.
+    pub async fn create(proxy: &UiProxy) -> Result<Self, PortalError> {
+        let session = Connection::session()
+            .await
+            .map_err(PortalError::Connection)?;
+
+        let session_manager =
+            crate::core::session_manager::SessionManager::new(session.clone(), 10);
+        let session_manager_clone = session_manager.clone();
+
+        tokio::spawn(async move {
+            if let Err(e) = session_manager_clone.run().await {
+                tracing::error!("SessionManager failed: {}", e);
+            }
+        });
+
+        let system_conn = match Connection::system().await {
+            Ok(conn) => Some(conn),
+            Err(e) => {
+                tracing::warn!(
+                    "Could not connect to system bus: {}. Inhibit portal will not use logind.",
+                    e
+                );
+                None
+            }
+        };
+
+        macro_rules! add {
+            ($interface:expr) => {
+                session
+                    .object_server()
+                    .at(DBUS_PATH, $interface)
+                    .await
+                    .map_err(PortalError::AddInterface)?;
+            };
+        }
+        #[cfg(feature = "file_chooser")]
+        add!(FileChooser::new(session.clone(), session_manager.clone()));
+        #[cfg(feature = "email")]
+        add!(Email::new(session_manager.clone()));
+        #[cfg(feature = "access")]
+        add!(Access::new(proxy, session_manager.clone()));
+        #[cfg(feature = "account")]
+        add!(Account::new(proxy, session_manager.clone()));
+        #[cfg(feature = "notification")]
+        add!(Notification::new(Some(session.clone())).await);
+        #[cfg(feature = "dynamic_launcher")]
+        add!(DynamicLauncher::new(proxy, session_manager.clone()));
+        #[cfg(feature = "print")]
+        add!(Print::new(proxy, session_manager.clone()));
+        #[cfg(feature = "inhibit")]
+        add!(Inhibit::new(session_manager.clone(), system_conn).await);
+        #[cfg(feature = "settings")]
+        add!(SettingsPortal::new(proxy, session.object_server().clone()));
+        #[cfg(feature = "lockdown")]
+        add!(LockdownPortal::new());
+        #[cfg(feature = "app_chooser")]
+        add!(AppChooser::new(proxy, session_manager.clone()));
+        #[cfg(feature = "usb")]
+        add!(UsbPortal::new(proxy, session_manager.clone()));
+        #[cfg(feature = "clipboard")]
+        add!(ClipboardPortal::new(
+            session.clone(),
+            proxy.clone(),
+            session_manager.clone()
+        ));
+
+        session
+            .request_name_with_flags(NAME, RequestNameFlags::DoNotQueue.into())
+            .await
+            .map_err(PortalError::AcquireName)?;
+        Ok(Self { _session: session })
+    }
+}

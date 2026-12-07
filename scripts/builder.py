@@ -498,7 +498,6 @@ PACKAGE_NAMES = {
     "connman": {"connman", "connman-dbg", "connman-dev", "connman-doc", "connman-openrc",
                 "connman-vpn", "connman-vpn-openrc"},
     "uflinux-regreet": {"uflinux-regreet"},
-    "xdg-desktop-portal-gtk4": {"xdg-desktop-portal-gtk4"},
     "gpu-screen-recorder": {"gpu-screen-recorder", "gpu-screen-recorder-dbg",
                             "gpu-screen-recorder-dev", "gpu-screen-recorder-doc"},
     "uflinux-settings": {"uflinux-settings", "uflinux-settings-daemon", "uflinux-settings-dbg",
@@ -512,7 +511,7 @@ PACKAGE_NAMES = {
     "uflinux-nvidia": {"uflinux-nvidia", "uflinux-nvidia-libs", "uflinux-nvidia-utils",
                        "uflinux-nvidia-firmware", "uflinux-nvidia-opencl"},
 }
-CARGO_ORIGINS = {"uflinux-regreet", "uflinux-settings", "xdg-desktop-portal-gtk4"}
+CARGO_ORIGINS = {"uflinux-regreet", "uflinux-settings"}
 # Origins that exist on some architectures only. The NVIDIA driver is published for
 # x86_64 alone because the open kernel modules the kernel repository builds for the
 # "nvidia" flavour are x86_64-only, so no other architecture may compile, merge,
@@ -577,7 +576,7 @@ def stage_musl_aport(archive, destination):
 # matters on machines with an NVIDIA GPU, and the ISO boots those machines with
 # the in-kernel nouveau driver instead; shipping the vendor blob on the ISO would
 # put it on every image to serve a minority of them.
-ISO_EXCLUDED_PACKAGES = {"uflinux-device"} | PACKAGE_NAMES["uflinux-nvidia"]
+ISO_EXCLUDED_PACKAGES = {"uflinux-device", "uflinux-settings-daemon"} | PACKAGE_NAMES["uflinux-nvidia"]
 
 
 def omit_modloop_firmware(update_kernel):
@@ -1122,7 +1121,7 @@ class Builder:
         apkbuild = source / "uflinux/APKBUILD"
         apkbuild.write_text(re.sub(r"^pkgver=.*$", "pkgver=" + self.args.version, apkbuild.read_text(), flags=re.M))
         # Only fetch the selected origin's sources in a package shard.
-        for origin in ("connman", "uflinux-regreet", "gpu-screen-recorder", "xdg-desktop-portal-gtk4"):
+        for origin in ("connman", "uflinux-regreet", "gpu-screen-recorder"):
             if origin in selected:
                 archive = download(LOCK["sources"][origin], self.cache / "downloads")
                 suffix = "tar.xz" if origin == "connman" else "tar.gz"
@@ -1400,7 +1399,7 @@ class Builder:
         # A development key may change while APK control hashes stay the same.
         # Always fetch custom packages from the freshly signed local repository.
         local_prefixes = ("uflinux-", "connman-", "gpu-screen-recorder-",
-                          "xdg-desktop-portal-gtk4-", "simp1e-cursors-")
+                          "simp1e-cursors-")
         for path in (self.cache / self.args.arch / "image-apk").glob("*.apk"):
             if path.name.startswith(local_prefixes) or (
                     path.name.startswith("musl-") and "-" + LOCK["musl"]["version"] + "-r" in path.name):
@@ -1833,7 +1832,7 @@ class Builder:
         settings_binaries = {}
         for relative in ("usr/bin/uflinux-installer", "usr/bin/uflinux-installer-tui",
                          "usr/libexec/uflinux-installer-backend", "usr/bin/uflinux-settings", "usr/bin/uflinux-settingsctl",
-                         "usr/libexec/uflinux-settingsd", "usr/libexec/uflinux-settings-system", "usr/sbin/connmand",
+                         "usr/libexec/uflinux-settings-system", "usr/sbin/connmand",
                          "usr/sbin/connman-vpnd"):
             path = self.root / relative
             data = path.read_bytes()[:64]

@@ -40,7 +40,7 @@ class DesktopSupervisorTests(unittest.TestCase):
         body = main.split('fn main() {', 1)[1]
         self.assertLess(body.index('--supervise'), body.index('Taskbar::default()'),
                         'supervision initializes GTK or the taskbar first')
-        self.assertIn('supervisor::run()', body)
+        self.assertIn('supervisor::run(None)', body)
 
     def test_supervision_is_reachable_from_the_packaged_binary(self):
         recipe = RECIPE.read_text()

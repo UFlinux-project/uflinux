@@ -50,6 +50,7 @@ python3 "$(dirname "$0")/settings-preferences-protocol.py"
 python3 "$(dirname "$0")/settings-capture-protocol.py"
 python3 "$(dirname "$0")/settings-printing-protocol.py"
 daemon=$(cat "$results/service.pid")
+touch "$results/service.log"
 printf '%s\n' '{"action":"set-volume","input":false,"device":"","percent":42}' | uflinux-settingsctl request
 for _attempt in $(seq 1 20); do
 	uflinux-settingsctl status > "$results/state.json"
@@ -135,7 +136,7 @@ records['idle_cpu_percent']={name:round((ticks(pid)-initial)/os.sysconf('SC_CLK_
 records['first_usable_frame_ms']={name:[int(n) for n in re.findall(r'UFLINUX_FIRST_FRAME_MS=(\d+)',(directory/filename).read_text())] for name,filename in [('full','ui.log')]}
 Path(sys.argv[3]).write_text(json.dumps(records,indent=2)+'\n')
 maps=Path('/proc',sys.argv[1],'maps').read_text()
-assert 'libgtk-4' not in maps and 'libadwaita' not in maps
+assert 'libgtk-4' in maps and 'libadwaita' not in maps
 # The window is the one process in this test that does draw libadwaita.
 assert 'libadwaita' in Path('/proc',sys.argv[2],'maps').read_text()
 PY
@@ -150,7 +151,7 @@ if kill -0 "$gui" 2>/dev/null; then
 	exit 1
 fi
 gui=
-kill -0 "$UFLINUX_DESKTOP_PID"
+kill -0 "$daemon"
 uflinux-desktop --status | python3 -c 'import json,sys; s=json.load(sys.stdin); assert s["ready"] and s["popup"] is None'
 if grep -Eiq 'panicked at|thread.*panicked|CRITICAL|assertion.*failed' "$results/ui.log" "$results/service.log" "$UFLINUX_DESKTOP_LOG"; then
 	cat "$results/ui.log" "$results/service.log" >&2

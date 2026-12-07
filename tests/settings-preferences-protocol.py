@@ -42,14 +42,14 @@ def died():
             except OSError:pass
             return 'uflinux-desktop exited while waiting for the wallpaper'+(': '+tail if tail else '')
     return None
-def wait(predicate):
+def wait(predicate, check_alive=True):
     last=None
     for _ in range(80):
         try:
             if predicate():return
             last=drawn()
         except (GLib.Error,subprocess.SubprocessError,OSError):pass
-        dead=died()
+        dead=died() if check_alive else None
         if dead:raise AssertionError(dead)
         time.sleep(.1)
     raise AssertionError('Preferences or drawn wallpaper did not converge: '+json.dumps(last))
@@ -86,20 +86,43 @@ except GLib.Error as error:
     assert Gio.DBusError.get_remote_error(error)=='org.uflinux.Settings.Error.Failed',error
 assert call('GetState')['appearance']==wallpaper
 assert showing(wallpaper)
-# Restarting the service must not disturb the wallpaper, and the service that
-# comes back has to republish what it read from disk.
+# Leave a real display change unconfirmed before crashing the shell. labwc
+# keeps the candidate layout until the replacement Settings service reverts it.
+layout = call('GetState')['displays']
+original = next(output for output in layout['outputs'] if output['enabled'])
+candidate = []
+for output in layout['outputs']:
+    config = {key: output[key] for key in ('name', 'enabled', 'x', 'y', 'scale', 'transform', 'adaptive_sync')}
+    config['mode'] = output['current']
+    if output['name'] == original['name']:
+        config['scale'] = original['scale'] + 0.25
+    candidate.append(config)
+call('Execute', {'action': 'apply-displays', 'outputs': candidate, 'hdr': layout['hdr_requested']})
+
+# Settings and wallpaper recover together after the supervisor restarts the shell.
 daemon=int((results/'service.pid').read_text())
-os.kill(daemon,signal.SIGTERM)
-wait(lambda:not Path('/proc/'+str(daemon)).exists())
-with (results/'service.log').open('a') as log:
-    restarted=subprocess.Popen(['/usr/libexec/uflinux-settingsd'],stdout=log,stderr=log)
-(results/'service.pid').write_text(str(restarted.pid))
+os.kill(daemon, signal.SIGKILL)
+bus=Gio.bus_get_sync(Gio.BusType.SESSION, None)
+
+def restarted_pid():
+    try:
+        value=bus.call_sync('org.freedesktop.DBus', '/org/freedesktop/DBus',
+                            'org.freedesktop.DBus', 'GetConnectionUnixProcessID',
+                            GLib.Variant('(s)', ('org.uflinux.Settings1',)),
+                            GLib.VariantType.new('(u)'), Gio.DBusCallFlags.NO_AUTO_START,
+                            1000, None)
+        pid=value.unpack()[0]
+        return pid if pid!=daemon else None
+    except GLib.Error:
+        return None
+
+wait(lambda: restarted_pid() is not None, check_alive=False)
+desktop=str(restarted_pid())
+(results/'service.pid').write_text(desktop)
 try:
-    wait(lambda:restarted.poll() is None and call('GetState')['appearance']==wallpaper)
-    # The service briefly looks absent while it is gone, which resets the shell
-    # to the default appearance; the state it republishes has to win again.
-    wait(lambda:showing(wallpaper))
-    call('Execute',{'action':'set-appearance','appearance':previous})
-    print('Wallpaper persistence, drawn state, service restart and restoration passed')
+    wait(lambda: call('GetState')['appearance']==wallpaper and showing(wallpaper))
+    wait(lambda: any(output['name'] == original['name'] and output['scale'] == original['scale']
+                     for output in call('GetState')['displays']['outputs']))
+    print('Wallpaper persistence and unconfirmed display rollback after shell recovery passed')
 finally:
-    call('Execute',{'action':'set-appearance','appearance':previous})
+    call('Execute', {'action':'set-appearance','appearance':previous})

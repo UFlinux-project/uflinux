@@ -5,7 +5,11 @@ use crate::desktop_icons::{DesktopIcons, Output};
 use gtk::{gdk::prelude::GdkCairoContextExt, prelude::*};
 use gtk4_layer_shell::{Edge, KeyboardMode, Layer, LayerShell};
 use settings_core::Appearance;
-use std::{cell::RefCell, rc::Rc};
+use std::{
+    cell::RefCell,
+    collections::HashMap,
+    rc::{Rc, Weak},
+};
 
 /// Longest edge a wallpaper is decoded to. The service already refuses images
 /// above sixteen megapixels; decoding to the size the output actually has,
@@ -14,6 +18,22 @@ use std::{cell::RefCell, rc::Rc};
 const MAX_EDGE: i32 = 4096;
 /// Colour painted before the image, and left showing through the letterbox of
 /// a fitted one. Used on its own when the appearance names no wallpaper.
+type Key = (String, String, i32, i32);
+
+struct Images {
+    decoded: RefCell<HashMap<Key, glib::WeakRef<gdk_pixbuf::Pixbuf>>>,
+    loading: RefCell<HashMap<Key, Vec<Weak<Surface>>>>,
+}
+
+impl Images {
+    fn new() -> Self {
+        Self {
+            decoded: RefCell::new(HashMap::new()),
+            loading: RefCell::new(HashMap::new()),
+        }
+    }
+}
+
 const FALLBACK: (f64, f64, f64) = (0x10 as f64 / 255., 0x2c as f64 / 255., 0x46 as f64 / 255.);
 
 /// One output's wallpaper.
@@ -31,7 +51,9 @@ struct Surface {
     entry: RefCell<Option<(String, String)>>,
     /// The decoded image behind that entry, keyed by everything that decides
     /// its size, so a new file, fit mode or resolution re-decodes.
-    image: RefCell<Option<(String, gdk_pixbuf::Pixbuf)>>,
+    image: RefCell<Option<(Key, gdk_pixbuf::Pixbuf)>>,
+    desired: RefCell<Option<Key>>,
+    images: Rc<Images>,
     /// The file that last failed to decode, reported through the status action.
     failed: RefCell<Option<String>>,
 }
@@ -41,6 +63,7 @@ pub struct Background {
     surfaces: RefCell<Vec<Rc<Surface>>>,
     appearance: RefCell<Appearance>,
     icons: Rc<DesktopIcons>,
+    images: Rc<Images>,
     /// Run after a surface is created or destroyed, so the shell re-reports
     /// what is on screen. A monitor being re-created replaces its surface
     /// without a new appearance ever arriving, and whatever reads the reported
@@ -55,6 +78,7 @@ impl Background {
             surfaces: RefCell::new(Vec::new()),
             appearance: RefCell::new(Appearance::default()),
             icons: Rc::new(DesktopIcons::default()),
+            images: Rc::new(Images::new()),
             on_change: RefCell::new(None),
         });
         if let Some(display) = gtk::gdk::Display::default() {
@@ -260,6 +284,8 @@ impl Background {
             color: RefCell::new(String::new()),
             entry: RefCell::new(None),
             image: RefCell::new(None),
+            desired: RefCell::new(None),
+            images: self.images.clone(),
             failed: RefCell::new(None),
         });
         let weak = Rc::downgrade(&surface);
@@ -282,14 +308,15 @@ impl Surface {
         let unchanged = entry == *self.entry.borrow() && *self.color.borrow() == appearance.color;
         *self.entry.borrow_mut() = entry;
         *self.color.borrow_mut() = appearance.color.clone();
-        self.failed.borrow_mut().take();
-        if !unchanged {
-            self.image.borrow_mut().take();
+        let retry = self.failed.take().is_some();
+        if !unchanged || retry {
+            self.image.take();
+            self.desired.take();
         }
         self.canvas.queue_draw();
     }
 
-    fn paint(&self, cr: &gtk::cairo::Context, width: i32, height: i32) {
+    fn paint(self: &Rc<Self>, cr: &gtk::cairo::Context, width: i32, height: i32) {
         let (red, green, blue) = parse_color(&self.color.borrow());
         cr.set_source_rgb(red, green, blue);
         let _ = cr.paint();
@@ -330,39 +357,93 @@ impl Surface {
         let _ = cr.paint();
     }
 
-    /// Decodes the wallpaper for this output's current size, at most once per
-    /// file, fit mode and geometry.
+    /// Share the decoded pixels between equal outputs. The cache holds weak
+    /// references so unplugging the last consumer releases the pixel buffer.
     fn decoded(
-        &self,
+        self: &Rc<Self>,
         file: &str,
         fit: &str,
         width: i32,
         height: i32,
     ) -> Option<gdk_pixbuf::Pixbuf> {
-        let key = format!("{file}\u{0}{fit}\u{0}{width}x{height}");
+        let key = (file.to_string(), fit.to_string(), width, height);
         if let Some((cached, pixbuf)) = self.image.borrow().as_ref() {
             if *cached == key {
                 return Some(pixbuf.clone());
             }
         }
-        let Some((w, h)) = decode_target(file, fit, width, height) else {
-            *self.failed.borrow_mut() = Some(file.to_string());
-            self.image.borrow_mut().take();
+        if self.desired.borrow().as_ref() == Some(&key) {
             return None;
-        };
-        match gdk_pixbuf::Pixbuf::from_file_at_scale(file, w, h, false) {
-            Ok(pixbuf) => {
-                *self.image.borrow_mut() = Some((key, pixbuf.clone()));
-                self.failed.borrow_mut().take();
-                Some(pixbuf)
-            }
-            Err(error) => {
-                eprintln!("Could not draw the wallpaper {file}: {error}");
-                *self.failed.borrow_mut() = Some(file.to_string());
-                self.image.borrow_mut().take();
-                None
-            }
         }
+        self.image.take();
+        self.desired.replace(Some(key.clone()));
+        let mut decoded = self.images.decoded.borrow_mut();
+        decoded.retain(|_, image| image.upgrade().is_some());
+        if let Some(image) = decoded.get(&key).and_then(glib::WeakRef::upgrade) {
+            self.image.replace(Some((key, image.clone())));
+            self.failed.take();
+            return Some(image);
+        }
+        drop(decoded);
+        let mut loading = self.images.loading.borrow_mut();
+        if let Some(waiters) = loading.get_mut(&key) {
+            waiters.push(Rc::downgrade(self));
+            return None;
+        }
+        loading.insert(key.clone(), vec![Rc::downgrade(self)]);
+        drop(loading);
+        let images = Rc::downgrade(&self.images);
+        let (file, fit, width, height) = key.clone();
+        glib::spawn_future_local(async move {
+            let image = gio::spawn_blocking(move || {
+                let (w, h) = decode_target(&file, &fit, width, height)?;
+                let pixels = gdk_pixbuf::Pixbuf::from_file_at_scale(&file, w, h, false).ok()?;
+                Some((
+                    pixels.read_pixel_bytes(),
+                    pixels.has_alpha(),
+                    pixels.width(),
+                    pixels.height(),
+                    pixels.rowstride(),
+                ))
+            })
+            .await
+            .ok()
+            .flatten()
+            .map(|(bytes, alpha, width, height, stride)| {
+                gdk_pixbuf::Pixbuf::from_bytes(
+                    &bytes,
+                    gdk_pixbuf::Colorspace::Rgb,
+                    alpha,
+                    8,
+                    width,
+                    height,
+                    stride,
+                )
+            });
+            let Some(images) = images.upgrade() else {
+                return;
+            };
+            let waiters = images.loading.borrow_mut().remove(&key).unwrap_or_default();
+            if let Some(image) = &image {
+                images
+                    .decoded
+                    .borrow_mut()
+                    .insert(key.clone(), image.downgrade());
+            }
+            for surface in waiters.into_iter().filter_map(|waiter| waiter.upgrade()) {
+                if surface.desired.borrow().as_ref() != Some(&key) {
+                    continue;
+                }
+                if let Some(image) = &image {
+                    surface.image.replace(Some((key.clone(), image.clone())));
+                    surface.failed.take();
+                } else {
+                    surface.failed.replace(Some(key.0.clone()));
+                }
+                surface.canvas.queue_draw();
+            }
+        });
+        None
     }
 }
 

@@ -47,7 +47,7 @@ case "$target" in
     aarch64-*-linux-musl*) RUSTFLAGS="$RUSTFLAGS -Clink-arg=-Wl,-fini,0" ;;
 esac
 export RUSTFLAGS
-binaries="uflinux-settings uflinux-desktop uflinux-installer uflinux-screencapture uflinux-settingsd uflinux-settingsctl uflinux-settings-system"
+binaries="uflinux-settings uflinux-desktop uflinux-installer uflinux-screencapture uflinux-settingsctl uflinux-settings-system"
 release=$work/$target/release
 # Each workload gets a private temp directory, session bus and headless
 # compositor, so several of them can train at once. PGO only runs on the native

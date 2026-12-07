@@ -215,14 +215,9 @@ assert "button-layout='icon:minimize,maximize,close'" in override, \
     "the image must set the window-button layout the libadwaita header follows"
 assert "color-scheme='prefer-dark'" in override, \
     "the image must set the colour scheme AdwStyleManager and GTK both read"
-portal = (ROOT / "aports/xdg-desktop-portal-gtk4/APKBUILD").read_text()
-portal_source = lock["sources"]["xdg-desktop-portal-gtk4"]
-assert portal_source["sha512"] in portal
-assert f'_commit={portal_source["url"].rsplit("/", 1)[1]}' in portal
-assert f'pkgver={lock["xdg-desktop-portal-gtk4"]["version"]}\n' in portal
-for name, digest in lock["xdg-desktop-portal-gtk4"]["patches"].items():
-    assert digest + "  " + name in portal
-    assert hashlib.sha512((ROOT / "aports/xdg-desktop-portal-gtk4" / name).read_bytes()).hexdigest() == digest
+portal = (ROOT / "settings/desktop/data/uflinux.portal").read_text()
+assert "DBusName=org.freedesktop.impl.portal.desktop.uflinux" in portal
+assert len(re.findall(r"org.freedesktop.impl.portal.\w+;", portal)) == 13
 cursors = (ROOT / "aports/simp1e-cursors/APKBUILD").read_text()
 for source in ("simp1e-cursors", "cursor-generator"):
     assert lock["sources"][source]["sha512"] in cursors, f"simp1e-cursors recipe must pin {source}"
@@ -263,7 +258,7 @@ assert glibc_string["sha512"] in musl, "musl must verify the locked glibc-string
 assert glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
     "musl glibc-string source URL differs from the source lock"
 )
-for origin in ("musl", "connman", "gpu-screen-recorder", "uflinux-regreet", "uflinux-settings", "xdg-desktop-portal-gtk4"):
+for origin in ("musl", "connman", "gpu-screen-recorder", "uflinux-regreet", "uflinux-settings"):
     recipe_arches = re.search(r'^arch="([^"]+)"$', (ROOT / "aports" / origin / "APKBUILD").read_text(), re.M)
     assert recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix"
 for name, digest in lock["image"]["patches"].items():

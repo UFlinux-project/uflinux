@@ -84,6 +84,25 @@ def totals(sessions):
             for identity, fields in groups.items()}
 
 
+
+DESKTOP_EXECUTABLES = {'uflinux-desktop', 'uflinux-settingsd', 'xdg-desktop-portal-gtk4', 'mako'}
+
+
+def desktop_process(identity):
+    return Path(identity).name in DESKTOP_EXECUTABLES
+
+
+def desktop_totals(sessions):
+    fields = ('pss_bytes', 'pss_anon_bytes', 'pss_file_bytes', 'pss_shmem_bytes')
+    values = {key: [] for key in (*fields, 'wakes_per_second')}
+    for session in sessions:
+        rows = [row for row in session['processes'] if desktop_process(row['identity'])]
+        for key in fields:
+            values[key].append(sum(row.get(key, 0) for row in rows))
+        values['wakes_per_second'].append(sum(row['voluntary_switches_per_second']
+                                              + row['involuntary_switches_per_second'] for row in rows))
+    return {key: statistics.median(samples) for key, samples in values.items()}
+
 def over(amount, old, tolerance):
     """Whether new exceeds old by more than both a proportion and an absolute floor."""
     fraction, floor = tolerance
@@ -121,7 +140,20 @@ def summarize(baselines, replacements):
     if over(new_wakes, old_wakes, WAKE_TOLERANCE):
         failures.append(f'idle_wakes_per_second: rose from {old_wakes} to {new_wakes}')
     before, after = totals(baselines), totals(replacements)
+    consolidated = (
+        any(desktop_process(identity) and Path(identity).name != 'uflinux-desktop' for identity in before)
+        and any(Path(identity).name == 'uflinux-desktop' for identity in after)
+        and all(Path(identity).name == 'uflinux-desktop' for identity in after if desktop_process(identity))
+    )
+    if consolidated:
+        old, new = desktop_totals(baselines), desktop_totals(replacements)
+        result['metrics']['desktop_processes'] = {'baseline': old, 'replacement': new}
+        for key, tolerance in (('pss_bytes', GROUP_TOLERANCE), ('wakes_per_second', WAKE_TOLERANCE)):
+            if over(new[key], old[key], tolerance):
+                failures.append(f'desktop processes: {key} rose from {old[key]} to {new[key]}')
     for identity, group in sorted(after.items()):
+        if consolidated and desktop_process(identity):
+            continue
         if identity not in before:
             failures.append(f'{identity}: new resident process, {group["pss_bytes"]} bytes')
             continue

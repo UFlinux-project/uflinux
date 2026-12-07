@@ -4,39 +4,20 @@ touch "$XDG_RUNTIME_DIR/uflinux-compositor-ready"
 # D-Bus activated applications need the compositor's environment.
 dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE LABWC_PID UFLINUX_RENDERER
 if [ -n "${GSK_RENDERER:-}" ]; then dbus-update-activation-environment GSK_RENDERER; fi
-# The audio stack has to be up before anything can D-Bus-activate the portals,
-# and Alpine 3.25 took the pipewire-launcher shim that used to do this away,
-# leaving only an OpenRC user service - which a labwc session that ReGreet
-# starts is not. So the session starts the three daemons itself, in the order
-# that service declares them: the server, then the policy that owns the graph,
-# then the PulseAudio endpoint.
-pipewire_up() {
-	/usr/bin/pipewire &
-	for _ in 1 2 3 4 5 6 7 8 9 10; do
-		[ ! -S "$XDG_RUNTIME_DIR/pipewire-0" ] || break
-		sleep 0.1
-	done
-}
-
-if [ "${UFLINUX_RDS_SESSION:-0}" = 1 ]; then
-	# Each remote desktop has its own runtime directory. Run only the
-	# routing policy here, leaving hardware and the local session alone.
-	pipewire_up
-	XDG_STATE_HOME="$XDG_RUNTIME_DIR" /usr/bin/wireplumber -p policy &
+# Start media services alongside the panel. Only media clients wait for them.
+/usr/bin/pipewire &
+(
+	/usr/libexec/uflinux-wait-pipewire || exit 1
+	if [ "${UFLINUX_RDS_SESSION:-0}" = 1 ]; then
+		XDG_STATE_HOME="$XDG_RUNTIME_DIR" /usr/bin/wireplumber -p policy &
+	else
+		/usr/bin/wireplumber &
+	fi
 	/usr/bin/pipewire-pulse &
-else
-	pipewire_up
-	/usr/bin/wireplumber &
-	/usr/bin/pipewire-pulse &
-fi
+	wait
+) &
 /usr/libexec/uflinux-theme-sync &
 /usr/libexec/uflinux-printing-sync &
-mako &
-if [ -x /usr/libexec/uflinux-software-refresh ]; then
-	nice -n 10 /usr/libexec/uflinux-software-refresh refresh --login \
-		>"$XDG_RUNTIME_DIR/uflinux-software-refresh.log" 2>&1 &
-fi
-/usr/libexec/uflinux-settingsd &
 # The desktop supervises its own restarts, so the session needs no extra
 # interpreter to keep a window owner resident.
 uflinux-desktop --supervise 2>>"$XDG_RUNTIME_DIR/uflinux-desktop.log" &

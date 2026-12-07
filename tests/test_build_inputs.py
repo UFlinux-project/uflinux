@@ -161,7 +161,7 @@ class PublicationTests(unittest.TestCase):
             self.assertTrue(publisher.required_in_iso(name), name)
         for name in ("uflinux-dbg", "uflinux-doc", "uflinux-settings-dev"):
             self.assertFalse(publisher.required_in_iso(name), name)
-        for name in publisher.ISO_EXCLUDED_PACKAGES:
+        for name in publisher.ISO_EXCLUDED_PACKAGES - {"uflinux-settings-daemon"}:
             self.assertFalse(publisher.required_in_iso(name), name)
             # An exempted package must still ship somewhere: a device image
             # installs it from the published repository.

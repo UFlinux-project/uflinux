@@ -23,23 +23,6 @@ enum Reply {
     Search { hits: Vec<Hit> },
 }
 
-#[derive(Clone, Copy)]
-enum Index {
-    Apps,
-    Files,
-}
-
-impl Index {
-    const ALL: [Self; 2] = [Self::Apps, Self::Files];
-
-    fn method(self) -> (&'static str, &'static str) {
-        match self {
-            Self::Apps => ("SearchApps", "search-apps"),
-            Self::Files => ("SearchFiles", "search-files"),
-        }
-    }
-}
-
 #[derive(Default)]
 pub struct Results {
     pub hits: Vec<Hit>,
@@ -52,17 +35,7 @@ pub struct Results {
 struct Query {
     text: String,
     timer: Option<glib::SourceId>,
-    apps: Results,
     files: Results,
-}
-
-impl Query {
-    fn results(&mut self, index: Index) -> &mut Results {
-        match index {
-            Index::Apps => &mut self.apps,
-            Index::Files => &mut self.files,
-        }
-    }
 }
 
 type Changed = Box<dyn Fn()>;
@@ -86,9 +59,9 @@ impl Search {
         }
     }
 
-    pub fn results(&self, read: impl FnOnce(&Results, &Results)) {
+    pub fn results(&self, read: impl FnOnce(&Results)) {
         let query = self.query.borrow();
-        read(&query.apps, &query.files);
+        read(&query.files);
     }
 
     pub fn set_text(self: &Rc<Self>, text: &str) {
@@ -109,17 +82,13 @@ impl Search {
         if let Some(timer) = previous.timer {
             timer.remove();
         }
-        for call in [previous.apps.call, previous.files.call]
-            .into_iter()
-            .flatten()
-        {
+        if let Some(call) = previous.files.call {
             call.cancel();
         }
         if text.is_empty() {
             return;
         }
         let mut state = self.query.borrow_mut();
-        state.apps.pending = true;
         state.files.pending = true;
         let weak = Rc::downgrade(self);
         state.timer = Some(glib::timeout_add_local_once(
@@ -127,22 +96,20 @@ impl Search {
             move || {
                 if let Some(search) = weak.upgrade() {
                     search.query.borrow_mut().timer.take();
-                    for index in Index::ALL {
-                        search.request(index);
-                    }
+                    search.request();
                 }
             },
         ));
     }
 
-    fn request(self: &Rc<Self>, index: Index) {
+    fn request(self: &Rc<Self>) {
         let call = gio::Cancellable::new();
         let text = {
             let mut query = self.query.borrow_mut();
             if query.text.is_empty() || query.timer.is_some() {
                 return;
             }
-            let results = query.results(index);
+            let results = &mut query.files;
             if let Some(previous) = results.call.replace(call.clone()) {
                 previous.cancel();
             }
@@ -156,12 +123,11 @@ impl Search {
                 return;
             }
             let Ok(bus) = bus else {
-                search.finish(index, &call, None);
+                search.finish(&call, None);
                 return;
             };
-            let (method, tag) = index.method();
             let body = serde_json::json!({
-                "method": tag, "text": text, "page_size": PAGE_SIZE,
+                "method": "search-files", "text": text, "page_size": PAGE_SIZE,
             })
             .to_string();
             let weak = Rc::downgrade(&search);
@@ -170,7 +136,7 @@ impl Search {
                 Some(NAME),
                 PATH,
                 NAME,
-                method,
+                "SearchFiles",
                 Some(&(body,).to_variant()),
                 Some(glib::VariantTy::new("(s)").unwrap()),
                 gio::DBusCallFlags::NONE,
@@ -178,7 +144,7 @@ impl Search {
                 Some(&call),
                 move |reply| {
                     if let Some(search) = weak.upgrade() {
-                        search.finish(index, &token, reply.ok().and_then(decode));
+                        search.finish(&token, reply.ok().and_then(decode));
                     }
                 },
             );
@@ -213,10 +179,8 @@ impl Search {
                         return;
                     };
                     if let Some(search) = weak.upgrade() {
-                        match changed.kind.as_str() {
-                            "apps" => search.request(Index::Apps),
-                            "files" => search.request(Index::Files),
-                            _ => {}
+                        if changed.kind == "files" {
+                            search.request();
                         }
                     }
                 },
@@ -226,10 +190,10 @@ impl Search {
         Ok(bus)
     }
 
-    fn finish(&self, index: Index, token: &gio::Cancellable, hits: Option<Vec<Hit>>) {
+    fn finish(&self, token: &gio::Cancellable, hits: Option<Vec<Hit>>) {
         {
             let mut query = self.query.borrow_mut();
-            let results = query.results(index);
+            let results = &mut query.files;
             if results.call.as_ref() != Some(token) {
                 return;
             }
@@ -267,16 +231,16 @@ mod tests {
         let current = gio::Cancellable::new();
         search.query.borrow_mut().files.call = Some(current.clone());
         search.query.borrow_mut().files.pending = true;
-        search.finish(Index::Files, &old, None);
-        search.results(|_, files| {
+        search.finish(&old, None);
+        search.results(|files| {
             assert!(files.pending);
             assert!(!files.unavailable);
         });
 
         let reply = (r#"{"reply":"search","hits":[{"path":"/home/test/report.txt","name":"report.txt","kind":"file"}]}"#,).to_variant();
-        search.finish(Index::Files, &current, decode(reply));
-        search.finish(Index::Files, &old, None);
-        search.results(|_, files| {
+        search.finish(&current, decode(reply));
+        search.finish(&old, None);
+        search.results(|files| {
             assert!(!files.pending);
             assert!(!files.unavailable);
             assert_eq!(files.hits[0].name, "report.txt");

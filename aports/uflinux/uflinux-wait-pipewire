@@ -1,0 +1,15 @@
+#!/bin/sh
+# A native protocol round trip also rejects a stale runtime socket.
+set -eu
+for delay in 0.1 0.1 0.1 0.1 0.1 0.5 0.5 0.5 0.5 0.5; do
+	if [ -S "$XDG_RUNTIME_DIR/pipewire-0" ] &&
+		busybox timeout 1 /usr/bin/pw-cli info 0 >/dev/null 2>&1; then
+		if [ "$#" -gt 0 ]; then
+			exec "$@"
+		fi
+		exit 0
+	fi
+	sleep "$delay"
+done
+echo "UFLinux: PipeWire did not become ready" >&2
+exit 1

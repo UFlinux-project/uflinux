@@ -115,11 +115,11 @@ class MatrixTests(unittest.TestCase):
                 self.assertEqual(job['cargo_jobs'],expected[job['arch']])
 
     def test_each_architecture_has_the_origins_that_exist_on_it(self):
-        # Every architecture compiles the eight portable origins; x86_64 alone also
+        # Every architecture compiles the seven portable origins; x86_64 alone also
         # compiles the NVIDIA driver, whose kernel modules are x86_64-only.
-        portable={'musl','connman','gpu-screen-recorder','simp1e-cursors','uflinux-regreet','uflinux-settings','uflinux','xdg-desktop-portal-gtk4'}
-        for event,ref,full,count in [('pull_request','refs/heads/main',False,9),
-                                     ('workflow_dispatch','refs/heads/main',True,33)]:
+        portable={'musl','connman','gpu-screen-recorder','simp1e-cursors','uflinux-regreet','uflinux-settings','uflinux'}
+        for event,ref,full,count in [('pull_request','refs/heads/main',False,8),
+                                     ('workflow_dispatch','refs/heads/main',True,29)]:
             result=ci.configuration(event,ref,full)
             jobs=result['packages']['include']
             self.assertEqual(len(jobs),count)

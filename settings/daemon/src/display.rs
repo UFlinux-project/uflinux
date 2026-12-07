@@ -89,28 +89,28 @@ impl Client {
             .map_err(|_| "Display worker stopped")?
             .write_all(&[1])
             .map_err(|e| e.to_string())?;
-        // The worker always replies on protocol success, rejection, cancellation or disconnect.
-        let result = gio::spawn_blocking(move || {
-            // Avoid blocking the GLib main thread while waiting for compositor events.
-            let began = std::time::Instant::now();
-            loop {
-                match recv.try_recv() {
-                    Ok(v) => return v,
-                    Err(async_channel::TryRecvError::Closed) => {
-                        return Err("Display operation canceled".into());
-                    }
-                    _ => {}
-                }
-                if began.elapsed() > std::time::Duration::from_secs(8) {
-                    cancellation.store(true, Ordering::Release);
-                    return Err("The compositor did not respond to the display change".into());
-                }
-                std::thread::sleep(std::time::Duration::from_millis(10));
+        // A protocol reply or the single deadline wakes GLib. Cancelling the
+        // caller future also marks the pending operation as cancelled.
+        struct CancelOnDrop(Arc<AtomicBool>);
+        impl Drop for CancelOnDrop {
+            fn drop(&mut self) {
+                self.0.store(true, Ordering::Release);
             }
-        })
-        .await
-        .map_err(|_| "Display operation failed".to_string())?;
-        result
+        }
+        let _cancel = CancelOnDrop(cancellation);
+        use futures_util::{
+            future::{Either, select},
+            pin_mut,
+        };
+        let reply = recv.recv();
+        let deadline = glib::timeout_future(std::time::Duration::from_secs(8));
+        pin_mut!(reply, deadline);
+        match select(reply, deadline).await {
+            Either::Left((result, _)) => {
+                result.map_err(|_| "Display operation canceled".to_string())?
+            }
+            Either::Right(_) => Err("The compositor did not respond to the display change".into()),
+        }
     }
 }
 fn worker(

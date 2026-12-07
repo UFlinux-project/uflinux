@@ -1,6 +1,6 @@
 //! ConnMan VPN client (net.connman.vpn, served by connman-vpnd). Mirrors
 //! network.rs: event-driven cache, coalesced reload, published Vpn view. When
-//! vpnd is not running the view stays unavailable and the UI hides the tab.
+//! vpnd is dormant, publish its activation capability without starting it.
 //!
 //! The API (verified against ConnMan 2.0): Manager.Create(a{sv}) is async and
 //! replies with the connection object path; unknown string keys in the dict
@@ -39,6 +39,7 @@ pub struct Client {
     subscriptions: RefCell<Vec<gio::SignalSubscription>>,
     bus: gio::DBusConnection,
     view: RefCell<Vpn>,
+    owner_generation: Cell<u64>,
     scheduled: Cell<bool>,
     again: Cell<bool>,
     emit: Rc<dyn Fn(Vpn)>,
@@ -50,6 +51,7 @@ impl Client {
             subscriptions: RefCell::new(Vec::new()),
             bus,
             view: RefCell::new(Vpn::default()),
+            owner_generation: Cell::new(0),
             scheduled: Cell::new(false),
             again: Cell::new(false),
             emit,
@@ -110,6 +112,8 @@ impl Client {
         });
     }
     async fn initialize(self: &Rc<Self>) {
+        let generation = self.owner_generation.get().wrapping_add(1);
+        self.owner_generation.set(generation);
         let owner = bus::call(
             &self.bus,
             "org.freedesktop.DBus",
@@ -119,8 +123,33 @@ impl Client {
             Some(&(NAME,).to_variant()),
         )
         .await;
+        if self.owner_generation.get() != generation {
+            return;
+        }
         if owner.is_err() {
-            *self.view.borrow_mut() = Vpn::default();
+            let last_known = self.view.borrow().activatable;
+            *self.view.borrow_mut() = Vpn {
+                activatable: last_known,
+                ..Vpn::default()
+            };
+            let activatable = bus::call(
+                &self.bus,
+                "org.freedesktop.DBus",
+                "/org/freedesktop/DBus",
+                "org.freedesktop.DBus",
+                "ListActivatableNames",
+                None,
+            )
+            .await
+            .ok()
+            .and_then(|v| v.get::<(Vec<String>,)>())
+            .is_some_and(|(names,)| names.iter().any(|name| name == NAME));
+            if self.owner_generation.get() == generation && !self.view.borrow().available {
+                *self.view.borrow_mut() = Vpn {
+                    activatable,
+                    ..Vpn::default()
+                };
+            }
             self.publish();
             return;
         }
@@ -139,12 +168,27 @@ impl Client {
             .map(|_| ())
     }
     pub async fn reload(&self) -> Result<()> {
-        let reply = self.manager("GetConnections", None).await?;
+        let generation = self.owner_generation.get();
+        let reply = self
+            .bus
+            .call_future(
+                Some(NAME),
+                MANAGER_PATH,
+                MANAGER,
+                "GetConnections",
+                None,
+                None,
+                gio::DBusCallFlags::NO_AUTO_START,
+                5_000,
+            )
+            .await
+            .map_err(|error| error.to_string())?;
         let Some(connections) = reply.get::<(Vec<(ObjectPath, Properties)>,)>() else {
             return Err("Invalid VPN connection list".into());
         };
         let view = Vpn {
             available: true,
+            activatable: self.view.borrow().activatable,
             tunnels: connections
                 .0
                 .into_iter()
@@ -158,12 +202,29 @@ impl Client {
                 })
                 .collect(),
         };
+        if self.owner_generation.get() != generation {
+            return Ok(());
+        }
         *self.view.borrow_mut() = view;
         self.publish();
         Ok(())
     }
     pub async fn execute(&self, action: &Action) -> Result<()> {
+        if !self.view.borrow().available {
+            bus::call_with_timeout(
+                &self.bus,
+                "org.freedesktop.DBus",
+                "/org/freedesktop/DBus",
+                "org.freedesktop.DBus",
+                "StartServiceByName",
+                Some(&(NAME, 0u32).to_variant()),
+                5_000,
+            )
+            .await?;
+            self.reload().await?;
+        }
         match action {
+            Action::VpnActivate {} => return Ok(()),
             Action::VpnConnect { tunnel } => {
                 validate::vpn_connection(tunnel)?;
                 if !self.view.borrow().tunnels.iter().any(|t| t.path == *tunnel) {

@@ -2,9 +2,11 @@
 
 The build enables ConnMan's VPN daemon with the in-kernel WireGuard plugin.
 `connman-vpn` ships `/usr/sbin/connman-vpnd`, its D-Bus activation files and
-the plugin; `connman-vpn-openrc` ships the OpenRC script that starts it before
-connman (the manager bus name must have an owner early so the Settings VPN tab
-appears). Persisted tunnels live in `/var/lib/connman-vpn`, which the daemon
+the plugin. New images let opening the VPN tab in Settings or running
+`uflinux-settingsctl vpn start` activate the daemon. Enable early startup with
+`rc-update add connman-vpn default` for installations that need a tunnel at
+boot. Existing runlevel entries are retained on upgrade.
+Persisted tunnels live in `/var/lib/connman-vpn`, which the daemon
 creates itself, so an unprivileged console session can create, connect and
 remove WireGuard tunnels through the `net.connman.vpn` API without a helper.
 

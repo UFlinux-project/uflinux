@@ -6,8 +6,13 @@
 //! window owner outlives its session. Doing this here rather than in a shell
 //! script keeps the session's process tree, and its memory, smaller.
 use std::{
+    fs::{File, OpenOptions},
+    hash::{DefaultHasher, Hash, Hasher},
     io,
-    os::fd::RawFd,
+    os::{
+        fd::{AsRawFd, RawFd},
+        unix::fs::OpenOptionsExt,
+    },
     path::Path,
     process::{Child, Command, Stdio},
     sync::atomic::{AtomicBool, AtomicI32, Ordering},
@@ -158,11 +163,93 @@ fn handle_shutdown() -> Result<(), String> {
     Ok(())
 }
 
+fn lock(compositor: Pid) -> io::Result<Option<File>> {
+    let runtime = std::env::var_os("XDG_RUNTIME_DIR")
+        .ok_or_else(|| io::Error::other("XDG_RUNTIME_DIR is required"))?;
+    let mut hash = DefaultHasher::new();
+    std::env::var_os("DBUS_SESSION_BUS_ADDRESS").hash(&mut hash);
+    compositor.hash(&mut hash);
+    let lock = Path::new(&runtime).join(format!("uflinux-desktop-{:x}.lock", hash.finish()));
+    let file = OpenOptions::new()
+        .write(true)
+        .create(true)
+        .truncate(false)
+        .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW)
+        .open(lock)?;
+    if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } == 0 {
+        return Ok(Some(file));
+    }
+    let error = io::Error::last_os_error();
+    if error.kind() == io::ErrorKind::WouldBlock {
+        Ok(None)
+    } else {
+        Err(error)
+    }
+}
+
+/// If D-Bus activation raced labwc autostart, allow the winning supervisor's
+/// child to register the requested alias before this activation process exits.
+fn wait_for_owner(name: &str, compositor: Pid) -> bool {
+    use glib::variant::ToVariant;
+    let Ok(bus) = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE) else {
+        return false;
+    };
+    let deadline = Instant::now() + Duration::from_secs(8);
+    while Instant::now() < deadline && alive(compositor) {
+        let reply = bus.call_sync(
+            Some("org.freedesktop.DBus"),
+            "/org/freedesktop/DBus",
+            "org.freedesktop.DBus",
+            "NameHasOwner",
+            Some(&(name,).to_variant()),
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            500,
+            gio::Cancellable::NONE,
+        );
+        if reply.ok().and_then(|value| value.get::<(bool,)>()) == Some((true,)) {
+            return true;
+        }
+        if name == uflinux_portal::BUS_NAME {
+            let args = (
+                "ensure-portal",
+                Vec::<glib::Variant>::new(),
+                std::collections::HashMap::<String, glib::Variant>::new(),
+            )
+                .to_variant();
+            let _ = bus.call_sync(
+                Some("org.uflinux.Desktop"),
+                "/org/uflinux/Desktop",
+                "org.gtk.Actions",
+                "Activate",
+                Some(&args),
+                None,
+                gio::DBusCallFlags::NO_AUTO_START,
+                500,
+                gio::Cancellable::NONE,
+            );
+        }
+        std::thread::sleep(Duration::from_millis(50));
+    }
+    false
+}
+
 /// Entry point for `uflinux-desktop --supervise`; returns the exit status.
-pub fn run() -> i32 {
+pub fn run(activation: Option<&str>) -> i32 {
     let Some(compositor) = compositor_pid(std::env::var("LABWC_PID").ok().as_deref()) else {
         eprintln!("uflinux-desktop: LABWC_PID is required");
         return 1;
+    };
+    let _lock = match lock(compositor) {
+        Ok(Some(file)) => file,
+        Ok(None) => {
+            return i32::from(activation.is_some_and(|name| !wait_for_owner(name, compositor)));
+        }
+        Err(error) => {
+            eprintln!("uflinux-desktop: could not lock desktop supervision: {error}");
+            return 1;
+        }
     };
     let program = match std::env::current_exe() {
         Ok(program) => program,
@@ -175,7 +262,12 @@ pub fn run() -> i32 {
         eprintln!("uflinux-desktop: could not install a signal handler: {error}");
         return 1;
     }
-    supervise(compositor, &program, &["--daemon"], MAX_DELAY, TICK)
+    let arguments = if activation == Some(uflinux_portal::BUS_NAME) {
+        ["--daemon", "--ensure-portal"].as_slice()
+    } else {
+        ["--daemon"].as_slice()
+    };
+    supervise(compositor, &program, arguments, MAX_DELAY, TICK)
 }
 
 #[cfg(test)]
@@ -293,6 +385,6 @@ mod tests {
     #[test]
     fn a_missing_compositor_pid_is_a_startup_error() {
         unsafe { std::env::set_var("LABWC_PID", "not-a-pid") };
-        assert_eq!(run(), 1, "the supervisor accepted an unusable pid");
+        assert_eq!(run(None), 1, "the supervisor accepted an unusable pid");
     }
 }

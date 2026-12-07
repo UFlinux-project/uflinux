@@ -1,0 +1,433 @@
+use {
+    super::gui::DynamicLauncherUi,
+    crate::{
+        core::{request::run_request, response::Response},
+        gui::UiProxy,
+    },
+    zbus::{
+        ObjectServer, fdo, interface,
+        message::Header,
+        zvariant::{DeserializeDict, OwnedObjectPath, OwnedValue, SerializeDict, Type, Value},
+    },
+};
+
+/// D-Bus interface wrapper for the DynamicLauncher portal.
+///
+/// This struct holds a proxy to the GTK main loop. State is inherently short-lived
+/// per request.
+pub struct DynamicLauncher {
+    proxy: UiProxy,
+    session_manager: crate::core::session_manager::SessionManager,
+}
+
+impl DynamicLauncher {
+    pub fn new(
+        proxy: &UiProxy,
+        session_manager: crate::core::session_manager::SessionManager,
+    ) -> Self {
+        Self {
+            proxy: proxy.clone(),
+            session_manager,
+        }
+    }
+}
+
+#[derive(DeserializeDict, Type, Debug, Default)]
+#[zvariant(signature = "dict")]
+#[allow(dead_code)]
+struct PrepareInstallOptions {
+    modal: Option<bool>,
+    launcher_type: Option<u32>,
+    target: Option<String>,
+    editable_name: Option<bool>,
+    #[allow(dead_code)]
+    editable_icon: Option<bool>,
+    pub activation_token: Option<String>,
+}
+
+#[derive(SerializeDict, Type, Debug)]
+#[zvariant(signature = "dict")]
+struct PrepareInstallResults {
+    name: String,
+    #[zvariant(rename = "icon")]
+    icon_v: OwnedValue,
+}
+
+impl Default for PrepareInstallResults {
+    fn default() -> Self {
+        Self {
+            name: String::new(),
+            icon_v: OwnedValue::try_from(Value::Str("".into()))
+                .expect("Converting a static empty string to a DBus Value is infallible"),
+        }
+    }
+}
+
+#[derive(DeserializeDict, Type, Debug, Default)]
+#[zvariant(signature = "dict")]
+struct RequestInstallTokenOptions {}
+
+impl DynamicLauncher {
+    async fn prepare_install_impl(
+        &self,
+        app_id: String,
+        parent_window: String,
+        name: String,
+        icon_v: OwnedValue,
+        options: PrepareInstallOptions,
+    ) -> Response<PrepareInstallResults> {
+        let (icon_name, icon_data) = parse_icon(&icon_v);
+
+        let res = DynamicLauncherUi {
+            app_id,
+            parent_window,
+            activation_token: options.activation_token.clone(),
+            name,
+            // The contract defaults `editable_name` to true; the name field is
+            // the whole point of the dialog. Defaulting it to false left the
+            // entry read-only unless the caller opted in.
+            editable_name: options.editable_name.unwrap_or(true),
+            // 1 = application, 2 = web application (impl.DynamicLauncher).
+            launcher_type: options.launcher_type.unwrap_or(1),
+            modal: options.modal.unwrap_or(true),
+            icon_name,
+            icon_data,
+        }
+        .run(&self.proxy)
+        .await;
+
+        match res {
+            // An empty name is not a usable launcher entry. GTK3 answers 3
+            // for this rather than 0, so the frontend can tell "user accepted
+            // nothing" from "user accepted this".
+            Ok(res) if res.name.trim().is_empty() => {
+                tracing::debug!("PrepareInstall accepted an empty name");
+                Response(3, PrepareInstallResults::default())
+            }
+            Ok(res) => {
+                Response::success(PrepareInstallResults {
+                    name: res.name,
+                    icon_v, // pass through
+                })
+            }
+            Err(e) => {
+                if e.is_user_cancellation() {
+                    tracing::debug!(error = %e, "PrepareInstall cancelled by user");
+                } else {
+                    tracing::error!(error = %e, "PrepareInstall failed");
+                }
+                Response::from_ui_error(e)
+            }
+        }
+    }
+}
+
+/// The D-Bus interface implementation for `org.freedesktop.impl.portal.DynamicLauncher`.
+///
+/// This portal allows applications to create desktop entries (launchers) dynamically,
+/// for example, for web apps or installed games.
+#[interface(name = "org.freedesktop.impl.portal.DynamicLauncher")]
+impl DynamicLauncher {
+    #[allow(clippy::too_many_arguments)]
+    #[tracing::instrument(skip_all, fields(app_id = %app_id, handle = %handle.as_str()))]
+    async fn prepare_install(
+        &self,
+        #[zbus(header)] header: Header<'_>,
+        handle: OwnedObjectPath,
+        app_id: String,
+        parent_window: String,
+        name: String,
+        icon_v: Value<'_>,
+        options: PrepareInstallOptions,
+        #[zbus(object_server)] server: &ObjectServer,
+    ) -> Result<Response<PrepareInstallResults>, fdo::Error> {
+        let sender = header
+            .sender()
+            .map(|s| String::from(s.as_str()))
+            .ok_or_else(|| fdo::Error::Failed("Missing sender".into()))?;
+        let icon_owned = match OwnedValue::try_from(icon_v) {
+            Ok(v) => v,
+            Err(e) => {
+                tracing::error!("Failed to allocate OwnedValue: {}", e);
+                // A malformed icon is a backend failure, not something the user
+                // declined, so this is "other" rather than "cancelled".
+                return Ok(Response::other());
+            }
+        };
+        Ok(run_request(
+            server,
+            self.session_manager.clone(),
+            &app_id,
+            &sender,
+            handle,
+            self.prepare_install_impl(app_id.clone(), parent_window, name, icon_owned, options),
+        )
+        .await)
+    }
+
+    /// Determines whether the application is allowed to skip the confirmation dialog.
+    ///
+    /// # Policy
+    ///
+    /// We blanket allow certain trusted software centers (like GNOME Software or Discover)
+    /// to create app entries without prompting the user. This matches the behavior of the
+    /// GTK and GNOME portals. All other apps return `2` (Denied), which forces the backend
+    /// to use the interactive `PrepareInstall` UI flow.
+    async fn request_install_token(
+        &self,
+        app_id: String,
+        _options: RequestInstallTokenOptions,
+    ) -> u32 {
+        if matches!(
+            app_id.as_str(),
+            "org.gnome.Software"
+                | "org.gnome.SoftwareDevel"
+                | "io.elementary.appcenter"
+                | "org.kde.discover"
+        ) {
+            0 // Allowed
+        } else {
+            2 // Access denied (forces a fallback to PrepareInstall UI flow)
+        }
+    }
+
+    #[zbus(property, name = "SupportedLauncherTypes")]
+    fn supported_launcher_types(&self) -> u32 {
+        3 // 1 (Application) | 2 (Webapp)
+    }
+
+    #[zbus(property, name = "version")]
+    fn version(&self) -> u32 {
+        1
+    }
+}
+
+/// Parses the `icon_v` variant passed by the portal frontend.
+///
+/// The portal specification allows the icon to be passed as a string (icon name),
+/// a byte array (serialized image data), or a themed icon struct.
+fn parse_icon(icon_v: &OwnedValue) -> (Option<String>, Option<Vec<u8>>) {
+    if let Ok(s) = <&str>::try_from(&**icon_v) {
+        return (Some(s.into()), None);
+    }
+
+    let Ok(structure) = zbus::zvariant::Structure::try_from(&**icon_v) else {
+        return (None, None);
+    };
+
+    let fields = structure.fields();
+    if fields.len() != 2 {
+        return (None, None);
+    }
+
+    let Ok(type_str) = <&str>::try_from(&fields[0]) else {
+        return (None, None);
+    };
+
+    match type_str {
+        "bytes" => {
+            let bytes = <Value>::try_from(&fields[1])
+                .ok()
+                .and_then(|v| <Vec<u8>>::try_from(v).ok());
+            (None, bytes)
+        }
+        "themed" => {
+            let names = <Value>::try_from(&fields[1])
+                .ok()
+                .and_then(|v| <Vec<String>>::try_from(v).ok());
+            if let Some(name) = names.and_then(|n| n.first().cloned()) {
+                return (Some(name), None);
+            }
+            (None, None)
+        }
+        _ => (None, None),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use {
+        super::*,
+        gtk4::glib::MainContext,
+        tokio::sync::mpsc::unbounded_channel,
+        zbus::{Connection, zvariant::Value},
+    };
+
+    #[test]
+    fn test_parse_icon_string() {
+        let v = OwnedValue::try_from(Value::Str("my-icon".into())).unwrap();
+        let (name, data) = parse_icon(&v);
+        assert_eq!(name, Some("my-icon".into()));
+        assert_eq!(data, None);
+    }
+
+    #[test]
+    fn test_parse_icon_bytes() {
+        let v = OwnedValue::try_from(Value::from(("bytes", vec![1u8, 2, 3, 4]))).unwrap();
+        let (name, data) = parse_icon(&v);
+        assert_eq!(name, None);
+        assert_eq!(data, Some(vec![1, 2, 3, 4]));
+    }
+
+    #[test]
+    fn test_parse_icon_themed() {
+        let v = OwnedValue::try_from(Value::from(("themed", vec!["icon1", "icon2"]))).unwrap();
+        let (name, data) = parse_icon(&v);
+        assert_eq!(name, Some("icon1".into()));
+        assert_eq!(data, None);
+    }
+
+    #[test]
+    fn test_parse_icon_themed_empty() {
+        let empty_vec: Vec<String> = vec![];
+        let v = OwnedValue::try_from(Value::from(("themed", empty_vec))).unwrap();
+        let (name, data) = parse_icon(&v);
+        assert_eq!(name, None);
+        assert_eq!(data, None);
+    }
+
+    #[test]
+    fn test_parse_icon_invalid_structure() {
+        let type_val = Value::Str("unknown".into());
+        let dummy_val = Value::from(123);
+        let variant_val = dummy_val;
+        let v = OwnedValue::try_from(Value::from((type_val, variant_val))).unwrap();
+        let (name, data) = parse_icon(&v);
+        assert_eq!(name, None);
+        assert_eq!(data, None);
+    }
+
+    #[test]
+    fn test_parse_icon_wrong_field_count() {
+        let type_val = Value::Str("bytes".into());
+        let v = OwnedValue::try_from(Value::from((type_val,))).unwrap();
+        let (name, data) = parse_icon(&v);
+        assert_eq!(name, None);
+        assert_eq!(data, None);
+    }
+
+    #[tokio::test]
+    async fn test_request_install_token_allowed() {
+        // We just create an empty MainContext for the UiProxy so we don't start GTK.
+        let proxy = UiProxy {
+            context: MainContext::default(),
+            sender: unbounded_channel().0,
+        };
+        let Ok(conn) = Connection::session().await else {
+            return;
+        };
+        let launcher = DynamicLauncher::new(
+            &proxy,
+            crate::core::session_manager::SessionManager::new(conn, 10),
+        );
+
+        assert_eq!(
+            launcher
+                .request_install_token(
+                    "org.gnome.Software".into(),
+                    RequestInstallTokenOptions::default()
+                )
+                .await,
+            0
+        );
+        assert_eq!(
+            launcher
+                .request_install_token(
+                    "org.kde.discover".into(),
+                    RequestInstallTokenOptions::default()
+                )
+                .await,
+            0
+        );
+    }
+
+    #[tokio::test]
+    async fn test_request_install_token_denied() {
+        let proxy = UiProxy {
+            context: gtk4::glib::MainContext::default(),
+            sender: tokio::sync::mpsc::unbounded_channel().0,
+        };
+        let Ok(conn) = Connection::session().await else {
+            return;
+        };
+        let launcher = DynamicLauncher::new(
+            &proxy,
+            crate::core::session_manager::SessionManager::new(conn, 10),
+        );
+
+        assert_eq!(
+            launcher
+                .request_install_token(
+                    "com.example.App".into(),
+                    RequestInstallTokenOptions::default()
+                )
+                .await,
+            2
+        );
+    }
+
+    #[tokio::test]
+    async fn test_dynamic_launcher_properties() {
+        let proxy = UiProxy {
+            context: MainContext::default(),
+            sender: unbounded_channel().0,
+        };
+        let Ok(conn) = Connection::session().await else {
+            return;
+        };
+        let launcher = DynamicLauncher::new(
+            &proxy,
+            crate::core::session_manager::SessionManager::new(conn, 10),
+        );
+        assert_eq!(launcher.supported_launcher_types(), 3);
+        assert_eq!(launcher.version(), 1);
+    }
+
+    #[test]
+    fn test_prepare_install_options_deserialize() {
+        use {
+            std::collections::HashMap,
+            zbus::zvariant::{self, Endian, Value, serialized::Context},
+        };
+
+        let mut dict = HashMap::new();
+        dict.insert("modal", Value::from(true));
+        dict.insert("target", Value::from("https://example.com"));
+        dict.insert("launcher_type", Value::from(2u32));
+
+        let ctxt = Context::new_dbus(Endian::Little, 0);
+        let encoded = zvariant::to_bytes(ctxt, &dict).unwrap();
+        let options: PrepareInstallOptions = encoded.deserialize().unwrap().0;
+
+        assert_eq!(options.modal, Some(true));
+        assert_eq!(options.target.as_deref(), Some("https://example.com"));
+        assert_eq!(options.launcher_type, Some(2));
+        assert_eq!(options.editable_name, None);
+    }
+
+    #[test]
+    fn test_prepare_install_results_serialize() {
+        use {
+            std::collections::HashMap,
+            zbus::zvariant::{self, Endian, Value, serialized::Context},
+        };
+
+        let results = PrepareInstallResults {
+            name: "My Web App".into(),
+            icon_v: OwnedValue::try_from(Value::from("my-icon")).unwrap(),
+        };
+
+        let ctxt = Context::new_dbus(Endian::Little, 0);
+        let encoded = zvariant::to_bytes(ctxt, &results).unwrap();
+        let decoded: HashMap<String, Value> = encoded.deserialize().unwrap().0;
+
+        assert_eq!(
+            decoded.get("name").unwrap().try_clone().unwrap(),
+            Value::from("My Web App")
+        );
+        assert_eq!(
+            decoded.get("icon").unwrap().try_clone().unwrap(),
+            Value::from("my-icon")
+        );
+    }
+}

@@ -13,7 +13,7 @@ python3 scripts/preflight.py --arch ppc64le
 ```
 
 `config/sources.lock.json` pins minirootfs hashes, commit archive hashes for the
-vendored sources (aports, ConnMan, gnome-backgrounds, gpu-screen-recorder, the GTK4 portal backend, the
+vendored sources (aports, ConnMan, gnome-backgrounds, gpu-screen-recorder, the
 labwc themes and ReGreet), feature choices, and the default source epoch.
 Downloaded files are checked again on every reuse. Alpine's official package
 repositories remain on the named
@@ -79,7 +79,7 @@ restores a cache directory cannot read those files otherwise.
 
 GitHub compiles eight independent origins per architecture: `connman`,
 `gpu-screen-recorder`, `musl`, `simp1e-cursors`, `uflinux`,
-`uflinux-regreet`, `uflinux-settings` and `xdg-desktop-portal-gtk4`, plus
+`uflinux-regreet` and `uflinux-settings`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
 architecture alone. PR/main builds schedule nine compile jobs (x86_64 only).
 A release tag or a full-matrix manual run schedules one job per architecture and
@@ -181,7 +181,7 @@ uploads a shard, so image assembly is unaffected.
 
 Forty-seven custom APKs are built on the non-x86_64 architectures, and fifty-two
 on x86_64: patched ConnMan (runtime/OpenRC/dev/docs/debug, seven),
-ReGreet (one), the GTK4 portal backend (one), the simp1e cursor theme (two: the
+ReGreet (one), the simp1e cursor theme (two: the
 Simp1e scheme and the Adwaita-dark variant), patched gpu-screen-recorder (runtime/dev/docs/debug, four), the Settings
 origin (nine: GUI, desktop shell, screencapture tool, installer UI, daemon/CLI, system
 helper, OpenRC, documentation and debug symbols) and the distribution packages (eleven).

@@ -16,7 +16,7 @@ def operation(value):
 def environment():
     for path in Path('/proc').glob('[0-9]*/exe'):
         try:
-            if path.resolve().name=='uflinux-settingsd' and path.parent.stat().st_uid==user.pw_uid:
+            if path.resolve().name=='uflinux-desktop' and b'--daemon' in (path.parent/'cmdline').read_bytes().split(b'\0') and path.parent.stat().st_uid==user.pw_uid:
                 return dict(item.split('=',1) for item in (path.parent/'environ').read_bytes().decode().split('\0') if '=' in item)
         except OSError:pass
     raise AssertionError('Graphical Settings service is missing')

@@ -140,7 +140,7 @@ def graphical_login(child, state):
         click(password)
     # Do not flood the serial console with the harness transfer while the new
     # graphical session is still authenticating or starting its compositor.
-    guest(child, "for i in $(seq 1 90); do pgrep -u alice -f /usr/libexec/uflinux-settingsd >/dev/null && exit 0; sleep 1; done; echo 'Installed graphical session did not start'; exit 1")
+    guest(child, "for i in $(seq 1 90); do pgrep -u alice -f '^/usr/bin/uflinux-desktop --daemon' >/dev/null && exit 0; sleep 1; done; echo 'Installed graphical session did not start'; exit 1")
 
 
 def start(args, state, log, installed=False, usb=False):

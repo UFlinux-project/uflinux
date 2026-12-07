@@ -33,7 +33,7 @@ required.update({"linux-lts", "xfsprogs", "alpine-conf", "rust", "cargo", "cargo
                  "gtk4.0-dev", "gtk4-layer-shell-dev", "pulseaudio-dev", "openssl-dev", "abuild"})
 required.update({"polkit-dev", "eudev-dev", "vulkan-loader-dev", "mesa-dev", "pkgconf",
                  "ddcutil", "tzdata", "vulkan-loader", "mesa-vulkan-ati"})
-required.update({"rsvg-convert", "glycin-thumbnailer", "libx11-dev", "make"})
+required.update({"rsvg-convert", "libx11-dev", "make"})
 required.update({"tlp", "tlp-openrc", "tlp-udev"})
 required.update({"py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils", "wlr-randr"})
 required.update({"autoconf", "automake", "dbus-dev", "glib-dev", "libmnl-dev", "libnftnl-dev", "libtool", "readline-dev", "linux-headers"})
@@ -248,15 +248,16 @@ def check_apps(arch):
     missing = APPS_PACKAGES - found
     if missing:
         raise RuntimeError(f"{arch}: apps packages unavailable: {', '.join(sorted(missing))}")
+    capabilities = {}
     for entry in index.split("\n\n"):
         fields = dict(line.split(":", 1) for line in entry.splitlines() if ":" in line)
-        if fields.get("P") == "uflinux-rds-server" and any(
-            name.partition("=")[0] == "uflinux-rds-moonlight-session"
-            for name in fields.get("p", "").split()
-        ):
-            break
-    else:
+        if package := fields.get("P"):
+            capabilities.setdefault(package, set()).update(fields.get("p", "").split())
+    if not any(name.partition("=")[0] == "uflinux-rds-moonlight-session"
+               for name in capabilities.get("uflinux-rds-server", ())):
         raise RuntimeError(f"{arch}: publish uflinux-rds-server with the Moonlight session provider")
+    if "uflinux-files-picker=1" not in capabilities.get("uflinux-files", ()):
+        raise RuntimeError(f"{arch}: publish uflinux-files with Picker1 before assembling desktop images")
     return f"{arch}: apps index provides {len(found)} packages"
 
 

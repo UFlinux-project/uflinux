@@ -1,0 +1,97 @@
+[package]
+name = "uflinux-portal"
+version = "1.6.6"
+edition = "2024"
+rust-version = "1.92"
+publish = false
+license = "LGPL-2.1-only"
+
+[package.metadata.i18n]
+available-locales = [
+  "en",
+  "be",
+  "ca",
+  "cs",
+  "da",
+  "de",
+  "es",
+  "fr",
+  "gl",
+  "he",
+  "hi",
+  "hr",
+  "hu",
+  "id",
+  "ie",
+  "it",
+  "ja",
+  "ka",
+  "lt",
+  "nl",
+  "oc",
+  "pl",
+  "pt",
+  "ru",
+  "sk",
+  "sl",
+  "sr",
+  "sv",
+  "tr",
+  "uk",
+  "zh",
+]
+default-locale = "en"
+load-path = "locales"
+
+[dependencies]
+current_locale = "0.1"
+fastrand = { version = "2", optional = true }
+futures-util = "0.3"
+gdk-pixbuf = { version = "0.22", optional = true }
+gdk4-wayland = "0.11"
+gdk4-x11 = { version = "0.11" }
+gtk4 = "0.11"
+language-tags = "0.3"
+libc = "0.2.191"
+parking_lot = "0.12"
+rust-i18n = "4"
+rustix = { version = "1", features = ["fs", "pipe", "process"] }
+serde = { version = "1", features = ["derive"] }
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt", "sync"] }
+tracing = "0.1"
+zbus = { version = "5", default-features = false, features = ["tokio"] }
+
+[dev-dependencies]
+tokio = { version = "1", features = ["time"] }
+
+[features]
+default = [
+  "access",
+  "account",
+  "app_chooser",
+  "clipboard",
+  "dynamic_launcher",
+  "email",
+  "file_chooser",
+  "inhibit",
+  "lockdown",
+  "notification",
+  "print",
+  "settings",
+  "usb",
+]
+
+access = []
+account = []
+app_chooser = []
+clipboard = []
+dynamic_launcher = []
+email = []
+file_chooser = []
+inhibit = []
+lockdown = []
+notification = ["dep:gdk-pixbuf"]
+print = ["dep:fastrand"]
+settings = []
+usb = []

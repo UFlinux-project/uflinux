@@ -7,17 +7,17 @@ license.workspace = true
 
 [dependencies]
 settings-core.workspace = true
+uflinux-settings-daemon = { path = "../daemon" }
+uflinux-portal = { path = "../portal" }
 settings-ui = { path = "../ui" }
 serde.workspace = true
 serde_json.workspace = true
 glib.workspace = true
 gio = { workspace = true, features = ["v2_80"] }
 gio-unix.workspace = true
-# v4_14 for the Calendar date setters, which the clock popover needs and
-# which have kept one signature since. Asking for it here, rather than
-# letting the window crate’s libadwaita floor decide the feature set this
-# crate is compiled against, is what keeps the shell building either way.
-gtk = { package = "gtk4", version = "0.11", features = ["v4_14"] }
+# The desktop is a portal host, and must disable GTK's portal client before
+# GTK opens the display. This API is provided by the system toolkit.
+gtk = { package = "gtk4", version = "0.11", features = ["v4_24"] }
 gtk4-layer-shell = "0.8"
 gdk-pixbuf = "0.22"
 async-channel.workspace = true

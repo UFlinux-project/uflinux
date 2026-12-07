@@ -17,4 +17,7 @@ if [ -r /etc/profile.d/flatpak.sh ]; then
 	export XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 	. /etc/profile.d/flatpak.sh
 fi
+# This private session's notification activator takes priority over system
+# activators installed for other desktops.
+export XDG_DATA_DIRS="/usr/share/uflinux/desktop-session:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
 exec dbus-run-session -- /usr/libexec/uflinux-compositor

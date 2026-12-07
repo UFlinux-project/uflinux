@@ -42,12 +42,12 @@ class PortalTests(unittest.TestCase):
         # xdg-desktop-portal-wlr package owns /etc/xdg/xdg-desktop-portal-wlr/config.
         self.assertIn('install -Dm644 "$srcdir/xdg-desktop-portal-wlr-labwc" "$pkgdir/etc/xdg/xdg-desktop-portal-wlr/labwc"', self.apkbuild)
 
-    def test_gtk4_is_default_and_screen_cast_uses_wlr(self):
+    def test_uflinux_is_default_and_screen_cast_uses_wlr(self):
         # XDG_CURRENT_DESKTOP is labwc, and the file name must match it in lower case.
         conf = read(UFLINUX / 'labwc-portals.conf')
         config = ConfigParser()
         config.read_string(conf)
-        self.assertEqual(config['preferred']['default'], 'gtk4')
+        self.assertEqual(config['preferred']['default'], 'uflinux')
         self.assertEqual(config['preferred']['org.freedesktop.impl.portal.ScreenCast'], 'wlr')
 
     def test_portal_frame_rate_is_capped(self):
@@ -55,7 +55,7 @@ class PortalTests(unittest.TestCase):
 
     def test_desktop_meta_pulls_in_the_capture_stack(self):
         desktop = self.apkbuild.split('desktop() {')[1]
-        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'xdg-desktop-portal-gtk4', 'xdg-desktop-portal-wlr'):
+        for package in ('uflinux-screencapture', 'gpu-screen-recorder', 'xdg-desktop-portal', 'xdg-desktop-portal-wlr'):
             with self.subTest(package=package):
                 self.assertIn(package, desktop.split())
 

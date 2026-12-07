@@ -99,11 +99,12 @@ pub struct BluetoothDevice {
     pub battery: Option<u8>,
 }
 
-/// ConnMan VPN (net.connman.vpn) view. `available` is false while connman-vpnd
-/// is not running, so the UI hides the VPN tab.
+/// ConnMan VPN service and its current tunnels.
 #[derive(Clone, Default, Serialize, Deserialize)]
 pub struct Vpn {
     pub available: bool,
+    #[serde(default)]
+    pub activatable: bool,
     pub tunnels: Vec<VpnTunnel>,
 }
 #[derive(Clone, Default, Serialize, Deserialize)]
@@ -1172,6 +1173,7 @@ pub enum Action {
     BluetoothDisconnect {
         device: String,
     },
+    VpnActivate {},
     VpnConnect {
         tunnel: String,
     },
@@ -1353,12 +1355,21 @@ pub enum RdpSystemAction {
     Stop {},
     /// Installs the configured certificate/key and restarts the gateway.
     ApplyCertificate {},
-    MoonlightEnable { enabled: bool },
+    MoonlightEnable {
+        enabled: bool,
+    },
     MoonlightPin {},
     MoonlightRefresh {},
-    MoonlightPair { request: String, pin: String },
-    MoonlightRevoke { client: String },
-    MoonlightDisconnect { session: String },
+    MoonlightPair {
+        request: String,
+        pin: String,
+    },
+    MoonlightRevoke {
+        client: String,
+    },
+    MoonlightDisconnect {
+        session: String,
+    },
 }
 /// What the NVIDIA driver page is allowed to ask the system helper to do.
 /// Exhaustive for the same reason as SystemAction: the helper never runs an

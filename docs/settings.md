@@ -166,11 +166,11 @@ the file belongs to the driver package rather than to the base system.
 
 ## Services and authorization
 
-`uflinux-settingsd` is a headless GLib/GIO session service. A sleeping Wayland
-worker handles output protocols; libpulse integrates asynchronously with GLib.
-ConnMan and Pulse subscriptions update a shared snapshot that the desktop shell, the
-Settings GUI and `uflinux-settingsctl` read over D-Bus. Audio reconnects after server restarts. Clock state is rechecked every
-15 seconds and published when synchronization or policy changes.
+The session Settings service runs inside `uflinux-desktop`. A sleeping Wayland
+worker handles output protocols and libpulse integrates asynchronously with GLib.
+The quick controls share the typed settings snapshot directly. The Settings
+window and `uflinux-settingsctl` use the same session D-Bus API. Audio reconnects
+after server restarts, and clock status refreshes on request.
 
 Session D-Bus interface `org.uflinux.Settings1` at `/org/uflinux/Settings` exposes
 `GetState`, typed `Execute` requests and `Changed` subscriptions. Version 1 JSON

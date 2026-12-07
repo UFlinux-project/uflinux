@@ -5,6 +5,7 @@ mod background;
 mod catalog;
 mod clock_watch;
 mod desktop_icons;
+mod login_refresh;
 #[path = "../../start-menu/src/menu.rs"]
 mod menu;
 mod notifications;
@@ -27,12 +28,47 @@ mod widgets;
 fn main() {
     // Supervision has no use for a display connection, so it leaves before GTK
     // or the taskbar integration can pull either into the process.
-    if std::env::args().any(|argument| argument == "--supervise") {
-        std::process::exit(supervisor::run());
+    let mut args = std::env::args();
+    let command = args.next().unwrap_or_default();
+    match args.next().as_deref() {
+        Some("--supervise") => std::process::exit(supervisor::run(None)),
+        Some("--activate") => {
+            let Some(name) = args.next() else {
+                std::process::exit(2)
+            };
+            if std::env::var_os("LABWC_PID").is_some()
+                && std::env::var_os("WAYLAND_DISPLAY").is_some()
+            {
+                std::process::exit(supervisor::run(Some(&name)));
+            }
+            if name == settings_core::SESSION_NAME && std::env::var_os("WAYLAND_DISPLAY").is_none()
+            {
+                headless_settings();
+            } else {
+                app::run();
+            }
+            return;
+        }
+        Some("--headless-settings") => {
+            headless_settings();
+            return;
+        }
+        _ if command.ends_with("/uflinux-settingsd") || command == "uflinux-settingsd" => {
+            headless_settings();
+            return;
+        }
+        _ => {}
     }
     let _taskbar = uflinux_desktop::taskbar::Taskbar::default();
     if !forward() {
         app::run();
+    }
+}
+
+fn headless_settings() {
+    if let Err(error) = uflinux_settings_daemon::run_headless() {
+        eprintln!("uflinux-desktop settings: {error}");
+        std::process::exit(1);
     }
 }
 

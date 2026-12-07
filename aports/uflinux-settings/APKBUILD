@@ -1,16 +1,16 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=27
+pkgrel=29
 pkgdesc="UFLinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="GPL-3.0-only"
 # The Settings and installer windows use libadwaita. The shell, services,
 # terminal installer and installer backend do not link libadwaita.
-depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-daemon=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
+depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita"
-makedepends="cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev
+makedepends="cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev pkgconf"
 subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:system
 	$pkgname-system-openrc:system_openrc uflinux-installer-ui:installer_ui
@@ -41,8 +41,8 @@ prepare() {
 		sh "$builddir/scripts/build-bolt.sh" "$srcdir"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	cargo clean -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
-	cargo clean --release -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean --release -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
 }
 build() {
 	# abuild enables Rust debug info when a -dbg subpackage exists.
@@ -69,7 +69,14 @@ package() {
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
 	install -Dm755 "$target/uflinux-settingsctl" "$pkgdir/usr/bin/uflinux-settingsctl"
-	install -Dm755 "$target/uflinux-settingsd" "$pkgdir/usr/libexec/uflinux-settingsd"
+	ln -s ../bin/uflinux-desktop "$pkgdir/usr/libexec/uflinux-settingsd"
+	install -Dm644 desktop/data/org.freedesktop.impl.portal.desktop.uflinux.service \
+		"$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service"
+	install -Dm644 desktop/data/org.freedesktop.Notifications.service \
+		"$pkgdir/usr/share/uflinux/desktop-session/dbus-1/services/org.freedesktop.Notifications.service"
+	install -Dm644 desktop/data/uflinux.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/uflinux.portal"
+	install -Dm644 desktop/data/uflinux.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/gtk4.portal"
+	install -Dm644 portal/LICENSE "$pkgdir/usr/share/licenses/uflinux-desktop/portal-LICENSE"
 	install -Dm755 "$target/uflinux-settings-system" "$pkgdir/usr/libexec/uflinux-settings-system"
 	install -Dm644 data/org.uflinux.Settings.desktop "$pkgdir/usr/share/applications/org.uflinux.Settings.desktop"
 	install -Dm755 "$target/uflinux-screencapture" "$pkgdir/usr/bin/uflinux-screencapture"
@@ -96,13 +103,24 @@ package() {
 	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
 }
 desktop() {
-	pkgdesc="UFLinux panel, Start menu, quick controls and wallpaper"
-	depends="$pkgname-daemon=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel"
-	amove usr/bin/uflinux-desktop usr/share/dbus-1/services/org.uflinux.Desktop.service
+	pkgdesc="UFLinux panel, session settings, desktop portals and notifications"
+	license="GPL-3.0-only AND LGPL-2.1-only"
+	depends="$pkgname-system=$pkgver-r$pkgrel dbus elogind mesa-vulkan-ati gtk4.0>=4.24 xdg-desktop-portal uflinux-files-picker=1"
+	case "$CARCH" in
+		x86_64) depends="$depends mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-virtio" ;;
+		aarch64) depends="$depends mesa-vulkan-asahi mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-imagination mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-panfrost mesa-vulkan-virtio" ;;
+	esac
+	replaces="uflinux-settings-daemon xdg-desktop-portal-gtk4"
+	provides="xdg-desktop-portal-gtk4=1.6.6-r3"
+	amove usr/bin/uflinux-desktop usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
+	amove usr/share/dbus-1/services/org.uflinux.Desktop.service usr/share/dbus-1/services/org.uflinux.Settings1.service
+	amove usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service
+	amove usr/share/xdg-desktop-portal/portals/uflinux.portal usr/share/xdg-desktop-portal/portals/gtk4.portal usr/share/uflinux
+	amove usr/share/licenses/uflinux-desktop/portal-LICENSE
 }
 screencapture() {
 	pkgdesc="UFLinux screenshot and screen recording tool"
-	depends="gpu-screen-recorder>=6.1.7-r3 mako"
+	depends="gpu-screen-recorder>=6.1.7-r3"
 	amove usr/bin/uflinux-screencapture usr/share/applications/org.uflinux.ScreenCapture.desktop
 }
 installer_ui() {
@@ -121,13 +139,9 @@ installer_backend() {
 	amove usr/libexec/uflinux-installer-backend
 }
 daemon() {
-	pkgdesc="Headless UFLinux session settings service and command-line controls"
-	depends="dbus elogind mesa-vulkan-ati"
-	case "$CARCH" in
-		x86_64) depends="$depends mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-virtio" ;;
-		aarch64) depends="$depends mesa-vulkan-asahi mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-imagination mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-panfrost mesa-vulkan-virtio" ;;
-	esac
-	amove usr/libexec/uflinux-settingsd usr/bin/uflinux-settingsctl usr/share/uflinux usr/share/dbus-1/services/org.uflinux.Settings1.service
+	pkgdesc="Compatibility package for session settings now hosted by UFLinux Desktop"
+	depends="uflinux-desktop=$pkgver-r$pkgrel"
+	mkdir -p "$subpkgdir"
 }
 system() {
 	pkgdesc="Authorized UFLinux system settings helper"
