@@ -96,11 +96,18 @@ pub async fn call_with_timeout(
 /// does carry it is the environment of the privilege tool itself, since that
 /// process was started by the caller's own shell, so the address is read out of
 /// the ancestors of this process, nearest one first.
+///
+/// A caller who is not inside the desktop, logging in on a console or over the
+/// network, has no ancestor that holds it either. Their own desktop still runs,
+/// so the address is looked for in the environment of that account's processes,
+/// which a privileged helper may read.
 pub fn adopt_caller_bus() {
     if std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_some_and(|value| !value.is_empty()) {
         return;
     }
-    let address = nearest_caller_bus().or_else(invoke_user_bus);
+    let address = nearest_caller_bus()
+        .or_else(invoker_session_bus)
+        .or_else(invoke_user_bus);
     if let Some(address) = address {
         // Safety: still single-threaded, as `run` calls this before any bus work.
         unsafe { std::env::set_var("DBUS_SESSION_BUS_ADDRESS", address) };
@@ -116,10 +123,9 @@ fn nearest_caller_bus() -> Option<String> {
     let mut pid = parent_process_id();
     for _ in 0..8 {
         let current = pid?;
-        if let Ok(environ) = std::fs::read(format!("/proc/{current}/environ")) {
-            if let Some(address) = bus_address_in(&environ) {
-                return Some(address);
-            }
+        let environ = std::fs::read(format!("/proc/{current}/environ")).ok();
+        if let Some(address) = environ.as_deref().and_then(bus_address_in) {
+            return Some(address);
         }
         pid = parent_of(&current);
     }
@@ -163,9 +169,57 @@ fn parent_of(pid: &u32) -> Option<u32> {
         .and_then(|field| field.parse().ok())
 }
 
-/// The last resort: the bus in the runtime directory of whoever invoked us, which
-/// is where a seat manager that owns the login leaves it.
-fn invoke_user_bus() -> Option<String> {
+/// The bus of the desktop session that belongs to whoever raised us. Their
+/// console login is not a child of the desktop, so no ancestor holds the
+/// address, and the session's bus is an abstract socket nothing publishes on
+/// disk. The desktop's own processes still carry it, and a privileged helper can
+/// read their environments. The account's oldest process that holds an address
+/// wins: that is the desktop started at login, while a later one would be a
+/// throwaway bus the same account happens to run.
+fn invoker_session_bus() -> Option<String> {
+    let uid = invoker_uid()?;
+    let mut chosen: Option<(u64, String)> = None;
+    for pid in session_process_ids(uid) {
+        let Ok(stat) = std::fs::read(format!("/proc/{pid}/stat")) else { continue };
+        let Some(started) = start_time(&stat) else { continue };
+        let Ok(environ) = std::fs::read(format!("/proc/{pid}/environ")) else { continue };
+        let Some(address) = bus_address_in(&environ) else { continue };
+        if chosen.as_ref().is_none_or(|(earlier, _)| started < *earlier) {
+            chosen = Some((started, address));
+        }
+    }
+    chosen.map(|(_, address)| address)
+}
+
+/// The processes an account owns, found by the owner of their `/proc` directory.
+fn session_process_ids(uid: u32) -> Vec<u32> {
+    use std::os::unix::fs::MetadataExt;
+    let Ok(entries) = std::fs::read_dir("/proc") else { return Vec::new() };
+    entries
+        .filter_map(|entry| entry.ok())
+        .map(|entry| entry.file_name())
+        .filter_map(|name| name.to_string_lossy().parse::<u32>().ok())
+        .filter(|pid| {
+            std::fs::metadata(format!("/proc/{pid}"))
+                .is_ok_and(|owner| owner.uid() == uid)
+        })
+        .collect()
+}
+
+/// When a process started, from `/proc/<pid>/stat`, used only to order the
+/// processes of one account. The second field is the name in parentheses and may
+/// itself hold spaces, so the fields wanted are counted from the closing
+/// parenthesis: the twenty-second field of the line is the start time.
+fn start_time(stat: &[u8]) -> Option<u64> {
+    let text = String::from_utf8_lossy(stat);
+    text.rsplit_once(')')?
+        .1
+        .split_whitespace()
+        .nth(19)
+        .and_then(|field| field.parse().ok())
+}
+
+fn invoker_uid() -> Option<u32> {
     let invoker = ["DOAS_USER", "SUDO_USER"]
         .iter()
         .filter_map(|key| std::env::var(key).ok())
@@ -173,13 +227,18 @@ fn invoke_user_bus() -> Option<String> {
     let Ok(name) = std::ffi::CString::new(invoker) else { return None };
     // Safety: nothing else has started a thread at this point in the helper, so
     // the static passwd entry cannot be overwritten under the caller.
-    let uid = unsafe {
-        let entry = libc::getpwnam(name.as_ptr());
-        if entry.is_null() {
-            return None;
-        }
-        (*entry).pw_uid
-    };
+    let entry = unsafe { libc::getpwnam(name.as_ptr()) };
+    if entry.is_null() {
+        None
+    } else {
+        Some(unsafe { (*entry).pw_uid })
+    }
+}
+
+/// The last resort: the bus in the runtime directory of whoever invoked us, which
+/// is where a seat manager that owns the login leaves it.
+fn invoke_user_bus() -> Option<String> {
+    let uid = invoker_uid()?;
     let socket = std::path::Path::new("/run/user").join(uid.to_string()).join("bus");
     if socket.exists() {
         Some(format!("unix:path={}", socket.display()))
@@ -335,6 +394,24 @@ mod tests {
         )));
         assert!(!usable_bus_address("unix:path=/run/user/1000/absent"));
         assert!(!usable_bus_address("nonsense"));
+    }
+
+    #[test]
+    fn the_processes_of_an_account_are_found_by_their_owner() {
+        let own = unsafe { libc::getuid() };
+        assert!(session_process_ids(own).contains(&std::process::id()));
+        assert!(session_process_ids(u32::MAX).is_empty());
+    }
+
+    #[test]
+    fn the_start_time_of_a_process_is_read_past_its_name() {
+        // The twentieth field after the closing parenthesis, so a comm field with
+        // a space must not shift it.
+        let stat = b"42 (uflinux set) S 1 42 42 0 -1 4194304 0 0 0 0 1 2 3 4 0 0 1 0 98765";
+        assert_eq!(start_time(stat), Some(98765));
+        assert_eq!(start_time(b"42 (x) S 1"), None);
+        let own = std::fs::read(format!("/proc/{}/stat", std::process::id())).expect("own stat");
+        assert!(start_time(&own).is_some());
     }
 
     #[test]
