@@ -56,8 +56,11 @@ board and a 64 GiB board both get something sensible:
 further writes fail instead of pushing the system deeper into pressure.
 `max_pool_percent` plays the same role for zswap.
 
-**The device itself.** The three attributes are written in the order the kernel
-will accept them: `comp_algorithm` first, because sizing the device is what
+**The device itself.** The service takes the idle device the module already
+made and only asks for another when every existing one is busy: asking for a
+fresh device unconditionally gets the second number and leaves the first
+standing in `/dev` unsized. The three attributes are written in the order the
+kernel will accept them: `comp_algorithm` first, because sizing the device is what
 initialises it and an initialised zram answers a compressor write with `EBUSY`,
 then `disksize`, then `mem_limit`, which only exists once the device is sized.
 The device is then marked with `mkswap -L uflinux-zram`: it is an empty block

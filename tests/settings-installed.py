@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import re
 import pwd
 import subprocess
 import time
@@ -30,7 +31,8 @@ DESKTOP_LOG = Path(f"/run/user/{user.pw_uid}/uflinux-desktop.log")
 # this here is what noticed that sizing before choosing the compressor left zram
 # unformatted and therefore absent on every installed machine.
 swaps = [line.split() for line in Path("/proc/swaps").read_text().splitlines()[1:]]
-assert [s[0] for s in swaps] == ["/dev/zram0"], f"zram must be the only swap device: {swaps}"
+assert len(swaps) == 1 and re.fullmatch(r"/dev/zram[0-9]+", swaps[0][0]), \
+    f"zram must be the only swap device: {swaps}"
 assert swaps[0][1] == 'partition' and int(swaps[0][4]) == 100, f"zram must be the preferred swap: {swaps}"
 assert int(swaps[0][2]) >= 200 * 1024, f"zram must be half of 512 MiB: {swaps}"
 assert not Path("/swapfile").exists(), "512 MiB of RAM is under the split, so no swapfile"

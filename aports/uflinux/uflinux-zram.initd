@@ -166,7 +166,7 @@ start_zswap() {
 
 start() {
 	load_conf
-	local total
+	local total device
 	total="$(memory_mib)"
 	if [ "$total" -le 0 ]; then
 		ewarn "cannot read the installed memory from $meminfo, not configuring swap"
@@ -190,13 +190,23 @@ start() {
 	fi
 
 	ebegin "Setting up zram with $ZRAM_DISKSIZE using $ZRAM_COMP"
-	# hot_add hands out the number of the device it created, so the block device
-	# and its sysfs directory are named after it.
-	if ! ZRAM_SLOT="$(cat "$zram_control" 2>/dev/null)"; then
+	# The module comes up holding one device of its own, so the one to use is
+	# usually already there: an idle block device that only needs sizing. Asking
+	# for a fresh one unconditionally instead gets the second number, and leaves
+	# the first standing in /dev unsized, with a name no policy of ours explains.
+	# hot_add is the fallback for a machine where every existing device is busy.
+	ZRAM_DEVICE=""
+	for device in "$zram_block"/zram*; do
+		[ -e "$device/initstate" ] || continue
+		[ "$(cat "$device/initstate" 2>/dev/null)" = idle ] || continue
+		ZRAM_DEVICE="${device##*/}"
+		break
+	done
+	if [ -z "$ZRAM_DEVICE" ] && ! ZRAM_SLOT="$(cat "$zram_control" 2>/dev/null)"; then
 		eend 1 "cannot create a zram device"
 		return 1
 	fi
-	ZRAM_DEVICE="zram$ZRAM_SLOT"
+	ZRAM_DEVICE="${ZRAM_DEVICE:-zram$ZRAM_SLOT}"
 	# Sizing the device is what initialises it, and an initialised zram answers a
 	# compressor write with EBUSY, so the algorithm has to be the first attribute:
 	# the other order leaves zram on the kernel's own default and reports a

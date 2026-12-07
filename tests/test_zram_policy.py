@@ -40,7 +40,8 @@ class ZramPolicyTests(unittest.TestCase):
         trap.chmod(0o755)
 
     def stage(self, root, *, memory_kib, processors, machine, fstype='ext4',
-              confd=None, zswap=True, zram_control=True):
+              confd=None, zswap=True, zram_control=True, zram_device=True,
+              zram0_state='idle'):
         """Build a fake /proc, sysfs and mount table for one scenario."""
         root = Path(root)
         (root / "meminfo").write_text("MemTotal:       %d kB\n" % memory_kib)
@@ -50,14 +51,23 @@ class ZramPolicyTests(unittest.TestCase):
         (root / "log").write_text("")
         if confd is not None:
             (root / "confd").write_text(confd)
-        block = root / "sys/block/zram0"
-        block.mkdir(parents=True)
-        for attribute in ("disksize", "comp_algorithm", "mem_limit", "reset"):
-            (block / attribute).write_text("")
+        # A module that loaded brings one device with it, already idle and waiting
+        # to be sized, and hot_add hands out the next number rather than a fresh
+        # machine's zero. A fixture that pretends otherwise makes a service that
+        # sizes the device it was handed indistinguishable from one that asks for
+        # a second device and leaves the first unsized in /dev.
+        for name, state in (("zram0", zram0_state), ("zram1", "configured")):
+            if not zram_device:
+                break
+            block = root / "sys/block" / name
+            block.mkdir(parents=True)
+            for attribute in ("disksize", "comp_algorithm", "mem_limit", "reset"):
+                (block / attribute).write_text("")
+            (block / "initstate").write_text(state + "\n")
         control = root / "sys/zram-control"
         control.mkdir(parents=True)
         if zram_control:
-            (control / "hot_add").write_text("0\n")
+            (control / "hot_add").write_text("1\n")
         parameters = root / "sys/zswap/parameters"
         parameters.mkdir(parents=True)
         if zswap:
@@ -93,14 +103,24 @@ class ZramPolicyTests(unittest.TestCase):
                 env=dict(os.environ,
                          PATH=str(commands) + os.pathsep + os.environ['PATH']))
             self.assertEqual(completed.returncode == 0, expect_success)
+            # Which device the service actually sized, so a scenario that expects
+            # the module's own device cannot pass by having sized another one, and
+            # the attributes below are read from the device that was used.
+            devices = sorted(path.parent.name for path in (root / "sys/block").glob("zram*/disksize")
+                             if path.read_text())
             attributes = {}
             for name in ("disksize", "comp_algorithm", "mem_limit"):
-                attributes[name] = (root / "sys/block/zram0" / name).read_text().strip()
+                attributes[name] = ""
+                for device in devices:
+                    text = (root / "sys/block" / device / name).read_text().strip()
+                    if text:
+                        attributes[name] = text
             zswap = {}
             for name in ("enabled", "compressor", "max_pool_percent"):
                 path = root / "sys/zswap/parameters" / name
                 zswap[name] = path.read_text().strip() if path.is_file() else None
             return {"log": (root / "log").read_text().splitlines(),
+                    "devices": devices,
                     "attributes": attributes,
                     "zswap": zswap,
                     "swapfile": str(root / "swapfile") if (root / "swapfile").exists() else None}
@@ -160,9 +180,25 @@ class ZramPolicyTests(unittest.TestCase):
         self.assertIsNotNone(result["swapfile"])
         self.assertEqual([line for line in result["log"] if line.startswith("failed")], [])
 
+    def test_the_device_the_module_brought_is_the_one_that_gets_used(self):
+        # An installed machine showed /dev/zram1 as its swap because the service
+        # asked for a device instead of taking the idle one the module had already
+        # made, which left an unsized zram0 behind and a number nothing explains.
+        result = self.run_service(memory_kib=3_612_672, processors=4, machine="x86_64")
+        self.assertEqual(result["devices"], ["zram0"])
+        self.assertEqual(result["log"], ["mkswap -L uflinux-zram /dev/zram0",
+                                         "swapon -p 100 /dev/zram0"])
+
+    def test_a_busy_first_device_falls_back_to_hot_add(self):
+        result = self.run_service(memory_kib=3_612_672, processors=4, machine="x86_64",
+                                  zram0_state="configured")
+        self.assertEqual(result["devices"], ["zram1"])
+        self.assertEqual(result["log"], ["mkswap -L uflinux-zram /dev/zram1",
+                                         "swapon -p 100 /dev/zram1"])
+
     def test_a_machine_without_zram_reports_a_failure(self):
         result = self.run_service(memory_kib=16_777_216, processors=8, machine="x86_64",
-                                  zram_control=False, expect_success=False)
+                                  zram_control=False, zram_device=False, expect_success=False)
         self.assertIn("failed 1 cannot create a zram device", result["log"])
 
     def test_the_compressor_is_chosen_while_the_device_is_still_unsized(self):
