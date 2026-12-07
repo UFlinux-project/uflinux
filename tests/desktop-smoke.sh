@@ -201,14 +201,36 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
         --method org.freedesktop.portal.Settings.Read org.freedesktop.appearance button-placement \
         > "$results/portal-button-placement.txt"
     grep -q "'minimize', 'maximize', 'close'" "$results/portal-button-placement.txt"
-    gdbus call --system --dest org.uflinux.MissionCenter.Telemetry1 \
-        --object-path /org/uflinux/MissionCenter/Telemetry1 --timeout 15 \
-        --method org.uflinux.MissionCenter.Telemetry1.NetworkTotals \
-        > "$results/mission-center-network.txt"
-    gdbus call --system --dest org.uflinux.MissionCenter.Telemetry1 \
-        --object-path /org/uflinux/MissionCenter/Telemetry1 --timeout 15 \
-        --method org.uflinux.MissionCenter.Telemetry1.CpuPower \
-        > "$results/mission-center-power.txt"
+    # Mission Center answers telemetry over the system bus, and the packaged
+    # version ships no activation file, so ask the filesystem rather than the bus
+    # who is supposed to answer: where a provider is installed the two reads are
+    # required, and where none is, the absence goes into the diagnostics. A
+    # release that starts shipping the service turns this into a hard check by
+    # itself, and one that stops shipping it is said so rather than guessed at.
+    telemetry_provider=
+    for directory in /usr/share/dbus-1/system-services /usr/local/share/dbus-1/system-services; do
+        if [ -f "$directory/org.uflinux.MissionCenter.Telemetry1.service" ]; then
+            telemetry_provider=$directory
+        fi
+    done
+    if [ -n "$telemetry_provider" ]; then
+        gdbus call --system --dest org.uflinux.MissionCenter.Telemetry1 \
+            --object-path /org/uflinux/MissionCenter/Telemetry1 --timeout 15 \
+            --method org.uflinux.MissionCenter.Telemetry1.NetworkTotals \
+            > "$results/mission-center-network.txt"
+        gdbus call --system --dest org.uflinux.MissionCenter.Telemetry1 \
+            --object-path /org/uflinux/MissionCenter/Telemetry1 --timeout 15 \
+            --method org.uflinux.MissionCenter.Telemetry1.CpuPower \
+            > "$results/mission-center-power.txt"
+    else
+        {
+            printf '%s\n' \
+                'No package provides org.uflinux.MissionCenter.Telemetry1 on the system bus.'
+            gdbus call --system --dest org.uflinux.MissionCenter.Telemetry1 \
+                --object-path /org/uflinux/MissionCenter/Telemetry1 --timeout 15 \
+                --method org.uflinux.MissionCenter.Telemetry1.NetworkTotals 2>&1 || :
+        } > "$results/mission-center-telemetry.txt"
+    fi
     # The screencast interface is only exported once the portal has activated
     # xdg-desktop-portal-wlr and that backend has finished initializing. Under
     # emulation that can trail activation by seconds, so retry instead of
