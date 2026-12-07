@@ -11,6 +11,9 @@ fn main() {
     }
 }
 fn run() -> Result<()> {
+    // Before any bus is asked for: under `doas` this is what makes the session
+    // daemon reachable at all, and the renderer probe below needs no bus.
+    bus::adopt_caller_bus();
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some("renderer") {
         let user_dir = files::config_dir().parent().unwrap().join("labwc");

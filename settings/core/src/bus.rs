@@ -83,6 +83,46 @@ pub async fn call_with_timeout(
         .await
         .map_err(|e| e.message().to_string())
 }
+/// Take over the session bus of whoever asked for privilege.
+///
+/// Every verb of the helper reaches the desktop's daemon over the *session* bus,
+/// and the one invocation that lacks its address is the one a user types into a
+/// terminal with `doas`: the privilege tool keeps the caller's bus out of root's
+/// environment, and libdbus, finding neither an address nor an X display to ask,
+/// gives up with `Cannot autolaunch D-Bus without X11`. Both privilege tools
+/// leave a record of the invoking user, and that user's runtime directory holds
+/// the bus of the very session that is asking, so the address is rebuilt from it.
+pub fn adopt_caller_bus() {
+    if std::env::var_os("DBUS_SESSION_BUS_ADDRESS").is_some_and(|value| !value.is_empty()) {
+        return;
+    }
+    let invoker = ["DOAS_USER", "SUDO_USER"]
+        .iter()
+        .filter_map(|key| std::env::var(key).ok())
+        .find(|value| !value.is_empty());
+    let Some(invoker) = invoker else { return };
+    let Ok(name) = std::ffi::CString::new(invoker) else { return };
+    // Safety: nothing else has started a thread at this point in the helper, so
+    // the static passwd entry cannot be overwritten under the caller.
+    let uid = unsafe {
+        let entry = libc::getpwnam(name.as_ptr());
+        if entry.is_null() {
+            return;
+        }
+        (*entry).pw_uid
+    };
+    let socket = std::path::Path::new("/run/user").join(uid.to_string()).join("bus");
+    if socket.exists() {
+        // Safety: still single-threaded, as above.
+        unsafe {
+            std::env::set_var(
+                "DBUS_SESSION_BUS_ADDRESS",
+                format!("unix:path={}", socket.display()),
+            );
+        }
+    }
+}
+
 pub async fn session(method: &str, request: Option<&str>) -> Result<String> {
     session_with_timeout(method, request, TIMEOUT).await
 }
