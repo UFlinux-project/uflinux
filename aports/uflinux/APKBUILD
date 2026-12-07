@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=42
+pkgrel=44
 pkgdesc="Minimal Alpine desktop with labwc"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -11,6 +11,8 @@ subpackages="uflinux-release:release uflinux-defaults:defaults uflinux-desktop-m
 	uflinux-live:live uflinux-live-openrc:live_openrc uflinux-installer:installer
 	uflinux-bootsplash-openrc:bootsplash_openrc uflinux-initramfs:initramfs
 	uflinux-device:device uflinux-zram:zram"
+install="uflinux-release.post-upgrade"
+triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d"
 # Configuration and installer checks are run by scripts/check.py and verify.
 options="!check"
 makedepends="rsvg-convert python3"
@@ -20,7 +22,7 @@ source="uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-u
 	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-theme-sync uflinux-printing-sync uflinux-install
 	uflinux-live.initd uflinux-live-console uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE labwc-rc.xml labwc-menu.xml
 	labwc-autostart labwc-environment mako.conf
-	gtk-settings.ini uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
+	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	labwc-portals.conf xdg-desktop-portal-wlr-labwc regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
 	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux3.ec384.pub uflinux-kernel.ec.pem.pub
 	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules
@@ -85,8 +87,8 @@ package() {
 	# The builder validates this URL and supplies it without shell evaluation.
 	: "${UFLINUX_REPOSITORY_URL:?Set the HTTPS URL of the custom APK repository}"
 	printf '%s\n' "$UFLINUX_REPOSITORY_URL" \
-		'https://dl-cdn.alpinelinux.org/alpine/v3.25/main' \
-		'https://dl-cdn.alpinelinux.org/alpine/v3.25/community' \
+		'https://cdn.alpinelinux.org/v3.25/main' \
+		'https://cdn.alpinelinux.org/v3.25/community' \
 		> "$pkgdir/usr/share/uflinux/repositories"
 	# APK resolves the apps repository's signing key by filename.
 	printf '%s\n' 'https://apps-repo.uflinux.org/apk/v3.25/uflinux-apps' \
@@ -143,6 +145,8 @@ package() {
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox/browser/defaults/preferences/uflinux.js"
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox-esr/browser/defaults/preferences/uflinux.js"
 	install -Dm644 "$srcdir/45-uflinux-fonts.conf" "$pkgdir/etc/fonts/conf.d/45-uflinux-fonts.conf"
+	install -Dm644 "$srcdir/flathub.flatpakrepo" "$pkgdir/usr/share/flatpak/remotes.d/flathub.flatpakrepo"
+	install -Dm644 "$srcdir/flatpark.flatpakrepo" "$pkgdir/usr/share/flatpak/remotes.d/flatpark.flatpakrepo"
 	install -Dm644 "$srcdir/uflinux-mimeapps.list" "$pkgdir/etc/xdg/mimeapps.list"
 	install -Dm644 "$srcdir/uflinux-alpine-package.xml" "$pkgdir/usr/share/mime/packages/uflinux-alpine-package.xml"
 	install -Dm644 "$srcdir/gtk-settings.ini" "$pkgdir/etc/xdg/gtk-3.0/settings.ini"
@@ -202,11 +206,11 @@ defaults() {
 	# directories, so etc/conf.d is named per-file: amoving the directory
 	# here would delete etc/conf.d/uflinux-zram before the later zram()
 	# split can claim it.
-	amove etc/fonts etc/rc.conf.d etc/xdg etc/greetd etc/pam.d etc/connman etc/iwd etc/conf.d/connman usr/bin \
+	amove etc/fonts etc/rc.conf.d etc/xdg etc/gtk-3.0 etc/gtk-4.0 etc/greetd etc/pam.d etc/connman etc/iwd etc/conf.d/connman usr/bin \
 		usr/lib/sysctl.d usr/lib/udev/rules.d usr/lib/modules-load.d \
 		etc/profile.d/30-uflinux-prompt.sh \
 		usr/share/wayland-sessions usr/share/backgrounds usr/share/themes usr/share/dbus-1 usr/share/mime \
-		usr/share/icons usr/share/glib-2.0/schemas usr/lib/firefox usr/lib/firefox-esr usr/share/licenses/uflinux-defaults
+		usr/share/icons usr/share/flatpak/remotes.d usr/share/glib-2.0/schemas usr/lib/firefox usr/lib/firefox-esr usr/share/licenses/uflinux-defaults
 }
 
 initramfs() {
@@ -223,7 +227,7 @@ desktop() {
 	pkgdesc="UFLinux minimal desktop dependencies"
 	depends="uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel
-		xdg-user-dirs labwc uflinux-desktop uflinux-settings uflinux-screencapture gpu-screen-recorder
+		xdg-user-dirs flatpak labwc uflinux-desktop uflinux-settings uflinux-screencapture gpu-screen-recorder
 		xdg-desktop-portal xdg-desktop-portal-gtk4 xdg-desktop-portal-wlr ptyxis loupe htop mako
 		transmission-gtk celluloid gnome-disk-utility file-roller
 		eudev eudev-openrc elogind elogind-openrc dbus dbus-openrc dbus-x11 util-linux-login
@@ -326,7 +330,7 @@ installer() {
 }
 
 sha512sums="
-a5ba5439e5c545dad30b3fb72c5a46d40b0496566e23d89b68f61ba882854b463afe75ada0f63005274dd705d0d4983653d788277b67c0bd95ac657628d678e4  uflinux-boot-menu
+67e41f1e824a90dacba0bd06d4245473dbc88f62c087f71a368817570313a2f1957d995fbfd474c7457d276bcea21852ba549127e1e0e40df6b0d3f53be33ab2  uflinux-boot-menu
 94ab8415bd7806eba5212afa6ca0df9faaa863ff435a0e44ecbae1d6a192ce54e8404b9e7a57a9dc0fcde10c9bfa4d2858d5242cd4da40782f5f18fe20ecfa80  Ubuntu.pf2
 3ce0f7942ed389fa01615fe77177f8649d3c717b45ab65e855953acb7cdcb37c19415d2de6e1e2b1275ae4a2ecf0803490cfca382f63ac78221f36c03b34932c  theme.txt
 b296599b1332ec42ce6b94d2365d60a2b7d0ed34ad5733793e3817fd9cd9fefa1d1f3ef63797452d129aef93454768e7c69412ca8b2b948d96c19101b26be748  splash.png
@@ -352,15 +356,15 @@ b5af280d82e376cfd2ac743f89ace033c68f1c8e18c2769faf85c0ba313e0504577947b42be7e633
 e92feea7df43f10d1191032283fd882e81a63046158d362fcfb018d89dd31ba2664b6f58aa1546acc749928b31b72d67c45c985ef7595a2c651be0cf7be4b124  uflinux-splash.initd
 a4df2659edcc5ad83752f9b61ef9331885ab422c66e273ab2c8da35fa606b69d33ce20769ba9a12090535d6a4e0ed994c767c54971f1774f24e43ea08620c116  uflinux-splash-stop.initd
 d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686  LICENSE
-9ec207ec468e74bec18a7d82603228b12918e24b9d1130f316852a104da5b3814a712ac6ee90f9201d6770989d2e8efd270f2ae9e80dfdde2002701adc58e06f  uflinux-session
+dcdbf324113db9ae51543a563dc3acd8ceb4f67322b5ba8253092bb211d7a8b96be50fd8a1119b69af529dfa82225571fc67c3cea6d30729eb24ed3322c4f3f0  uflinux-session
 844131c113ff067ce0ce8be00ea3621a6f04185e5c78b9387dd1f31b7bdaab502442e962cd1b3358118de581461dc0ed21a4c55695f6c31e31dc37692adedf0d  uflinux-compositor
 8aa543ab3aa7627ee538935137fcdef8bd7d4aff809df567c0e14b4fccd7353665f027712c4ba66574c978e576da0f81639b469bd9efb870013cd00aac138038  uflinux-prompt.sh
-97f54e802a38a12346f72e24699324206aa42992215e7df07d290104e13687af935a2b7a231d534d5196b4c8059465bc55ecf8176b68408c1afc801e884b7433  uflinux-autostart
+81c52f39ecd60082f32030549eee3900139b11c2118f7fd3e40552fe21791d38ad8ee5b59aa1e41241ffca6e778e35accf627e85718f70ce15d72dbbf13667c4  uflinux-autostart
 0c37806c49629bb84275ed096c735d37d879483bdf4e1320fdc7ab0a0755bf376544c023227ed1d2321997c27a26128139e1865d6caac291aaf09a145a62c367  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
 fdc64f5ad4a1ea071b69c2144172144c0a25e5404604fb21a8972a00086e664692cc6ac76a2b61f6ef11a600f891e7c8651f1b4ba2643d12aab8b61748fe7a4b  uflinux-install
 c2bd2be28ccece2efae3ba765648cdac7e9c0f6c2905f3846068dfe489e57b0234dd51d1b981d1c37584be7b66addb2af6c5cdd2fb4cabd772a9ed198f006360  uflinux-live.initd
-178e731cd293ae8522224c1c10fd86b7568de8f360863ad1318b1e5f87d3072e08ed88f8862064d455cc549a8752216d603b9a8ddd05550e47882a369381652a  uflinux-live-console
+92b42ae007ff409378223e61bdd2134479a0705b3435b52c85b2606870f7af7abeb0eca32293d51df1d9cc8d3c5e7a15cc5ddaab0ed85006b84d19273e422a7a  uflinux-live-console
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd
 aed6a7c2ffca50c54c770c31570c66a29e779f48fad838313ab43409161b4099baeb88b31c318ee951ecb67dfb1e8f6a0013c12e9e714f484ae852114c1ffedd  uflinux-zram.initd
 432ca882956fa54d80ba5486a8daef58017d5aaedb936c78b9451103228f21142373462ec3edf99867fdc65b81b8cc71061c76690d786299aff83ec2ec4e49ec  uflinux-zram.confd
@@ -373,6 +377,8 @@ f25b2a1b852ea3519078d149f2ab86eedaddb811a2f4c6437a4e572072ddf7b758fa8b2570c9ba6f
 7e2f7846e9f9e0dfad7384a2b2cf0b52c8a8c1709f5b0c0929e0d7ce98d1f163a2f46ae4de58da459042200fb876042051e0782bc07399d6e2e47ea490579242  labwc-environment
 25c5a6c4b180a5df555a9bc9282a34ebdb2c8082d9d5ead4f7eb6a64e543cb8650222f149ac558348c45f53b115e7e289b3c70432a73661977eb0eb023976a92  mako.conf
 c7e0ac667a5b31d615c188032db66a1ebedc5230f20408b5b6c6b0370cb39c516a3cc5d36bb01cd9f5de248a0d761e20b1730632857c05dbe0ea5dbfe1f6f05d  gtk-settings.ini
+752cdb2f0f4774ac6966033edc989456764cf8fe9a2a97918c75ecfd47b2dacb567e98ede00168f780a8fc97ae6e413bb550ebd2323cb4aefb578469d9338a4d  flathub.flatpakrepo
+a3a818c30f8b64e87ceaf6782c410cc0a64cab43bfd284614309c171729c87fbb2e8f3bea7efe8675819400c14a3e0ff7d6518519acb7ed330283ca6cc02a3a3  flatpark.flatpakrepo
 a6ecba69bbbf82fa9104275c4845499909ab04ab4d373ef5a46170e9cf3672163d7df7216d784612d476a96b5f31238b8d8b9c3d87904e3d253a67714e0bc021  uflinux-mimeapps.list
 4df98903c55a8587047a267a2fed42ac0ab19eb30e265572417f9a7cca8428ebd34733dca756d0c14bcf6e770a97d33da6a25f9074663ea230f30363fb473a9b  uflinux-alpine-package.xml
 94b123a679be2db186c02a5a317a159eacc05216bc077727971a3e5a25d35f8ab7bcc47fcf78cfac0ccef20a479e7e44e40c3a80e50b2c03a2509ca236263429  90-uflinux.gschema.override

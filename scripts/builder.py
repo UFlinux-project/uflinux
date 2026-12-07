@@ -1763,6 +1763,11 @@ class Builder:
         self.chroot("apk", "upgrade", "--repository", "/repo")
         self.verify_musl_installed()
         self.chroot("apk", "add", "--repository", "/repo", "uflinux", "uflinux-live", "uflinux-installer", "uflinux-installer-ui", "uflinux-installer-tui")
+        # Check the package trigger seeded both remotes before any user opens Flatpak.
+        flatpak_repo = (self.root / "var/lib/flatpak/repo/config").read_text()
+        for remote in ("flathub", "flatpark"):
+            if f'[remote "{remote}"]' not in flatpak_repo:
+                raise RuntimeError(f"Flatpak remote {remote} was not seeded")
         # Damaging a signed archive must fail verification before installation.
         sample = sorted(repo.glob("uflinux-defaults-*.apk"))[0]
         damaged = bytearray(sample.read_bytes())

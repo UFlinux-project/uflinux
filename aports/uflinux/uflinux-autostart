@@ -32,6 +32,10 @@ fi
 /usr/libexec/uflinux-theme-sync &
 /usr/libexec/uflinux-printing-sync &
 mako &
+if [ -x /usr/libexec/uflinux-software-refresh ]; then
+	nice -n 10 /usr/libexec/uflinux-software-refresh refresh --login \
+		>"$XDG_RUNTIME_DIR/uflinux-software-refresh.log" 2>&1 &
+fi
 /usr/libexec/uflinux-settingsd &
 # The desktop supervises its own restarts, so the session needs no extra
 # interpreter to keep a window owner resident.

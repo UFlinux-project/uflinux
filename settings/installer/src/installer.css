@@ -1,7 +1,9 @@
 .installer-brand { padding: 18px 16px 8px; }
 .installer-sidebar { padding: 0 10px 12px; }
-.installer-sidebar button { padding: 8px 10px; }
-.installer-current { background: alpha(@accent_color, 0.16); color: @accent_color; }
+.installer-sidebar-panel { background: var(--sidebar-bg-color); color: var(--sidebar-fg-color); }
+.installer-sidebar button { padding: 0; }
+.installer-step { padding: 8px 10px; border-radius: 8px; }
+.installer-current { background: var(--accent-bg-color); color: var(--accent-fg-color); font-weight: bold; }
 .installer-page { padding: 24px; }
 .installer-footer { padding: 12px 20px; border-top: 1px solid alpha(currentColor, 0.12); }
 .drive-card { padding: 14px 9px; border: 2px solid transparent; border-radius: 12px; }

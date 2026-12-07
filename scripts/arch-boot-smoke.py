@@ -123,7 +123,7 @@ def main():
                        "-drive", f"if=pflash,unit=0,format=raw,readonly=on,file={firmware}"]
             with boot(command, None, args.iso, log, args.arch) as child:
                 child.expect_exact("UFLinux (Standard)")
-                child.expect_exact("UFLinux (Serial Installer)")
+                child.expect_exact("UFLinux (Text-based Installer)")
             result["grub_menu"] = True
         else:
             if args.arch == "aarch64":

@@ -1,0 +1,107 @@
+diff --git a/src/portals/settings/aggregator.rs b/src/portals/settings/aggregator.rs
+index bd0e86f..e452f65 100644
+--- a/src/portals/settings/aggregator.rs
++++ b/src/portals/settings/aggregator.rs
+@@ -12,6 +12,8 @@ use crate::portals::settings::dbus::map_color_scheme;
+ 
+ pub const NS_FREEDESKTOP_APPEARANCE: &str = "org.freedesktop.appearance";
+ pub const NS_GNOME_DESKTOP_INTERFACE: &str = "org.gnome.desktop.interface";
++pub const NS_GNOME_WM_PREFERENCES: &str = "org.gnome.desktop.wm.preferences";
++pub const KEY_BUTTON_LAYOUT: &str = "button-layout";
+ pub const NS_KDE_KDEGLOBALS: &str = "org.kde.kdeglobals";
+ pub const KEY_COLOR_SCHEME: &str = "color-scheme";
+ 
+@@ -70,6 +72,7 @@ impl SettingsAggregator {
+ 
+         // 1. Read GSettings
+         Self::read_gsettings(&mut new_state);
++        Self::read_button_layout(&mut new_state);
+ 
+         // 2. Read GTK 3.0 / 4.0 settings.ini
+         Self::read_gtk_settings_ini(&mut new_state, "gtk-3.0");
+@@ -144,6 +147,32 @@ impl SettingsAggregator {
+         }
+     }
+ 
++    fn read_button_layout(state: &mut SettingsState) {
++        let Some(source) = SettingsSchemaSource::default() else {
++            return;
++        };
++        if source.lookup(NS_GNOME_WM_PREFERENCES, true).is_none() {
++            return;
++        }
++        let settings = Settings::new(NS_GNOME_WM_PREFERENCES);
++        let layout = settings.string(KEY_BUTTON_LAYOUT);
++        if let Ok(value) = OwnedValue::try_from(Value::Str(layout.as_str().into())) {
++            state.insert(NS_GNOME_WM_PREFERENCES, KEY_BUTTON_LAYOUT, value);
++        }
++        let buttons = |side: &str| {
++            side.split(',')
++                .map(str::trim)
++                .filter(|name| matches!(*name, "close" | "minimize" | "maximize"))
++                .map(str::to_owned)
++                .collect::<Vec<_>>()
++        };
++        let (leading, trailing) = layout.split_once(':').unwrap_or((&layout, ""));
++        if let Ok(value) = OwnedValue::try_from(Value::from((buttons(leading), buttons(trailing))))
++        {
++            state.insert(NS_FREEDESKTOP_APPEARANCE, "button-placement", value);
++        }
++    }
++
+     fn read_gtk_settings_ini(state: &mut SettingsState, version: &str) {
+         let mut config_path = glib::user_config_dir();
+         config_path.push(version);
+diff --git a/src/portals/settings/dbus.rs b/src/portals/settings/dbus.rs
+index 19c4fb5..80f9122 100644
+--- a/src/portals/settings/dbus.rs
++++ b/src/portals/settings/dbus.rs
+@@ -12,7 +12,8 @@ use {
+ use crate::{
+     gui::UiProxy,
+     portals::settings::aggregator::{
+-        NS_GNOME_DESKTOP_INTERFACE, SettingsAggregator, SettingsState,
++        KEY_BUTTON_LAYOUT, NS_GNOME_DESKTOP_INTERFACE, NS_GNOME_WM_PREFERENCES, SettingsAggregator,
++        SettingsState,
+     },
+ };
+ 
+@@ -108,21 +109,24 @@ impl SettingsPortal {
+                         glib,
+                     };
+ 
+-                    // Watch GSettings for GNOME interface changes.
+-                    if let Some(source) = SettingsSchemaSource::default()
+-                        && source.lookup(NS_GNOME_DESKTOP_INTERFACE, true).is_some()
+-                    {
+-                        let settings = Settings::new(NS_GNOME_DESKTOP_INTERFACE);
+-                        settings.connect_changed(None, {
+-                            let tx = tx_main.clone();
+-                            move |_, _| {
+-                                let _ = tx.try_send(());
++                    if let Some(source) = SettingsSchemaSource::default() {
++                        for (namespace, key) in [
++                            (NS_GNOME_DESKTOP_INTERFACE, None),
++                            (NS_GNOME_WM_PREFERENCES, Some(KEY_BUTTON_LAYOUT)),
++                        ] {
++                            if source.lookup(namespace, true).is_none() {
++                                continue;
+                             }
+-                        });
+-                        // Prevent the Rust destructor (`g_object_unref`) from running.
+-                        // The daemon is a long-running process and this Settings object
+-                        // must outlive the signal callback; leaking it is deliberate.
+-                        std::mem::forget(settings);
++                            let settings = Settings::new(namespace);
++                            settings.connect_changed(key, {
++                                let tx = tx_main.clone();
++                                move |_, _| {
++                                    let _ = tx.try_send(());
++                                }
++                            });
++                            // Keep the signal subscription for the lifetime of the portal.
++                            std::mem::forget(settings);
++                        }
+                     }
+ 
+                     // Watch INI/config files with GIO file monitors (backed by inotify

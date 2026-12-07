@@ -191,6 +191,24 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
         --object-path /org/freedesktop/portal/desktop --timeout 45 \
         --method org.freedesktop.portal.Settings.Read org.freedesktop.appearance color-scheme \
         > "$results/portal-settings.txt"
+    gdbus call --session --dest org.freedesktop.portal.Desktop \
+        --object-path /org/freedesktop/portal/desktop --timeout 45 \
+        --method org.freedesktop.portal.Settings.Read org.gnome.desktop.wm.preferences button-layout \
+        > "$results/portal-window-layout.txt"
+    grep -q 'icon:minimize,maximize,close' "$results/portal-window-layout.txt"
+    gdbus call --session --dest org.freedesktop.portal.Desktop \
+        --object-path /org/freedesktop/portal/desktop --timeout 45 \
+        --method org.freedesktop.portal.Settings.Read org.freedesktop.appearance button-placement \
+        > "$results/portal-button-placement.txt"
+    grep -q "'minimize', 'maximize', 'close'" "$results/portal-button-placement.txt"
+    gdbus call --system --dest org.uflinux.MissionCenter.Telemetry1 \
+        --object-path /org/uflinux/MissionCenter/Telemetry1 --timeout 15 \
+        --method org.uflinux.MissionCenter.Telemetry1.NetworkTotals \
+        > "$results/mission-center-network.txt"
+    gdbus call --system --dest org.uflinux.MissionCenter.Telemetry1 \
+        --object-path /org/uflinux/MissionCenter/Telemetry1 --timeout 15 \
+        --method org.uflinux.MissionCenter.Telemetry1.CpuPower \
+        > "$results/mission-center-power.txt"
     # The screencast interface is only exported once the portal has activated
     # xdg-desktop-portal-wlr and that backend has finished initializing. Under
     # emulation that can trail activation by seconds, so retry instead of

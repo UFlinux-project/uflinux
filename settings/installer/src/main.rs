@@ -123,14 +123,16 @@ fn navigation(ui: &Ui) {
         });
         row.append(&icon);
         row.append(&label(&tr(title)));
-        let button = gtk::Button::builder()
-            .child(&row)
-            .sensitive(i <= w.reached && w.step < 7)
-            .build();
-        button.add_css_class("flat");
+        row.add_css_class("installer-step");
         if i == w.step {
-            button.add_css_class("installer-current");
+            row.add_css_class("installer-current");
         }
+        if i > w.reached || i == w.step || w.step == 7 {
+            state.sidebar.append(&row);
+            continue;
+        }
+        let button = gtk::Button::builder().child(&row).build();
+        button.add_css_class("flat");
         let link = Rc::downgrade(ui);
         button.connect_clicked(move |_| {
             let Some(ui) = link.upgrade() else {
@@ -836,7 +838,14 @@ fn build(app: &adw::Application) {
     name.add_css_class("title-3");
     brand.append(&name);
     sidebar_panel.append(&brand);
-    sidebar_panel.append(&sidebar);
+    sidebar_panel.add_css_class("installer-sidebar-panel");
+    sidebar_panel.append(
+        &gtk::ScrolledWindow::builder()
+            .child(&sidebar)
+            .hscrollbar_policy(gtk::PolicyType::Never)
+            .vexpand(true)
+            .build(),
+    );
     let split = adw::OverlaySplitView::builder()
         .sidebar(&sidebar_panel)
         .content(&content)

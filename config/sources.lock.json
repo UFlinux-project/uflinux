@@ -7,7 +7,7 @@
   "alpine": {
     "version": "3.25.0",
     "branch": "v3.25",
-    "mirror": "https://dl-cdn.alpinelinux.org/alpine"
+    "mirror": "https://cdn.alpinelinux.org"
   },
   "musl": {
     "version": "99.1.2.6",
@@ -84,19 +84,19 @@
   },
   "rootfs": {
     "x86_64": {
-      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz",
+      "url": "https://cdn.alpinelinux.org/v3.25/releases/x86_64/alpine-minirootfs-3.25.0-x86_64.tar.gz",
       "sha256": "2ca566adec81d9e0002c2a50366c3a139236bfc9b5763165fd02809613bab568"
     },
     "aarch64": {
-      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/aarch64/alpine-minirootfs-3.25.0-aarch64.tar.gz",
+      "url": "https://cdn.alpinelinux.org/v3.25/releases/aarch64/alpine-minirootfs-3.25.0-aarch64.tar.gz",
       "sha256": "d5b86450b26f7c28fd3a9384615e5b7054d1fb16addcabd8444478598dfb7672"
     },
     "ppc64le": {
-      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/ppc64le/alpine-minirootfs-3.25.0-ppc64le.tar.gz",
+      "url": "https://cdn.alpinelinux.org/v3.25/releases/ppc64le/alpine-minirootfs-3.25.0-ppc64le.tar.gz",
       "sha256": "6e27268e929727c9998a653cea830ec0ebf1ebb876b33e5237999553171081b2"
     },
     "riscv64": {
-      "url": "https://dl-cdn.alpinelinux.org/alpine/v3.25/releases/riscv64/alpine-minirootfs-3.25.0-riscv64.tar.gz",
+      "url": "https://cdn.alpinelinux.org/v3.25/releases/riscv64/alpine-minirootfs-3.25.0-riscv64.tar.gz",
       "sha256": "9f059906a5ce5281062edf56540e5b4cc281e24f173c4a1ce1d7e8b799d4991f"
     }
   },
@@ -159,7 +159,8 @@
   "xdg-desktop-portal-gtk4": {
     "version": "1.6.6",
     "patches": {
-      "x11-window-id-width.patch": "4577c5c101a37aa57d36882496f8d017057761f3b584ccb05b4afa7839674d3eef8c8883d98cb7ea60bf32a621c7122b464cde66f0fe808a147250a17d636e02"
+      "x11-window-id-width.patch": "4577c5c101a37aa57d36882496f8d017057761f3b584ccb05b4afa7839674d3eef8c8883d98cb7ea60bf32a621c7122b464cde66f0fe808a147250a17d636e02",
+      "window-button-layout.patch": "633f156411470fa30444c1acb197436cdfa57c7ddc7467b30c930c18af30aa423fc68e786a1fd48a277c52062169387248e8aeb76504101a18f8fcf65f7c71ff"
     }
   },
   "gpu-screen-recorder": {

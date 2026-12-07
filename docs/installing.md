@@ -23,22 +23,22 @@ no repository of their own fetch every package from the network while the live
 desktop is running, which is slower and asks for more memory: the PowerPC media is
 one of those today, and its smoke runs with 8 GiB.
 
-From the ISO boot menu, choose **Text-based Installer** (`T`) to start the
-installer on the attached monitor and keyboard, or **Serial Installer** (`I`)
-to start it on the configured serial console. Both open directly without a
-login. Choose **Open Live Shell** to use an interactive shell as `live`
-on the same console. Exiting that shell or quitting the installer returns to
-the live login prompt. Sign in as `live` with password `live` to reopen the
-installer.
+From the ISO boot menu, choose **Text-based Installer** (`T`) to open the
+installer on the attached monitor and the configured serial console. Choose
+**Open Live Shell** to use an interactive shell as `live` on that console.
+Exiting the shell or installer returns that console to its live login prompt.
 
 The graphical installer opens automatically on the live desktop. Choose
-**Try UFLinux** to close the installer and explore the desktop, or
-**Install UFLinux** to start the wizard. You can also open **Install UFLinux** from the application menu or run
-`uflinux-installer-tui` from a local or serial console. Both use the same steps
-and options. In the terminal, use Tab to move between controls, arrow keys to
-move between drive cards, and Enter to select a drive or activate a focused
-choice. Use F2 or Ctrl+N to continue and F3 or Ctrl+P to go back.
-Use Alt+1 through Alt+7 to jump to a step you have reached.
+**Try UFLinux** to explore the desktop or **Install UFLinux** to start the wizard.
+You can also open **Install UFLinux** from the application menu or run
+`uflinux-installer-tui` from a local or serial console.
+
+In the terminal, use Up and Down to move between controls, Left and Right to
+change a choice or browse drives, and Enter or Space to activate the focused
+control. Use the on-screen Back and Next controls or the shortcuts F3 and F2.
+Alt+1 through Alt+7 jumps to a step you have reached. The installation log stays
+visible during the install. Use Up and Down to scroll it during progress.
+
 Configure networking in Settings or with `connmanctl` before an online install.
 
 Choose a language, keyboard, source, time zone, drive, and account, then review

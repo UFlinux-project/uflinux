@@ -13,4 +13,8 @@ export ENV=/etc/profile.d/30-uflinux-prompt.sh
 xdg-user-dirs-update || :
 # PAM/elogind owns XDG_RUNTIME_DIR. Do not create a shared fallback in /tmp.
 : "${XDG_RUNTIME_DIR:?A PAM/elogind login session is required}"
+if [ -r /etc/profile.d/flatpak.sh ]; then
+	export XDG_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+	. /etc/profile.d/flatpak.sh
+fi
 exec dbus-run-session -- /usr/libexec/uflinux-compositor

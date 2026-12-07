@@ -1,15 +1,7 @@
 use ratatui::crossterm::event::{
     self, Event as Input, KeyCode, KeyEvent, KeyEventKind, KeyModifiers,
 };
-use ratatui::{
-    Frame,
-    layout::*,
-    prelude::*,
-    widgets::{
-        canvas::{Canvas, Line as MapLine, Points},
-        *,
-    },
-};
+use ratatui::{Frame, layout::*, prelude::*, widgets::*};
 use std::{
     collections::VecDeque,
     io::{self, IsTerminal},
@@ -18,7 +10,7 @@ use std::{
     process::Command,
     sync::{
         Arc, Mutex,
-        atomic::{AtomicBool, Ordering},
+        atomic::{AtomicUsize, Ordering},
         mpsc,
     },
     time::Duration,
@@ -31,13 +23,14 @@ enum Update {
     Finished(Result<(), String>),
     Time(String, String),
     Ready,
+    Restarted(Result<(), String>),
 }
 enum Field {
     Choice(String, Vec<(String, String)>, String),
     Input(String, String, bool),
     Action(String),
-    Note(String),
     Drives,
+    Review,
 }
 
 struct App {
@@ -54,8 +47,10 @@ struct App {
     error: String,
     phase: String,
     logs: Arc<Mutex<VecDeque<String>>>,
-    new_logs: Arc<AtomicBool>,
-    details: bool,
+    new_logs: Arc<AtomicUsize>,
+    log_scroll: usize,
+    restarting: bool,
+    restart_accepted: bool,
     running: bool,
     done: bool,
     sender: mpsc::Sender<Update>,
@@ -78,7 +73,9 @@ impl App {
             phase: String::new(),
             logs: Default::default(),
             new_logs: Default::default(),
-            details: false,
+            log_scroll: 0,
+            restarting: false,
+            restart_accepted: false,
             running: false,
             done: false,
             sender,
@@ -103,7 +100,7 @@ impl App {
         };
         let input =
             |name, value: &String, secret| Field::Input(self.tr(name), value.clone(), secret);
-        match w.step {
+        let mut fields = match w.step {
             0 => vec![
                 choices(
                     "Language / Jazyk",
@@ -135,7 +132,6 @@ impl App {
                         .collect(),
                     w.timezone.clone(),
                 ),
-                Field::Note(self.time.clone()),
             ],
             4 => {
                 let mut fields = vec![
@@ -198,18 +194,30 @@ impl App {
                 input("Password", &w.account.password, true),
                 input("Repeat password", &w.repeat, true),
             ],
-            6 => vec![choices(
-                "I understand the listed disk changes",
-                &[("no", "No"), ("yes", "Yes")],
-                if w.acknowledgement { "yes" } else { "no" },
-            )],
+            6 => vec![
+                Field::Review,
+                choices(
+                    "I understand the listed disk changes",
+                    &[("no", "No"), ("yes", "Yes")],
+                    if w.acknowledgement { "yes" } else { "no" },
+                ),
+            ],
             7 if self.done => vec![
                 Field::Action(self.tr("Restart now")),
                 Field::Action(self.tr("Continue live session")),
             ],
-            7 => vec![Field::Action(self.tr("Installation details"))],
+            7 => Vec::new(),
             _ => Vec::new(),
+        };
+        if (1..=6).contains(&w.step) {
+            fields.push(Field::Action(self.tr("Back")));
+            fields.push(Field::Action(self.tr(if w.step == 6 {
+                "Install"
+            } else {
+                "Next"
+            })));
         }
+        fields
     }
 
     fn refresh(&mut self) {
@@ -234,6 +242,7 @@ impl App {
 
     fn page_changed(&mut self) {
         self.focus = 0;
+        self.editing = false;
         self.scroll = None;
         self.error.clear();
         if self.wizard.step == 3 {
@@ -267,7 +276,7 @@ impl App {
                                     logs.pop_front();
                                 }
                                 logs.push_back(event.message);
-                                new_logs.store(true, Ordering::Release);
+                                new_logs.fetch_add(1, Ordering::Release);
                             } else {
                                 let _ = sender.send(Update::Phase(event.message));
                             }
@@ -301,7 +310,7 @@ impl App {
                     Filesystem::Xfs
                 }
             }
-            (6, 0) => {
+            (6, 1) => {
                 w.acknowledgement = value == "yes";
                 return;
             }
@@ -311,15 +320,35 @@ impl App {
         self.wizard.edit(step);
     }
 
+    fn back(&mut self) {
+        if (1..=6).contains(&self.wizard.step) {
+            self.wizard.step -= 1;
+            self.page_changed();
+        }
+    }
+
+    fn restart(&mut self) {
+        if self.restarting {
+            return;
+        }
+        self.restarting = true;
+        self.error.clear();
+        let sender = self.sender.clone();
+        std::thread::spawn(move || {
+            let result = restart_live_session(Path::new("/run/uflinux-live"), "doas");
+            let _ = sender.send(Update::Restarted(result));
+        });
+    }
+
     fn key(&mut self, key: KeyEvent) -> bool {
         if key.kind == KeyEventKind::Release {
             return false;
         }
         if key.modifiers.contains(KeyModifiers::CONTROL) && key.code == KeyCode::Char('c') {
-            if self.running {
+            if self.running || self.restarting {
                 self.error = self.tr("Keep your computer powered on until installation finishes.");
             }
-            return !self.running;
+            return !(self.running || self.restarting);
         }
         if key.modifiers.contains(KeyModifiers::ALT) && self.wizard.step < 7 {
             if let KeyCode::Char(number) = key.code {
@@ -339,8 +368,7 @@ impl App {
                     return false;
                 }
                 KeyCode::Char('p') if (1..=6).contains(&self.wizard.step) => {
-                    self.wizard.step -= 1;
-                    self.page_changed();
+                    self.back();
                     return false;
                 }
                 _ => {}
@@ -377,7 +405,7 @@ impl App {
                     }
                 }
                 KeyCode::Enter | KeyCode::Esc => self.editing = false,
-                KeyCode::Tab | KeyCode::BackTab => {
+                KeyCode::Tab | KeyCode::BackTab | KeyCode::Up | KeyCode::Down => {
                     self.editing = false;
                     return self.key(key);
                 }
@@ -385,7 +413,43 @@ impl App {
             }
             return false;
         }
-        self.error.clear();
+        if self.restarting {
+            return false;
+        }
+        if self.wizard.step == 7 {
+            let delta = match key.code {
+                KeyCode::PageUp => 8,
+                KeyCode::PageDown => -8,
+                KeyCode::Up if !self.done => 1,
+                KeyCode::Down if !self.done => -1,
+                _ => 0,
+            };
+            if delta != 0 {
+                let max = self
+                    .logs
+                    .lock()
+                    .expect("log buffer")
+                    .len()
+                    .saturating_sub(1);
+                self.log_scroll = self.log_scroll.saturating_add_signed(delta).min(max);
+                return false;
+            }
+        }
+        if self.wizard.step < 7 {
+            self.error.clear();
+        }
+        if self.wizard.step == 6
+            && self.focus == 0
+            && matches!(key.code, KeyCode::Left | KeyCode::Right)
+        {
+            let from = self.scroll.unwrap_or_default();
+            self.scroll = Some(if key.code == KeyCode::Left {
+                from.saturating_sub(1)
+            } else {
+                (from + 1).min(self.wizard.review().map_or(0, |rows| rows.len()))
+            });
+            return false;
+        }
         if key.code == KeyCode::PageUp || key.code == KeyCode::PageDown {
             let from = self
                 .scroll
@@ -400,61 +464,54 @@ impl App {
         self.scroll = None;
         match key.code {
             KeyCode::F(2) => self.next(),
-            KeyCode::F(3) if (1..=6).contains(&self.wizard.step) => {
-                self.wizard.step -= 1;
-                self.page_changed();
-            }
+            KeyCode::F(3) => self.back(),
             KeyCode::Esc if self.wizard.step == 0 => return true,
-            KeyCode::Tab | KeyCode::BackTab => {
-                let count = self
-                    .fields()
-                    .iter()
-                    .filter(|f| !matches!(f, Field::Note(_)))
-                    .count()
-                    .max(1);
-                self.focus = if key.code == KeyCode::Tab {
-                    (self.focus + 1) % count
-                } else {
-                    (self.focus + count - 1) % count
-                };
+            KeyCode::Up | KeyCode::Down | KeyCode::Tab | KeyCode::BackTab => {
+                let count = self.fields().len();
+                if count > 0 {
+                    self.focus = match key.code {
+                        KeyCode::Tab => (self.focus + 1) % count,
+                        KeyCode::BackTab => (self.focus + count - 1) % count,
+                        KeyCode::Up => self.focus.saturating_sub(1),
+                        _ => (self.focus + 1).min(count - 1),
+                    };
+                }
             }
-            KeyCode::Enter | KeyCode::Left | KeyCode::Right | KeyCode::Up | KeyCode::Down => {
-                match self.fields().get(self.focus) {
-                    Some(Field::Choice(_, choices, selected)) if !choices.is_empty() => {
-                        let backwards = matches!(key.code, KeyCode::Up | KeyCode::Left);
-                        let next =
-                            choices
-                                .iter()
-                                .position(|(id, _)| id == selected)
-                                .map_or(0, |p| {
-                                    if backwards {
-                                        (p + choices.len() - 1) % choices.len()
-                                    } else {
-                                        (p + 1) % choices.len()
-                                    }
-                                });
+            KeyCode::Enter | KeyCode::Char(' ') | KeyCode::Left | KeyCode::Right => {
+                let activate = matches!(key.code, KeyCode::Enter | KeyCode::Char(' '));
+                let fields = self.fields();
+                match fields.get(self.focus) {
+                    Some(Field::Choice(_, choices, selected))
+                        if !choices.is_empty() && (!activate || self.wizard.step == 6) =>
+                    {
+                        let backwards = key.code == KeyCode::Left;
+                        let next = choices.iter().position(|(id, _)| id == selected).map_or(
+                            if backwards { choices.len() - 1 } else { 0 },
+                            |index| {
+                                if backwards {
+                                    (index + choices.len() - 1) % choices.len()
+                                } else {
+                                    (index + 1) % choices.len()
+                                }
+                            },
+                        );
                         self.choose(&choices[next].0);
                     }
                     Some(Field::Drives) => self.drive_key(key.code),
-                    Some(Field::Input(..)) if key.code == KeyCode::Enter => self.editing = true,
-                    Some(Field::Action(_)) if key.code == KeyCode::Enter => {
-                        match (self.wizard.step, self.focus) {
-                            (0, 1) => {
-                                self.open_shell = true;
-                                return true;
-                            }
-                            (0, 2) => self.next(),
-                            (4, _) => self.refresh(),
-                            (7, 0) if self.done => {
-                                if let Err(e) = reboot() {
-                                    self.error = e.to_string();
-                                }
-                            }
-                            (7, _) if self.done => return true,
-                            (7, _) => self.details = !self.details,
-                            _ => {}
+                    Some(Field::Input(..)) if activate => self.editing = true,
+                    Some(Field::Action(_)) if activate => match (self.wizard.step, self.focus) {
+                        (0, 1) => {
+                            self.open_shell = true;
+                            return true;
                         }
-                    }
+                        (0, 2) => self.next(),
+                        (1..=6, i) if i == fields.len() - 2 => self.back(),
+                        (1..=6, i) if i == fields.len() - 1 => self.next(),
+                        (4, _) => self.refresh(),
+                        (7, 0) if self.done => self.restart(),
+                        (7, _) if self.done => return true,
+                        _ => {}
+                    },
                     _ => {}
                 }
             }
@@ -472,9 +529,7 @@ impl App {
         self.drive_cursor = match key {
             KeyCode::Left => self.drive_cursor.saturating_sub(1),
             KeyCode::Right => (self.drive_cursor + 1).min(count - 1),
-            KeyCode::Up => self.drive_cursor.saturating_sub(self.drive_columns),
-            KeyCode::Down => (self.drive_cursor + self.drive_columns).min(count - 1),
-            KeyCode::Enter => {
+            KeyCode::Enter | KeyCode::Char(' ') => {
                 let disk = &disks[self.drive_cursor];
                 if let Some(reason) = &disk.unavailable {
                     self.error = self.tr(reason);
@@ -492,6 +547,9 @@ impl App {
         match update {
             Update::Disks(result) => {
                 self.loading = false;
+                if self.wizard.step == 7 {
+                    return;
+                }
                 match result {
                     Ok(d) => {
                         let previous = self.wizard.step;
@@ -533,12 +591,18 @@ impl App {
                     Err(e) => {
                         self.error = self.tr(&e);
                         self.phase = self.tr("Installation failed. The target may be incomplete.");
-                        self.details = true;
                     }
                 }
             }
             Update::Time(zone, time) if self.wizard.timezone == zone => self.time = time,
             Update::Time(..) | Update::Ready => {}
+            Update::Restarted(result) => {
+                self.restarting = false;
+                match result {
+                    Ok(()) => self.restart_accepted = true,
+                    Err(error) => self.error = format!("{} {error}", self.tr("Restart failed.")),
+                }
+            }
         }
     }
 
@@ -589,10 +653,8 @@ impl App {
         } else {
             rows[1]
         };
-        let draw_map = self.wizard.step == 3 && area.width >= 76 && area.height >= 28;
         let chunks = Layout::vertical([
             Constraint::Length(if area.height < 18 { 1 } else { 2 }),
-            Constraint::Length(if draw_map { 8 } else { 0 }),
             Constraint::Min(1),
         ])
         .horizontal_margin(1)
@@ -608,40 +670,7 @@ impl App {
             .fg(accent),
             chunks[0],
         );
-        if draw_map {
-            let marker = zones::all()
-                .iter()
-                .find(|z| z.id == self.wizard.timezone)
-                .and_then(|z| z.point);
-            frame.render_widget(
-                Canvas::default()
-                    .x_bounds([-180.0, 180.0])
-                    .y_bounds([-65.0, 85.0])
-                    .paint(|ctx| {
-                        for ring in zones::land() {
-                            for pair in ring.windows(2).filter(|p| (p[0].0 - p[1].0).abs() < 180.0)
-                            {
-                                ctx.draw(&MapLine {
-                                    x1: pair[0].0,
-                                    y1: pair[0].1,
-                                    x2: pair[1].0,
-                                    y2: pair[1].1,
-                                    color: Color::DarkGray,
-                                });
-                            }
-                        }
-                        if let Some(point) = marker {
-                            ctx.layer();
-                            ctx.draw(&Points {
-                                coords: &[point],
-                                color: accent,
-                            });
-                        }
-                    }),
-                chunks[1],
-            );
-        }
-        let mut form = chunks[2];
+        let mut form = chunks[1];
         if self.wizard.step == 0 {
             self.draw_welcome(frame, form);
             self.draw_footer(frame, rows[2]);
@@ -657,6 +686,13 @@ impl App {
         }
         let mut lines = Vec::new();
         if self.wizard.step == 6 {
+            lines.push(Line::from(if self.focus == 0 {
+                self.tr("› Review disk changes · ←→ Scroll")
+                    .fg(accent)
+                    .bold()
+            } else {
+                self.tr("  Review disk changes").into()
+            }));
             if let Ok(rows) = self.wizard.review() {
                 lines.extend(
                     rows.into_iter()
@@ -674,33 +710,37 @@ impl App {
             );
         }
         if self.wizard.step == 7 {
-            lines.push(self.phase.clone().bold().into());
-            if self.details {
-                let log_rows = chunks[2].height.saturating_sub(4) as usize;
-                let logs = self.logs.lock().expect("log buffer");
-                lines.extend(
-                    logs.iter()
-                        .skip(logs.len().saturating_sub(log_rows))
-                        .cloned()
-                        .map(ratatui::text::Line::from),
-                );
-            }
+            self.draw_progress(frame, form);
+            self.draw_footer(frame, rows[2]);
+            return;
+        }
+        if self.wizard.step == 3 && !self.time.is_empty() {
+            lines.push(self.time.clone().into());
         }
         let mut focus_row = lines.len();
         for (i, field) in self.fields().into_iter().enumerate() {
-            if i == self.focus {
+            if i == self.focus && !matches!(&field, Field::Review) {
                 focus_row = lines.len();
             }
             let value = match field {
                 Field::Choice(title, values, active) => {
                     let current = values.iter().position(|(id, _)| *id == active);
-                    let selected = current.map(|p| values[p].1.as_str()).unwrap_or("—");
+                    let selected = current.map(|p| values[p].1.as_str()).unwrap_or_else(|| {
+                        if self.wizard.step == 3 {
+                            &active
+                        } else {
+                            "—"
+                        }
+                    });
                     let inline = format!("{title}  ‹ {selected} ›");
                     let mut line = if inline.chars().count() + 2 > usize::from(form.width) {
                         format!("{title}\n   ‹ {selected} ›")
                     } else {
                         inline
                     };
+                    if self.wizard.step == 3 && values.is_empty() {
+                        line.push_str(&format!("\n    {}", self.tr("No matching time zones")));
+                    }
                     if i == self.focus && values.len() > 2 {
                         let start = current.map_or(0, |p| p.saturating_sub(1));
                         for (id, name) in values.iter().skip(start).take(4) {
@@ -726,11 +766,7 @@ impl App {
                     }
                 ),
                 Field::Action(title) => format!("[ {title} ]"),
-                Field::Drives => continue,
-                Field::Note(note) => {
-                    lines.push(note.fg(Color::Gray).into());
-                    continue;
-                }
+                Field::Drives | Field::Review => continue,
             };
             for (j, row) in value.lines().enumerate() {
                 let prefix = if i == self.focus && j == 0 {
@@ -778,18 +814,11 @@ impl App {
                 .style(language_style),
             choices[0],
         );
-        let wide = choices[1].width >= 60;
         let mut action_area = choices[1];
-        action_area.height = action_area.height.min(if wide { 5 } else { 11 });
-        let cards = if wide {
-            Layout::horizontal([Constraint::Fill(1), Constraint::Fill(1)])
-                .spacing(1)
-                .split(action_area)
-        } else {
-            Layout::vertical([Constraint::Fill(1), Constraint::Fill(1)])
-                .spacing(u16::from(action_area.height >= 9))
-                .split(action_area)
-        };
+        action_area.height = action_area.height.min(11);
+        let cards = Layout::vertical([Constraint::Fill(1), Constraint::Fill(1)])
+            .spacing(u16::from(action_area.height >= 9))
+            .split(action_area);
         for (i, (title, description, glyph)) in [
             (
                 "Open Live Shell",
@@ -940,34 +969,67 @@ impl App {
         }
     }
 
-    fn draw_footer(&self, frame: &mut Frame, area: Rect) {
-        let footer = if !self.error.is_empty() {
-            self.error.clone().fg(Color::Yellow)
-        } else if self.wizard.step == 0 {
-            format!("Tab / Enter   F2 {}", self.tr("Install UFLinux")).into()
-        } else if self.wizard.step == 4 {
-            format!(
-                "F3 {}   F2 {}   Tab / Arrows / Enter",
-                self.tr("Back"),
-                self.tr("Next")
-            )
-            .into()
-        } else if self.wizard.step < 7 {
-            format!(
-                "F3 {}   F2 {}   Tab · ↵ · ↑↓",
-                self.tr("Back"),
-                self.tr(if self.wizard.step == 6 {
-                    "Install"
-                } else {
-                    "Next"
-                })
-            )
-            .into()
+    fn draw_progress(&mut self, frame: &mut Frame, area: Rect) {
+        let sections = Layout::vertical([
+            Constraint::Length(1),
+            Constraint::Min(1),
+            Constraint::Length(if self.done { 2 } else { 0 }),
+        ])
+        .split(area);
+        let phase = if self.restarting {
+            self.tr("Restarting…")
         } else {
-            "Tab · ↵".into()
+            self.phase.clone()
         };
+        frame.render_widget(Paragraph::new(phase).bold(), sections[0]);
+        let logs = self.logs.lock().expect("log buffer");
+        let height = usize::from(sections[1].height);
+        self.log_scroll = self.log_scroll.min(logs.len().saturating_sub(height));
+        let end = logs.len().saturating_sub(self.log_scroll);
+        let lines: Vec<Line> = logs
+            .iter()
+            .skip(end.saturating_sub(height))
+            .take(height.min(end))
+            .map(|line| Line::from(line.as_str()))
+            .collect();
+        frame.render_widget(Paragraph::new(lines), sections[1]);
+        if self.done {
+            let lines: Vec<Line> = self
+                .fields()
+                .into_iter()
+                .enumerate()
+                .filter_map(|(i, field)| {
+                    let Field::Action(label) = field else {
+                        return None;
+                    };
+                    let line = format!("{} [ {label} ]", if self.focus == i { "›" } else { " " });
+                    Some(if self.focus == i {
+                        line.fg(Color::LightCyan).bold().into()
+                    } else {
+                        line.into()
+                    })
+                })
+                .collect();
+            frame.render_widget(Paragraph::new(lines), sections[2]);
+        }
+    }
+
+    fn draw_footer(&self, frame: &mut Frame, area: Rect) {
+        let hint = if self.wizard.step == 7 && !self.done {
+            self.tr("↑↓ Scroll log")
+        } else if self.wizard.step == 7 {
+            self.tr("↑↓ Move · Enter/Space Activate · PgUp/PgDn Log")
+        } else if self.editing {
+            self.tr("Enter Finish editing · ↑↓ Move")
+        } else {
+            self.tr("↑↓ Move · ←→ Change · Enter/Space Activate")
+        };
+        let mut lines = vec![Line::from(hint)];
+        if !self.error.is_empty() {
+            lines.insert(0, Line::from(self.error.clone().fg(Color::Yellow)));
+        }
         frame.render_widget(
-            Paragraph::new(ratatui::text::Line::from(footer))
+            Paragraph::new(lines)
                 .wrap(Wrap { trim: true })
                 .block(Block::default().borders(Borders::TOP)),
             area,
@@ -991,6 +1053,31 @@ fn ascii_box(style: Style) -> Block<'static> {
         })
 }
 
+fn restart_live_session(marker: &Path, doas: impl AsRef<std::ffi::OsStr>) -> Result<(), String> {
+    if !marker.is_file() {
+        return Err("The live session is required".into());
+    }
+    let output = Command::new(doas)
+        .args(["-n", "/sbin/reboot"])
+        .output()
+        .map_err(|error| error.to_string())?;
+    if output.status.success() {
+        return Ok(());
+    }
+    let stderr = String::from_utf8_lossy(&output.stderr);
+    let message: String = stderr
+        .trim()
+        .chars()
+        .filter(|character| !character.is_control())
+        .take(200)
+        .collect();
+    Err(if message.is_empty() {
+        output.status.to_string()
+    } else {
+        message
+    })
+}
+
 fn main() -> io::Result<()> {
     if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
         return Err(io::Error::other(
@@ -1010,14 +1097,20 @@ fn main() -> io::Result<()> {
         let sender = app.sender.clone();
         std::thread::spawn(move || {
             zones::all();
-            zones::land();
             let _ = sender.send(Update::Ready);
         });
         loop {
-            let mut dirty = app.new_logs.swap(false, Ordering::Acquire) && app.details;
+            let appended = app.new_logs.swap(0, Ordering::Acquire);
+            if app.log_scroll > 0 {
+                app.log_scroll = app.log_scroll.saturating_add(appended);
+            }
+            let mut dirty = appended != 0;
             for update in receiver.try_iter().take(128) {
                 app.update(update);
                 dirty = true;
+            }
+            if app.restart_accepted {
+                break;
             }
             if event::poll(if app.running || app.loading || app.wizard.step == 3 {
                 Duration::from_millis(32)
@@ -1079,14 +1172,14 @@ mod tests {
         let mut install = app();
         key(&mut install, KeyCode::Right);
         assert!(install.wizard.czech);
-        key(&mut install, KeyCode::Tab);
-        key(&mut install, KeyCode::Tab);
+        key(&mut install, KeyCode::Down);
+        key(&mut install, KeyCode::Down);
         assert!(!key(&mut install, KeyCode::Enter));
         assert_eq!(install.wizard.step, 1);
         assert!(!install.open_shell);
 
         let mut shell = app();
-        key(&mut shell, KeyCode::Tab);
+        key(&mut shell, KeyCode::Down);
         assert!(key(&mut shell, KeyCode::Enter));
         assert!(shell.open_shell);
         assert_eq!(shell.wizard.step, 0);
@@ -1113,6 +1206,70 @@ mod tests {
         app.update(Update::Disks(Ok(discovery)));
         assert!(app.wizard.selected_disk().is_none());
         assert_eq!(app.drive_cursor, 0);
+    }
+
+    #[test]
+    fn arrow_navigation_changes_only_the_focused_control() {
+        let mut app = app();
+        app.wizard.step = 2;
+        key(&mut app, KeyCode::Right);
+        assert!(app.wizard.online);
+        key(&mut app, KeyCode::Down);
+        key(&mut app, KeyCode::Down);
+        key(&mut app, KeyCode::Char(' '));
+        assert_eq!(app.wizard.step, 3);
+
+        key(&mut app, KeyCode::Enter);
+        for character in "New York".chars() {
+            key(&mut app, KeyCode::Char(character));
+        }
+        key(&mut app, KeyCode::Down);
+        assert!(!app.editing);
+        assert_eq!(app.query, "New York");
+        assert_eq!(app.focus, 1);
+    }
+
+    #[test]
+    fn progress_renders_logs_without_an_action_and_keeps_completion_actions_visible() {
+        let mut app = app();
+        app.wizard.step = 7;
+        app.running = true;
+        app.logs
+            .lock()
+            .unwrap()
+            .push_back("Writing boot files".into());
+        let mut terminal = Terminal::new(TestBackend::new(54, 15)).unwrap();
+        terminal.draw(|frame| app.draw(frame)).unwrap();
+        let screen = |terminal: &Terminal<TestBackend>| {
+            terminal
+                .backend()
+                .buffer()
+                .content
+                .iter()
+                .map(|cell| cell.symbol())
+                .collect::<String>()
+        };
+        assert!(screen(&terminal).contains("Writing boot files"));
+        assert!(!screen(&terminal).contains("Installation details"));
+        app.update(Update::Finished(Ok(())));
+        terminal.draw(|frame| app.draw(frame)).unwrap();
+        assert!(screen(&terminal).contains("Restart now"));
+        assert!(screen(&terminal).contains("Writing boot files"));
+    }
+
+    #[test]
+    fn restart_requires_live_marker_and_checks_exit_status() {
+        let marker = std::env::current_exe().unwrap();
+        assert!(restart_live_session(&marker, "/bin/true").is_ok());
+        assert!(restart_live_session(&marker, "/bin/false").is_err());
+        assert!(restart_live_session(&marker.join("missing"), "/bin/true").is_err());
+
+        let mut app = app();
+        app.restarting = true;
+        app.update(Update::Restarted(Err("command failed".into())));
+        assert!(!app.restarting);
+        assert!(!app.restart_accepted);
+        assert!(app.error.contains("command failed"));
     }
 
     #[test]

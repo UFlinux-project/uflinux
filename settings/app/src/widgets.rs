@@ -545,8 +545,34 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     navigation.add_css_class("navigation-sidebar");
     navigation.set_selection_mode(gtk::SelectionMode::Single);
     navigation.set_activate_on_single_click(true);
-    for (_, name) in crate::app::PAGES {
-        navigation.append(&adw::ActionRow::builder().title(tr(name)).build());
+    for (id, name) in crate::app::PAGES {
+        let icon = match *id {
+            "network" => "network-wired-symbolic",
+            "displays" => "video-display-symbolic",
+            "audio" => "audio-speakers-symbolic",
+            "power" => "battery-full-symbolic",
+            "performance" => "power-profile-performance-symbolic",
+            "default-apps" => "application-x-executable-symbolic",
+            "datetime" => "preferences-system-time-symbolic",
+            "appearance" => "preferences-desktop-wallpaper-symbolic",
+            "screen-capture" => "camera-photo-symbolic",
+            "remote-desktop" => "preferences-desktop-remote-desktop-symbolic",
+            "printing" => "printer-symbolic",
+            "nvidia" => "applications-graphics-symbolic",
+            "about" => "help-about-symbolic",
+            _ => "preferences-system-symbolic",
+        };
+        let row = adw::ActionRow::new();
+        row.set_use_markup(false);
+        row.set_title(&tr(name));
+        row.add_prefix(
+            &gtk::Image::builder()
+                .icon_name(icon)
+                .pixel_size(16)
+                .accessible_role(gtk::AccessibleRole::Presentation)
+                .build(),
+        );
+        navigation.append(&row);
     }
     let sidebar = gtk::ScrolledWindow::builder()
         .child(&navigation)

@@ -8,7 +8,6 @@ boot_label() {
 	debug) printf 'Debug' ;;
 	tty) printf 'TTY only' ;;
 	text-installer) printf 'Text-based Installer' ;;
-	serial-installer) printf 'Serial Installer' ;;
 	esac
 }
 # CPU vulnerability mitigations are off unless the installed policy says
@@ -53,14 +52,13 @@ boot_arguments() {
 	standard) printf 'quiet splash' ;;
 	debug) printf 'loglevel=7 ignore_loglevel debug_init plymouth.enable=0' ;;
 	tty) printf 'plymouth.enable=0 rc_runlevel=tty' ;;
-	text-installer) printf 'quiet plymouth.enable=0 rc_runlevel=tty uflinux.installer=local' ;;
-	serial-installer) printf 'quiet plymouth.enable=0 rc_runlevel=tty uflinux.installer=serial' ;;
+	text-installer) printf 'quiet plymouth.enable=0 rc_runlevel=tty uflinux.installer=both' ;;
 	esac
 }
 
 grub_menu() {
 	local kernel="$1" initrds="$2" dtb="$3" options="$4" dir="$5" mode hotkey visible modes="$boot_modes"
-	[ "${6:-installed}" != live ] || modes='standard debug text-installer serial-installer'
+	[ "${6:-installed}" != live ] || modes='standard debug text-installer'
 	case "$(menu_visibility)" in hidden) visible=0 ;; *) visible=1 ;; esac
 	cat <<CONFIG
 set default=0
@@ -92,7 +90,7 @@ if [ "\$uflinux_menu" = 1 ]; then
 fi
 CONFIG
 	for mode in $modes; do
-		case "$mode" in standard) hotkey=s ;; debug) hotkey=d ;; tty|text-installer) hotkey=t ;; serial-installer) hotkey=i ;; esac
+		case "$mode" in standard) hotkey=s ;; debug) hotkey=d ;; tty|text-installer) hotkey=t ;; esac
 		printf "menuentry 'UFLinux (%s)' --id uflinux-%s --hotkey=%s {\n" "$(boot_label "$mode")" "$mode" "$hotkey"
 		[ -z "$dtb" ] || printf '    devicetree %s\n' "$dtb"
 		printf '    linux %s %s\n    initrd %s\n}\n' "$kernel" "$(boot_arguments "$mode" "$options")" "$initrds"

@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+repositories=/etc/apk/repositories
+[ -f "$repositories" ] && [ ! -L "$repositories" ] || exit 0
+old=https://dl-cdn.alpinelinux.org/alpine/v3.25
+new=https://cdn.alpinelinux.org/v3.25
+grep -Fxq "$old/main" "$repositories" || grep -Fxq "$old/community" "$repositories" || exit 0
+tmp=$(mktemp /etc/apk/.repositories.XXXXXX)
+trap 'rm -f "$tmp"' EXIT
+cp -p "$repositories" "$tmp"
+awk -v old="$old" -v new="$new" '
+    FNR == NR { if ($0 == new "/main" || $0 == new "/community") present[$0] = 1; next }
+    $0 == old "/main" || $0 == old "/community" {
+        replacement = new substr($0, length(old) + 1)
+        if (!present[replacement]++) print replacement
+        next
+    }
+    { print }
+' "$repositories" "$repositories" > "$tmp"
+mv -f "$tmp" "$repositories"

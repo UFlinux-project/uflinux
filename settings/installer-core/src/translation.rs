@@ -154,6 +154,27 @@ const TRANSLATIONS: &[(&str, &str)] = &[
         "Restart to use your new UFLinux installation, or continue using the live session.",
         "Restartujte počítač pro použití nového systému UFLinux nebo pokračujte v živém prostředí.",
     ),
+    (
+        "› Review disk changes · ←→ Scroll",
+        "› Kontrola změn disku · ←→ Posun",
+    ),
+    ("  Review disk changes", "  Kontrola změn disku"),
+    ("Restart failed.", "Restart se nezdařil."),
+    ("Restarting…", "Restartování…"),
+    ("No matching time zones", "Žádné odpovídající časové pásmo"),
+    ("↑↓ Scroll log", "↑↓ Posun protokolu"),
+    (
+        "↑↓ Move · Enter/Space Activate · PgUp/PgDn Log",
+        "↑↓ Pohyb · Enter/Mezerník Aktivovat · PgUp/PgDn Protokol",
+    ),
+    (
+        "Enter Finish editing · ↑↓ Move",
+        "Enter Ukončit úpravy · ↑↓ Pohyb",
+    ),
+    (
+        "↑↓ Move · ←→ Change · Enter/Space Activate",
+        "↑↓ Pohyb · ←→ Změna · Enter/Mezerník Aktivovat",
+    ),
     ("Restart now", "Restartovat"),
     ("Continue live session", "Pokračovat v živém prostředí"),
     ("Back", "Zpět"),

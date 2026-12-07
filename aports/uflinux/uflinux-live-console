@@ -32,8 +32,8 @@ else
 fi
 
 # On the next respawn, getty presents the normal live login even if the TUI failed.
-if [ "$role" = "$selected" ] && [ -f /run/uflinux-live ] &&
-	[ -x /usr/bin/uflinux-installer-tui ] && mkdir /run/uflinux-text-installer-started 2>/dev/null; then
+if { [ "$selected" = both ] || [ "$role" = "$selected" ]; } && [ -f /run/uflinux-live ] &&
+	[ -x /usr/bin/uflinux-installer-tui ] && mkdir "/run/uflinux-text-installer-started-$role" 2>/dev/null; then
 	if [ "$role" = local ]; then
 		busybox chvt 2 || :
 	fi

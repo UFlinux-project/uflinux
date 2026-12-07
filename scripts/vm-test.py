@@ -168,42 +168,39 @@ def grub_mode_smoke(args, state, log, installed, key, expected):
         child.close(force=True)
 
 
-def serial_installer_session(child, serial):
+def serial_installer_session(child, serial, *, shut_down=True):
     child.expect_exact("UFLinux (Standard)")
-    child.send("i")
+    child.send("t")
     if child.expect([r"Language", r"login: "]) != 0:
         raise RuntimeError("The serial console prompted for login before starting the installer")
     child.sendcontrol("n")
     child.expect("layout")
     child.sendcontrol("p")
     child.expect_exact("Shell")
-    child.send("\t\r")
+    child.send("\x1b[B\r")
     child.expect(SHELL_PROMPT)
     guest(child, f'test "$(id -un)" = live; test "$(tty)" = /dev/{serial}', admin=False)
     child.sendline("exit")
     login(child, "live", "live")
     guest(child, f"test \"$(tty)\" = /dev/{serial}; "
-                 "grep -qw uflinux.installer=serial /proc/cmdline; "
-                 "if rc-service greetd status; then exit 1; fi; ! pgrep -u live -f '^/usr/bin/uflinux-installer-tui --boot-console$'")
-    child.sendline("doas poweroff")
-    child.expect(pexpect.EOF)
+                 "grep -qw uflinux.installer=both /proc/cmdline; "
+                 "if rc-service greetd status; then exit 1; fi; "
+                 "test -d /run/uflinux-text-installer-started-serial")
+    if shut_down:
+        child.sendline("doas poweroff")
+        child.expect(pexpect.EOF)
 
 
 def live_installer_console_smoke(args, state, log):
     with start(args, state, log, usb=True) as child:
-        serial_installer_session(child, "ttyS0")
-    with start(args, state, log, usb=True) as child:
-        child.expect_exact("UFLinux (Standard)")
-        child.send("t")
-        # In local mode the serial login remains available as a test control.
-        login(child, "live", "live")
-        guest(child, "grep -qw uflinux.installer=local /proc/cmdline; if rc-service greetd status; then exit 1; fi; "
+        serial_installer_session(child, "ttyS0", shut_down=False)
+        guest(child, "grep -qw uflinux.installer=both /proc/cmdline; if rc-service greetd status; then exit 1; fi; "
                      "for i in $(seq 1 30); do "
                      "pid=$(pgrep -u live -f '^/usr/bin/uflinux-installer-tui --boot-console$') || { sleep 1; continue; }; "
                      "[ \"$(readlink /proc/$pid/fd/0)\" = /dev/tty2 ] && "
                      "[ \"$(cat /sys/class/tty/tty0/active)\" = tty2 ] && exit 0; done; exit 1")
         with qmp(state) as request:
-            press_key(request, "tab")
+            press_key(request, "down")
             press_key(request, "ret")
         guest(child, "for i in $(seq 1 30); do "
                      "pid=$(pgrep -u live -f '^/bin/ash -l$') || { sleep 1; continue; }; "
@@ -216,6 +213,42 @@ def live_installer_console_smoke(args, state, log):
                      "pgrep -f '^/sbin/getty 38400 tty2 linux$' >/dev/null && exit 0; sleep 1; done; exit 1")
         child.sendline("doas poweroff")
         child.expect(pexpect.EOF)
+
+
+def text_install_reboot_smoke(args, state, log):
+    state = state / "text-installer"
+    state.mkdir()
+    with (state / "target.raw").open("wb") as disk:
+        disk.truncate(12 * 1024**3)
+    down = "\x1b[B"
+    with start(args, state, log, usb=True) as child:
+        child.expect_exact("UFLinux (Standard)")
+        child.send("t")
+        child.expect_exact("Language")
+        child.send(down * 2 + "\r")
+        child.expect_exact("Keyboard layout")
+        child.send(down * 2 + "\r")
+        child.expect_exact("Signed installation media")
+        child.send(down * 2 + "\r")
+        child.expect_exact("Find a city or time zone")
+        child.send(down * 3 + "\r")
+        child.expect_exact("/dev/vda")
+        child.send("\r" + down * 5 + "\r")
+        child.expect_exact("Your name")
+        for value in ("Alice", "alice", "uflinux-text", "uflinux-test-password",
+                      "uflinux-test-password"):
+            child.send("\r" + value + "\r" + down)
+        child.send(down + "\r")
+        child.expect_exact("I understand the listed disk changes")
+        child.send(down + " " + down * 2 + "\r")
+        child.expect_exact("Installation complete")
+        child.expect_exact("Restart now")
+        child.send("\r")
+        if child.expect([pexpect.EOF, "Restart failed", "Interactive authentication required"]) != 0:
+            raise RuntimeError("The terminal installer failed to reboot the live system")
+    with start(args, state, log, installed=True) as child:
+        login(child, "alice", "uflinux-test-password")
+        guest(child, root_filesystem("xfs") + '; test "$(hostname)" = uflinux-text', admin=False)
 
 
 def guided_install_smoke(args, state, log, filesystem, method):
@@ -531,6 +564,7 @@ def main():
             if args.mode == "uefi":
                 guided_install_smoke(args, state, log, "xfs", "prepared")
                 guided_install_smoke(args, state, log, "f2fs", "erase")
+                text_install_reboot_smoke(args, state, log)
             else:
                 guided_install_smoke(args, state, log, "xfs", "erase")
             if sha(snapshot)!=iso_digest:
@@ -543,6 +577,7 @@ def main():
             "installed_memory_mib": memory_mib(installed=True),
             "musl": musl,
             "iso_boot": True, "grub_usb_tty": True, "grub_installed_debug": True, "gui_install_reboot": True, "xfs_install_reboot": True, "unrelated_partition_preserved": True,
+            "text_installer_reboot": args.mode == "uefi",
             "boot_menu_hidden_on_install": True, "boot_menu_restored_by_cli": True,
             "bootsplash": splash_report,
             "settings_512m": settings_metrics, "network_clock": network_clock, "power": power_report,

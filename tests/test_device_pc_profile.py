@@ -47,20 +47,19 @@ class DevicePcProfileTests(unittest.TestCase):
         self.assertIn("plymouth.enable=0 rc_runlevel=tty", result)
         self.assertIn("fwsetup --is-supported", result)
 
-    def test_live_menu_directs_each_installer_to_one_console(self):
+    def test_live_menu_has_one_installer_for_both_consoles(self):
         inherited = "quiet console=tty0 console=ttyAMA0,115200 uflinux.installer=wrong"
         result = self.menu(inherited, variant="live")
         self.assertIn("set default=0", result)
         self.assertIn("'UFLinux (Text-based Installer)' --id uflinux-text-installer --hotkey=t", result)
-        self.assertIn("'UFLinux (Serial Installer)' --id uflinux-serial-installer --hotkey=i", result)
+        self.assertNotIn("Serial Installer", result)
         self.assertNotIn("TTY only", result)
-        standard, debug, local, serial = self.command_lines(result)
+        standard, debug, terminal = self.command_lines(result)
         for line in (standard, debug):
             self.assertNotIn("uflinux.installer=", line)
-        for line, console in ((local, "local"), (serial, "serial")):
-            self.assertIn(f"quiet plymouth.enable=0 rc_runlevel=tty uflinux.installer={console}", line)
-            self.assertIn("console=tty0 console=ttyAMA0,115200", line)
-            self.assertEqual(line.count("uflinux.installer="), 1)
+        self.assertIn("quiet plymouth.enable=0 rc_runlevel=tty uflinux.installer=both", terminal)
+        self.assertIn("console=tty0 console=ttyAMA0,115200", terminal)
+        self.assertEqual(terminal.count("uflinux.installer="), 1)
         installed = self.menu(inherited)
         self.assertIn("'UFLinux (TTY only)' --id uflinux-tty --hotkey=t", installed)
         self.assertNotIn("uflinux.installer=", installed)

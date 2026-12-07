@@ -144,6 +144,36 @@ assert search.getRoleName() in ('entry','text'),'Header search has an unexpected
 assert search.getState().contains(pyatspi.STATE_SHOWING),'Header search is not visible'
 assert not [a for a in tree() if 'Show or hide settings navigation' in (a.name, a.description)], \
     'The removed sidebar toggle is still present'
+
+def sidebar_row(label):
+    for node in tree():
+        if node.name == label and node.getState().contains(pyatspi.STATE_SHOWING):
+            while node is not None and node.getRoleName() != 'list item':
+                node = node.parent
+            if node is not None:
+                return node
+    return None
+
+def date_page_shown():
+    row = sidebar_row('Date & Time')
+    return (row is not None and row.getState().contains(pyatspi.STATE_SELECTED)
+            and find('Manual date and time') is not None)
+
+date_row = wait(lambda: sidebar_row('Date & Time'), 'The Date & Time sidebar label is missing')
+assert date_row.parent.querySelection().selectChild(date_row.getIndexInParent())
+wait(date_page_shown, 'Selecting Date & Time did not open its page')
+assert sum(node.name == 'Date & Time' and node.getRoleName() == 'label'
+           and node.getState().contains(pyatspi.STATE_SHOWING) for node in tree()) >= 2, \
+    'The Date & Time page heading is missing'
+page('network')
+assert search.queryEditableText().setTextContents('clock')
+wait(date_page_shown, 'Searching for clock did not select Date & Time')
+assert search.queryEditableText().setTextContents('')
+page('network')
+page('datetime')
+wait(date_page_shown, '--page datetime did not select Date & Time')
+page('network')
+
 sizes=[]
 for label in network_tabs():
     click(tab(label));sizes.append(window_size())

@@ -33,8 +33,8 @@ case "$ARCH" in
 	ppc64le) printf '%s\n' grub-ieee1275 ;;
 esac >> "$tmp/etc/apk/world"
 printf '%s\n' "${UFLINUX_REPOSITORY_URL:?}" \
-	'https://dl-cdn.alpinelinux.org/alpine/v3.25/main' \
-	'https://dl-cdn.alpinelinux.org/alpine/v3.25/community' \
+	'https://cdn.alpinelinux.org/v3.25/main' \
+	'https://cdn.alpinelinux.org/v3.25/community' \
 	'https://apps-repo.uflinux.org/apk/v3.25/uflinux-apps' > "$tmp/etc/apk/repositories"
 # The signed ISO boot repository is discovered by Alpine's initramfs.
 # Installed repository URLs are supplied by uflinux-release.

@@ -61,7 +61,16 @@ class LiveInstallerConsoleTests(unittest.TestCase):
         self.assertEqual(self.invoke("--"), ["stty rows 24 cols 80",
                                             f"su -s /bin/sh live -c exec {self.root / 'tui'} --boot-console"])
 
+    def test_both_consoles_have_independent_one_shot_launches(self):
+        (self.root / "cmdline").write_text("uflinux.installer=both\n")
+        local = ("local", "tty2", "38400", "linux")
+        serial = ("serial", "ttyS0", "115200", "vt100")
+        self.assertIn("-n", self.invoke(*serial))
+        self.assertIn("-n", self.invoke(*local))
+        self.assertEqual(self.invoke(*local), ["38400", "tty2", "linux"])
+        self.assertEqual(self.invoke(*serial), ["-L", "115200", "ttyS0", "vt100"])
+
     def test_standard_boot_keeps_normal_getty(self):
         (self.root / "cmdline").write_text("quiet splash\n")
         self.assertEqual(self.invoke("local", "tty2", "38400", "linux"), ["38400", "tty2", "linux"])
-        self.assertFalse((self.root / "started").exists())
+        self.assertEqual(list(self.root.glob("started-*")), [])
