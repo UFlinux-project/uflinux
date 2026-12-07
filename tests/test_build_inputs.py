@@ -327,18 +327,18 @@ class DesktopDependencyTests(unittest.TestCase):
             self.assertIn(line, builder.FIRMWARE_PACKAGES)
 
     def test_iso_profile_installs_the_shared_browser_set(self):
-        # The image's browser is the UFLinux web browser, and until the apps
-        # repository publishes it for every architecture Alpine's firefox-esr
-        # stands in, because it is the one browser Alpine builds for all four.
-        # ublock-origin installs into /usr/lib/firefox, so it must not be asked
-        # for on a firefox-esr that cannot load it. The live image and the device
-        # images share scripts/builder.py's browser set, so the profile lists
-        # exactly that, and lists it for every architecture at once.
+        # The image's browser is the UFLinux web browser, which the apps
+        # repository indexes for every target architecture, so the live image
+        # names one package and lets the browser's own dependencies bring the ad
+        # blocker, the codec filter and the language packs. The live image and the
+        # device images share scripts/builder.py's browser set, so the profile
+        # lists exactly that, and lists it for every architecture at once.
         profile = (Path(builder.PROJECT) / "profiles/mkimg.uflinux.sh").read_text()
         browsers = {name
                     for line in re.findall(r'apks="\$apks ([^"]+)"', profile)
                     for name in line.split()
-                    if name.startswith("firefox") or name == "ublock-origin"}
+                    if name.startswith(("firefox", "uflinux-webbrowser"))
+                    or name == "ublock-origin"}
         for arch in builder.ARCHES:
             self.assertEqual(browsers, set(builder.browser_packages(arch)),
                              f"{arch} ships the wrong browser set")

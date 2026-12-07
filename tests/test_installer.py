@@ -150,10 +150,11 @@ class InstallerTests(unittest.TestCase):
             self.assertIn("linux-firmware", world)
 
     def test_overlay_world_names_a_browser_the_architecture_has(self):
-        # The installed system keeps the stand-in browser the live image carried:
-        # Alpine's firefox-esr is the one browser every target architecture has,
-        # so an installed system of any architecture resolves its world file, and
-        # the ublock-origin xpi that only /usr/lib/firefox loads stays out of it.
+        # The installed system names the browser the live image carried: the apps
+        # repository indexes the UFLinux web browser for every architecture an
+        # image is built for, so an installed system of any architecture resolves
+        # its world file, and the ad blocker the browser depends on is not listed
+        # beside it.
         def world_for(arch):
             with tempfile.TemporaryDirectory() as tmp:
                 root = Path(tmp)
@@ -163,14 +164,11 @@ class InstallerTests(unittest.TestCase):
                                            "https://example.org/apk\n")
                 return (root / "etc/apk/world").read_text().splitlines()
 
-        riscv = world_for("riscv64")
-        self.assertIn("firefox-esr", riscv)
-        self.assertNotIn("firefox", riscv)
-        self.assertNotIn("ublock-origin", riscv)
-        arm = world_for("aarch64")
-        self.assertIn("firefox-esr", arm)
-        self.assertNotIn("firefox", arm)
-        self.assertNotIn("ublock-origin", arm)
+        for arch in ("riscv64", "aarch64"):
+            world = world_for(arch)
+            self.assertIn("uflinux-webbrowser", world)
+            self.assertNotIn("firefox-esr", world)
+            self.assertNotIn("ublock-origin", world)
 
     def test_world_carries_the_decompressor_for_the_kernel_container(self):
         # The release kernel reaches the installed system as a Zstandard

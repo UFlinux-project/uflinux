@@ -137,21 +137,18 @@ def device_nura_repository():
 
 
 def browser_packages(arch):
-    """The web browser set an architecture's image can actually install.
+    """The web browser set an architecture's image installs.
 
-    The desktop's own browser is `uflinux-webbrowser`, which the apps repository
-    indexes for x86_64 and aarch64 alone, so no architecture can take it as the
-    default yet. Alpine's Extended Support Release stands in for it everywhere:
-    it is the one browser Alpine publishes for all four target architectures, and
-    the taskbar's default favourites name its desktop entry, so the pin resolves
-    on every image. ublock-origin is deliberately not asked for: it is a noarch
-    xpi that installs into /usr/lib/firefox, which firefox-esr does not use, and
-    the UFLinux browser carries its own copy as `uflinux-webbrowser-ublock`.
-    Switching the stand-in out is this function, the profile's one line and the
-    installer's world line; `arch` stays a parameter for the day the browser
-    itself becomes the thing that differs per architecture.
+    The desktop's own browser, which the apps repository now indexes for all four
+    target architectures. One name is enough: the ad blocker and the codec filter
+    arrive as the browser's own dependencies, and the language packs as an
+    `install_if`, so listing them here would only add a second place that decides
+    what a browser installation is. The taskbar's default favourites name this
+    package's desktop entry, so the pin resolves on every image.
+    `arch` stays a parameter for the day the browser itself becomes the thing that
+    differs per architecture.
     """
-    return ["firefox-esr"]
+    return ["uflinux-webbrowser"]
 
 
 FIRMWARE_PACKAGES = tuple(

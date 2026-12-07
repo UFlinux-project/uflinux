@@ -54,12 +54,11 @@ web browser, Files and Software pinned, in that order. Print Screen opens a GNOM
 images to your Pictures folder, copies them to the clipboard and records video through a
 patched GPU screen recorder; only the Settings tab for it is always available, the capture
 tool itself runs on demand. GTK3 and GTK4 apps use Alpine’s adw-gtk3 dark theme.
-Every image installs Alpine's Firefox ESR as its web browser: the UFLinux web
-browser is the desktop's own, but the apps repository builds it for `x86_64` and
-`aarch64` alone, so Firefox ESR, which Alpine publishes for all four target
-architectures, stands in until that gap closes. Alpine's uBlock Origin xpi fits only
-`/usr/lib/firefox`, so no ad blocker is installed for now; the UFLinux browser brings its
-own as `uflinux-webbrowser-ublock`.
+Every image installs the UFLinux web browser as its web browser: the apps
+repository indexes it for all four target architectures. It carries its own
+uBlock Origin as `uflinux-webbrowser-ublock`, and a codec filter that tells a web
+page only what the machine can really decode, so no separate ad blocker package is
+asked for.
 Firefox uses a streamlined toolbar with horizontal tabs and a hidden
 bookmarks bar; users can change these defaults.
 Settings offers TLP Power saver, Balanced and Performance modes. Physical

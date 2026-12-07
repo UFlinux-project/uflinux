@@ -37,13 +37,12 @@ profile_uflinux() {
 	# without this.
 	apks="$apks zstd"
 	if [ "$kernel_flavors" = lts ]; then apks="$apks linux-lts"; fi
-	# The image's browser is the UFLinux web browser, and until the apps
-	# repository publishes it for every architecture Alpine's firefox-esr stands
-	# in: it is the one browser Alpine builds for all four targets, and it is what
-	# the taskbar's default favourites name. ublock-origin would not apply to it,
-	# being an xpi for /usr/lib/firefox, and the UFLinux browser ships its own.
-	# Keep this in step with browser_packages() in scripts/builder.py.
-	apks="$apks firefox-esr"
+	# The image's browser is the UFLinux web browser, which the apps repository
+	# indexes for every target architecture. One name is enough: the ad blocker,
+	# the codec filter and the language packs come with it, the first two as its
+	# dependencies and the third as an install_if. Keep this in step with
+	# browser_packages() in scripts/builder.py.
+	apks="$apks uflinux-webbrowser"
 	case "$ARCH" in
 		x86_64|aarch64|riscv64) apks="$apks efibootmgr" ;;
 	esac

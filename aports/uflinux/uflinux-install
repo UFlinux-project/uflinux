@@ -214,11 +214,12 @@ def write(root, name, value, mode=0o644):
 def browser_world(arch):
     """The browser lines of etc/apk/world.
 
-    The installed system takes the same stand-in the live image carries: the
-    UFLinux web browser is not published for every architecture yet, and Alpine's
-    Extended Support Release is the one browser it publishes for all four.
-    ublock-origin installs into /usr/lib/firefox, so it does not belong here."""
-    return "firefox-esr\n"
+    The installed system names the same browser the live image carried: the apps
+    repository indexes the UFLinux web browser for every architecture an image is
+    built for, so the world file of an installed system of any architecture
+    resolves. The ad blocker and the codec filter are the browser's own
+    dependencies, so they are not listed beside it."""
+    return "uflinux-webbrowser\n"
 
 
 def firmware_world():
