@@ -149,6 +149,18 @@ def start(args, state, log, installed=False, usb=False):
     return child
 
 
+def console_tail(log, limit=2000):
+    """The console as the machine last wrote it, without the escapes and menu
+    padding that make a boot log unreadable. A stage waiting for a screen that
+    never appeared reports only a timeout, and the console is the one thing that
+    says why."""
+    log.flush()
+    text = Path(log.name).read_text(errors="replace")
+    text = re.sub(r"\x1b\[[0-9;?]*[a-zA-Z]|\x1b[()][A-Za-z0-9]|\x1b[=>]", "", text)
+    text = re.sub(r"[^\S\n]+", " ", text)
+    return "\n".join(line.strip() for line in text.strip().splitlines())[-limit:]
+
+
 def grub_mode_smoke(args, state, log, installed, key, expected):
     child = start(args, state, log, installed=installed, usb=not installed)
     try:
@@ -168,7 +180,20 @@ def grub_mode_smoke(args, state, log, installed, key, expected):
         child.close(force=True)
 
 
-def serial_installer_session(child, serial):
+def serial_installer_session(child, serial, log):
+    """Drive the installer on a machine whose only console is a serial line.
+
+    Every wait in it is for the installer's own screen, so a timeout means the
+    console stayed blank, and the log is the only evidence of what the machine
+    sent. It goes into the job report instead of only the artifact directory."""
+    try:
+        _serial_installer_session(child, serial)
+    except (pexpect.TIMEOUT, pexpect.EOF):
+        raise RuntimeError("The serial installer went silent. Console said:\n"
+                           + console_tail(log)) from None
+
+
+def _serial_installer_session(child, serial):
     child.expect_exact("UFLinux (Standard)")
     child.send("i")
     if child.expect([r"Language", r"login: "]) != 0:
@@ -191,7 +216,7 @@ def serial_installer_session(child, serial):
 
 def live_installer_console_smoke(args, state, log):
     with start(args, state, log, usb=True) as child:
-        serial_installer_session(child, "ttyS0")
+        serial_installer_session(child, "ttyS0", log)
     with start(args, state, log, usb=True) as child:
         child.expect_exact("UFLinux (Standard)")
         child.send("t")

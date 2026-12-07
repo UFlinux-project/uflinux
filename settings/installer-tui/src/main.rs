@@ -991,12 +991,36 @@ fn ascii_box(style: Style) -> Block<'static> {
         })
 }
 
+/// A serial console has no window size until somebody sets one, and a terminal
+/// that reports no rows makes the whole interface invisible, because every block
+/// is drawn into an area of nothing. The kernel console and a terminal emulator
+/// already report a size; a raw serial line does not, so give it one here rather
+/// than showing a screen that looks like a hang.
+fn ensure_window_size() {
+    use std::os::unix::io::AsRawFd;
+    let fd = io::stdout().as_raw_fd();
+    let mut size: libc::winsize = unsafe { std::mem::zeroed() };
+    // Safety: the request reads into and writes from a winsize on the stack.
+    let usable = unsafe { libc::ioctl(fd, libc::TIOCGWINSZ, &mut size) } == 0
+        && size.ws_row >= 2
+        && size.ws_col >= 20;
+    if usable {
+        return;
+    }
+    size.ws_row = 24;
+    size.ws_col = 80;
+    size.ws_xpixel = 0;
+    size.ws_ypixel = 0;
+    unsafe { libc::ioctl(fd, libc::TIOCSWINSZ, &size) };
+}
+
 fn main() -> io::Result<()> {
     if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
         return Err(io::Error::other(
             "uflinux-installer-tui requires an interactive terminal",
         ));
     }
+    ensure_window_size();
     let boot_console = match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
         [] => false,
         [arg] if arg == "--boot-console" && Path::new("/run/uflinux-live").is_file() => true,

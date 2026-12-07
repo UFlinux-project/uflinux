@@ -139,7 +139,7 @@ def main():
                 # x86 BIOS image that its model asks for.
                 command = ["qemu-system-ppc64", "-machine", "pseries", "-vga", "none"]
             with boot(command, None, args.iso, log, args.arch) as child:
-                vm.serial_installer_session(child, "ttyAMA0" if args.arch == "aarch64" else "hvc0")
+                vm.serial_installer_session(child, "ttyAMA0" if args.arch == "aarch64" else "hvc0", log)
             result["serial_installer"] = True
             with boot(command, disk, args.iso, log, args.arch) as child:
                 result["installed_root_used_mib"] = run_install(child, mode, result)
