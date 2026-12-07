@@ -502,7 +502,7 @@ PACKAGE_NAMES = {
     "gpu-screen-recorder": {"gpu-screen-recorder", "gpu-screen-recorder-dbg",
                             "gpu-screen-recorder-dev", "gpu-screen-recorder-doc"},
     "uflinux-settings": {"uflinux-settings", "uflinux-settings-daemon", "uflinux-settings-dbg",
-                         "uflinux-settings-doc", "uflinux-settings-system", "uflinux-settings-system-openrc", "uflinux-installer-ui", "uflinux-desktop", "uflinux-screencapture"},
+                         "uflinux-settings-doc", "uflinux-settings-system", "uflinux-settings-system-openrc", "uflinux-installer-ui", "uflinux-installer-tui", "uflinux-installer-backend", "uflinux-desktop", "uflinux-screencapture"},
     "uflinux": {"uflinux", "uflinux-defaults", "uflinux-desktop-meta", "uflinux-installer",
                 "uflinux-live", "uflinux-live-openrc", "uflinux-release", "uflinux-bootsplash-openrc",
                 "uflinux-initramfs", "uflinux-device", "uflinux-zram"},
@@ -1753,7 +1753,7 @@ class Builder:
             self.chroot("apk", "update")
         self.chroot("apk", "upgrade", "--repository", "/repo")
         self.verify_musl_installed()
-        self.chroot("apk", "add", "--repository", "/repo", "uflinux", "uflinux-live", "uflinux-installer", "uflinux-installer-ui")
+        self.chroot("apk", "add", "--repository", "/repo", "uflinux", "uflinux-live", "uflinux-installer", "uflinux-installer-ui", "uflinux-installer-tui")
         # Damaging a signed archive must fail verification before installation.
         sample = sorted(repo.glob("uflinux-defaults-*.apk"))[0]
         damaged = bytearray(sample.read_bytes())
@@ -1817,7 +1817,8 @@ class Builder:
         if machine != expected or elf_type != 3:
             raise RuntimeError("Desktop must be a position-independent executable for the target architecture")
         settings_binaries = {}
-        for relative in ("usr/bin/uflinux-installer", "usr/bin/uflinux-settings", "usr/bin/uflinux-settingsctl",
+        for relative in ("usr/bin/uflinux-installer", "usr/bin/uflinux-installer-tui",
+                         "usr/libexec/uflinux-installer-backend", "usr/bin/uflinux-settings", "usr/bin/uflinux-settingsctl",
                          "usr/libexec/uflinux-settingsd", "usr/libexec/uflinux-settings-system", "usr/sbin/connmand",
                          "usr/sbin/connman-vpnd"):
             path = self.root / relative
@@ -1826,10 +1827,10 @@ class Builder:
             if data[:4] != b"\x7fELF" or struct.unpack_from(order + "HH", data, 16) != (3, expected):
                 raise RuntimeError("Wrong architecture or non-PIE settings executable: " + relative)
             libraries = self.chroot("ldd", "/" + relative, stdout=subprocess.PIPE).stdout.decode()
-            if relative.startswith("usr/libexec/") and any(name in libraries for name in ("libgtk-4", "libadwaita")):
+            if (relative.startswith("usr/libexec/") or relative.endswith("-tui")) and any(name in libraries for name in ("libgtk-4", "libadwaita")):
                 raise RuntimeError("A background settings service links GTK")
-            if relative == "usr/bin/uflinux-settings" and "libadwaita" not in libraries:
-                raise RuntimeError("The Settings window does not link libadwaita")
+            if relative in ("usr/bin/uflinux-settings", "usr/bin/uflinux-installer") and "libadwaita" not in libraries:
+                raise RuntimeError("The desktop application does not link libadwaita")
             (report / (path.name + "-libraries.txt")).write_text(libraries)
             settings_binaries[path.name] = {"sha256": sha(path), "bytes": path.stat().st_size}
         (report / "verified.json").write_text(json.dumps({"arch": self.args.arch, "version": self.args.version,

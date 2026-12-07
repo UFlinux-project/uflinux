@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=40
+pkgrel=41
 pkgdesc="Minimal Alpine desktop with labwc"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -17,8 +17,8 @@ makedepends="rsvg-convert python3"
 builddir="$srcdir"
 source="uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
-	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-theme-sync uflinux-printing-sync uflinux-install uflinux-install-gui-backend
-	uflinux-live.initd uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE labwc-rc.xml labwc-menu.xml
+	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-initramfs-resize uflinux-plymouth.files uflinux-f2fs-resize.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-prompt.sh uflinux-autostart uflinux-theme-sync uflinux-printing-sync uflinux-install
+	uflinux-live.initd uflinux-live-console uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE labwc-rc.xml labwc-menu.xml
 	labwc-autostart labwc-environment mako.conf
 	gtk-settings.ini uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	labwc-portals.conf xdg-desktop-portal-wlr-labwc regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
@@ -108,7 +108,7 @@ package() {
 	install -Dm755 "$srcdir/uflinux-network-init" "$pkgdir/usr/libexec/uflinux-network-init"
 	install -Dm755 "$srcdir/uflinux-image-user" "$pkgdir/usr/libexec/uflinux-image-user"
 	install -Dm755 "$srcdir/uflinux-install" "$pkgdir/usr/sbin/uflinux-install"
-	install -Dm755 "$srcdir/uflinux-install-gui-backend" "$pkgdir/usr/libexec/uflinux-install-gui-backend"
+	install -Dm755 "$srcdir/uflinux-live-console" "$pkgdir/usr/libexec/uflinux-live-console"
 	install -Dm755 "$srcdir/uflinux-live.initd" "$pkgdir/etc/init.d/uflinux-live"
 	install -Dm644 "$srcdir/greetd-live.toml" "$pkgdir/usr/share/uflinux/greetd-live.toml"
 	install -Dm644 "$srcdir/uflinux.desktop" "$pkgdir/usr/share/wayland-sessions/uflinux.desktop"
@@ -276,7 +276,7 @@ desktop() {
 live() {
 	pkgdesc="Ephemeral UFLinux live session setup; never install on disk"
 	depends="uflinux-desktop-meta=$pkgver-r$pkgrel uflinux-live-openrc=$pkgver-r$pkgrel shadow"
-	amove usr/share/uflinux/greetd-live.toml
+	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console
 }
 
 live_openrc() {
@@ -322,11 +322,11 @@ bootsplash_openrc() {
 installer() {
 	pkgdesc="UFLinux mounted-partition XFS installer"
 	depends="uflinux-release=$pkgver-r$pkgrel python3 alpine-conf util-linux util-linux-misc sfdisk xfsprogs e2fsprogs dosfstools shadow"
-	amove usr/sbin/uflinux-install usr/libexec/uflinux-install-gui-backend
+	amove usr/sbin/uflinux-install
 }
 
 sha512sums="
-51b5a4b68bdd7253cc8df08ff2bf4ea9ab833036475da16b5f8f4d9062ccf2642ecb8f3d5dbbaca5b14a7ae2db9d23c81bbb1a285166e66b232f11be762e4b53  uflinux-boot-menu
+a5ba5439e5c545dad30b3fb72c5a46d40b0496566e23d89b68f61ba882854b463afe75ada0f63005274dd705d0d4983653d788277b67c0bd95ac657628d678e4  uflinux-boot-menu
 94ab8415bd7806eba5212afa6ca0df9faaa863ff435a0e44ecbae1d6a192ce54e8404b9e7a57a9dc0fcde10c9bfa4d2858d5242cd4da40782f5f18fe20ecfa80  Ubuntu.pf2
 3ce0f7942ed389fa01615fe77177f8649d3c717b45ab65e855953acb7cdcb37c19415d2de6e1e2b1275ae4a2ecf0803490cfca382f63ac78221f36c03b34932c  theme.txt
 b296599b1332ec42ce6b94d2365d60a2b7d0ed34ad5733793e3817fd9cd9fefa1d1f3ef63797452d129aef93454768e7c69412ca8b2b948d96c19101b26be748  splash.png
@@ -358,9 +358,9 @@ d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8
 97f54e802a38a12346f72e24699324206aa42992215e7df07d290104e13687af935a2b7a231d534d5196b4c8059465bc55ecf8176b68408c1afc801e884b7433  uflinux-autostart
 0c37806c49629bb84275ed096c735d37d879483bdf4e1320fdc7ab0a0755bf376544c023227ed1d2321997c27a26128139e1865d6caac291aaf09a145a62c367  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
-7b87bf26717ac506f25e95317af7d9e73daa910261108f7d5a7b660b51ad2f755b4472aef85b57d461c69f57339a5817c65c252138afa39e68d427d07a6b8370  uflinux-install
-742fc7e410f61992fc7ab3a73b62c34b62d313b8a33f4a0b0410192d5981c0df9939fe607ea759200ad1ef2edaa3166f688b83be18d592c9d0d29d38d8bad617  uflinux-install-gui-backend
-7153126defd63a0b0a46cd40080194b8435f751413e9ac97eaa9fc66f81b661d7f5f5b6398931fcab52adac8e609f560dcb461700575f0c84a5d85c36f664ef8  uflinux-live.initd
+fdc64f5ad4a1ea071b69c2144172144c0a25e5404604fb21a8972a00086e664692cc6ac76a2b61f6ef11a600f891e7c8651f1b4ba2643d12aab8b61748fe7a4b  uflinux-install
+c2bd2be28ccece2efae3ba765648cdac7e9c0f6c2905f3846068dfe489e57b0234dd51d1b981d1c37584be7b66addb2af6c5cdd2fb4cabd772a9ed198f006360  uflinux-live.initd
+178e731cd293ae8522224c1c10fd86b7568de8f360863ad1318b1e5f87d3072e08ed88f8862064d455cc549a8752216d603b9a8ddd05550e47882a369381652a  uflinux-live-console
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd
 ec85df13d3e8fe8718d8c21324ccf2c7e4ee629e5e4099f74f9afbf998a18f7384f95e5e11277b4caf752abacd2192f0c3e71637aa92fdbab27962b3a7e6a3c4  uflinux-zram.initd
 432ca882956fa54d80ba5486a8daef58017d5aaedb936c78b9451103228f21142373462ec3edf99867fdc65b81b8cc71061c76690d786299aff83ec2ec4e49ec  uflinux-zram.confd

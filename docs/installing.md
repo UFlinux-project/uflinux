@@ -23,20 +23,39 @@ no repository of their own fetch every package from the network while the live
 desktop is running, which is slower and asks for more memory: the PowerPC media is
 one of those today, and its smoke runs with 8 GiB.
 
-The graphical installer opens automatically in the live desktop. You can also open
-**Install UFLinux** from the application menu. Choose a language, keyboard, source,
-disk, account and time zone, then review the proposed changes. Nothing is written
-to the target until you acknowledge the changes and select **Install**. Network
-configuration is managed separately through Settings before starting an online
-installation.
+From the ISO boot menu, choose **Text-based Installer** (`T`) to start the
+installer on the attached monitor and keyboard, or **Serial Installer** (`I`)
+to start it on the configured serial console. Both open directly without a
+login. Choose **Open Live Shell** to use an interactive shell as `live`
+on the same console. Exiting that shell or quitting the installer returns to
+the live login prompt. Sign in as `live` with password `live` to reopen the
+installer.
 
-The guided option erases the whole selected disk and creates an XFS root and a 1 GiB
-boot filesystem. On PowerPC it also creates a PReP partition. The prepared option
-uses an existing empty XFS root and a compatible boot partition on the same disk;
-it does not format or repartition them, but boot files and bootloader sectors may
-be replaced. The GUI excludes mounted, in-use and live-media disks. DASD and
-board-specific U-Boot layouts are not supported. Closing the window during an
-installation hides it; reopen **Install UFLinux** to see its progress.
+The graphical installer opens automatically on the live desktop. Choose
+**Try UFLinux** to close the installer and explore the desktop, or
+**Install UFLinux** to start the wizard. You can also open **Install UFLinux** from the application menu or run
+`uflinux-installer-tui` from a local or serial console. Both use the same steps
+and options. In the terminal, use Tab to move between controls, arrow keys to
+move between drive cards, and Enter to select a drive or activate a focused
+choice. Use F2 or Ctrl+N to continue and F3 or Ctrl+P to go back.
+Use Alt+1 through Alt+7 to jump to a step you have reached.
+Configure networking in Settings or with `connmanctl` before an online install.
+
+Choose a language, keyboard, source, time zone, drive, and account, then review
+the proposed changes. Nothing is written to the selected drive until you
+acknowledge the changes and select **Install**.
+
+**Erase disk** clears existing filesystem signatures and repartitions the
+selected drive. It creates an XFS root by default, with F2FS available, and a
+1 GiB boot filesystem. PowerPC also gets a PReP partition. **Use prepared
+partitions** accepts an existing empty XFS or F2FS root and a compatible
+unmounted boot partition on the same drive. It preserves the partition table
+and existing filesystems. Boot files and bootloader sectors may be replaced.
+
+The installers exclude mounted, in-use, read-only, and live-media drives. DASD
+and board-specific U-Boot layouts are outside the ISO installer. During an
+installation, closing the graphical window hides it. Reopen **Install UFLinux**
+to see its progress.
 
 ## Command-line installation
 

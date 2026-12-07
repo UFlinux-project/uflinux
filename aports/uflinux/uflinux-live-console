@@ -1,0 +1,42 @@
+#!/bin/sh
+# Live inittab calls this with the console role and getty arguments.
+# BusyBox getty calls it with "--" after it has set up the selected TTY.
+set -eu
+
+if [ "${1-}" = -- ]; then
+	[ -f /run/uflinux-live ] || exit 1
+	size=$(stty size) || size='0 0'
+	case "$size" in
+		0\ *|*\ 0) stty rows 24 cols 80 || : ;;
+	esac
+	exec su -s /bin/sh live -c 'exec /usr/bin/uflinux-installer-tui --boot-console'
+fi
+
+role=$1
+tty=$2
+baud=$3
+term=$4
+selected=
+read -r cmdline < /proc/cmdline
+# Kernel parameters are words, never shell expressions.
+set -f
+for word in $cmdline; do
+	case "$word" in
+		uflinux.installer=*) selected=${word#*=} ;;
+	esac
+done
+if [ "$role" = serial ]; then
+	set -- -L "$baud" "$tty" "$term"
+else
+	set -- "$baud" "$tty" "$term"
+fi
+
+# On the next respawn, getty presents the normal live login even if the TUI failed.
+if [ "$role" = "$selected" ] && [ -f /run/uflinux-live ] &&
+	[ -x /usr/bin/uflinux-installer-tui ] && mkdir /run/uflinux-text-installer-started 2>/dev/null; then
+	if [ "$role" = local ]; then
+		busybox chvt 2 || :
+	fi
+	exec /sbin/getty -i -n -l "$0" "$@"
+fi
+exec /sbin/getty "$@"

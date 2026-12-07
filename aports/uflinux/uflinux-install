@@ -141,7 +141,7 @@ def preflight(args):
     target = Path(args.target).resolve()
     if str(target) in {"/", "/boot", "/home", "/etc", "/usr", "/var"}:
         raise InstallError("Refusing to use a live system directory as the installation root")
-    root = mounted(target, "xfs")
+    root = mounted(target, getattr(args, "filesystem", "xfs"))
     mode = args.boot_mode
     if mode == "auto":
         mode = "uefi" if Path("/sys/firmware/efi").exists() else "native"
@@ -240,7 +240,8 @@ def firmware_world():
 
 def make_overlay(directory, args, repositories=None, uefi=False):
     write(directory, "etc/hostname", args.hostname + "\n")
-    world = "alpine-base\nmusl\nmusl-utils\nuflinux\nxfsprogs\n" + firmware_world()
+    filesystem_tools = {"xfs": "xfsprogs", "f2fs": "f2fs-tools"}[getattr(args, "filesystem", "xfs")]
+    world = f"alpine-base\nmusl\nmusl-utils\nuflinux\n{filesystem_tools}\n" + firmware_world()
     world += browser_world(args.arch)
     if uefi:
         world += "grub-efi\n"
@@ -412,7 +413,7 @@ def install_grub(target, plan, records):
     serial = {"aarch64": "ttyAMA0", "ppc64le": "hvc0"}.get(arch, "ttyS0")
     config = output("chroot", str(target), "/usr/libexec/uflinux-boot-menu",
                     f"/vmlinuz-{flavor}{extension}", " ".join(initrds), "",
-                    f"root=UUID={plan['root']['uuid']} rootfstype=xfs rw console=tty0 console={serial},115200", "/grub",
+                    f"root=UUID={plan['root']['uuid']} rootfstype={plan['root']['fstype']} rw console=tty0 console={serial},115200", "/grub",
                     env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(records),
                              UFLINUX_BOOT_MENU=boot_menu(records)))
     write(boot, "grub/grub.cfg", config + "\n")
@@ -481,7 +482,7 @@ def install(args, plan, password):
         if plan["boot_disk"]:
             command.extend(["-b", plan["boot_disk"]])
         command.append(str(target))
-        env = dict(os.environ, ROOTFS="xfs", BOOTFS="vfat" if plan["mode"] in {"uefi", "bios"} else "ext4")
+        env = dict(os.environ, ROOTFS=getattr(args, "filesystem", "xfs"), BOOTFS="vfat" if plan["mode"] in {"uefi", "bios"} else "ext4")
         if plan["mode"] == "uefi":
             env["USE_EFI"] = "1"
         # apk keeps a copy of every package it installs in its cache directory, and
@@ -550,10 +551,45 @@ def install(args, plan, password):
     # All persistent login settings come from the installed defaults package.
     if (target / "etc/doas.d/uflinux-live.conf").exists() or (target / "home/live").exists():
         raise InstallError("Live account contamination detected; do not boot this installation")
-    run("sync")
+    if not getattr(args, "backend", False):
+        run("sync")
+
+
+def apply_mounted():
+    """Private entry point. The Rust backend owns the install lock and mounts."""
+    if os.geteuid() != 0 or not Path("/run/uflinux-live").exists():
+        raise InstallError("The installer backend requires the UFLinux live session")
+    request = json.load(sys.stdin)
+    target = Path(request["target"])
+    if target.parent != Path("/run") or not target.name.startswith("uflinux-target-"):
+        raise InstallError("Invalid installer target")
+    filesystem = request["filesystem"]
+    if filesystem not in ("xfs", "f2fs"):
+        raise InstallError("Unsupported root filesystem")
+    account = request["account"]
+    args = argparse.Namespace(target=str(target), user=account["user"], hostname=account["hostname"],
+                              boot_disk=request["boot_disk"], boot_mode=request["boot_mode"],
+                              online=request["online"], filesystem=filesystem, gui_locale=True,
+                              display_name=account["name"], backend=True)
+    plan = preflight(args)
+    install(args, plan, account["password"])
+    write(target, "etc/uflinux-locale", request["locale"] + "\n")
+    with (target / "etc/xdg/labwc/environment").open("a") as stream:
+        stream.write("\nXKB_DEFAULT_LAYOUT=" + request["keyboard"] + "\n")
+    write(target, "etc/timezone", request["timezone"] + "\n")
+    localtime = target / "etc/localtime"
+    localtime.unlink(missing_ok=True)
+    localtime.symlink_to("/usr/share/zoneinfo/" + request["timezone"])
 
 
 def main(argv=None):
+    if (sys.argv[1:] if argv is None else argv) == ["--apply-mounted"]:
+        try:
+            apply_mounted()
+            return 0
+        except (InstallError, subprocess.CalledProcessError, OSError, ValueError, KeyError) as exc:
+            print(f"uflinux-install: {exc}", file=sys.stderr)
+            return 1
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--target", required=True)
     parser.add_argument("--user", required=True)

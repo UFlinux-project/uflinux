@@ -19,12 +19,12 @@ start() {
 	install -d -m755 /etc/doas.d
 	printf '%s\n' 'permit nopass live as root' > /etc/doas.d/uflinux-live.conf
 	chmod 600 /etc/doas.d/uflinux-live.conf
-	touch /run/uflinux-live
 	# setup-disk passes these signed media repositories to the installed-root apk.
 	for marker in /media/*/apks/.boot_repository; do
 		[ -f "$marker" ] || continue
 		repo=${marker%/.boot_repository}
 		grep -qxF "$repo" /etc/apk/repositories || printf '%s\n' "$repo" >> /etc/apk/repositories
 	done
+	touch /run/uflinux-live
 	eend 0
 }

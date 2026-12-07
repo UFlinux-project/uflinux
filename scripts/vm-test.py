@@ -168,20 +168,70 @@ def grub_mode_smoke(args, state, log, installed, key, expected):
         child.close(force=True)
 
 
-def gui_install_smoke(args, state, log):
-    state = state / "gui"
+def serial_installer_session(child, serial):
+    child.expect_exact("UFLinux (Standard)")
+    child.send("i")
+    if child.expect([r"Language", r"login: "]) != 0:
+        raise RuntimeError("The serial console prompted for login before starting the installer")
+    child.sendcontrol("n")
+    child.expect("layout")
+    child.sendcontrol("p")
+    child.expect_exact("Shell")
+    child.send("\t\r")
+    child.expect(SHELL_PROMPT)
+    guest(child, f'test "$(id -un)" = live; test "$(tty)" = /dev/{serial}', admin=False)
+    child.sendline("exit")
+    login(child, "live", "live")
+    guest(child, f"test \"$(tty)\" = /dev/{serial}; "
+                 "grep -qw uflinux.installer=serial /proc/cmdline; "
+                 "if rc-service greetd status; then exit 1; fi; ! pgrep -u live -f '^/usr/bin/uflinux-installer-tui --boot-console$'")
+    child.sendline("doas poweroff")
+    child.expect(pexpect.EOF)
+
+
+def live_installer_console_smoke(args, state, log):
+    with start(args, state, log, usb=True) as child:
+        serial_installer_session(child, "ttyS0")
+    with start(args, state, log, usb=True) as child:
+        child.expect_exact("UFLinux (Standard)")
+        child.send("t")
+        # In local mode the serial login remains available as a test control.
+        login(child, "live", "live")
+        guest(child, "grep -qw uflinux.installer=local /proc/cmdline; if rc-service greetd status; then exit 1; fi; "
+                     "for i in $(seq 1 30); do "
+                     "pid=$(pgrep -u live -f '^/usr/bin/uflinux-installer-tui --boot-console$') || { sleep 1; continue; }; "
+                     "[ \"$(readlink /proc/$pid/fd/0)\" = /dev/tty2 ] && "
+                     "[ \"$(cat /sys/class/tty/tty0/active)\" = tty2 ] && exit 0; done; exit 1")
+        with qmp(state) as request:
+            press_key(request, "tab")
+            press_key(request, "ret")
+        guest(child, "for i in $(seq 1 30); do "
+                     "pid=$(pgrep -u live -f '^/bin/ash -l$') || { sleep 1; continue; }; "
+                     '[ "$(readlink /proc/$pid/fd/0)" = /dev/tty2 ] && exit 0; done; exit 1')
+        with qmp(state) as request:
+            request("send-key", {"keys": [{"type": "qcode", "data": "ctrl"},
+                                          {"type": "qcode", "data": "d"}]})
+        guest(child, "for i in $(seq 1 30); do "
+                     "! pgrep -u live -f '^/usr/bin/uflinux-installer-tui --boot-console$' && "
+                     "pgrep -f '^/sbin/getty 38400 tty2 linux$' >/dev/null && exit 0; sleep 1; done; exit 1")
+        child.sendline("doas poweroff")
+        child.expect(pexpect.EOF)
+
+
+def guided_install_smoke(args, state, log, filesystem, method):
+    state = state / f"installer-{filesystem}-{method}"
     state.mkdir()
     with (state / "target.raw").open("wb") as disk:
         disk.truncate(12 * 1024**3)
     with start(args, state, log) as child:
         login(child, "live", "live")
         transfer(child, ROOT / "tests/gui-install-smoke.py", "/run/gui-install-smoke.py")
-        guest(child, f"python3 /run/gui-install-smoke.py {args.mode}")
+        guest(child, f"python3 /run/gui-install-smoke.py {args.mode} {filesystem} {method}")
         child.sendline("doas poweroff")
         child.expect(pexpect.EOF)
     with start(args, state, log, installed=True) as child:
         login(child, "alice", "uflinux-test-password")
-        guest(child, root_filesystem("xfs") + '; test "$(hostname)" = uflinux-gui',
+        guest(child, root_filesystem(filesystem) + '; test "$(hostname)" = uflinux-gui',
               admin=False)
 
 
@@ -475,11 +525,14 @@ def main():
                 (out / "performance.json").write_text(json.dumps(performance_report, indent=2) + "\n")
             child.close()
             child = None
-            grub_mode_smoke(args, state, log, installed=False, key="t",
-                            expected="grep -qw rc_runlevel=tty /proc/cmdline; ! rc-service greetd status")
+            live_installer_console_smoke(args, state, log)
             grub_mode_smoke(args, state, log, installed=True, key="d",
                             expected="grep -qw debug_init /proc/cmdline; rc-service greetd status")
-            gui_install_smoke(args, state, log)
+            if args.mode == "uefi":
+                guided_install_smoke(args, state, log, "xfs", "prepared")
+                guided_install_smoke(args, state, log, "f2fs", "erase")
+            else:
+                guided_install_smoke(args, state, log, "xfs", "erase")
             if sha(snapshot)!=iso_digest:
                 raise RuntimeError("The ISO changed while the VM was being tested")
         (out / "verified.json").write_text(json.dumps({"arch": args.arch, "mode": args.mode,

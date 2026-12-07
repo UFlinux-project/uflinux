@@ -1,0 +1,10 @@
+[package]
+name = "uflinux-installer-tui"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+license.workspace = true
+
+[dependencies]
+uflinux-installer-core = { path = "../installer-core" }
+ratatui = { version = "0.30.2", default-features = false, features = ["crossterm", "layout-cache"] }

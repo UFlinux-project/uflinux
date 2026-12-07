@@ -113,10 +113,10 @@ assert hashlib.sha256((ROOT / "aports/uflinux/uflinux3.ec384.pub").read_bytes())
 for device_id, device in devices.items():
     if device["nura"]:
         assert set(device["arches"]) <= set(nura["arches"]), f"{device_id} uses Nura on an unpinned architecture"
-for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-install", ROOT / "aports/uflinux/uflinux-install-gui-backend", ROOT / "aports/uflinux/uflinux-boot-assets.py"]:
+for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-install", ROOT / "aports/uflinux/uflinux-boot-assets.py"]:
     ast.parse(path.read_text(), filename=str(path))
 for path in [*ROOT.glob("scripts/*.sh"), *ROOT.glob("tests/*.sh"), *ROOT.glob("profiles/*.sh"), *ROOT.glob("aports/*/APKBUILD"),
-             *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
+             *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
     subprocess.run(["sh", "-n", str(path)], check=True)
 for path in (ROOT / "aports/uflinux").glob("*.xml"):
     ET.parse(path)
@@ -237,8 +237,7 @@ assert 'subpackages="$pkgname-adw-dark:adw_dark"' in cursors
 assert 'depends="$pkgname=$pkgver-r$pkgrel"' in cursors.split("adw_dark() {", 1)[1]
 # The generator sanitizes scheme names, so the built directory is hyphenated.
 assert 'mv "$pkgdir"/usr/share/icons/Simp1e-Adw-Dark ' in cursors
-# libadwaita belongs to the Settings window and nowhere else in the settings
-# tree: the window's crate requires it at the same API floor as the file
+# The Settings window requires libadwaita at the same API floor as the file
 # manager, the library the resident desktop shell links stays free of it, and so
 # do the daemon and the privileged helper.
 settings_lock = (ROOT / "settings/Cargo.lock").read_text()

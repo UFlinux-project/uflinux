@@ -14,7 +14,7 @@ POLICY = MENU.read_text().replace("/etc/uflinux/boot.conf", "$TEST_BOOT_CONF")
 
 
 class DevicePcProfileTests(unittest.TestCase):
-    def menu(self, options="", policy=None, environment=None):
+    def menu(self, options="", policy=None, environment=None, variant="installed"):
         """Render a menu with the given inherited options and boot.conf policy."""
         with tempfile.TemporaryDirectory() as temporary:
             conf = Path(temporary) / "boot.conf"
@@ -29,7 +29,7 @@ class DevicePcProfileTests(unittest.TestCase):
                 env.pop(override, None)
             env.update(environment or {})
             return subprocess.check_output(
-                ["sh", str(script), "/boot/vmlinuz", INITRDS, "", options, "/boot/grub"],
+                ["sh", str(script), "/boot/vmlinuz", INITRDS, "", options, "/boot/grub", variant],
                 text=True, env=env)
 
     def command_lines(self, result):
@@ -46,6 +46,24 @@ class DevicePcProfileTests(unittest.TestCase):
         self.assertIn("loglevel=7 ignore_loglevel debug_init plymouth.enable=0", result)
         self.assertIn("plymouth.enable=0 rc_runlevel=tty", result)
         self.assertIn("fwsetup --is-supported", result)
+
+    def test_live_menu_directs_each_installer_to_one_console(self):
+        inherited = "quiet console=tty0 console=ttyAMA0,115200 uflinux.installer=wrong"
+        result = self.menu(inherited, variant="live")
+        self.assertIn("set default=0", result)
+        self.assertIn("'UFLinux (Text-based Installer)' --id uflinux-text-installer --hotkey=t", result)
+        self.assertIn("'UFLinux (Serial Installer)' --id uflinux-serial-installer --hotkey=i", result)
+        self.assertNotIn("TTY only", result)
+        standard, debug, local, serial = self.command_lines(result)
+        for line in (standard, debug):
+            self.assertNotIn("uflinux.installer=", line)
+        for line, console in ((local, "local"), (serial, "serial")):
+            self.assertIn(f"quiet plymouth.enable=0 rc_runlevel=tty uflinux.installer={console}", line)
+            self.assertIn("console=tty0 console=ttyAMA0,115200", line)
+            self.assertEqual(line.count("uflinux.installer="), 1)
+        installed = self.menu(inherited)
+        self.assertIn("'UFLinux (TTY only)' --id uflinux-tty --hotkey=t", installed)
+        self.assertNotIn("uflinux.installer=", installed)
 
     def test_every_entry_boots_with_mitigations_off(self):
         # The default has to reach all three entries, or the entry the user

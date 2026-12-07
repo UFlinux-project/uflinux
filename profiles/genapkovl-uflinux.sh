@@ -14,15 +14,15 @@ cat > "$tmp/etc/inittab" <<EOF
 ::sysinit:/sbin/openrc sysinit
 ::sysinit:/sbin/openrc boot
 ::wait:/sbin/openrc default
-tty2::respawn:/sbin/getty 38400 tty2
-$serial::respawn:/sbin/getty -L 115200 $serial vt100
+tty2::respawn:/usr/libexec/uflinux-live-console local tty2 38400 linux
+$serial::respawn:/usr/libexec/uflinux-live-console serial $serial 115200 vt100
 ::ctrlaltdel:/sbin/reboot
 ::shutdown:/sbin/openrc shutdown
 EOF
 # The firmware list replaces Alpine's metapackage, which pins the Snapdragon-only
 # linux-firmware-qcom; see config/firmware-packages.txt.
 {
-	printf '%s\n' alpine-base musl musl-utils uflinux uflinux-live uflinux-installer uflinux-installer-ui musl-locales musl-locales-lang glib-lang gtk4.0-lang labwc-lang
+	printf '%s\n' alpine-base musl musl-utils uflinux uflinux-live uflinux-installer uflinux-installer-ui uflinux-installer-tui musl-locales musl-locales-lang glib-lang gtk4.0-lang labwc-lang
 	grep -v '^#' /project/config/firmware-packages.txt
 } > "$tmp/etc/apk/world"
 # mkimage puts these packages on the ISO. The boot overlay's world also

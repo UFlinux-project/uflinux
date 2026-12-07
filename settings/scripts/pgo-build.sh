@@ -110,7 +110,9 @@ has_profile() {
         exit 1
     fi
 }
-set -- --workspace --bins --frozen --target "$target" --target-dir "$work"
+set -- --bins --frozen --target "$target" --target-dir "$work" \
+    -p uflinux-settings -p uflinux-desktop -p uflinux-installer -p uflinux-screencapture \
+    -p uflinux-settings-daemon -p uflinux-settings-system
 cargo pgo info
 if [ "$replay" = 1 ]; then
     cp -R "$profiles/pgo-profiles" "$profiles/bolt-profiles" "$work/"
@@ -151,5 +153,10 @@ dispatch train_final $binaries
 mkdir -p "$base/release"
 for name in $binaries; do
     install -m755 "$release/$name-bolt-optimized" "$base/release/$name"
+done
+cargo auditable build --release --frozen --target "$target" --target-dir "$work/headless" \
+    -p uflinux-installer-core -p uflinux-installer-tui
+for name in uflinux-installer-backend uflinux-installer-tui; do
+    install -m755 "$work/headless/$target/release/$name" "$base/release/$name"
 done
 rm -rf "$work"

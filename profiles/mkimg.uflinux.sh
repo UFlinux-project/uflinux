@@ -29,7 +29,7 @@ profile_uflinux() {
 	# initializes to select another entry in the GRUB menu.
 	kernel_cmdline="$kernel_cmdline quiet"
 	modloop_addons="$modloop_addons uflinux-initramfs"
-	apks="$apks musl musl-utils uflinux uflinux-live uflinux-installer uflinux-installer-ui musl-locales musl-locales-lang glib-lang gtk4.0-lang labwc-lang $(grep -v '^#' /project/config/firmware-packages.txt)
+	apks="$apks musl musl-utils uflinux uflinux-live uflinux-installer uflinux-installer-ui uflinux-installer-tui musl-locales musl-locales-lang glib-lang gtk4.0-lang labwc-lang $(grep -v '^#' /project/config/firmware-packages.txt)
 		grub mkinitfs kmod xfsprogs e2fsprogs dosfstools util-linux vulkan-loader mesa-vulkan-ati"
 	# create_image_iso unwraps the kernel as it builds media, and the release
 	# kernel is a Zstandard container on every architecture but x86_64. Alpine's
@@ -115,6 +115,6 @@ create_image_iso() {
 	if [ "$ARCH" = ppc64le ]; then kernel_cmdline="$kernel_cmdline console=hvc0"; fi
 	sh -c '. /project/aports/uflinux/uflinux-boot-menu; grub_menu "$@"' sh \
 		"/boot/vmlinuz-$flavor" "${initrd_ucode:+$initrd_ucode }/boot/initramfs-$flavor" "" \
-		"$initfs_cmdline $kernel_cmdline" /boot/grub > "$DESTDIR/boot/grub/grub.cfg" || return 1
+		"$initfs_cmdline $kernel_cmdline" /boot/grub live > "$DESTDIR/boot/grub/grub.cfg" || return 1
 	grub-mkrescue --output "${OUTDIR}/${output_filename}" "$DESTDIR" -follow-links -sysid LINUX -volid "$(gen_volid)"
 }

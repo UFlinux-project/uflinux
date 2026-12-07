@@ -1,20 +1,20 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=19
+pkgrel=23
 pkgdesc="UFLinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="GPL-3.0-only"
-# libadwaita is the Settings window's toolkit alone; the desktop shell, the
-# daemon and the privileged helper in the other subpackages link neither it nor
-# GTK, so the dependency belongs to this package and not to them.
+# The Settings and installer windows use libadwaita. The shell, services,
+# terminal installer and installer backend do not link libadwaita.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-daemon=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita"
-makedepends="cargo cargo-auditable gtk4.0-dev libadwaita-dev gtk4-layer-shell-dev pulseaudio-dev polkit-dev
+makedepends="cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev pkgconf"
 subpackages="$pkgname-dbg $pkgname-doc $pkgname-daemon:daemon $pkgname-system:system
-	$pkgname-system-openrc:system_openrc uflinux-installer-ui:installer_ui uflinux-desktop:desktop
+	$pkgname-system-openrc:system_openrc uflinux-installer-ui:installer_ui
+	uflinux-installer-backend:installer_backend uflinux-installer-tui:installer_tui uflinux-desktop:desktop
 	uflinux-screencapture:screencapture"
 options="net"
 # Generated from the repository by scripts/settings-source.py, independently verified.
@@ -41,8 +41,8 @@ prepare() {
 		sh "$builddir/scripts/build-bolt.sh" "$srcdir"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	cargo clean -p uflinux-desktop -p uflinux-installer -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
-	cargo clean --release -p uflinux-desktop -p uflinux-installer -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean --release -p uflinux-desktop -p uflinux-installer -p uflinux-installer-core -p uflinux-installer-tui -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-settings-system -p uflinux-screencapture
 }
 build() {
 	# abuild enables Rust debug info when a -dbg subpackage exists.
@@ -62,6 +62,8 @@ check() {
 package() {
 	local target="${CARGO_TARGET_DIR:-target}/release"
 	install -Dm755 "$target/uflinux-installer" "$pkgdir/usr/bin/uflinux-installer"
+	install -Dm755 "$target/uflinux-installer-tui" "$pkgdir/usr/bin/uflinux-installer-tui"
+	install -Dm755 "$target/uflinux-installer-backend" "$pkgdir/usr/libexec/uflinux-installer-backend"
 	install -Dm644 data/org.uflinux.Installer.desktop "$pkgdir/usr/share/applications/org.uflinux.Installer.desktop"
 	install -Dm755 "$target/uflinux-desktop" "$pkgdir/usr/bin/uflinux-desktop"
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
@@ -104,9 +106,19 @@ screencapture() {
 	amove usr/bin/uflinux-screencapture usr/share/applications/org.uflinux.ScreenCapture.desktop
 }
 installer_ui() {
-	pkgdesc="Live UFLinux GTK4 installer"
-	depends="uflinux-installer gtk4.0"
+	pkgdesc="Live UFLinux desktop installer"
+	depends="uflinux-installer-backend=$pkgver-r$pkgrel gtk4.0>=4.24 libadwaita>=1.10"
 	amove usr/bin/uflinux-installer usr/share/applications/org.uflinux.Installer.desktop
+}
+installer_tui() {
+	pkgdesc="Live UFLinux terminal installer"
+	depends="uflinux-installer-backend=$pkgver-r$pkgrel"
+	amove usr/bin/uflinux-installer-tui
+}
+installer_backend() {
+	pkgdesc="Shared live UFLinux installer backend"
+	depends="uflinux-installer f2fs-tools lsblk wipefs eudev tzdata xkeyboard-config"
+	amove usr/libexec/uflinux-installer-backend
 }
 daemon() {
 	pkgdesc="Headless UFLinux session settings service and command-line controls"
