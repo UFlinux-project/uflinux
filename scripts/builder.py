@@ -1487,9 +1487,18 @@ class Builder:
                     "-extract", "/boot/grub", "/iso-grub")
         self.chroot("grub-script-check", "/iso-grub/grub.cfg")
         menu = (destination / "grub.cfg").read_text()
-        for mode in ("standard", "debug", "tty"):
-            if f"--id uflinux-{mode} " not in menu:
-                raise RuntimeError(f"{arch}: installer ISO is missing GRUB mode {mode}")
+        # Which entries the media offers is the packaged menu script's decision, and
+        # it deliberately differs from an installed machine's: the media is where a
+        # console is chosen before anything is written, so it renders the text and
+        # serial installers in place of a plain desktop. The list is read from the
+        # script rather than repeated here, so what this checks is that each entry
+        # the script asks for really rendered, and that nothing else appeared.
+        script = (PROJECT / "aports/uflinux/uflinux-boot-menu").read_text()
+        live = re.search(r"\|\|\s*modes='([a-z -]+)'", script).group(1).split()
+        rendered = re.findall(r"--id uflinux-([a-z-]+) ", menu)
+        if rendered != live:
+            raise RuntimeError(f"{arch}: installer ISO menu offers {rendered}, "
+                               f"the packaged menu asks for {live}")
         # The media is the machine worth choosing an entry on, so it keeps the
         # five second menu even though a machine it installs stops showing one.
         if "set uflinux_menu=1" not in menu:
