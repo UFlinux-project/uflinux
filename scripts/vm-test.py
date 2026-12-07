@@ -345,7 +345,6 @@ def main():
                          "rc-status; cat /var/log/messages; "
                          "find /var/log -type f \\( -name '*greet*' -o -path '*/regreet/*' \\) "
                          "-exec tail -80 {} ';'; dmesg | tail -100; exit 1; fi")
-            splash_report = splash_smoke(child, state, out)
             if args.network_tests:
                 guest(child, "touch /run/uflinux-test-vm; apk add hostapd dnsmasq iw py3-gobject3")
                 transfer(child, ROOT / "tests/settings-network-vm.py", "/run/uflinux-settings-network.py")
@@ -355,6 +354,13 @@ def main():
                 network_clock = {"network": json.loads(re.search(r"UFLINUX_NETWORK_VM:(\{[^\r\n]*\})", radio).group(1)),
                                  "clock": json.loads(re.search(r"UFLINUX_CLOCK_VM:(\{[^\r\n]*\})", clock).group(1))}
                 (out / "network-clock.json").write_text(json.dumps(network_clock, indent=2) + "\n")
+            # The boot splash test takes the console away from whatever session is
+            # logged in on tty1, and on live media that session *is* the desktop:
+            # greetd runs it as its initial session, and an initial session runs
+            # once, so restarting the service afterwards brings the greeter back
+            # rather than the desktop. Every check that needs a live Settings
+            # session therefore belongs before this one.
+            splash_report = splash_smoke(child, state, out)
             if args.mode == "uefi":
                 layout = ["size=512M,type=U", "size=1G,type=L", "size=8G,type=L", "size=64M,type=L"]
                 root_part, boot_part, keep_part = 3, 2, 4
