@@ -1,6 +1,8 @@
-"""Bounded QEMU control connections, independent of guest console tooling."""
+"""Guest console expectations and bounded QEMU control connections."""
+import codecs
 import contextlib
 import json
+import re
 import socket
 import time
 
@@ -19,6 +21,166 @@ PASSWORD_PROMPT = r"[Pp]assword:"
 # test runs for tens of minutes. The prompt names the account, so it cannot be
 # confused with the command line echoed back by the shell.
 DOAS_PROMPT = r"doas \([^)]*\) password: "
+
+
+class ConsoleScreen:
+    """What the audience of a text-mode program sees, rebuilt from its bytes.
+
+    A terminal interface repaints only the cells that changed, so the bytes it
+    writes never carry a whole screen: the words of a repaint arrive in pieces,
+    and a word left over from the previous screen can be matched by accident.
+    The cell grid here follows the stream the way a terminal does, so a test can
+    ask what the screen shows instead of what the wire happened to hold."""
+
+    def __init__(self, rows=24, cols=80):
+        self.rows, self.cols = rows, cols
+        self.grid = [[" "] * cols for _ in range(rows)]
+        self.row = self.column = 0
+        self.pending = bytearray()
+        self.sequence = bytearray()
+        self.decoder = codecs.getincrementaldecoder("utf-8")(errors="replace")
+
+    def feed(self, data):
+        """Consume console bytes; a logged pexpect stream hands them over as text."""
+        if isinstance(data, str):
+            data = data.encode("utf-8", "replace")
+        for byte in data:
+            if self.sequence:
+                self.sequence.append(byte)
+                if self._sequence_is_final():
+                    self._perform(bytes(self.sequence))
+                    self.sequence.clear()
+            elif byte == 0x1b:
+                self._place()
+                self.sequence.append(byte)
+            elif byte < 0x20 or byte == 0x7f:
+                self._place()
+                if byte == 13:
+                    self.column = 0
+                elif byte == 10:
+                    self._newline()
+                elif byte == 8:
+                    self.column = max(0, self.column - 1)
+                elif byte == 9:
+                    self.column = min(self.cols - 1, (self.column // 8 + 1) * 8)
+            else:
+                self.pending.append(byte)
+        self._place()
+
+    def text(self):
+        return "\n".join("".join(row).rstrip() for row in self.grid)
+
+    def shows(self, *needles):
+        """Whether the screen holds every word asked for, however the program
+        spread a word over separately styled runs."""
+        screen = re.sub(r"[^\S\n]+", " ", self.text())
+        return all(re.sub(r"\s+", " ", needle).strip() in screen for needle in needles)
+
+    def _place(self):
+        if not self.pending:
+            return
+        for character in self.decoder.decode(bytes(self.pending), False):
+            self._put(character)
+        self.pending.clear()
+
+    def _put(self, character):
+        if self.column >= self.cols:
+            self.column = 0
+            self._newline()
+        self.grid[self.row][self.column] = character
+        self.column += 1
+
+    def _newline(self):
+        self.row += 1
+        if self.row >= self.rows:
+            self.grid.pop(0)
+            self.grid.append([" "] * self.cols)
+            self.row = self.rows - 1
+
+    def _clear(self):
+        for row in self.grid:
+            row[:] = [" "] * self.cols
+        self.row = self.column = 0
+
+    def _sequence_is_final(self):
+        sequence = bytes(self.sequence)
+        if len(sequence) == 1:
+            return False
+        introducer = sequence[1:2]
+        if introducer == b"[":
+            return len(sequence) > 2 and 0x40 <= sequence[-1] <= 0x7e
+        if introducer in (b"(", b")", b"*", b"#", b"%"):
+            return len(sequence) == 3
+        if introducer in (b"]", b"P", b"X"):
+            # Operating system commands end in a bell or a second escape, and a
+            # terminal that never sees either must not stop drawing forever.
+            return sequence.endswith(b"\a") or sequence.endswith(b"\x1b\\") or len(sequence) > 1024
+        return len(sequence) == 2
+
+    def _perform(self, sequence):
+        if sequence[:2] != b"\x1b[":
+            return
+        command = chr(sequence[-1])
+        values = [int(part) for part in re.findall(rb"\d+", sequence[2:-1])]
+
+        def argument(index, default):
+            return values[index] if len(values) > index else default
+
+        if sequence.startswith(b"\x1b[?") and command in "hl":
+            # A program's own screen starts blank, which is what its audience sees.
+            if any(value in (47, 1047, 1049) for value in values):
+                self._clear()
+        elif command in "Hf":
+            self.row = min(self.rows - 1, max(0, argument(0, 1) - 1))
+            self.column = min(self.cols - 1, max(0, argument(1, 1) - 1))
+        elif command == "A":
+            self.row = max(0, self.row - argument(0, 1))
+        elif command == "B":
+            self.row = min(self.rows - 1, self.row + argument(0, 1))
+        elif command == "C":
+            self.column = min(self.cols - 1, self.column + argument(0, 1))
+        elif command == "D":
+            self.column = max(0, self.column - argument(0, 1))
+        elif command == "d":
+            self.row = min(self.rows - 1, max(0, argument(0, 1) - 1))
+        elif command == "G":
+            self.column = min(self.cols - 1, max(0, argument(0, 1) - 1))
+        elif command == "J":
+            mode = argument(0, 0)
+            if mode in (2, 3):
+                self._clear()
+                return
+            for row in range(self.row, self.rows) if mode == 0 else range(0, self.row + 1):
+                first, last = 0, self.cols
+                if row == self.row:
+                    first, last = (0, self.column + 1) if mode == 1 else (self.column, self.cols)
+                for column in range(first, last):
+                    self.grid[row][column] = " "
+        elif command == "K":
+            mode = argument(0, 0)
+            columns = (range(0, self.cols) if mode == 2 else
+                       range(0, self.column + 1) if mode == 1 else
+                       range(self.column, self.cols))
+            for column in columns:
+                self.grid[self.row][column] = " "
+        elif command in "LM":
+            for _ in range(argument(0, 1)):
+                if command == "L":
+                    self.grid.insert(self.row, [" "] * self.cols)
+                    self.grid.pop()
+                else:
+                    self.grid.pop(self.row)
+                    self.grid.append([" "] * self.cols)
+        elif command in "ST":
+            for _ in range(argument(0, 1)):
+                if command == "S":
+                    self.grid.pop(0)
+                    self.grid.append([" "] * self.cols)
+                else:
+                    self.grid.pop()
+                    self.grid.insert(0, [" "] * self.cols)
+
+
 
 
 # An installed system ships alpine-base, not util-linux, so a guest command that

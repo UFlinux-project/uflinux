@@ -16,7 +16,9 @@ import time
 
 import pexpect
 from builder import LOCK, sha
-from vm_control import qmp, memory_mib, check_boot_errors, expect_login_prompt, greeter_button, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT, root_filesystem
+from vm_control import (qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen,
+                        greeter_button, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
+                        root_filesystem)
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHES = json.loads((ROOT / "config/architectures.json").read_text())
@@ -193,15 +195,41 @@ def serial_installer_session(child, serial, log, *, shut_down=True):
                            + console_tail(log)) from None
 
 
+def wait_for_screen(child, screen, *needles, timeout=None):
+    """Read the console until the screen holds every word asked for.
+
+    A program that repaints cells is only understood together with the screen it
+    left behind, so a test's words are looked for in the grid, not in the bytes
+    the program happened to write."""
+    deadline = time.monotonic() + (child.timeout if timeout is None else timeout)
+    while not screen.shows(*needles):
+        remaining = deadline - time.monotonic()
+        if remaining <= 0:
+            raise RuntimeError("The console screen never showed "
+                               + " and ".join(repr(needle) for needle in needles)
+                               + ". It said:\n" + screen.text())
+        if child.expect([pexpect.TIMEOUT, pexpect.EOF], timeout=min(2.0, remaining)) == 1:
+            raise pexpect.EOF(None)
+        screen.feed(child.before or "")
+
+
 def _serial_installer_session(child, serial, *, shut_down):
     child.expect_exact("UFLinux (Standard)")
     child.send("t")
-    if child.expect([r"Language", r"login: "]) != 0:
-        raise RuntimeError("The serial console prompted for login before starting the installer")
+    # A program that repaints cells sends no whole screen, so the waits judge the
+    # screen itself: the welcome screen's action is what proves the wizard started
+    # rather than a login prompt, and the keyboard step what proves a key arrived.
+    screen = ConsoleScreen()
+    try:
+        wait_for_screen(child, screen, "Open Live Shell")
+    except RuntimeError:
+        if screen.shows("login:"):
+            raise RuntimeError("The serial console prompted for login before starting the installer") from None
+        raise
     child.sendcontrol("n")
-    child.expect("layout")
+    wait_for_screen(child, screen, "Keyboard layout")
     child.sendcontrol("p")
-    child.expect_exact("Shell")
+    wait_for_screen(child, screen, "Open Live Shell")
     child.send("\x1b[B\r")
     child.expect(SHELL_PROMPT)
     guest(child, f'test "$(id -un)" = live; test "$(tty)" = /dev/{serial}', admin=False)
