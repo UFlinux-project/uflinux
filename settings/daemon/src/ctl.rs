@@ -1,3 +1,4 @@
+use glib::variant::ToVariant;
 use settings_core::{bus, *};
 use std::io::{Read, Write};
 
@@ -7,10 +8,28 @@ fn main() {
         std::process::exit(1);
     }
 }
+async fn execute_system(operation: &SystemAction) -> Result<String> {
+    let request = serde_json::to_string(operation).map_err(|_| "Cannot encode system operation")?;
+    let connection = gio::bus_get_future(gio::BusType::System)
+        .await
+        .map_err(|e| e.to_string())?;
+    let reply = bus::call_with_timeout(
+        &connection,
+        SYSTEM_NAME,
+        SYSTEM_PATH,
+        SYSTEM_NAME,
+        "Execute",
+        Some(&(request,).to_variant()),
+        bus::timeout_for_system(operation),
+    )
+    .await?;
+    reply
+        .get::<(String,)>()
+        .map(|(raw,)| raw)
+        .ok_or_else(|| "Invalid system reply".into())
+}
+
 fn run() -> Result<()> {
-    // Before any bus is asked for: under `doas` this is what makes the session
-    // daemon reachable at all, and the renderer probe below needs no bus.
-    bus::adopt_caller_bus();
     let args: Vec<String> = std::env::args().skip(1).collect();
     if args.first().map(String::as_str) == Some("renderer") {
         let user_dir = files::config_dir().parent().unwrap().join("labwc");
@@ -50,16 +69,23 @@ fn run() -> Result<()> {
         }
         return Ok(());
     }
+    // A boot policy command run through doas can come from a machine without
+    // a desktop session. The system service authorizes and applies the change,
+    // and a running desktop watches the policy file for updates.
+    let system_boot = matches!(
+        args.first().map(String::as_str),
+        Some("boot-menu" | "mitigations")
+    ) && unsafe { libc::geteuid() } == 0;
+    if !system_boot && args.first().map(String::as_str) != Some("system-request") {
+        bus::adopt_caller_bus();
+    }
     glib::MainContext::default().block_on(async {
         if args.first().map(String::as_str)==Some("system-request") {
             let mut raw=String::new();std::io::stdin().lock().take(MAX_REQUEST as u64+1).read_to_string(&mut raw).map_err(|e|e.to_string())?;
             if raw.len()>MAX_REQUEST{return Err("Request too large".into());}
             let operation: SystemAction=serde_json::from_str(&raw).map_err(|_|"Invalid typed system request")?;
-            let request=serde_json::to_string(&operation).map_err(|_|"Cannot encode system operation")?;
-            let connection=gio::bus_get_future(gio::BusType::System).await.map_err(|e|e.to_string())?;
-            use glib::variant::ToVariant;
-            let reply=bus::call(&connection,SYSTEM_NAME,SYSTEM_PATH,SYSTEM_NAME,"Execute",Some(&(request,).to_variant())).await?;
-            println!("{}",reply.get::<(String,)>().ok_or("Invalid system reply")?.0);return Ok(());
+            println!("{}", execute_system(&operation).await?);
+            return Ok(());
         }
         let number=|| args.get(1).ok_or("Missing value")?.parse::<f64>().map_err(|_|"Invalid value".to_string());
         let enabled=||match args.get(1).map(String::as_str){Some("on")=>Ok(true),Some("off")=>Ok(false),_=>Err("Choose on or off".to_string())};
@@ -93,6 +119,12 @@ fn run() -> Result<()> {
             }
             _=>return Err("Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|power-profile power-saver/balanced/performance|mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|vpn start|request|system-request < request.json".into()),
         };
+        if system_boot
+            && let Action::System { operation } = &action
+        {
+            println!("{}", execute_system(operation).await?);
+            return Ok(());
+        }
         let result=bus::execute(&action).await?;
         writeln!(std::io::stdout(),"{result}").map_err(|e|e.to_string())
     })

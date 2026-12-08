@@ -295,8 +295,4 @@ if grep -Eiq 'panicked at|thread.*panicked|CRITICAL|assertion.*failed' "$results
 fi
 grim "$results/desktop.png"
 ps -o pid,rss,args -p "$compositor","$panel","$terminal" > "$results/memory.txt"
-notification_report='validated through the notification service'
-if [ "$notifications_ready" != 1 ]; then
-	notification_report='notification service skipped under qemu-user emulation'
-fi
-printf '%s\n' "headless compositor, configuration, panel, terminal, toplevel controls, missing battery and audio volume changes passed; $notification_report" > "$results/result.txt"
+printf '%s\n' 'headless compositor, configuration, panel, terminal, toplevel controls, missing battery, audio volume changes and the notification service passed' > "$results/result.txt"

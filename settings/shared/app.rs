@@ -554,6 +554,7 @@ impl App {
             stack.set_visible_child_name(page);
         }
         if let Some(window) = &*self.full.borrow() {
+            widgets::show_full_page(window);
             window.present();
         }
         self.close_start();

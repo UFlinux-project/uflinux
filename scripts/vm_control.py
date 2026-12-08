@@ -263,6 +263,8 @@ def check_boot_errors(console):
     errors = []
     for line in console.splitlines():
         positions = [line.index(message) for message in fatal if message in line]
+        if "ERROR:" in line and "No space left on device" in line:
+            positions.append(line.index("ERROR:"))
         if positions:
             errors.append(line[min(positions):].strip())
     if errors:

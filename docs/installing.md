@@ -17,11 +17,10 @@ uses the signed media repository by default. Add
 
 An installation needs room for the packages twice: once as the `.apk` copies that
 apk keeps in its cache, and once as the installed files. The installer pins that
-cache to the target and clears the copies when it finishes, so they cost disk and
-do not stay behind, and a machine installs with 4 GiB of RAM. Mediums that carry
-no repository of their own fetch every package from the network while the live
-desktop is running, which is slower and asks for more memory: the PowerPC media is
-one of those today, and its smoke runs with 8 GiB.
+cache to the target and clears the copies when it finishes. The PowerPC ISO
+also carries a signed package repository. Its live test runs with 8 GiB because
+the 64 KiB page size increases memory use when unpacking small files into the
+live filesystem. PowerPC uses the Adwaita icon theme by default.
 
 From the ISO boot menu, choose **Text-based Installer** (`T`) to open the
 installer on the attached monitor and the configured serial console. Choose

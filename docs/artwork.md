@@ -6,9 +6,10 @@ Papirus and GNOME's `Dark_Ivy.jpg`. Those assets were third-party artwork used b
 the original distribution, rather than artwork authored by UFLinux.
 
 GTK3, GTK4, labwc, ReGreet and Mako select Papirus-Dark from Alpine's signed
-`papirus-icon-theme` package. The desktop shell uses the GTK icon theme for its
-application icons. Adwaita remains available for fallback icons. Personal
-preferences can override the packaged defaults.
+`papirus-icon-theme` package on x86_64, aarch64 and riscv64. PowerPC defaults to
+Adwaita to fit the live filesystem's inode budget. The desktop shell uses the
+GTK icon theme for its application icons. Personal preferences can override the
+packaged defaults.
 
 The pointer uses the Adwaita dark scheme of the `simp1e-cursors` theme, built
 from the pinned upstream source in `aports/simp1e-cursors`. Only the base theme

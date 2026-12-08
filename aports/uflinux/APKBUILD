@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=46
+pkgrel=47
 pkgdesc="Minimal Alpine desktop with labwc"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -166,6 +166,13 @@ package() {
 	install -Dm644 "$srcdir/90-uflinux.gschema.override" "$pkgdir/usr/share/glib-2.0/schemas/90-uflinux.gschema.override"
 	install -Dm644 "$srcdir/greetd-installed.toml" "$pkgdir/etc/greetd/config.toml"
 	install -Dm644 "$srcdir/regreet.toml" "$pkgdir/etc/greetd/regreet.toml"
+	if [ "$CARCH" = ppc64le ]; then
+		sed -i 's/Papirus-Dark/Adwaita/g' \
+			"$pkgdir/etc/gtk-3.0/settings.ini" "$pkgdir/etc/gtk-4.0/settings.ini" \
+			"$pkgdir/etc/xdg/gtk-3.0/settings.ini" "$pkgdir/etc/xdg/gtk-4.0/settings.ini" \
+			"$pkgdir/etc/xdg/labwc/rc.xml" "$pkgdir/etc/greetd/regreet.toml" \
+			"$pkgdir/usr/share/glib-2.0/schemas/90-uflinux.gschema.override"
+	fi
 	install -Dm644 "$srcdir/regreet.css" "$pkgdir/etc/greetd/regreet.css"
 	install -Dm644 "$srcdir/greetd.pam" "$pkgdir/etc/pam.d/greetd"
 	install -Dm644 "$srcdir/connman.conf" "$pkgdir/etc/connman/main.conf"
@@ -202,7 +209,12 @@ release() {
 defaults() {
 	pkgdesc="UFLinux labwc desktop defaults"
 	license="GPL-3.0-only AND CC-BY-SA-3.0 AND CC-BY-SA-4.0 AND CC0-1.0"
-	depends="shared-mime-info adw-gtk3 papirus-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel"
+	depends="shared-mime-info adw-gtk3 adwaita-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel"
+	# Papirus alone has more entries than the live tmpfs has inodes on an
+	# 8 GiB PowerPC guest with 64 KiB pages.
+	if [ "$CARCH" != ppc64le ]; then
+		depends="$depends papirus-icon-theme"
+	fi
 	replaces="plymouth greetd greetd-agreety-config connman connman-openrc iwd busybox-openrc"
 	replaces_priority=100
 	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/share/uflinux/desktop-session usr/libexec/uflinux-theme-sync usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
@@ -238,7 +250,7 @@ desktop() {
 		greetd greetd-openrc uflinux-regreet=0.2.0-r1 cage polkit-elogind
 		connman=2.0-r6 connman-openrc=2.0-r6 connman-vpn=2.0-r6 connman-vpn-openrc=2.0-r6
 		bluez bluez-openrc iwd iwd-openrc busybox-openrc tzdata wireguard-tools
-		pipewire pipewire-tools pipewire-pulse wireplumber wireplumber-logind upower font-ubuntu-nerd font-ubuntu-mono-nerd font-noto font-noto-cjk papirus-icon-theme adwaita-icon-theme simp1e-cursors-adw-dark
+		pipewire pipewire-tools pipewire-pulse wireplumber wireplumber-logind upower font-ubuntu-nerd font-ubuntu-mono-nerd font-noto font-noto-cjk simp1e-cursors-adw-dark
 		mesa-dri-gallium mesa-va-gallium libva-utils doas sudo"
 	# Hardware video encoding for gpu-screen-recorder needs a VA-API driver for
 	# the GPU; without one, recording fails with "no video codec available".
@@ -364,9 +376,14 @@ bff6937972a828a174b46e05d6016d9df2fe8895a0a4847003aad7140c4e13e17ea8b8607a8b7a87
 844131c113ff067ce0ce8be00ea3621a6f04185e5c78b9387dd1f31b7bdaab502442e962cd1b3358118de581461dc0ed21a4c55695f6c31e31dc37692adedf0d  uflinux-compositor
 8aa543ab3aa7627ee538935137fcdef8bd7d4aff809df567c0e14b4fccd7353665f027712c4ba66574c978e576da0f81639b469bd9efb870013cd00aac138038  uflinux-prompt.sh
 7257ef3d8f6edb6cca47e81e50c88b1a6bc1967e9ea822a19cc69df6ae46e36eaaa283a8911c4654568f7398d5f7d4fc03c300644d865c9b8b51facd780ac95f  uflinux-autostart
+95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
+0d92781d24fadb4a85565eecc4a758ef5e0213892b3c881e1b713a248609c25c5f4287381964673ecbadc1bebfa474934ef5a6f4646fd9665018fb2f411547ab  org.freedesktop.impl.portal.desktop.wlr.service
+be157e522f4b1f4ffe5eab13180a67324632426b62768f30cfc17b279ada52b95cf70f51f60d0d6b9394e35f83bff8e0e882396ce73f176a329a3e382b9a9f29  uflinux-bluetooth.initd
+0ecae6449d34068bb193e18962fbbf9a09f4b333a1b26a6ff8f09ef870e9e1f2118a3b563a5e4089207252aa1eff421cc2f59c09a558c0f96a36e8738177e6a8  uflinux-bluetooth-hotplug
+3411f8e0fa20350e4723c14201b41aa3dd027b7014bccb737d353a2505fb43a3032696d5a16d33e59534bd0f66bd0f2f54dad055fd406e8611b7436ded25b9f4  61-uflinux-bluetooth.rules
 0c37806c49629bb84275ed096c735d37d879483bdf4e1320fdc7ab0a0755bf376544c023227ed1d2321997c27a26128139e1865d6caac291aaf09a145a62c367  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
-fb5ae243dfd5e251996c6f59c38f5fb39ac1cd68d9dabcb07eed495f922c7627f6ec43398724426fbc4e407e73363d16a46cbfc3214bc3e451b8162f37cfefa7  uflinux-install
+5eddf509325af92ad5af7f1068340bbd2ab811bdc43d8240a990bbbaa8feb72db92e4cfd781c63996f2e9054e0764f374fe26aa9fc80eb902e087ff122e441a7  uflinux-install
 c2bd2be28ccece2efae3ba765648cdac7e9c0f6c2905f3846068dfe489e57b0234dd51d1b981d1c37584be7b66addb2af6c5cdd2fb4cabd772a9ed198f006360  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd
@@ -406,9 +423,4 @@ b9b60fcb6cc9dea3bf6f20addcfa7215e036a4031730b16785d2a30b1dcea2db7605da9ff2e189ec
 e97f0e2ca20cb55fbc5c0a05406d989a2ed237890f4af4f67dd15be52df03334e158483c42bfb92d6a146998fb10f4490de4165b7aeeae5f4c853992ac517c3c  uflinux-bfq.rules
 01000409d6d54af81e520b8b292c24bb64e763a493c69cf71cabb9f885c7feee5a1805db40e2d0544834c40b7866f889c106e9816fd8e8b8f5273b0a099f1488  gnome-backgrounds-3.38.0.tar.xz
 ff78da5b5709a69cebbc11586d3a31d65229b6545d8d600c28fc93fc4b08332a8a9d9c21594e3680ee17f03a8e3fe5fc9b2cb8b3223e5d687aa680a2355b9747  labwc-themes-6a2e3634.tar.gz
-95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
-0d92781d24fadb4a85565eecc4a758ef5e0213892b3c881e1b713a248609c25c5f4287381964673ecbadc1bebfa474934ef5a6f4646fd9665018fb2f411547ab  org.freedesktop.impl.portal.desktop.wlr.service
-be157e522f4b1f4ffe5eab13180a67324632426b62768f30cfc17b279ada52b95cf70f51f60d0d6b9394e35f83bff8e0e882396ce73f176a329a3e382b9a9f29  uflinux-bluetooth.initd
-0ecae6449d34068bb193e18962fbbf9a09f4b333a1b26a6ff8f09ef870e9e1f2118a3b563a5e4089207252aa1eff421cc2f59c09a558c0f96a36e8738177e6a8  uflinux-bluetooth-hotplug
-3411f8e0fa20350e4723c14201b41aa3dd027b7014bccb737d353a2505fb43a3032696d5a16d33e59534bd0f66bd0f2f54dad055fd406e8611b7436ded25b9f4  61-uflinux-bluetooth.rules
 "

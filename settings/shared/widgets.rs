@@ -200,6 +200,8 @@ pub fn empty(text: &str) -> gtk::Widget {
 /// Confirmation of a write. The plain GTK popups have nothing to say it with and
 /// show the result by reflecting the service's own state instead, which every
 /// surface does anyway; only the libadwaita window can add a toast.
+pub fn show_full_page(_window: &gtk::Window) {}
+
 pub fn toast(window: &gtk::Window, message: &str) {
     let _ = (window, message);
 }

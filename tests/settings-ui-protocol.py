@@ -137,11 +137,10 @@ def window_size():
     frame=next(a for a in tree() if a.getRoleName()=='frame')
     return frame.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
 page('network')
-# The header bar owns the search field and the sidebar has no hide control, so the
-# navigation list stays reachable without clicking anything.
-search=wait(lambda:find('Search settings'),'The header search field is missing')
-assert search.getRoleName() in ('entry','text'),'Header search has an unexpected role: '+search.getRoleName()
-assert search.getState().contains(pyatspi.STATE_SHOWING),'Header search is not visible'
+# The Store-style sidebar keeps search visible at the default window width.
+search=wait(lambda:find('Search settings'),'The sidebar search field is missing')
+assert search.getRoleName() in ('entry','text'),'Sidebar search has an unexpected role: '+search.getRoleName()
+assert search.getState().contains(pyatspi.STATE_SHOWING),'Sidebar search is not visible'
 assert not [a for a in tree() if 'Show or hide settings navigation' in (a.name, a.description)], \
     'The removed sidebar toggle is still present'
 
@@ -162,8 +161,8 @@ def date_page_shown():
 date_row = wait(lambda: sidebar_row('Date & Time'), 'The Date & Time sidebar label is missing')
 assert date_row.parent.querySelection().selectChild(date_row.getIndexInParent())
 wait(date_page_shown, 'Selecting Date & Time did not open its page')
-assert sum(node.name == 'Date & Time' and node.getRoleName() == 'label'
-           and node.getState().contains(pyatspi.STATE_SHOWING) for node in tree()) >= 2, \
+assert any(node.name == 'Date & Time' and node.getRoleName() == 'grouping'
+           and node.getState().contains(pyatspi.STATE_SHOWING) for node in tree()), \
     'The Date & Time page heading is missing'
 page('network')
 assert search.queryEditableText().setTextContents('clock')

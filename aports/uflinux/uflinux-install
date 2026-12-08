@@ -506,6 +506,10 @@ def install(args, plan, password):
                 run(*command, env=env)
             except subprocess.CalledProcessError:
                 describe_apk_log(target)
+                # The same errno covers full filesystems and exhausted inodes.
+                paths = ["/", str(target), str(target / "boot"), str(live_cache)]
+                for flag in ("-h", "-i"):
+                    subprocess.run(["df", flag, *paths], check=False)
                 raise
             finally:
                 # Nothing that follows reads packages, and leaving the target's

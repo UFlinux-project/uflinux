@@ -153,7 +153,9 @@ pub fn row(text: &str, control: &impl IsA<gtk::Widget>) -> Row {
     // monitors would leave a screen reader with four controls that answer to
     // "Horizontal position". The label this function just set is the one that
     // says which field and which output, so the relation the row added goes.
-    control.as_ref().reset_relation(gtk::AccessibleRelation::LabelledBy);
+    control
+        .as_ref()
+        .reset_relation(gtk::AccessibleRelation::LabelledBy);
     row.upcast()
 }
 /// A titled box of rows, not yet placed. The name is the group's own title,
@@ -528,23 +530,21 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     // quick panels, which are still hand-built in both interfaces.
     window.set_widget_name("settings-window");
     let view = adw::ToolbarView::new();
-    // The banner sits above the header: a failure is about the page, not about
-    // one control on it, and a banner pushes the content down as it appears.
     let (banner, strip) = error_banner();
-    view.add_top_bar(&strip.downcast::<adw::Banner>().unwrap());
-    let heading = adw::WindowTitle::new("Settings", "");
-    let header = adw::HeaderBar::builder().title_widget(&heading).build();
+    view.add_top_bar(&strip);
+    view.add_top_bar(&adw::HeaderBar::new());
     let search = gtk::SearchEntry::new();
-    search.set_placeholder_text(Some("Search settings"));
-    search.set_width_request(200);
+    search.set_placeholder_text(Some(&tr("Search settings")));
+    search.set_width_chars(18);
+    search.set_margin_top(6);
+    search.set_margin_bottom(10);
+    search.set_margin_start(10);
+    search.set_margin_end(10);
     search.update_property(&[gtk::accessible::Property::Label("Search settings")]);
-    header.pack_start(&search);
-    view.add_top_bar(&header);
     let stack = page_stack();
-    let navigation = gtk::ListBox::new();
-    navigation.add_css_class("navigation-sidebar");
-    navigation.set_selection_mode(gtk::SelectionMode::Single);
-    navigation.set_activate_on_single_click(true);
+    let navigation = adw::Sidebar::new();
+    navigation.set_vexpand(true);
+    let section = adw::SidebarSection::new();
     for (id, name) in crate::app::PAGES {
         let icon = match *id {
             "network" => "network-wired-symbolic",
@@ -562,62 +562,102 @@ pub fn full_window(app: &Rc<App>) -> Shell {
             "about" => "help-about-symbolic",
             _ => "preferences-system-symbolic",
         };
-        let row = adw::ActionRow::new();
-        row.set_use_markup(false);
-        row.set_title(&tr(name));
-        row.add_prefix(
-            &gtk::Image::builder()
+        section.append(
+            adw::SidebarItem::builder()
+                .title(tr(name))
                 .icon_name(icon)
-                .pixel_size(16)
-                .accessible_role(gtk::AccessibleRole::Presentation)
                 .build(),
         );
-        navigation.append(&row);
     }
-    let sidebar = gtk::ScrolledWindow::builder()
+    navigation.append(section);
+    navigation.set_selected(0);
+    let sidebar_list = gtk::ScrolledWindow::builder()
         .child(&navigation)
         .hscrollbar_policy(gtk::PolicyType::Never)
         .vexpand(true)
         .build();
-    sidebar.set_size_request(220, -1);
-    // A split view's two halves are navigation pages, so each carries a title of
-    // its own; the content page's is the page the stack is showing.
-    let sidebar_page = adw::NavigationPage::builder()
-        .title("Settings")
-        .child(&sidebar)
-        .build();
+    let sidebar_body = gtk::Box::new(gtk::Orientation::Vertical, 0);
+    sidebar_body.append(&search);
+    sidebar_body.append(&sidebar_list);
+    let sidebar_header = adw::HeaderBar::new();
+    sidebar_header.set_show_title(false);
+    sidebar_header.set_visible(false);
+    let sidebar = adw::ToolbarView::new();
+    sidebar.add_css_class("settings-sidebar");
+    sidebar.add_top_bar(&sidebar_header);
+    sidebar.set_content(Some(&sidebar_body));
+    let sidebar_page = adw::NavigationPage::new(&sidebar, &tr("Settings"));
     let toasts = adw::ToastOverlay::new();
     toasts.set_child(Some(&stack));
-    let content_page = adw::NavigationPage::builder()
-        .title("Settings")
-        .child(&toasts)
+    view.set_content(Some(&toasts));
+    let content_page = adw::NavigationPage::new(&view, &tr("Network"));
+    let split = adw::NavigationSplitView::builder()
+        .sidebar(&sidebar_page)
+        .content(&content_page)
+        .min_sidebar_width(220.0)
+        .max_sidebar_width(280.0)
+        .show_content(true)
         .build();
-    let split = adw::NavigationSplitView::new();
-    split.set_sidebar(Some(&sidebar_page));
-    split.set_content(Some(&content_page));
-    view.set_content(Some(&split));
-    window.set_content(Some(&view));
+    window.set_content(Some(&split));
+    window.set_size_request(440, 420);
+    let breakpoint = adw::Breakpoint::new(
+        adw::BreakpointCondition::parse("max-width: 720sp").expect("valid breakpoint"),
+    );
+    breakpoint.add_setter(&split, "collapsed", Some(&true.to_value()));
+    breakpoint.add_setter(&sidebar_header, "visible", Some(&true.to_value()));
+    breakpoint.add_setter(
+        &navigation,
+        "mode",
+        Some(&adw::SidebarMode::Page.to_value()),
+    );
+    window.add_breakpoint(breakpoint);
     let slot = ToastSlot::default();
     *slot.0.borrow_mut() = Some(toasts.downgrade());
     unsafe { window.set_data(TOAST_KEY, slot) };
-    // Selecting a page goes either way: the sidebar drives the stack, and a
-    // search or a `--page` argument drives the sidebar back.
     let weak = Rc::downgrade(app);
-    navigation.connect_row_selected(move |_, row| {
-        let (Some(app), Some(row)) = (weak.upgrade(), row) else {
-            return;
-        };
-        if let Some((id, _)) = crate::app::PAGES.get(row.index() as usize) {
+    let layout = split.downgrade();
+    let pages = stack.downgrade();
+    navigation.connect_selected_notify(move |navigation| {
+        if let (Some(app), Some(split), Some(stack), Some((id, _))) = (
+            weak.upgrade(),
+            layout.upgrade(),
+            pages.upgrade(),
+            crate::app::PAGES.get(navigation.selected() as usize),
+        ) && !split.is_collapsed()
+            && stack.visible_child_name().as_deref() != Some(*id)
+        {
             app.open_page(id);
         }
     });
     let weak = Rc::downgrade(app);
-    search.connect_search_changed(move |search| {
-        if let Some(app) = weak.upgrade() {
-            app.search_match(&search.text().to_lowercase());
+    let entry = search.downgrade();
+    navigation.connect_activated(move |_, position| {
+        if let (Some(app), Some((id, _))) =
+            (weak.upgrade(), crate::app::PAGES.get(position as usize))
+        {
+            if let Some(entry) = entry.upgrade() {
+                entry.set_text("");
+            }
+            app.open_page(id);
         }
     });
-    stack_connect(app, &stack, &navigation, &heading);
+    let weak = Rc::downgrade(app);
+    let layout = split.downgrade();
+    search.connect_search_changed(move |search| {
+        if let (Some(app), Some(split)) = (weak.upgrade(), layout.upgrade())
+            && !split.is_collapsed()
+        {
+            app.search_match(&search.text().trim().to_lowercase());
+        }
+    });
+    let weak = Rc::downgrade(app);
+    search.connect_activate(move |search| {
+        if let Some(app) = weak.upgrade() {
+            app.search_match(&search.text().trim().to_lowercase());
+        }
+    });
+    search.connect_stop_search(|search| search.set_text(""));
+    stack_connect(app, &stack, &navigation, &content_page);
     let weak = Rc::downgrade(app);
     window.connect_close_request(move |_| {
         if let Some(app) = weak.upgrade() {
@@ -652,11 +692,11 @@ fn page_stack() -> gtk::Stack {
 fn stack_connect(
     app: &Rc<App>,
     stack: &gtk::Stack,
-    navigation: &gtk::ListBox,
-    heading: &adw::WindowTitle,
+    navigation: &adw::Sidebar,
+    content_page: &adw::NavigationPage,
 ) {
     let sidebar = navigation.downgrade();
-    let heading = heading.downgrade();
+    let content_page = content_page.downgrade();
     stack.connect_visible_child_name_notify(move |stack| {
         let Some(name) = stack.visible_child_name() else {
             return;
@@ -665,12 +705,10 @@ fn stack_connect(
             return;
         };
         if let Some(list) = sidebar.upgrade() {
-            if list.selected_row().map(|row| row.index()) != Some(index as i32) {
-                list.select_row(list.row_at_index(index as i32).as_ref());
-            }
+            list.set_selected(index as u32);
         }
-        if let Some(heading) = heading.upgrade() {
-            heading.set_title(&tr(crate::app::PAGES[index].1));
+        if let Some(page) = content_page.upgrade() {
+            page.set_title(&tr(crate::app::PAGES[index].1));
         }
     });
     let weak = Rc::downgrade(app);
@@ -681,4 +719,15 @@ fn stack_connect(
             }
         }
     });
+}
+
+/// Reveal the selected page even when a deep link points to the current stack child.
+pub fn show_full_page(window: &gtk::Window) {
+    if let Some(split) = window
+        .downcast_ref::<adw::ApplicationWindow>()
+        .and_then(|window| window.content())
+        .and_downcast::<adw::NavigationSplitView>()
+    {
+        split.set_show_content(true);
+    }
 }

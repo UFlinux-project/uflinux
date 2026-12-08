@@ -785,17 +785,16 @@ impl Panel {
                             }
                         }
                     });
-                    // The hover preview is its own popover so the right-click
-                    // menu and the card can never fight over one child. Like
-                    // the clock and tray popovers it has no arrow and its own
-                    // class, so the shared popup card is the only frame shown.
+                    // The hover preview and the right-click menu each own their content.
                     let preview = gtk::Popover::builder().has_arrow(false).build();
-                    preview.add_css_class("uflinux-task-preview-popover");
+                    preview.add_css_class("uflinux-popup-surface");
                     // A hover card must not take a pointer grab: that makes
                     // the anchor receive leave, close the card, then enter
                     // again even though the physical pointer never moved.
                     preview.set_autohide(false);
                     preview.set_position(gtk::PositionType::Top);
+                    // The button's 3px margin shifts its popup anchor down from the panel edge.
+                    preview.set_offset(0, -3);
                     preview.set_parent(&button);
                     let weak = Rc::downgrade(self);
                     preview.connect_hide(move |popover| {
@@ -1057,7 +1056,11 @@ impl Panel {
                     }
                     item.icon.clone_from(&group.icon);
                 }
-                item.button.set_tooltip_text(Some(&group.name));
+                item.button
+                    .update_property(&[gtk::accessible::Property::Label(&group.name)]);
+                // A running task's hover card already identifies its windows.
+                item.button
+                    .set_tooltip_text(group.windows.is_empty().then_some(group.name.as_str()));
                 if group.windows.is_empty() {
                     item.button.remove_css_class("open");
                 } else {
@@ -1225,7 +1228,6 @@ impl Panel {
             return None;
         }
         let column = gtk::Box::new(gtk::Orientation::Vertical, 0);
-        column.add_css_class("uflinux-popup-card");
         column.add_css_class("uflinux-task-preview");
         let cards = gtk::Box::new(gtk::Orientation::Horizontal, PREVIEW_TILE_SPACING);
         let available_width = self
@@ -1327,6 +1329,7 @@ impl Panel {
                 });
                 let image_button = gtk::Button::builder().child(&stack).build();
                 image_button.add_css_class("uflinux-preview-image");
+                image_button.set_overflow(gtk::Overflow::Hidden);
                 let target = activate.clone();
                 image_button.connect_clicked(move |_| target.emit_clicked());
                 tile.append(&image_button);
@@ -1622,9 +1625,8 @@ impl Panel {
             .has_arrow(false)
             .position(gtk::PositionType::Top)
             .build();
-        clock.add_css_class("uflinux-clock-popover");
+        clock.add_css_class("uflinux-popup-surface");
         let clock_card = gtk::Box::new(gtk::Orientation::Vertical, 8);
-        clock_card.add_css_class("uflinux-popup-card");
         clock_card.add_css_class("uflinux-clock-card");
         clock_card.set_size_request(360, -1);
         let today = glib::DateTime::now_local().ok();

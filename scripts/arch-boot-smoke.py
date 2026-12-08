@@ -11,7 +11,7 @@ import tempfile
 import pexpect
 
 from builder import LOCK, sha
-from vm_control import SHELL_PROMPT, root_filesystem
+from vm_control import check_boot_errors, root_filesystem
 
 spec = importlib.util.spec_from_file_location("iso_vm", Path(__file__).with_name("vm-test.py"))
 vm = importlib.util.module_from_spec(spec)
@@ -19,12 +19,7 @@ spec.loader.exec_module(vm)
 
 
 def boot(command, disk, iso, log, arch):
-    # What the live session may use. ppc64le asks for more than the others, whose
-    # medium carries a repository the installer reads where it stands: that one
-    # still goes to the network for every package, so its desktop is downloaded
-    # package by package while the desktop is also running, and its binaries are
-    # larger. The installer now keeps apk's staging on the target, so this is room
-    # to work in rather than the size of the download set.
+    # The PowerPC live root unpacks small files in 64 KiB pages.
     memory = "8192" if arch == "ppc64le" else "4096"
     args = command + ["-m", memory, "-smp", "2", "-nographic", "-no-reboot"]
     if disk is not None:
@@ -40,20 +35,13 @@ def boot(command, disk, iso, log, arch):
     return child
 
 
-def run_install(child, mode, result):
+def run_install(child, mode, result, log):
     vm.login(child, "live", "live")
-    # What the medium offers decides what an installation has to fetch, and the
-    # answer is different per architecture: a machine whose medium carries a
-    # repository of its own reads packages where they stand, and one that does not
-    # downloads the whole desktop while its own desktop is also running. Both the
-    # repositories and every filesystem's room go in the log, because the failure
-    # that says only `No space left on device' does not say which one ran out - and
-    # the loop is written so that a missing marker is a report rather than a failed
-    # command, since `sh -e' would otherwise make the absence the reason this one
-    # stopped.
-    vm.guest(child, "ls /media; cat /etc/apk/repositories; df -h; "
-                    "for m in /media/*/apks/.boot_repository; do [ ! -e $m ] || "
-                    "echo ${m%/.boot_repository}; done > /tmp/media-repo")
+    vm.guest(child, 'ls /media; cat /etc/apk/repositories; df -h; df -i; '
+                    'for m in /media/*/apks/.boot_repository; do [ ! -f "$m" ] || '
+                    'echo "${m%/.boot_repository}"; done > /tmp/media-repo')
+    log.flush()
+    check_boot_errors(Path(log.name).read_text())
     result["media_repository"] = vm.guest(child, "wc -c < /tmp/media-repo").strip().splitlines()[-1].strip() != "0"
     if mode == "uefi":
         layout = ["size=1G,type=U", "type=L"]
@@ -67,14 +55,7 @@ def run_install(child, mode, result):
     vm.guest(child, f"printf '%s\\n' {table} | sfdisk /dev/vda; "
              f"{mkboot}; mkfs.xfs -f /dev/vda{root_part}; "
              f"mount /dev/vda{root_part} /mnt; mkdir /mnt/boot; mount /dev/vda{boot_part} /mnt/boot")
-    child.sendline(f"doas uflinux-install --boot-mode {mode} --boot-disk /dev/vda --target /mnt --user alice")
-    child.expect(r"Type INSTALL ([^ ]+) to install:")
-    child.sendline("INSTALL " + child.match.group(1))
-    child.expect("Password for alice:")
-    child.sendline("uflinux-test-password")
-    child.expect("Repeat password:")
-    child.sendline("uflinux-test-password")
-    child.expect(SHELL_PROMPT)
+    vm.install_to_mounted_target(child, mode)
     # What the installation actually occupies, measured while the target is still
     # mounted and read back from a file rather than from the command's own echo,
     # which the 80-column console would wrap. The number belongs in the record:
@@ -100,21 +81,12 @@ def main():
     record.unlink(missing_ok=True)
     digest = sha(args.iso)
     result = {"arch": args.arch, "mode": mode, "iso_sha256": digest}
-    # The target is a sparse file on the runner, so the room the guest counts is
-    # only half the picture: a write the runner's own volume cannot make arrives
-    # in the guest as `No space left on device', however much space the guest's
-    # filesystem reports. What the volume holds is what an installation can write.
-    result["runner_free_mib"] = shutil.disk_usage(out).free // 1024**2
-    print(f"{args.arch}: {result['runner_free_mib']} MiB free on the runner's volume, "
-          "which holds the ISO and the sparse target image")
     with tempfile.TemporaryDirectory(prefix="uflinux-arch-vm-") as temporary, (out / "console.log").open("w") as log:
+        result["runner_free_mib"] = shutil.disk_usage(temporary).free // 1024**2
+        print(f"{args.arch}: {result['runner_free_mib']} MiB free on the runner volume holding the sparse target image", flush=True)
         disk = Path(temporary) / "target.img"
         with disk.open("wb") as stream:
-            # Sparse, so the runner writes only what the installation puts there.
-            # The root filesystem is everything left after the boot partitions. The
-            # installed desktop is what decides how much room a machine needs, and
-            # an installation writes its whole download set to the target before it
-            # commits any of it, so 9 GiB of root was not enough for ppc64le.
+            # The sparse disk leaves room for packages and their installed files.
             stream.truncate(20 * 1024**3)
         if args.arch == "riscv64":
             firmware = vm.locate(["/usr/share/qemu-efi-riscv64/RISCV_VIRT_CODE.fd",
@@ -142,7 +114,7 @@ def main():
                 vm.serial_installer_session(child, "ttyAMA0" if args.arch == "aarch64" else "hvc0", log)
             result["serial_installer"] = True
             with boot(command, disk, args.iso, log, args.arch) as child:
-                result["installed_root_used_mib"] = run_install(child, mode, result)
+                result["installed_root_used_mib"] = run_install(child, mode, result, log)
             with boot(command, disk, None, log, args.arch) as child:
                 vm.login(child, "alice", "uflinux-test-password")
                 musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]

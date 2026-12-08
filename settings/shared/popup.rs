@@ -2,11 +2,22 @@
 use gtk::prelude::*;
 use gtk4_layer_shell::LayerShell;
 
-/// Every surface the taskbar raises is one flat card: a fill, rounded corners
-/// and a drop shadow, and no border. An outline made the Start menu and the
-/// quick panel look framed next to the tray flyout and the task menu, which are
-/// plain popovers, so the shadow alone carries the edges.
-pub const CSS: &str = ".uflinux-popup-card { background: @theme_bg_color; color: @theme_fg_color; border-radius: 14px; padding: 12px; box-shadow: 0 4px 16px alpha(black, 0.25); }";
+/// Paint the same surface on overlay cards and on the GTK node that frames a popover.
+pub const CSS: &str = "
+.uflinux-panel,
+.uflinux-popup-card,
+popover.uflinux-popup-surface > contents {
+    background: @theme_bg_color;
+    color: @theme_fg_color;
+}
+.uflinux-popup-card,
+popover.uflinux-popup-surface > contents {
+    border: none;
+    border-radius: 14px;
+    padding: 12px;
+    box-shadow: 0 4px 16px alpha(black, 0.25);
+}
+";
 
 /// Comfortably longer than GTK's tooltip hover timeout, which is 500 ms and
 /// drops to 60 ms once tooltip browse mode is on. See

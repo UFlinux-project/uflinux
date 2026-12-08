@@ -1,15 +1,10 @@
-.uflinux-panel { background: @theme_bg_color; color: @theme_fg_color; font-family: "Ubuntu Nerd Font", sans-serif; font-size: 12px; }
-.uflinux-panel button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 6px; padding: 0 6px; min-height: 34px; margin: 3px 1px; }
+.uflinux-panel button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 8px; padding: 0 6px; min-height: 34px; margin: 3px 1px; }
 .uflinux-panel button:hover { background: alpha(@theme_fg_color, 0.10); }
 .uflinux-panel button.open { box-shadow: inset 0 -2px @theme_selected_bg_color; }
 .uflinux-panel button.focused { background: alpha(@theme_fg_color, 0.10); }
 .uflinux-panel .desktop-clock { font-size: 11px; padding: 0 10px; }
-/* The clock card and the window preview are popovers, so they already sit on a
-   painted, rounded surface. Giving them the card fill and shadow as well draws
-   a second edge just inside the popover; these cards keep only the padding, so
-   they read as one flat panel like the tray flyout and the task menu. */
-.uflinux-clock-popover .uflinux-popup-card,
-.uflinux-task-preview-popover .uflinux-popup-card { background-color: transparent; box-shadow: none; }
+popover.uflinux-popup-surface { padding: 8px; }
+.uflinux-panel.software-renderer popover.uflinux-popup-surface > contents { box-shadow: none; }
 /* The StatusNotifier flyout is a popover, so it sits outside .uflinux-panel and
    needs its own rules. Cells stay square so the grid reads as one block of
    icons rather than a list of buttons. */
@@ -21,25 +16,23 @@
 /* The clock popover is a popover too, so it sits outside .uflinux-panel and
    needs its own rules. The card has a fixed width so the calendar and the
    notification list never resize the popover. */
-.uflinux-clock-popover { padding: 4px; }
 .uflinux-clock-card { min-width: 360px; }
-.uflinux-clock-card button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 6px; padding: 0 6px; min-height: 30px; }
-.uflinux-clock-card button:hover { background: alpha(@theme_fg_color, 0.10); }
+.uflinux-clock-card button,
+.uflinux-task-preview button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 8px; padding: 0 6px; min-height: 30px; margin: 0; }
+.uflinux-clock-card button:hover,
+.uflinux-task-preview button:hover { background: alpha(@theme_fg_color, 0.10); }
 .uflinux-clock-heading { opacity: 0.7; }
 .uflinux-clock-time { opacity: 0.7; }
-.uflinux-clock-card calendar { background: transparent; color: @theme_fg_color; }
+.uflinux-clock-card calendar { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; }
 .uflinux-clock-card calendar > * { padding: 0; }
 .uflinux-clock-card calendar > header button,
 .uflinux-clock-card calendar > header label { min-height: 24px; padding: 2px 6px; }
 .uflinux-clock-card calendar > grid > label.day-column-header { opacity: 0.7; font-weight: bold; }
 .uflinux-clock-card calendar > grid > label { min-width: 28px; min-height: 24px; border-radius: 6px; }
-.uflinux-clock-card calendar > grid > label:selected { background: @theme_selected_bg_color; color: @theme_selected_fg_color; }
 .uflinux-clock-card calendar > grid > label.today { color: @theme_selected_bg_color; }
+.uflinux-clock-card calendar > grid > label:selected { background: @theme_selected_bg_color; color: @theme_selected_fg_color; }
 .uflinux-clock-card .uflinux-settings-heading { opacity: 0.7; }
-.uflinux-panel.software-renderer .uflinux-clock-card { box-shadow: none; }
-/* The task menu is a popover too, so it sits outside .uflinux-panel. Rows
-/* are full-width flat buttons; the min-width keeps the popover from jittering
-/* between an app with one short title and one with several long ones. */
+/* A stable minimum width keeps task menus with short titles usable. */
 .uflinux-task-menu { min-width: 220px; padding: 2px; }
 .uflinux-task-menu button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 6px; padding: 0 6px; min-height: 30px; }
 .uflinux-task-menu button:hover { background: alpha(@theme_fg_color, 0.10); }
@@ -47,21 +40,10 @@
 .uflinux-panel.software-renderer .uflinux-task-menu { box-shadow: none; }
 /* Each window preview has one icon/title/close header above its image.
    The min-width stops the card resizing between apps. */
-.uflinux-task-preview { min-width: 260px; padding: 2px; }
-/* Like the clock card and the tray flyout, the preview popover drops the arrow
-   and leaves a small gutter, so the popover reads as one surface rather than a
-   card inside a framed popover. */
-.uflinux-task-preview-popover { padding: 4px; }
-.uflinux-task-preview button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 6px; padding: 0 6px; min-height: 30px; }
-.uflinux-task-preview button:hover { background: alpha(@theme_fg_color, 0.10); }
-/* The thumbnail is a button so clicking it activates the window, but it must
-   not look like one: no fill on hover and no focus ring behind the image. */
-.uflinux-task-preview .uflinux-preview-image:hover,
-.uflinux-task-preview .uflinux-preview-image:focus,
-.uflinux-task-preview .uflinux-preview-image:active { background: transparent; outline-style: none; }
-.uflinux-task-preview .uflinux-task-heading { opacity: 0.7; padding: 2px 6px 4px; }
+.uflinux-task-preview { min-width: 260px; }
+.uflinux-task-preview .uflinux-preview-image { background: alpha(@theme_fg_color, 0.06); padding: 0; }
+.uflinux-task-preview .uflinux-preview-image:hover { background: alpha(@theme_fg_color, 0.10); }
 .uflinux-task-preview .uflinux-task-row { padding: 0; }
-.uflinux-panel.software-renderer .uflinux-task-preview { box-shadow: none; }
 
 .desktop-icon {
     padding: 4px;

@@ -22,11 +22,11 @@ from vm_control import (qmp, memory_mib, check_boot_errors, expect_login_prompt,
 
 ROOT = Path(__file__).resolve().parents[1]
 ARCHES = json.loads((ROOT / "config/architectures.json").read_text())
-# The x86_64 test is the only boot test, so only its firmware is looked up.
 FIRMWARE = {
     "code": ["/usr/share/OVMF/OVMF_CODE_4M.fd", "/usr/share/OVMF/OVMF_CODE.fd"],
     "vars": ["/usr/share/OVMF/OVMF_VARS_4M.fd", "/usr/share/OVMF/OVMF_VARS.fd"],
 }
+GUEST_STATUS = r"\r*\nUFLINUX_RC:([0-9]+)\r*\n"
 
 
 def locate(patterns, description):
@@ -73,7 +73,7 @@ def guest(child, script, admin=True):
     # The persist ticket expires while the long installed test runs, so an
     # administrative command can ask again. Answering here keeps a diagnostic
     # call from waiting out the whole pexpect timeout on the prompt.
-    while child.expect([DOAS_PROMPT, r"\r*\nUFLINUX_RC:([0-9]+)\r*\n"]) == 0:
+    while child.expect([DOAS_PROMPT, GUEST_STATUS]) == 0:
         child.sendline("uflinux-test-password")
     result = child.before
     if child.match.group(1) != "0":
@@ -87,6 +87,19 @@ def login(child, user, password):
     child.expect(PASSWORD_PROMPT)
     child.sendline(password)
     child.expect(SHELL_PROMPT)
+
+
+def install_to_mounted_target(child, mode):
+    child.sendline(f"doas uflinux-install --target /mnt --user alice --boot-mode {mode} --boot-disk /dev/vda; printf '\\nUFLINUX_RC:%s\\n' $?")
+    for prompt, reply in ((r"Type (INSTALL [^ ]+) to install:", None),
+                          ("Password for alice:", "uflinux-test-password"),
+                          ("Repeat password:", "uflinux-test-password")):
+        if child.expect([prompt, GUEST_STATUS]) == 1:
+            raise RuntimeError(f"Installer exited with status {child.match.group(1)} before {prompt}\n{child.before[-8000:]}")
+        child.sendline(reply if reply is not None else child.match.group(1))
+    child.expect(GUEST_STATUS)
+    if child.match.group(1) != "0":
+        raise RuntimeError(f"Installer exited with status {child.match.group(1)}\n{child.before[-8000:]}")
 
 
 def transfer(child, source, destination):
@@ -463,16 +476,7 @@ def main():
             hash_output = guest(child, f"sha256sum /dev/vda{keep_part} | tee /tmp/preserved.sha256; sfdisk --dump /dev/vda > /tmp/table.before")
             preserved_hash = re.search(r"([0-9a-f]{64})\s+/dev/vda" + str(keep_part), hash_output).group(1)
             guest(child, f"! uflinux-install --target /mnt --user live --dry-run; uflinux-install --target /mnt --user alice --boot-mode {args.mode} --boot-disk /dev/vda --dry-run")
-            child.sendline(f"doas uflinux-install --target /mnt --user alice --boot-mode {args.mode} --boot-disk /dev/vda; printf '\\nUFLINUX_RC:%s\\n' $?")
-            child.expect(r"Type INSTALL ([^ ]+) to install:")
-            child.sendline("INSTALL " + child.match.group(1))
-            child.expect("Password for alice:")
-            child.sendline("uflinux-test-password")
-            child.expect("Repeat password:")
-            child.sendline("uflinux-test-password")
-            child.expect(r"\r*\nUFLINUX_RC:([0-9]+)\r*\n")
-            if child.match.group(1) != "0":
-                raise RuntimeError(f"Installer exited with status {child.match.group(1)}\n{child.before[-8000:]}")
+            install_to_mounted_target(child, args.mode)
             guest(child, "test $(findmnt -n -o FSTYPE /mnt) = xfs; ! grep -q '^live:' /mnt/etc/passwd; ! grep -q initial_session /mnt/etc/greetd/config.toml; sha256sum -c /tmp/preserved.sha256; sfdisk --dump /dev/vda > /tmp/table.after; cmp /tmp/table.before /tmp/table.after")
             # The measurement arch-boot-smoke.py records on the other
             # architectures, so the two can be compared against the size the
@@ -502,7 +506,8 @@ def main():
             # media. Opening the complete online index can pull kernel firmware
             # recommendations unrelated to this controlled memory test.
             guest(child, 'repo=; for marker in /media/*/apks/.boot_repository; do [ ! -f "$marker" ] || repo=${marker%/.boot_repository}; done; test -n "$repo"; apk --root /mnt --no-network --repositories-file /dev/null --repository "$repo" add python3')
-            guest(child, "sync; umount -R /mnt; poweroff")
+            guest(child, "sync; umount -R /mnt")
+            child.sendline("doas poweroff")
             child.expect(pexpect.EOF)
             child.close()
             child = start(args, state, log, installed=True)
@@ -606,7 +611,8 @@ def main():
             guest(child, f"test $(id -un) = root; printf '%s\\n' '{preserved_hash}  /dev/vda{keep_part}' | sha256sum -c -")
             # The command line verb is the other way back to the menu, and the hotkey
             # the next boot presses is what proves the entries offer it again.
-            guest(child, "uflinux-settingsctl boot-menu show")
+            guest(child, "DBUS_SESSION_BUS_ADDRESS=unix:path=/run/uflinux-no-session-bus "
+                         "uflinux-settingsctl boot-menu show; grep -qx boot_menu=menu /etc/uflinux/boot.conf")
             with qmp(state) as request:
                 request("system_powerdown")
             child.expect(pexpect.EOF)

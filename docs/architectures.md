@@ -3,12 +3,13 @@
 | Alpine architecture | Package build | Required VM boot tests |
 | --- | --- | --- |
 | x86_64 | native (q35 machine) | BIOS and UEFI |
-| aarch64 | native ARM64 runner | none |
-| ppc64le | qemu-ppc64le | none |
-| riscv64 | qemu-riscv64 | none |
+| aarch64 | native ARM64 runner | UEFI, serial installer and installed XFS reboot |
+| ppc64le | qemu-ppc64le | PowerPC firmware, serial installer and installed XFS reboot |
+| riscv64 | qemu-riscv64 | UEFI through the GRUB menu |
 
-Only the x86_64 ISO is boot-tested, on every commit, pull request, tag and
-full-matrix run. The other three architectures build and publish their packages and ISOs.
+Pull requests and main pushes exercise x86_64. Version tags and manual
+full-matrix runs exercise all four architectures. The RISC-V ISO check ends
+at the GRUB menu, before the kernel starts.
 
 ## Device image targets
 
@@ -25,10 +26,9 @@ Device images are supplementary: they are built on tags and attached to the
 release. The x86_64 and aarch64 VM device images each run a UEFI boot check
 before attachment. See [device images](device-images.md).
 
-This table describes the configured ISO build/test matrix, not completed physical
-hardware certification. Publication requires green build reports for all rows and
-green boot reports for both x86_64 firmware modes. The firmware search paths are
-explicit in `scripts/vm-test.py`; missing firmware is a test failure.
+Publication requires the build and ISO boot reports listed above. Device-image
+results are supplementary. The ISO test harnesses look up their QEMU firmware
+explicitly and fail if it is missing.
 
 UEFI tests use Secure Boot disabled. These images do not provide enrolled UEFI
 Secure Boot signatures; APK and modloop signatures are separate mechanisms.

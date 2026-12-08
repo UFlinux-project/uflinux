@@ -164,9 +164,11 @@ class BootTests(unittest.TestCase):
                 self.assertEqual(subprocess.run(["sh", "-c", command]).returncode, expected, table)
 
     def test_partial_apk_installation_fails_even_if_login_succeeds(self):
-        console = "100%\r\nERROR: System state may be inconsistent: failed to write database: No space left on device\r\nuflinux login: "
-        with self.assertRaisesRegex(RuntimeError, "Guest boot failed.*No space left on device"):
-            check_boot_errors(console)
+        for error in ("ERROR: System state may be inconsistent: failed to write database: No space left on device",
+                      "ERROR: papirus-icon-theme: failed to extract icon.svg: No space left on device"):
+            console = f"100%\r\n{error}\r\nuflinux login: "
+            with self.assertRaisesRegex(RuntimeError, "Guest boot failed.*No space left on device"):
+                check_boot_errors(console)
 
     def test_fatal_kernel_errors_fail_and_normal_boot_warnings_do_not(self):
         for message in ("Out of memory: Killed process 42 (apk)", "Kernel panic - not syncing"):
