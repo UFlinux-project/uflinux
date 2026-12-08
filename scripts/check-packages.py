@@ -70,6 +70,11 @@ required -= local
 APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
                  "uflinux-software", "uflinux-hardinfo2", "mission-center",
                  "uflinux-rds", "uflinux-rds-vaapi", "uflinux-rds-moonlight"}
+# The browser is decided in one place, so the gate cannot be a list someone has to
+# keep in step with it: whatever an image installs as its browser is demanded of the
+# apps index, and a name added to the browser set without a recipe behind it fails
+# here rather than in the image build, nine minutes after the ISO stage starts.
+APPS_PACKAGES |= {name for arch in lock["apps"]["arches"] for name in browser_packages(arch)}
 required -= APPS_PACKAGES
 
 
@@ -193,7 +198,11 @@ def check(arch):
         boots.update({"mesa-vulkan-asahi", "mesa-vulkan-broadcom", "mesa-vulkan-freedreno",
                       "mesa-vulkan-imagination", "mesa-vulkan-intel", "mesa-vulkan-nouveau",
                       "mesa-vulkan-panfrost", "mesa-vulkan-virtio"})
-    wanted = required | boots | set(browser_packages(arch)) | set(firmware_packages())
+    # Alpine owes the image everything except what the apps repository publishes:
+    # the browser set is in that list, so it is asked of the apps index by
+    # check_apps() below and not of Alpine, which has never carried it.
+    wanted = (required | boots | set(browser_packages(arch))
+              | set(firmware_packages())) - APPS_PACKAGES
     missing = wanted - found
     if missing:
         raise RuntimeError(f"{arch}: unavailable packages: {', '.join(sorted(missing))}")
