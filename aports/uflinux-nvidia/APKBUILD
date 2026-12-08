@@ -18,7 +18,7 @@ pkgname=uflinux-nvidia
 # Newest driver series whose open kernel modules cover every supported GPU. Bump
 # this in step with the kernel repository: the exact pin below turns a lag into a
 # failed install rather than a broken system.
-_driverver=620.73.04
+_driverver=620.85.02
 pkgver=$_driverver
 pkgrel=0
 pkgdesc="NVIDIA open kernel module userspace driver"
@@ -329,7 +329,7 @@ opencl() {
 }
 
 sha512sums="
-9c960eea40ec043874852fd81002fbed8f64c467842387c99f0a40a0de7cf9d9ce891ae03d34c0f9983031e268a764ed01e8370457d2067c4d7d228e15ae2569  NVIDIA-Linux-x86_64-620.73.04.run
+0148ef73ba6a8acb5da61270df610477fa529b875e096dcca291b2a98bb2faeb6bd6eb919ef12a3fb0cbf03af7aaf1de462086c1525bb7d0884900e5c1431072  NVIDIA-Linux-x86_64-620.85.02.run
 ee4c0eadc2d6ad188ba4276006a661c6443174d286897b60dc1556040061a04f9d1dfb43382b339816ae373b435baa1d916fbeb9e8e010191256c14b4226d2df  nvidia.conf
 0447c5423621be7dfde404ec35cbc1787d75e99d8897c530fb09f3535af9fa0d4dcc4d1f672edc86da090e0406c8352e8e32a9f3efcbfffe61c16c4202890621  70-nvidia.rules
 89f11d06c3981dfd2811a3bfc72046a4926ac3aab753598ecb374336dc319107cdb4e63efbb48cd88124aab3daaf1189ef3a4eccfcd6f55e1fb08ed15a3710cc  50-nvidia-sleep.conf
