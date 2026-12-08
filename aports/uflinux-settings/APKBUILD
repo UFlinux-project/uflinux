@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=32
+pkgrel=33
 pkgdesc="UFLinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -76,7 +76,6 @@ package() {
 		"$pkgdir/usr/share/uflinux/desktop-session/dbus-1/services/org.freedesktop.Notifications.service"
 	install -Dm644 desktop/data/uflinux.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/uflinux.portal"
 	install -Dm644 desktop/data/uflinux.portal "$pkgdir/usr/share/xdg-desktop-portal/portals/gtk4.portal"
-	install -Dm644 portal/LICENSE "$pkgdir/usr/share/licenses/uflinux-desktop/portal-LICENSE"
 	install -Dm755 "$target/uflinux-settings-system" "$pkgdir/usr/libexec/uflinux-settings-system"
 	install -Dm644 data/org.uflinux.Settings.desktop "$pkgdir/usr/share/applications/org.uflinux.Settings.desktop"
 	install -Dm755 "$target/uflinux-screencapture" "$pkgdir/usr/bin/uflinux-screencapture"
@@ -116,7 +115,15 @@ desktop() {
 	amove usr/share/dbus-1/services/org.uflinux.Desktop.service usr/share/dbus-1/services/org.uflinux.Settings1.service
 	amove usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service
 	amove usr/share/xdg-desktop-portal/portals/uflinux.portal usr/share/xdg-desktop-portal/portals/gtk4.portal usr/share/uflinux
-	amove usr/share/licenses/uflinux-desktop/portal-LICENSE
+	# The portal's license travels with the package that carries the portal, and it
+	# is installed here rather than moved out of the main tree: abuild's default doc
+	# split, which runs above this one in subpackages=, takes all of
+	# /usr/share/licenses with it, so a file installed in package() would be in the
+	# documentation package by the time this function asked for it, and amove fails
+	# on a path it cannot find. The path is absolute because a split function runs
+	# from the recipe's directory, not from the unpacked source.
+	install -Dm644 "$builddir/portal/LICENSE" \
+		"$subpkgdir/usr/share/licenses/uflinux-desktop/portal-LICENSE"
 }
 screencapture() {
 	pkgdesc="UFLinux screenshot and screen recording tool"
