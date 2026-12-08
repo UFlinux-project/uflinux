@@ -15,7 +15,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from builder import browser_packages, device_packages, firmware_packages
+from builder import browser_packages, device_packages, firmware_packages, kernels
 
 # ci-matrix owns the single definition of what counts as a release.
 ci_matrix = importlib.import_module("ci-matrix")
@@ -279,6 +279,29 @@ with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
             if APPS_REQUIRED:
                 raise
             print(f"warning: {error} (the apps repository is only required for releases)")
+
+
+# The kernel is deliberately not pinned: a build takes the newest kernel release, and
+# the driver recipe pins the driver version those kernel modules were built for, so
+# the two only agree while somebody notices. When they stop agreeing the driver shard
+# dies in its dependency stage twenty minutes in, saying only that a package cannot be
+# resolved, and the reason is one API call away.
+def check_kernel_driver():
+    release = kernels()
+    entry = release["packages"].get("x86_64", {}).get("nvidia", {}).get("nvidia")
+    if entry is None:
+        return "the newest kernel release carries no nvidia target; nothing pins it"
+    shipped = re.match(r"linux-uflinux-nvidia-nvidia-open-(.+)-r\d+\.apk", entry["name"]).group(1)
+    pinned = re.search(r"^_driverver=(.+)$",
+                       (root / "aports/uflinux-nvidia/APKBUILD").read_text(), re.M).group(1)
+    if pinned != shipped:
+        raise RuntimeError(
+            f"uflinux-nvidia pins driver {pinned} and the kernel release {release['tag']} "
+            f"built its open modules for {shipped}; bump the recipe to match the kernel")
+    return f"kernel release {release['tag']} carries the driver {pinned} the recipe pins"
+
+
+print(check_kernel_driver())
 
 
 devices = json.loads((root / "config/devices.json").read_text())
