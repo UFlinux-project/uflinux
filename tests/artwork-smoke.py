@@ -2,6 +2,7 @@
 """Verify shipped artwork renders within the reference desktop's memory limits."""
 from pathlib import Path
 import os
+import platform
 import subprocess
 import sys
 import tempfile
@@ -12,8 +13,17 @@ gi.require_version('Gdk', '4.0')
 gi.require_version('GdkPixbuf', '2.0')
 from gi.repository import Gdk, GdkPixbuf, Gtk
 
+# Papirus has more entries than the PowerPC live filesystem has inodes, so the
+# packaged defaults name Adwaita there; see the same condition in
+# aports/uflinux/APKBUILD and docs/artwork.md.
+ICON_THEME = 'Adwaita' if platform.machine() == 'ppc64le' else 'Papirus-Dark'
+# Adwaita stopped carrying the legacy generic names, so only the theme that is
+# packaged for them is asked to resolve them.
+GENERIC_ICONS = ('system-file-manager', 'preferences-system') if ICON_THEME == 'Papirus-Dark' else ()
+
 # GTK versions cannot share one process. Probe GTK3 in a short-lived child.
 subprocess.run([sys.executable, '-c', """
+import sys
 import gi
 gi.require_version('Gtk', '3.0')
 from gi.repository import Gtk
@@ -21,13 +31,14 @@ Gtk.init([])
 s = Gtk.Settings.get_default()
 actual = s.get_property('gtk-theme-name')
 assert actual == 'adw-gtk3-dark', f'GTK3 theme: expected adw-gtk3-dark, got {actual!r}'
-assert s.get_property('gtk-icon-theme-name') == 'Papirus-Dark'
+assert s.get_property('gtk-icon-theme-name') == sys.argv[1], \\
+    f'GTK3 icon theme: expected {sys.argv[1]!r}, got {s.get_property("gtk-icon-theme-name")!r}'
 assert s.get_property('gtk-cursor-theme-name') == 'simp1e-cursors-adw-dark'
 assert s.get_property('gtk-application-prefer-dark-theme')
-"""], check=True)
+""", ICON_THEME], check=True)
 Gtk.init()
 settings = Gtk.Settings.get_default()
-assert settings.get_property('gtk-icon-theme-name') == 'Papirus-Dark'
+assert settings.get_property('gtk-icon-theme-name') == ICON_THEME
 assert settings.get_property('gtk-cursor-theme-name') == 'simp1e-cursors-adw-dark'
 actual = settings.get_property('gtk-theme-name')
 assert actual == 'adw-gtk3-dark', f'GTK4 theme: expected adw-gtk3-dark, got {actual!r}'
@@ -57,7 +68,7 @@ import gi
 gi.require_version('Gtk', sys.argv[1])
 from gi.repository import Gio, Gtk
 preferences = Gio.Settings.new('org.gnome.desktop.interface')
-for key, expected in (('gtk-theme', 'adw-gtk3-dark'), ('icon-theme', 'Papirus-Dark'),
+for key, expected in (('gtk-theme', 'adw-gtk3-dark'), ('icon-theme', sys.argv[2]),
                       ('cursor-theme', 'simp1e-cursors-adw-dark'), ('color-scheme', 'prefer-dark')):
     actual = preferences.get_string(key)
     assert actual == expected, f'System GSettings {key}: expected {expected!r}, got {actual!r}'
@@ -71,7 +82,7 @@ for prop, expected in (('gtk-theme-name', 'Adwaita'), ('gtk-icon-theme-name', 'h
                        ('gtk-cursor-theme-name', 'Adwaita')):
     actual = settings.get_property(prop)
     assert actual == expected, f'GTK{sys.argv[1]} {prop}: personal value ignored, got {actual!r}'
-""", version], check=True, env=environment)
+""", version, ICON_THEME], check=True, env=environment)
 for version in ('gtk-3.0', 'gtk-4.0'):
     assert (Path('/usr/share/themes/adw-gtk3-dark') / version / 'gtk.css').is_file()
 # The cursor theme is installed by the vendored simp1e-cursors package, and the
@@ -81,7 +92,7 @@ for name in ('left_ptr', 'default', 'text', 'grabbing', 'not-allowed'):
     assert (cursors / name).is_file(), 'Missing cursor: ' + name
 theme = Gtk.IconTheme.get_for_display(Gdk.Display.get_default())
 # Settings asks the theme for the generic gear name, so it has to resolve here.
-for name in ('uflinux', 'system-file-manager', 'preferences-system'):
+for name in ('uflinux',) + GENERIC_ICONS:
     assert theme.has_icon(name), 'Missing icon: ' + name
     icon = theme.lookup_icon(name, None, 32, 1, Gtk.TextDirection.NONE, Gtk.IconLookupFlags.FORCE_REGULAR)
     assert icon.get_file() and icon.get_file().query_exists(None), 'Unresolvable icon: ' + name
@@ -96,4 +107,4 @@ for path in images:
 for path in (Path('/usr/share/icons/hicolor/scalable/apps/uflinux.svg'),):
     icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(path), 32, 32, True)
     assert icon.get_width() == 32 and icon.get_height() == 32
-print('adw-gtk3 GTK3/GTK4 defaults and personal overrides, original artwork, Papirus-Dark lookup, simp1e cursor defaults and bounded wallpaper previews passed')
+print(f'adw-gtk3 GTK3/GTK4 defaults and personal overrides, original artwork, {ICON_THEME} lookup, simp1e cursor defaults and bounded wallpaper previews passed')
