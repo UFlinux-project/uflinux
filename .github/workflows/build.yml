@@ -115,6 +115,15 @@ jobs:
             sudo apt-get install --no-install-recommends -y qemu-system-riscv opensbi cpio
             qemu-system-riscv64 --version
           fi
+      # The primary key pins the dependency hash, so a shard only ever saves a cache
+      # it could have produced from those exact sources. The first restore tier is that
+      # same key and hits whenever nothing around the recipe moved. The second names
+      # only the recipe: a pinned source bump changes the hash and used to leave the
+      # shard with no cache at all, rebuilding every crate under qemu-user for want of
+      # a tree that is merely a little stale. Cargo's fingerprints and abuild's clean
+      # step rebuild whatever the new toolchain invalidates, and the clean native
+      # rebuild below still fails the job if a warm tree changes the published bytes.
+      # Nothing goes between the two keys: inside a block scalar a `#` is text.
       - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: steps.reuse.outputs.reused != 'true'
         id: cache
@@ -123,21 +132,21 @@ jobs:
           key: compile-v2-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}${{ needs.checks.outputs.cache }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
             compile-v2-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}${{ needs.checks.outputs.cache }}-
+            compile-v2-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}
       - name: Compile without release secrets
         if: steps.reuse.outputs.reused != 'true'
         run: |
           args=()
           if [ "${{ matrix.settings_pgo }}" = true ]; then args+=(--settings-pgo); fi
-          # A cold emulated build is the longest thing in a release: a dependency
-          # cache never crosses from one tag to the next, so every tag rebuilds every
-          # crate under qemu-user, and the slowest architecture was measured at 294
-          # minutes for uflinux-rds on one release and over 300 with no cache hit on
-          # the next, on runners of the same speed class. The allowance covers the
-          # slow end of that spread; the profiled builds are given a smaller one
-          # because they compile a second time over a warm tree. Remote Desktop has
-          # since moved to the apps repository, so nothing here is that large any
-          # more, and the allowance stays because it is the release's slack, not its
-          # budget.
+          # A cold emulated build is the longest thing in a release: the slowest
+          # architecture was measured at 294 minutes for uflinux-rds on one release
+          # and over 300 with no cache hit on the next, on runners of the same speed
+          # class, and a shard still starts that cold once its cache is evicted or the
+          # Alpine branch underneath it changes. The allowance covers the slow end of
+          # that spread; the profiled builds are given a smaller one because they
+          # compile a second time over a warm tree. Remote Desktop has since moved to
+          # the apps repository, so nothing here is that large any more, and the
+          # allowance stays because it is the release's slack, not its budget.
           timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '210m' || '345m' }} sudo --preserve-env=SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage packages --package '${{ matrix.package }}' "${args[@]}"
       - name: Compare a clean native rebuild
         if: matrix.arch == 'x86_64' && steps.reuse.outputs.reused != 'true'
