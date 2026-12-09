@@ -43,9 +43,10 @@ def ticks(pid):
 command('--hide')
 wait(lambda: status()['ready'] and status()['popup'] is None, 'Desktop did not prepare its hidden menus')
 maps = Path(f'/proc/{desktop}/maps').read_text()
-assert 'libpulse' not in maps, 'Desktop links the audio backend'
-# The shell lives for the whole session and draws its own plain GTK4 panels.
-# libadwaita belongs to the Settings window, which is a separate process.
+# The session Settings service, and with it the audio backend, runs inside the
+# shell, so libpulse belongs in this address space; what has to stay out is the
+# window toolkit. The shell lives for the whole session and draws its own plain
+# GTK4 panels, while libadwaita belongs to the Settings window, a separate process.
 assert 'libadwaita' not in maps, 'Desktop shell links libadwaita'
 baseline = pss(desktop)
 # The log holds GTK warnings with multi-byte characters, so the byte offset
