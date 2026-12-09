@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=47
+pkgrel=48
 pkgdesc="Minimal Alpine desktop with labwc"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="noarch"
@@ -24,7 +24,7 @@ source="uflinux-boot-menu Ubuntu.pf2 theme.txt splash.png NOTICE uflinux-image-u
 	labwc-autostart labwc-environment
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	labwc-portals.conf xdg-desktop-portal-wlr-labwc regreet.toml regreet.css greetd-installed.toml greetd-live.toml greetd.pam
-	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux3.ec384.pub uflinux-kernel.ec.pem.pub
+	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux3.ec384.pub uflinux-webbrowser.ec384.pub uflinux-kernel.ec.pem.pub
 	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules
 	https://download.gnome.org/sources/gnome-backgrounds/3.38/gnome-backgrounds-3.38.0.tar.xz
 	labwc-themes-6a2e3634.tar.gz::https://codeload.github.com/labwc/labwc-themes/tar.gz/6a2e3634eef03e7f124359ad28ed5da2d931f96d"
@@ -100,6 +100,10 @@ package() {
 			;;
 	esac
 	install -Dm644 "$srcdir/uflinux3.ec384.pub" "$pkgdir/etc/apk/keys/uflinux3.ec384.pub"
+	# The apps repository republishes the web browser, which keeps the signature
+	# of the repository it was built in; apk needs that key too, or the desktop's
+	# own software cannot be installed or upgraded.
+	install -Dm644 "$srcdir/uflinux-webbrowser.ec384.pub" "$pkgdir/etc/apk/keys/uflinux-webbrowser.ec384.pub"
 	install -Dm644 "$pkgdir/usr/share/uflinux/os-release" "$pkgdir/etc/os-release"
 	install -Dm755 "$srcdir/uflinux-session" "$pkgdir/usr/bin/uflinux-session"
 	install -Dm755 "$srcdir/uflinux-autostart" "$pkgdir/usr/libexec/uflinux-autostart"
@@ -195,10 +199,11 @@ release() {
 	pkgdesc="UFLinux identity and repository configuration"
 	depends="alpine-release"
 	replaces="alpine-release"
-	# amove fails on a missing path, so the apps key is claimed only on the
-	# architectures where package() installs it.
+	# amove fails on a missing path, so the apps keys are claimed only on the
+	# architectures where package() installs them.
 	case "$CARCH" in
-		x86_64|aarch64|ppc64le|riscv64) apps_key="etc/apk/keys/uflinux3.ec384.pub" ;;
+		x86_64|aarch64|ppc64le|riscv64)
+			apps_key="etc/apk/keys/uflinux3.ec384.pub etc/apk/keys/uflinux-webbrowser.ec384.pub" ;;
 	esac
 	case "$CARCH" in
 		x86_64|aarch64|riscv64) kernel_key="etc/apk/keys/uflinux-kernel.ec.pem.pub" ;;
@@ -417,6 +422,7 @@ f74547b20fab4d4851c4759e34a27fb24ffb075c7f8d1dd8fbbb646ef02302ce6b98023e7e530ad9
 ac30e59bef50b6d70dfb268299ad4024284bae46c01ec35040014f53612eeb15bf17d4b50f4c497f5861d72d68769caccde407c32be3cd1bfb5d019e6c9556f1  uflinux-network-init
 34effd0b86702a3a63e6747554149c2ce4c265cf85c262627c50a6a6f9daa14794b76d119967f930ea04f445da1e573062f1f11eb2bc401412fcd697328903f3  uflinux-connman.conf
 b9b60fcb6cc9dea3bf6f20addcfa7215e036a4031730b16785d2a30b1dcea2db7605da9ff2e189ec7bae9912457badd788f74522b4ed517f7bf1e1dd49dcb980  uflinux3.ec384.pub
+0049decdc053fe4a65840f506e83ccc1ae06c563dac0920407b1d9285632b42791e29377dff60394696e6a0eb4991a3210896219d2c488c0798b14592efe1787  uflinux-webbrowser.ec384.pub
 b9b60fcb6cc9dea3bf6f20addcfa7215e036a4031730b16785d2a30b1dcea2db7605da9ff2e189ec7bae9912457badd788f74522b4ed517f7bf1e1dd49dcb980  uflinux-kernel.ec.pem.pub
 0adbd82bfcb0ca50aba49712cdbf98d13a89807154e351d33d171da2c4e1d1d076575ed9108eb12c376adc8421edb4d3b4fff54aa5db3831f20e38969d08a008  uflinux-sysctl.conf
 71d9f9f0e725edbb1a4feff2c17db405ed394e74ad5ed4c9107e15e5092b6750ad16af7d37d5dbef71dd24815585eaebcb2d52d5334cdae44369c87a828cdf99  uflinux-fq-codel.conf

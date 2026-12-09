@@ -100,6 +100,8 @@ apps = lock["apps"]
 assert apps["url"].startswith("https://") and not apps["url"].endswith("/")
 assert apps["repository_key"] == apps["url"] + "/uflinux3.ec384.pub"
 assert re.fullmatch(r"[0-9a-f]{64}", apps["repository_key_sha256"])
+assert apps["browser_key"] == apps["url"] + "/uflinux-webbrowser.ec384.pub"
+assert re.fullmatch(r"[0-9a-f]{64}", apps["browser_key_sha256"])
 assert set(apps["arches"]) == set(arches)
 # Like the Nura suite, the apps index is deliberately not pinned by hash: the
 # repository is republished whenever its packages are rebuilt, so the URL is the
@@ -110,6 +112,8 @@ assert "index_sha256" not in apps, "The apps repository index must not be pinned
 # be byte-identical to the key published next to the repository index.
 assert hashlib.sha256((ROOT / "aports/uflinux/uflinux3.ec384.pub").read_bytes()).hexdigest() \
     == apps["repository_key_sha256"], "The bundled apps key differs from the published one"
+assert hashlib.sha256((ROOT / "aports/uflinux/uflinux-webbrowser.ec384.pub").read_bytes()).hexdigest() \
+    == apps["browser_key_sha256"], "The bundled web browser key differs from the published one"
 for device_id, device in devices.items():
     if device["nura"]:
         assert set(device["arches"]) <= set(nura["arches"]), f"{device_id} uses Nura on an unpinned architecture"

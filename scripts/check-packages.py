@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Check declared desktop/installer dependencies against every target repository."""
 import concurrent.futures
+import hashlib
 import importlib
 import io
 import json
@@ -270,8 +271,28 @@ def check_apps(arch):
     return f"{arch}: apps index provides {len(found)} packages"
 
 
+# Both keys the image trusts have to still be published. The apps repository
+# republishes the web browser rather than rebuilding it, so those APKs keep the
+# signature of the browser's own repository: a repository that stopped publishing
+# that key would install everything on the desktop except the browser.
+def check_keys():
+    for what, url, sha256 in (("apps", apps["repository_key"], apps["repository_key_sha256"]),
+                              ("web browser", apps["browser_key"], apps["browser_key_sha256"])):
+        published = urllib.request.urlopen(url, timeout=90).read()
+        if hashlib.sha256(published).hexdigest() != sha256:
+            raise RuntimeError(f"apps repository {what} key at {url} no longer matches the pinned one")
+    return "apps repository signing keys match the pinned ones"
+
+
 with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
+    keys = pool.submit(check_keys)
     futures = {arch: pool.submit(check_apps, arch) for arch in apps["arches"]}
+    try:
+        print(keys.result())
+    except Exception as error:
+        if APPS_REQUIRED:
+            raise
+        print(f"warning: {error} (the apps repository is only required for releases)")
     for arch, future in futures.items():
         try:
             print(future.result())

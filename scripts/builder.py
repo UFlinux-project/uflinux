@@ -482,10 +482,20 @@ TRUSTED_KEY = "etc/apk/keys/" + SIGNING_KEY + ".pub"
 BUILD_KEY = "build.ec.pub"
 # The apps repository is signed by a separate key of the same role, published
 # under this file name; apk trusts a key by filename, so it must be installed
-# under exactly this name.
+# under exactly this name. That repository republishes the web browser instead of
+# rebuilding it, so those APKs carry the signature of the repository they were
+# built in rather than the one the apps repository signs its own packages with.
+# apk verifies every package of a repository against the keyring it is given, so
+# both keys have to be trusted wherever the apps repository provides packages, or
+# the desktop meta package cannot be resolved. The apps repository publishes both
+# keys at its root and the lock pins both.
 APPS_KEY = "uflinux3.ec384.pub"
+BROWSER_KEY = "uflinux-webbrowser.ec384.pub"
 APPS_TRUSTED_KEY = "etc/apk/keys/" + APPS_KEY
 APPS_BUNDLED_KEY = PROJECT / ("aports/uflinux/" + APPS_KEY)
+APPS_TRUSTED_KEYS = ((APPS_TRUSTED_KEY, APPS_BUNDLED_KEY),
+                     ("etc/apk/keys/" + BROWSER_KEY,
+                      PROJECT / ("aports/uflinux/" + BROWSER_KEY)))
 MUSL_BOLT_ARCHES = {"x86_64", "aarch64", "riscv64"}
 CLANG_APORT_BOLT_ARCHES = {"x86_64", "aarch64"}
 CLANG_APORTS = {"connman", "gpu-screen-recorder"}
@@ -901,6 +911,11 @@ class Builder:
         path.write_text(content)
         path.chmod(mode)
         return path
+
+    def put_apps_keys(self):
+        """Trust every key a package from the apps repository can be signed by."""
+        for name, bundled in APPS_TRUSTED_KEYS:
+            self.put(name, bundled.read_text())
 
     def bind(self, source, destination):
         path = self.root / destination.lstrip("/")
@@ -1411,9 +1426,9 @@ class Builder:
         if self.args.arch in LOCK["apps"]["arches"]:
             # uflinux-desktop-meta pulls the desktop's own software, which only
             # the apps repository carries. mkimage seeds the APKROOT keyring from
-            # the chroot, so trust the apps key there for the run;
-            # uflinux-release ships the same file in the installed system.
-            self.put(APPS_TRUSTED_KEY, APPS_BUNDLED_KEY.read_text())
+            # the chroot, so trust the apps keys there for the run;
+            # uflinux-release ships the same files in the installed system.
+            self.put_apps_keys()
             command += ["--repository", LOCK["apps"]["url"], "--hostkeys"]
         arch = self.args.arch
         if arch in LIVE_TARGET:
@@ -1561,13 +1576,16 @@ class Builder:
         self.put(TRUSTED_KEY, public.read_text())
         if arch in LOCK["apps"]["arches"]:
             # uflinux-desktop-meta pulls the desktop's own software from the apps
-            # repository, so the device rootfs needs its index and signing key up
-            # front.
+            # repository, so the device rootfs needs its index and signing keys up
+            # front. The second key is the web browser's own, which the apps
+            # repository's copy of those packages keeps.
             apps = LOCK["apps"]
-            key = self.cache / "downloads" / ("apps-" + APPS_KEY)
-            download_pinned(apps["repository_key"], apps["repository_key_sha256"], "sha256", key)
-            (keys / APPS_KEY).write_bytes(key.read_bytes())
-            (keys / APPS_KEY).chmod(0o644)
+            for name, url, sha256 in ((APPS_KEY, apps["repository_key"], apps["repository_key_sha256"]),
+                                      (BROWSER_KEY, apps["browser_key"], apps["browser_key_sha256"])):
+                key = self.cache / "downloads" / ("apps-" + name)
+                download_pinned(url, sha256, "sha256", key)
+                (keys / name).write_bytes(key.read_bytes())
+                (keys / name).chmod(0o644)
             # The apps index is deliberately not pinned: the repository is
             # republished whenever its packages are rebuilt, so the URL itself is
             # the pin. apk fetch below downloads the current index itself, so
@@ -1750,7 +1768,7 @@ class Builder:
             # uflinux-desktop-meta pulls the desktop's own software, which only
             # the apps repository carries, and the build chroot lists Alpine
             # alone.
-            self.put(APPS_TRUSTED_KEY, APPS_BUNDLED_KEY.read_text())
+            self.put_apps_keys()
             repositories = self.root / "etc/apk/repositories"
             text = repositories.read_text()
             if LOCK["apps"]["url"] not in text:
