@@ -132,7 +132,6 @@ if ! pactl info | grep -q 'PipeWire'; then
 	ls -l "$XDG_RUNTIME_DIR" >&2
 	exit 1
 fi
-python3 /project/tests/artwork-smoke.py > "$results/artwork.txt"
 mkdir -p /tmp/uflinux-settings-smoke-results
 G_MESSAGES_DEBUG=Gdk WAYLAND_DEBUG=client G_DEBUG=fatal-criticals UFLINUX_SETTINGS_BENCH=1 /usr/bin/uflinux-desktop --supervise > "$results/desktop.log" 2>&1 &
 supervisor=$!; pids="$pids $supervisor"
@@ -151,6 +150,13 @@ done
 test -n "$panel"
 grep -q 'UFLinux Desktop' "$results/notifications.txt"
 settings_daemon=$panel
+# The shell is its own portal backend, so a client that touches a portal starts
+# the shell, and a desktop that activates itself inherits the session bus's
+# output and environment instead of this run's log and its bench instrumentation.
+# Nothing may reach a portal before the resident shell is here, which is why the
+# artwork probe, whose GTK4 defaults read activates the portal, runs only now: a
+# later activation finds this process and asks it for the name, as in a session.
+python3 /project/tests/artwork-smoke.py > "$results/artwork.txt"
 pactl load-module module-null-sink sink_name=uflinux_test > "$results/audio-module.txt"
 for _attempt in $(seq 1 30); do
 	if pactl set-default-sink uflinux_test 2> "$results/audio-default-error.txt" &&
