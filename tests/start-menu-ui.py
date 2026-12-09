@@ -86,9 +86,12 @@ def diagnostics(kind, error, traceback):
     except Exception: pass
     # A missing menu is usually because the resident desktop is gone: a client
     # then starts its own foreground shell and fails as a timeout instead.
-    # Say so, and show the reason, rather than a tree of AT-SPI lookups.
+    # Say so, and show the reason, rather than a tree of AT-SPI lookups. The
+    # preferences protocol restarts the shell on purpose, so follow the file the
+    # suite keeps current before blaming an id that was expected to die.
     try:
-        pid = int(os.environ['UFLINUX_DESKTOP_PID'])
+        pid = int((results / 'service.pid').read_text()
+                  if (results / 'service.pid').is_file() else os.environ['UFLINUX_DESKTOP_PID'])
     except (KeyError, ValueError):
         pid = 0
     # os.kill() would signal the whole process group for pid 0, so only probe a
@@ -105,13 +108,13 @@ def open_menu():
     assert not menu(), 'An earlier Start menu remained open'
     command('uflinux-desktop', '--start-menu', '--output', 'HEADLESS-1')
     wait(menu, 'Start menu did not appear')
-    wait(lambda: find('Search applications and files'), 'Search field is missing')
+    wait(lambda: find('Search applications'), 'Search field is missing')
     wait(lambda: not find('Loading applications…'), 'Application catalog did not load')
-    assert find('Search applications and files').queryText().getText(0, -1) == '', 'Search was retained after hiding'
+    assert find('Search applications').queryText().getText(0, -1) == '', 'Search was retained after hiding'
     assert not find('Back to favorites'), 'Application browser was retained after hiding'
     command('grim', str(results / 'start-menu-default.png'))
 def search(text):
-    field = wait(lambda: find('Search applications and files'), 'Search field is missing')
+    field = wait(lambda: find('Search applications'), 'Search field is missing')
     assert field.queryEditableText().setTextContents(text)
     time.sleep(.3)
 def close_menu():
@@ -355,9 +358,20 @@ try:
     command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '640x480@60Hz')
     open_menu(); command('grim', str(results / 'start-menu-small.png')); close_menu()
     command('wlr-randr', '--output', 'HEADLESS-1', '--custom-mode', '1280x720@60Hz')
+    # The search field queries one kind of result at a time, so it has to say
+    # which: the filters rename it, and the file filter says what it waits for.
+    # The places column has a 'Files' button too, so only the filter toggles will do.
+    open_menu()
+    click(wait(lambda: find('Files', 'toggle button'), 'File search filter missing'))
+    wait(lambda: find('Search files…'), 'File filter did not rename the search field')
+    wait(lambda: find('Type a file name to search'), 'File filter gave no empty-search status')
+    click(wait(lambda: find('Apps', 'toggle button'), 'Application search filter missing'))
+    wait(lambda: find('Search applications'), 'Application filter did not restore the search field')
+    close_menu()
     (results / 'start-menu.json').write_text(json.dumps({'gio_launch': True, 'unicode_search': True, 'visibility': True,
         'catalog_refresh': True, 'inline_errors': True, 'confirmation_cancel': True, 'super_keys': True,
-        'outside_click': True, 'panel_toggle': True, 'small_display': True, 'fractional_scaling': True, 'output_removal': True, 'application_browser': True}, indent=2) + '\n')
+        'outside_click': True, 'panel_toggle': True, 'small_display': True, 'fractional_scaling': True, 'output_removal': True, 'application_browser': True,
+        'search_result_filter': True}, indent=2) + '\n')
 except BaseException:
     diagnostics(*sys.exc_info())
     sys.excepthook = sys.__excepthook__
