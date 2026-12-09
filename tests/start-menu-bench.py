@@ -9,7 +9,12 @@ import time
 
 results = Path('/tmp/uflinux-settings-smoke-results')
 results.mkdir(parents=True, exist_ok=True)
-desktop = int(os.environ['UFLINUX_DESKTOP_PID'])
+# The preferences test crashes the shell on purpose to prove the supervisor
+# restarts it, and the replacement owns the bus name under a new process id. The
+# id the session exported is therefore the one that is certainly gone, so follow
+# the file the suite keeps current and fall back to the exported one.
+desktop = int((results / 'service.pid').read_text()
+              if (results / 'service.pid').is_file() else os.environ['UFLINUX_DESKTOP_PID'])
 log_path = Path(os.environ['UFLINUX_DESKTOP_LOG'])
 def command(*args):
     return subprocess.run(['uflinux-desktop', *args], stdout=subprocess.PIPE,
@@ -17,8 +22,15 @@ def command(*args):
 def status():
     return json.loads(command('--status'))
 def wait(predicate, message):
-    for _ in range(100):
-        os.kill(desktop, 0)
+    # The shell whose menus this measures has just been restarted by the
+    # supervisor, and under emulation rebuilding a window tree takes seconds, so
+    # the budget is wall-clock rather than a fixed number of polls.
+    deadline = time.monotonic() + 60
+    while time.monotonic() < deadline:
+        try:
+            os.kill(desktop, 0)
+        except ProcessLookupError:
+            raise AssertionError(f'Desktop {desktop} exited; ' + log_path.read_text(errors='replace')[-4000:]) from None
         if predicate(): return
         time.sleep(.05)
     raise AssertionError(message)
