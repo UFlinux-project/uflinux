@@ -240,6 +240,19 @@ impl App {
         });
     }
 
+    /// The drive the grid should start on: the first one a person can actually
+    /// choose. A machine booted from USB lists the media itself, first in the
+    /// list and never as a destination, and a page that opens with its cell
+    /// highlighted makes the obvious key press do nothing but complain.
+    fn first_selectable_drive(&self) -> usize {
+        self.wizard
+            .discovery
+            .disks
+            .iter()
+            .position(|disk| disk.unavailable.is_none())
+            .unwrap_or(0)
+    }
+
     fn page_changed(&mut self) {
         self.focus = 0;
         self.editing = false;
@@ -560,6 +573,7 @@ impl App {
                             .get(self.drive_cursor)
                             .map(|disk| disk.device.path.clone());
                         self.wizard.update_disks(d);
+                        let fallback = self.first_selectable_drive();
                         self.drive_cursor = focused
                             .and_then(|path| {
                                 self.wizard
@@ -568,7 +582,7 @@ impl App {
                                     .iter()
                                     .position(|disk| disk.device.path == path)
                             })
-                            .unwrap_or(0);
+                            .unwrap_or(fallback);
                         if previous != self.wizard.step {
                             self.page_changed();
                         }
@@ -1230,6 +1244,27 @@ mod tests {
         app.update(Update::Disks(Ok(discovery)));
         assert!(app.wizard.selected_disk().is_none());
         assert_eq!(app.drive_cursor, 0);
+    }
+
+    #[test]
+    fn a_drive_page_opens_on_a_drive_that_can_be_chosen() {
+        let mut app = app();
+        app.wizard.step = 4;
+        // How a machine reached from USB looks: the media itself is listed, first,
+        // and it can never be the destination.
+        let mut discovery = app.wizard.discovery.clone();
+        discovery.arch = "x86_64".into();
+        discovery.mode = "uefi".into();
+        discovery.disks = vec![
+            drive("/dev/sda", "media", true),
+            drive("/dev/vda", "disk", false),
+        ];
+        app.update(Update::Disks(Ok(discovery)));
+        assert_eq!(app.drive_cursor, 1);
+        assert!(!key(&mut app, KeyCode::Enter));
+        assert_eq!(app.wizard.selected_disk().unwrap().device.path, "/dev/vda");
+        app.next();
+        assert_eq!((app.wizard.step, app.error.as_str()), (5, ""));
     }
 
     #[test]
