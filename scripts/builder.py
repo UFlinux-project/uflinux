@@ -755,13 +755,31 @@ def git_source_archive(spec, prefix, cache):
     return destination
 
 
+def retry_wait(exc, attempt):
+    """How long to wait before fetching again.
+
+    A server that answers a burst of parallel builders with a rate limit names the
+    window it wants, and answering it two seconds later is what cost a release
+    cycle: every leg of the matrix fetches its sources at the same moment from the
+    same address, so the limit is hit together and clears together. Wait what the
+    server asks for, capped at two minutes, and never less than the pause an
+    ordinary failure would get.
+    """
+    delay = 2 ** (attempt + 1)
+    headers = getattr(exc, "headers", None)
+    asked = headers.get("Retry-After") if headers else None
+    if asked and asked.isdigit():
+        delay = max(delay, min(int(asked), 120))
+    return delay
+
+
 def download_pinned(url, expected, algorithm, path):
     """Fetch one file into *path*, accepting an already cached copy only if it verifies."""
     path = Path(path)
     path.parent.mkdir(parents=True, exist_ok=True)
     if not path.exists():
         temporary = path.with_suffix(".partial")
-        for attempt in range(3):
+        for attempt in range(4):
             try:
                 with urllib.request.urlopen(url, timeout=120) as response, temporary.open("wb") as stream:
                     shutil.copyfileobj(response, stream)
@@ -769,11 +787,11 @@ def download_pinned(url, expected, algorithm, path):
                     raise RuntimeError("Checksum mismatch: " + url)
                 temporary.replace(path)
                 break
-            except OSError:
+            except OSError as exc:
                 temporary.unlink(missing_ok=True)
-                if attempt == 2:
+                if attempt == 3:
                     raise
-                time.sleep(2)
+                time.sleep(retry_wait(exc, attempt))
     if sha(path, algorithm) != expected:
         raise RuntimeError("Corrupt cached source: " + str(path))
     return path
