@@ -42,7 +42,11 @@ Configure networking in Settings or with `connmanctl` before an online install.
 
 Choose a language, keyboard, source, time zone, drive, and account, then review
 the proposed changes. Nothing is written to the selected drive until you
-acknowledge the changes and select **Install**.
+acknowledge the changes and select **Install**. A review is of the drive itself
+— its node, size and hardware identifiers — so a partition that gets formatted
+or mounted while the review is on screen does not invalidate it, and installing
+stops only if the drive is replaced or resized. Which partitions and filesystems
+to write to is verified again at the moment of writing.
 
 **Erase disk** clears existing filesystem signatures and repartitions the
 selected drive. It creates an XFS root by default, with F2FS available, and a
@@ -108,11 +112,13 @@ installations in this version require UEFI; board-specific U-Boot and Raspberry 
 installation are outside this ISO installer. An ESP must be FAT32 and have the EFI system partition type. The installer
 registers UFLinux in UEFI firmware as well as installing its fallback boot path.
 
-Alpine's `setup-disk` receives a clean overlay, writes UUID-based mounts and XFS
-initramfs configuration, and installs the appropriate bootloader. UEFI uses
-GRUB with its kernel and initramfs directly on the ESP, so package updates
-update the files that firmware will actually boot. The installed
-system gets a new regular user, password-authenticated `doas`, locked root, and a
+Alpine's `setup-disk` receives a clean overlay and writes UUID-based mounts and
+XFS initramfs configuration; it is asked for no boot loader, because the
+installer writes one itself on every firmware. UEFI uses GRUB with its kernel and
+initramfs directly on the ESP, so package updates update the files that firmware
+will actually boot. On PowerPC GRUB's core image goes to the PReP partition,
+which is where Open Firmware looks for it. The installed system gets a new
+regular user, password-authenticated `doas`, locked root, and a
 a ReGreet login using the adw-gtk3 dark theme. ReGreet starts the UFLinux desktop directly without a session selector. Live credentials, live autologin, and live-only services are
 excluded. If installation fails, do not boot the partial target; inspect the
 reported failure and clean/reprepare the target before retrying.
