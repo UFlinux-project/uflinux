@@ -1268,6 +1268,74 @@ mod tests {
     }
 
     #[test]
+    fn the_keys_the_boot_test_presses_reach_the_screens_it_asks_for() {
+        // The boot test drives a wizard it cannot see, so its waits ask for the page
+        // a key opens rather than for a count of keys. That holds only while every
+        // page says the word the test listens for, so the keystrokes and the words
+        // are kept together here, in the order scripts/vm-test.py sends them.
+        let mut app = app();
+        let mut discovery = app.wizard.discovery.clone();
+        discovery.arch = "x86_64".into();
+        discovery.mode = "uefi".into();
+        discovery.disks = vec![
+            drive("/dev/sda", "media", true),
+            drive("/dev/vda", "disk", false),
+        ];
+        app.update(Update::Disks(Ok(discovery)));
+        let mut terminal = Terminal::new(TestBackend::new(80, 24)).unwrap();
+        let mut shows = |app: &mut App, words: &str| {
+            terminal.draw(|frame| app.draw(frame)).unwrap();
+            let screen: String = terminal
+                .backend()
+                .buffer()
+                .content
+                .iter()
+                .map(|cell| cell.symbol())
+                .collect();
+            assert!(screen.contains(words), "no {words:?} in:\n{screen}");
+        };
+        let advance =
+            |app: &mut App| app.key(KeyEvent::new(KeyCode::Char('n'), KeyModifiers::CONTROL));
+
+        shows(&mut app, "Open Live Shell");
+        advance(&mut app);
+        shows(&mut app, "Keyboard layout");
+        advance(&mut app);
+        shows(&mut app, "Signed installation media");
+        advance(&mut app);
+        shows(&mut app, "Find a city or time zone");
+        advance(&mut app);
+        shows(&mut app, "/dev/vda");
+        key(&mut app, KeyCode::Enter);
+        shows(&mut app, "[x]");
+        advance(&mut app);
+        shows(&mut app, "Your name");
+        for value in [
+            "Alice",
+            "alice",
+            "uflinux-text",
+            "uflinux-test-password",
+            "uflinux-test-password",
+        ] {
+            key(&mut app, KeyCode::Enter);
+            for character in value.chars() {
+                key(&mut app, KeyCode::Char(character));
+            }
+            key(&mut app, KeyCode::Tab);
+        }
+        advance(&mut app);
+        shows(&mut app, "I understand the listed disk changes");
+        key(&mut app, KeyCode::Tab);
+        key(&mut app, KeyCode::Char(' '));
+        advance(&mut app);
+        assert_eq!(
+            (app.wizard.step, app.running, app.error.as_str()),
+            (7, true, "")
+        );
+        assert_eq!(app.phase, "Preparing storage");
+    }
+
+    #[test]
     fn arrow_navigation_changes_only_the_focused_control() {
         let mut app = app();
         app.wizard.step = 2;
