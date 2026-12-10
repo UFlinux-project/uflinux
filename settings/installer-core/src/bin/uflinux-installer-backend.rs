@@ -144,7 +144,26 @@ fn sequence(device: &Device) -> Option<u64> {
 }
 
 fn fingerprint(device: &Device) -> Result<String> {
-    Ok(blake3::hash(&serde_json::to_vec(device)?).to_hex().to_string())
+    // A review is a review of a drive, so it is keyed on which drive this is:
+    // its node, the kernel's instance number for it, its size and the identifiers
+    // the hardware reports. What the drive happens to hold is left out, because
+    // an installation is precisely what changes that. A partition formatted
+    // moments before the first write, or a mount the live session finished while
+    // the review was being read, would otherwise report an untouched drive as a
+    // replaced one. The state of the partitions is verified again at the point
+    // where the installer is about to write to them.
+    let identity = json!({
+        "path": device.path,
+        "majorMinor": device.major_minor,
+        "diskseq": device.diskseq,
+        "size": device.size,
+        "model": device.model,
+        "serial": device.serial,
+        "wwn": device.wwn,
+    });
+    Ok(blake3::hash(&serde_json::to_vec(&identity)?)
+        .to_hex()
+        .to_string())
 }
 
 fn path_matches(device: &Device) -> bool {
@@ -586,9 +605,24 @@ mod tests {
         let mut disk = Device {
             diskseq: Some(12),
             path: "/dev/vda".into(),
+            major_minor: "254:0".into(),
             ..Default::default()
         };
         let original = fingerprint(&disk).unwrap();
+        // What the drive holds is the first thing an installation changes, so a
+        // filesystem appearing on a partition, or the live session finishing a
+        // mount of one, leaves the reviewed drive the drive it was shown.
+        let formatted = Device {
+            fstype: Some("gpt".into()),
+            children: vec![Device {
+                path: "/dev/vda1".into(),
+                fstype: Some("vfat".into()),
+                mountpoints: Some(vec![Some("/mnt".into())]),
+                ..Default::default()
+            }],
+            ..disk.clone()
+        };
+        assert_eq!(original, fingerprint(&formatted).unwrap());
         disk.diskseq = Some(13);
         assert_ne!(original, fingerprint(&disk).unwrap());
         assert!(
