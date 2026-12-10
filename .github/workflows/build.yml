@@ -101,8 +101,18 @@ jobs:
           persist-credentials: false
       - name: Prepare architecture emulation
         run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y qemu-user-binfmt binfmt-support
+          # A mirror that answers with nothing lets apt-get update succeed with no
+          # Ubuntu lists at all, which then reads as a package that does not exist.
+          # One leg of a release lost a cycle that way, so ask the mirror again
+          # before believing it.
+          for attempt in 1 2 3; do
+            sudo apt-get update
+            if sudo apt-get install --no-install-recommends -y qemu-user-binfmt binfmt-support; then
+              break
+            fi
+            if [ "$attempt" = 3 ]; then exit 1; fi
+            sleep 20
+          done
           python3 scripts/preflight.py --arch '${{ matrix.arch }}'
       - name: Reuse published packages
         id: reuse
