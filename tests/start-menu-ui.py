@@ -361,9 +361,10 @@ try:
     # The search field queries one kind of result at a time, so it has to say
     # which: the filters rename it, and the file filter says what it waits for.
     # The places column has a 'Files' button too, so only the filter toggles will do.
+    # Neither name carries the placeholder's ellipsis, which an AT would read aloud.
     open_menu()
     click(wait(lambda: find('Files', 'toggle button'), 'File search filter missing'))
-    wait(lambda: find('Search files…'), 'File filter did not rename the search field')
+    wait(lambda: find('Search files'), 'File filter did not rename the search field')
     wait(lambda: find('Type a file name to search'), 'File filter gave no empty-search status')
     click(wait(lambda: find('Apps', 'toggle button'), 'Application search filter missing'))
     wait(lambda: find('Search applications'), 'Application filter did not restore the search field')
