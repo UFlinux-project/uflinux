@@ -96,6 +96,7 @@ def walk_devices(devices):
 
 
 BIOS_BOOT_GUID = "21686148-6449-6e6f-744e-656564454649"
+PREP_GUID = "9e1a2d38-c612-4316-aa26-8b49521e5a8b"
 
 
 def validate_bios_disk(table):
@@ -160,6 +161,7 @@ def preflight(args):
         raise InstallError("BIOS mode is only available for x86_64")
     esp = None
     efi_target = None
+    prep = ""
     if mode == "uefi":
         if arch == "ppc64le":
             raise InstallError(f"UEFI is not supported for {arch}")
@@ -189,8 +191,9 @@ def preflight(args):
         ancestors = output("lsblk", "--inverse", "--noheadings", "--paths", "--list", "--output", "NAME", boot["source"]).splitlines()
         if str(disk) not in [line.strip() for line in ancestors]:
             raise InstallError("The boot filesystem is not on --boot-disk")
-        types = {str(entry.get("parttype", "")).lower() for entry in entries}
-        if arch == "ppc64le" and not types.intersection({"0x41", "41", "9e1a2d38-c612-4316-aa26-8b49521e5a8b"}):
+        prep = next((str(entry["path"]) for entry in entries
+                     if str(entry.get("parttype", "")).lower() in {"0x41", "41", PREP_GUID}), "")
+        if arch == "ppc64le" and not prep:
             raise InstallError("PowerPC requires an existing PReP boot partition")
         if mode == "bios":
             try:
@@ -200,8 +203,9 @@ def preflight(args):
             validate_bios_disk(table)
             if output("blkid", "--probe", "-s", "VERSION", "-o", "value", boot["source"]) != "FAT32":
                 raise InstallError("BIOS /boot must be FAT32")
-    return {"target": str(target), "root": root, "boot": boot, "esp": esp,
-            "arch": arch, "mode": mode, "loader": loader, "boot_disk": args.boot_disk, "efi_target": efi_target}
+    return {"target": str(target), "root": root, "boot": boot, "esp": esp, "prep": prep,
+            "arch": arch, "mode": mode, "loader": loader, "boot_disk": args.boot_disk,
+            "efi_target": efi_target}
 
 
 def write(root, name, value, mode=0o644):
@@ -424,7 +428,13 @@ def install_grub(target, plan, records):
         run("grub-install", "--target=i386-pc", "--boot-directory=" + str(boot), plan["boot_disk"])
         return
     if mode != "uefi":
-        return  # Alpine setup-disk installs GRUB to the PowerPC PReP partition.
+        # Open Firmware looks for GRUB's core image in the PReP partition, and
+        # setup-disk finds that partition with a case-sensitive match against a
+        # GUID the partitioning tools report in the other case, so its own
+        # grub-install gets no device at all and leaves the machine with nothing
+        # to boot. Write the image where the firmware actually looks.
+        run("grub-install", "--target=powerpc-ieee1275", "--boot-directory=" + str(boot), plan["prep"])
+        return
     platform = {"x86_64": "x86_64-efi", "aarch64": "arm64-efi", "riscv64": "riscv64-efi"}[arch]
     run("grub-install", "--target=" + platform, "--no-nvram", "--bootloader-id=UFLinux",
         "--efi-directory=" + str(boot), "--boot-directory=" + str(boot))
@@ -479,9 +489,12 @@ def install(args, plan, password):
         archive = temporary / "install.apkovl.tar.gz"
         with tarfile.open(archive, "w:gz", dereference=False) as tar:
             tar.add(overlay / "etc", arcname="etc")
-        command = ["setup-disk", "-m", "sys", "-k", flavor, "-B", "none" if plan["mode"] in {"uefi", "bios"} else "grub", "-o", str(archive)]
-        if plan["boot_disk"]:
-            command.extend(["-b", plan["boot_disk"]])
+        # The boot loader is UFLinux's own business in every mode: the entries,
+        # the theme and the platform image are all written above, so setup-disk
+        # is asked for none of it and no disk is handed to it for that purpose.
+        # Asking it for GRUB was already wrong for UEFI and BIOS, and for
+        # PowerPC it left a machine that boots back into Open Firmware.
+        command = ["setup-disk", "-m", "sys", "-k", flavor, "-B", "none", "-o", str(archive)]
         command.append(str(target))
         env = dict(os.environ, ROOTFS=getattr(args, "filesystem", "xfs"), BOOTFS="vfat" if plan["mode"] in {"uefi", "bios"} else "ext4")
         if plan["mode"] == "uefi":
