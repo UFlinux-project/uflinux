@@ -281,32 +281,61 @@ def live_installer_console_smoke(args, state, log):
         child.expect(pexpect.EOF)
 
 
+NEXT = "\x1b[[B"  # F2, the wizard's documented Next control
+
+
+def press_until(child, key, marker, waits):
+    """Press one control until the screen shows what it is meant to produce.
+
+    The wizard is a program that repaints whole pages on a serial line, and the
+    last run lost one of the five arrow keys it counted on: four reached the
+    wizard, so the control that was pressed last was Back, and the wizard sat on
+    the page it had returned to until the job timed out. A person who presses a
+    key and sees nothing happens presses it again, which is what this does. It
+    also asks for the page instead of for a number of arrow keys, so a page that
+    grows a control does not move where the counted keys land.
+    """
+    for wait in waits:
+        child.send(key)
+        if child.expect([re.escape(marker), pexpect.TIMEOUT], timeout=wait) == 0:
+            return
+    raise RuntimeError(f"The text installer showed no {marker!r} after {key!r}")
+
+
+def wizard_next(child, marker):
+    """Move the wizard on, and name the page that proves it happened."""
+    press_until(child, NEXT, marker, (60, 900, 900))
+
+
 def text_install_reboot_smoke(args, state, log):
     state = state / "text-installer"
     state.mkdir()
     with (state / "target.raw").open("wb") as disk:
         disk.truncate(12 * 1024**3)
-    down = "\x1b[B"
     with start(args, state, log, usb=True) as child:
         child.expect_exact("UFLinux (Standard)")
         child.send("t")
+        # The welcome screen's own field is what proves the wizard started rather
+        # than a login prompt; every later wait is for the page it opens.
         child.expect_exact("Language")
-        child.send(down * 2 + "\r")
-        child.expect_exact("Keyboard layout")
-        child.send(down * 2 + "\r")
-        child.expect_exact("Signed installation media")
-        child.send(down * 2 + "\r")
-        child.expect_exact("Find a city or time zone")
-        child.send(down * 3 + "\r")
-        child.expect_exact("/dev/vda")
-        child.send("\r" + down * 5 + "\r")
-        child.expect_exact("Your name")
+        wizard_next(child, "Keyboard layout")
+        wizard_next(child, "Signed installation media")
+        wizard_next(child, "Find a city or time zone")
+        wizard_next(child, "/dev/vda")
+        # The page holds its cursor on the first disk that can be installed to, so
+        # Enter here is the disk and not the media the machine was started from.
+        press_until(child, "\r", "[x]", (20, 20, 20))
+        wizard_next(child, "Your name")
+        # Enter opens a field and Tab commits it and moves on. Both are one byte,
+        # and a field left open would swallow the keystrokes of the next page.
         for value in ("Alice", "alice", "uflinux-text", "uflinux-test-password",
                       "uflinux-test-password"):
-            child.send("\r" + value + "\r" + down)
-        child.send(down + "\r")
-        child.expect_exact("I understand the listed disk changes")
-        child.send(down + " " + down * 2 + "\r")
+            child.send("\r" + value + "\t")
+        wizard_next(child, "I understand the listed disk changes")
+        child.send("\t ")
+        # The progress page is what proves the install started; the completion line
+        # comes minutes later, and only one page ever says it.
+        wizard_next(child, "Preparing storage")
         child.expect_exact("Installation complete")
         child.expect_exact("Restart now")
         child.send("\r")
