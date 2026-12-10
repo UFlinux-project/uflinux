@@ -350,14 +350,18 @@ impl Menu {
             let weak = Rc::downgrade(&menu);
             menu.files_filter.connect_toggled(move |filter| {
                 if let Some(menu) = weak.upgrade() {
-                    let placeholder = if filter.is_active() {
-                        tr("Search files…")
+                    // The placeholder carries the ellipsis, which says a query is
+                    // still expected; the accessible name does not, because an
+                    // assistive technology reads it aloud, and it has to stay the
+                    // name the field is created with.
+                    let (placeholder, name) = if filter.is_active() {
+                        (tr("Search files…"), tr("Search files"))
                     } else {
-                        tr("Search applications…")
+                        (tr("Search applications…"), tr("Search applications"))
                     };
                     menu.search.set_placeholder_text(Some(&placeholder));
                     menu.search
-                        .update_property(&[gtk::accessible::Property::Label(&placeholder)]);
+                        .update_property(&[gtk::accessible::Property::Label(&name)]);
                     menu.search.emit_by_name::<()>("changed", &[]);
                 }
             });
