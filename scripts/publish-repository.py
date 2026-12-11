@@ -12,7 +12,7 @@ import tempfile
 from builder import (ARCHES, Builder, ISO_EXCLUDED_PACKAGES, LOCK, PROJECT, SIGNING_KEY, sha,
                      unsigned_digest, PACKAGE_NAMES, allowed_packages)
 from sbom import apk_metadata
-from kernel_packages import KEY, KEY_FILE, kernels, stage_kernels
+from kernel_packages import KEY, KEY_FILE, kernels
 
 ALLOWED = set().union(*PACKAGE_NAMES.values())
 # ALLOWED is the union over every architecture; a single architecture only has to
@@ -57,24 +57,22 @@ def required_in_iso(pkgname):
 
 # GitHub Pages asks for a gigabyte per published site, and this is the point
 # where the repository has to spend that knowingly rather than by accident. The
-# 0.3.0 site measures 1116 MiB, of which 594 MiB is the kernel packages staged
-# from the kernel release: they are published and signed separately, and they are
-# here so an installed system can upgrade its kernel with apk. The next release
-# also retains the set it replaces, so kernels have to move to a site of their own
-# before this budget is spent a second time.
-PAGES_BUDGET = 1200 * 1024**2
+# deployment step gives up after the timeout its workflow sets, measured at about
+# 1.6 MiB/s of syncing on a 600 MiB site. Kernel packages are not part of this
+# budget: they are about as large as everything here and they belong to the kernel
+# repository, which serves them from its own site (see config/kernels.json). What
+# is here is this project's own packages, twice over once a release is retained
+# beside its successor, so the next release needs a retention decision before it
+# spends this budget.
+PAGES_BUDGET = 900 * 1024**2
 
 
 def pages_report(pages, sizes):
-    """The site's bytes, grouped the way the budget can actually be spent."""
+    """The site's bytes, grouped by the architecture that carries them."""
     groups = {}
     for path, size in sizes.items():
         parts = path.relative_to(pages).parts
-        if len(parts) >= 5:
-            kind = "kernel" if parts[-1].startswith("linux-uflinux-") else "package"
-            group = "/".join(parts[:4]) + "/" + kind
-        else:
-            group = "site"
+        group = "/".join(parts[:5]) if len(parts) >= 5 else "site"
         groups[group] = groups.get(group, 0) + size
     lines = [f"  {size / 2 ** 20:6.0f} MiB  {group}"
              for group, size in sorted(groups.items(), key=lambda item: -item[1])]
@@ -197,8 +195,11 @@ def main():
                         shutil.copy2(source, staging / name)
                         builder.chroot("apk", "verify", f"/repo/{arch}/{name}")
                 builder.index(staging)
-                stage_kernels(builder, arch, staging)
                 shutil.copytree(staging, branch / arch)
+            # The kernel packages live on the kernel repository's site now, but this
+            # site still names the release they came from and publishes its key, so a
+            # client that trusts this repository can check that the kernel line a
+            # shipped system reads describes the same release this one was built with.
             shutil.copy2(KEY_FILE, branch / KEY)
             (branch / "kernels.json").write_text(json.dumps(kernels(), indent=2) + "\n")
             shutil.copy2(public, branch / (SIGNING_KEY + ".pub"))

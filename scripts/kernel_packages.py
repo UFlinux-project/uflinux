@@ -10,6 +10,14 @@ The kernel is not pinned: the newest published release of the kernel repository
 is used, and each asset is checked against the SHA-256 digest GitHub publishes
 with it. Set UFLINUX_KERNEL_TAG to use one release explicitly, which is how a
 job keeps every one of its steps on the same kernel.
+
+An installed system gets its kernel from a repository rather than from a release,
+and the kernel repository publishes one for itself: config/kernels.json names it,
+kernel_repository() turns it into the line a client reads, and the release stage
+checks that it really serves the packages the release holds. Builds instead stage
+what they need (stage_kernels), because a build pins a release while the site
+always serves the newest one, and a kernel that arrived mid-build would be a
+different kernel from the one the rest of that build was verified against.
 """
 import hashlib
 import json
@@ -26,6 +34,11 @@ import zlib
 PROJECT = Path(__file__).resolve().parents[1]
 CONFIG = json.loads((PROJECT / "config/kernels.json").read_text())
 REPOSITORY = CONFIG["repository"]
+SITE = CONFIG["site"]
+# The site's own root, one level above the Alpine series it indexes: that is where it
+# publishes the release it serves and the key that signs it, which is what a client
+# that trusts this repository has to be able to check.
+SITE_ROOT = SITE.rsplit("/", 1)[0]
 KEY = CONFIG["key"]["name"]
 KEY_FILE = PROJECT / "aports/uflinux" / KEY
 API = "https://api.github.com/repos/" + REPOSITORY + "/releases"
@@ -137,7 +150,27 @@ def live_flavor(arch):
 
 
 def kernel_index(source, arch):
+    """The index of a staged kernel directory, as a build passes it to apk.
+
+    A path ending in .adb names the index file itself, which is what apk needs to
+    know: a bare directory would be read in the older layout, whose index file has
+    another name and another format.
+    """
     return f"{source}/{arch}/Packages.adb"
+
+
+def kernel_repository(arch):
+    """The line an installed system reads to upgrade its kernel, or None.
+
+    The kernel repository's own site, so the packages an upgrade installs are the
+    ones the kernel release holds rather than copies this release re-published, and
+    so the distro repository stays the size of the software it builds itself. The
+    keyword is what asks for the newer index format the site serves; without it apk
+    would look for the older one and find nothing.
+    """
+    if arch not in CONFIG["targets"]:
+        return None
+    return "v3 " + SITE
 
 
 def _read(stream, count):

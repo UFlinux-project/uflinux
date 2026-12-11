@@ -6,9 +6,10 @@ from pathlib import Path
 import re
 import shutil
 import subprocess
+import urllib.error
 import urllib.request
 
-from kernel_packages import KEY, KEY_FILE, kernel_index, resolve
+from kernel_packages import KEY, KEY_FILE, SITE, SITE_ROOT, kernel_index, resolve
 
 from builder import ARCHES, Builder, PROJECT, SIGNING_KEY, TRUSTED_KEY, repository_url, sha, temporary_tree
 
@@ -88,35 +89,51 @@ def main():
         kernel_metadata = ((staging / 'kernels.json').read_bytes() if args.staging
                            else bounded_download(repository + '/kernels.json'))
         published = json.loads(kernel_metadata)
-        # The generation names the release it was staged from, so re-read that
-        # tag rather than the newest one: a kernel release published after this
-        # release must not fail the comparison, while the assets the manifest
-        # advertises are still checked against what the server really serves.
+        # The generation names the release this one was built against, so re-read that
+        # tag rather than the newest one: a kernel release published after this release
+        # must not fail the comparison, while the assets the manifest advertises are
+        # still checked against what the release server really reports about them.
         tag = published.get("tag")
         if not isinstance(tag, str) or published != resolve(tag):
             raise ValueError('Kernel repository generation differs from the kernel release it names')
-        kernel_public = ((staging / KEY).read_bytes() if args.staging
-                         else bounded_download(repository + '/' + KEY, 16384))
+        # An installed system upgrades its kernel from the kernel repository's own site,
+        # so that site rather than a copy staged beside this release is what a client has
+        # to be able to read, and the way to check a repository line is to follow it. Its
+        # key is compared with the one this release bundles. The site always serves the
+        # newest kernel release, which a build that pinned an earlier one need not agree
+        # with: an installed machine takes whichever kernel is newest wherever it looks,
+        # so the site's own release is what is verified here, and both tags go in the
+        # report, where a site that stopped following the kernel repository is visible
+        # without costing a release whose own kernel was verified from the release itself.
+        def site_file(name, limit=16384):
+            try:
+                return bounded_download(SITE_ROOT + '/' + name, limit)
+            except urllib.error.HTTPError as error:
+                raise RuntimeError(f'The kernel repository site does not serve {name}: HTTP {error.code}') from error
+        kernel_public = site_file(KEY)
         if kernel_public != KEY_FILE.read_bytes():
             raise ValueError('Kernel repository key differs from the bundled release key')
+        site_tag = site_file('release.txt', 4096).decode().strip()
+        site = resolve(site_tag)
         builder.put('etc/apk/keys/' + KEY, kernel_public.decode())
-        for arch, targets in published['packages'].items():
-            if args.staging and arch != args.arch:
-                shutil.copytree(staging / arch, root / 'published' / arch)
-            index = kernel_index(source, arch)
+        for arch, targets in site['packages'].items():
+            index = kernel_index(SITE, arch)
             for target, item in targets.items():
                 package = 'linux-uflinux-' + target
                 version = item['name'].removeprefix(package + '-').removesuffix('.apk')
-                # apk can fetch packages for another architecture without executing its scripts.
-                assets = [(item, f'{package}={version}'),
-                          (item['modules'], f'{package}-modules={version}')]
+                # apk can fetch packages for another architecture without executing its
+                # scripts. apk fetch is given a package name rather than a versioned
+                # specification, so the version is asserted by the filename the fetch has
+                # to have left behind: an index serving another release would produce
+                # another name, and the verification below would have no file to read.
+                assets = [(item, package), (item['modules'], package + '-modules')]
                 if 'nvidia' in item:
-                    # A driver is versioned by the driver rather than by the kernel,
-                    # so both halves of its specification come from its own name.
+                    # A driver is versioned by what it drives, not by the kernel, so its
+                    # name is the one part of it that cannot be built from the kernel's.
                     driver = item['nvidia']['name'].removesuffix('.apk').rsplit('-', 2)
-                    assets.append((item['nvidia'], f'{driver[0]}={driver[1]}-{driver[2]}'))
-                for asset, spec in assets:
-                    apk('--arch', arch, '--repository', index, 'fetch', '--output', '/tmp', spec)
+                    assets.append((item['nvidia'], driver[0]))
+                for asset, name in assets:
+                    apk('--arch', arch, '--repository', index, 'fetch', '--output', '/tmp', name)
                     apk('verify', '/tmp/' + asset['name'])
                     (root / 'tmp' / asset['name']).unlink()
                 if arch == args.arch:
@@ -160,6 +177,7 @@ def main():
         report.parent.mkdir(parents=True, exist_ok=True)
         report.write_text(json.dumps({'arch': args.arch, 'version': args.version,
             'source': 'staging' if args.staging else repository, 'public_key_sha256': sha(expected_key),
+            'kernel_site': SITE, 'kernel_release': tag, 'kernel_site_release': site_tag,
             'fresh_install': True, 'untrusted_index_rejected': True, 'damaged_package_rejected': True,
             'system_and_user_configuration_preserved': True, 'reinstall': True,
             'upgrade_from': initial if initial != versions[0] else None,

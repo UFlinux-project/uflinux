@@ -470,7 +470,14 @@ def install(args, plan, password):
                           if (path := Path(directory) / "kernels" / args.arch / "Packages.adb").is_file()]
         if flavor != "lts" and not kernel_indexes:
             raise InstallError("Installation media is missing its kernel repository")
-        online = [line for line in full_repositories.splitlines()[1:] if not line.endswith("/Packages.adb")]
+        # The installation takes its kernel from the media above, so the line that names
+        # where kernel upgrades come from is left out of the online set: a site serving a
+        # newer kernel than the ISO's would otherwise decide which kernel lands on the
+        # machine, and the ISO was verified with the one it carries. The installed system
+        # reads that line from its own repositories file, written below.
+        kernel_repository = Path("/usr/share/uflinux/kernel-repository")
+        upgrade_line = kernel_repository.read_text().strip() if kernel_repository.is_file() else None
+        online = [line for line in full_repositories.splitlines()[1:] if line != upgrade_line]
         repositories = media + kernel_indexes + (online if args.online else [])
         install_repositories = "\n".join(repositories) + "\n"
     else:

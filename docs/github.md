@@ -25,7 +25,11 @@
    Settings → Pages; builds then use `https://repo.uflinux.org/apk/v3.25/uflinux`
    by default. Otherwise the workflow derives
    `https://OWNER.github.io/REPO/apk/v3.25/uflinux` (and handles account-site repos).
-   Repository variable `APK_REPOSITORY_URL` overrides both.
+   Repository variable `APK_REPOSITORY_URL` overrides both. The kernel repository's
+   site needs the same treatment on its own repository: a `CNAME` record `kernel` →
+   the same `github.io` target, and `kernel.uflinux.org` as that repository's Pages
+   custom domain. `site.yml` writes the domain into the artifact it deploys, so the
+   setting travels with the repository rather than living only in the web interface.
 7. Run the workflow manually to inspect development artifacts. Then tag a release:
 
    ```sh
@@ -97,24 +101,31 @@ the workflow resolves it once and hands the tag to every later job through
 `UFLINUX_KERNEL_TAG`, so a kernel published mid-run cannot give the ISO and the
 repository different packages. Set that variable to build against one release
 explicitly.
-For publication, the build converts the outer compression to Deflate for Alpine's
-stock apk-tools. The release packages are built unprivileged, so every path they
-carry is owned by `nobody`, and apk treats an owner it cannot restore as a broken
-package — which aborts an installation whose `/boot` is the vfat ESP. The build
-therefore rewrites that one owner name to `root` in the package descriptor and
-re-signs the package with the build key, since the rewrite drops the release
-signature and the release key is not one the build holds. The signed contents are
-otherwise preserved. Each flavour is published as a kernel package and a modules
-package that the kernel pins by exact version, and both are staged, so the
-conversion, ownership rewrite and re-signing are applied to each of them.
-The current kernel generation is indexed in
-`<arch>/Packages.adb` beside the existing distro index.
-New installations configure both indexes and include the kernel public key.
-Existing installations can add the full URL to their architecture's
-`Packages.adb` and import the published `uflinux-kernel.ec.pem.pub` to use it.
-The published repository also carries a `kernels.json` naming the tag and asset
-hashes it was staged from; the post-deployment check re-reads that release and
-refuses the generation if the assets differ.
+For publication, the kernel repository's own `site.yml` converts the outer
+compression to Deflate for Alpine's stock apk-tools. The release packages are built
+unprivileged, so every path they carry is owned by `nobody`, and apk treats an owner
+it cannot restore as a broken package — which aborts an installation whose `/boot` is
+the vfat ESP. That publication therefore rewrites that one owner name to `root` in the
+package descriptor and re-signs the package with the release key, since the rewrite
+drops the release signature. The signed contents are otherwise preserved. Each flavour
+is published as a kernel package and a modules package that the kernel pins by exact
+version, and both are converted, so the conversion, ownership rewrite and re-signing
+are applied to each of them.
+The site indexes them as `<series>/<arch>/Packages.adb` and names the release it
+serves in `release.txt` beside the release's public key, so one line serves every
+architecture: `v3 https://kernel.uflinux.org/v3.25` in `/etc/apk/repositories`. The
+`uflinux` package installs that line and the key, so a new installation upgrades its
+kernel with apk without any configuration. An existing installation can add the same
+line and import the published `uflinux-kernel.ec.pem.pub` to use it.
+Builds instead stage the kernel packages they need, because a build pins a release
+while the site always serves the newest one. The published repository carries a
+`kernels.json` naming the tag and asset hashes it was built against; the
+post-deployment check re-reads that release and refuses the generation if the assets
+differ. It then follows the kernel line a shipped system reads: the site's key has to
+be the bundled one, and every package its index advertises has to fetch and verify
+through it. The report names both the release this one was built against and the
+release the site serves, so a site that stopped following the kernel repository is
+visible without costing a release.
 
 The repository keeps the current generation and two previous generations of
 custom APKs. The next publication retrieves its history from the existing Pages repository.

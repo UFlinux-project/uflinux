@@ -95,7 +95,16 @@ package() {
 		>> "$pkgdir/usr/share/uflinux/repositories"
 	case "$CARCH" in
 		x86_64|aarch64|riscv64)
-			printf '%s\n' "$UFLINUX_REPOSITORY_URL/$CARCH/Packages.adb" >> "$pkgdir/usr/share/uflinux/repositories"
+			# The kernel repository serves its own packages, so an upgrade installs what
+			# that release holds rather than a copy this release carried, and this site
+			# stays the size of the software it builds itself. The keyword asks for the
+			# index format that site publishes; without it apk looks for the older one.
+			# The line is kept twice: the installer reads it from its own file, because
+			# an installation from media takes its kernel from the media and has to know
+			# which line to leave out of that.
+			kernel_repository='v3 https://kernel.uflinux.org/v3.25'
+			printf '%s\n' "$kernel_repository" > "$pkgdir/usr/share/uflinux/kernel-repository"
+			printf '%s\n' "$kernel_repository" >> "$pkgdir/usr/share/uflinux/repositories"
 			install -Dm644 "$srcdir/uflinux-kernel.ec.pem.pub" "$pkgdir/etc/apk/keys/uflinux-kernel.ec.pem.pub"
 			;;
 	esac
@@ -200,15 +209,18 @@ release() {
 	depends="alpine-release"
 	replaces="alpine-release"
 	# amove fails on a missing path, so the apps keys are claimed only on the
-	# architectures where package() installs them.
+	# architectures where package() installs them. The kernel's two files are the
+	# release's key and the line that serves it, and both exist only where the
+	# kernel repository builds a kernel for this architecture.
 	case "$CARCH" in
 		x86_64|aarch64|ppc64le|riscv64)
 			apps_key="etc/apk/keys/uflinux3.ec384.pub etc/apk/keys/uflinux-webbrowser.ec384.pub" ;;
 	esac
 	case "$CARCH" in
-		x86_64|aarch64|riscv64) kernel_key="etc/apk/keys/uflinux-kernel.ec.pem.pub" ;;
+		x86_64|aarch64|riscv64)
+			kernel_files="etc/apk/keys/uflinux-kernel.ec.pem.pub usr/share/uflinux/kernel-repository" ;;
 	esac
-	amove etc/os-release usr/share/uflinux/version usr/share/uflinux/os-release usr/share/uflinux/repositories $apps_key ${kernel_key:-}
+	amove etc/os-release usr/share/uflinux/version usr/share/uflinux/os-release usr/share/uflinux/repositories $apps_key ${kernel_files:-}
 }
 
 defaults() {
@@ -388,7 +400,7 @@ be157e522f4b1f4ffe5eab13180a67324632426b62768f30cfc17b279ada52b95cf70f51f60d0d6b
 3411f8e0fa20350e4723c14201b41aa3dd027b7014bccb737d353a2505fb43a3032696d5a16d33e59534bd0f66bd0f2f54dad055fd406e8611b7436ded25b9f4  61-uflinux-bluetooth.rules
 0c37806c49629bb84275ed096c735d37d879483bdf4e1320fdc7ab0a0755bf376544c023227ed1d2321997c27a26128139e1865d6caac291aaf09a145a62c367  uflinux-theme-sync
 f1f4ec320d4a3bf4039b397e0a50fde2f9b030207dbf01e745e3485ef89b22fa2912c4f9d79fdc21e10aaad3d808b583e8ff904bbfc810d8058c53c18a15250b  uflinux-printing-sync
-7e440f7b3d830254f7093d891f7f0a2a14cdc27f2f04d32668ca539f4b09ba70daa74734b0761fd75ec08a97771749cc4fdfc99c0904ae34f2497ea05b860fe6  uflinux-install
+01ebbf3074d1a8b664699f62a2799f00f5dbf64e6af959bb907601629f617f2cb342538f40156cb2d27599a9e548e3398a3f5ff95cab88718812bf435a4a8d85  uflinux-install
 c2bd2be28ccece2efae3ba765648cdac7e9c0f6c2905f3846068dfe489e57b0234dd51d1b981d1c37584be7b66addb2af6c5cdd2fb4cabd772a9ed198f006360  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
 165b1feddab305879799c0a9409188c353e0a6fc0f984047fe5c6951dec532f073fd561a127313184d356d6a30ea39b4327f9f75ceecf581c7d24eb028e1d574  uflinux-device.initd

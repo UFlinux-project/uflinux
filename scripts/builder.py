@@ -24,7 +24,7 @@ import zlib
 import zipfile
 
 from kernel_packages import (KEY as KERNEL_KEY, LIVE_TARGET, kernel_index, kernels,
-                             kernel_fingerprint, live_flavor, stage_kernels)
+                             kernel_fingerprint, kernel_repository, live_flavor, stage_kernels)
 
 PROJECT = Path(__file__).resolve().parents[1]
 LOCK = json.loads((PROJECT / "config/sources.lock.json").read_text())
@@ -126,7 +126,13 @@ def device_repositories(source, arch):
     if arch in LOCK["apps"]["arches"]:
         lines.append(LOCK["apps"]["url"])
     if arch in kernels()["packages"]:
-        lines.append(kernel_index(source, arch))
+        # A build resolves the kernel from the copies of this release's kernel that it
+        # staged itself, so a kernel published between two of its steps cannot change
+        # the kernel half way through. A shipped system reads the kernel repository's
+        # own site, since those copies exist only inside the build that made them.
+        line = kernel_repository(arch) if "://" in source else kernel_index(source, arch)
+        if line:
+            lines.append(line)
     return "\n".join(lines) + "\n"
 
 

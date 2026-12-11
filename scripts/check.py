@@ -29,6 +29,14 @@ assert re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", kernels["repository"]), 
     "kernels.json must name the kernel repository as owner/repo"
 assert re.fullmatch(r"[0-9a-f]{64}", kernels["key"]["sha256"]), \
     "The kernel signing key needs its SHA-256"
+# The site is where an installed system looks to upgrade its kernel, so it is the part
+# of the kernel repository's own publishing this repository has to agree with: the
+# recipe cannot be left naming a different one from the configuration.
+assert re.fullmatch(r"https://[a-z0-9.-]+/v[0-9]+\.[0-9]+", kernels["site"]), \
+    "kernels.json site must be an HTTPS URL ending in the Alpine series it serves"
+with (ROOT / "aports/uflinux/APKBUILD").open() as recipe:
+    assert "v3 " + kernels["site"] in recipe.read(), \
+        "The uflinux recipe must ship the kernel repository line the configuration names"
 assert set(kernels["targets"]) <= set(arches), "Kernel targets list an unknown architecture"
 for arch, targets in kernels["targets"].items():
     assert targets and len(set(targets)) == len(targets), f"{arch} lists kernel targets twice"
