@@ -402,6 +402,15 @@ impl App {
                 }
             };
             match key.code {
+                // The computer name opens with a suggested value, and what you type
+                // lands after it, so clearing is one key rather than a backspace for
+                // every character of the suggestion.
+                KeyCode::Char('u') if key.modifiers.contains(KeyModifiers::CONTROL) => {
+                    value.clear();
+                    if w.step == 5 {
+                        w.edit(5);
+                    }
+                }
                 KeyCode::Char(ch)
                     if !key.modifiers.contains(KeyModifiers::CONTROL)
                         && value.chars().count() < 1024 =>
@@ -1318,11 +1327,23 @@ mod tests {
             "uflinux-test-password",
         ] {
             key(&mut app, KeyCode::Enter);
+            // One key to clear, because the computer name opens with a suggestion and
+            // what is typed would otherwise land after it.
+            app.key(KeyEvent::new(KeyCode::Char('u'), KeyModifiers::CONTROL));
             for character in value.chars() {
                 key(&mut app, KeyCode::Char(character));
             }
             key(&mut app, KeyCode::Tab);
         }
+        assert_eq!(
+            (
+                app.wizard.account.name.as_str(),
+                app.wizard.account.user.as_str(),
+                app.wizard.account.hostname.as_str()
+            ),
+            ("Alice", "alice", "uflinux-text"),
+            "Tab should move one field on, and Ctrl-U should replace a suggestion"
+        );
         advance(&mut app);
         shows(&mut app, "I understand the listed disk changes");
         key(&mut app, KeyCode::Tab);
@@ -1333,6 +1354,28 @@ mod tests {
             (7, true, "")
         );
         assert_eq!(app.phase, "Preparing storage");
+    }
+
+    #[test]
+    fn a_suggested_value_is_replaced_rather_than_extended() {
+        // The wizard suggests a computer name. Typing lands after what is there, as it
+        // does at a shell line, so the way to answer the suggestion with something else
+        // has to be one key and not a backspace for every character of it.
+        let mut app = app();
+        app.wizard.step = 5;
+        key(&mut app, KeyCode::Tab);
+        key(&mut app, KeyCode::Tab);
+        assert_eq!(app.focus, 2);
+        key(&mut app, KeyCode::Enter);
+        assert!(app.editing);
+        key(&mut app, KeyCode::Char('x'));
+        assert_eq!(app.wizard.account.hostname, "uflinuxx");
+        app.key(KeyEvent::new(KeyCode::Char('u'), KeyModifiers::CONTROL));
+        assert_eq!(app.wizard.account.hostname, "");
+        for character in "desk".chars() {
+            key(&mut app, KeyCode::Char(character));
+        }
+        assert_eq!(app.wizard.account.hostname, "desk");
     }
 
     #[test]

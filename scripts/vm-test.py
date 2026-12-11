@@ -335,11 +335,12 @@ def text_install_reboot_smoke(args, state, log):
         # Enter here is the disk and not the media the machine was started from.
         press_for_screen(child, screen, "\r", "[x]", (60, 60, 60))
         wizard_next(child, screen, "Your name")
-        # Enter opens a field and Tab commits it and moves on. Both are one byte,
-        # and a field left open would swallow the keystrokes of the next page.
+        # Enter opens a field, Ctrl-U clears what the wizard suggested, Tab commits it
+        # and moves on. All three are one byte, and a field left open would swallow the
+        # keystrokes of the pages that follow.
         for value in ("Alice", "alice", "uflinux-text", "uflinux-test-password",
                       "uflinux-test-password"):
-            child.send("\r" + value + "\t")
+            child.send("\r\x15" + value + "\t")
         wizard_next(child, screen, "I understand the listed disk changes")
         child.send("\t ")  # the acknowledgement is the control after the summary
         # The progress page is what proves the install started. The page it ends on

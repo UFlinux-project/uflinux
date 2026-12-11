@@ -35,8 +35,11 @@ You can also open **Install UFLinux** from the application menu or run
 In the terminal, use Up and Down to move between controls, Left and Right to
 change a choice or browse drives, and Enter or Space to activate the focused
 control. Use the on-screen Back and Next controls or the shortcuts F3 and F2.
-Alt+1 through Alt+7 jumps to a step you have reached. The installation log stays
-visible during the install. Use Up and Down to scroll it during progress.
+Alt+1 through Alt+7 jumps to a step you have reached. Enter opens a text field
+and Tab leaves it; a field that opens with a suggestion, like the computer name,
+keeps what you type after it, so Ctrl-U clears the field first. The installation
+log stays visible during the install. Use Up and Down to scroll it during
+progress.
 
 Configure networking in Settings or with `connmanctl` before an online install.
 
