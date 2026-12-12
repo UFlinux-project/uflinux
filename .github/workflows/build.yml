@@ -482,10 +482,17 @@ jobs:
           path: out/pages
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
+        continue-on-error: true
         # No timeout input: deploy-pages waits ten minutes and refuses any larger
         # value, which is why PAGES_BUDGET is what it is. GitHub synced 600 MiB of
         # Pages payload in 375 seconds when this was measured, so the budget leaves
         # the deployment about as much room as it leaves the site itself.
+      - name: Deploy the repository a second time
+        if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
+        # The artifact is uploaded and the site exists, so a second attempt has only
+        # the sync left to finish. The environment's link is read from the first
+        # attempt, so a run that needed this step shows the release without it.
       - name: Check the deployed signed repository before publishing the release
         run: |
           for attempt in 1 2 3; do
