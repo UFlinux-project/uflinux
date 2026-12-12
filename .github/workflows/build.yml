@@ -61,8 +61,7 @@ jobs:
         run: python3 scripts/check-packages.py
       - name: Validate shell and Actions workflows
         run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y shellcheck
+          sudo python3 scripts/apt-install.py shellcheck
           # -x makes shellcheck honour the `shellcheck source=` directives that
           # point at files installed under /usr, so variables and functions the
           # sourced libraries define (boot_modes, grub_menu, ...) are known.
@@ -101,18 +100,10 @@ jobs:
           persist-credentials: false
       - name: Prepare architecture emulation
         run: |
-          # A mirror that answers with nothing lets apt-get update succeed with no
-          # Ubuntu lists at all, which then reads as a package that does not exist.
-          # One leg of a release lost a cycle that way, so ask the mirror again
-          # before believing it.
-          for attempt in 1 2 3; do
-            sudo apt-get update
-            if sudo apt-get install --no-install-recommends -y qemu-user-binfmt binfmt-support; then
-              break
-            fi
-            if [ "$attempt" = 3 ]; then exit 1; fi
-            sleep 20
-          done
+          # A mirror that answers with nothing, or a third-party source that
+          # refuses for a moment, used to cost a leg of a release outright; see
+          # scripts/apt-install.py.
+          sudo python3 scripts/apt-install.py qemu-user-binfmt binfmt-support
           python3 scripts/preflight.py --arch '${{ matrix.arch }}'
       - name: Reuse published packages
         id: reuse
@@ -120,9 +111,9 @@ jobs:
       - name: Install musl profiling tools
         if: matrix.package == 'musl' && steps.reuse.outputs.reused != 'true' && (matrix.arch == 'x86_64' || matrix.arch == 'aarch64' || matrix.arch == 'riscv64')
         run: |
-          sudo apt-get install --no-install-recommends -y bolt-22 linux-perf
+          sudo python3 scripts/apt-install.py bolt-22 linux-perf
           if [ '${{ matrix.arch }}' = riscv64 ]; then
-            sudo apt-get install --no-install-recommends -y qemu-system-riscv opensbi cpio
+            sudo python3 scripts/apt-install.py qemu-system-riscv opensbi cpio
             qemu-system-riscv64 --version
           fi
       # The primary key pins the dependency hash, so a shard only ever saves a cache
@@ -202,8 +193,7 @@ jobs:
       - name: Validate complete package set and combine build records
         run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
       - run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y qemu-user-binfmt binfmt-support
+          sudo python3 scripts/apt-install.py qemu-user-binfmt binfmt-support
           python3 scripts/preflight.py --arch '${{ matrix.arch }}'
       - name: Sign packages and assemble ISO
         env:
@@ -270,7 +260,6 @@ jobs:
           path: out
       - name: Install emulators and firmware
         run: |
-          sudo apt-get update
           packages=()
           case '${{ matrix.arch }}' in
             x86_64) packages=(qemu-system-x86 ovmf) ;;
@@ -284,7 +273,7 @@ jobs:
           # by hard dependency; the rest merely recommend them, which a
           # --no-install-recommends run ignores.
           packages+=(ipxe-qemu)
-          sudo apt-get install --no-install-recommends -y python3-pexpect "${packages[@]}"
+          sudo python3 scripts/apt-install.py python3-pexpect "${packages[@]}"
       - name: Verify boot through GRUB
         run: |
           arch='${{ matrix.arch }}'
@@ -338,10 +327,9 @@ jobs:
       - name: Validate complete package set and combine build records
         run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
       - run: |
-          sudo apt-get update
-          sudo apt-get install --no-install-recommends -y qemu-user-binfmt binfmt-support dosfstools mtools e2fsprogs f2fs-tools xfsprogs zstd
+          sudo python3 scripts/apt-install.py qemu-user-binfmt binfmt-support dosfstools mtools e2fsprogs f2fs-tools xfsprogs zstd
           if [ "${{ matrix.arch }}" = x86_64 ]; then
-            sudo apt-get install --no-install-recommends -y grub-pc-bin
+            sudo python3 scripts/apt-install.py grub-pc-bin
           fi
           python3 scripts/preflight.py --arch '${{ matrix.arch }}'
       - name: Sign packages and assemble the device disk image
@@ -359,9 +347,9 @@ jobs:
         run: |
           arch='${{ matrix.arch }}'
           if [ "$arch" = aarch64 ]; then
-            sudo apt-get install --no-install-recommends -y qemu-system-arm qemu-efi-aarch64 python3-pexpect ipxe-qemu
+            sudo python3 scripts/apt-install.py qemu-system-arm qemu-efi-aarch64 python3-pexpect ipxe-qemu
           else
-            sudo apt-get install --no-install-recommends -y qemu-system-x86 ovmf python3-pexpect
+            sudo python3 scripts/apt-install.py qemu-system-x86 ovmf python3-pexpect
           fi
           device='${{ matrix.device }}'
           modes=(uefi)
