@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Operate real GTK controls over AT-SPI and the private Wayland input protocol."""
+import atexit
 import json
 from pila_control import window as pila_window
 import os
 from pathlib import Path
+import select
 import subprocess
 import time
 import pyatspi
@@ -16,7 +18,45 @@ try:
 except ImportError:
     DesktopAppInfo = Gio.DesktopAppInfo
 
+# One virtual keyboard for the whole run, attached before the first key and
+# detached at the end. A keyboard that lives for one keypress, the way `wtype`
+# makes it, takes the seat's keyboard with it when it goes away, and a compositor
+# that drops the keyboard focus with the device does not hand it back when the
+# next device appears: a shortcut pressed later then lands on a window that has
+# no keyboard to press it with. The PowerPC run of one release build lost its
+# Ctrl+F that way, with the seat announcing pointer-only capability in the
+# desktop log seconds before the assertion, and a compositor that clears the
+# focus on purpose when a virtual keyboard disconnects needs no slow
+# architecture to do the same.
+keyboard=subprocess.Popen(['/tmp/uflinux-ui-driver/keyboard-driver'],
+    stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,bufsize=1)
+def keyboard_reply():
+    assert select.select([keyboard.stdout],[],[],20)[0],'Virtual keyboard timed out'
+    return keyboard.stdout.readline()
+assert keyboard_reply()=='ready\n','Virtual keyboard did not initialize'
+def close_keyboard():
+    try:
+        keyboard.stdin.close()
+        keyboard.wait(timeout=10)
+    except Exception:
+        keyboard.kill(); keyboard.wait(timeout=10)
+atexit.register(close_keyboard)
 def command(*args):
+    if args[0]=='wtype':
+        # Keep the device attached across popups and focus changes: see the
+        # comment on `keyboard`. Only the options this test uses are translated.
+        index=1
+        while index<len(args):
+            option=args[index]; index+=1
+            if option=='-s':
+                time.sleep(int(args[index])/1000); index+=1; continue
+            value=args[index]; index+=1
+            if option=='-k': request='key '+value
+            elif option in ('-M','-m'): request='mod '+value+(' 1' if option=='-M' else ' 0')
+            else: raise AssertionError('Unsupported keyboard option: '+option)
+            keyboard.stdin.write(request+'\n'); keyboard.stdin.flush()
+            assert keyboard_reply()=='ok\n','Virtual keyboard request failed: '+request
+        return
     subprocess.run(args,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=15)
 def state(): return json.loads(subprocess.check_output(['uflinux-settingsctl','status'],text=True,timeout=15))
 def wait(predicate,description):
@@ -175,23 +215,28 @@ unchanged_apply('Apply time zone')
 page('power')
 unchanged_apply('Apply power button settings')
 page('network')
+def search_focused():
+    for _ in range(40):
+        while GLib.MainContext.default().pending(): GLib.MainContext.default().iteration(False)
+        try:
+            if search.getState().contains(pyatspi.STATE_FOCUSED): return True
+        except (RuntimeError,LookupError,AttributeError,GLib.GError): pass
+        time.sleep(.05)
+    return False
 def search_for(text, result):
     # Ctrl+F is a window shortcut, so it reaches the search field only while the
     # settings window holds the keyboard, and a test that runs for minutes can
-    # lose that to a portal dialog or a notification on the way here. The PowerPC
-    # run of one release build stopped on exactly this line with the field
-    # unfocused and nothing else to say, so the precondition is put back before
-    # every round, the shortcut is given three rounds instead of one, and the
-    # daemon state and the accessible tree are dumped when it still fails.
+    # lose that on the way here, to a portal dialog or to the compositor dropping
+    # focus when an input device disappears. The PowerPC run of one release build
+    # stopped on this line with no node focused anywhere, so the precondition is
+    # put back before every round, the shortcut gets three rounds instead of one,
+    # and the daemon state and the accessible tree are dumped when it still fails.
     for attempt in range(3):
         pila_window('focus', app_id='org.uflinux.Settings')
         command('wtype','-M','ctrl','-k','f','-m','ctrl')
-        try:
-            wait(lambda:search.getState().contains(pyatspi.STATE_FOCUSED), 'focused')
-            break
-        except AssertionError:
-            if attempt == 2:
-                raise AssertionError('Ctrl+F did not focus search: '+diagnostics())
+        if search_focused(): break
+        if attempt == 2:
+            raise AssertionError('Ctrl+F did not focus search: '+diagnostics())
     assert search.queryEditableText().setTextContents(text)
     wait(lambda:find(result), 'Search did not return '+result)
 
