@@ -69,15 +69,26 @@ def click(a):
                        check=True, timeout=5)
 
 
-def wait(predicate, description):
-    for _ in range(80):
+# A tool that has not drawn yet is the slowest thing this test waits for: it has
+# to reach the compositor, map a window and register its tree on the accessibility
+# bus before a single control can be read, and on an architecture the harness
+# emulates that is not four seconds of work. A RISC-V run of one release build
+# failed on exactly the first of those reads and nothing after it.
+STARTUP = 600
+
+
+def wait(predicate, description, rounds=80):
+    for _ in range(rounds):
         while GLib.MainContext.default().pending():
             GLib.MainContext.default().iteration(False)
         try:
             value = predicate()
             if value:
                 return value
-        except (RuntimeError, LookupError, AttributeError, StopIteration):
+        # A resident client can destroy an accessible between reading a child
+        # list and querying it; treat a session-bus failure as a node that is
+        # simply not there yet, the way the settings protocol does.
+        except (RuntimeError, LookupError, AttributeError, StopIteration, GLib.GError):
             pass
         time.sleep(.05)
     raise AssertionError(description)
@@ -151,11 +162,15 @@ with tempfile.TemporaryDirectory() as testdir:
         for args in ([], ['--record']):
             process = subprocess.Popen(tool + args, env=env)
             try:
+                # Only the first read of each process gets the cold-start budget;
+                # every control after it is in a window that is already drawn.
+                budget = STARTUP
                 if not args:
-                    wait(lambda: active(capture_control(process, 'Window (screenshots only)')), 'Saved Window target was not selected')
+                    wait(lambda: active(capture_control(process, 'Window (screenshots only)')), 'Saved Window target was not selected', budget)
+                    budget = 80
                     record = wait(lambda: capture_control(process, 'Record'), 'Missing Record toggle')
                     click(record)
-                wait(lambda: capture_control(process, 'Drag to select an area'), 'Missing area selection')
+                wait(lambda: capture_control(process, 'Drag to select an area'), 'Missing area selection', budget)
                 start = wait(lambda: capture_control(process, 'Start Recording'), 'Missing recording action')
                 assert not start.getState().contains(pyatspi.STATE_SENSITIVE)
                 click(wait(lambda: capture_control(process, 'Cancel'), 'Missing Cancel button'))
