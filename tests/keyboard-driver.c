@@ -40,12 +40,12 @@ int main(void) {
     // Ctrl+Alt+Fn -> VT-switch translations overriding compositor test binds.
     const char definition[] =
         "xkb_keymap { xkb_keycodes { minimum=8; maximum=255; "
-        "<ESC>=9; <RET>=36; <DOWN>=116; <UP>=111; <I>=31; <F>=41; "
+        "<ESC>=9; <RET>=36; <SPCE>=65; <DOWN>=116; <UP>=111; <I>=31; <F>=41; "
         "<LWIN>=133; <RWIN>=134; <MENU>=135; <F10>=76; <F11>=95; }; "
         "xkb_types { include \"complete\" }; "
         "xkb_compatibility { include \"complete\" }; "
         "xkb_symbols { key <ESC> {[ Escape ]}; key <RET> {[ Return ]}; "
-        "key <DOWN> {[ Down ]}; key <UP> {[ Up ]}; key <I> {[ i ]}; "
+        "key <SPCE> {[ space ]}; key <DOWN> {[ Down ]}; key <UP> {[ Up ]}; key <I> {[ i ]}; "
         "key <F> {[ f ]}; key <LWIN> {[ Super_L ]}; key <RWIN> {[ Super_R ]}; "
         // Pila checks the modifier state at key-down for a Super tap.
         "modifier_map Mod4 { <LWIN>, <RWIN> }; "
