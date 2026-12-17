@@ -113,8 +113,11 @@ try:
     click(wait_control('Choose output device'))
     wait_control('UFLinux-Alternate-Output (selected)')
     headless_key('Escape')
-    wait_control('Choose output device')
-    click(wait_control('Choose output device'))
+    # Escape changes the popup geometry asynchronously. The first two
+    # visits exercise real pointer input. For this keyboard/back path,
+    # activate the accessible button directly while the popup resizes.
+    assert wait_control('Choose output device').queryAction().doAction(0)
+    wait_control('UFLinux-Alternate-Output (selected)')
     assert wait_control('Back').queryAction().doAction(0)
     wait_control('Choose output device')
     subprocess.run(['uflinux-desktop','--hide'],check=True)

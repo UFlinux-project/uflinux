@@ -271,11 +271,25 @@ for query, result, target in [
                 click(switch)
             else:
                 output = next(o for o in state()['displays']['outputs'] if o['enabled'])
-                bounds = switch.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
-                x, y = str(bounds.x + bounds.width // 2), str(bounds.y + bounds.height // 2)
-                command('/tmp/uflinux-ui-driver/pointer-driver', x, y, x, y,
-                        str(int(output['current']['width'] / output['scale'])),
-                        str(int(output['current']['height'] / output['scale'])))
+                # Search focuses and scrolls the row on a later GTK frame.
+                # AT-SPI can expose the switch before it has a usable position.
+                width = int(output['current']['width'] / output['scale'])
+                height = int(output['current']['height'] / output['scale'])
+                samples = []
+                def settled_switch():
+                    bounds = switch.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+                    x = bounds.x + bounds.width // 2
+                    y = bounds.y + bounds.height // 2
+                    if (not switch.getState().contains(pyatspi.STATE_SHOWING)
+                            or bounds.width <= 0 or bounds.height <= 0
+                            or not (0 <= x < width and 0 <= y < height)):
+                        samples.clear()
+                        return None
+                    samples.append((x, y))
+                    if len(samples) >= 4 and len(set(samples[-4:])) == 1:
+                        return str(x), str(y)
+                x, y = wait(settled_switch, 'Window preview switch did not settle on screen')
+                command('/tmp/uflinux-ui-driver/pointer-driver', x, y, x, y, str(width), str(height))
             wait(lambda:state()['appearance']['window_previews'] == expected,
                  'Window previews did not reach the daemon')
             config = Path(os.environ['XDG_CONFIG_HOME'], 'pila/uflinux-preferences.toml').read_text()
