@@ -20,6 +20,7 @@ env:
   UFLINUX_BUILD_FEED: ${{ vars.UFLINUX_BUILD_FEED }}
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: build-${{ github.workflow }}-${{ github.ref }}
@@ -35,7 +36,7 @@ jobs:
       devices: ${{ steps.matrix.outputs.devices }}
       devices_enabled: ${{ steps.matrix.outputs.devices_enabled }}
       version: ${{ steps.matrix.outputs.version }}
-      epoch: ${{ steps.matrix.outputs.epoch }}
+      epoch: '1797453676'
       cache: ${{ steps.matrix.outputs.cache }}
       release: ${{ steps.matrix.outputs.release }}
       kernel_tag: ${{ steps.kernel.outputs.tag }}
@@ -77,97 +78,32 @@ jobs:
           go install github.com/rhysd/actionlint/cmd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca
           "$(go env GOPATH)/bin/actionlint" -config-file .github/actionlint.yaml .github/workflows/build.yml
 
+  # Release-only continuation. Keep the original source commit in all build
+  # records. Only the test harness and this workflow changed after compilation.
   compile:
     needs: checks
-    strategy:
-      fail-fast: false
-      max-parallel: 8
-      matrix: ${{ fromJSON(needs.checks.outputs.packages) }}
-    runs-on: ${{ matrix.runner }}
-    # GitHub's own ceiling for one job: the emulated builds need every minute of it.
-    timeout-minutes: 360
-    env:
-      SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
-      APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
-      CARGO_BUILD_JOBS: '${{ matrix.cargo_jobs }}'
-      # A kernel-driver recipe resolves against the pinned kernel release, so the
-      # compile uses the same tag the image jobs install, and fetches those apks
-      # through the GitHub API.
-      UFLINUX_KERNEL_TAG: ${{ needs.checks.outputs.kernel_tag }}
-      GH_TOKEN: ${{ github.token }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
     steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
+          fetch-depth: 12
           persist-credentials: false
-      - name: Prepare architecture emulation
+      - name: Require all 49 freshly built package artifacts from the same source
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          # A mirror that answers with nothing, or a third-party source that
-          # refuses for a moment, used to cost a leg of a release outright; see
-          # scripts/apt-install.py.
-          sudo python3 scripts/apt-install.py qemu-user-binfmt binfmt-support
-          python3 scripts/preflight.py --arch '${{ matrix.arch }}'
-      - name: Reuse published packages
-        if: vars.APK_V3_ACTIVE == 'true'
-        id: reuse
-        run: python3 scripts/reuse-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
-      - name: Install musl profiling tools
-        if: matrix.package == 'musl' && steps.reuse.outputs.reused != 'true' && (matrix.arch == 'x86_64' || matrix.arch == 'aarch64' || matrix.arch == 'riscv64')
-        run: |
-          sudo python3 scripts/apt-install.py bolt-22 linux-perf
-          if [ '${{ matrix.arch }}' = riscv64 ]; then
-            sudo python3 scripts/apt-install.py qemu-system-riscv opensbi cpio
-            qemu-system-riscv64 --version
-          fi
-      # The primary key pins the dependency hash, so a shard only ever saves a cache
-      # it could have produced from those exact sources. The first restore tier is that
-      # same key and hits whenever nothing around the recipe moved. The second names
-      # only the recipe: a pinned source bump changes the hash and used to leave the
-      # shard with no cache at all, rebuilding every crate under qemu-user for want of
-      # a tree that is merely a little stale. Cargo's fingerprints and abuild's clean
-      # step rebuild whatever the new toolchain invalidates, and the clean native
-      # rebuild below still fails the job if a warm tree changes the published bytes.
-      # Nothing goes between the two keys: inside a block scalar a `#` is text.
-      - uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: steps.reuse.outputs.reused != 'true'
-        id: cache
-        with:
-          path: .cache/build/${{ matrix.package }}
-          key: compile-v3-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}${{ needs.checks.outputs.cache }}-${{ github.run_id }}-${{ github.run_attempt }}
-          restore-keys: |
-            compile-v3-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}${{ needs.checks.outputs.cache }}-
-            compile-v3-${{ matrix.arch }}-${{ matrix.package }}-${{ matrix.settings_pgo && 'pgo-' || '' }}
-      - name: Compile without release secrets
-        if: steps.reuse.outputs.reused != 'true'
-        run: |
-          args=()
-          if [ "${{ matrix.settings_pgo }}" = true ]; then args+=(--settings-pgo); fi
-          # A cold emulated build is the longest thing in a release: the slowest
-          # architecture was measured at 294 minutes for uflinux-rds on one release
-          # and over 300 with no cache hit on the next, on runners of the same speed
-          # class, and a shard still starts that cold once its cache is evicted or the
-          # Alpine branch underneath it changes. The allowance covers the slow end of
-          # that spread; the profiled builds are given a smaller one because they
-          # compile a second time over a warm tree. Remote Desktop has since moved to
-          # the apps repository, so nothing here is that large any more, and the
-          # allowance stays because it is the release's slack, not its budget.
-          timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '210m' || '345m' }} sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage packages --package '${{ matrix.package }}' "${args[@]}"
-      - name: Compare a clean native rebuild
-        if: matrix.arch == 'x86_64' && steps.reuse.outputs.reused != 'true'
-        run: |
-          timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '120m' || '40m' }} sudo --preserve-env=UFLINUX_BUILD_FEED,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN python3 scripts/reproducibility.py --arch x86_64 --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
-      - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
-        if: always() && steps.reuse.outputs.reused != 'true'
-        with:
-          path: .cache/build/${{ matrix.package }}
-          key: ${{ steps.cache.outputs.cache-primary-key }}
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: package-shard-${{ matrix.arch }}-${{ matrix.package }}
-          retention-days: 7
-          path: out/package-shards/${{ matrix.arch }}
-          if-no-files-found: error
-          compression-level: 0
-          overwrite: true
+          set -euo pipefail
+          test "$GITHUB_REF" = refs/tags/v0.3.2
+          base=e6e88e712e67ae6a9cc9f04abdc7be9cc805cb63
+          git merge-base --is-ancestor "$base" HEAD
+          git diff --exit-code "$base" HEAD -- . ':!.github/workflows/build.yml' ':!tests'
+          run="repos/$GITHUB_REPOSITORY/actions/runs/49900704839"
+          gh api "$run" | jq -e --arg sha "$base" '.head_sha == $sha and .event == "push" and .head_branch == "v0.3.2" and .run_attempt == 1'
+          gh api "$run/jobs?per_page=100" | jq -e '[.jobs[] | select((.name | startswith("compile (")) and .conclusion == "success")] | length == 49'
+          gh api "$run/artifacts?per_page=100" | jq -e '[.artifacts[] | select((.name | startswith("package-shard-")) and (.expired | not))] | length == 49'
 
   # Application builds can run alongside OS compilation. Both image jobs
   # must see the required versions and pinned keys before assembling media.
@@ -206,6 +142,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          github-token: ${{ github.token }}
+          run-id: 49900704839
           pattern: package-shard-${{ matrix.arch }}-*
           merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
@@ -342,6 +280,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          github-token: ${{ github.token }}
+          run-id: 49900704839
           pattern: package-shard-${{ matrix.arch }}-*
           merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
