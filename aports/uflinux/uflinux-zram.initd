@@ -194,9 +194,9 @@ start() {
 	[ -n "$ZRAM_COMP" ] || ZRAM_COMP="$(pick_compressor)"
 	[ -n "$ZSWAP_COMP" ] || ZSWAP_COMP="$ZRAM_COMP"
 
-	# Half of RAM of compressed block device, and a quarter of RAM as the real
-	# memory it may occupy, keeps the overhead bounded on every size of machine.
-	[ -n "$ZRAM_DISKSIZE" ] || ZRAM_DISKSIZE="$(clamp_mib "$((total / 2))" 256 2048)M"
+	# A 512 MiB machine can exhaust 256 MiB of logical swap before
+	# reaching the physical memory limit. Keep the two bounds independent.
+	[ -n "$ZRAM_DISKSIZE" ] || ZRAM_DISKSIZE="$(clamp_mib "$((total / 2))" 512 2048)M"
 	[ -n "$ZRAM_MEM_LIMIT" ] || ZRAM_MEM_LIMIT="$(clamp_mib "$((total / 4))" 64 1024)M"
 	[ -n "$SWAPFILE_MIB" ] || SWAPFILE_MIB="$(clamp_mib "$((total / 2))" 2048 8192)"
 

@@ -48,14 +48,15 @@ board and a 64 GiB board both get something sensible:
 
 | Value | Formula | Clamp |
 | --- | --- | --- |
-| zram `disksize` | RAM / 2 | 256 MiB – 2 GiB |
+| zram `disksize` | RAM / 2 | 512 MiB – 2 GiB |
 | zram `mem_limit` | RAM / 4 | 64 MiB – 1 GiB |
 | `/swapfile` | RAM / 2 | 2 GiB – 8 GiB |
 | zswap `max_pool_percent` | fixed | 20 |
 | zswap `accept_threshold_percent` | fixed | 70 |
 
-`mem_limit` is what bounds the RAM zram actually consumes: once it is reached,
-further writes fail instead of pushing the system deeper into pressure.
+The 512 MiB floor gives small systems more room for compressible pages.
+The kernel allocates memory as pages arrive. The separate `mem_limit`
+caps actual RAM use, and further writes fail when zram reaches it.
 `max_pool_percent` plays the same role for zswap.
 
 **The device itself.** The service takes the idle device the module already

@@ -147,6 +147,14 @@ class ZramPolicyTests(unittest.TestCase):
         self.assertEqual([row for row in result["log"] if row.startswith("swapoff ")],
                          ["swapoff /dev/zram0"])
 
+    def test_low_memory_desktop_has_headroom_without_reserving_more_ram(self):
+        for mib in (460, 512, 768):
+            result = self.run_service(memory_kib=mib * 1024, processors=2, machine="x86_64")
+            self.assertEqual(result["attributes"]["disksize"], "512M")
+            self.assertEqual(result["attributes"]["mem_limit"], f"{mib // 4}M")
+            self.assertIsNone(result["swapfile"])
+            self.assertEqual(result["zswap"]["enabled"], "N")
+
     def test_small_board_with_weak_cpu_gets_lz4_zram_only(self):
         result = self.run_service(memory_kib=3_612_672, processors=4, machine="riscv64")
         self.assertEqual(result["attributes"]["comp_algorithm"], "lz4")

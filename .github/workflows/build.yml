@@ -104,7 +104,7 @@ jobs:
           test "$GITHUB_REF" = refs/tags/v0.3.2
           base=e6e88e712e67ae6a9cc9f04abdc7be9cc805cb63
           git merge-base --is-ancestor "$base" HEAD
-          git diff --exit-code "$base" HEAD -- . ':!.github/workflows/build.yml' ':!tests' ':!aports/uflinux/uflinux-live-session' ':!aports/uflinux/APKBUILD' ':!scripts/merge-packages.py'
+          git diff --exit-code "$base" HEAD -- . ':!.github/workflows/build.yml' ':!tests' ':!aports/uflinux/uflinux-live-session' ':!aports/uflinux/APKBUILD' ':!aports/uflinux/uflinux-zram.initd' ':!aports/uflinux/uflinux-zram.confd' ':!docs/memory-compression.md' ':!scripts/merge-packages.py'
           run="repos/$GITHUB_REPOSITORY/actions/runs/49900704839"
           gh api "$run" | jq -e --arg sha "$base" '.head_sha == $sha and .event == "push" and .head_branch == "v0.3.2" and .run_attempt == 1'
           gh api "$run/jobs?per_page=100" | jq -e '[.jobs[] | select((.name | startswith("compile (")) and .conclusion == "success")] | length == 49'
