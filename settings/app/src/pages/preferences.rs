@@ -911,6 +911,16 @@ fn decode_thumbnail(path: &std::path::Path) -> Option<gtk::gdk::MemoryTexture> {
     const WIDTH: i32 = 176;
     const HEIGHT: i32 = 99;
     const MAX_PIXELS: i64 = 16_777_216;
+    // Keep the full-size path for applying the wallpaper. Only the six
+    // bundled wallpapers have package-provided gallery images.
+    let backgrounds = std::path::Path::new(BACKGROUNDS);
+    let preview = path
+        .parent()
+        .filter(|parent| *parent == backgrounds)
+        .and_then(|_| path.file_name())
+        .map(|name| backgrounds.join("previews").join(name))
+        .filter(|file| file.is_file());
+    let path = preview.as_deref().unwrap_or(path);
     let info = fs::metadata(path).ok()?;
     if !info.is_file() || info.len() > 32 * 1024 * 1024 {
         return None;

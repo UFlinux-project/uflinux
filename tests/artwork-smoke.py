@@ -107,7 +107,10 @@ assert len(images) == 6 and (root / 'Dark_Ivy.jpg').is_file()
 for path in images:
     info, width, height = GdkPixbuf.Pixbuf.get_file_info(str(path))
     assert info and 0 < width * height <= 16_777_216 and path.stat().st_size <= 32 * 1024 * 1024, path
-    preview = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(path), 192, 108, True)
+    tile = root / 'previews' / path.name
+    info, w, h = GdkPixbuf.Pixbuf.get_file_info(str(tile))
+    assert info and (w, h) == ((width + 7) // 8, (height + 7) // 8), tile
+    preview = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(tile), 192, 108, True)
     assert preview.get_width() <= 192 and preview.get_height() <= 108
 for path in (Path('/usr/share/icons/hicolor/scalable/apps/uflinux.svg'),):
     icon = GdkPixbuf.Pixbuf.new_from_file_at_scale(str(path), 32, 32, True)

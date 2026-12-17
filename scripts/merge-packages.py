@@ -31,7 +31,7 @@ def collect(out, arch, version):
         if version == '0.3.2' and (shards / 'uflinux').is_dir():
             import subprocess
             head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
-            required = head if origin == 'uflinux' else 'e6e88e712e67ae6a9cc9f04abdc7be9cc805cb63'
+            required = head if origin in {'uflinux', 'uflinux-settings'} else 'e6e88e712e67ae6a9cc9f04abdc7be9cc805cb63'
             if record['source_commit'] != required:
                 raise ValueError('Wrong source for ' + origin)
             current_identity = current_identity[1:]

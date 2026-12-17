@@ -66,7 +66,7 @@ jobs:
         env:
           MATRIX: ${{ steps.matrix.outputs.packages }}
         run: |
-          echo "matrix=$(jq -c '.include |= map(select(.package == "uflinux"))' <<< "$MATRIX")" >> "$GITHUB_OUTPUT"
+          echo "matrix=$(jq -c '.include |= map(select(.package == "uflinux" or .package == "uflinux-settings"))' <<< "$MATRIX")" >> "$GITHUB_OUTPUT"
       - name: Check Alpine, kernel and device dependencies
         env:
           IMAGE_MATRIX: ${{ steps.matrix.outputs.matrix }}
@@ -104,7 +104,7 @@ jobs:
           test "$GITHUB_REF" = refs/tags/v0.3.2
           base=e6e88e712e67ae6a9cc9f04abdc7be9cc805cb63
           git merge-base --is-ancestor "$base" HEAD
-          git diff --exit-code "$base" HEAD -- . ':!.github/workflows/build.yml' ':!tests' ':!aports/uflinux/uflinux-live-session' ':!aports/uflinux/APKBUILD' ':!aports/uflinux/uflinux-zram.initd' ':!aports/uflinux/uflinux-zram.confd' ':!docs/memory-compression.md' ':!scripts/merge-packages.py'
+          git diff --exit-code "$base" HEAD -- . ':!.github/workflows/build.yml' ':!tests' ':!aports/uflinux/uflinux-live-session' ':!aports/uflinux/APKBUILD' ':!aports/uflinux/artwork-NOTICE' ':!aports/uflinux-settings/APKBUILD' ':!settings/app/src/pages/preferences.rs' ':!aports/uflinux/uflinux-zram.initd' ':!aports/uflinux/uflinux-zram.confd' ':!docs/memory-compression.md' ':!scripts/merge-packages.py'
           run="repos/$GITHUB_REPOSITORY/actions/runs/49900704839"
           gh api "$run" | jq -e --arg sha "$base" '.head_sha == $sha and .event == "push" and .head_branch == "v0.3.2" and .run_attempt == 1'
           gh api "$run/jobs?per_page=100" | jq -e '[.jobs[] | select((.name | startswith("compile (")) and .conclusion == "success")] | length == 49'
@@ -244,11 +244,12 @@ jobs:
           pattern: package-shard-${{ matrix.arch }}-*
           merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
-      - name: Replace the superseded live-session package shard
-        run: rm -r 'out/package-shards/${{ matrix.arch }}/uflinux'
+      - name: Replace the superseded live-session and Settings packages
+        run: rm -r 'out/package-shards/${{ matrix.arch }}/uflinux' 'out/package-shards/${{ matrix.arch }}/uflinux-settings'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: package-shard-${{ matrix.arch }}-uflinux
+          pattern: package-shard-${{ matrix.arch }}-*
+          merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
       - name: Validate complete package set and combine build records
         run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
@@ -388,11 +389,12 @@ jobs:
           pattern: package-shard-${{ matrix.arch }}-*
           merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
-      - name: Replace the superseded live-session package shard
-        run: rm -r 'out/package-shards/${{ matrix.arch }}/uflinux'
+      - name: Replace the superseded live-session and Settings packages
+        run: rm -r 'out/package-shards/${{ matrix.arch }}/uflinux' 'out/package-shards/${{ matrix.arch }}/uflinux-settings'
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
-          name: package-shard-${{ matrix.arch }}-uflinux
+          pattern: package-shard-${{ matrix.arch }}-*
+          merge-multiple: true
           path: out/package-shards/${{ matrix.arch }}
       - name: Validate complete package set and combine build records
         run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
