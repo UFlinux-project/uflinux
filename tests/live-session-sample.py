@@ -37,6 +37,7 @@ after = sample()
 elapsed = time.monotonic() - start
 cpu = sum(after[p][1] - before[p][1] for p in before.keys() & after.keys())
 print("UFLINUX_LIVE_SAMPLE:" + json.dumps({
+    "process_pss_kib": sorted((row[0], row[2]) for row in after.values()),
     "pss_kib": sum(row[2] for row in after.values()),
     "cpu_percent_of_one_core": round(100 * cpu / (ticks * elapsed), 2),
     "processes": sorted(row[0] for row in after.values()),

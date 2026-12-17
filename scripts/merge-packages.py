@@ -25,6 +25,16 @@ def collect(out, arch, version):
         if (record['arch'], record['version'], record['package'], record['sources']) != (arch, version, origin, LOCK):
             raise ValueError('Mismatched build inputs in shard ' + origin)
         current_identity = [record[key] for key in ('source_commit', 'source_date_epoch', 'repository_url')]
+        # The release workflow checks all unchanged recipe sources against
+        # this exact build. Keep their original records and bind only the
+        # replaced package to the new tag, with matching epoch and repository.
+        if version == '0.3.2' and (shards / 'uflinux').is_dir():
+            import subprocess
+            head = subprocess.check_output(['git', 'rev-parse', 'HEAD'], text=True).strip()
+            required = head if origin == 'uflinux' else 'e6e88e712e67ae6a9cc9f04abdc7be9cc805cb63'
+            if record['source_commit'] != required:
+                raise ValueError('Wrong source for ' + origin)
+            current_identity = current_identity[1:]
         if identity is not None and current_identity != identity:
             raise ValueError('Package shards come from different builds')
         identity = current_identity
@@ -94,7 +104,7 @@ def collect(out, arch, version):
         if target.exists():
             shutil.rmtree(target)
         shutil.copytree(shard / 'inputs' / arch, target)
-    merged = dict(next(iter(records.values())))
+    merged = dict(records.get('uflinux', next(iter(records.values()))))
     merged.update(package=None, package_shards=list(origins_for(arch)), reused=reused, files={
         'packages/' + arch + '/' + name: {'sha256': sha(package), 'bytes': package.stat().st_size}
         for name, package in packages.items()})

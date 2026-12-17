@@ -23,7 +23,7 @@ class LiveSessionTests(unittest.TestCase):
             ("/dev/dri/renderD128", "live"), ("/sys/class/drm", "drm"),
         ):
             self.script = self.script.replace(original, str(self.root / replacement))
-        self.fake("desktop", '''test -z "${UFLINUX_SETUP_KEYMAP_FD:-}${UFLINUX_LIVE_SESSION:-}${WLR_RENDERER:-}${GSK_RENDERER:-}"
+        self.fake("desktop", '''test -z "${UFLINUX_SETUP_KEYMAP_FD:-}${UFLINUX_LIVE_SESSION:-}${WLR_RENDERER:-}${GSK_RENDERER:-}${GDK_DISABLE:-}"
 test ! -e "$XDG_RUNTIME_DIR/bus"
 echo desktop''')
         self.fake("dbus-run-session", '''test "$1" = --
@@ -61,6 +61,14 @@ echo "${WLR_RENDERER:-auto} ${GSK_RENDERER:-default} ${XKB_DEFAULT_LAYOUT:-us}:$
     def test_try_stops_bus_before_starting_desktop_once(self):
         self.assertEqual(self.launch('touch "$UFLINUX_LIVE_SESSION/desktop"'),
                          ["auto default us:", "desktop"])
+
+    def test_virtio_render_node_without_card_zero_uses_software(self):
+        node = self.root / "drm/renderD128/device"
+        node.mkdir(parents=True)
+        (node / "driver").symlink_to("/sys/bus/virtio/drivers/virtio_gpu")
+        self.assertEqual(self.launch(
+            'test "$GDK_DISABLE" = gl,vulkan; touch "$UFLINUX_LIVE_SESSION/desktop"'),
+            ["pixman cairo us:", "desktop"])
 
     def test_setup_has_no_keyboard_restart_file(self):
         self.assertEqual(self.launch('''

@@ -18,9 +18,18 @@ renderer=auto
 if [ -z "${WLR_RENDERER:-}${GSK_RENDERER:-}" ]; then
 	if [ ! -e /dev/dri/renderD128 ]; then
 		renderer=software
-	elif [ -r /sys/class/drm/card0/device/vendor ] &&
-		[ "$(cat /sys/class/drm/card0/device/vendor)" = 0x1af4 ]; then
-		renderer=software
+	else
+		# Firmware framebuffers can take card0. Check the driver bound
+		# to the render node, even when its PCI parent is one level up.
+		driver=$(readlink /sys/class/drm/renderD128/device/driver || :)
+		case "${driver##*/}" in
+			virtio_gpu|virtio-gpu) renderer=software ;;
+		esac
+		for vendor in /sys/class/drm/renderD128/device/vendor /sys/class/drm/renderD128/device/../vendor; do
+			if [ -r "$vendor" ] && [ "$(cat "$vendor")" = 0x1af4 ]; then
+				renderer=software
+			fi
+		done
 	fi
 fi
 
@@ -32,7 +41,10 @@ run_installer() (
 		export LD_LIBRARY_PATH=/usr/lib/uflinux-nvidia${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}
 	fi
 	if [ "$renderer" = software ]; then
+		# GTK can probe GL/Vulkan even with Cairo selected. Avoid
+		# initializing software GPU drivers in this process tree.
 		export WLR_RENDERER=pixman GSK_RENDERER=cairo
+		export GDK_DISABLE="${GDK_DISABLE:+$GDK_DISABLE,}gl,vulkan"
 	fi
 	exec dbus-run-session -- /usr/libexec/uflinux-setup/cage -s -mlast -d -- /usr/bin/uflinux-installer --live-session
 )
