@@ -265,33 +265,44 @@ for query, result, target in [
     if query == 'window previews':
         initial = state()['appearance']['window_previews']
         for expected in (not initial, initial):
-            switch = wait(lambda:control_for(target, ('switch', 'check box', 'toggle button')),
-                          'Missing preview switch')
-            if switch.queryAction().nActions:
-                click(switch)
-            else:
-                output = next(o for o in state()['displays']['outputs'] if o['enabled'])
-                # Search focuses and scrolls the row on a later GTK frame.
-                # AT-SPI can expose the switch before it has a usable position.
-                width = int(output['current']['width'] / output['scale'])
-                height = int(output['current']['height'] / output['scale'])
-                samples = []
-                def settled_switch():
+            # The search destination receives focus and scrolls into view
+            # on a later frame. Wait for the switch before injecting a key.
+            # A second activation is safe only when the daemon still reports
+            # the old value and the row has finished updating.
+            def preview_switch():
+                node = control_for(target, ('switch', 'check box', 'toggle button'))
+                if node is None:
+                    return None
+                flags = node.getState()
+                if flags.contains(pyatspi.STATE_SHOWING) and flags.contains(pyatspi.STATE_SENSITIVE):
+                    return node
+            def preview_changed():
+                return state()['appearance']['window_previews'] == expected
+            for attempt in range(3):
+                switch = wait(preview_switch, 'Missing visible preview switch')
+                if preview_changed():
+                    break
+                if switch.getState().contains(pyatspi.STATE_FOCUSED):
+                    command('wtype', '-k', 'space')
+                elif switch.queryAction().nActions:
+                    click(switch)
+                else:
+                    output = next(o for o in state()['displays']['outputs'] if o['enabled'])
                     bounds = switch.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
-                    x = bounds.x + bounds.width // 2
-                    y = bounds.y + bounds.height // 2
-                    if (not switch.getState().contains(pyatspi.STATE_SHOWING)
-                            or bounds.width <= 0 or bounds.height <= 0
-                            or not (0 <= x < width and 0 <= y < height)):
-                        samples.clear()
-                        return None
-                    samples.append((x, y))
-                    if len(samples) >= 4 and len(set(samples[-4:])) == 1:
-                        return str(x), str(y)
-                x, y = wait(settled_switch, 'Window preview switch did not settle on screen')
-                command('/tmp/uflinux-ui-driver/pointer-driver', x, y, x, y, str(width), str(height))
-            wait(lambda:state()['appearance']['window_previews'] == expected,
-                 'Window previews did not reach the daemon')
+                    assert bounds.width > 0 and bounds.height > 0, 'Unallocated preview switch'
+                    x, y = str(bounds.x + bounds.width // 2), str(bounds.y + bounds.height // 2)
+                    command('/tmp/uflinux-ui-driver/pointer-driver', x, y, x, y,
+                            str(int(output['current']['width'] / output['scale'])),
+                            str(int(output['current']['height'] / output['scale'])))
+                try:
+                    wait(preview_changed, 'Window previews did not reach the daemon')
+                    break
+                except AssertionError:
+                    if attempt == 2:
+                        raise
+                    pila_window('focus', app_id='org.uflinux.Settings')
+                    time.sleep(.5)
+            assert preview_changed(), 'Window previews reverted before persistence'
             config = Path(os.environ['XDG_CONFIG_HOME'], 'pila/uflinux-preferences.toml').read_text()
             assert ('switcher-previews = ' + str(expected).lower()) in config
     if query == 'delay':
