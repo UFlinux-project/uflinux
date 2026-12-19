@@ -962,7 +962,12 @@ class Builder:
             for device in ("null", "zero", "full", "random", "urandom", "tty"):
                 self.bind("/dev/" + device, "dev/" + device)
             self.bind("/dev/pts", "dev/pts")
-            self.bind("/dev/shm", "dev/shm")
+            # Package installation can reset directory modes. Never share the
+            # runner's POSIX shared memory with a build or verification root.
+            shm = self.root / "dev/shm"
+            shm.mkdir(exist_ok=True)
+            run(["mount", "-t", "tmpfs", "-o", "nosuid,nodev,mode=1777", "tmpfs", shm])
+            self.mounts.append(shm)
             # Builds do not need access to the host's sysfs/device topology.
             (self.root / "proc").mkdir(exist_ok=True)
             run(["mount", "-t", "proc", "proc", self.root / "proc"])
@@ -1900,6 +1905,8 @@ class Builder:
             for name, original in original_defaults.items():
                 (self.root / name).write_text(original)
         self.chroot("sh", "-ec", "id smoke >/dev/null 2>&1 || adduser -D -u 2000 smoke; addgroup smoke netdev")
+        # Restore the private mount's sticky, writable mode after apk setup.
+        self.chroot("chmod", "1777", "/dev/shm")
         report = self.out / "checks" / self.args.arch
         report.mkdir(parents=True, exist_ok=True)
         try:

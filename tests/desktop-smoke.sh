@@ -4,6 +4,20 @@ set -eu
 if [ "${UFLINUX_TEST_BUS:-}" != 1 ]; then
 	exec dbus-run-session -- env UFLINUX_TEST_BUS=1 sh -x "$0"
 fi
+# Exercise the same POSIX shared memory path as grim under the smoke UID.
+python3 - <<'PYSHM'
+import mmap
+from multiprocessing.shared_memory import SharedMemory
+
+size = 1920 * 1080 * 4
+buffer = SharedMemory(create=True, size=size)
+try:
+    buffer.unlink()
+    for offset in range(0, size, mmap.PAGESIZE):
+        buffer.buf[offset] = 1
+finally:
+    buffer.close()
+PYSHM
 export XDG_RUNTIME_DIR
 XDG_RUNTIME_DIR=$(mktemp -d)
 chmod 700 "$XDG_RUNTIME_DIR"
