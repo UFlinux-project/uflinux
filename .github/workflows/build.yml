@@ -86,6 +86,35 @@ jobs:
           go install github.com/rhysd/actionlint/cmd/actionlint@914e7df21a07ef503a81201c76d2b11c789d3fca
           "$(go env GOPATH)/bin/actionlint" -config-file .github/actionlint.yaml .github/workflows/*.yml
 
+  restore:
+    needs: checks
+    runs-on: ubuntu-26.04
+    permissions:
+      actions: read
+      contents: read
+    strategy:
+      fail-fast: false
+      matrix:
+        arch: [x86_64, aarch64, ppc64le]
+        kind: [image, signed, inputs]
+    steps:
+      - name: Recover verified v0.3.3 outputs from 535a2af
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          github-token: ${{ github.token }}
+          run-id: 50545116758
+          name: ${{ matrix.kind }}-${{ matrix.arch }}
+          path: recovered
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: ${{ matrix.kind }}-${{ matrix.arch }}
+          path: recovered
+          include-hidden-files: true
+          retention-days: 7
+          if-no-files-found: error
+          compression-level: 0
+          overwrite: true
+
   images:
     environment: ${{ needs.checks.outputs.release == 'true' && 'apk-signing' || 'unsigned-build' }}
     needs: checks
@@ -95,7 +124,11 @@ jobs:
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix: ${{ fromJSON(needs.checks.outputs.matrix) }}
+      matrix:
+        include:
+          - arch: riscv64
+            runner: ubuntu-26.04
+            cargo_jobs: 3
     runs-on: ${{ matrix.runner }}
     timeout-minutes: 350
     env:
@@ -187,7 +220,7 @@ jobs:
           overwrite: true
 
   vm:
-    needs: [checks, images]
+    needs: [checks, images, restore]
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -243,11 +276,11 @@ jobs:
           overwrite: true
 
   device-images:
-    needs: [checks, images]
+    needs: [checks, images, restore]
     # Outside releases and explicit manual requests the devices matrix is empty,
     # and Actions refuses to evaluate a strategy with no vectors at all.
     if: >-
-      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.images.result == 'success'
+      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.images.result == 'success' && needs.restore.result == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4

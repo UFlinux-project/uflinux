@@ -207,8 +207,9 @@ with tempfile.TemporaryDirectory() as testdir:
                 if process.poll() is None:
                     process.terminate()
                     process.wait(timeout=5)
+        # This command also starts a fresh process under qemu-user.
         rejected = subprocess.run(tool + ['--record', '--target', 'window'], env=env,
-                                  capture_output=True, timeout=5)
+                                  capture_output=True, timeout=STARTUP)
         assert rejected.returncode == 1 and b'Window recording is unavailable' in rejected.stderr
     finally:
         write_capture(before)
