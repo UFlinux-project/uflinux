@@ -4,14 +4,23 @@ set -eu
 media=$1
 initrd=$2
 work=$(mktemp -d)
-# proc and dev belong to the transaction only: the squashfs has to carry the installed
-# files, not the build machine's kernel and device trees.
+# Never compress or recursively remove a tree containing a live mount.
 detach() {
-	for node in proc dev; do
-		umount "$1/$node" 2>/dev/null || umount -l "$1/$node" 2>/dev/null || :
+	for node in dev proc; do
+		target="$work/root/$node"
+		if grep -Fq " $target " /proc/self/mountinfo; then
+			umount "$target" 2>/dev/null || umount -l "$target" || :
+		fi
 	done
+	awk -v root="$work/root" '
+		$5 == root || index($5, root "/") == 1 { print "Unexpected live mount: " $5; busy=1 }
+		END { if (!NR || busy) exit 1 }
+	' /proc/self/mountinfo >&2
 }
-trap 'detach "$work"; rm -rf "$work"' EXIT
+cleanup() {
+	detach && rm -rf "$work"
+}
+trap cleanup EXIT
 mkdir -p "$work/root/proc" "$work/root/dev"
 # An apk that finds no proc and no dev in the root it installs into runs every package
 # script in a new mount namespace, which it first has to make its own root mount
@@ -25,9 +34,9 @@ tar -xOzf "$media"/*.apkovl.tar.gz etc/apk/world > "$work/world"
 grep -v '^uflinux-live$' "$work/world" > "$work/base"
 xargs apk --root "$work/root" --keys-dir "${APKROOT:?}/etc/apk/keys" --initdb --no-network \
     --repositories-file /dev/null --repository "$media/apks/${ARCH:?}/Packages.adb" add < "$work/base"
-detach "$work"
+detach
 rm -f "$work/root/etc/machine-id" "$work/root/var/lib/dbus/machine-id"
-mksquashfs "$work/root" "$media/desktop.squashfs" -noappend -comp zstd -Xcompression-level 9 -b 256K -no-progress
+mksquashfs "$work/root" "$media/desktop.squashfs" -one-file-system -noappend -comp zstd -Xcompression-level 9 -b 256K -no-progress
 sum=$(sha256sum "$media/desktop.squashfs")
 printf '%s\n' "${sum%% *}" > "$work/desktop.sha256"
 # Linux unpacks concatenated initramfs archives. Keep the digest inside the
