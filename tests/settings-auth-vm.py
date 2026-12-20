@@ -22,6 +22,29 @@ def environment():
     raise AssertionError('Graphical Settings service is missing')
 def demote():
     os.initgroups(user.pw_name,user.pw_gid);os.setgid(user.pw_gid);os.setuid(user.pw_uid)
+def wait_prompt(record):
+    # Both GTK agents present a password entry. Only send QMP input after
+    # the compositor reports the same focused dialog across two polls.
+    env = environment()
+    prompts = {('org.uflinux.Desktop', 'Authentication Required'),
+               ('org.uflinux.Settings', 'Administrator authorization')}
+    deadline = time.monotonic() + 40
+    previous = None
+    while time.monotonic() < deadline:
+        if record.exists():
+            raise AssertionError('Request finished before keyboard input: ' + record.read_text())
+        data = subprocess.check_output(['pila', 'msg', '--json', 'windows'],
+                                       env=env, preexec_fn=demote, timeout=5)
+        focused = next((w for w in json.loads(data)['windows'] if w['focused']), {})
+        if (focused.get('app_id'), focused.get('title')) in prompts:
+            if previous is not None and previous == focused['id']:
+                return
+            previous = focused['id']
+        else:
+            previous = None
+        time.sleep(0.5)
+    raise AssertionError('Authorization dialog did not acquire focus: ' + repr(focused))
+
 mode=sys.argv[1]
 record=Path('/run/uflinux-auth-'+('grant' if 'grant' in mode else 'cancel')+'.json')
 if mode.startswith('start-'):
@@ -31,16 +54,13 @@ if mode.startswith('start-'):
     if child==0:
         result=subprocess.run(['uflinux-settingsctl','request'],input=json.dumps({'action':'system','operation':{'operation':'set-power-buttons','on_ac':'nothing','on_battery':'nothing'}}),
             env=environment(),preexec_fn=demote,text=True,capture_output=True,timeout=60)
-        record.write_text(json.dumps({'returncode':result.returncode,'stderr':result.stderr}))
+        pending = record.with_suffix('.tmp')
+        pending.write_text(json.dumps({'returncode':result.returncode,'stderr':result.stderr}))
+        pending.replace(record)
         os._exit(0)
-    time.sleep(2)
-    assert not record.exists(), 'Authorization completed without showing the GTK agent prompt'
-    print('The real polkit request is pending',flush=True)
-elif mode=='probe-cancel':
-    print('cancel-finished' if record.exists() else 'cancel-pending',flush=True)
+    wait_prompt(record)
+    print('GTK authorization dialog has focus', flush=True)
 else:
-    # The prompt maps asynchronously after polkit activates the agent, so a
-    # late Alt+F4 can legitimately take up to a minute to reach the dialog.
     for _ in range(600):
         if record.exists():break
         time.sleep(.1)

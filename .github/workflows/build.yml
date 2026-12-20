@@ -98,16 +98,18 @@ jobs:
         arch: [x86_64, aarch64, ppc64le, riscv64]
         kind: [image, signed, inputs]
         include:
+          - {kind: device-images-vm, arch: x86_64}
+          - {kind: device-images-vm, arch: aarch64}
           - {kind: device-images-pc-xfs, arch: x86_64}
           - {kind: device-images-rpi, arch: aarch64}
           - {kind: device-images-qcs6490, arch: aarch64}
           - {kind: device-images-spacemit-k1, arch: riscv64}
     steps:
-      - name: Recover verified v0.3.3 outputs from 9d90c2f
+      - name: Recover verified v0.3.3 outputs from f216dbb
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           github-token: ${{ github.token }}
-          run-id: 50552844511
+          run-id: 50558339851
           name: ${{ matrix.kind }}-${{ matrix.arch }}
           path: recovered
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -121,10 +123,12 @@ jobs:
           overwrite: true
 
   vm:
-    needs: [checks, restore]
+    needs: checks
+    permissions:
+      contents: read
+      actions: read
     strategy:
       fail-fast: false
-      max-parallel: 2
       matrix: ${{ fromJSON(needs.checks.outputs.vm) }}
     runs-on: ubuntu-26.04
     timeout-minutes: 350
@@ -134,6 +138,8 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
+          run-id: 50558339851
+          github-token: ${{ github.token }}
           name: image-${{ matrix.arch }}
           path: out
       - name: Install emulators and firmware
@@ -174,88 +180,6 @@ jobs:
           retention-days: 7
           path: out/vm
           if-no-files-found: error
-          overwrite: true
-
-  device-images:
-    needs: [checks, restore]
-    # Outside releases and explicit manual requests the devices matrix is empty,
-    # and Actions refuses to evaluate a strategy with no vectors at all.
-    if: >-
-      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.restore.result == 'success'
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        include:
-          - {device: vm, arch: x86_64, runner: ubuntu-26.04, experimental: 'false'}
-          - {device: vm, arch: aarch64, runner: ubuntu-26.04-arm, experimental: 'false'}
-    runs-on: ${{ matrix.runner }}
-    # Experimental targets are not allowed to fail a release; their logs and any
-    # image they do produce are still published by the device-assets job.
-    continue-on-error: ${{ matrix.experimental == 'true' }}
-    timeout-minutes: 350
-    env:
-      RETAIN_REBUILD_INPUTS: ${{ needs.checks.outputs.retain }}
-      SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
-      APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
-      RELEASE: ${{ needs.checks.outputs.release }}
-      UFLINUX_KERNEL_TAG: ${{ needs.checks.outputs.kernel_tag }}
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          name: signed-${{ matrix.arch }}
-          path: out
-      - run: sh scripts/ci-preflight.sh '${{ matrix.arch }}' device
-      - name: Assemble device from the same signed package set as the ISO
-        run: |
-          release_args=()
-          if [ "$RELEASE" = true ]; then release_args+=(--release); fi
-          build_args=(--arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}')
-          sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_REF,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh "${build_args[@]}" --device '${{ matrix.device }}' --stage device "${release_args[@]}"
-      - name: Boot and verify GRUB device images
-        if: matrix.device == 'vm' || startsWith(matrix.device, 'pc-')
-        run: |
-          arch='${{ matrix.arch }}'
-          if [ "$arch" = aarch64 ]; then
-            sudo python3 scripts/apt-install.py qemu-system-arm qemu-efi-aarch64 python3-pexpect ipxe-qemu
-          else
-            sudo python3 scripts/apt-install.py qemu-system-x86 ovmf python3-pexpect
-          fi
-          device='${{ matrix.device }}'
-          modes=(uefi)
-          if [[ "$device" == pc-* ]]; then modes+=(bios); fi
-          # The boot stages above run under sudo, so out/checks belongs to root
-          # and this unprivileged step could not create a log in it. The boot
-          # transcript gets a directory of its own, like the vm job's out/vm.
-          for mode in "${modes[@]}"; do
-            python3 scripts/device-vm-test.py --arch "$arch" --device "$device" --mode "$mode" \
-              --image "out/devices/$arch/uflinux-${{ needs.checks.outputs.version }}-$device-$arch.img.zst" \
-              --log "out/device-boot/$arch/device-$device-$mode-boot.log"
-          done
-      - name: Upload build diagnostics on failure
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: device-diagnostics-${{ matrix.device }}-${{ matrix.arch }}
-          path: |
-            out/checks/${{ matrix.arch }}
-            out/device-boot/${{ matrix.arch }}
-          if-no-files-found: ignore
-          retention-days: 7
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: device-images-${{ matrix.device }}-${{ matrix.arch }}
-          retention-days: ${{ needs.checks.outputs.retain == 'true' && 7 || 2 }}
-          path: |
-            out/devices
-            out/metadata
-            out/checks
-          if-no-files-found: error
-          compression-level: 0
           overwrite: true
 
   prepare-repo:
@@ -410,7 +334,7 @@ jobs:
       - run: python3 scripts/release.py publish --version "$VERSION"
 
   device-assets:
-    needs: [checks, publish, device-images]
+    needs: [checks, publish, restore]
     if: always() && needs.publish.result == 'success'
     # Device images are supplementary: they attach to the published release, but a
     # missing or failed image never stops the ISOs and repository from being published.
