@@ -10,10 +10,21 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from vm_control import qmp, memory_mib, check_boot_errors, expect_login_prompt, auth_controls, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT, root_filesystem
+from vm_control import qmp, memory_mib, check_boot_errors, expect_login_prompt, auth_controls, masked_length, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT, root_filesystem
 
 
 class GreeterTests(unittest.TestCase):
+    def test_masked_length_ignores_blinking_caret(self):
+        for background in (30, 240):
+            pixels = bytearray([background] * (380 * 40 * 3))
+            for x in range(380):
+                for y in range(40):
+                    if (40 <= x < 250 and x % 10 < 6 and 17 <= y < 23) or x == 251:
+                        i = (380 * y + x) * 3
+                        pixels[i:i+3] = bytes([255 - background] * 3)
+            frame = b'P6\n380 40\n255\n' + pixels
+            self.assertEqual(masked_length(frame, dict(x=0, width=380), (100, 20)), 21)
+
     def test_auth_controls_require_painted_button_in_dialog(self):
         dialog = dict(x=0, y=0, width=290, height=225)
         entry, button = auth_controls(self.frame(password=True), dialog)

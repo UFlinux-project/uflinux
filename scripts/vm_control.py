@@ -234,6 +234,31 @@ def live_choices(frame):
             ((left + right) // 2, y, width, height))
 
 
+def masked_length(frame, dialog, entry):
+    """Count separate password bullets inside the GTK entry, ignoring the caret."""
+    _, dimensions, _, pixels = frame.split(b"\n", 3)
+    width, height = map(int, dimensions.split())
+    y = entry[1]
+    left = dialog["x"] + 30
+    right = dialog["x"] + dialog["width"] - 30
+    if not (0 <= left < right <= width and 10 <= y < height - 10):
+        raise ValueError("Password field is outside the display")
+    # Sample the unused right end for the field background, in either theme.
+    def intensity(x, row):
+        i = 3 * (row * width + x)
+        return sum(pixels[i:i+3]) // 3
+    background = intensity(right - 5, y)
+    count = run = 0
+    for x in range(left, right):
+        ink = sum(abs(intensity(x, row) - background) > 85 for row in range(y-9, y+10))
+        if 2 <= ink <= 13:
+            run += 1
+        else:
+            count += run >= 3
+            run = 0
+    return count
+
+
 def auth_controls(frame, dialog):
     """Find the painted GTK suggested action inside the focused dialog."""
     magic, dimensions, maximum, pixels = frame.split(b"\n", 3)

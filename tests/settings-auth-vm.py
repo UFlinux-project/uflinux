@@ -35,7 +35,12 @@ def wait_prompt(record):
             raise AssertionError('Request finished before keyboard input: ' + record.read_text())
         data = subprocess.check_output(['pila', 'msg', '--json', 'windows'],
                                        env=env, preexec_fn=demote, timeout=5)
-        focused = next((w for w in json.loads(data)['windows'] if w['focused']), {})
+        windows = json.loads(data)['windows']
+        focused = next((w for w in windows if w['focused']), {})
+        prompt = next((w for w in windows if (w.get('app_id'), w.get('title')) in prompts), None)
+        if prompt and not prompt['focused']:
+            subprocess.run(['pila', 'msg', 'focus', prompt['id']], env=env,
+                           preexec_fn=demote, timeout=5, check=True)
         if (focused.get('app_id'), focused.get('title')) in prompts:
             if previous is not None and previous == focused['id']:
                 return {k: focused[k] for k in ('x', 'y', 'width', 'height')}

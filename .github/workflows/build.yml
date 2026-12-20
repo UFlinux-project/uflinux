@@ -108,11 +108,11 @@ jobs:
           - {kind: device-images-qcs6490, arch: aarch64}
           - {kind: device-images-spacemit-k1, arch: riscv64}
     steps:
-      - name: Recover verified v0.3.3 outputs from 9ddca33
+      - name: Recover verified v0.3.3 outputs from 8a7c2fe
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           github-token: ${{ github.token }}
-          run-id: 50563195052
+          run-id: 50566083025
           name: ${{ matrix.kind }}-${{ matrix.arch }}
           path: recovered
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -143,7 +143,7 @@ jobs:
           persist-credentials: false
       - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
-          run-id: 50563195052
+          run-id: 50566083025
           github-token: ${{ github.token }}
           name: image-${{ matrix.arch }}
           path: out

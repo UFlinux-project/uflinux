@@ -19,7 +19,7 @@ from builder import LOCK, sha
 from boot_frames import describe, trace
 from vm_control import (NEXT_KEY, complete_first_boot, wait_for_screen, press_for_screen, wizard_next,
                         qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen, DESKTOP_PACKAGES,
-                        auth_controls, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
+                        auth_controls, masked_length, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
                         root_filesystem)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -778,38 +778,47 @@ def main():
                 request("screendump", {"filename":str(out / "start-menu.ppm")})
                 request("send-key", {"keys":[{"type":"qcode","data":"meta_l"}],"hold-time":100})
             time.sleep(1)
-            # Launch from pila so the agent belongs to the actual graphical session.
-            with qmp(state) as request:
-                request("send-key", {"keys":[{"type":"qcode","data":"meta_l"},{"type":"qcode","data":"i"}]})
-            time.sleep(2)
+            # The resident desktop registers polkit after its first panel frame.
+            # Opening Settings here races its window against the modal prompt.
             transfer(child, ROOT / "tests/settings-auth-vm.py", "/run/uflinux-settings-auth.py")
-            guest(child,"python3 /run/uflinux-settings-auth.py start-cancel")
-            # The guest waits for the focused GTK dialog before returning.
-            # Send one close chord so it cannot spill into the next request.
-            with qmp(state) as request:
-                request("send-key", {"keys":[{"type":"qcode","data":"alt"},{"type":"qcode","data":"f4"}]})
-            guest(child,"python3 /run/uflinux-settings-auth.py check-cancel")
-            reply = guest(child, "python3 /run/uflinux-settings-auth.py start-grant")
-            dialog = json.loads(re.search(r"AUTH_DIALOG:(\{[^\r\n]*\})", reply).group(1))
-            frame = (out / "authorization-prompt.ppm").resolve()
-            with qmp(state) as request:
-                for _ in range(24):
-                    request("screendump", {"filename": str(frame)})
-                    controls = auth_controls(frame.read_bytes(), dialog)
-                    if controls:
-                        break
-                    time.sleep(0.5)
-                else:
-                    raise RuntimeError(f"Authenticate button did not paint in {dialog}")
-                entry, authenticate = controls
-                click(request, entry)
-                time.sleep(0.5)
-                for character in "uflinux-test-password":
-                    press_key(request, "minus" if character == "-" else character)
-                    time.sleep(0.1)
-                time.sleep(0.5)
-                click(request, authenticate)
-            guest(child, "python3 /run/uflinux-settings-auth.py check-grant")
+            for action in ("cancel", "grant"):
+                command_line = "python3 /run/uflinux-settings-auth.py "
+                reply = guest(child, command_line + "start-" + action)
+                dialog = json.loads(re.search(r"AUTH_DIALOG:(\{[^\r\n]*\})", reply).group(1))
+                frame = (out / f"authorization-{action}.ppm").resolve()
+                with qmp(state) as request:
+                    for _ in range(24):
+                        request("screendump", {"filename": str(frame)})
+                        controls = auth_controls(frame.read_bytes(), dialog)
+                        if controls:
+                            break
+                        time.sleep(0.5)
+                    else:
+                        raise RuntimeError(f"Authenticate button did not paint in {dialog}")
+                    entry, authenticate = controls
+                    if action == "cancel":
+                        # Click the first button in the same row, without a global shortcut.
+                        click(request, (dialog["x"] + 60, *authenticate[1:]))
+                    else:
+                        click(request, entry)
+                        time.sleep(0.5)
+                        password = "uflinux-test-password"
+                        for character in password:
+                            press_key(request, "minus" if character == "-" else character)
+                            time.sleep(0.1)
+                        # Keep frames containing input out of the uploaded diagnostics.
+                        private = (state / "input.ppm").resolve()
+                        for _ in range(20):
+                            time.sleep(0.3)
+                            request("screendump", {"filename": str(private)})
+                            length = masked_length(private.read_bytes(), dialog, entry)
+                            private.unlink()
+                            if length == len(password):
+                                break
+                        else:
+                            raise RuntimeError(f"GTK field showed {length} of {len(password)} masked characters")
+                        click(request, authenticate)
+                guest(child, command_line + "check-" + action)
             transfer(child, ROOT / "tests/settings-power-vm.py", "/run/uflinux-settings-power.py")
             power = guest(child, "python3 /run/uflinux-settings-power.py")
             power_report = json.loads(re.search(r"UFLINUX_POWER_VM:(\{[^\r\n]*\})", power).group(1))
