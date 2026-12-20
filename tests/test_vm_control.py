@@ -10,10 +10,18 @@ import unittest
 from unittest.mock import patch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from vm_control import qmp, memory_mib, check_boot_errors, expect_login_prompt, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT, root_filesystem
+from vm_control import qmp, memory_mib, check_boot_errors, expect_login_prompt, auth_controls, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT, root_filesystem
 
 
 class GreeterTests(unittest.TestCase):
+    def test_auth_controls_require_painted_button_in_dialog(self):
+        dialog = dict(x=0, y=0, width=290, height=225)
+        entry, button = auth_controls(self.frame(password=True), dialog)
+        self.assertEqual(button, (190, 185, 300, 230))
+        self.assertEqual(entry, (190, 147, 300, 230))
+        self.assertIsNone(auth_controls(self.frame(password=True, button=False), dialog))
+        self.assertIsNone(auth_controls(self.frame(password=True), dict(dialog, x=200)))
+
     def frame(self, password=False, button=True):
         width, height = 300, 230
         pixels = bytearray(bytes((33, 33, 36)) * width * height)

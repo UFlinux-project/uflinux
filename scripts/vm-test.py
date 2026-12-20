@@ -19,7 +19,7 @@ from builder import LOCK, sha
 from boot_frames import describe, trace
 from vm_control import (NEXT_KEY, complete_first_boot, wait_for_screen, press_for_screen, wizard_next,
                         qmp, memory_mib, check_boot_errors, expect_login_prompt, ConsoleScreen, DESKTOP_PACKAGES,
-                        greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
+                        auth_controls, greeter_button, live_choices, press_key, DOAS_PROMPT, PASSWORD_PROMPT, SHELL_PROMPT,
                         root_filesystem)
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -789,13 +789,27 @@ def main():
             with qmp(state) as request:
                 request("send-key", {"keys":[{"type":"qcode","data":"alt"},{"type":"qcode","data":"f4"}]})
             guest(child,"python3 /run/uflinux-settings-auth.py check-cancel")
-            guest(child,"python3 /run/uflinux-settings-auth.py start-grant")
+            reply = guest(child, "python3 /run/uflinux-settings-auth.py start-grant")
+            dialog = json.loads(re.search(r"AUTH_DIALOG:(\{[^\r\n]*\})", reply).group(1))
+            frame = (out / "authorization-prompt.ppm").resolve()
             with qmp(state) as request:
-                for character in "uflinux-test-password\n":
-                    key={"\n":"ret","-":"minus"}.get(character,character)
-                    press_key(request, key)
-                    time.sleep(0.1)  # Allow the emulated keyboard to drain between keys.
-            guest(child,"python3 /run/uflinux-settings-auth.py check-grant")
+                for _ in range(24):
+                    request("screendump", {"filename": str(frame)})
+                    controls = auth_controls(frame.read_bytes(), dialog)
+                    if controls:
+                        break
+                    time.sleep(0.5)
+                else:
+                    raise RuntimeError(f"Authenticate button did not paint in {dialog}")
+                entry, authenticate = controls
+                click(request, entry)
+                time.sleep(0.5)
+                for character in "uflinux-test-password":
+                    press_key(request, "minus" if character == "-" else character)
+                    time.sleep(0.1)
+                time.sleep(0.5)
+                click(request, authenticate)
+            guest(child, "python3 /run/uflinux-settings-auth.py check-grant")
             transfer(child, ROOT / "tests/settings-power-vm.py", "/run/uflinux-settings-power.py")
             power = guest(child, "python3 /run/uflinux-settings-power.py")
             power_report = json.loads(re.search(r"UFLINUX_POWER_VM:(\{[^\r\n]*\})", power).group(1))

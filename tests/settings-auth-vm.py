@@ -38,7 +38,7 @@ def wait_prompt(record):
         focused = next((w for w in json.loads(data)['windows'] if w['focused']), {})
         if (focused.get('app_id'), focused.get('title')) in prompts:
             if previous is not None and previous == focused['id']:
-                return
+                return {k: focused[k] for k in ('x', 'y', 'width', 'height')}
             previous = focused['id']
         else:
             previous = None
@@ -53,15 +53,14 @@ if mode.startswith('start-'):
     child=os.fork()
     if child==0:
         result=subprocess.run(['uflinux-settingsctl','request'],input=json.dumps({'action':'system','operation':{'operation':'set-power-buttons','on_ac':'nothing','on_battery':'nothing'}}),
-            env=environment(),preexec_fn=demote,text=True,capture_output=True,timeout=60)
+            env=environment(),preexec_fn=demote,text=True,capture_output=True,timeout=120)
         pending = record.with_suffix('.tmp')
         pending.write_text(json.dumps({'returncode':result.returncode,'stderr':result.stderr}))
         pending.replace(record)
         os._exit(0)
-    wait_prompt(record)
-    print('GTK authorization dialog has focus', flush=True)
+    print('AUTH_DIALOG:' + json.dumps(wait_prompt(record)), flush=True)
 else:
-    for _ in range(600):
+    for _ in range(1200):
         if record.exists():break
         time.sleep(.1)
     else:raise AssertionError('Authorization did not finish')
