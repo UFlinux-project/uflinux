@@ -300,7 +300,7 @@ zstd -d < uflinux-0.1.0-rpi-aarch64.img.zst | sudo dd of=/dev/sdX bs=8M oflag=di
 sync
 ```
 
-The uncompressed image is 6144 MiB (5120 MiB for `vm`), so any larger card, eMMC
+The uncompressed image is 6144 MiB, so any larger card, eMMC
 or disk works. Verify the checksum sidecar and the
 GitHub attestation first:
 

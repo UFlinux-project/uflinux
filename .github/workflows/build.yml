@@ -95,14 +95,19 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        arch: [x86_64, aarch64, ppc64le]
+        arch: [x86_64, aarch64, ppc64le, riscv64]
         kind: [image, signed, inputs]
+        include:
+          - {kind: device-images-pc-xfs, arch: x86_64}
+          - {kind: device-images-rpi, arch: aarch64}
+          - {kind: device-images-qcs6490, arch: aarch64}
+          - {kind: device-images-spacemit-k1, arch: riscv64}
     steps:
-      - name: Recover verified v0.3.3 outputs from 535a2af
+      - name: Recover verified v0.3.3 outputs from 9d90c2f
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
         with:
           github-token: ${{ github.token }}
-          run-id: 50545116758
+          run-id: 50552844511
           name: ${{ matrix.kind }}-${{ matrix.arch }}
           path: recovered
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
@@ -115,112 +120,8 @@ jobs:
           compression-level: 0
           overwrite: true
 
-  images:
-    environment: ${{ needs.checks.outputs.release == 'true' && 'apk-signing' || 'unsigned-build' }}
-    needs: checks
-    permissions:
-      contents: read
-      actions: read
-    strategy:
-      fail-fast: false
-      max-parallel: 4
-      matrix:
-        include:
-          - arch: riscv64
-            runner: ubuntu-26.04
-            cargo_jobs: 3
-    runs-on: ${{ matrix.runner }}
-    timeout-minutes: 350
-    env:
-      RETAIN_REBUILD_INPUTS: ${{ needs.checks.outputs.retain }}
-      SOURCE_DATE_EPOCH: ${{ needs.checks.outputs.epoch }}
-      APK_REPOSITORY_URL: ${{ vars.APK_REPOSITORY_URL }}
-      RELEASE: ${{ needs.checks.outputs.release }}
-      UFLINUX_KERNEL_TAG: ${{ needs.checks.outputs.kernel_tag }}
-      GH_TOKEN: ${{ github.token }}
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-        with:
-          persist-credentials: false
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
-        with:
-          # v0.3.3 recovery from the unchanged package sources in 082dcb7.
-          github-token: ${{ github.token }}
-          run-id: 50516171861
-          pattern: package-shard-${{ matrix.arch }}-*
-          merge-multiple: true
-          path: out/package-shards/${{ matrix.arch }}
-      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
-        with:
-          # v0.3.3 recovery from the unchanged package sources in 082dcb7.
-          github-token: ${{ github.token }}
-          run-id: 50516171861
-          name: pinned-apps
-          path: out/app-snapshot
-      - name: Validate complete package set and combine build records
-        run: python3 scripts/merge-packages.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}'
-      - run: sh scripts/ci-preflight.sh '${{ matrix.arch }}'
-      - name: Sign packages and assemble ISO
-        env:
-          APK_SIGNING_PRIVATE_KEY: ${{ needs.checks.outputs.release == 'true' && secrets.APK_SIGNING_PRIVATE_KEY || '' }}
-          APK_SIGNING_PUBLIC_KEY: ${{ needs.checks.outputs.release == 'true' && secrets.APK_SIGNING_PUBLIC_KEY || '' }}
-        run: |
-          release_args=()
-          if [ "$RELEASE" = true ]; then release_args+=(--release); fi
-          for stage in sign image; do
-            sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,GITHUB_REF,APK_SIGNING_PRIVATE_KEY,APK_SIGNING_PUBLIC_KEY,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage "$stage" "${release_args[@]}"
-          done
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
-        if: needs.checks.outputs.devices_enabled == 'true'
-        with:
-          name: signed-${{ matrix.arch }}
-          path: |
-            out/repository
-            out/app-snapshot/${{ matrix.arch }}
-          retention-days: ${{ needs.checks.outputs.retain == 'true' && 7 || 2 }}
-          if-no-files-found: error
-          compression-level: 0
-          overwrite: true
-      - name: Verify signatures, desktop and installer checks
-        run: |
-          release_args=()
-          if [ "$RELEASE" = true ]; then release_args+=(--release); fi
-          sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage verify "${release_args[@]}"
-      - name: Exercise release signing and key cleanup with a disposable key
-        if: matrix.arch == 'x86_64'
-        run: sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,GH_TOKEN python3 tests/signing-smoke.py --arch x86_64 --version '${{ needs.checks.outputs.version }}'
-      - name: Upload verification diagnostics on failure
-        if: failure()
-        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: diagnostics-${{ matrix.arch }}
-          path: out/checks/${{ matrix.arch }}
-          if-no-files-found: ignore
-          retention-days: 7
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        with:
-          name: image-${{ matrix.arch }}
-          retention-days: ${{ needs.checks.outputs.retain == 'true' && 7 || 2 }}
-          path: |
-            out/images
-            out/repository
-            out/metadata
-            out/checks
-          if-no-files-found: error
-          compression-level: 0
-          overwrite: true
-      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
-        if: needs.checks.outputs.retain == 'true'
-        with:
-          name: inputs-${{ matrix.arch }}
-          retention-days: 7
-          path: out/inputs
-          if-no-files-found: error
-          compression-level: 0
-          overwrite: true
-
   vm:
-    needs: [checks, images, restore]
+    needs: [checks, restore]
     strategy:
       fail-fast: false
       max-parallel: 2
@@ -276,15 +177,18 @@ jobs:
           overwrite: true
 
   device-images:
-    needs: [checks, images, restore]
+    needs: [checks, restore]
     # Outside releases and explicit manual requests the devices matrix is empty,
     # and Actions refuses to evaluate a strategy with no vectors at all.
     if: >-
-      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.images.result == 'success' && needs.restore.result == 'success'
+      !cancelled() && needs.checks.outputs.devices_enabled == 'true' && needs.restore.result == 'success'
     strategy:
       fail-fast: false
       max-parallel: 4
-      matrix: ${{ fromJSON(needs.checks.outputs.devices) }}
+      matrix:
+        include:
+          - {device: vm, arch: x86_64, runner: ubuntu-26.04, experimental: 'false'}
+          - {device: vm, arch: aarch64, runner: ubuntu-26.04-arm, experimental: 'false'}
     runs-on: ${{ matrix.runner }}
     # Experimental targets are not allowed to fail a release; their logs and any
     # image they do produce are still published by the device-assets job.
@@ -357,7 +261,7 @@ jobs:
   prepare-repo:
     environment: ${{ needs.checks.outputs.release == 'true' && 'apk-signing' || 'unsigned-build' }}
     if: needs.checks.outputs.release == 'true'
-    needs: [checks, images, vm]
+    needs: [checks, restore, vm]
     runs-on: ubuntu-26.04
     concurrency:
       group: release-publication
