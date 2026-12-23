@@ -369,7 +369,7 @@ check(re.search(r"^export CARGO_PROFILE_RELEASE_LTO=\S+", recipe, re.M), "abuild
 for origin in ("uflinux-lockscreen",):
     check("export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in (ROOT / "aports" / origin / "APKBUILD").read_text(), \
         f"{origin} must build with -Os")
-for origin in ("connman", "gpu-screen-recorder"):
+for origin in ("connman", "gpu-screen-recorder", "uflinux-compositor"):
     recipe = (ROOT / "aports" / origin / "APKBUILD").read_text()
     for flag in ("clang-23", "-O3", "-flto=full", "-fprofile-generate", "-fprofile-use=", "llvm-bolt"):
         check(flag in recipe, f"{origin} recipe is missing {flag}")

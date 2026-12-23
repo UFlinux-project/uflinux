@@ -166,9 +166,9 @@ jobs:
           if [ "${{ matrix.settings_pgo }}" = true ]; then args+=(--settings-pgo); fi
           timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '210m' || '345m' }} sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,UFLINUX_ANANICY_INPUTS,GH_TOKEN bash scripts/build.sh --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --stage packages --package '${{ matrix.package }}' "${args[@]}"
       - name: Compare a clean native rebuild
-        if: matrix.arch == 'x86_64' && steps.reuse.outputs.reused != 'true'
+        if: (matrix.arch == 'x86_64' || (matrix.arch == 'aarch64' && matrix.package == 'uflinux-compositor')) && steps.reuse.outputs.reused != 'true'
         run: |
-          timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '120m' || '40m' }} sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,UFLINUX_ANANICY_INPUTS,GH_TOKEN python3 scripts/reproducibility.py --arch x86_64 --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
+          timeout --signal=INT --kill-after=60s ${{ matrix.settings_pgo && '120m' || '40m' }} sudo --preserve-env=RETAIN_REBUILD_INPUTS,SOURCE_DATE_EPOCH,APK_REPOSITORY_URL,CARGO_BUILD_JOBS,GITHUB_REPOSITORY,GITHUB_SHA,UFLINUX_KERNEL_TAG,UFLINUX_ANANICY_INPUTS,GH_TOKEN python3 scripts/reproducibility.py --arch '${{ matrix.arch }}' --version '${{ needs.checks.outputs.version }}' --package '${{ matrix.package }}'
       - uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         if: success() && steps.reuse.outputs.reused != 'true' && steps.cache.outputs.cache-hit != 'true'
         with:

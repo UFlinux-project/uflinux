@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Refresh checksums for declared UFlinux sources outside the generated workspace archive."""
+"""Refresh checksums for UFlinux sources whose hashes are known before staging."""
 import hashlib
 import json
 from pathlib import Path
@@ -15,10 +15,17 @@ lock = json.loads((root / "config/sources.lock.json").read_text())
 def refresh(path):
     text = path.read_text()
     sources = shlex.split(re.search(r'^source="([^"]+)"', text, re.M).group(1))
+    # The builder supplies and hashes these sources when staging the recipes.
+    staged_sources = {"uflinux-settings-$_workspace_version.tar"}
+    if path.parent.name == "uflinux-ananicy":
+        staged_sources.update({
+            "ananicy-cpp-$_daemonver.tar.gz",
+            "cachyos-ananicy-rules-$_rulesver.tar.gz",
+            "upstream.json",
+        })
     checksums = []
     for source in sources:
-        if source == "uflinux-settings-$_workspace_version.tar":
-            # Generated and hashed by the builder when staging the Cargo workspace.
+        if source in staged_sources:
             continue
         alias, separator, url = source.partition("::")
         if not separator:
@@ -41,5 +48,6 @@ def refresh(path):
         path.write_text(updated)
 
 
-for origin in ("uflinux", "uflinux-grub", "uflinux-install", "uflinux-compositor", "uflinux-rv2-powervr"):
+for origin in ("uflinux", "uflinux-ananicy", "uflinux-grub", "uflinux-install", "uflinux-compositor",
+               "uflinux-rv2-powervr"):
     refresh(root / "aports" / origin / "APKBUILD")

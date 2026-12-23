@@ -444,7 +444,7 @@ APPS_TRUSTED_KEY = "etc/apk/keys/" + APPS_KEY
 APPS_BUNDLED_KEY = PROJECT / ("aports/uflinux/" + APPS_KEY)
 APPS_TRUSTED_KEYS = ((APPS_TRUSTED_KEY, APPS_BUNDLED_KEY),)
 PROFILE_ARCHES = {"x86_64", "aarch64"}
-CLANG_APORTS = {"connman", "gpu-screen-recorder"}
+CLANG_APORTS = {"connman", "gpu-screen-recorder", "uflinux-compositor"}
 CLANG_APORT_PROFILES = "clang-aport-profiles.tar.gz"
 PACKAGE_NAMES = {
     ananicy_sources.PACKAGE: {ananicy_sources.PACKAGE},
@@ -1082,7 +1082,8 @@ class Builder:
         directory = f"cd /project/aports/{origin} && "
         if origin == "musl":
             env = dict(env, SOURCE_DATE_EPOCH=str(LOCK["musl"]["source_date_epoch"]))
-        if origin in CLANG_APORTS and self.args.arch in PROFILE_ARCHES:
+        if (origin in CLANG_APORTS and self.args.arch in PROFILE_ARCHES
+                and env.get("UFLINUX_COMPOSITOR_BOOTSTRAP") != "1"):
             env = dict(env, UFLINUX_APORT_PROFILES=f"/home/builder/aport-profiles/{origin}")
         dependency_env = dict(env, SUDO_APK="apk", REPODEST="/home/builder/packages")
         self.chroot("sh", "-ec", directory + "abuild -F deps", extra_env=dependency_env)
@@ -1261,7 +1262,8 @@ class Builder:
                    "CARGO_BUILD_JOBS", str(ARCHES[self.args.arch]["jobs"]))}
         if getattr(self.args, "settings_pgo", False):
             # Shards build independently, before the distribution repository exists.
-            self.build_origin("uflinux-compositor", env)
+            # This private training host never enters the Settings shard.
+            self.build_origin("uflinux-compositor", dict(env, UFLINUX_COMPOSITOR_BOOTSTRAP="1"))
             self.chroot("sh", "-ec", "apk add /home/builder/packages/aports/*/uflinux-compositor-[0-9]*.apk")
             env["UFLINUX_SETTINGS_PGO"] = "1"
             profiles = "/cache/target/settings-training"
@@ -2219,7 +2221,7 @@ def main(argv=None):
                         help="SHA-256 of the public APK signing key from that kernel build")
     parser.add_argument("--settings-pgo", action="store_true", help="Build the native Settings shard with PGO and BOLT")
     parser.add_argument("--settings-pgo-profiles", type=Path, help="Replay archived Settings training profiles")
-    parser.add_argument("--clang-aport-profiles", type=Path, help="Replay archived ConnMan and GPU Screen Recorder profiles")
+    parser.add_argument("--clang-aport-profiles", type=Path, help="Replay archived ConnMan, GPU Screen Recorder and compositor profiles")
     musl_profiles = parser.add_mutually_exclusive_group()
     musl_profiles.add_argument("--musl-bolt-profiles", type=Path, help="Replay an archived musl BOLT profile")
     musl_profiles.add_argument("--refresh-musl-bolt-profile", action="store_true", help="Record a fresh musl BOLT profile")
@@ -2232,7 +2234,7 @@ def main(argv=None):
     if args.clang_aport_profiles and (
             args.stage not in {"packages", "all"} or args.package not in CLANG_APORTS | {None}
             or args.arch not in PROFILE_ARCHES):
-        parser.error("--clang-aport-profiles requires a ConnMan or GPU Screen Recorder package build on x86_64 or aarch64")
+        parser.error("--clang-aport-profiles requires a ConnMan, GPU Screen Recorder or compositor package build on x86_64 or aarch64")
     if (args.musl_bolt_profiles or args.refresh_musl_bolt_profile) and (
             args.stage not in {"packages", "all"} or args.package not in {None, "musl"}
             or args.arch not in PROFILE_ARCHES):

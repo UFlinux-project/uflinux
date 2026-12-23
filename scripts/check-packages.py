@@ -18,7 +18,7 @@ import urllib.error
 import urllib.request
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from builder import browser_packages, device_packages, firmware_packages, kernels
+from builder import PROFILE_ARCHES, browser_packages, device_packages, firmware_packages, kernels
 
 root = Path(__file__).resolve().parents[1]
 lock = json.loads((root / "config/sources.lock.json").read_text())
@@ -41,7 +41,7 @@ required.update({"grub-mkfont", "py3-fonttools", "py3-pillow", "rsvg-convert", "
 required.update({"tlp", "tlp-openrc", "tlp-udev"})
 required.update({"py3-atspi", "wtype", "gcc", "musl-dev", "wayland-dev", "libxkbcommon-dev", "desktop-file-utils", "wlr-randr"})
 required.update({"autoconf", "automake", "dbus-dev", "glib-dev", "libmnl-dev", "libnftnl-dev", "libtool", "readline-dev", "linux-headers"})
-# The profiling toolchain and the display stack the Settings, ConnMan and GPU Screen
+# The profiling toolchain and the display stack the Settings, compositor, ConnMan and GPU Screen
 # Recorder recipes ask for. The recipes scanned above exclude those packages, so the names
 # those recipes depend on are listed here instead; Remote Desktop's own build
 # requirements left with the package, and what remains is what the recipes still in
@@ -244,6 +244,8 @@ def check(arch):
     # check_apps() below and not of Alpine, which has never carried it.
     wanted = (required | boots | set(browser_packages(arch))
               | set(firmware_packages())) - APPS_PACKAGES
+    if arch in PROFILE_ARCHES:
+        wanted.update({"compiler-rt", "py3-gobject3"})
     missing = wanted - found
     if missing:
         raise RuntimeError(f"{arch}: unavailable packages: {', '.join(sorted(missing))}")

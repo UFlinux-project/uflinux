@@ -68,6 +68,39 @@ class FixtureMixin:
 
 
 class ShardTests(FixtureMixin, unittest.TestCase):
+    def test_compositor_training_environment(self):
+        for arch in ('x86_64', 'aarch64', 'ppc64le', 'riscv64'):
+            for bootstrap in (False, True):
+                with self.subTest(arch=arch, bootstrap=bootstrap):
+                    host = SimpleNamespace(args=SimpleNamespace(arch=arch), chroot=Mock())
+                    env = {'UFLINUX_COMPOSITOR_BOOTSTRAP': '1'} if bootstrap else {}
+                    builder.Builder.build_origin(host, 'uflinux-compositor', env)
+                    profiled = not bootstrap and arch in ('x86_64', 'aarch64')
+                    recipe = builder.PROJECT / 'aports/uflinux-compositor/APKBUILD'
+                    dependencies = subprocess.check_output(
+                        ['sh', '-c', '. "$1" && echo "$makedepends"', 'sh', recipe],
+                        env=dict(env, CARCH=arch), text=True).split()
+                    self.assertEqual('compiler-rt' in dependencies, profiled)
+                    self.assertEqual('py3-gobject3' in dependencies, profiled)
+                    for invocation in host.chroot.call_args_list:
+                        actual = invocation.kwargs['extra_env']
+                        if profiled:
+                            self.assertEqual(actual['UFLINUX_APORT_PROFILES'],
+                                             '/home/builder/aport-profiles/uflinux-compositor')
+                        else:
+                            self.assertNotIn('UFLINUX_APORT_PROFILES', actual)
+                    self.assertNotIn('UFLINUX_APORT_PROFILES', env)
+
+    def test_compositor_requires_retained_profiles(self):
+        for arch in ('x86_64', 'aarch64'):
+            with self.subTest(arch=arch), tempfile.TemporaryDirectory() as temporary:
+                out = Path(temporary)
+                self.fixture(out, arch)
+                inputs = out / 'package-shards' / arch / 'uflinux-compositor' / 'inputs' / arch
+                (inputs / builder.CLANG_APORT_PROFILES).unlink()
+                with self.assertRaisesRegex(ValueError, 'Missing rebuild inputs for uflinux-compositor'):
+                    merge.collect(out, arch, '0.1.0')
+
     def test_plain_architectures_do_not_retain_or_accept_profile_archives(self):
         for arch in ('riscv64', 'ppc64le'):
             with self.subTest(arch=arch), tempfile.TemporaryDirectory() as temporary:
@@ -75,7 +108,8 @@ class ShardTests(FixtureMixin, unittest.TestCase):
                 self.fixture(out, arch)
                 merge.collect(out, arch, '0.1.0')
                 for origin, profile in (('musl', 'musl-bolt-profiles.tar.gz'),
-                                        ('connman', builder.CLANG_APORT_PROFILES)):
+                                        ('connman', builder.CLANG_APORT_PROFILES),
+                                        ('uflinux-compositor', builder.CLANG_APORT_PROFILES)):
                     destination = out / 'inputs' / arch / origin
                     reuse.retained_inputs(origin, arch, destination, 123)
                     self.assertFalse((destination / profile).exists())
@@ -290,6 +324,7 @@ class ReuseTests(ShardTests):
         # the merge and the release asset set still expect the archive names.
         for origin, extra in (('musl', ('musl-bolt-profiles.tar.gz',)),
                               ('connman', ('clang-aport-profiles.tar.gz',)),
+                              ('uflinux-compositor', (builder.CLANG_APORT_PROFILES,)),
                               ('uflinux-install', ('cargo-sources.tar.gz',)),
                               ('uflinux-settings', ('cargo-sources.tar.gz',))):
             with self.subTest(origin=origin), tempfile.TemporaryDirectory() as temporary:

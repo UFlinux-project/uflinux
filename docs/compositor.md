@@ -7,6 +7,28 @@ frame helper and an optional PAM session module. Alpine supplies the runtime
 schemas, udev rules, GTK, Mesa, PipeWire and other shared libraries. The
 private API patch and the source archive must be upgraded together.
 
+## Profiled builds
+
+On x86_64 and aarch64 the package trains Clang PGO on the compositor and its
+private libraries, links with relocations, then instruments the linked ELF
+with LLVM BOLT. BOLT uses the resulting branch counts for ExtTSP block layout
+and CDSort function ordering. The X11 frame helper and PAM module keep their
+ordinary LTO flags. The riscv64 and ppc64le builds use LTO throughout.
+
+Both training passes and the final executable run the same installer keymap
+and virtual desktop workloads. The desktop client uploads a full-screen GTK
+image, maps and resizes windows, changes focus, minimizes and restores them,
+opens overview and snap layouts, moves a window between workspaces, and
+changes virtual displays. This runs on a private bus with software rendering.
+It needs no physical GPU or installed UFlinux desktop. The trusted wallpaper
+interface and physical display timing require separate integration tests.
+
+The [package builder](building.md) supplies `llvm-bolt` and `merge-fdata`
+through `UFLINUX_APORT_BOLT_DIR`. Replay checks the package revision, target,
+tool versions, both profile checksums and the linked executable's SHA-256
+before rewriting it. A mismatch fails the build. Training dependencies and
+profile files stay outside the installed package.
+
 ## Starting a session
 
 Use the normal `uflinux-session` launcher. It starts a private bus and runs

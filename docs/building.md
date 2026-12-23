@@ -157,19 +157,23 @@ Bulk indexing and catalog refresh also use best-effort I/O priority 6. The
 Files and RDS packages give the index worker and VA-API encoder distinct
 process names so their rules target those workers.
 
-The [compositor](compositor.md) links the private Mutter libraries with
-Clang 23, full LTO and `-O3`. Its headless backend hosts desktop training jobs.
+The [compositor](compositor.md), ConnMan and GPU Screen Recorder aports use
+Clang 23 with `-O3` and full LTO. On x86_64 and aarch64 every package build
+also uses instrumentation PGO and LLVM BOLT. The builder compiles BOLT from
+the pinned LLVM source. The aports train locally and run the workloads again
+against the finished binaries. The temporary compositor built solely to host
+Settings training uses the plain LTO build and stays outside the release.
 
-The ConnMan and GPU Screen Recorder aports use Clang 23 with `-O3`, full LTO,
-and instrumentation PGO on every package architecture. On x86_64 and aarch64,
-the builder also compiles the pinned LLVM BOLT tool and uses it to profile and
-rewrite the installed executables before packaging. The aports run the
-workloads again against the finished binaries. ConnMan's workload uses a private
-D-Bus session for manager, VPN, and client operations. GPU Screen Recorder's
-headless workload covers startup, argument parsing, and the CLI and KMS
-helpers. GPU capture and encoding require a separate hardware workload.
+ConnMan exercises manager, VPN and client operations on a private D-Bus
+session. GPU Screen Recorder exercises startup, argument parsing and the CLI
+and KMS helpers. The compositor uses software rendering with virtual monitors
+and GTK clients. GPU capture and encoding require a separate hardware workload.
+
 The package stage archives the profiles in `clang-aport-profiles.tar.gz`.
-Clean rebuilds replay them with `--clang-aport-profiles`.
+Clean rebuilds pass the matching archive with `--clang-aport-profiles`.
+For a compositor shard, the archive must contain only the
+`uflinux-compositor/` directory. CI compares the unsigned compositor package
+against a clean replay on both native architectures.
 
 After every origin succeeds, collect their outputs before running `sign`, `image`
 and `verify` as usual:

@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-compositor
 pkgver=51.2
-pkgrel=3
+pkgrel=4
 pkgdesc="UFlinux Wayland compositor and session host"
 url="https://gitlab.gnome.org/GNOME/mutter"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -62,6 +62,15 @@ makedepends="linux-pam-dev clang23 llvm23 lld23
 	xwayland-dev
 	"
 checkdepends="dbus dbus-x11 python3 gtk4.0-demo font-dejavu binutils"
+_profiled=no
+case "$CARCH" in
+	x86_64|aarch64)
+		if [ "${UFLINUX_COMPOSITOR_BOOTSTRAP:-0}" != 1 ]; then
+			_profiled=yes
+			makedepends="$makedepends compiler-rt coreutils dbus dbus-x11 python3 py3-gobject3 font-dejavu binutils"
+		fi
+		;;
+esac
 source="https://download.gnome.org/sources/mutter/51/mutter-51.2.tar.xz
 	uflinux.patch
 	uflinux.c
@@ -80,6 +89,8 @@ source="https://download.gnome.org/sources/mutter/51/mutter-51.2.tar.xz
 	scope.c
 	test-pacing.c
 	check-keymap.py
+	pgo-train.py
+	pgo-train.sh
 	smoke.sh
 	headless.sh
 	"
@@ -92,14 +103,101 @@ prepare() {
 	cp "$srcdir"/pacing.h clutter/clutter/
 }
 
+_setup() {
+	CFLAGS="$CFLAGS ${2:-}" LDFLAGS="$LDFLAGS ${2:-} ${3:-}" \
+		meson setup --prefix=/usr --libexecdir=libexec --default-library=static --buildtype=release \
+		-Dintrospection=false -Dremote_desktop=true -Dprofiler=false -Ddevkit=disabled \
+		-Dtests=disabled -Ddocs=false "$1"
+}
+
+_train() {
+	sh "$srcdir/pgo-train.sh" "$1" "$srcdir"
+}
+
+_profile_build() (
+	local work="$srcdir/optimization" profiles replay=${UFLINUX_APORT_PROFILE_REPLAY:-0}
+	local input=optimized/src/uflinux-compositor output=output/src/uflinux-compositor
+	local reloc="-Wl,--emit-relocs,-z,nopack-relative-relocs" layout=""
+	profiles=${UFLINUX_APORT_PROFILES:-"$work/profiles"}
+	export PATH="${UFLINUX_APORT_BOLT_DIR:+$UFLINUX_APORT_BOLT_DIR:}/usr/lib/llvm23/bin:$PATH"
+
+	# Only the compositor and its private static libraries receive profile flags.
+	_setup output
+	ninja -C output -j"${JOBS:-4}" src/frames/mutter-x11-frames
+	glib-compile-schemas output/data
+	mkdir -p "$work"
+	# Check the archived inputs before using either profile. Omit host CPU names.
+	{
+		echo "$pkgname $pkgver-r$pkgrel $CARCH"
+		"$CC" --version | grep 'clang version'
+		llvm-profdata --version | grep 'LLVM version'
+		llvm-bolt --version | grep 'LLVM version'
+	} > "$work/toolchain"
+	if [ "$replay" != 1 ]; then
+		mkdir -p "$work/raw" "$profiles"
+		_setup generate -fprofile-generate
+		ninja -C generate -j"${JOBS:-4}" src/uflinux-compositor
+		rm -f "$work/raw/"*.profraw
+		LLVM_PROFILE_FILE="$work/raw/%m-%p.profraw" _train generate/src/uflinux-compositor
+		llvm-profdata merge -o "$profiles/pgo.profdata" "$work/raw/"*.profraw
+	else
+		cmp "$work/toolchain" "$profiles/toolchain"
+		(cd "$profiles" && sha256sum pgo.profdata uflinux-compositor.fdata) > "$work/checksums"
+		cmp "$work/checksums" "$profiles/checksums"
+	fi
+	llvm-profdata show "$profiles/pgo.profdata" > "$work/summary"
+	grep -Eq '^Maximum function count: [1-9]' "$work/summary"
+
+	# On AArch64 musl calls the fini array. Let BOLT hook it by omitting DT_FINI.
+	if [ "$CARCH" = aarch64 ]; then
+		reloc="$reloc -Wl,-fini,0"
+	else
+		# Limit alignment padding so the reordered x86 code fits in .text.
+		layout="--use-old-text --align-functions=8"
+	fi
+	# Ninja cannot see a changed .profdata file behind the same flag. Mixing
+	# cached LTO objects from separate training runs breaks the link.
+	rm -rf optimized
+	_setup optimized "-fprofile-use=$profiles/pgo.profdata" "$reloc"
+	ninja -C optimized -j"${JOBS:-4}" src/uflinux-compositor
+	sha256sum "$input" > "$work/input.sha256"
+	if [ "$replay" = 1 ]; then
+		cmp "$work/input.sha256" "$profiles/input.sha256"
+	else
+		mkdir -p "$work/bolt"
+		rm -f "$work/bolt/"*.fdata.*
+		llvm-bolt "$input" --instrument --no-huge-pages -o "$work/bolt/uflinux-compositor" \
+			--instrumentation-file="$work/bolt/uflinux-compositor.fdata" --instrumentation-file-append-pid \
+			--instrumentation-binpath="$work/bolt/uflinux-compositor"
+		_train "$work/bolt/uflinux-compositor"
+		merge-fdata "$work/bolt/"*.fdata.* > "$profiles/uflinux-compositor.fdata"
+		cp "$work/toolchain" "$work/input.sha256" "$profiles/"
+		(cd "$profiles" && sha256sum pgo.profdata uflinux-compositor.fdata > checksums)
+	fi
+	grep -Eq ' [1-9][0-9]*$' "$profiles/uflinux-compositor.fdata"
+	llvm-bolt "$input" --data="$profiles/uflinux-compositor.fdata" -o "$output" \
+		--no-huge-pages --reorder-blocks=ext-tsp --reorder-functions=cdsort \
+		--update-debug-sections --dyno-stats $layout > "$work/bolt.log" || {
+			cat "$work/bolt.log"
+			return 1
+		}
+	cat "$work/bolt.log"
+	grep -Eq '^BOLT-INFO: [1-9][0-9]* out of .* have non-empty execution profile' "$work/bolt.log"
+	readelf -SW "$output" > "$work/sections"
+	grep -q '\.note\.bolt_info' "$work/sections"
+	_train "$output"
+)
+
 build() {
 	export CC=clang-23 AR=/usr/lib/llvm23/bin/llvm-ar RANLIB=/usr/lib/llvm23/bin/llvm-ranlib
 	export CFLAGS="$CFLAGS -O3 -flto=full" LDFLAGS="$LDFLAGS -O3 -fuse-ld=lld -flto=full"
 	$CC $CFLAGS -fPIC -shared "$srcdir"/scope.c $LDFLAGS -lpam -o pam_uflinux_scope.so
-	meson setup --prefix=/usr --libexecdir=libexec --default-library=static --buildtype=release \
-		-Dintrospection=false -Dremote_desktop=true -Dprofiler=false -Ddevkit=disabled \
-		-Dtests=disabled -Ddocs=false output
-	ninja -C output -j"${JOBS:-4}" src/uflinux-compositor src/frames/mutter-x11-frames
+	if [ "$_profiled" = yes ]; then
+		_profile_build
+	else
+		_setup output
+		ninja -C output -j"${JOBS:-4}" src/uflinux-compositor src/frames/mutter-x11-frames
+	fi
 }
 
 check() {
@@ -134,6 +232,8 @@ a436206956522a1179ba612e4f3903bcbf23448cd5aabeff61fe56e57d33653277f8b966da1afdc3
 21e87252318e93a3a17781bade899863ad6ebf0de189d02158e2aef23eddfa54b159861efafa54b4fb2d5909cda640b53489526974d60883c2bdc89ac53c69b2  scope.c
 fae78090cbf1dabd4f5f0df6588b1f024b2b29f7575ee67a77395623ba04ceea4de1d38374f5e476f90a64882c95fffe53a40aa2a6eb2318741b55402f653112  test-pacing.c
 f9e9069787e5b60464dfbed1d839dbb68083ce09a7fe081477b4a51880a2d9aa01b3f0e07e36f0f63bfd53411c443a38a88e3682e48d771d353832c2d7430e1c  check-keymap.py
+47db42750e0e89b8ef069e66c6d40a456f340fc030a6e929b641566ee416cf0aa2e2fe633898c299a437ff3f4ecdfb0057479fc6e31b12a3c1bbc7b240692800  pgo-train.py
+ff63b6ab6a137fbca85d139517ea18db68458576d5e8ede86c2a13c9ba5fc451474de407d96fd831c17637a3c4f446c4f5a56fbec20d7748c388c359f31ecc40  pgo-train.sh
 966f71a5a8374b71ad36529c159d5b3858d7a20046ac96070b58880868da1980cfa1713d007a2c11d20cad412e315878722cf3b32a8b42a90d2ccd8315d826bf  smoke.sh
 5ba9005b712af06df27838575bfedfb01754c5fd95c90c16a76cd2c6c99b1ac74e88ffc455f3fd5648a424a2fa2a3befff54f51d224029b4e4a47035008a9d9b  headless.sh
 "
