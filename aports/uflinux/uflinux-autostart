@@ -6,7 +6,7 @@ case "${UFLINUX_RENDERER:-}" in
     *llvmpipe*|*softpipe*|*swrast*|*lavapipe*|*SwiftShader*|*swiftshader*) export GSK_RENDERER="${GSK_RENDERER:-cairo}" ;;
 esac
 # D-Bus activated applications need the compositor's environment.
-dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP UFLINUX_COMPOSITOR_PID UFLINUX_RENDERER UFLINUX_SOFTWARE_RENDERING XCURSOR_THEME QT_QPA_PLATFORM
+dbus-update-activation-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP XDG_SESSION_TYPE XDG_SESSION_DESKTOP UFLINUX_COMPOSITOR_PID UFLINUX_RENDERER UFLINUX_SOFTWARE_RENDERING UFLINUX_BACKGROUND_EFFECT XCURSOR_THEME QT_QPA_PLATFORM
 if [ -n "${DISPLAY:-}" ]; then dbus-update-activation-environment DISPLAY XAUTHORITY; fi
 for variable in UFLINUX_COMPOSITOR GSK_RENDERER VK_DRIVER_FILES PVR_I_WANT_A_BROKEN_VULKAN_DRIVER; do
     if printenv "$variable" >/dev/null; then dbus-update-activation-environment "$variable"; fi

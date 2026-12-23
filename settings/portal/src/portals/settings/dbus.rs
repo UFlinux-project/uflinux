@@ -12,8 +12,8 @@ use {
 use crate::{
     gui::UiProxy,
     portals::settings::aggregator::{
-        KEY_BUTTON_LAYOUT, NS_GNOME_DESKTOP_INTERFACE, NS_GNOME_WM_PREFERENCES, SettingsAggregator,
-        SettingsState,
+        KEY_BUTTON_LAYOUT, NS_A11Y, NS_GNOME_DESKTOP_INTERFACE, NS_GNOME_WM_PREFERENCES,
+        SettingsAggregator, SettingsState,
     },
 };
 
@@ -112,9 +112,13 @@ impl SettingsPortal {
                     if let Some(source) = SettingsSchemaSource::default() {
                         for (namespace, key) in [
                             (NS_GNOME_DESKTOP_INTERFACE, None),
+                            (NS_A11Y, Some("high-contrast")),
                             (NS_GNOME_WM_PREFERENCES, Some(KEY_BUTTON_LAYOUT)),
                         ] {
-                            if source.lookup(namespace, true).is_none() {
+                            if !source
+                                .lookup(namespace, true)
+                                .is_some_and(|s| key.is_none_or(|k| s.has_key(k)))
+                            {
                                 continue;
                             }
                             let settings = Settings::new(namespace);
@@ -144,6 +148,7 @@ impl SettingsPortal {
                         config_dir.join("gtk-3.0"),
                         config_dir.join("gtk-4.0"),
                         config_dir.join("kdeglobals"),
+                        config_dir.join("uflinux/theme.json"),
                     ];
 
                     for path in &watch_targets {

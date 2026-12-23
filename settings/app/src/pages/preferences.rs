@@ -593,6 +593,7 @@ pub fn appearance(app: &Rc<App>, parent: &gtk::Box) {
         update(None);
     }
 
+    super::themes::build(app, parent);
     let preview_group = group(parent, NO_TEXT);
     let weak = Rc::downgrade(app);
     toggle(

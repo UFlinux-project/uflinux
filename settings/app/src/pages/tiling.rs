@@ -346,7 +346,7 @@ impl Page {
 
 fn draw(layout: &Layout, cr: &gtk::cairo::Context, w: i32, h: i32, selected: Option<usize>) {
     let style = adw::StyleManager::default();
-    let accent = style.accent_color_rgba();
+    let accent = crate::app::accent();
     let base = if style.is_dark() { 1. } else { 0. };
     let Ok(nodes) = layout.nodes() else { return };
     for (i, node) in nodes.iter().enumerate() {

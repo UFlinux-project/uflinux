@@ -1,3 +1,16 @@
+#[path = "live_theme.rs"]
+mod live_theme;
+#[cfg(uflinux_adwaita)]
+thread_local! {
+    static ACCENT: std::cell::Cell<Option<gtk::gdk::RGBA>> = const { std::cell::Cell::new(None) };
+}
+#[cfg(uflinux_adwaita)]
+pub fn accent() -> gtk::gdk::RGBA {
+    ACCENT
+        .get()
+        .unwrap_or_else(|| adw::StyleManager::default().accent_color_rgba())
+}
+
 use crate::{auth, pages, widgets};
 use adw::prelude::AdwDialogExt;
 use glib::variant::ToVariant;
@@ -572,6 +585,32 @@ impl App {
         crate::search::refresh_availability(self, &previous.displays, &state.displays);
         if !self.loaded.get() || previous.appearance.color_scheme != state.appearance.color_scheme {
             widgets::apply_color_scheme(&state.appearance.color_scheme);
+        }
+        if !self.loaded.get()
+            || previous.theme.choice != state.theme.choice
+            || previous.high_contrast != state.high_contrast
+            || previous.glass_available != state.glass_available
+            || previous.appearance.color_scheme != state.appearance.color_scheme
+        {
+            #[cfg(uflinux_adwaita)]
+            ACCENT.set(
+                (!state.high_contrast && !state.theme.choice.stock()).then(|| {
+                    let [r, g, b] = state
+                        .theme
+                        .choice
+                        .palette(state.appearance.color_scheme != theme::LIGHT)
+                        .accent
+                        .rgb();
+                    gtk::gdk::RGBA::new(r as f32, g as f32, b as f32, 1.)
+                }),
+            );
+            live_theme::apply(
+                &state.theme.choice,
+                state.appearance.color_scheme != theme::LIGHT,
+                state.glass_available,
+                false,
+                state.high_contrast,
+            );
         }
         if (!self.loaded.get()
             || previous.appearance.font_rendering != state.appearance.font_rendering)

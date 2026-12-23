@@ -12,6 +12,12 @@ static guint option(GVariant *dict, const char *name, guint fallback)
 static void configure(UfPlugin *self, GVariant *params)
 {
     g_autoptr(GVariant) options = g_variant_get_child_value(params, 0);
+    self->themed = option(options, "themed", 0);
+    self->surface = option(options, "surface", 0x222226) & 0xffffff;
+    self->card_color = option(options, "card", 0x353539) & 0xffffff;
+    self->foreground = option(options, "foreground", 0xffffff) & 0xffffff;
+    self->accent = option(options, "accent", 0x3584e4) & 0xffffff;
+    self->link = option(options, "link", 0x61a7ff) & 0xffffff;
     const char *names[] = {"map", "destroy", "minimize", "workspace", "overview", "popups"};
     const guint duration[] = {120, 90, 120, 150, 150, 100};
     const guint percent[] = {150, 100, 65};

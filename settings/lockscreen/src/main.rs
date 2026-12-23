@@ -1,6 +1,8 @@
 //! UFlinux greeter and Wayland session locker. There is deliberately no D-Bus
 //! application activation or remote unlock interface.
 mod auth;
+#[path = "../../shared/live_theme.rs"]
+mod live_theme;
 mod network;
 mod screen;
 
@@ -531,11 +533,42 @@ fn main() -> std::process::ExitCode {
         gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
     );
     let main = glib::MainLoop::new(None, false);
+    let load_style = move || {
+        use settings_core::theme;
+        let (choice, dark) = if mode == Mode::Lock {
+            let settings = theme::settings();
+            let mut choice = theme::Preferences::load().choice;
+            if choice.stock() {
+                choice.accent = theme::accent(settings.as_ref()).unwrap_or(choice.accent)
+            }
+            (choice, theme::effective(settings.as_ref()) != theme::LIGHT)
+        } else {
+            let login = theme::Login::load();
+            (login.choice, !login.light)
+        };
+        adw::StyleManager::default().set_color_scheme(if dark {
+            adw::ColorScheme::ForceDark
+        } else {
+            adw::ColorScheme::ForceLight
+        });
+        live_theme::apply(
+            &choice,
+            dark,
+            theme::accelerated()
+                && std::env::var("UFLINUX_BACKGROUND_EFFECT").as_deref() == Ok("1"),
+            true,
+            adw::StyleManager::default().is_high_contrast(),
+        );
+    };
     let ui = Ui::new(mode, private, main.clone());
     if let Some(background) = background {
+        load_style();
         ui.sign_in(background);
     } else if !ui.lock_session() {
         return std::process::ExitCode::FAILURE;
+    }
+    if mode == Mode::Lock {
+        glib::idle_add_local_once(load_style);
     }
     main.run();
     std::process::ExitCode::SUCCESS

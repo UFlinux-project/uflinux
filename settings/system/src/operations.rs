@@ -129,6 +129,7 @@ async fn authorized(
             "org.uflinux.settings.boot-options"
         }
         SystemAction::Bluetooth { .. } => "org.uflinux.settings.bluetooth",
+        SystemAction::SetLoginTheme { .. } => "org.uflinux.settings.login-theme",
         SystemAction::SetLoginPrivacy { .. } => "org.uflinux.settings.login-privacy",
         SystemAction::SetPowerProfile { .. } => "org.uflinux.settings.power-profile",
         SystemAction::SetPowerButtons { .. } => "org.uflinux.settings.power-admin",
@@ -413,6 +414,11 @@ async fn execute(bus: gio::DBusConnection, operation: &SystemAction) -> Result<s
         SystemAction::Status {}=>serde_json::to_value(status()).map_err(|e|e.to_string()),
         SystemAction::PowerStatus {}=>serde_json::to_value(settings_core::power::status()).map_err(|e|e.to_string()),
         SystemAction::PowerLimits { request } => serde_json::to_value(crate::power_limits::execute(request)?).map_err(|e|e.to_string()),
+        SystemAction::SetLoginTheme { theme } => {
+            theme.choice.validate()?;
+            files::save_json(Path::new(settings_core::theme::LOGIN), &theme, 0o644)?;
+            Ok(serde_json::Value::Bool(true))
+        }
         SystemAction::SetLoginPrivacy { hide } => {
             files::save_json(Path::new(greeter::POLICY), &greeter::Policy { hide_accounts: hide }, 0o644)?;
             Ok(serde_json::Value::Bool(hide))

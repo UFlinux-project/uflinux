@@ -30,6 +30,12 @@ pub struct Snapshot {
     pub audio: Audio,
     pub displays: Displays,
     pub appearance: Appearance,
+    #[serde(default)]
+    pub theme: crate::theme::Preferences,
+    #[serde(default)]
+    pub glass_available: bool,
+    #[serde(default)]
+    pub high_contrast: bool,
     pub datetime: DateTime,
     #[serde(default)]
     pub power: Power,
@@ -1705,6 +1711,9 @@ pub enum Action {
         preset: FontRenderingPreset,
         scale: f64,
     },
+    SetTheme {
+        theme: crate::theme::Preferences,
+    },
     SetAppearance {
         appearance: Appearance,
     },
@@ -1889,6 +1898,9 @@ pub enum SystemAction {
     SetPowerButtons {
         on_ac: PowerButtonAction,
         on_battery: PowerButtonAction,
+    },
+    SetLoginTheme {
+        theme: crate::theme::Login,
     },
     SetLoginPrivacy {
         hide: bool,

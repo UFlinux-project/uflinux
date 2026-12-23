@@ -31,6 +31,8 @@ depends on the base `simp1e-cursors` package so that selecting the variant also
 pulls the scheme it extends. GTK and GSettings pick it up from the drop-ins
 below. The compositor launcher exports the matching cursor theme.
 
+See [Desktop themes](themes.md) for changing the default colors and effects.
+
 GTK3 and GTK4 apps use `adw-gtk3-dark` from Alpine's signed `adw-gtk3` package.
 Both toolkit versions receive the theme name and dark preference through their
 XDG `settings.ini` files and matching GSettings schema defaults. GTK3 on Wayland

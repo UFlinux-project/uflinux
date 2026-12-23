@@ -128,7 +128,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         }
         let current = selected.upgrade().and_then(|m| m.visible_child_name());
         #[cfg(uflinux_adwaita)]
-        let accent = adw::StyleManager::default().accent_color_rgba();
+        let accent = crate::app::accent();
         #[cfg(not(uflinux_adwaita))]
         let accent = widget.color();
         let left = enabled

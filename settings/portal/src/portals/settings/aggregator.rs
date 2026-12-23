@@ -12,6 +12,7 @@ use crate::portals::settings::dbus::map_color_scheme;
 
 pub const NS_FREEDESKTOP_APPEARANCE: &str = "org.freedesktop.appearance";
 pub const NS_GNOME_DESKTOP_INTERFACE: &str = "org.gnome.desktop.interface";
+pub const NS_A11Y: &str = "org.gnome.desktop.a11y.interface";
 pub const NS_GNOME_WM_PREFERENCES: &str = "org.gnome.desktop.wm.preferences";
 pub const KEY_BUTTON_LAYOUT: &str = "button-layout";
 pub const NS_KDE_KDEGLOBALS: &str = "org.kde.kdeglobals";
@@ -113,6 +114,13 @@ impl SettingsAggregator {
             return;
         }
 
+        if source
+            .lookup(NS_A11Y, true)
+            .is_some_and(|s| s.has_key("high-contrast"))
+        {
+            let enabled = Settings::new(NS_A11Y).boolean("high-contrast");
+            state.insert(NS_A11Y, "high-contrast", OwnedValue::from(enabled));
+        }
         let settings = Settings::new(NS_GNOME_DESKTOP_INTERFACE);
         let Some(schema) = settings.settings_schema() else {
             return;
@@ -276,7 +284,26 @@ impl SettingsAggregator {
                 .expect("Converting primitive Value to OwnedValue is infallible"),
         );
 
-        let mut contrast_val = 0u32;
+        let mut choice = settings_core::theme::Preferences::load().choice;
+        if choice.stock()
+            && let Some(s) = state.get(NS_GNOME_DESKTOP_INTERFACE, "accent-color")
+            && let Value::Str(name) = &*s
+            && let Some(i) = settings_core::theme::ACCENTS
+                .iter()
+                .position(|(n, _)| *n == name.as_str())
+        {
+            choice.accent = i as u8;
+        }
+        let [r, g, b] = choice.palette(color_scheme_val == 1).accent.rgb();
+        if let Ok(color) = OwnedValue::try_from(Value::from((r, g, b))) {
+            state.insert(NS_FREEDESKTOP_APPEARANCE, "accent-color", color);
+        }
+
+        let mut contrast_val = u32::from(
+            state
+                .get(NS_A11Y, "high-contrast")
+                .is_some_and(|v| matches!(&*v, Value::Bool(true))),
+        );
         if let Some(hc) = state.get(NS_GNOME_DESKTOP_INTERFACE, "gtk-theme-name")
             && let Value::Str(s) = &*hc
             && s.as_str().contains("HighContrast")
@@ -311,6 +338,21 @@ mod tests {
 
     fn bool_value(v: bool) -> OwnedValue {
         OwnedValue::try_from(Value::Bool(v)).expect("primitive Value to OwnedValue is infallible")
+    }
+
+    #[test]
+    fn portal_reports_contrast_and_rgb_accent() {
+        let mut state = SettingsState::default();
+        state.insert(NS_A11Y, "high-contrast", bool_value(true));
+        SettingsAggregator::resolve_appearance(&mut state);
+        assert_eq!(
+            state.get(NS_FREEDESKTOP_APPEARANCE, "contrast"),
+            Some(OwnedValue::from(1u32))
+        );
+        let accent = state
+            .get(NS_FREEDESKTOP_APPEARANCE, "accent-color")
+            .unwrap();
+        assert_eq!(accent.value_signature().to_string(), "(ddd)");
     }
 
     #[test]

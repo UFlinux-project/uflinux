@@ -328,7 +328,7 @@ static void open_grid(UfPlugin *self, MetaWindow *win, int monitor, gboolean dra
     // Discard the lookup table on return. Actors own the remaining references.
     g_autoptr(GHashTable) styles = g_hash_table_new_full(g_str_hash, g_str_equal,
                                                          g_free, g_object_unref);
-    self->highlight = card(styles, grid, 0, 0, 128, 128, 4, 0x3584e4, 82);
+    self->highlight = card(styles, grid, 0, 0, 128, 128, 4, self->accent, 82);
     clutter_actor_hide(self->highlight);
     int cols = MIN(4, MIN(count, MAX(1, (r.width-24)/112)));
     int rows = (count + cols - 1) / cols;
@@ -343,12 +343,12 @@ static void open_grid(UfPlugin *self, MetaWindow *win, int monitor, gboolean dra
     gboolean dark = g_str_equal(scheme, "prefer-dark");
     card(styles, grid, left-7, top-7, self->grid_width+2, self->grid_height+2, 19, 0x101018, 55);
     card(styles, grid, left-6, top-6, self->grid_width, self->grid_height, 18,
-         dark ? 0x26262a : 0xfafafa, 252);
+         self->themed ? self->surface : dark ? 0x26262a : 0xfafafa, 252);
     self->snap_cells = g_array_sized_new(FALSE, FALSE, sizeof(SnapCell), count * 3);
     for (int i = 0; i < count; i++) {
         g_autoptr(GVariant) layout = g_variant_get_child_value(self->layouts, i);
         int x = left + i%cols * width, y = top + i/cols * height;
-        card(styles, grid, x+3, y+3, width-6, height-6, 10, dark ? 0x39393f : 0xe2e5eb, 255);
+        card(styles, grid, x+3, y+3, width-6, height-6, 10, self->themed ? self->card_color : dark ? 0x39393f : 0xe2e5eb, 255);
         for (gsize j = 0; j < MIN(12, g_variant_n_children(layout)); j++) {
             int l,t,b,right;
             g_variant_get_child(layout, j, "(iiii)", &l,&t,&right,&b);
@@ -360,7 +360,7 @@ static void open_grid(UfPlugin *self, MetaWindow *win, int monitor, gboolean dra
                 MAX(1,(width-17)*(right-l)/12000-3), MAX(1,(height-17)*(b-t)/12000-3)
             };
             ClutterActor *cell = card(styles, grid, bounds.x, bounds.y, bounds.width, bounds.height,
-                5, valid ? (dark ? 0x61a7ff : 0x2271d5) : 0x929298, valid ? 152 : 56);
+                5, valid ? (self->themed || self->accent != 0x3584e4 ? self->link : dark ? 0x61a7ff : 0x2271d5) : 0x929298, valid ? 152 : 56);
             if (!valid) continue;
             // Pointer events are in stage coordinates, independent of the entrance animation.
             bounds.x += r.x;
@@ -421,7 +421,7 @@ static void drag_begin(MetaDisplay *display, MetaWindow *win, MetaGrabOp op,
         MtkRectangle r;
         meta_window_get_work_area_current_monitor(win, &r);
         self->indicator_actor = card(NULL, meta_backend_get_stage(self->backend),
-            r.x+r.width/2-48, r.y+10, 96, 6, 3, 0x61a7ff, 225);
+            r.x+r.width/2-48, r.y+10, 96, 6, 3, self->link, 225);
     }
 }
 

@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=112
+pkgrel=113
 pkgdesc="Minimal Alpine desktop with UFlinux Compositor"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="all"
@@ -23,7 +23,7 @@ source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names
 	samples-NOTICE CC-BY-4.0.txt CC0-1.0.txt uflinux-live-intel.modules uflinux-boot-menu grub-theme.py NOTICE Ubuntu-Font-Licence.txt uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
 	uflinux-motd.initd fastfetch-motd.jsonc leaf-ubuntu-mono.txt
-	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-storage storage-monitor.c uflinux-plymouth.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-rv2-graphics uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-theme-sync uflinux-printing-sync
+	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-storage storage-monitor.c uflinux-plymouth.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-rv2-graphics uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-printing-sync
 	uflinux-live.initd uflinux-live-console uflinux-live-session uflinux_setup.py uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	uflinux-portals.conf greetd-installed.toml greetd-live.toml greetd.pam
@@ -120,7 +120,6 @@ package() {
 	install -Dm755 "$srcdir/uflinux-bluetooth.initd" "$pkgdir/etc/init.d/uflinux-bluetooth"
 	install -Dm755 "$srcdir/uflinux-bluetooth-hotplug" "$pkgdir/usr/libexec/uflinux-bluetooth-hotplug"
 	install -Dm644 "$srcdir/61-uflinux-bluetooth.rules" "$pkgdir/usr/lib/udev/rules.d/61-uflinux-bluetooth.rules"
-	install -Dm755 "$srcdir/uflinux-theme-sync" "$pkgdir/usr/libexec/uflinux-theme-sync"
 	install -Dm755 "$srcdir/uflinux-printing-sync" "$pkgdir/usr/libexec/uflinux-printing-sync"
 	install -Dm755 "$srcdir/uflinux-compositor" "$pkgdir/usr/libexec/uflinux-compositor"
 	install -Dm644 "$srcdir/uflinux-rv2-graphics" "$pkgdir/usr/libexec/uflinux-rv2-graphics"
@@ -238,7 +237,7 @@ defaults() {
 	replaces="plymouth greetd greetd-agreety-config connman connman-openrc iwd busybox-openrc"
 	replaces_priority=100
 	amove etc/skel usr/share/uflinux/samples usr/libexec/uflinux-amberol
-	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-lock usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/libexec/uflinux-theme-sync usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-rv2-graphics usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
+	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-lock usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-rv2-graphics usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
 	# Split functions run in $subpackages order and amove claims whole
 	# directories, so etc/conf.d is named per-file: amoving the directory
 	# here would delete etc/conf.d/uflinux-zram before the later zram()
@@ -270,7 +269,7 @@ desktop() {
 	# transaction then needs both.
 	depends="desktop-file-utils uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel python3
-		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak libnotify uflinux-desktop>=0.1.0-r100 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak libnotify uflinux-desktop>=0.1.0-r103 uflinux-settings uflinux-screencapture gpu-screen-recorder
 		xdg-desktop-portal xdg-desktop-portal-gnome ptyxis loupe htop gnome-text-editor amberol papers
 		snapshot gnome-calculator gnome-characters gnome-font-viewer
 		fragments celluloid gnome-disk-utility file-roller
@@ -425,13 +424,12 @@ d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8
 7958fbad07d9df472c8f946303bdd9e666d101366c42ea61f9558ff42ac78c42edec013843e8e7bcf189922196b0de26a9926a52386a2e21693854e00c2de91e  uflinux-compositor
 754114aa698cc0da9f75ed11d8b3941dc319a0a933f028174e0e6c56a9771903ecf930bbe3d2133060984a6d1213c6a32aba7f5512505da92cd5c13efb1c0e95  uflinux-rv2-graphics
 6f63af7e1354355c53e4ed1719e7f863aea26a1c62c67d4576331adeb68ee663967746a0594b3dd192955e6933782bd7093b73f2a4f1bb8502d0403a864276b7  uflinux-prompt.sh
-e47becd6122373e668a248cb34c09da3ed70841af746108df21c2d3c948791ff646c55bbcef02103361a085b8f0a0b544b8aa72762149180daa2e38916f6dfec  uflinux-autostart
+d09b329b9ee2f663dbd2c9d73d398fb23b33f78121042b4e5aae486ec008d96763abc64b16ffc9cd58e349ee972450b79831f527f0e769f700ee67906996135c  uflinux-autostart
 95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
 4b9072e214164c7a320223671aa612684776e3cb72a45d1efd5b4166a21d365b84894b97e668e36faaa101498626b0b90859797ba2b743559442f1caaa18ad41  uflinux-lock
 b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e52b35e5fb616f43535fb7522d92d0131fafc6e92022df0f7  uflinux-bluetooth.initd
 187da2f6d89a877a90fcb5e67082d25645b976464553a1baaef2467148d2260f5556b97a17f6d56978e72e40f8499063b2c0bc806d9684807c3f552112dbc426  uflinux-bluetooth-hotplug
 03c2421e190786d415811f3d2aa64e4b8ed0e3ee980e96c8169a914e06cdb9c8022bab6ef2bb7e5adf8b61b0e8e73b6df3b40fd5620c519a58e65130bfecd0e8  61-uflinux-bluetooth.rules
-1f9a033284fef20461f457b770c5a86f0a23f33dced42e5fae73f81c6ea46398a06303330877cda2f8f16c18e6bd1c36164fdd7d91a6c5fca7bd76d7bdc04839  uflinux-theme-sync
 52a0a1b275a9a831ad7b7ad4f756f78fbc6a8348171fed777731921d4822ea84bdd229210f19a489a033aa43ae55bc3277b07aea53d9360db1fc9f3f781d5953  uflinux-printing-sync
 8a8137b92aca40f6309ac9cb5cb4c352846a7e0bcb142c22a5dcfab78dc3a5cc8f56e2ebcf5e0c7ab2b8e478f8d6fc350aa6200b74ee2d310f1a02801a5a8516  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console

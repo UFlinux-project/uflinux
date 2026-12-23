@@ -337,7 +337,7 @@ pub fn reveal(app: &Rc<App>) {
         let tab = match dest.target {
             "Device profiles" | "Applications" | "Mute output" => "output",
             "Mute microphone" => "input",
-            "Other users" | "Sign-in screen" | "Sign-in background" => "Manage",
+            "Other users" | "Sign-in screen" | "Sign-in theme" | "Sign-in background" => "Manage",
             name => name,
         };
         if let Some(child) = tabs.child_by_name(tab)

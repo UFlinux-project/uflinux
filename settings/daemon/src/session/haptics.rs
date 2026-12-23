@@ -3,7 +3,7 @@
 use super::*;
 use settings_core::haptics::{Command as Op, Samples, Update};
 use std::io::{BufRead, BufReader, Read, Write};
-use std::process::Stdio;
+use std::process::{Command, Stdio};
 use std::sync::mpsc::{self, SyncSender};
 
 pub(super) struct Worker {

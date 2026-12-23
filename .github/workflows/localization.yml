@@ -61,8 +61,8 @@ jobs:
       - name: Require every locale to track every domain
         run: |
           # Keep each floor at the current worst locale, rounded down, while
-          # new compositor, installer and first-boot messages are translated.
-          for domain_floor in settings:96 installer:97 oobe:95 install:99; do
+          # new compositor, theme, installer and first-boot messages are translated.
+          for domain_floor in settings:93 installer:97 oobe:95 install:99; do
             python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" \
               --min-coverage "${domain_floor#*:}" --domain "uflinux-${domain_floor%:*}"
           done

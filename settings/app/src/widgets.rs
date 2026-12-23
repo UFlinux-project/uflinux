@@ -43,7 +43,7 @@ pub fn register_toasts(window: &impl IsA<gtk::Window>, overlay: &adw::ToastOverl
 /// otherwise the first registered one, which is the main window. A dialog the user
 /// opened from a page has no overlay of its own, and the write it triggered is
 /// confirmed on the window underneath it.
-fn toast_overlay(window: Option<&gtk::Window>) -> Option<adw::ToastOverlay> {
+pub(crate) fn toast_overlay(window: Option<&gtk::Window>) -> Option<adw::ToastOverlay> {
     let wanted = window.map(|window| window.as_ptr() as usize);
     TOASTS.with(|toasts| {
         let toasts = toasts.borrow();

@@ -69,6 +69,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         current: RefCell::new(None),
     });
     login_background::row(&page, &login);
+    super::themes::login_row(app, &login);
     page.refresh();
     let target = page.clone();
     add.connect_clicked(move |_| target.editor(None));

@@ -1404,3 +1404,88 @@ fn gpu_menu_symbols_are_bundled_without_a_system_icon_theme() {
         );
     }
 }
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn theme_gallery() {
+    use adw::prelude::{AdwApplicationWindowExt, AdwDialogExt};
+    adw::init().unwrap();
+    let application = gtk::Application::builder()
+        .application_id("org.uflinux.TestThemes")
+        .build();
+    application.register(gio::Cancellable::NONE).unwrap();
+    let mut app = App::for_desktop(&application);
+    Rc::get_mut(&mut app).unwrap().desktop_mode = false;
+    let selected = Rc::new(Cell::new(0));
+    let writes = selected.clone();
+    app.local_action.replace(Some(Rc::new(move |action| {
+        if let Action::SetTheme { theme } = action {
+            writes.set(theme.choice.preset);
+        }
+        Box::pin(async move { Ok(serde_json::Value::Null) })
+    })));
+    let mut state = test_snapshot::fixture();
+    state.glass_available = true;
+    app.receive_snapshot(&state);
+    app.open_page("appearance");
+    settle();
+    let window = app
+        .parent()
+        .unwrap()
+        .downcast::<adw::ApplicationWindow>()
+        .unwrap();
+    let root = window.upcast_ref::<gtk::Widget>();
+    let nord = find(root, &|w| w.tooltip_text().as_deref() == Some("Nord"))
+        .and_downcast::<gtk::ToggleButton>()
+        .unwrap();
+    nord.emit_clicked();
+    settle();
+    assert_eq!(selected.get(), 1);
+    let provider = gtk::CssProvider::new();
+    let errors = Rc::new(RefCell::new(Vec::new()));
+    let issues = errors.clone();
+    provider.connect_parsing_error(move |_, _, e| {
+        if e.is::<gtk::CssParserError>() {
+            issues.borrow_mut().push(e.to_string());
+        }
+    });
+    for dark in [true, false] {
+        state.appearance.color_scheme = if dark { theme::DARK } else { theme::LIGHT }.into();
+        for id in (0..7).rev() {
+            state.theme.choice.preset = id;
+            state.theme.choice.blur = id != 0;
+            provider.load_from_string(&state.theme.choice.gtk_css(dark, true, true));
+            app.receive_snapshot(&state);
+            assert_eq!(nord.is_active(), id == 1);
+        }
+    }
+    assert!(errors.borrow().is_empty(), "{:?}", errors.borrow());
+    let duplicate = find(root, &|w| {
+        w.downcast_ref::<gtk::Button>()
+            .is_some_and(|b| b.label().as_deref() == Some("Create theme"))
+    })
+    .and_downcast::<gtk::Button>()
+    .unwrap();
+    duplicate.emit_clicked();
+    settle();
+    let dialog = window.visible_dialog().unwrap();
+    assert_eq!(dialog.title(), "Custom theme");
+    dialog.close();
+    settle();
+    app.open_page("users");
+    settle();
+    find(root, &|w| w.widget_name() == "page-tabs")
+        .and_downcast::<adw::ViewStack>()
+        .unwrap()
+        .set_visible_child_name("Manage");
+    settle();
+    let login = find(root, &|w| {
+        w.downcast_ref::<adw::ActionRow>()
+            .is_some_and(|row| row.title() == "Sign-in theme")
+    })
+    .and_downcast::<adw::ActionRow>()
+    .unwrap();
+    adw::prelude::ActionRowExt::activate(&login);
+    settle();
+    assert_eq!(window.visible_dialog().unwrap().title(), "Sign-in theme");
+}

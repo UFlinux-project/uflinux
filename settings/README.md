@@ -1,5 +1,7 @@
 # UFLinux Settings
 
+See [Desktop themes](../docs/themes.md) for palettes, custom themes, Flatpak settings and sign-in colors.
+
 See [Bluetooth](../docs/bluetooth.md) for radio activation, supported models, the module protocol and test instructions.
 
 The Settings window (`app/`) and desktop quick panels (`ui/`) share Rust

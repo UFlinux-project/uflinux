@@ -3,6 +3,7 @@ mod fonts;
 mod haptics;
 mod pointing;
 mod power_limits;
+mod themes;
 mod tiling;
 use crate::{
     DesktopEvent, HotkeyFeedback, audio, bluetooth, capture, devices, display, network, nvidia,
@@ -17,7 +18,6 @@ use std::{
     collections::BTreeMap,
     fs,
     path::{Path, PathBuf},
-    process::Command,
     rc::Rc,
     time::{Duration, Instant},
 };
@@ -120,6 +120,8 @@ struct App {
     ddc_dirty: Cell<bool>,
     /// Run one theme writer at a time.
     theme_sync: Cell<bool>,
+    theme_dirty: Cell<bool>,
+    theme_lock: futures_util::lock::Mutex<()>,
     /// A clock poll is already in flight; the next one waits for it.
     clock_pending: Cell<bool>,
     last_clock_read: Cell<Option<Instant>>,
@@ -148,6 +150,8 @@ pub struct Session {
     _devices: Option<devices::Monitor>,
     pointing_watch: glib::JoinHandle<()>,
     _theme: Option<gio::Settings>,
+    _contrast: Option<gio::Settings>,
+    _app_monitors: Vec<gio::FileMonitor>,
     _subscriptions: [gio::SignalSubscription; 2],
 }
 
@@ -193,6 +197,9 @@ impl Session {
             lock_generation: Cell::new(0),
             view: RefCell::new(Snapshot {
                 appearance,
+                theme: theme::Preferences::load(),
+                glass_available: theme::accelerated()
+                    && std::env::var("UFLINUX_BACKGROUND_EFFECT").as_deref() == Ok("1"),
                 hide_accounts: greeter::Policy::load().hide_accounts,
                 window_tiling: tiling::load(),
                 pointing: pointing::load(),
@@ -224,6 +231,8 @@ impl Session {
             ddc_busy: Cell::new(false),
             ddc_dirty: Cell::new(false),
             theme_sync: Cell::new(false),
+            theme_dirty: Cell::new(false),
+            theme_lock: Default::default(),
             clock_pending: Cell::new(false),
             last_clock_read: Cell::new(None),
             details_started: Cell::new(false),
@@ -658,6 +667,8 @@ impl Session {
             app.view.borrow_mut().appearance.color_scheme =
                 settings_core::theme::effective(Some(theme)).into();
         }
+        let contrast = app.watch_contrast();
+        let monitors = app.watch_themes(theme.as_ref());
         app.sync_theme(theme.as_ref());
         app.refresh_power();
         app.publish();
@@ -679,6 +690,8 @@ impl Session {
             _devices: _device_monitor,
             pointing_watch,
             _theme: theme,
+            _contrast: contrast,
+            _app_monitors: monitors,
             _subscriptions: [owner_subscription, resume_subscription],
         })
     }
@@ -951,55 +964,6 @@ impl App {
             });
         });
     }
-    // Serialize the short-lived helper and let the existing compositor
-    // scheduler merge changes with HDR and window preview updates.
-    fn sync_theme(self: &Rc<Self>, interface: Option<&gio::Settings>) {
-        if let Some(settings) = interface
-            && std::env::var_os("GTK_THEME").is_none()
-            && settings
-                .settings_schema()
-                .is_some_and(|schema| schema.has_key("gtk-theme"))
-        {
-            let current = settings.string("gtk-theme");
-            let desired =
-                if settings_core::theme::effective(Some(settings)) == settings_core::theme::LIGHT {
-                    "adw-gtk3"
-                } else {
-                    "adw-gtk3-dark"
-                };
-            if matches!(current.as_str(), "adw-gtk3" | "adw-gtk3-dark")
-                && current != desired
-                && let Err(error) = settings.set_string("gtk-theme", desired)
-            {
-                eprintln!("Could not update GTK theme: {error}");
-            }
-        }
-        if std::env::var_os("UFLINUX_COMPOSITOR_PID").is_none() || self.theme_sync.replace(true) {
-            return;
-        }
-        let app = self.clone();
-        glib::spawn_future_local(async move {
-            loop {
-                let scheme = app.view.borrow().appearance.color_scheme.clone();
-                let arg = scheme.clone();
-                let status = gio::spawn_blocking(move || {
-                    Command::new("/usr/libexec/uflinux-theme-sync")
-                        .arg(arg)
-                        .status()
-                })
-                .await;
-                match status {
-                    Ok(Ok(s)) if s.success() => (),
-                    _ => eprintln!("Could not synchronize window decoration colors"),
-                }
-                if app.view.borrow().appearance.color_scheme == scheme {
-                    break;
-                }
-            }
-            app.theme_sync.set(false);
-        });
-    }
-
     /// Re-reads the clock without blocking the main context on timedatectl or ConnMan.
     async fn refresh_clock(self: &Rc<Self>) {
         let next = clock::status_async(&self.system).await;
@@ -1110,7 +1074,15 @@ impl App {
         let desktop = &view.appearance.desktop;
         let tiling = &view.window_tiling.tiling;
         let mut layouts = Vec::new();
+        let choice = view.theme.choice.effective(view.high_contrast);
+        let colors = choice.palette(view.appearance.color_scheme != theme::LIGHT);
         let options = std::collections::BTreeMap::from([
+            ("themed", (!choice.stock()) as u32),
+            ("surface", colors.window.0),
+            ("card", colors.card.0),
+            ("foreground", colors.text.0),
+            ("accent", colors.accent.0),
+            ("link", colors.link().0),
             ("priority", desktop.prioritize as u32),
             ("motion", desktop.motion() as u32),
             ("speed", desktop.animation_speed),
@@ -1596,6 +1568,9 @@ impl App {
                 let next = fonts::save(&previous, *preset, *scale)?;
                 self.view.borrow_mut().appearance = next;
                 self.publish();
+            }
+            Action::SetTheme { theme } => {
+                self.set_theme(theme.clone()).await?;
             }
             Action::SetAppearance { appearance } => {
                 self.set_appearance(appearance.clone()).await?;

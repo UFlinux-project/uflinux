@@ -13,10 +13,15 @@ headless() {
 	timeout 30 dbus-run-session -- "$bin" --headless --virtual-monitor 1280x720@60 --no-x11 "$@"
 }
 headless --role=installer -- python3 "$1"
+# Exercise GTK's protocol path explicitly, even on the software test renderer.
+export XDG_CONFIG_HOME="$runtime/config"
+mkdir -p "$XDG_CONFIG_HOME/gtk-4.0"
+echo "window.background { background-color: rgba(40,40,40,.84); backdrop-filter: blur(12px); }" > "$XDG_CONFIG_HOME/gtk-4.0/gtk.css"
 headless --role=test -- sh -ec '
 	test "$UFLINUX_COMPOSITOR" = mutter
 	test -n "$UFLINUX_RENDERER"
-	gtk4-demo &
+	test "$UFLINUX_BACKGROUND_EFFECT" = 0
+	WAYLAND_DEBUG=client gtk4-demo 2>"$XDG_RUNTIME_DIR/wayland.log" &
 	pid=$!
 	trap "kill $pid || :" EXIT
 	for i in $(seq 100); do
@@ -31,7 +36,7 @@ headless --role=test -- sh -ec '
 				gdbus call --session --dest org.uflinux.Compositor1 --object-path /org/uflinux/Compositor1 \
 					--method org.uflinux.Compositor1."$@"
 			}
-			control Configure "{\"motion\": 1}"
+			control Configure "{\"motion\": 1, \"themed\": 1, \"surface\": 3028032, \"accent\": 8962256, \"foreground\": 15593460, \"card\": 4343888, \"link\": 8962256}"
 			control Bindings "{}"
 			control WindowRules "[]"
 			control InputProfiles "{}"
@@ -46,6 +51,7 @@ headless --role=test -- sh -ec '
 			done
 			gdbus call --session --dest org.gnome.Shell.Introspect --object-path /org/gnome/Shell/Introspect \
 				--method org.gnome.Shell.Introspect.GetWindows | grep -q "app-id"
+			grep -q "ext_background_effect_surface_v1.*set_blur_region(wl_region" "$XDG_RUNTIME_DIR/wayland.log"
 			exit 0
 		fi
 		sleep .1

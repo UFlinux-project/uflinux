@@ -30,6 +30,12 @@
 #include "backends/native/meta-input-thread.h"
 #include "pointing.h"
 
+static void theme_color(CoglColor *color, guint rgb, float alpha)
+{
+    cogl_color_init_from_4f(color, (rgb >> 16) / 255.f, ((rgb >> 8) & 255) / 255.f,
+                            (rgb & 255) / 255.f, alpha);
+}
+
 #define BUS "org.uflinux.Compositor1"
 #define PATH "/org/uflinux/Compositor1"
 #define INTROSPECT "org.gnome.Shell.Introspect"
@@ -45,6 +51,8 @@ typedef struct {
     ClutterGrab *grab;
     gboolean switching, previews, prioritize, hot, indicator, preview, snap_key;
     guint threshold, duration[6];
+    gboolean themed;
+    guint surface, card_color, foreground, accent, link;
     guint64 moving;
     MtkRectangle drag_origin;
     MetaVirtualMonitor *test_output;
@@ -402,7 +410,8 @@ static void overview(UfPlugin *self)
     ClutterActor *stage = meta_backend_get_stage(self->backend);
     ClutterActor *grid = self->overview = clutter_actor_new();
     CoglColor shade;
-    cogl_color_init_from_4f(&shade, .075f, .08f, .10f, .96f);
+    if (self->themed) theme_color(&shade, self->surface, .96f);
+    else cogl_color_init_from_4f(&shade, .075f, .08f, .10f, .96f);
     clutter_actor_set_background_color(grid, &shade);
     clutter_actor_set_position(grid, bounds.x, bounds.y);
     clutter_actor_set_size(grid, bounds.width, bounds.height);
@@ -435,7 +444,8 @@ static void overview(UfPlugin *self)
         clutter_actor_add_child(preview, clone);
         if (caption > 0) {
             CoglColor ink;
-            cogl_color_init_from_4f(&ink, .96f, .96f, .98f, 1.f);
+            if (self->themed) theme_color(&ink, self->foreground, 1.f);
+            else cogl_color_init_from_4f(&ink, .96f, .96f, .98f, 1.f);
             const char *title = meta_window_get_title(w->data);
             ClutterActor *label = clutter_text_new_full("Sans Semi-Bold 11", title ?: "", &ink);
             clutter_text_set_single_line_mode(CLUTTER_TEXT(label), TRUE);
@@ -1070,6 +1080,8 @@ static void uf_plugin_class_init(UfPluginClass *klass)
 static void uf_plugin_init(UfPlugin *self)
 {
     self->key_fd = -1;
+    self->accent = 0x3584e4;
+    self->link = 0x61a7ff;
 }
 
 static void exited(GPid pid, int status, gpointer context)
@@ -1097,6 +1109,8 @@ static void launch(MetaMonitorManager *manager, MetaContext *context)
     ClutterBackend *backend = meta_backend_get_clutter_backend(meta_context_get_backend(context));
     CoglContext *cogl = clutter_backend_get_cogl_context(backend);
     gboolean accelerated = cogl_renderer_is_hardware_accelerated(cogl_context_get_renderer(cogl));
+    // This Mutter build advertises ext_background_effect_manager_v1.
+    env = g_environ_setenv(env, "UFLINUX_BACKGROUND_EFFECT", accelerated ? "1" : "0", TRUE);
     env = g_environ_setenv(env, "UFLINUX_RENDERER",
         accelerated ? "UFlinux / Mutter / GPU" : "UFlinux / Mutter / software", TRUE);
     env = g_environ_setenv(env, "UFLINUX_SOFTWARE_RENDERING", accelerated ? "false" : "true", TRUE);
