@@ -143,11 +143,18 @@ impl Navigation {
         stack.push_by_tag("detail");
         back.grab_focus();
         let n = Rc::downgrade(self);
-        bind_detail(app, &body, path, Surface::Quick, Some(heading), move || {
-            if let Some(n) = n.upgrade() {
-                n.back()
-            }
-        });
+        bind_detail(
+            app,
+            &body,
+            path,
+            Surface::Quick,
+            move |name| heading.set_text(name),
+            move || {
+                if let Some(n) = n.upgrade() {
+                    n.back()
+                }
+            },
+        );
     }
 }
 pub(super) fn line_label() -> gtk::Label {
@@ -165,7 +172,7 @@ pub(super) struct DeviceRow {
     label: gtk::Label,
     subtitle: gtk::Box,
     connect: gtk::Button,
-    last: Option<(String, String, bool, bool, bool, Vec<BatteryPart>)>,
+    last: Option<(String, Option<String>, bool, bool, bool, Vec<BatteryPart>)>,
 }
 impl DeviceRow {
     pub fn new(app: &Rc<App>, path: &str, nav: Option<&Rc<Navigation>>) -> Self {
@@ -249,11 +256,21 @@ impl DeviceRow {
             last: None,
         }
     }
-    pub fn update(&mut self, d: &BluetoothDevice) {
-        let parts = d.batteries();
+    pub fn update(&mut self, s: &Snapshot, d: &BluetoothDevice) {
+        let haptic = verified(s, d);
+        let parts = if let Some(percent) = haptic.and_then(|h| h.battery) {
+            vec![BatteryPart {
+                id: "device".into(),
+                label: "Battery".into(),
+                percent,
+                charging: None,
+            }]
+        } else {
+            d.batteries()
+        };
         let key = (
-            name(d).to_owned(),
-            d.icon.clone(),
+            display_name(s, d),
+            haptic.is_none().then(|| d.icon.clone()),
             d.connected,
             d.paired,
             d.preferences.favorite,
@@ -262,16 +279,29 @@ impl DeviceRow {
         if self.last.as_ref() == Some(&key) {
             return;
         }
-        self.label.set_text(name(d));
+        self.label.set_text(&key.0);
         self.star.set_visible(d.preferences.favorite);
-        let icon = format!("{}-symbolic", d.icon.trim_end_matches("-symbolic"));
-        self.icon.set_icon_name(Some(
-            if gtk::IconTheme::for_display(&self.icon.display()).has_icon(&icon) {
-                &icon
+        if self
+            .last
+            .as_ref()
+            .is_none_or(|old| old.0 != key.0 || old.1 != key.1)
+        {
+            if let Some(h) = haptic {
+                self.icon
+                    .set_icon_name(Some(super::super::haptics::device_symbol(h)));
+                self.icon.add_css_class("accent");
             } else {
-                "bluetooth-active-symbolic"
-            },
-        ));
+                self.icon.remove_css_class("accent");
+                let icon = format!("{}-symbolic", d.icon.trim_end_matches("-symbolic"));
+                self.icon.set_icon_name(Some(
+                    if gtk::IconTheme::for_display(&self.icon.display()).has_icon(&icon) {
+                        &icon
+                    } else {
+                        "bluetooth-active-symbolic"
+                    },
+                ));
+            }
+        }
         highlight_icon(&self.icon, d.connected);
         let (state, action, icon) = if d.connected {
             ("Connected", "Disconnect", "network-offline-symbolic")
@@ -290,7 +320,7 @@ impl DeviceRow {
         self.connect
             .update_property(&[gtk::accessible::Property::Label(&format!(
                 "{action} {}",
-                name(d)
+                key.0
             ))]);
         clear(&self.subtitle);
         if key.5.len() <= 1 {

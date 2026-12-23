@@ -309,6 +309,11 @@ certificate/private key. A protected iwd profile performs authentication while
 ConnMan remains the connection controller. Profiles and imported certificates
 are machine-wide and root-readable; secrets are excluded from shared snapshots
 and preferences. Forgetting a connection removes its owned certificate files.
+The [Buttplug page](haptics.md) appears while a supported haptic device
+is connected. Use Bluetooth for BLE or Pointing Devices for USB and serial.
+Groups, virtual controllers, physical gamepad links and a local application
+server are managed on the page.
+
 The [Bluetooth page and quick menu](bluetooth.md) appear with compatible
 hardware. Bluetooth is off by default. The desktop provides a pairing agent,
 file transfers, battery and audio integration, and on-demand device modules.

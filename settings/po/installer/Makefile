@@ -5,7 +5,7 @@ POS := $(sort $(wildcard *.po))
 pot: $(DOMAIN).pot
 $(DOMAIN).pot:
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -kmark -kinstall_msg -kinstall_tr -ktranslate -ktrn:1,2 -ktrc:1c,2 -krow -kdescription -ksummary:3 -kchoose:2 -kbutton:2 -kdialog:2 -kentry:2 -kentry_row:2 -ksecret:2 -ksecret_row:2 -ksection:2 -kslider_control:3 -kempty -o $@ $$(find ../../shared/locale_ui.rs ../../shared/timezone_ui.rs ../../shared/pages/network.rs ../../core/src/power.rs ../../installer/src ../../installer-core/src ../../installer-tui/src -name "*.rs" ! -name oobe.rs | LC_ALL=C sort)
-	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Rust -kmark -o $@ $$(find ../../core/src ../../system/src -name "*.rs" | LC_ALL=C sort)
+	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Rust -kmark -o $@ $$(find ../../core/src ../../system/src -name "*.rs" ! -path "../../system/src/haptics.rs" | LC_ALL=C sort)
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Desktop -o $@ ../../data/org.uflinux.Installer.desktop
 	sed -i '/^"POT-Creation-Date:/d' $@
 update: pot

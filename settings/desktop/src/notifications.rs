@@ -97,7 +97,19 @@ impl Drop for Registration {
     }
 }
 
+// This sender is internal. A D-Bus sender always has a bus-assigned unique
+// name, so a client cannot create a consent action via Notify or its hints.
+const HAPTICS: &str = "@uflinux-haptics";
+
+struct PendingConsent {
+    id: u32,
+    token: u64,
+    quick: std::rc::Weak<settings_ui::app::App>,
+    unread: Cell<bool>,
+}
+
 pub struct Center {
+    consent: RefCell<Option<PendingConsent>>,
     application: gtk::Application,
     model: RefCell<Model>,
     pub settings: RefCell<Option<std::rc::Weak<uflinux_settings_daemon::Session>>>,
@@ -120,6 +132,7 @@ impl Center {
         let center = Rc::new(Self {
             application: application.clone(),
             model: RefCell::new(Model::new()),
+            consent: RefCell::new(None),
             settings: RefCell::new(None),
             preferences: RefCell::new(settings_core::files::read_json(&config_path())),
             registration: RefCell::new(None),
@@ -213,6 +226,100 @@ impl Center {
         self.notify("", &args.to_variant());
     }
 
+    /// One private history entry for the live prompt. No second banner,
+    /// forwarding, sound or durable action. The socket owns its timeout.
+    pub fn sync_haptics(
+        self: &Rc<Self>,
+        quick: &Rc<settings_ui::app::App>,
+        state: &settings_core::haptics::State,
+    ) {
+        let pending = state.pending_client();
+        if self
+            .consent
+            .borrow()
+            .as_ref()
+            .is_some_and(|c| pending.is_some() && c.token == state.token)
+        {
+            return;
+        }
+        let previous = self.consent.take();
+        if let Some(old) = previous {
+            self.model
+                .borrow_mut()
+                .notices
+                .retain(|entry| entry.id != old.id || entry.sender != HAPTICS);
+            if old.unread.get() {
+                self.unread.set(self.unread.get().saturating_sub(1));
+            }
+            self.refresh();
+        }
+        let Some(client) = pending else { return };
+        // Same catalog and wording as the desktop prompt.
+        let haptic_text = |key| glib::dgettext(Some("uflinux-haptics"), key).to_string();
+        let hints = HashMap::from([
+            (
+                "desktop-entry".to_string(),
+                "org.uflinux.Haptics".to_variant(),
+            ),
+            ("x-uflinux-private".to_string(), true.to_variant()),
+            ("suppress-sound".to_string(), true.to_variant()),
+        ]);
+        let request = (
+            haptic_text("Buttplug"),
+            0u32,
+            "uflinux-haptic-server-symbolic",
+            haptic_text("Allow this application to control devices?"),
+            client,
+            vec![
+                "deny".to_string(),
+                haptic_text("Deny"),
+                "allow".to_string(),
+                haptic_text("Allow"),
+            ],
+            hints,
+            0i32,
+        );
+        if let Some(id) = self.notify(HAPTICS, &request.to_variant()) {
+            self.consent.replace(Some(PendingConsent {
+                id,
+                token: state.token,
+                quick: Rc::downgrade(quick),
+                unread: Cell::new(self.history.borrow().is_none()),
+            }));
+        }
+    }
+
+    fn answer_haptics(self: &Rc<Self>, id: u32, key: &str) {
+        let allow = match key {
+            "allow" => true,
+            "deny" => false,
+            _ => return,
+        };
+        let request = self
+            .consent
+            .borrow()
+            .as_ref()
+            .filter(|c| c.id == id)
+            .and_then(|c| Some((c.quick.upgrade()?, c.token)));
+        let Some((quick, token)) = request else {
+            return;
+        };
+        {
+            let state = quick.state.borrow();
+            if state.haptics.token != token || state.haptics.pending_client().is_none() {
+                return;
+            }
+        }
+        self.remove(id, 2);
+        self.refresh();
+        quick.execute(
+            settings_core::Action::Haptics {
+                request: settings_core::haptics::Command::Approve { token, allow },
+            },
+            None,
+        );
+    }
+
     fn notify(self: &Rc<Self>, sender: &str, parameters: &glib::Variant) -> Option<u32> {
         if parameters.size() > 256 * 1024 {
             return None;
@@ -263,7 +370,8 @@ impl Center {
             settings.forward_bluetooth(&app_key, &app, &title, &body);
         }
         let has_center = self.history.borrow().is_some();
-        let banner = !has_center
+        let banner = sender != HAPTICS
+            && !has_center
             && !prefs.muted_banners.contains(&app_key)
             && (urgency == 2 || !prefs.do_not_disturb);
         drop(prefs);
@@ -351,12 +459,15 @@ impl Center {
     }
 
     fn action(self: &Rc<Self>, id: u32, key: &str) {
-        let Some(resident) = self.model.borrow().notices.iter().find_map(|entry| {
+        let Some((resident, haptics)) = self.model.borrow().notices.iter().find_map(|entry| {
             (entry.id == id && entry.active && entry.actions.iter().any(|(id, _)| id == key))
-                .then_some(entry.resident)
+                .then_some((entry.resident, entry.sender == HAPTICS))
         }) else {
             return;
         };
+        if haptics {
+            return self.answer_haptics(id, key);
+        }
         self.signal("ActionInvoked", &(id, key).to_variant());
         if !resident {
             self.remove(id, 2);
@@ -373,6 +484,12 @@ impl Center {
     }
 
     fn closed(&self, id: u32, reason: u32) {
+        if let Some(pending) = self.consent.borrow().as_ref().filter(|c| c.id == id) {
+            if pending.unread.replace(false) {
+                self.unread.set(self.unread.get().saturating_sub(1));
+            }
+            return;
+        }
         self.signal("NotificationClosed", &(id, reason).to_variant());
     }
 
@@ -526,6 +643,9 @@ impl Center {
             }
         });
         self.unread.set(0);
+        if let Some(consent) = self.consent.borrow().as_ref() {
+            consent.unread.set(false);
+        }
         for entry in &mut self.model.borrow_mut().notices {
             entry.banner = false;
         }
@@ -765,7 +885,11 @@ impl Center {
                 .ellipsize(gtk::pango::EllipsizeMode::End)
                 .selectable(in_history)
                 .build();
-            if in_history && entry.body.chars().count() > 140 {
+            outer.append(&body);
+            if entry.sender == HAPTICS {
+                body.set_lines(-1);
+                body.set_wrap_mode(gtk::pango::WrapMode::WordChar);
+            } else if in_history && entry.body.chars().count() > 140 {
                 let expand = gtk::ToggleButton::with_label(&crate::tr("Expand"));
                 expand.add_css_class("flat");
                 let label = body.downgrade();
@@ -781,10 +905,7 @@ impl Center {
                     };
                     button.set_label(&text);
                 });
-                outer.append(&body);
                 outer.append(&expand);
-            } else {
-                outer.append(&body);
             }
         }
         if let Some(progress) = entry.progress {
@@ -815,7 +936,7 @@ impl Center {
             });
             actions.append(&button);
         }
-        if in_history {
+        if in_history && entry.sender != HAPTICS {
             let key = entry.app_key.clone();
             let button = gtk::ToggleButton::builder()
                 .icon_name("notifications-disabled-symbolic")
@@ -895,4 +1016,140 @@ fn image_data(value: &glib::Variant) -> Option<gtk::gdk::Texture> {
         )
         .upcast(),
     )
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn haptics_notification_lifetime() {
+    use settings_core::haptics::{Command, Device, State};
+
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    if let Some(dir) = std::env::var_os("TEST_LOCALEDIR") {
+        for domain in ["uflinux-settings", "uflinux-haptics"] {
+            gettextrs::bindtextdomain(domain, std::path::Path::new(&dir)).unwrap();
+            gettextrs::bind_textdomain_codeset(domain, "UTF-8").unwrap();
+        }
+    }
+    let application = gtk::Application::builder()
+        .application_id("org.uflinux.TestHapticNotifications")
+        .build();
+    application.register(gio::Cancellable::NONE).unwrap();
+    let quick = settings_ui::app::App::for_desktop(&application);
+    let center = Center::new(&application);
+    let requests = Rc::new(RefCell::new(Vec::new()));
+    let writes = requests.clone();
+    quick.local_action.replace(Some(Rc::new(move |action| {
+        if let settings_core::Action::Haptics { request } = action {
+            writes.borrow_mut().push(request);
+        }
+        Box::pin(async move { Ok(serde_json::Value::Null) })
+    })));
+    let publish = |state: &State| {
+        quick.state.borrow_mut().haptics = state.clone();
+        center.sync_haptics(&quick, state);
+    };
+    let id = || center.consent.borrow().as_ref().unwrap().id;
+    let settle = |millis| {
+        let main = glib::MainLoop::new(None, false);
+        let done = main.clone();
+        glib::timeout_add_local_once(Duration::from_millis(millis), move || done.quit());
+        main.run();
+    };
+    let mut state = State {
+        devices: vec![Device::default()],
+        server: true,
+        token: 7,
+        client: Some("https://example.test · Web client".into()),
+        ..Default::default()
+    };
+    publish(&state);
+    let old = id();
+    publish(&state);
+    assert_eq!(center.unread.get(), 1);
+    {
+        let model = center.model.borrow();
+        assert_eq!(model.notices.len(), 1);
+        let entry = &model.notices[0];
+        assert!(!entry.banner && entry.active && !entry.transient);
+        assert_eq!(entry.actions[0].0, "deny");
+        assert_eq!(entry.actions[1].0, "allow");
+        assert_eq!(entry.body, state.client.as_ref().unwrap().as_str());
+    }
+    let history = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    center.open(&history);
+    let window = gtk::ApplicationWindow::builder()
+        .application(&application)
+        .default_width(400)
+        .child(&history)
+        .build();
+    window.present();
+    settle(500);
+    fn shows_client(widget: &gtk::Widget, client: &str) -> bool {
+        if widget
+            .downcast_ref::<gtk::Label>()
+            .is_some_and(|label| label.is_mapped() && label.text().as_str() == client)
+        {
+            return true;
+        }
+        let mut next = widget.first_child();
+        while let Some(child) = next {
+            if shows_client(&child, client) {
+                return true;
+            }
+            next = child.next_sibling();
+        }
+        false
+    }
+    assert!(shows_client(
+        history.upcast_ref(),
+        state.client.as_deref().unwrap()
+    ));
+    assert_eq!(center.history.borrow().as_ref().unwrap().1.n_items(), 1);
+    assert_eq!(center.unread.get(), 0);
+
+    state.token = 8;
+    publish(&state);
+    center.action(old, "allow");
+    let current = id();
+    center.action(current, "allow");
+    center.action(current, "deny");
+    publish(&state);
+    settle(30);
+    assert!(matches!(
+        requests.borrow().as_slice(),
+        [Command::Approve {
+            token: 8,
+            allow: true
+        }]
+    ));
+    assert!(center.model.borrow().notices.is_empty());
+    state.approved = true;
+    publish(&state);
+    assert!(center.consent.borrow().is_none());
+
+    state.approved = false;
+    state.token = 9;
+    publish(&state);
+    center.action(id(), "deny");
+    settle(30);
+    assert!(matches!(
+        requests.borrow().last(),
+        Some(Command::Approve {
+            token: 9,
+            allow: false
+        })
+    ));
+    center.close(&history);
+    state.token = 10;
+    publish(&state);
+    assert_eq!(center.unread.get(), 1);
+    let expired = id();
+    state.client = None;
+    publish(&state);
+    center.action(expired, "allow");
+    settle(30);
+    assert_eq!(requests.borrow().len(), 2);
+    assert!(center.model.borrow().notices.is_empty());
+    assert_eq!(center.unread.get(), 0);
+    window.destroy();
 }

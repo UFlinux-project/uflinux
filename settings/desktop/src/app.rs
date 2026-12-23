@@ -184,6 +184,7 @@ pub fn run() {
             };
             let on_change = weak.clone();
             let on_event = shell.clone();
+            let center = shell.clone();
             let idle = crate::idle::Idle::default();
             let result = uflinux_settings_daemon::Session::start(
                 connection,
@@ -194,6 +195,9 @@ pub fn run() {
                     }
                     if let Some(quick) = on_change.upgrade() {
                         quick.receive_snapshot(state);
+                        if let Some(app) = center.upgrade() {
+                            app.notifications.sync_haptics(&quick, &state.haptics);
+                        }
                     }
                 })),
                 Some(Box::new(move |event| {

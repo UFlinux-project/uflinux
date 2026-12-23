@@ -2,6 +2,7 @@ mod audio;
 pub mod bluetooth;
 mod displays;
 mod flyout;
+pub(crate) mod haptics;
 pub(crate) use flyout::{panel_height, scroll as quick_scroll};
 mod network;
 pub(crate) mod network_addresses;
@@ -41,10 +42,14 @@ pub fn build(app: &Rc<App>, page: &str, parent: &gtk::Box) {
     #[cfg(not(uflinux_adwaita))]
     parent.append(&title(name));
     if extra_page(app, page, parent) {
+        if page == "pointing-devices" {
+            haptics::discovery(app, parent, true);
+        }
         return;
     }
     match page {
         "bluetooth" => bluetooth::build(app, parent, Surface::Full),
+        "haptics" => haptics::page(app, parent),
         "network" => network::page(app, parent),
         "audio" => audio::page(app, parent),
         "power" => power::page(app, parent),

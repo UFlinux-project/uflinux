@@ -260,7 +260,8 @@ pub fn run() -> Result<()> {
             .register_object(SYSTEM_PATH, &info)
             .method_call(move |conn, sender, _, _, method, parameters, invocation| {
                 let background = method == "SetSignInBackground";
-                if background || method == "ManageUser" {
+                let haptics = method == "OpenHaptics";
+                if haptics || background || method == "ManageUser" {
                     if live.get() >= 8 {
                         invocation
                             .return_dbus_error("org.uflinux.Settings.Error.Busy", "Service busy");
@@ -271,7 +272,9 @@ pub fn run() -> Result<()> {
                     live.set(live.get() + 1);
                     let sender = sender.unwrap_or_default().to_owned();
                     glib::spawn_future_local(async move {
-                        let result = if background {
+                        let result = if haptics {
+                            crate::haptics::open(&conn, &sender, parameters, &invocation).await
+                        } else if background {
                             set_sign_in_background(&conn, &sender, parameters.child_value(0)).await
                         } else {
                             crate::users::manage(&conn, &sender, parameters, &invocation).await
@@ -376,6 +379,7 @@ pub fn run() -> Result<()> {
         let quit = mainloop.clone();
         glib::timeout_add_local(Duration::from_secs(10), move || {
             if !resident
+                && !crate::haptics::active()
                 && active.get() == 0
                 && last.get().elapsed() > Duration::from_secs(45)
                 && !routes::configured()

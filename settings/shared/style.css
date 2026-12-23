@@ -68,3 +68,21 @@ label.settings-slider { min-width: 96px; }
 .quick .power-modes toggle:checked image.success { background: var(--success-bg-color); color: var(--success-fg-color); }
 .quick .power-modes toggle:checked image.accent { background: var(--accent-bg-color); color: var(--accent-fg-color); }
 .quick .power-modes toggle:checked image.error { background: var(--error-bg-color); color: var(--error-fg-color); }
+
+/* Haptic controls use the same inset surfaces as Bluetooth components. */
+.haptic-prompt {
+    background-color: var(--window-bg-color);
+    color: var(--window-fg-color);
+    border: 1px solid alpha(currentColor, .18);
+    border-radius: 18px;
+}
+.haptic-meter progressbar progress, .haptic-meter progressbar trough {
+    min-height: 5px;
+    min-width: 0;
+    border-radius: 4px;
+}
+.haptic-meter progressbar trough { background-color: alpha(currentColor, .12); }
+.haptic-meter.low progressbar progress { background-color: var(--warning-color); }
+.haptic-meter.critical progressbar progress { background-color: var(--error-color); }
+.haptic-channel scale { margin: 0; padding: 6px 9px; }
+.haptic-channel .numeric, .haptic-meter .numeric { font-feature-settings: "tnum"; }

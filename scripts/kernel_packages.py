@@ -17,6 +17,7 @@ import hashlib
 import json
 import os
 import re
+import shutil
 import struct
 import time
 import urllib.error
@@ -180,6 +181,66 @@ def kernel_assets(target, item):
     yield from item.get("driver_assets", {}).items()
 
 
+def local_kernel_pair(source, arch):
+    """Select the single generic kernel and matching modules from a kernel build."""
+    package = "linux-" + live_flavor(arch)
+    paths = sorted(source.glob(package + "-*.apk"))
+    pattern = re.compile(re.escape(package) + r"-([0-9][0-9.]*(?:_rc[0-9]+)?-r[0-9]+)\.apk")
+    match = next((found for path in paths if (found := pattern.fullmatch(path.name))), None)
+    if not match or len(paths) != 2 or not (source / f"{package}-modules-{match[1]}.apk").is_file():
+        raise ValueError(f"Expected one matching {package} kernel and modules pair in {source}")
+    return {package: source / match[0],
+            package + "-modules": source / f"{package}-modules-{match[1]}.apk"}
+
+
+def stage_local_kernel(builder, source, fingerprint, directory):
+    """Verify a local development pair with its own key, then use the image key.
+
+    The build key from kernel/scripts/package.sh must never become a trust
+    anchor in the live or installed system. Keep its keyring private to import.
+    """
+    from builder import sha
+    import apk3
+
+    arch = builder.args.arch
+    if builder.args.release:
+        raise ValueError("A local kernel is only supported on development images")
+    key = source / f"uflinux-build-{LIVE_TARGET[arch]}.ec.pem.pub"
+    packages = local_kernel_pair(source, arch)
+    directory.mkdir(parents=True, exist_ok=True)
+    (builder.root / "incoming").mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=builder.root) as temp:
+        root = Path(temp)
+        keys = root / "keys"
+        keys.mkdir()
+        copied_key = keys / key.name
+        shutil.copyfile(key, copied_key)
+        if sha(copied_key) != fingerprint:
+            raise ValueError("Local kernel APK signing key does not match its pin")
+        key_dir = "/" + root.name + "/keys"
+        digests = {}
+        for name, path in packages.items():
+            copied = root / path.name
+            shutil.copyfile(path, copied)
+            apk3.require(copied)
+            relative = "/" + root.name + "/" + path.name
+            builder.chroot("apk", "--keys-dir", key_dir, "verify", relative)
+            result = builder.chroot("apk", "--keys-dir", key_dir, "adbdump", "--format", "json",
+                                    relative, stdout=subprocess.PIPE)
+            info = json.loads(result.stdout)["info"]
+            if (info["name"] != name or info["arch"] != arch or
+                    f"{name}-{info['version']}.apk" != path.name):
+                raise ValueError(f"Local kernel metadata does not match {path.name}")
+            if name == "linux-" + live_flavor(arch) and (
+                    f"{name}-modules={info['version']}" not in info.get("depends", [])):
+                raise ValueError("Local kernel is missing its exact modules dependency")
+            digests[path.name] = sha(copied)
+        for path in packages.values():
+            builder.resign(root / path.name, directory, key_dir)
+    builder.index(directory)
+    return {"key_sha256": fingerprint, "packages": digests}
+
+
 def stage_kernels(builder, arch, directory, targets=None, *, signing_key=None):
     from builder import SIGNING_PRIVATE, download_pinned
 
@@ -205,7 +266,6 @@ def stage_kernels(builder, arch, directory, targets=None, *, signing_key=None):
             source = builder.cache / "downloads" / "kernels" / index["tag"] / name
             download_pinned(f"{index['base']}/{name}", asset["sha256"], "sha256", source)
             import apk3
-            import shutil
             apk3.require(source)
             shutil.copyfile(source, directory / name)
             packages.append(f"{relative}/{name}")

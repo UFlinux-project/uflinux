@@ -1,17 +1,23 @@
 """Check the release package conversion without fetching external assets."""
 from pathlib import Path
+import contextlib
+import hashlib
+import io
 import json
 import shutil
 import struct
 import subprocess
 import sys
 import tempfile
+from types import SimpleNamespace
 import unittest
 import unittest.mock
 import zlib
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import kernel_packages
+import apk3
+import builder
 from kernel_packages import CONFIG, describe
 
 
@@ -121,6 +127,75 @@ class KernelResolutionTests(unittest.TestCase):
     def test_a_release_without_a_digest_is_refused(self):
         with self.assertRaisesRegex(RuntimeError, "no checksum for linux-uflinux-rpi"):
             describe(release_document(blind=("rpi",)))
+
+
+class LocalKernelTests(unittest.TestCase):
+    def setUp(self):
+        root = Path(self.enterContext(tempfile.TemporaryDirectory()))
+        self.source = root / "input"
+        self.source.mkdir()
+        self.dest = root / "image-kernels" / "x86_64"
+        self.key = self.source / "uflinux-build-x86_64.ec.pem.pub"
+        self.key.write_bytes(b"test APK key")
+        self.pin = hashlib.sha256(self.key.read_bytes()).hexdigest()
+        self.packages = ["linux-uflinux-x86_64", "linux-uflinux-x86_64-modules"]
+        self.version = "7.4-r0"
+        for package in self.packages:
+            (self.source / f"{package}-{self.version}.apk").write_bytes(apk3.MAGIC + package.encode())
+        self.builder = unittest.mock.Mock(root=root, args=SimpleNamespace(arch="x86_64", release=False))
+        self.depends = [f"{self.packages[1]}={self.version}"]
+
+        def chroot(*cmd, **kwargs):
+            if "adbdump" in cmd:
+                name = Path(cmd[-1]).name.removesuffix(f"-{self.version}.apk")
+                info = dict(name=name, arch="x86_64", version=self.version, depends=self.depends)
+                return SimpleNamespace(stdout=json.dumps({"info": info}))
+        self.builder.chroot.side_effect = chroot
+
+    def stage(self):
+        return kernel_packages.stage_local_kernel(self.builder, self.source, self.pin, self.dest)
+
+    def test_isolated_keyring_and_manifest(self):
+        result = self.stage()
+        self.assertEqual(result["key_sha256"], self.pin)
+        self.assertEqual(set(result["packages"]), {p.name for p in self.source.glob("*.apk")})
+        verified = [call.args for call in self.builder.chroot.call_args_list if "verify" in call.args]
+        self.assertEqual(len(verified), 2)
+        for cmd in verified:
+            self.assertEqual(cmd[:2], ("apk", "--keys-dir"))
+            self.assertNotEqual(cmd[2], "/etc/apk/keys")
+            self.assertFalse((self.builder.root / cmd[2].lstrip("/")).exists())
+        self.assertEqual(self.builder.resign.call_count, 2)
+        self.builder.index.assert_called_once_with(self.dest)
+
+    def test_rejects_mismatched_and_extra_packages(self):
+        extra = self.source / "linux-uflinux-x86_64-modules-7.4-r1.apk"
+        extra.touch()
+        with self.assertRaisesRegex(ValueError, "matching"):
+            self.stage()
+        (self.source / "linux-uflinux-x86_64-modules-7.4-r0.apk").unlink()
+        with self.assertRaisesRegex(ValueError, "matching"):
+            self.stage()
+        self.builder.resign.assert_not_called()
+
+    def test_unexpected_key_or_unpinned_dependency_is_fatal(self):
+        self.key.write_bytes(b"replacement key")
+        with self.assertRaisesRegex(ValueError, "signing key"):
+            self.stage()
+        self.key.write_bytes(b"test APK key")
+        self.depends = [self.packages[1]]
+        with self.assertRaisesRegex(ValueError, "exact modules"):
+            self.stage()
+        self.builder.resign.assert_not_called()
+
+    def test_rejects_release_device_and_incomplete_options(self):
+        args = ["--arch", "x86_64", "--local-kernel", str(self.source)]
+        for extra in ([], ["--release"], ["--device", "pc"], ["--stage", "verify"]):
+            with self.subTest(extra=extra), contextlib.redirect_stderr(io.StringIO()) as errors:
+                with self.assertRaises(SystemExit) as caught:
+                    builder.main(args + (["--local-kernel-key-sha256", self.pin] if extra else []) + extra)
+                self.assertEqual(caught.exception.code, 2)
+                self.assertIn("--local-kernel", errors.getvalue())
 
 
 @unittest.skipUnless(shutil.which("zstd"), "zstd is required")

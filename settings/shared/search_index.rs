@@ -29,6 +29,7 @@ pub const SETTINGS: &[(&str,&str,&str,&str)] = &[
     ("network", mark("Ethernet"), "ethernet", mark("wired lan internet dns proxy ip address routes")),
     ("bluetooth", mark("Search for Devices…"), "bluetooth-scan", mark("add device pair scan connect devices headphones earbuds radio noise cancelling anc")),
     ("bluetooth", mark("Receive Files"), "bluetooth-receive", mark("send transfer obex sharing")),
+    ("haptics", mark("Buttplug"), "", mark("haptics vibration sensors gamepad server Lovense")),
     ("pointing-devices", mark("Pointing Devices"), "", mark("mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling")),
     ("pointing-devices", mark("Mouse"), "mouse", ""),
     ("pointing-devices", mark("Touchpad"), "touchpad", ""),

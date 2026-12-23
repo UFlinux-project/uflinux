@@ -64,6 +64,32 @@ After each compile the Cargo and compiler caches are made world-readable: abuild
 leaves them owned by uid 1000 with mode 640, and the host user that archives or
 restores a cache directory cannot read those files otherwise.
 
+### Development ISO with a local kernel
+
+Build the generic target from [the kernel project](https://github.com/UFlinux-project/kernel)
+in a fresh output directory. For an x86_64 ISO choose `x86_64` even when testing
+in a virtual machine. Both the live system and the offline installer use this
+flavour. Save the SHA-256 of `uflinux-build-x86_64.ec.pem.pub` on your trusted
+kernel build host. This key verifies the APKs. Module signing is a separate step
+in the kernel project.
+
+After `--stage sign`, run the image stage with the same version, work and output
+directories. Supply the kernel output directory and the previously recorded
+digest. For example, with `KERNEL_KEY_SHA256` set in the calling shell:
+
+```sh
+sudo bash scripts/build.sh --arch x86_64 --stage image \
+  --local-kernel ../kernel/work/x86_64 \
+  --local-kernel-key-sha256 "$KERNEL_KEY_SHA256"
+```
+
+The builder checks the key, signatures, package identities and exact dependency
+on the matching modules, then signs both packages and their offline index with
+the development image key. The import key stays out of the system keyring.
+`out/metadata/x86_64/image.json` records the original package hashes and key
+digest. The override applies only to development ISOs and cannot be combined
+with `--release` or `--device`. Other kernel flavours keep their usual source.
+
 GitHub compiles fourteen portable origins per architecture. These include `connman`,
 `gpu-screen-recorder`, `musl`, `uflinux-compositor`, `simp1e-cursors`, `uflinux`,
 `uflinux-install`, `uflinux-oobe`, `uflinux-lockscreen` and `uflinux-settings`, plus

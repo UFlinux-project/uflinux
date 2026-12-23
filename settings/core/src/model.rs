@@ -24,6 +24,8 @@ pub struct Snapshot {
     #[serde(default)]
     pub bluetooth: Bluetooth,
     #[serde(default)]
+    pub haptics: crate::haptics::State,
+    #[serde(default)]
     pub vpn: Vpn,
     pub audio: Audio,
     pub displays: Displays,
@@ -1502,6 +1504,9 @@ pub enum NvidiaUnlockStatus {
 #[derive(Clone, Serialize, Deserialize)]
 #[serde(tag = "action", rename_all = "kebab-case", deny_unknown_fields)]
 pub enum Action {
+    Haptics {
+        request: crate::haptics::Command,
+    },
     SetLocalization {
         preferences: uflinux_locale::Preferences,
     },

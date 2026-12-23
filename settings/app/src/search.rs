@@ -91,6 +91,7 @@ pub fn install(
                 found.retain(|i| {
                     let dest = index[*i].destination;
                     (state.bluetooth.available || dest.page != "bluetooth")
+                        && (state.haptics.visible() || dest.page != "haptics")
                         && (vrr || dest.target != "Variable refresh rate")
                 });
             }

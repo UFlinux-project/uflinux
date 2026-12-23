@@ -1,4 +1,5 @@
 mod boot;
+mod haptics;
 mod monitor;
 mod nvidia;
 mod operations;

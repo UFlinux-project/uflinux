@@ -257,6 +257,9 @@ fn settings_window() {
         snapshot.appearance.color_scheme = scheme.into();
         app.receive_snapshot(&snapshot);
         for &(page, _, _) in PAGES {
+            if page == "haptics" {
+                continue;
+            } // Covered separately with a connected fixture.
             eprintln!("{scheme} {page}");
             app.open_page(page);
             settle();
@@ -925,6 +928,260 @@ fn settings_window() {
             }
         }
     }
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn settings_haptics() {
+    use adw::prelude::SidebarItemExt;
+    use settings_core::haptics::{Command, Device, Feature, Gamepad, Group};
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    if let Some(dir) = std::env::var_os("TEST_LOCALEDIR") {
+        for domain in ["uflinux-settings", "uflinux-haptics"] {
+            gettextrs::bindtextdomain(domain, std::path::Path::new(&dir)).unwrap();
+            gettextrs::bind_textdomain_codeset(domain, "UTF-8").unwrap();
+        }
+    }
+    adw::init().unwrap();
+    let application = gtk::Application::builder()
+        .application_id("org.uflinux.TestHaptics")
+        .build();
+    application.register(gio::Cancellable::NONE).unwrap();
+    let mut app = App::for_desktop(&application);
+    Rc::get_mut(&mut app).unwrap().desktop_mode = false;
+    let requests = Rc::new(RefCell::new(Vec::new()));
+    let writes = requests.clone();
+    app.local_action.replace(Some(Rc::new(move |action| {
+        if let Action::Haptics { request } = action {
+            writes.borrow_mut().push(request);
+        }
+        Box::pin(async move { Ok(serde_json::Value::Null) })
+    })));
+    let mut state = test_snapshot::fixture();
+    app.receive_snapshot(&state);
+    app.open_page("network");
+    settle();
+    let visible = || app.haptics_item.upgrade().unwrap().is_visible();
+    assert!(!visible());
+    let feature = |kind: &str| Feature {
+        kind: kind.into(),
+        label: "Untranslated vendor prose".into(),
+        max: 100,
+        ..Default::default()
+    };
+    state.haptics.devices.push(Device {
+        id: "test".into(),
+        name: "Fixture".into(),
+        inputs: vec![feature("Pressure")],
+        outputs: vec![feature("Vibrate")],
+        ..Default::default()
+    });
+    state
+        .haptics
+        .groups
+        .insert("Group 1".into(), Group::default());
+    state.haptics.pads.push(Gamepad {
+        input: 4,
+        name: "Fixture pad".into(),
+        rumble: true,
+    });
+    app.receive_snapshot(&state);
+    app.open_page("haptics");
+    settle();
+    assert!(visible());
+    let stack = app.stack.borrow().clone().unwrap();
+    assert_eq!(stack.visible_child_name().as_deref(), Some("haptics"));
+    let root = stack.visible_child().unwrap();
+    let get = |name: &str| find(&root, &|w| w.widget_name() == name).unwrap();
+    assert!(
+        find(&root, &|w| w.downcast_ref::<gtk::Label>().is_some_and(
+            |l| l.text().contains("Untranslated vendor prose")
+        ))
+        .is_none()
+    );
+    if let Ok(expected) = std::env::var("TEST_STOP_ALL") {
+        let stop = get("haptics-stop").downcast::<gtk::Button>().unwrap();
+        assert_eq!(stop.label().as_deref(), Some(expected.as_str()));
+    }
+    let server = get("haptics-server").downcast::<gtk::Switch>().unwrap();
+    assert!(!server.is_active());
+    assert!(
+        requests
+            .borrow()
+            .iter()
+            .all(|op| matches!(op, Command::Inputs {}))
+    );
+    server.set_active(true);
+    get("haptics-stop")
+        .downcast::<gtk::Button>()
+        .unwrap()
+        .emit_clicked();
+    settle();
+    assert!(
+        requests
+            .borrow()
+            .contains(&Command::Server { enabled: true })
+    );
+    assert!(requests.borrow().contains(&Command::Stop { target: None }));
+    state.haptics = Default::default();
+    app.receive_snapshot(&state);
+    settle();
+    assert!(!visible());
+    assert_ne!(stack.visible_child_name().as_deref(), Some("haptics"));
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn settings_browser_consent() {
+    use settings_core::haptics::{Command, Device, Feature};
+    gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
+    if let Some(dir) = std::env::var_os("TEST_LOCALEDIR") {
+        for domain in ["uflinux-settings", "uflinux-haptics"] {
+            gettextrs::bindtextdomain(domain, std::path::Path::new(&dir)).unwrap();
+            gettextrs::bind_textdomain_codeset(domain, "UTF-8").unwrap();
+        }
+    }
+    let application = gtk::Application::builder()
+        .application_id("org.uflinux.TestBrowserConsent")
+        .build();
+    application.register(gio::Cancellable::NONE).unwrap();
+    let app = App::for_desktop(&application);
+    let actions = Rc::new(RefCell::new(Vec::new()));
+    let writes = actions.clone();
+    app.local_action.replace(Some(Rc::new(move |action| {
+        if let Action::Haptics { request } = action {
+            writes.borrow_mut().push(request);
+        }
+        Box::pin(async move { Ok(serde_json::Value::Null) })
+    })));
+    let mut snapshot = test_snapshot::fixture();
+    let bt = &mut snapshot.bluetooth.devices[0];
+    bt.name = "LVS-B12".into();
+    bt.controls.clear();
+    let device = Device {
+        id: "test".into(),
+        name: "Lovense Solace Pro".into(),
+        path: bt.path.clone(),
+        battery: Some(70),
+        outputs: vec![
+            Feature {
+                kind: "Oscillate".into(),
+                max: 20,
+                ..Default::default()
+            },
+            Feature {
+                kind: "HwPositionWithDuration".into(),
+                max: 100,
+                duration: Some((1, 1000)),
+                ..Default::default()
+            },
+        ],
+        inputs: vec![Feature {
+            kind: "Battery".into(),
+            max: 100,
+            ..Default::default()
+        }],
+        ..Default::default()
+    };
+    snapshot.haptics.devices.push(device);
+    snapshot.haptics.server = true;
+    app.receive_snapshot(&snapshot);
+    assert!(app.haptics_prompt.borrow().is_none());
+    snapshot.haptics.client = Some("https://example.test · Web client".into());
+    snapshot.haptics.token = 7;
+    app.receive_snapshot(&snapshot);
+    settle();
+    let prompt = || app.haptics_prompt.borrow().as_ref().unwrap().1.clone();
+    let panel = gtk::Box::new(gtk::Orientation::Vertical, 8);
+    crate::pages::haptics::detail(
+        &app,
+        &panel,
+        &snapshot.haptics.devices[0].path,
+        Surface::Quick,
+    );
+    let preview = gtk::ApplicationWindow::builder()
+        .application(&application)
+        .default_width(408)
+        .child(&panel)
+        .build();
+    preview.present();
+    settle();
+    let meter = find(panel.upcast_ref(), &|widget| {
+        widget.widget_name() == "haptics-charge"
+    })
+    .and_downcast::<gtk::ProgressBar>()
+    .unwrap();
+    assert_eq!(meter.fraction(), 0.7);
+    let theme = gtk::IconTheme::for_display(&panel.display());
+    for name in [
+        "stroke",
+        "position",
+        "rotation",
+        "vibration",
+        "battery",
+        "pulse",
+        "server",
+        "group",
+    ] {
+        let icon = format!("uflinux-haptic-{name}-symbolic");
+        assert!(theme.has_icon(&icon));
+        if matches!(name, "stroke" | "position" | "battery") {
+            assert!(
+                find(panel.upcast_ref(), &|widget| widget
+                    .downcast_ref::<gtk::Image>()
+                    .is_some_and(
+                        |image| image.icon_name().as_deref() == Some(icon.as_str())
+                    ))
+                .is_some()
+            );
+        }
+    }
+    preview.destroy();
+    let first = prompt();
+    app.receive_snapshot(&snapshot);
+    assert_eq!(first, prompt());
+    let allow = find(first.upcast_ref(), &|widget| {
+        widget.widget_name() == "haptics-allow"
+    })
+    .and_downcast::<gtk::Button>()
+    .unwrap();
+    assert!(!allow.has_focus());
+    assert!(actions.borrow().is_empty());
+    allow.emit_clicked();
+    settle();
+    assert_eq!(
+        &*actions.borrow(),
+        &[Command::Approve {
+            token: 7,
+            allow: true
+        }]
+    );
+    snapshot.haptics.approved = true;
+    app.receive_snapshot(&snapshot);
+    assert!(app.haptics_prompt.borrow().is_none());
+    snapshot.haptics.approved = false;
+    snapshot.haptics.token = 8;
+    app.receive_snapshot(&snapshot);
+    settle();
+    let second = prompt();
+    assert_ne!(first, second);
+    let deny = find(second.upcast_ref(), &|widget| {
+        widget.widget_name() == "haptics-deny"
+    })
+    .and_downcast::<gtk::Button>()
+    .unwrap();
+    deny.emit_clicked();
+    settle();
+    assert_eq!(
+        actions.borrow().last(),
+        Some(&Command::Approve {
+            token: 8,
+            allow: false
+        })
+    );
+    snapshot.haptics.client = None;
+    app.receive_snapshot(&snapshot);
+    assert!(app.haptics_prompt.borrow().is_none());
 }
 
 /// Exercise the real widgets on a private display without modifying live hardware.

@@ -26,7 +26,7 @@ import zipfile
 import ananicy_sources
 
 from kernel_packages import (KEY as KERNEL_KEY, LIVE_TARGET, kernel_index, kernels,
-                             kernel_fingerprint, live_flavor, stage_kernels)
+                             kernel_fingerprint, live_flavor, stage_kernels, stage_local_kernel)
 
 PROJECT = Path(__file__).resolve().parents[1]
 # Which origins the apps repository publishes is the publisher's decision, and media may
@@ -1381,7 +1381,7 @@ class Builder:
         shutil.copy2(package, copied)
         self.chroot("apk", "--keys-dir", key_dir, "verify", "/incoming/package.apk")
         apk3.require(copied)
-        target = "/repo/" + self.args.arch + "/" + package.name
+        target = "/" + (repo / package.name).relative_to(self.root).as_posix()
         copied.replace(repo / package.name)
         self.chroot("apk", "adbsign", "--allow-untrusted", "--reset-signatures",
                     "--compression", "zstd:9", "--sign-key", SIGNING_PRIVATE, target)
@@ -1526,7 +1526,14 @@ class Builder:
             directory = self.root / "image-kernels" / arch
             if directory.exists():
                 shutil.rmtree(directory)
-            stage_kernels(self, arch, directory, {LIVE_TARGET[arch]})
+            if self.args.local_kernel:
+                self.local_kernel = stage_local_kernel(self, self.args.local_kernel,
+                                                       self.args.local_kernel_key_sha256, directory)
+                expected = list(self.local_kernel["packages"])
+            else:
+                stage_kernels(self, arch, directory, {LIVE_TARGET[arch]})
+                entry = kernels()["packages"][arch][LIVE_TARGET[arch]]
+                expected = [entry["name"], entry["modules"]["name"]]
             command += ["--repository", kernel_index("/image-kernels", arch)]
         self.chroot(*command, extra_env={"UFLINUX_KERNEL_FLAVOR": live_flavor(arch),
                                          "UFLINUX_COMPRESSED_LIVE": os.environ.get("UFLINUX_COMPRESSED_LIVE", "1"),
@@ -1570,8 +1577,6 @@ class Builder:
             self.chroot("xorriso", "-osirrox", "on", "-indev",
                         f"/image-out/uflinux-{self.args.version}-{arch}.iso",
                         "-extract", f"/apks/kernels/{arch}", "/iso-kernel")
-            entry = kernels()["packages"][arch][LIVE_TARGET[arch]]
-            expected = [entry["name"], entry["modules"]["name"]]
             for name in ("Packages.adb", *expected):
                 if sha(media / name) != sha(directory / name):
                     raise RuntimeError(f"The ISO's offline kernel repository differs: {name}")
@@ -2184,6 +2189,8 @@ class Builder:
         if stage == "compile" and getattr(self.args, "settings_pgo", False):
             metadata["settings_pgo"] = True
         if stage == "image":
+            if hasattr(self, "local_kernel"):
+                metadata["local_kernel"] = self.local_kernel
             iso = self.out / "images" / self.args.arch / f"uflinux-{self.args.version}-{self.args.arch}.iso"
             metadata["iso_sha256"] = sha(iso)
             metadata["iso_bytes"] = iso.stat().st_size
@@ -2206,6 +2213,10 @@ def main(argv=None):
     parser.add_argument("--repository-url", default=os.environ.get("APK_REPOSITORY_URL"))
     parser.add_argument("--stage", choices=["bootstrap", "packages", "sign", "image", "device", "verify", "all"], default="all")
     parser.add_argument("--release", action="store_true")
+    parser.add_argument("--local-kernel", type=Path,
+                        help="Directory with the kernel project's signed generic APK pair for a development ISO")
+    parser.add_argument("--local-kernel-key-sha256",
+                        help="SHA-256 of the public APK signing key from that kernel build")
     parser.add_argument("--settings-pgo", action="store_true", help="Build the native Settings shard with PGO and BOLT")
     parser.add_argument("--settings-pgo-profiles", type=Path, help="Replay archived Settings training profiles")
     parser.add_argument("--clang-aport-profiles", type=Path, help="Replay archived ConnMan and GPU Screen Recorder profiles")
@@ -2213,6 +2224,11 @@ def main(argv=None):
     musl_profiles.add_argument("--musl-bolt-profiles", type=Path, help="Replay an archived musl BOLT profile")
     musl_profiles.add_argument("--refresh-musl-bolt-profile", action="store_true", help="Record a fresh musl BOLT profile")
     args = parser.parse_args(argv)
+    if args.local_kernel is not None or args.local_kernel_key_sha256 is not None:
+        if (args.release or args.stage not in {"all", "image"} or args.device or args.arch not in LIVE_TARGET):
+            parser.error("--local-kernel requires a development ISO build (--stage image or all)")
+        if not args.local_kernel or not re.fullmatch(r"[a-f0-9]{64}", args.local_kernel_key_sha256 or ""):
+            parser.error("--local-kernel and --local-kernel-key-sha256 must be supplied together")
     if args.clang_aport_profiles and (
             args.stage not in {"packages", "all"} or args.package not in CLANG_APORTS | {None}
             or args.arch not in PROFILE_ARCHES):

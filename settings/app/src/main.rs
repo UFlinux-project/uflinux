@@ -21,11 +21,13 @@ mod widgets;
 
 fn main() {
     gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
-    let _ = gettextrs::bindtextdomain(
-        "uflinux-settings",
-        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
-    );
-    let _ = gettextrs::bind_textdomain_codeset("uflinux-settings", "UTF-8");
+    for domain in ["uflinux-settings", "uflinux-haptics"] {
+        let _ = gettextrs::bindtextdomain(
+            domain,
+            option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+        );
+        let _ = gettextrs::bind_textdomain_codeset(domain, "UTF-8");
+    }
 
     // Compatibility for existing user key bindings; the launcher owns its process.
     if std::env::args().any(|arg| arg == "--start-menu") {

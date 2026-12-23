@@ -1,0 +1,26 @@
+[package]
+name = "haptics-hardware"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+async-trait = "0.1.92"
+btleplug = "0.13.7"
+futures-util.workspace = true
+serde.workspace = true
+serialport = "4.10.1"
+tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "sync", "time"] }
+uuid = "1.26"
+buttplug_client = { git = "https://github.com/buttplugio/buttplug.git", rev = "179b0d9306f519912c10bdddd111686622b7f63a" }
+buttplug_client_in_process = { git = "https://github.com/buttplugio/buttplug.git", rev = "179b0d9306f519912c10bdddd111686622b7f63a", default-features = false, features = ["tokio-runtime"] }
+buttplug_core = { git = "https://github.com/buttplugio/buttplug.git", rev = "179b0d9306f519912c10bdddd111686622b7f63a" }
+buttplug_server = { git = "https://github.com/buttplugio/buttplug.git", rev = "179b0d9306f519912c10bdddd111686622b7f63a" }
+buttplug_server_device_config = { git = "https://github.com/buttplugio/buttplug.git", rev = "179b0d9306f519912c10bdddd111686622b7f63a" }
+buttplug_server_hwmgr_btleplug = { git = "https://github.com/buttplugio/buttplug.git", rev = "179b0d9306f519912c10bdddd111686622b7f63a" }
+buttplug_server_hwmgr_lovense_dongle = { git = "https://github.com/buttplugio/buttplug.git", rev = "179b0d9306f519912c10bdddd111686622b7f63a" }
+buttplug_server_hwmgr_serial = { git = "https://github.com/buttplugio/buttplug.git", rev = "179b0d9306f519912c10bdddd111686622b7f63a" }
+
+[dev-dependencies]
+libc.workspace = true

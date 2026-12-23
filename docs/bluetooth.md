@@ -6,6 +6,10 @@ Bluetooth starts off on fresh installations. The switch changes a machine-wide
 preference, so turning it off also disconnects other users' devices. Have a
 wired input device available before switching off a Bluetooth keyboard or mouse.
 
+For [haptic devices](haptics.md), **Connect a haptic device** selects a
+Bluetooth LE peripheral for Buttplug. An identified device adds a Settings
+page with controls, groups, input mapping and an optional local server.
+
 Select the device name to open its controls. In the taskbar, **Back** or
 **Escape** returns to the device list. The gear opens Bluetooth Settings
 from the list and the selected device’s settings from its detail view.

@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=101
+pkgrel=102
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -9,7 +9,7 @@ license="GPL-3.0-only AND CC-BY-SA-3.0"
 # The desktop and the standalone window both use native Adwaita controls.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita>=1.9 vulkan-tools"
-makedepends="gstreamer-dev gst-plugins-base-dev linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
+makedepends="git dbus-dev gstreamer-dev gst-plugins-base-dev linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev ddcutil-dev>=2.2.1 pkgconf"
 checkdepends="icu-data-full xkeyboard-config pax-utils"
 install="$pkgname-system.post-upgrade"
@@ -45,8 +45,8 @@ prepare() {
 		sh "$builddir/scripts/build-bolt.sh" "$srcdir"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	cargo clean -p uflinux-supervisor -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
-	cargo clean --release -p uflinux-supervisor -p uflinux-desktop -p settings-core -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean -p uflinux-supervisor -p uflinux-desktop -p settings-core -p uflinux-haptics -p haptics-hardware -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	cargo clean --release -p uflinux-supervisor -p uflinux-desktop -p settings-core -p uflinux-haptics -p haptics-hardware -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
 }
 build() {
 	cc $CFLAGS -fPIC -shared -Wl,-soname,libuflinux-format.so.1 $LDFLAGS \
@@ -64,7 +64,7 @@ build() {
 }
 check() {
 	local helper deps
-	for helper in uflinux-supervisor uflinux-settingsd; do
+	for helper in uflinux-supervisor uflinux-settingsd uflinux-haptics; do
 		deps=$(scanelf -nB "${CARGO_TARGET_DIR:-target}/release/$helper") || return 1
 		case "$deps" in
 			""|*libgtk*|*libadwaita*) echo "Unexpected dependencies for $helper $deps" >&2; return 1 ;;
@@ -83,6 +83,7 @@ package() {
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
 	install -Dm755 "$target/uflinux-settingsctl" "$pkgdir/usr/bin/uflinux-settingsctl"
 	install -Dm755 "$target/uflinux-gpu" "$pkgdir/usr/libexec/uflinux-gpu"
+	install -Dm755 "$target/uflinux-haptics" "$pkgdir/usr/libexec/uflinux-haptics"
 	install -Dm755 "$target/devices" "$pkgdir/usr/libexec/uflinux-bluetooth/devices"
 	install -Dm644 data/bluetooth/devices.json "$pkgdir/usr/share/uflinux/bluetooth/devices.json"
 	install -Dm755 "$target/uflinux-settingsd" "$pkgdir/usr/bin/uflinux-settingsd"
@@ -123,7 +124,7 @@ package() {
 	install -Dm644 data/uflinux-logind-power.conf "$pkgdir/etc/elogind/logind.conf.d/90-uflinux-power.conf"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 	install -Dm644 README.md "$pkgdir/usr/share/doc/$pkgname/README.md"
-	make -C po DOMAINS="settings portal screencapture" DESTDIR="$pkgdir" install
+	make -C po DOMAINS="settings portal screencapture haptics" DESTDIR="$pkgdir" install
 }
 desktop() {
 	pkgdesc="UFlinux panel, session settings, desktop portals and notifications"
@@ -137,7 +138,7 @@ desktop() {
 	provides="xdg-desktop-portal-gtk4=1.6.6-r3"
 	amove usr/lib/libuflinux-format.so.1
 	amove usr/bin/uflinux-desktop usr/bin/uflinux-supervisor usr/bin/uflinux-settingsd usr/bin/uflinux-settingsctl usr/libexec/uflinux-settingsd
-	amove usr/libexec/uflinux-bluetooth usr/libexec/uflinux-gpu
+	amove usr/libexec/uflinux-bluetooth usr/libexec/uflinux-gpu usr/libexec/uflinux-haptics
 	amove usr/share/dbus-1/services/org.uflinux.Desktop.service usr/share/dbus-1/services/org.uflinux.Settings1.service
 	amove usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.uflinux.service
 	amove usr/share/xdg-desktop-portal/portals/uflinux.portal usr/share/xdg-desktop-portal/portals/gtk4.portal usr/share/uflinux
@@ -153,6 +154,7 @@ desktop() {
 	install -Dm644 "$builddir/NOTICE" "$subpkgdir/usr/share/licenses/uflinux-desktop/NOTICE"
 	amove usr/share/locale/*/LC_MESSAGES/uflinux-settings.mo
 	amove usr/share/locale/*/LC_MESSAGES/uflinux-portal.mo
+	amove usr/share/locale/*/LC_MESSAGES/uflinux-haptics.mo
 }
 screencapture() {
 	pkgdesc="UFlinux screenshot and screen recording tool"

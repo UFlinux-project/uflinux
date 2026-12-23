@@ -9,11 +9,60 @@ mod options;
 use detail::bind_detail;
 pub use detail::show_detail;
 use list::{DeviceRow, Navigation};
-use settings_core::TRANSFER_INCOMING;
+use settings_core::{TRANSFER_INCOMING, haptics::Device as HapticDevice};
 
 fn name(d: &BluetoothDevice) -> &str {
     d.display_name().unwrap_or(&d.address)
 }
+
+// Only the identified worker session supplies a model. A Bluetooth name or
+// alias on its own is never evidence that a device supports haptic controls.
+fn verified<'a>(s: &'a Snapshot, d: &BluetoothDevice) -> Option<&'a HapticDevice> {
+    s.haptics
+        .devices
+        .iter()
+        .find(|h| d.connected && !d.path.is_empty() && h.path == d.path && !h.name.is_empty())
+}
+
+pub(super) fn haptic_name(s: &Snapshot, device: &HapticDevice) -> String {
+    let peers = || {
+        s.haptics
+            .devices
+            .iter()
+            .filter(|h| h.name == device.name && h.path != device.path)
+    };
+    if peers().next().is_none() {
+        return device.name.clone();
+    }
+    let suffix = |h: &HapticDevice| {
+        s.bluetooth
+            .devices
+            .iter()
+            .find(|d| d.path == h.path)?
+            .name
+            .strip_prefix("LVS-")
+            .filter(|text| {
+                (1..=10).contains(&text.len()) && text.bytes().all(|b| b.is_ascii_alphanumeric())
+            })
+    };
+    if let Some(tag) = suffix(device)
+        && !peers().any(|other| suffix(other) == Some(tag))
+    {
+        return format!("{} · {tag}", device.name);
+    }
+    // Keep an identical pair distinct without disclosing Bluetooth addresses.
+    let index = 1 + peers().filter(|other| other.path < device.path).count();
+    format!("{} · {index}", device.name)
+}
+
+fn display_name(s: &Snapshot, d: &BluetoothDevice) -> String {
+    verified(s, d).map_or_else(|| name(d).to_owned(), |h| haptic_name(s, h))
+}
+
+fn listed(s: &Snapshot, d: &BluetoothDevice) -> bool {
+    d.display_name().is_some() || verified(s, d).is_some()
+}
+
 fn connection(d: &BluetoothDevice) -> Action {
     let device = d.path.clone();
     if d.connected {
@@ -67,6 +116,9 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         header.append(&power);
         status
     };
+    if !quick {
+        super::haptics::discovery(app, parent, false);
+    }
     let controls = column();
     parent.append(&controls);
     let add = gtk::Button::with_label(&crate::widgets::tr("Search for Devices…"));
@@ -136,7 +188,8 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         let weak = Rc::downgrade(app);
         let nav = nav.clone();
         let cache = cache.clone();
-        Rc::new(move |b: &Bluetooth, unnamed: bool| {
+        Rc::new(move |s: &Snapshot, unnamed: bool| {
+            let b = &s.bluetooth;
             let (Some(app), Some(rows)) = (weak.upgrade(), rows.upgrade()) else {
                 return;
             };
@@ -145,7 +198,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                 let keep = b
                     .devices
                     .iter()
-                    .any(|d| &d.path == p && (unnamed || d.display_name().is_some()));
+                    .any(|d| &d.path == p && (unnamed || listed(s, d)));
                 if !keep {
                     if let Some(list) = &native {
                         list.remove(&w.root);
@@ -159,7 +212,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
             for (index, d) in b
                 .devices
                 .iter()
-                .filter(|d| unnamed || d.display_name().is_some())
+                .filter(|d| unnamed || listed(s, d))
                 .enumerate()
             {
                 let r = cache.entry(d.path.clone()).or_insert_with(|| {
@@ -169,7 +222,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                     }
                     r
                 });
-                r.update(d);
+                r.update(s, d);
                 if let Some(list) = &native {
                     let row = r.root.downcast_ref::<gtk::ListBoxRow>().unwrap();
                     if row.index() != index as i32 {
@@ -201,12 +254,13 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         let update = refresh.clone();
         show.connect_toggled(move |w| {
             if let Some(app) = weak.upgrade() {
-                update(&app.state.borrow().bluetooth, w.is_active())
+                update(&app.state.borrow(), w.is_active())
             }
         });
     }
     let weak = Rc::downgrade(app);
     let last = RefCell::new(None::<Bluetooth>);
+    let models = RefCell::new(Vec::new());
     let target = parent.downgrade();
     app.bind_for(surface, parent, move |s| {
         let (Some(app), Some(_)) = (weak.upgrade(), target.upgrade()) else {
@@ -214,13 +268,21 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
         };
         let b = &s.bluetooth;
         let mut last = last.borrow_mut();
-        if last.as_ref() == Some(b) {
+        // Identification and detachment can leave the BlueZ snapshot unchanged.
+        let current = s
+            .haptics
+            .devices
+            .iter()
+            .map(|d| (d.path.clone(), d.name.clone(), d.battery))
+            .collect::<Vec<_>>();
+        if last.as_ref() == Some(b) && *models.borrow() == current {
             return;
         }
+        models.replace(current);
         let old = last.get_or_insert_default();
         power.set_visible(b.available);
         power.set_sensitive(b.available && !b.blocked);
-        let has_devices = !quick || b.devices.iter().any(|d| d.display_name().is_some());
+        let has_devices = !quick || b.devices.iter().any(|d| listed(s, d));
         controls.set_visible(
             b.powered
                 && (has_devices || b.pairing.is_some() || !b.transfers.is_empty() || b.receiving),
@@ -386,7 +448,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                 }));
             }
         }
-        refresh(b, show.as_ref().is_some_and(|show| show.is_active()));
+        refresh(s, show.as_ref().is_some_and(|show| show.is_active()));
         *old = b.clone();
     });
 }
@@ -929,4 +991,62 @@ pub fn send(app: &Rc<App>, files: Vec<String>) {
         }
     });
     dialog.present();
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn peer(path: &str, name: &str) -> BluetoothDevice {
+        BluetoothDevice {
+            connected: true,
+            path: path.into(),
+            name: name.into(),
+            ..Default::default()
+        }
+    }
+
+    fn model(path: &str, name: &str) -> HapticDevice {
+        HapticDevice {
+            path: path.into(),
+            name: name.into(),
+            ..Default::default()
+        }
+    }
+
+    #[test]
+    fn model_label_requires_a_live_matching_path() {
+        let mut s = Snapshot::default();
+        let mut device = peer("/org/bluez/hci0/dev_01", "LVS-B12");
+        assert_eq!(display_name(&s, &device), "LVS-B12");
+        s.haptics
+            .devices
+            .push(model(&device.path, "Lovense Solace Pro"));
+        assert_eq!(display_name(&s, &device), "Lovense Solace Pro");
+        let mut other = peer("/org/bluez/hci1/dev_01", "LVS-B12");
+        other.alias = "Headphones".into();
+        assert_eq!(display_name(&s, &other), "Headphones");
+        device.connected = false;
+        assert_eq!(display_name(&s, &device), "LVS-B12");
+        device.connected = true;
+        s.haptics.devices.clear();
+        assert_eq!(display_name(&s, &device), "LVS-B12");
+    }
+
+    #[test]
+    fn duplicate_models_use_short_advertised_tags_or_stable_numbers() {
+        let mut s = Snapshot::default();
+        s.bluetooth.devices = vec![peer("/a", "LVS-Z5X301"), peer("/b", "LVS-Z5X401")];
+        s.haptics.devices = vec![model("/a", "Lovense Hush"), model("/b", "Lovense Hush")];
+        let label = |s: &Snapshot, i: usize| display_name(s, &s.bluetooth.devices[i]);
+        assert_eq!(label(&s, 0), "Lovense Hush · Z5X301");
+        assert_eq!(label(&s, 1), "Lovense Hush · Z5X401");
+        s.bluetooth.devices[1].name = "LVS-Z5X301".into();
+        s.haptics.devices.reverse();
+        assert_eq!(label(&s, 0), "Lovense Hush · 1");
+        assert_eq!(label(&s, 1), "Lovense Hush · 2");
+        s.haptics.devices.remove(0);
+        assert_eq!(label(&s, 0), "Lovense Hush");
+        assert_eq!(label(&s, 1), "LVS-Z5X301");
+    }
 }

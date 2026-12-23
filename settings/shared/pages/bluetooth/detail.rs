@@ -6,14 +6,26 @@ pub fn show_detail(app: &Rc<App>, path: &str) {
         app.error(flyout::mark("Device no longer available"));
         return;
     };
-    let (dialog, body) = dialog(app, name(d));
+    let (dialog, body) = dialog(app, &display_name(&state, d));
     dialog.set_height(640);
+    let title = dialog.downgrade();
     let target = dialog.downgrade();
-    bind_detail(app, &body, path, Surface::Full, None, move || {
-        if let Some(d) = target.upgrade() {
-            d.close();
-        }
-    });
+    bind_detail(
+        app,
+        &body,
+        path,
+        Surface::Full,
+        move |name| {
+            if let Some(dialog) = title.upgrade() {
+                dialog.set_title(name);
+            }
+        },
+        move || {
+            if let Some(d) = target.upgrade() {
+                d.close();
+            }
+        },
+    );
     dialog.present();
 }
 
@@ -22,7 +34,7 @@ pub(super) fn bind_detail(
     body: &gtk::Box,
     path: &str,
     surface: Surface,
-    heading: Option<gtk::Label>,
+    heading: impl Fn(&str) + 'static,
     close: impl Fn() + 'static,
 ) {
     let quick = matches!(surface, Surface::Quick);
@@ -64,6 +76,7 @@ pub(super) fn bind_detail(
     body.append(&summary);
     let status = description(NO_TEXT);
     body.append(&status);
+    super::super::haptics::detail(app, body, path, surface);
     let batteries = column();
     let controls = column();
     let activity = column();
@@ -75,6 +88,7 @@ pub(super) fn bind_detail(
     let updates = RefCell::new(ControlUpdates::new());
     let return_focus = RefCell::new(None);
     let previous = RefCell::new(None::<BluetoothDevice>);
+    let previous_title = RefCell::new(String::new());
     let endpoints = RefCell::new(Vec::new());
     audio.set_visible(false);
     let path = path.to_string();
@@ -91,11 +105,13 @@ pub(super) fn bind_detail(
             close();
             return;
         };
+        let title = display_name(s, d);
+        if title != *previous_title.borrow() {
+            heading(&title);
+            previous_title.replace(title);
+        }
         let mut last = previous.borrow_mut();
         if last.as_ref() != Some(d) {
-            if let Some(h) = &heading {
-                h.set_text(name(d));
-            }
             let (label, action) = if d.connected {
                 ("Connected", "Disconnect")
             } else if d.paired {
@@ -117,7 +133,6 @@ pub(super) fn bind_detail(
             let parts = d.batteries();
             if last.as_ref().is_none_or(|old| old.batteries() != parts) {
                 clear(&batteries);
-                batteries.set_visible(!parts.is_empty());
                 if !parts.is_empty() {
                     batteries.append(&battery::group(&parts, false));
                 }
@@ -193,6 +208,8 @@ pub(super) fn bind_detail(
             }
             *last = Some(d.clone());
         }
+        // The haptic card already falls back to the BlueZ battery reading.
+        batteries.set_visible(verified(s, d).is_none() && batteries.first_child().is_some());
         let mut devices = vec![];
         for (input, items, default) in [
             (false, &s.audio.outputs, &s.audio.default_output),

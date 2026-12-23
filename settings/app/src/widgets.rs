@@ -119,6 +119,9 @@ impl Dialog {
     pub fn set_height(&self, height: i32) {
         self.0.set_content_height(height);
     }
+    pub fn set_title(&self, name: &str) {
+        self.0.set_title(name);
+    }
     /// The control Enter answers through. A sheet whose entire job is one
     /// decision has to have one, or the fastest answer to it is missing.
     pub fn set_default(&self, widget: &impl IsA<gtk::Widget>) {
@@ -238,6 +241,10 @@ pub fn full_window(app: &Rc<App>) -> Shell {
         if *id == "bluetooth" {
             app.bluetooth_item.set(Some(&item));
             item.set_visible(app.state.borrow().bluetooth.available);
+        }
+        if *id == "haptics" {
+            app.haptics_item.set(Some(&item));
+            item.set_visible(app.state.borrow().haptics.visible());
         }
         section.append(item);
     }
@@ -419,6 +426,7 @@ pub fn page_icon(id: &str) -> &'static str {
     match id {
         "network" => "network-wired-symbolic",
         "bluetooth" => "bluetooth-active-symbolic",
+        "haptics" => "input-gaming-symbolic",
         "displays" => "video-display-symbolic",
         "audio" => "audio-speakers-symbolic",
         "power" => "battery-full-symbolic",

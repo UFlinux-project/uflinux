@@ -37,11 +37,13 @@ mod wayland_capture;
 mod widgets;
 fn main() {
     gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
-    let _ = gettextrs::bindtextdomain(
-        "uflinux-settings",
-        option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
-    );
-    let _ = gettextrs::bind_textdomain_codeset("uflinux-settings", "UTF-8");
+    for domain in ["uflinux-settings", "uflinux-haptics"] {
+        let _ = gettextrs::bindtextdomain(
+            domain,
+            option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),
+        );
+        let _ = gettextrs::bind_textdomain_codeset(domain, "UTF-8");
+    }
     let _ = gettextrs::bindtextdomain(
         "uflinux-portal",
         option_env!("LOCALEDIR").unwrap_or("/usr/share/locale"),

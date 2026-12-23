@@ -1,5 +1,6 @@
 mod bluetooth_rules;
 mod fonts;
+mod haptics;
 mod pointing;
 mod power_limits;
 mod tiling;
@@ -96,6 +97,7 @@ struct App {
     lock_generation: Cell<u64>,
     network: RefCell<Option<Rc<network::Client>>>,
     bluetooth: RefCell<Option<Rc<bluetooth::Client>>>,
+    haptics: RefCell<Option<haptics::Worker>>,
     vpn: RefCell<Option<Rc<vpn::Client>>>,
     audio: RefCell<Option<Rc<audio::Client>>>,
     rules: bluetooth_rules::Rules,
@@ -201,6 +203,7 @@ impl Session {
             }),
             network: RefCell::new(None),
             bluetooth: RefCell::new(None),
+            haptics: RefCell::new(None),
             vpn: RefCell::new(None),
             audio: RefCell::new(None),
             rules: Default::default(),
@@ -496,6 +499,7 @@ impl Session {
                 if event == gio::FileMonitorEvent::Created
                     && let Some(app) = weak.upgrade()
                 {
+                    app.end_haptics();
                     app.lock_generation
                         .set(app.lock_generation.get().wrapping_add(1));
                     if let Some(bt) = app.bluetooth.borrow().as_ref() {
@@ -567,6 +571,11 @@ impl Session {
             move |gio::DBusSignalRef {
                       parameters: params, ..
                   }| {
+                if params.get::<(bool,)>() == Some((true,))
+                    && let Some(app) = weak.upgrade()
+                {
+                    app.end_haptics();
+                }
                 if params.get::<(bool,)>() == Some((false,)) {
                     if let Some(app) = weak.upgrade() {
                         app.queue_brightness(true);
@@ -1302,7 +1311,13 @@ impl App {
     ) -> Result<serde_json::Value> {
         // These reads also run automatically. Report failures to their caller
         // without clearing or replacing a different panel's error banner.
-        if matches!(action, Action::BluetoothPoll { .. } | Action::Scan {}) {
+        if matches!(
+            action,
+            Action::Haptics {
+                request: settings_core::haptics::Command::Inputs {}
+            } | Action::BluetoothPoll { .. }
+                | Action::Scan {}
+        ) {
             return self.execute(action, caller, feedback).await;
         }
         self.view.borrow_mut().error = None;
@@ -1322,6 +1337,7 @@ impl App {
         feedback: Option<u64>,
     ) -> Result<serde_json::Value> {
         match &action {
+            Action::Haptics { request } => return self.haptic_request(caller, request).await,
             Action::SetLocalization { preferences } => {
                 if !preferences.validate() {
                     return Err(crate::mark("Invalid language, region or keyboard layout").into());
@@ -1478,6 +1494,18 @@ impl App {
                     .borrow()
                     .clone()
                     .ok_or(crate::mark("Bluetooth is unavailable"))?;
+                match &action {
+                    Action::BluetoothPower { enabled: false } => {
+                        self.stop_bluetooth_haptics(None, false)
+                    }
+                    Action::BluetoothDisconnect { device } => {
+                        self.stop_bluetooth_haptics(Some(device), false)
+                    }
+                    Action::BluetoothUnpair { device } => {
+                        self.stop_bluetooth_haptics(Some(device), true)
+                    }
+                    _ => {}
+                }
                 if let Action::BluetoothPower { enabled } = action
                     && !bluetooth::fixture()
                 {

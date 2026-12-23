@@ -1,0 +1,18 @@
+[package]
+name = "uflinux-haptics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+settings-core.workspace = true
+haptics-hardware = { path = "../haptics-hardware" }
+gio.workspace = true
+glib.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+futures-util.workspace = true
+tokio = { version = "1.53", features = ["rt-multi-thread", "macros", "net", "time", "sync"] }
+tokio-tungstenite = "0.30"
