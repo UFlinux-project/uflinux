@@ -120,18 +120,40 @@ def headless_key(name):
     _request(dict(cmd='combo', keys=name))
 
 
+def headless_keycode(code):
+    _notify('KeyboardKeycode', '(ub)', code, True)
+    _notify('KeyboardKeycode', '(ub)', code, False)
+    time.sleep(.05)
+
+
+def local_key(name):
+    symbol = _keysym(name)
+    control('TestKey', '(ub)', (symbol, True))
+    control('TestKey', '(ub)', (symbol, False))
+    time.sleep(.05)
+
+
+def reset_input():
+    _input.cache_clear()
+    _activate_pointer.cache_clear()
+
+
 def pointer_click(x, y):
     _request(dict(cmd='move', x=x, y=y))
     _request(dict(cmd='button', button='left'))
 
 
-def _key(name, down):
+def _keysym(name):
     name = {'Super': 'Super_L', 'logo': 'Super_L', 'Shift': 'Shift_L', 'shift': 'Shift_L',
             'ctrl': 'Control_L', 'Control': 'Control_L', 'alt': 'Alt_L'}.get(name, name)
     symbol = ctypes.CDLL('libxkbcommon.so.0').xkb_keysym_from_name(name.encode(), 0)
     if not symbol:
         raise ValueError(name)
-    _notify('KeyboardKeysym', '(ub)', symbol, down)
+    return symbol
+
+
+def _key(name, down):
+    _notify('KeyboardKeysym', '(ub)', _keysym(name), down)
 
 
 def _request(request):

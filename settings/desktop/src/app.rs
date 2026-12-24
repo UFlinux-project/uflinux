@@ -742,10 +742,13 @@ impl App {
         }
     }
     pub fn open_page(&self, page: &str) {
-        match std::process::Command::new("uflinux-settings")
-            .args(["--page", page])
-            .spawn()
-        {
+        let mut command = std::process::Command::new("uflinux-settings");
+        if let Some(value) = crate::graphics::inherited_adwaita_portal() {
+            command.env(crate::graphics::ADWAITA_PORTAL_ENV, value);
+        } else {
+            command.env_remove(crate::graphics::ADWAITA_PORTAL_ENV);
+        }
+        match command.args(["--page", page]).spawn() {
             Ok(mut child) => {
                 self.hide();
                 // Reap the GApplication forwarding process without blocking GTK.

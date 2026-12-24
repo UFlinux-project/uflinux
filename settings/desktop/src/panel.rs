@@ -1000,10 +1000,9 @@ impl Panel {
             return;
         };
         let info = crate::graphics::prepare(info);
-        let context = gtk::gdk::Display::default().map(|d| d.app_launch_context());
-        if let Some(context) = &context {
-            uflinux_settings_daemon::compositor::track_launch(context);
-        }
+        let context = gtk::gdk::Display::default()
+            .as_ref()
+            .map(crate::graphics::launch_context);
         if new_window && info.list_actions().iter().any(|a| a == "new-window") {
             info.launch_action("new-window", context.as_ref());
             return;

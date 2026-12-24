@@ -162,9 +162,9 @@ impl DedicatedSearch {
                     && let Some(info) =
                         gio_unix::DesktopAppInfo::new(&app.id).filter(|i| i.should_show())
                 {
-                    let context =
-                        gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
-                    uflinux_settings_daemon::compositor::track_launch(&context);
+                    let context = crate::graphics::launch_context(
+                        &gtk::prelude::WidgetExt::display(&menu.window),
+                    );
                     crate::graphics::prepare(info).launch_action("new-window", Some(&context));
                     menu.hide();
                 }
@@ -195,10 +195,10 @@ impl DedicatedSearch {
                 if let Some(Row::File(hit)) = menu.selected_row()
                     && let Some(dir) = Path::new(&hit.path).parent()
                 {
-                    let context =
-                        gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
+                    let context = crate::graphics::launch_context(
+                        &gtk::prelude::WidgetExt::display(&menu.window),
+                    );
                     let uri = gio::File::for_path(dir).uri();
-                    uflinux_settings_daemon::compositor::track_launch(&context);
                     glib::spawn_future_local(async move {
                         let _ = crate::graphics::open_uri(&uri, &context).await;
                     });
@@ -1873,9 +1873,9 @@ impl Menu {
                     && !self.all.get()
                     && info.list_actions().iter().any(|a| a == "new-window")
                 {
-                    let context =
-                        gtk::prelude::WidgetExt::display(&self.window).app_launch_context();
-                    uflinux_settings_daemon::compositor::track_launch(&context);
+                    let context = crate::graphics::launch_context(
+                        &gtk::prelude::WidgetExt::display(&self.window),
+                    );
                     info.launch_action("new-window", Some(&context));
                     self.hide();
                     return;
@@ -1898,8 +1898,8 @@ impl Menu {
         self.busy.set(true);
         self.view.set_sensitive(false);
         self.failure("");
-        let context = gtk::prelude::WidgetExt::display(&self.window).app_launch_context();
-        uflinux_settings_daemon::compositor::track_launch(&context);
+        let context =
+            crate::graphics::launch_context(&gtk::prelude::WidgetExt::display(&self.window));
         let weak = Rc::downgrade(self);
         let presentation = self.presentation.get();
         glib::MainContext::default().spawn_local(async move {
@@ -1977,9 +1977,9 @@ impl Menu {
         terminal.connect_clicked(move |_| {
             if let Some(menu) = weak.upgrade() {
                 if let Some(info) = gio_unix::DesktopAppInfo::new(catalog::TERMINAL) {
-                    let context =
-                        gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
-                    uflinux_settings_daemon::compositor::track_launch(&context);
+                    let context = crate::graphics::launch_context(
+                        &gtk::prelude::WidgetExt::display(&menu.window),
+                    );
                     let info = crate::graphics::prepare(info);
                     if info.list_actions().iter().any(|a| a == "new-window") {
                         info.launch_action("new-window", Some(&context));
@@ -2014,9 +2014,9 @@ impl Menu {
                     let uri = uri.clone();
                     let weak = Rc::downgrade(&menu);
                     let presentation = menu.presentation.get();
-                    let context =
-                        gtk::prelude::WidgetExt::display(&menu.window).app_launch_context();
-                    uflinux_settings_daemon::compositor::track_launch(&context);
+                    let context = crate::graphics::launch_context(
+                        &gtk::prelude::WidgetExt::display(&menu.window),
+                    );
                     glib::MainContext::default().spawn_local(async move {
                         let result = crate::graphics::open_uri(&uri, &context).await;
                         if let Some(menu) = weak.upgrade() {

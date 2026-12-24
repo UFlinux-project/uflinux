@@ -56,6 +56,7 @@ typedef struct {
     guint64 moving;
     MtkRectangle drag_origin;
     MetaVirtualMonitor *test_output;
+    ClutterVirtualInputDevice *test_keyboard;
     ClutterActor *highlight, *indicator_actor;
     gboolean drag_grid;
     int grid_monitor, grid_width, grid_height;
@@ -94,6 +95,7 @@ static const char xml[] =
  "<arg type='b' direction='out'/><arg type='b' direction='out'/><arg type='(iiii)' direction='out'/></method>"
  "<method name='TestOutput'><arg type='u' direction='in'/><arg type='u' direction='in'/></method>"
  "<method name='TestGeometry'><arg type='a(tiiiiiiii)' direction='out'/></method>"
+ "<method name='TestKey'><arg type='u' direction='in'/><arg type='b' direction='in'/></method>"
  "<method name='ResizeVirtual'><arg type='u' direction='in'/><arg type='u' direction='in'/></method>"
  "<method name='Power'><arg type='b' direction='in'/></method>"
  "<method name='Wallpaper'><arg type='s' direction='in'/><arg type='s' direction='in'/>"
@@ -474,9 +476,14 @@ static void overview(UfPlugin *self)
 static void toggle_desktop(MetaDisplay *display)
 {
     MetaWorkspaceManager *manager = meta_display_get_workspace_manager(display);
-    if (meta_workspace_manager_get_active_workspace(manager)->showing_desktop)
+    MetaWorkspace *workspace = meta_workspace_manager_get_active_workspace(manager);
+    guint32 time = meta_display_get_current_time_roundtrip(display);
+    if (workspace->showing_desktop) {
         meta_workspace_manager_unshow_desktop(manager);
-    else meta_workspace_manager_show_desktop(manager, meta_display_get_current_time_roundtrip(display));
+        meta_workspace_focus_default_window(workspace, NULL, time);
+    } else {
+        meta_workspace_manager_show_desktop(manager, time);
+    }
 }
 
 typedef struct {
@@ -651,7 +658,7 @@ static void method(GDBusConnection *bus, const char *sender, const char *path,
         g_dbus_method_invocation_return_value(call, NULL);
         return;
     }
-    if (screen_lock.cover) {
+    if (screen_lock.cover && !(g_str_equal(role, "test") && g_str_equal(name, "TestKey"))) {
         g_dbus_method_invocation_return_error_literal(call, G_IO_ERROR, G_IO_ERROR_PERMISSION_DENIED, "Session locked");
         return;
     }
@@ -711,12 +718,27 @@ static void method(GDBusConnection *bus, const char *sender, const char *path,
         g_dbus_method_invocation_return_value(call, g_variant_new(portal ? "(a{ta{sv}})" : "(a(tssbbbb))", &list));
         return;
     }
-    if (g_str_equal(name, "TestState") || g_str_equal(name, "TestOutput") || g_str_equal(name, "TestGeometry")) {
+    if (g_str_equal(name, "TestState") || g_str_equal(name, "TestOutput") ||
+        g_str_equal(name, "TestGeometry") || g_str_equal(name, "TestKey")) {
         UfPlugin *self = data;
         MetaMonitorManager *manager = meta_backend_get_monitor_manager(self->backend);
         if (!g_str_equal(role, "test") || !meta_monitor_manager_get_virtual_monitors(manager)) {
             g_dbus_method_invocation_return_error_literal(call, G_IO_ERROR, G_IO_ERROR_NOT_SUPPORTED,
                                                          "Requires a virtual test session");
+            return;
+        }
+        if (g_str_equal(name, "TestKey")) {
+            guint keysym;
+            gboolean pressed;
+            g_variant_get(params, "(ub)", &keysym, &pressed);
+            if (!self->test_keyboard) {
+                ClutterSeat *seat = meta_backend_get_default_seat(self->backend);
+                self->test_keyboard = clutter_seat_create_virtual_device(seat, CLUTTER_KEYBOARD_DEVICE);
+            }
+            // Exercise the local seat even when a session lock revokes remote input.
+            clutter_virtual_input_device_notify_keyval(self->test_keyboard, g_get_monotonic_time(),
+                keysym, pressed ? CLUTTER_KEY_STATE_PRESSED : CLUTTER_KEY_STATE_RELEASED);
+            g_dbus_method_invocation_return_value(call, NULL);
             return;
         }
         if (g_str_equal(name, "TestState")) {
@@ -1021,6 +1043,7 @@ static void start(MetaPlugin *plugin)
 static void dispose(GObject *object)
 {
     UfPlugin *self = (UfPlugin *)object;
+    g_clear_object(&self->test_keyboard);
     if (self->pref_listener) {
         meta_prefs_remove_listener(workspace_pref_changed, self);
         self->pref_listener = FALSE;

@@ -75,6 +75,7 @@ fn main() {
             {
                 headless_settings();
             } else {
+                graphics::use_local_adwaita_settings();
                 app::run();
             }
             return;
@@ -89,6 +90,7 @@ fn main() {
         }
         _ => {}
     }
+    graphics::use_local_adwaita_settings();
     let _taskbar = uflinux_desktop::taskbar::Taskbar::default();
     if !forward() {
         app::run();

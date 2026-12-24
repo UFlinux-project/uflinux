@@ -11,7 +11,12 @@ enable-animations=false
 monospace-font-name='Ubuntu Sans Mono 10'
 
 [org.gnome.desktop.wm.preferences]
+num-workspaces=1
 # GNOME apps draw their own title bars and read this key, so without it some
 # of them omit the minimize or maximize button. The empty leading side
 # matches the UFlinux Compositor layout.
 button-layout=':minimize,maximize,close'
+
+[org.gnome.desktop.wm.keybindings]
+# UFLinux reserves Super+Tab for Overview.
+switch-applications=['<Alt>Tab']

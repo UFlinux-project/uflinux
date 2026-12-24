@@ -2,7 +2,10 @@
 """Send real key events to Mutter and observe the desktop and audio effects."""
 from contextlib import ExitStack
 import json
-from compositor_control import _request, headless_key, output as hotplug_output, primary_size, window as compositor_window
+from compositor_control import (
+    _request, headless_key, headless_keycode, local_key, output as hotplug_output,
+    primary_size, reset_input, window as compositor_window,
+)
 import os
 from pathlib import Path
 import select
@@ -68,6 +71,10 @@ def osd_with(*labels):
 
 
 def volume_osd():
+    # Mutter's headless seat gains each device on its first input event.
+    # Give GTK time to bind both devices before measuring focus and clicks.
+    key('Shift_L')
+    _request({'cmd': 'move', 'x': 100, 'y': 100})
     reference = Gtk.Window(title='OSD focus and pointer probe')
     button = Gtk.Button(label='Pointer probe')
     clicks = []
@@ -210,13 +217,13 @@ def audio_hotkeys(cleanup):
             os.close(write_fd)
         try:
             assert select.select([ready], [], [], 15)[0] and ready.read(1) == b'\n', 'Lock failed'
-            # Mutter blocks virtual keyboards during lock. Exercise the
-            # hardware input path on the private headless test seat.
-            headless_key('XF86AudioMicMute')
-            headless_key('XF86Search')
-            headless_key('XF86AudioMute')
+            # Locking revokes remote input. Feed these keys through the
+            # headless compositor's local test keyboard.
+            local_key('XF86AudioMicMute')
+            local_key('XF86Search')
+            local_key('XF86AudioMute')
             wait(lambda: mute_state() == (True, False), 'Locked speaker mute or mic policy failed')
-            headless_key('XF86AudioLowerVolume')
+            local_key('XF86AudioLowerVolume')
             wait(lambda: '60%' in command('pactl', 'get-sink-volume', sink),
                  'Speaker volume did not change under the lock')
             assert desktop_popup() is None, 'Start opened while locked'
@@ -226,6 +233,8 @@ def audio_hotkeys(cleanup):
             if locker.poll() is None:
                 locker.send_signal(signal.SIGUSR1)
                 assert locker.wait(timeout=10) == 0
+            # The next hotkey needs a new remote session after unlocking.
+            reset_input()
 
 
 def media_hotkeys():
@@ -257,7 +266,11 @@ def media_hotkeys():
         wait(lambda: name.removeprefix('org.mpris.MediaPlayer2.') in
              command('playerctl', '--list-all').splitlines(), 'MPRIS fixture did not register')
         for symbol, method in keys.items():
-            key(symbol)
+            if symbol == 'XF86AudioPause':
+                # XKB also puts Pause on Shift+Play. Exercise the dedicated key.
+                headless_keycode(201)  # KEY_PAUSECD
+            else:
+                key(symbol)
             wait(lambda: received, f'Media key {symbol} did not reach the player')
             assert received == [method], received
             received.clear()
