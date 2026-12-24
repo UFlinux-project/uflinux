@@ -57,12 +57,14 @@ jobs:
       - name: Report staged coverage
         run: |
           python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" \
-            --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe --domain uflinux-install
+            --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe \
+            --domain uflinux-install --domain uflinux-haptics
       - name: Require every locale to track every domain
         run: |
-          # Keep each floor at the current worst locale, rounded down, while
-          # new compositor, theme, installer and first-boot messages are translated.
-          for domain_floor in settings:93 installer:97 oobe:95 install:99; do
+          # Every domain is translated in every locale, so the floor is 100: a locale that
+          # falls behind on one message fails here rather than shipping English until the next
+          # `require_complete` run.
+          for domain_floor in settings:100 installer:100 oobe:100 install:100 haptics:100; do
             python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" \
               --min-coverage "${domain_floor#*:}" --domain "uflinux-${domain_floor%:*}"
           done
@@ -70,13 +72,15 @@ jobs:
         if: inputs.require_complete
         run: |
           python3 scripts/localization-coverage.py --staged "$RUNNER_TEMP/stage" --require-complete \
-            --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe --domain uflinux-install
+            --domain uflinux-settings --domain uflinux-installer --domain uflinux-oobe \
+            --domain uflinux-install --domain uflinux-haptics
       - name: Reject a row written in the wrong script
         run: |
           # A filled row can still be written in the wrong alphabet, and `msgfmt`, `msgcmp` and the
           # coverage tool all accept it: a translation platform or a machine pass occasionally
           # writes one letter of a row from another script, or a whole answer in another language.
-          # 184 rows are known damage this checkout carries, a sixth of them Tibetan, and none of
-          # them is a row a translation round here wrote. The ceiling is a floor on the repair, not
-          # a licence: a round that fixes rows lowers it, and only a new locale raising it is honest.
-          python3 scripts/localization-script-audit.py --max-foreign 184
+          # The tree is clean of that damage now, so the ceiling is zero and any wrong-script row a
+          # future round inherits from an import has to be repaired in that round rather than
+          # negotiated past. Repairing the 184 rows this checkout carried is what allowed the floor;
+          # the same audit run over docs/, webpage/, store/ and uflinux-files/ is also at zero.
+          python3 scripts/localization-script-audit.py --max-foreign 0
