@@ -219,8 +219,12 @@ hotplug_output(True)
 wait(lambda s:any(o['name']=='Meta-1' for o in s['displays']['outputs']))
 adopted('Meta-1')
 temporary=config(state()['displays']['outputs'])
-temporary[-1]['x']+=40
-call({'action':'apply-displays','outputs':temporary,'hdr':False})
+# The heads are side by side. Slide Meta-1 along their shared edge so
+# Mutter accepts the layout and the unplug interrupts a real transaction.
+virtual=next(o for o in temporary if o['name']=='Meta-1')
+virtual['y']+=40
+identifier=call({'action':'apply-displays','outputs':temporary,'hdr':False})['id']
+assert state()['displays']['pending']==identifier
 hotplug_output(False)
 wait(lambda s:s['displays']['pending'] is None and len(s['displays']['outputs'])==len(before) and any(o['enabled'] for o in s['displays']['outputs']))
 settle()
