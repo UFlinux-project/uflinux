@@ -228,6 +228,16 @@ LAYER_REQUEST(layer_popup, struct wl_resource *popup)
 #undef LAYER_GET
 #undef LAYER_REQUEST
 
+static gboolean layer_can_assign(MetaWaylandSurface *surface)
+{
+    if (!surface->role) return !meta_wayland_surface_has_initial_commit(surface);
+
+    // GTK keeps the wl_surface when hiding a menu. Mutter retains its role
+    // and resets the actor on reassignment, so only reuse a detached layer.
+    return G_OBJECT_TYPE(surface->role) == uf_layer_get_type() &&
+           !((UfLayer *)surface->role)->resource && !surface->buffer;
+}
+
 static void layer_create(struct wl_client *client, struct wl_resource *manager, uint32_t id,
                          struct wl_resource *target, struct wl_resource *output, uint32_t level,
                          const char *name)
@@ -239,7 +249,8 @@ static void layer_create(struct wl_client *client, struct wl_resource *manager, 
         .set_layer = layer_level, .set_exclusive_edge = layer_edge,
     };
     MetaWaylandSurface *surface = wl_resource_get_user_data(target);
-    if (!surface || surface->role || meta_wayland_surface_has_initial_commit(surface) ||
+    gboolean remap = surface && surface->role;
+    if (!surface || !layer_can_assign(surface) ||
         !meta_wayland_surface_assign_role(surface, uf_layer_get_type(), NULL)) {
         wl_resource_post_error(manager, ZWLR_LAYER_SHELL_V1_ERROR_ROLE, "Layer requires an unused surface");
         return;
@@ -249,12 +260,17 @@ static void layer_create(struct wl_client *client, struct wl_resource *manager, 
                                           wl_resource_get_version(manager), id);
     if (!layer->resource) { wl_client_post_no_memory(client); return; }
     layer->plugin = wl_resource_get_user_data(manager);
-    layer->pending.level = level;
+    layer->pending = (LayerState){ .level = level };
+    layer->state = (LayerState){0};
+    layer->bounds = (MtkRectangle){0};
+    layer->ready = layer->sent = layer->closed = FALSE;
+    layer->last_serial = 0;
     if (output && wl_resource_get_user_data(output)) layer->output = g_object_ref(wl_resource_get_user_data(output));
     MetaDisplay *display = meta_plugin_get_display(META_PLUGIN(layer->plugin));
     layer->monitor = meta_display_get_current_monitor(display);
     wl_resource_set_implementation(layer->resource, &iface, layer, layer_gone);
-    g_signal_connect_object(surface, "destroy", G_CALLBACK(layer_forget), layer, G_CONNECT_SWAPPED);
+    if (!remap)
+        g_signal_connect_object(surface, "destroy", G_CALLBACK(layer_forget), layer, G_CONNECT_SWAPPED);
     MetaWindow *window = meta_window_wayland_new(display, surface);
     meta_wayland_shell_surface_set_window(META_WAYLAND_SHELL_SURFACE(layer), window);
     g_object_set_data(G_OBJECT(window), "uf-layer", layer);

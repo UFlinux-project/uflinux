@@ -292,10 +292,15 @@ for menu_name in network sound power; do
     popup_shown "$menu_name"
     uflinux-desktop --hide
 done
+# GTK reuses the Start menu's wl_surface after hiding it. Exercise the
+# second layer assignment even on architectures without the hotkey test.
+for _opening in 1 2; do
+    alive "$panel" 'Resident desktop' "$results/desktop.log"
+    timeout 30 uflinux-desktop --start-menu --output Meta-0
+    popup_shown start
+    uflinux-desktop --hide
+done
 alive "$panel" 'Resident desktop' "$results/desktop.log"
-uflinux-desktop --start-menu --output Meta-0
-popup_shown start
-uflinux-desktop --hide
 UFLINUX_DESKTOP_PID=$panel UFLINUX_DESKTOP_LOG=$results/desktop.log \
     UFLINUX_SETTINGS_DAEMON_PID=$settings_daemon sh /project/tests/settings-smoke.sh
 panel=$(desktop_pid)
