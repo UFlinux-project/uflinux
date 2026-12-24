@@ -1830,8 +1830,11 @@ pub enum PrintingSystemAction {
     TestPage {
         name: String,
         /// The job title the print queue shows. The helper has no catalog of its
-        /// own, so the window that asks for the page sends the wording it shows.
-        #[serde(default)]
+        /// own, so the window that asks for the page sends the wording it shows,
+        /// and a window too old to have one sends no field at all. Left out rather
+        /// than written as null, so an action that carries nothing extra is the
+        /// same bytes as one that carries nothing.
+        #[serde(default, skip_serializing_if = "Option::is_none")]
         title: Option<String>,
     },
 }
