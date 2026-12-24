@@ -114,7 +114,12 @@ static void layer_apply(MetaWaylandSurfaceRole *role_, MetaWaylandSurfaceState *
     UfLayer *layer = (UfLayer *)role_;
     MetaWaylandSurface *surface = layer_surface(layer);
     MetaWindow *window = meta_wayland_surface_get_window(surface);
-    if (!layer->resource || !window || layer->closed) return;
+    if (!layer->resource || !window || layer->closed) {
+        // Output removal can close the layer while a frame is in flight.
+        // As for XDG surfaces without a window, Mutter still owns the callbacks.
+        meta_wayland_actor_surface_queue_frame_callbacks(META_WAYLAND_ACTOR_SURFACE(role_), pending);
+        return;
+    }
     META_WAYLAND_SURFACE_ROLE_CLASS(uf_layer_parent_class)->apply_state(role_, pending);
     if (layer->ready && !memcmp(&layer->pending, &layer->state, sizeof(LayerState))) return;
     layer->state = layer->pending;
