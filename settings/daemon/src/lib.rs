@@ -1,9 +1,9 @@
 mod audio;
 mod bluetooth;
 mod capture;
+pub mod compositor;
 mod devices;
 mod display;
-pub mod compositor;
 use settings_core::connman as network;
 mod nvidia;
 mod printing;

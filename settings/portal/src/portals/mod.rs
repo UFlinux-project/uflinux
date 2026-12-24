@@ -6,6 +6,8 @@ pub mod account;
 pub mod app_chooser;
 #[cfg(feature = "clipboard")]
 pub mod clipboard;
+#[cfg(feature = "access")]
+pub mod compositor;
 #[cfg(feature = "dynamic_launcher")]
 pub mod dynamic_launcher;
 #[cfg(feature = "email")]
@@ -24,5 +26,3 @@ pub mod print;
 pub mod settings;
 #[cfg(feature = "usb")]
 pub mod usb;
-#[cfg(feature = "access")]
-pub mod compositor;

@@ -44,7 +44,9 @@ pub fn timeout_for(action: &crate::Action) -> i32 {
 /// `SystemAction` rather than the session-level `Action`.
 pub fn timeout_for_system(operation: &crate::SystemAction) -> i32 {
     match operation {
-        crate::SystemAction::Nvidia { nvidia: crate::NvidiaSystemAction::SelectDriver { .. } } => 1_560_000,
+        crate::SystemAction::Nvidia {
+            nvidia: crate::NvidiaSystemAction::SelectDriver { .. },
+        } => 1_560_000,
         crate::SystemAction::Nvidia {
             nvidia:
                 crate::NvidiaSystemAction::Install {}

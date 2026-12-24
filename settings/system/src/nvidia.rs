@@ -42,7 +42,9 @@ mod switch;
 mod unlock;
 
 use serde_json::{Value, json};
-use settings_core::{NvidiaDriver, NvidiaSystemAction, NvidiaUnlock, Result, files, nvidia::scan_pci};
+use settings_core::{
+    NvidiaDriver, NvidiaSystemAction, NvidiaUnlock, Result, files, nvidia::scan_pci,
+};
 use std::{
     fs,
     io::{Read, Seek, SeekFrom},
@@ -121,12 +123,20 @@ struct DriverBoot {
 }
 
 const NVIDIA: DriverBoot = DriverBoot {
-    flavour: FLAVOUR, kernel: KERNEL, initramfs: INITRAMFS,
-    begin: BEGIN, end: END, label: "NVIDIA",
+    flavour: FLAVOUR,
+    kernel: KERNEL,
+    initramfs: INITRAMFS,
+    begin: BEGIN,
+    end: END,
+    label: "NVIDIA",
 };
 const NVDRIVER: DriverBoot = DriverBoot {
-    flavour: "nvdriver", kernel: "vmlinuz-uflinux-nvdriver", initramfs: "initramfs-uflinux-nvdriver",
-    begin: "# uflinux-nvdriver begin", end: "# uflinux-nvdriver end", label: "NVDRIVER",
+    flavour: "nvdriver",
+    kernel: "vmlinuz-uflinux-nvdriver",
+    initramfs: "initramfs-uflinux-nvdriver",
+    begin: "# uflinux-nvdriver begin",
+    end: "# uflinux-nvdriver end",
+    label: "NVDRIVER",
 };
 
 /// Two overlapping apk transactions would corrupt the package database, and the
@@ -134,8 +144,12 @@ const NVDRIVER: DriverBoot = DriverBoot {
 /// rather than serialised: waiting behind a five minute install would look like
 /// a hang, while a refusal says exactly what to do about it.
 fn acquired() -> Result<fs::File> {
-    let file = fs::OpenOptions::new().write(true).create(true).mode(0o600)
-        .custom_flags(libc::O_NOFOLLOW).open("/run/uflinux-settings-graphics.lock")
+    let file = fs::OpenOptions::new()
+        .write(true)
+        .create(true)
+        .mode(0o600)
+        .custom_flags(libc::O_NOFOLLOW)
+        .open("/run/uflinux-settings-graphics.lock")
         .map_err(|error| error.to_string())?;
     if unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) } != 0 {
         return Err(crate::mark("A driver operation is already running").into());
@@ -228,9 +242,11 @@ fn prepare_initramfs(destination: &Path, driver: DriverBoot) -> Result<()> {
     let temp =
         destination.with_extension(format!("new-{}-{}", std::process::id(), files::unique()));
     let result = (|| {
-        let feature_available = driver.flavour == FLAVOUR && ["modules", "files"].iter().all(|extension| {
-            Path::new(&format!("/etc/mkinitfs/features.d/gpu-unlock.{extension}")).is_file()
-        }) && Path::new("/lib/firmware/gpu-unlock").is_dir()
+        let feature_available = driver.flavour == FLAVOUR
+            && ["modules", "files"].iter().all(|extension| {
+                Path::new(&format!("/etc/mkinitfs/features.d/gpu-unlock.{extension}")).is_file()
+            })
+            && Path::new("/lib/firmware/gpu-unlock").is_dir()
             && modules
                 .join("kernel/drivers/video/gpu_unlock.ko.zst")
                 .is_file();
@@ -263,7 +279,8 @@ esac
             ],
             INSTALL_TIMEOUT,
         )?;
-        let image = fs::File::open(&temp).map_err(|_| crate::mark("Missing graphics driver initramfs"))?;
+        let image =
+            fs::File::open(&temp).map_err(|_| crate::mark("Missing graphics driver initramfs"))?;
         if image.metadata().map_err(|error| error.to_string())?.len() == 0 {
             return Err(crate::mark("Missing graphics driver initramfs").into());
         }
@@ -436,7 +453,9 @@ fn install_at(root: &Path, driver: DriverBoot, previous_unlock: Option<&str>) ->
             "",
             arguments.as_str(),
             directory,
-            if !submenu { "legacy" } else if driver.flavour == FLAVOUR {
+            if !submenu {
+                "legacy"
+            } else if driver.flavour == FLAVOUR {
                 "driver-block"
             } else {
                 "nvdriver-block"
@@ -460,16 +479,23 @@ fn install_at(root: &Path, driver: DriverBoot, previous_unlock: Option<&str>) ->
     if driver.flavour == NVDRIVER.flavour {
         // A hidden experimental-driver boot still needs time for Escape to
         // expose the stock entry, even on systems using the old flat menu.
-        block.splice(1..1, [
-            "if [ \"$uflinux_menu\" != 1 ]; then",
-            "    set timeout_style=hidden",
-            "    set timeout=5",
-            "fi",
-        ].map(str::to_string));
+        block.splice(
+            1..1,
+            [
+                "if [ \"$uflinux_menu\" != 1 ]; then",
+                "    set timeout_style=hidden",
+                "    set timeout=5",
+                "fi",
+            ]
+            .map(str::to_string),
+        );
     }
     let mut updated = insert_block(&base, &block);
     if driver.flavour == FLAVOUR {
-        updated = unlock::update(&updated, previous_unlock.or_else(|| unlock::existing_targets(&text)))?;
+        updated = unlock::update(
+            &updated,
+            previous_unlock.or_else(|| unlock::existing_targets(&text)),
+        )?;
     }
     validate_grub(&updated)?;
     for name in [driver.kernel, driver.initramfs] {
@@ -581,8 +607,10 @@ fn strip_block(text: &str) -> String {
     let mut first = true;
     for line in text.split('\n') {
         if end.is_none() {
-            end = [NVIDIA, NVDRIVER].into_iter()
-                .find(|driver| line.trim_end() == driver.begin).map(|driver| driver.end);
+            end = [NVIDIA, NVDRIVER]
+                .into_iter()
+                .find(|driver| line.trim_end() == driver.begin)
+                .map(|driver| driver.end);
         }
         if let Some(marker) = end {
             if line.trim_end() == marker {
@@ -631,7 +659,11 @@ fn entry_block(text: &str, driver: DriverBoot) -> Vec<String> {
 /// which kernel it boots. The generator separates words with single spaces, so
 /// rebuilding the line from its words loses nothing.
 fn rebrand(line: &str, driver: DriverBoot) -> String {
-    let labelled = line.replacen("UFLinux (", &format!("UFLinux ({} driver, ", driver.label), 1);
+    let labelled = line.replacen(
+        "UFLinux (",
+        &format!("UFLinux ({} driver, ", driver.label),
+        1,
+    );
     let mut words = Vec::new();
     let mut identifier = false;
     for word in labelled.split_whitespace() {

@@ -19,8 +19,8 @@ use glib::variant::ToVariant;
 use serde::Deserialize;
 use serde_json::Value;
 use settings_core::{
-    Nvidia, NvidiaDriverSelection, NvidiaSystemAction, NvidiaUnlock, NvidiaUnlockStatus, Result, bus,
-    nvidia::all_compatible,
+    Nvidia, NvidiaDriverSelection, NvidiaSystemAction, NvidiaUnlock, NvidiaUnlockStatus, Result,
+    bus, nvidia::all_compatible,
 };
 use std::{collections::BTreeMap, fs, path::Path};
 
@@ -104,9 +104,11 @@ pub async fn query(system: &gio::DBusConnection) -> Nvidia {
 
 fn local_state() -> Nvidia {
     let gpus = settings_core::nvidia::scan_pci(Path::new(SYSFS));
-    let version = |package| std::fs::File::open(APK_DB)
-        .ok()
-        .and_then(|file| version_from(std::io::BufReader::new(file), package));
+    let version = |package| {
+        std::fs::File::open(APK_DB)
+            .ok()
+            .and_then(|file| version_from(std::io::BufReader::new(file), package))
+    };
     let nvdriver_version = version("uflinux-nvdriver");
     let version = version(PACKAGE);
     if gpus.is_empty() && version.is_none() && nvdriver_version.is_none() {

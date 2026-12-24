@@ -1399,7 +1399,9 @@ fn gpu_menu_symbols_are_bundled_without_a_system_icon_theme() {
     ] {
         let path = format!("/org/uflinux/Quick/icons/scalable/{group}/{name}.svg");
         assert!(
-            resource.lookup_data(&path, gio::ResourceLookupFlags::NONE).is_ok(),
+            resource
+                .lookup_data(&path, gio::ResourceLookupFlags::NONE)
+                .is_ok(),
             "Missing bundled symbol {name}"
         );
     }

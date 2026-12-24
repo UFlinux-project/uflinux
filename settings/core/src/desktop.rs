@@ -99,20 +99,41 @@ impl Desktop {
         }
     }
     pub fn validate(&self) -> crate::Result<()> {
-        if self.animation_speed > 2 || self.search > 2 || self.reduced_motion > 2 || self.corner > 3 || self.delay > 1000 {
+        if self.animation_speed > 2
+            || self.search > 2
+            || self.reduced_motion > 2
+            || self.corner > 3
+            || self.delay > 1000
+        {
             return Err(crate::mark("Invalid desktop preferences").into());
         }
-        if self.window_rules.len() > 64 || self.window_rules.iter().any(|r| {
-            r.app.trim().is_empty() || r.workspace > 32 || r.placement > 4 ||
-            [&r.app, &r.title, &r.output].iter().any(|v| v.len() > 256 || v.chars().any(char::is_control))
-        }) {
+        if self.window_rules.len() > 64
+            || self.window_rules.iter().any(|r| {
+                r.app.trim().is_empty()
+                    || r.workspace > 32
+                    || r.placement > 4
+                    || [&r.app, &r.title, &r.output]
+                        .iter()
+                        .any(|v| v.len() > 256 || v.chars().any(char::is_control))
+            })
+        {
             return Err(crate::mark("Invalid window rule").into());
         }
         let mut used = std::collections::BTreeSet::new();
         for (action, key) in &self.shortcuts {
-            if !matches!(action.as_str(), "overview" | "show-desktop" | "minimize" | "snap" | "uflinux-files" | "uflinux-settings")
-                || key.len() > 80 || !key.starts_with('<') || key.chars().any(char::is_control)
-                || !used.insert(key.to_lowercase()) {
+            if !matches!(
+                action.as_str(),
+                "overview"
+                    | "show-desktop"
+                    | "minimize"
+                    | "snap"
+                    | "uflinux-files"
+                    | "uflinux-settings"
+            ) || key.len() > 80
+                || !key.starts_with('<')
+                || key.chars().any(char::is_control)
+                || !used.insert(key.to_lowercase())
+            {
                 return Err(crate::mark("Invalid or duplicate keyboard shortcut").into());
             }
         }
@@ -148,7 +169,10 @@ mod tests {
     #[test]
     fn rule_and_shortcut_validation() {
         let mut d = Desktop::default();
-        d.window_rules.push(WindowRule { app: "org.example.Editor".into(), ..Default::default() });
+        d.window_rules.push(WindowRule {
+            app: "org.example.Editor".into(),
+            ..Default::default()
+        });
         assert!(d.validate().is_ok());
         d.window_rules[0].workspace = 33;
         assert!(d.validate().is_err());

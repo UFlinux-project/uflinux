@@ -1,6 +1,6 @@
 //! Layer-shell surfaces for the capture overlay and shutter flash.
-use gtk::prelude::*;
 use gtk::gdk;
+use gtk::prelude::*;
 use gtk4_layer_shell::{Edge, Layer, LayerShell};
 
 pub use gtk4_layer_shell::KeyboardMode as Keyboard;

@@ -99,7 +99,10 @@ pub fn all_compatible(gpus: &[NvidiaGpu]) -> bool {
 }
 
 pub fn nvdriver_compatible(gpus: &[NvidiaGpu], ids: &BTreeSet<u16>) -> bool {
-    !gpus.is_empty() && gpus.iter().all(|gpu| hex_id(&gpu.device_id).is_some_and(|id| ids.contains(&id)))
+    !gpus.is_empty()
+        && gpus
+            .iter()
+            .all(|gpu| hex_id(&gpu.device_id).is_some_and(|id| ids.contains(&id)))
 }
 
 #[cfg(test)]

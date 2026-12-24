@@ -1,6 +1,4 @@
 mod app;
-#[path = "../../shared/menu_icons.rs"]
-mod menu_icons;
 mod app_drag;
 mod auth;
 mod background;
@@ -16,6 +14,8 @@ mod idle;
 mod login_refresh;
 #[path = "../../start-menu/src/menu.rs"]
 mod menu;
+#[path = "../../shared/menu_icons.rs"]
+mod menu_icons;
 mod moonlight;
 mod notifications;
 mod osd;

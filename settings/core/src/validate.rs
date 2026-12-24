@@ -242,7 +242,9 @@ pub fn displays(configs: &[OutputConfig], current: &[Output]) -> Result<()> {
             return Err(crate::mark("Turn off 6-bit color before enabling HDR").into());
         }
         if (c.hdr && !o.hdr_control) || (c.six_bpc && !o.six_bpc_control) {
-            return Err(crate::mark("The requested color mode is unavailable on this display").into());
+            return Err(
+                crate::mark("The requested color mode is unavailable on this display").into(),
+            );
         }
         if c.adaptive_sync && !o.adaptive_sync_control {
             return Err(crate::mark("VRR control is unavailable on this compositor").into());

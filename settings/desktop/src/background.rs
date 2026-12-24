@@ -469,16 +469,25 @@ impl Surface {
         glib::spawn_future_local(async move {
             let decoded = gio::spawn_blocking(move || {
                 let pixels = decode_target(&file, &fit, width, height)
-                    .and_then(|(w,h)| gdk_pixbuf::Pixbuf::from_file_at_scale(&file, w, h, false).ok())
+                    .and_then(|(w, h)| {
+                        gdk_pixbuf::Pixbuf::from_file_at_scale(&file, w, h, false).ok()
+                    })
                     .or_else(|| {
                         // Alpine can run without a working sandboxed pixbuf loader
                         // during first login. Only use the direct decoder for our
                         // own installed wallpapers.
-                        if !wallpaper_cache::eligible(&file) { return None; }
+                        if !wallpaper_cache::eligible(&file) {
+                            return None;
+                        }
                         let texture = gdk::Texture::from_filename(&file).ok()?;
-                        let (w, h) = decode_size((texture.width(), texture.height()), &fit, width, height);
+                        let (w, h) =
+                            decode_size((texture.width(), texture.height()), &fit, width, height);
                         #[allow(deprecated)]
-                        gdk::pixbuf_get_from_texture(&texture)?.scale_simple(w, h, gdk_pixbuf::InterpType::Bilinear)
+                        gdk::pixbuf_get_from_texture(&texture)?.scale_simple(
+                            w,
+                            h,
+                            gdk_pixbuf::InterpType::Bilinear,
+                        )
                     })?;
                 Some((
                     pixels.read_pixel_bytes(),

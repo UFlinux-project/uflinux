@@ -212,7 +212,10 @@ fn run() -> Result<()> {
         return Ok(());
     }
     if args.first().map(String::as_str) == Some("renderer") {
-        println!("{}", std::env::var("UFLINUX_RENDERER").unwrap_or_else(|_| "UFlinux / Mutter".into()));
+        println!(
+            "{}",
+            std::env::var("UFLINUX_RENDERER").unwrap_or_else(|_| "UFlinux / Mutter".into())
+        );
         return Ok(());
     }
     // A boot policy command run through doas can come from a machine without
