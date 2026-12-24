@@ -43,13 +43,6 @@ msgstr ""
 msgid "Virtual desktops"
 msgstr "เดสก์ท็อปเสมือน"
 
-msgid ""
-"Open Overview with Super+Tab. Drag a window to another desktop or press "
-"Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"เปิดภาพรวมด้วย Super+Tab ลากหน้าต่างไปยังเดสก์ท็อปอื่นหรือกด Super+Ctrl+Shift+Left หรือ "
-"Right"
-
 msgid "Dynamic"
 msgstr "แบบไดนามิก"
 
@@ -1237,9 +1230,6 @@ msgstr "ความไวในการเปิดใช้งาน"
 
 msgid "Window gaps"
 msgstr "ช่องว่างระหว่างหน้าต่าง"
-
-msgid "Space around snapped and maximized windows, in logical pixels"
-msgstr "ช่องว่างรอบหน้าต่างที่วางแนบและขยายใหญ่สุด เป็นพิกเซลเชิงตรรกะ"
 
 msgid "Layouts"
 msgstr "เลย์เอาต์"
@@ -3241,7 +3231,7 @@ msgid "File manager"
 msgstr "โปรแกรมจัดการไฟล์"
 
 msgid "files folders directory"
-msgstr "ไฟล์ โฟลเดอร์ ディレクトリ"
+msgstr "ไฟล์ โฟลเดอร์ ไดเรกทอรี"
 
 msgid "editor documents"
 msgstr "โปรแกรมแก้ไข เอกสาร"
@@ -3674,10 +3664,10 @@ msgid "All Applications"
 msgstr "แอปพลิเคชันทั้งหมด"
 
 msgid "User menu"
-msgstr ""
+msgstr "เมนูผู้ใช้"
 
 msgid "User Settings"
-msgstr ""
+msgstr "การตั้งค่าผู้ใช้"
 
 msgid "Lock"
 msgstr "ล็อก"
@@ -4047,7 +4037,7 @@ msgid "Standby timer"
 msgstr "ตัวจับเวลารอใช้งาน"
 
 msgid "Multipoint"
-msgstr "มัลติ포인트"
+msgstr "มัลติพอยต์"
 
 msgid "Immersive audio"
 msgstr "เสียงแบบดื่มด่ำ"
@@ -4707,9 +4697,6 @@ msgstr "ยืนยันหรือย้อนกลับการเปล
 msgid "Output management is unavailable"
 msgstr "การจัดการเอาต์พุตไม่พร้อมใช้งาน"
 
-msgid "Pila supports SDR output only"
-msgstr "Pila รองรับเอาต์พุต SDR เท่านั้น"
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr "แอปที่ร้องขอปิดตัวลง การเปลี่ยนการแสดงผลถูกย้อนกลับ"
 
@@ -4903,42 +4890,6 @@ msgstr "ขนาดข้อความต้องอยู่ระหว่
 
 msgid "Text settings are unavailable"
 msgstr "การตั้งค่าข้อความไม่พร้อมใช้งาน"
-
-msgid "XML nesting limit"
-msgstr "เกินขีดจำกัดการซ้อน XML"
-
-msgid "unsupported XML declaration or text encoding"
-msgstr "ไม่รองรับการประกาศ XML หรือการเข้ารหัสข้อความ"
-
-msgid "expected one complete labwc_config document"
-msgstr "ต้องมีเอกสาร labwc_config ที่สมบูรณ์หนึ่งฉบับ"
-
-msgid "unsupported modifier"
-msgstr "ไม่รองรับปุ่มปรับแต่ง"
-
-msgid "Pila combines left and right modifier taps"
-msgstr "Pila รวมการแตะปุ่มปรับแต่งซ้ายและขวาเข้าด้วยกัน"
-
-msgid "requires a single action"
-msgstr "ต้องใช้การดำเนินการเดียว"
-
-msgid "missing command"
-msgstr "ไม่มีคำสั่ง"
-
-msgid "unsupported direction or wrap"
-msgstr "ไม่รองรับทิศทางหรือการตัดบรรทัด"
-
-msgid "unsupported workspace"
-msgstr "ไม่รองรับพื้นที่ทำงาน"
-
-msgid "unsupported matcher"
-msgstr "ไม่รองรับตัวจับคู่"
-
-msgid "missing window matcher"
-msgstr "ไม่มีตัวจับคู่หน้าต่าง"
-
-msgid "unsupported decoration"
-msgstr "ไม่รองรับการตกแต่ง"
 
 msgid "Invalid Settings reply"
 msgstr "การตอบกลับจากการตั้งค่าไม่ถูกต้อง"
@@ -5724,9 +5675,6 @@ msgstr "ไม่มีอุปกรณ์ชี้เชื่อมต่อ
 msgid "Local pointing devices are unavailable in this session"
 msgstr "อุปกรณ์ชี้เฉพาะที่ใช้งานไม่ได้ในเซสชันนี้"
 
-msgid "This version of Pila detects graphics tablets. Native stylus input is unavailable."
-msgstr "Pila เวอร์ชันนี้ตรวจพบแพนกราฟิก ไม่สามารถใช้การป้อนด้วยปากกาแบบเนทีฟได้"
-
 msgid "Pointer"
 msgstr "ตัวชี้"
 
@@ -5882,3 +5830,414 @@ msgstr "เมาส์ที่เชื่อมต่อ"
 
 msgid "Buttplug"
 msgstr "Buttplug"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "ย้ายหน้าต่างระหว่างเดสก์ท็อปด้วย Super+Ctrl+Shift+Left หรือ Right"
+
+msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
+msgstr "ให้เวลา CPU แก่แอปที่ใช้งานอยู่มากขึ้นเมื่อมีภาระงาน และสงวนหน่วยความจำวิดีโอไว้สำหรับแอปแบบเต็มหน้าจอบน GPU ที่รองรับ"
+
+msgid "Slow"
+msgstr "ช้า"
+
+msgid "Fast"
+msgstr "เร็ว"
+
+msgid "Show desktop"
+msgstr "แสดงเดสก์ท็อป"
+
+msgid "Minimize window"
+msgstr "ย่อหน้าต่าง"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "กดคีย์ลัดใหม่โดยใช้ Super, Ctrl หรือ Alt กด Esc เพื่อยกเลิก"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "มีการใช้คีย์ลัดนี้แล้ว ลองใช้ชุดปุ่มอื่น"
+
+msgid "Window rules"
+msgstr "กฎหน้าต่าง"
+
+msgid "Choose where apps open. The first matching rule applies to each new window."
+msgstr "เลือกตำแหน่งที่แอปพลิเคชันจะเปิด กฎข้อแรกที่ตรงกันจะใช้กับหน้าต่างใหม่แต่ละบาน"
+
+msgid "New Rule"
+msgstr "กฎใหม่"
+
+msgid "Remove rule"
+msgstr "นำกฎออก"
+
+msgid "Default position"
+msgstr "ตำแหน่งเริ่มต้น"
+
+msgid "Centered"
+msgstr "ตรงกลาง"
+
+msgid "Maximized"
+msgstr "ขยายใหญ่สุด"
+
+msgid "Full screen"
+msgstr "เต็มหน้าจอ"
+
+msgid "Always on top"
+msgstr "อยู่ด้านบนเสมอ"
+
+msgid "New Window Rule"
+msgstr "กฎหน้าต่างใหม่"
+
+msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
+msgstr "ป้อน ID แอปพลิเคชันหรือคลาสหน้าต่าง X11 เว้นช่องที่ไม่บังคับว่างไว้เพื่อให้ตรงกับชื่อเรื่องหรือจอแสดงผลใดก็ได้"
+
+msgid "Application ID"
+msgstr "ID แอปพลิเคชัน"
+
+msgid "Title contains"
+msgstr "ชื่อเรื่องมีคำว่า"
+
+msgid "Display connector"
+msgstr "ตัวเชื่อมต่อดิสเพลย์"
+
+msgid "Open as"
+msgstr "เปิดเป็น"
+
+msgid "0 uses the current desktop"
+msgstr "0 ใช้เดสก์ท็อปปัจจุบัน"
+
+msgid "Add Rule"
+msgstr "เพิ่มกฎ"
+
+msgid "Power saving"
+msgstr "ประหยัดพลังงาน"
+
+msgid "High performance"
+msgstr "สมรรถนะสูง"
+
+msgid "Graphics cards"
+msgstr "การ์ดกราฟิก"
+
+msgid "Integrated graphics"
+msgstr "กราฟิกในตัว"
+
+msgid "Discrete graphics"
+msgstr "กราฟิกแยก"
+
+msgid "Graphics processor"
+msgstr "หน่วยประมวลผลกราฟิก"
+
+msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
+msgstr "การเลือก GPU ต้องมีการ์ดกราฟิกที่เข้ากันได้ตั้งแต่สองใบขึ้นไป ขณะนี้แอปพลิเคชันใช้ค่าเริ่มต้นของระบบ"
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "ไดรเวอร์กราฟิกบางตัวไม่รองรับการเลือกการ์ดเป็นรายใบ"
+
+msgid "Application preferences"
+msgstr "การตั้งค่าแอปพลิเคชัน"
+
+msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
+msgstr "ออกจากแอปให้หมดแล้วเปิดใหม่เพื่อใช้ GPU ที่ต้องการ บางแอปเลือกการ์ดกราฟิกเอง"
+
+msgid "Customized"
+msgstr "กำหนดเอง"
+
+msgid "Search applications"
+msgstr "ค้นหาแอปพลิเคชัน"
+
+msgid "No matching applications"
+msgstr "ไม่มีแอปพลิเคชันที่ตรงกัน"
+
+msgid "Reset to Automatic"
+msgstr "รีเซ็ตเป็นอัตโนมัติ"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (ผู้ใช้)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (ระบบ)"
+
+msgid "Native"
+msgstr "เนทีฟ"
+
+msgid "System default"
+msgstr "ค่าเริ่มต้นของระบบ"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU ไม่พร้อมใช้งาน · ใช้อัตโนมัติ"
+
+msgid "Specific GPU"
+msgstr "GPU เฉพาะ"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "คอมโพซิเตอร์จัดการการป้อนข้อมูลจากปากกาเอง"
+
+msgid "UFLinux test page"
+msgstr "หน้าทดสอบ UFLinux"
+
+msgid "Teal"
+msgstr "สีเขียวน้ำทะเล"
+
+msgid "Green"
+msgstr "สีเขียว"
+
+msgid "Yellow"
+msgstr "สีเหลือง"
+
+msgid "Orange"
+msgstr "สีส้ม"
+
+msgid "Pink"
+msgstr "สีชมพู"
+
+msgid "Slate"
+msgstr "สีเทาหินชนวน"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "ใช้ธีมแล้ว เปิดแอปและเบราว์เซอร์ใหม่เพื่อปรับปรุงสี"
+
+msgid "Accent color"
+msgstr "สีเน้น"
+
+msgid "Themes"
+msgstr "ธีม"
+
+msgid "Custom themes"
+msgstr "ธีมกำหนดเอง"
+
+msgid "Duplicate"
+msgstr "ทำซ้ำ"
+
+msgid "Edit"
+msgstr "แก้ไข"
+
+msgid "Import…"
+msgstr "นำเข้า…"
+
+msgid "Export…"
+msgstr "ส่งออก…"
+
+msgid "Delete"
+msgstr "ลบ"
+
+msgid "Create theme"
+msgstr "สร้างธีม"
+
+msgid "Copy"
+msgstr "คัดลอก"
+
+msgid "Blur and transparency"
+msgstr "การทำเบลอและความโปร่งใส"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "คอนทราสต์สูงจะปิดใช้สีที่กำหนดเองและการเบลอชั่วคราว"
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "ทำให้พื้นหลังด้านหลังแผงและตัวควบคุมที่รองรับดูฟุ้งลง"
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "จะใช้พื้นหลังทึบจนกว่าจะใช้งานการเบลอบนฮาร์ดแวร์ได้"
+
+msgid "Flatpak themes"
+msgstr "ธีม Flatpak"
+
+msgid "Restore default theme"
+msgstr "คืนค่าธีมเริ่มต้น"
+
+msgid "Delete this theme?"
+msgstr "ลบธีมนี้หรือไม่"
+
+msgid "The desktop will return to the default palette."
+msgstr "เดสก์ท็อปจะกลับไปใช้ชุดสีเริ่มต้น"
+
+msgid "UFlinux themes"
+msgstr "ธีม UFlinux"
+
+msgid "Choose a local file."
+msgstr "เลือกไฟล์ในเครื่อง"
+
+msgid "Invalid theme file"
+msgstr "ไฟล์ธีมไม่ถูกต้อง"
+
+msgid "Custom theme"
+msgstr "ธีมกำหนดเอง"
+
+msgid "Dark"
+msgstr "มืด"
+
+msgid "View"
+msgstr "มุมมอง"
+
+msgid "Sidebar"
+msgstr "แถบด้านข้าง"
+
+msgid "Header bar"
+msgstr "แถบหัวเรื่อง"
+
+msgid "Card"
+msgstr "การ์ด"
+
+msgid "Save and apply"
+msgstr "บันทึกและเริ่มใช้"
+
+msgid "That theme name is already in use."
+msgstr "มีการใช้ชื่อธีมนี้แล้ว"
+
+msgid "The theme library is full."
+msgstr "คลังธีมเต็มแล้ว"
+
+msgid "Apply themes to Flatpak apps"
+msgstr "ใช้ธีมกับแอป Flatpak"
+
+msgid "No Flatpak apps installed."
+msgstr "ไม่มีแอป Flatpak ติดตั้งอยู่"
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "หากต้องการจัดรูปแบบ GTK 3 แบบเต็ม ให้ติดตั้งธีม Flatpak adw-gtk3 ทั้งสองตัว"
+
+msgid "Could not list Flatpak apps."
+msgstr "แสดงรายการแอป Flatpak ไม่ได้"
+
+msgid "Sign-in theme"
+msgstr "ธีมหน้าเข้าสู่ระบบ"
+
+msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
+msgstr "มีผลกับการเข้าสู่ระบบในเครื่องและ Moonlight สำหรับทุกคน สีที่กำหนดเองจะถูกคัดลอกมายังอุปกรณ์นี้"
+
+msgid "Theme"
+msgstr "ธีม"
+
+msgid "Sign-in theme saved"
+msgstr "บันทึกธีมหน้าเข้าสู่ระบบแล้ว"
+
+msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
+msgstr "ลากหน้าต่างไปยังตรงกลางด้านบนแล้วปล่อยเหนือไทล์ ลากไปยังขอบด้านบนส่วนอื่นเพื่อขยายใหญ่สุด"
+
+msgid "Space around snapped windows, in logical pixels"
+msgstr "ระยะห่างรอบหน้าต่างที่ตรึงไว้ เป็นหน่วยพิกเซลเชิงตรรกะ"
+
+msgid "Resume recording"
+msgstr "บันทึกต่อ"
+
+msgid "Software encoding"
+msgstr "การเข้ารหัสด้วยซอฟต์แวร์"
+
+msgid "High dynamic range (HDR)"
+msgstr "ช่วงไดนามิกสูง (HDR)"
+
+msgid "6-bit color (SDR only)"
+msgstr "สี 6 บิต (SDR เท่านั้น)"
+
+msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
+msgstr "ลดความแม่นยำของสีเพื่อให้ใช้ความละเอียดหรืออัตรารีเฟรชสูงขึ้นได้บนจอแสดงผลบางรุ่น"
+
+msgid "Plugged in"
+msgstr "เสียบปลั๊ก"
+
+msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
+msgstr "gpu แอปพลิเคชัน การ์ด กราฟิก ประหยัด พลังงาน ประสิทธิภาพ สูง ใน ตัว แยก prime offload"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptics การสั่น เซนเซอร์ เกมแพด เซิร์ฟเวอร์ Lovense"
+
+msgid "colors presets custom palette import export"
+msgstr "สี ค่าที่ตั้งไว้ล่วงหน้า กำหนดเอง ชุดสี นำเข้า ส่งออก"
+
+msgid "highlight swatches"
+msgstr "การเน้น ช่องสี"
+
+msgid "effects translucent glass"
+msgstr "เอฟเฟกต์ โปร่งแสง กระจก"
+
+msgid "application colors"
+msgstr "สี แอปพลิเคชัน"
+
+msgid "login greeter colors"
+msgstr "เข้าสู่ระบบ หน้าจอต้อนรับ สี"
+
+msgid "This display supports SDR output only"
+msgstr "จอแสดงผลนี้รองรับเฉพาะเอาต์พุต SDR"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "มีการใช้คีย์ลัดนี้แล้วหรือไม่สามารถใช้ได้"
+
+msgid "Could not start the haptics service"
+msgstr "เริ่มบริการ haptics ไม่ได้"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "เปิดการตั้งค่าในเซสชันในเครื่องที่ปลดล็อกแล้ว"
+
+msgid "No haptic device connected"
+msgstr "ไม่ได้เชื่อมต่ออุปกรณ์ haptic"
+
+msgid "Haptics service busy"
+msgstr "บริการ haptics ไม่ว่าง"
+
+msgid "Invalid window rule"
+msgstr "กฎหน้าต่างไม่ถูกต้อง"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "คีย์ลัดคีย์บอร์ดไม่ถูกต้องหรือซ้ำกัน"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "ใช้สีในรูปแบบ #RRGGBB"
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "ข้อความต้องมีคอนทราสต์อย่างน้อย 4.5:1 บนทุกพื้นผิว"
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "เลือกชื่อธีมที่ไม่ซ้ำและชุดสีเวอร์ชัน 1"
+
+msgid "Unknown theme or accent"
+msgstr "ไม่รู้จักธีมหรือสีเน้น"
+
+msgid "Invalid application selection"
+msgstr "การเลือกแอปพลิเคชันไม่ถูกต้อง"
+
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "ปิดสี 6 บิตก่อนเปิดใช้ HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "ไม่มีโหมดสีที่ร้องขอบนจอแสดงผลนี้"
+
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "ต้องมีซ็อกเก็ต haptics ที่เชื่อมต่อและเป็นของผู้เรียก"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "เคอร์เนลที่ทำงานอยู่ไม่มี haptics ของ UFlinux"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "อินเทอร์เฟซ haptics ของเคอร์เนล UFlinux ไม่เข้ากัน"
+
+msgid "Invalid controller connection"
+msgstr "การเชื่อมต่อตัวควบคุมไม่ถูกต้อง"
+
+msgid "Too many active haptics endpoints"
+msgstr "มีปลายทาง haptics ที่ทำงานอยู่มากเกินไป"
+
+msgid "Cannot start the haptics worker"
+msgstr "เริ่มตัวทำงาน haptics ไม่ได้"
+
+msgid "Change the sign-in theme"
+msgstr "เปลี่ยนธีมหน้าเข้าสู่ระบบ"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "ต้องได้รับการอนุมัติจากผู้ดูแลระบบเพื่อเปลี่ยนธีมหน้าเข้าสู่ระบบ"
+
+msgid "Use a virtual haptic controller"
+msgstr "ใช้ตัวควบคุม haptic เสมือน"
+
+msgid "Authorization is required to create a virtual haptic controller"
+msgstr "ต้องได้รับอนุญาตเพื่อสร้างตัวควบคุม haptic เสมือน"
+
+msgid "UFlinux Settings"
+msgstr "การตั้งค่า UFlinux"
+
+msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
+msgstr "หน้าต่างเดียวสำหรับทั้งเครื่อง: เครือข่ายและ VPN, จอแสดงผลและอัตรารีเฟรช, อุปกรณ์เสียงและฮาร์ดแวร์ Bluetooth, โปรไฟล์พลังงานและรายการบูต, การพิมพ์, เดสก์ท็อปจากระยะไกล และตัวเดสก์ท็อปเอง"
+
+msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
+msgstr "บริการการตั้งค่า UFlinux จะใช้การเปลี่ยนแปลงทั้งหมดทันทีที่ทำ หน้าจอจึงแสดงสิ่งที่เครื่องทำอยู่ในตอนนี้ ไม่ใช่สิ่งที่จะเกิดขึ้นหลังจากรีสตาร์ท หน้าต่างเดียวกันนี้ยังทำงานระหว่างติดตั้ง โดยถามเฉพาะคำถามที่เครื่องที่ติดตั้งแล้วไม่จำเป็นต้องถาม"
+
+msgid "Audio"
+msgstr "เสียง"
+
+msgid "First release shipped with UFlinux."
+msgstr "การออกครั้งแรกที่มาพร้อมกับ UFlinux"

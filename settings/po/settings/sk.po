@@ -43,14 +43,6 @@ msgstr ""
 msgid "Virtual desktops"
 msgstr "Virtuálne plochy"
 
-msgid ""
-"Open Overview with Super+Tab. Drag a window to another desktop or press "
-"Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"Otvorte prehľad klávesmi Super+Tab. Potiahnite okno na inú plochu alebo "
-"stlačte Super+Ctrl+Shift+šípka doľava, prípadne šípku doprava s rovnakými "
-"modifikátormi."
-
 msgid "Dynamic"
 msgstr "Dynamické"
 
@@ -1270,10 +1262,6 @@ msgstr "Citlivosť aktivácie"
 
 msgid "Window gaps"
 msgstr "Medzery medzi oknami"
-
-msgid "Space around snapped and maximized windows, in logical pixels"
-msgstr ""
-"Medzera okolo prichytených a maximalizovaných okien, v logických pixeloch"
 
 msgid "Layouts"
 msgstr "Rozloženia"
@@ -3769,10 +3757,10 @@ msgstr "Všetky aplikácie"
 
 # Matched against installed GNOME translation catalogs.
 msgid "User menu"
-msgstr ""
+msgstr "Ponuka používateľa"
 
 msgid "User Settings"
-msgstr ""
+msgstr "Nastavenia používateľa"
 
 msgid "Lock"
 msgstr "Uzamknúť"
@@ -4806,9 +4794,6 @@ msgstr "Najprv potvrďte alebo vráťte predchádzajúcu zmenu obrazovky"
 msgid "Output management is unavailable"
 msgstr "Správa výstupov nie je dostupná"
 
-msgid "Pila supports SDR output only"
-msgstr "Pila podporuje iba výstup SDR"
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr "Žiadajúca aplikácia sa zatvorila; zmena displeja bola vrátená"
 
@@ -5001,42 +4986,6 @@ msgstr "Veľkosť textu musí byť od 80 % do 200 %"
 
 msgid "Text settings are unavailable"
 msgstr "Nastavenia textu nie sú dostupné"
-
-msgid "XML nesting limit"
-msgstr "Bol prekročený limit vnorenia XML"
-
-msgid "unsupported XML declaration or text encoding"
-msgstr "deklarácia XML alebo kódovanie textu nie je podporované"
-
-msgid "expected one complete labwc_config document"
-msgstr "Vyžaduje sa jeden úplný dokument labwc_config"
-
-msgid "unsupported modifier"
-msgstr "modifikátor nie je podporovaný"
-
-msgid "Pila combines left and right modifier taps"
-msgstr "Pila spája stlačenia ľavého a pravého modifikačného klávesu"
-
-msgid "requires a single action"
-msgstr "vyžaduje jednu akciu"
-
-msgid "missing command"
-msgstr "chýba príkaz"
-
-msgid "unsupported direction or wrap"
-msgstr "smer alebo zalamovanie nie je podporované"
-
-msgid "unsupported workspace"
-msgstr "pracovná plocha nie je podporovaná"
-
-msgid "unsupported matcher"
-msgstr "porovnávač nie je podporovaný"
-
-msgid "missing window matcher"
-msgstr "chýba porovnávač okien"
-
-msgid "unsupported decoration"
-msgstr "dekorácia nie je podporovaná"
 
 msgid "Invalid Settings reply"
 msgstr "Neplatná odpoveď Nastavení"
@@ -5846,9 +5795,6 @@ msgstr "Nie sú pripojené žiadne polohovacie zariadenia"
 msgid "Local pointing devices are unavailable in this session"
 msgstr "Miestne polohovacie zariadenia nie sú v tejto relácii dostupné"
 
-msgid "This version of Pila detects graphics tablets. Native stylus input is unavailable."
-msgstr "Táto verzia Pily rozpoznáva grafické tablety. Natívny vstup perom nie je dostupný."
-
 msgid "Pointer"
 msgstr "Ukazovateľ"
 
@@ -6004,3 +5950,414 @@ msgstr "Pripojené myši"
 
 msgid "Buttplug"
 msgstr "Buttplug"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Presúvajte okná medzi plochami pomocou Super+Ctrl+Shift+šípka doľava alebo doprava."
+
+msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
+msgstr "Aktívnej aplikácii pridá viac času procesora pri záťaži a na podporovaných GPU chráni videopamäť pre aplikácie na celú obrazovku."
+
+msgid "Slow"
+msgstr "Pomaly"
+
+msgid "Fast"
+msgstr "Rýchlo"
+
+msgid "Show desktop"
+msgstr "Zobraziť plochu"
+
+msgid "Minimize window"
+msgstr "Minimalizovať okno"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Stlačte novú skratku s klávesmi Super, Ctrl alebo Alt. Stlačením Esc to zrušíte."
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Táto skratka sa už používa. Skúste inú kombináciu."
+
+msgid "Window rules"
+msgstr "Pravidlá okien"
+
+msgid "Choose where apps open. The first matching rule applies to each new window."
+msgstr "Vyberte, kde sa aplikácie otvárajú. Pre každé nové okno platí prvé zodpovedajúce pravidlo."
+
+msgid "New Rule"
+msgstr "Nové pravidlo"
+
+msgid "Remove rule"
+msgstr "Odstrániť pravidlo"
+
+msgid "Default position"
+msgstr "Predvolená poloha"
+
+msgid "Centered"
+msgstr "Na stred"
+
+msgid "Maximized"
+msgstr "Maximalizované"
+
+msgid "Full screen"
+msgstr "Celá obrazovka"
+
+msgid "Always on top"
+msgstr "Vždy navrchu"
+
+msgid "New Window Rule"
+msgstr "Nové pravidlo okna"
+
+msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
+msgstr "Zadajte ID aplikácie alebo triedu okna X11. Nepovinné polia nechajte prázdne, aby zodpovedala ľubovoľnému titulku alebo displeju."
+
+msgid "Application ID"
+msgstr "ID aplikácie"
+
+msgid "Title contains"
+msgstr "Titulok obsahuje"
+
+msgid "Display connector"
+msgstr "Konektor displeja"
+
+msgid "Open as"
+msgstr "Otvoriť ako"
+
+msgid "0 uses the current desktop"
+msgstr "0 použije aktuálnu plochu"
+
+msgid "Add Rule"
+msgstr "Pridať pravidlo"
+
+msgid "Power saving"
+msgstr "Úspora energie"
+
+msgid "High performance"
+msgstr "Vysoký výkon"
+
+msgid "Graphics cards"
+msgstr "Grafické karty"
+
+msgid "Integrated graphics"
+msgstr "Integrovaná grafika"
+
+msgid "Discrete graphics"
+msgstr "Samostatná grafika"
+
+msgid "Graphics processor"
+msgstr "Grafický procesor"
+
+msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
+msgstr "Výber GPU vyžaduje dve alebo viac kompatibilných grafických kariet. Aplikácie momentálne používajú predvoľbu systému."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Niektoré grafické ovládače neumožňujú vybrať samostatnú kartu."
+
+msgid "Application preferences"
+msgstr "Predvoľby aplikácií"
+
+msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
+msgstr "Aplikáciu úplne ukončite a znova ju otvorte, aby použila uprednostňovanú GPU. Niektoré aplikácie si grafickú kartu vyberajú samy."
+
+msgid "Customized"
+msgstr "Vlastné"
+
+msgid "Search applications"
+msgstr "Hľadať aplikácie"
+
+msgid "No matching applications"
+msgstr "Žiadne zodpovedajúce aplikácie"
+
+msgid "Reset to Automatic"
+msgstr "Vrátiť na Automaticky"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (používateľ)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (systém)"
+
+msgid "Native"
+msgstr "Natívny"
+
+msgid "System default"
+msgstr "Systémová predvoľba"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU nie je k dispozícii · používa sa Automaticky"
+
+msgid "Specific GPU"
+msgstr "Konkrétna GPU"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Vstup perom ovláda kompozitor."
+
+msgid "UFLinux test page"
+msgstr "Testovacia stránka UFLinux"
+
+msgid "Teal"
+msgstr "Tyrkysová"
+
+msgid "Green"
+msgstr "Zelená"
+
+msgid "Yellow"
+msgstr "Žltá"
+
+msgid "Orange"
+msgstr "Oranžová"
+
+msgid "Pink"
+msgstr "Ružová"
+
+msgid "Slate"
+msgstr "Bridlicová"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "Motív bol použitý. Znovu otvorte aplikácie a prehliadač, aby sa farby obnovili."
+
+msgid "Accent color"
+msgstr "Akcentová farba"
+
+msgid "Themes"
+msgstr "Motívy"
+
+msgid "Custom themes"
+msgstr "Vlastné motívy"
+
+msgid "Duplicate"
+msgstr "Duplikovať"
+
+msgid "Edit"
+msgstr "Upraviť"
+
+msgid "Import…"
+msgstr "Importovať…"
+
+msgid "Export…"
+msgstr "Exportovať…"
+
+msgid "Delete"
+msgstr "Odstrániť"
+
+msgid "Create theme"
+msgstr "Vytvoriť motív"
+
+msgid "Copy"
+msgstr "Kopírovať"
+
+msgid "Blur and transparency"
+msgstr "Rozostrenie a priehľadnosť"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Vysoký kontrast dočasne vypne vlastné farby a rozostrenie."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Zjemní pozadie za panelmi a podporovanými prvkami."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Pokiaľ nie je k dispozícii hardvérové rozostrenie, používajú sa jednolité pozadia."
+
+msgid "Flatpak themes"
+msgstr "Motívy Flatpak"
+
+msgid "Restore default theme"
+msgstr "Obnoviť predvolený motív"
+
+msgid "Delete this theme?"
+msgstr "Odstrániť tento motív?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Pracovná plocha sa vráti k predvolenej palete."
+
+msgid "UFlinux themes"
+msgstr "Motívy UFlinux"
+
+msgid "Choose a local file."
+msgstr "Vyberte lokálny súbor."
+
+msgid "Invalid theme file"
+msgstr "Neplatný súbor motívu"
+
+msgid "Custom theme"
+msgstr "Vlastný motív"
+
+msgid "Dark"
+msgstr "Tmavý"
+
+msgid "View"
+msgstr "Pohľad"
+
+msgid "Sidebar"
+msgstr "Bočný panel"
+
+msgid "Header bar"
+msgstr "Hlavička"
+
+msgid "Card"
+msgstr "Karta"
+
+msgid "Save and apply"
+msgstr "Uložiť a použiť"
+
+msgid "That theme name is already in use."
+msgstr "Tento názov motívu sa už používa."
+
+msgid "The theme library is full."
+msgstr "Knižnica motívov je plná."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Použiť motívy pre aplikácie Flatpak"
+
+msgid "No Flatpak apps installed."
+msgstr "Nie sú nainštalované žiadne aplikácie Flatpak."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "Pre úplný štýl GTK 3 nainštalujte oba motívy Flatpak adw-gtk3."
+
+msgid "Could not list Flatpak apps."
+msgstr "Nepodarilo sa vypísať aplikácie Flatpak."
+
+msgid "Sign-in theme"
+msgstr "Motív pri prihlásení"
+
+msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
+msgstr "Platí pre všetkých pri lokálnom prihlásení aj pri prihlásení cez Moonlight. Vlastné farby sa skopírujú do tohto zariadenia."
+
+msgid "Theme"
+msgstr "Motív"
+
+msgid "Sign-in theme saved"
+msgstr "Motív pri prihlásení uložený"
+
+msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
+msgstr "Potiahnite okno na stred horného okraja a pustite ho nad dlaždicou. Potiahnutím na inú časť horného okraja okno maximalizujete."
+
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Medzera okolo prichytených okien, v logických pixeloch"
+
+msgid "Resume recording"
+msgstr "Pokračovať v nahrávaní"
+
+msgid "Software encoding"
+msgstr "Softvérové kódovanie"
+
+msgid "High dynamic range (HDR)"
+msgstr "Vysoký dynamický rozsah (HDR)"
+
+msgid "6-bit color (SDR only)"
+msgstr "6-bitová farba (len SDR)"
+
+msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
+msgstr "Znižuje presnosť farieb, aby niektoré displeje umožnili vyššie rozlíšenia alebo obnovovacie frekvencie."
+
+msgid "Plugged in"
+msgstr "Na sieti"
+
+msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
+msgstr "gpu aplikácie grafická karta úspora energie vysoký výkon integrovaná samostatná grafika prime offload"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptika vibrácie senzory gamepad server Lovense"
+
+msgid "colors presets custom palette import export"
+msgstr "farby prednastavenia vlastná paleta import export"
+
+msgid "highlight swatches"
+msgstr "zvýraznenie vzorky"
+
+msgid "effects translucent glass"
+msgstr "efekty polopriehľadné sklo"
+
+msgid "application colors"
+msgstr "farby aplikácií"
+
+msgid "login greeter colors"
+msgstr "prihlásenie uvítanie farby"
+
+msgid "This display supports SDR output only"
+msgstr "Tento displej podporuje iba výstup SDR"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Táto skratka sa už používa alebo nie je dostupná."
+
+msgid "Could not start the haptics service"
+msgstr "Nepodarilo sa spustiť službu haptiky"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Otvorte Nastavenia v odomknutej lokálnej relácii"
+
+msgid "No haptic device connected"
+msgstr "Nie je pripojené žiadne haptické zariadenie"
+
+msgid "Haptics service busy"
+msgstr "Služba haptiky je zaneprázdnená"
+
+msgid "Invalid window rule"
+msgstr "Neplatné pravidlo okna"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Neplatná alebo duplicitná klávesová skratka"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Použite farbu vo formáte #RRGGBB."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Text potrebuje na každom povrchu kontrast aspoň 4.5:1."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Zvoľte jedinečný názov motívu a paletu verzie 1."
+
+msgid "Unknown theme or accent"
+msgstr "Neznámy motív alebo akcent"
+
+msgid "Invalid application selection"
+msgstr "Neplatný výber aplikácie"
+
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Pred povolením HDR vypnite 6-bitovú farbu"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Požadovaný farebný režim nie je na tomto displeji dostupný"
+
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Očakával sa pripojený haptický soket vlastnený volajúcim"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Aktuálne jadro neposkytuje haptiku UFlinux"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Nekompatibilné jadrové rozhranie haptiky UFlinux"
+
+msgid "Invalid controller connection"
+msgstr "Neplatné pripojenie ovládača"
+
+msgid "Too many active haptics endpoints"
+msgstr "Príliš veľa aktívnych haptických koncových bodov"
+
+msgid "Cannot start the haptics worker"
+msgstr "Nie je možné spustiť proces haptiky"
+
+msgid "Change the sign-in theme"
+msgstr "Zmeniť motív pri prihlásení"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Na zmenu motívu pri prihlásení je potrebný súhlas správcu"
+
+msgid "Use a virtual haptic controller"
+msgstr "Použiť virtuálny haptický ovládač"
+
+msgid "Authorization is required to create a virtual haptic controller"
+msgstr "Na vytvorenie virtuálneho haptického ovládača je potrebné overenie"
+
+msgid "UFlinux Settings"
+msgstr "Nastavenia UFlinux"
+
+msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
+msgstr "Jedno okno pre celý počítač: siete a VPN, displeje a ich obnovovacie frekvencie, zvukové zariadenia a hardvér Bluetooth, profily napájania a zavádzacie položky, tlač, vzdialená plocha a samotná pracovná plocha."
+
+msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
+msgstr "Každú zmenu ihneď aplikuje služba nastavení UFlinux, takže obrazovka zobrazuje to, čo počítač robí teraz, a nie to, čo bude robiť po reštarte. To isté okno beží aj počas inštalácie, kde sa pýta len otázky, ktoré nainštalovaný počítač nepotrebuje."
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "First release shipped with UFlinux."
+msgstr "Prvé vydanie, ktoré vyšlo spolu s UFlinux."

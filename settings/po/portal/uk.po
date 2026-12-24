@@ -10,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Deny Access"
 msgstr "Заборонити доступ"
@@ -81,8 +82,11 @@ msgstr "Дозволити"
 msgid "%{app_id} wants to access the following USB devices"
 msgstr "%{app_id} потрібен доступу до таких пристроїв USB"
 
-#~ msgid "Open files read-only"
-#~ msgstr "Відкрити файли лише для читання"
+msgid "The app will receive an image of your primary display, including any visible windows."
+msgstr "Програма отримає зображення основного дисплея, включно з усіма видимими вікнами."
 
-#~ msgid "Save"
-#~ msgstr "_Зберегти"
+msgid "Pick a Color"
+msgstr "Виберіть колір"
+
+msgid "Select a pixel to share its color."
+msgstr "Виберіть піксель, щоб передати його колір."

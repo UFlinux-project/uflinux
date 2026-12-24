@@ -10,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Deny Access"
 msgstr "Odmów dostępu"
@@ -81,8 +82,11 @@ msgstr "Zezwól"
 msgid "%{app_id} wants to access the following USB devices"
 msgstr "Aplikacja %{app_id} chce dostępu do tych urządzeń USB"
 
-#~ msgid "Open files read-only"
-#~ msgstr "Otwarcie plików tylko do odczytu"
+msgid "The app will receive an image of your primary display, including any visible windows."
+msgstr "Aplikacja otrzyma obraz głównego ekranu, wraz ze wszystkimi widocznymi oknami."
 
-#~ msgid "Save"
-#~ msgstr "_Zapisz"
+msgid "Pick a Color"
+msgstr "Wybierz kolor"
+
+msgid "Select a pixel to share its color."
+msgstr "Zaznacz piksel, aby udostępnić jego kolor."

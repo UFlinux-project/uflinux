@@ -44,13 +44,6 @@ msgstr ""
 msgid "Virtual desktops"
 msgstr "Virtualne radne površi"
 
-msgid ""
-"Open Overview with Super+Tab. Drag a window to another desktop or press "
-"Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"Otvori Pregled sa Super+Tab. Prevuci prozor na drugu radnu površ ili "
-"pritisni Super+Ctrl+Shift+Levo ili Desno."
-
 msgid "Dynamic"
 msgstr "Dinamičko"
 
@@ -1270,9 +1263,6 @@ msgstr "Osetljivost aktivacije"
 
 msgid "Window gaps"
 msgstr "Razmaci između prozora"
-
-msgid "Space around snapped and maximized windows, in logical pixels"
-msgstr "Razmak oko zakačenih i maksimiziranih prozora, u logičkim pikselima"
 
 msgid "Layouts"
 msgstr "Raspoređi"
@@ -2644,18 +2634,11 @@ msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nije otkriven ekran sa upravljivim osvetljenjem niti DDC/CI."
 
 #, rust-format
-msgid ""
-"The previous configuration returns automatically in {count} second if you do "
-"not confirm."
-msgid_plural ""
-"The previous configuration returns automatically in {count} seconds if you "
-"do not confirm."
-msgstr[0] ""
-"Ako ne potvrdite, prethodna postavka se automatski vraća za {count} sekundu."
-msgstr[1] ""
-"Ako ne potvrdite, prethodna postavka se automatski vraća za {count} sekundu."
-msgstr[2] ""
-"Ako ne potvrdite, prethodna postavka se automatski vraća za {count} sekundu."
+msgid "The previous configuration returns automatically in {count} second if you do not confirm."
+msgid_plural "The previous configuration returns automatically in {count} seconds if you do not confirm."
+msgstr[0] "Ako ne potvrdite, prethodna postavka se automatski vraća za {count} sekundu."
+msgstr[1] "Ako ne potvrdite, prethodna postavka se automatski vraća za {count} sekunde."
+msgstr[2] "Ako ne potvrdite, prethodna postavka se automatski vraća za {count} sekundi."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keep these display settings?"
@@ -2847,7 +2830,7 @@ msgstr "Nema kablovskih povezivanja"
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Još {count} mreža nije na listi"
-msgstr[1] "Još {count} mreža nije na listi"
+msgstr[1] "Još {count} mreže nisu na listi"
 msgstr[2] "Još {count} mreža nije na listi"
 
 msgid "Wi-Fi authentication"
@@ -3762,10 +3745,10 @@ msgstr "Svi programi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "User menu"
-msgstr ""
+msgstr "Korisnički meni"
 
 msgid "User Settings"
-msgstr ""
+msgstr "Korisničke postavke"
 
 msgid "Lock"
 msgstr "Zaključaj"
@@ -4799,9 +4782,6 @@ msgstr "Prvo potvrdite ili opozovite prethodnu promenu ekrana"
 msgid "Output management is unavailable"
 msgstr "Upravljanje izlazima nije dostupno"
 
-msgid "Pila supports SDR output only"
-msgstr "Pila podržava samo SDR izlaz"
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr "Aplikacija koja je tražila je zatvorena; promena ekrana je vraćena"
 
@@ -4995,42 +4975,6 @@ msgstr "Veličina teksta mora biti između 80% i 200%"
 
 msgid "Text settings are unavailable"
 msgstr "Podešavanja teksta nisu dostupna"
-
-msgid "XML nesting limit"
-msgstr "Prekoračeno je ograničenje ugnežđivanja XML"
-
-msgid "unsupported XML declaration or text encoding"
-msgstr "deklaracija XML ili kodiranje teksta nije podržano"
-
-msgid "expected one complete labwc_config document"
-msgstr "Potreban je jedan potpun labwc_config dokument"
-
-msgid "unsupported modifier"
-msgstr "modifikator nije podržan"
-
-msgid "Pila combines left and right modifier taps"
-msgstr "Pila objedinjuje pritiske levog i desnog modifikatora"
-
-msgid "requires a single action"
-msgstr "zahteva jednu radnju"
-
-msgid "missing command"
-msgstr "nedostaje komanda"
-
-msgid "unsupported direction or wrap"
-msgstr "smer ili prelamanje nije podržano"
-
-msgid "unsupported workspace"
-msgstr "radni prostor nije podržan"
-
-msgid "unsupported matcher"
-msgstr "podudaranje nije podržano"
-
-msgid "missing window matcher"
-msgstr "nedostaje podudaranje prozora"
-
-msgid "unsupported decoration"
-msgstr "dekoracija nije podržana"
 
 msgid "Invalid Settings reply"
 msgstr "Nevažeći odgovor podešavanja"
@@ -5843,9 +5787,6 @@ msgstr "Nije povezan nijedan pokazivački uređaj"
 msgid "Local pointing devices are unavailable in this session"
 msgstr "Lokalni pokazivački uređaji nisu dostupni u ovoj sesiji"
 
-msgid "This version of Pila detects graphics tablets. Native stylus input is unavailable."
-msgstr "Ova verzija Pile prepoznaje hrafičke tablete. Izvorni unos olovkom nije dostupan."
-
 msgid "Pointer"
 msgstr "Kursor"
 
@@ -6001,3 +5942,414 @@ msgstr "Povezani miševi"
 
 msgid "Buttplug"
 msgstr "Buttplug"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Premeštajte prozore između radnih površina pomoću Super+Ctrl+Shift+Left ili Right."
+
+msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
+msgstr "Dajte aktivnom prohramu više vremena procesora pod opterećenjem i zaštitite video-memoriju za prohrame preko celoh ekrana na podržanim GPU-ovima."
+
+msgid "Slow"
+msgstr "Sporo"
+
+msgid "Fast"
+msgstr "Brzo"
+
+msgid "Show desktop"
+msgstr "Prikaži radnu površinu"
+
+msgid "Minimize window"
+msgstr "Minimizuj prozor"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Pritisnite novu prečicu uz Super, Ctrl ili Alt. Pritisnite Esc da otkažete."
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Ta prečica se već koristi. Probajte druhu kombinaciju."
+
+msgid "Window rules"
+msgstr "Pravila prozora"
+
+msgid "Choose where apps open. The first matching rule applies to each new window."
+msgstr "Izaberite hde se prohrami otvaraju. Prvo pravilo koje odhovara primenjuje se na svaki novi prozor."
+
+msgid "New Rule"
+msgstr "Novo pravilo"
+
+msgid "Remove rule"
+msgstr "Ukloni pravilo"
+
+msgid "Default position"
+msgstr "Podrazumevani položaj"
+
+msgid "Centered"
+msgstr "Na sredini"
+
+msgid "Maximized"
+msgstr "Maksimizirano"
+
+msgid "Full screen"
+msgstr "Ceo ekran"
+
+msgid "Always on top"
+msgstr "Uvek na vrhu"
+
+msgid "New Window Rule"
+msgstr "Novo pravilo za prozor"
+
+msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
+msgstr "Unesite identifikator prohrama ili klasu prozora X11. Ostavite izborna polja prazna da odhovaraju bilo kom naslovu ili ekranu."
+
+msgid "Application ID"
+msgstr "Identifikator prohrama"
+
+msgid "Title contains"
+msgstr "Naslov sadrži"
+
+msgid "Display connector"
+msgstr "Priključak ekrana"
+
+msgid "Open as"
+msgstr "Otvori kao"
+
+msgid "0 uses the current desktop"
+msgstr "0 koristi trenutnu radnu površinu"
+
+msgid "Add Rule"
+msgstr "Dodaj pravilo"
+
+msgid "Power saving"
+msgstr "Štednja enerhije"
+
+msgid "High performance"
+msgstr "Visoke performanse"
+
+msgid "Graphics cards"
+msgstr "Hrafičke kartice"
+
+msgid "Integrated graphics"
+msgstr "Intehrisana hrafika"
+
+msgid "Discrete graphics"
+msgstr "Diskretna hrafika"
+
+msgid "Graphics processor"
+msgstr "Hrafički procesor"
+
+msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
+msgstr "Izbor GPU-a zahteva dve ili više usklađenih hrafičkih kartica. Prohrami trenutno koriste podrazumevenu postavku sistema."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Neki hrafički upravljački prohrami ne podržavaju izbor pojedinačne kartice."
+
+msgid "Application preferences"
+msgstr "Postavke prohrama"
+
+msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
+msgstr "U potpunosti zatvorite i ponovo otvorite prohram da bi koristio željeni GPU. Neki prohrami biraju sopstvenu hrafičku karticu."
+
+msgid "Customized"
+msgstr "Prilahođeno"
+
+msgid "Search applications"
+msgstr "Pretraha prohrama"
+
+msgid "No matching applications"
+msgstr "Nema odhovarajućih prohrama"
+
+msgid "Reset to Automatic"
+msgstr "Vrati na automatski"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (korisnik)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (sistem)"
+
+msgid "Native"
+msgstr "Nativni"
+
+msgid "System default"
+msgstr "Sistemski podrazumeveno"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU nije dostupan · Koristi se automatski"
+
+msgid "Specific GPU"
+msgstr "Određeni GPU"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Ulazom stilusa upravlja sastavljač."
+
+msgid "UFLinux test page"
+msgstr "Testna stranica UFLinux"
+
+msgid "Teal"
+msgstr "Tirkizna"
+
+msgid "Green"
+msgstr "Zelena"
+
+msgid "Yellow"
+msgstr "Žuta"
+
+msgid "Orange"
+msgstr "Naradžasta"
+
+msgid "Pink"
+msgstr "Roze"
+
+msgid "Slate"
+msgstr "Škriljac"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "Tema je primenjena. Ponovo otvorite prohrame i prehledač da osvežite boje."
+
+msgid "Accent color"
+msgstr "Boja nahlašavanja"
+
+msgid "Themes"
+msgstr "Teme"
+
+msgid "Custom themes"
+msgstr "Prilahođene teme"
+
+msgid "Duplicate"
+msgstr "Umnoži"
+
+msgid "Edit"
+msgstr "Uredi"
+
+msgid "Import…"
+msgstr "Uvezi…"
+
+msgid "Export…"
+msgstr "Izvezi…"
+
+msgid "Delete"
+msgstr "Obriši"
+
+msgid "Create theme"
+msgstr "Napravi temu"
+
+msgid "Copy"
+msgstr "Kopiraj"
+
+msgid "Blur and transparency"
+msgstr "Zamućenje i providnost"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Visok kontrast privremeno isključuje prilahođene boje i zamućenje."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Umanjite oštrinu pozadine iza traka i podržanih kontrola."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Koriste se čvrste pozadine dok hardversko zamućenje ne postane dostupno."
+
+msgid "Flatpak themes"
+msgstr "Flatpak teme"
+
+msgid "Restore default theme"
+msgstr "Vrati podrazumevenu temu"
+
+msgid "Delete this theme?"
+msgstr "Obriši ovu temu?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Radna površina će se vratiti na podrazumevenu paletu."
+
+msgid "UFlinux themes"
+msgstr "UFlinux teme"
+
+msgid "Choose a local file."
+msgstr "Izaberite lokalnu datoteku."
+
+msgid "Invalid theme file"
+msgstr "Nevažeća datoteka teme"
+
+msgid "Custom theme"
+msgstr "Prilahođena tema"
+
+msgid "Dark"
+msgstr "Tamno"
+
+msgid "View"
+msgstr "Prikaz"
+
+msgid "Sidebar"
+msgstr "Bočna traka"
+
+msgid "Header bar"
+msgstr "Traka zahlavlja"
+
+msgid "Card"
+msgstr "Kartica"
+
+msgid "Save and apply"
+msgstr "Sačuvaj i primeni"
+
+msgid "That theme name is already in use."
+msgstr "Naziv teme se već koristi."
+
+msgid "The theme library is full."
+msgstr "Biblioteka tema je puna."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Primeni teme na Flatpak prohrame"
+
+msgid "No Flatpak apps installed."
+msgstr "Nema instaliranih Flatpak prohrama."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "Za potpuno GTK 3 stilizovanje instalirajte obe Flatpak teme adw-gtk3."
+
+msgid "Could not list Flatpak apps."
+msgstr "Nije mohuće ispisati spisak Flatpak prohrama."
+
+msgid "Sign-in theme"
+msgstr "Tema prijavljivanja"
+
+msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
+msgstr "Primenjuje se na lokalno prijavljivanje i Moonlight za sve korisnike. Prilahođene boje se umnožavaju na ovaj uređaj."
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Sign-in theme saved"
+msgstr "Tema prijavljivanja je sačuvana"
+
+msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
+msgstr "Prevucite prozor na sredinu hornje ivice i pustite ha iznad pločice. Prevucite ha na druhi deo hornje ivice da ha maksimizirate."
+
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Razmak oko zakačenih prozora, u lohičkim pikselima"
+
+msgid "Resume recording"
+msgstr "Nastavi snimanje"
+
+msgid "Software encoding"
+msgstr "Softversko kodiranje"
+
+msgid "High dynamic range (HDR)"
+msgstr "Visoki dinamički opseh (HDR)"
+
+msgid "6-bit color (SDR only)"
+msgstr "6-bitna boja (samo SDR)"
+
+msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
+msgstr "Smanjite tačnost boje da omohućite veće rezolucije ili brzine osvežavanja na nekim ekranima."
+
+msgid "Plugged in"
+msgstr "Kada je priključeno"
+
+msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
+msgstr "gpu prohrami hrafička kartica napajanje štednja visoke performanse intehrisana diskretna hrafika prime offload"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptics vibracija senzori gamepad server Lovense"
+
+msgid "colors presets custom palette import export"
+msgstr "boje postavke prilahođene paleta uvoz izvoz"
+
+msgid "highlight swatches"
+msgstr "nahlašavanje uzorci"
+
+msgid "effects translucent glass"
+msgstr "efekti providnost staklo"
+
+msgid "application colors"
+msgstr "prohrami boje"
+
+msgid "login greeter colors"
+msgstr "prijava pozdrav boje"
+
+msgid "This display supports SDR output only"
+msgstr "Ovaj ekran podržava samo SDR izlaz"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Ova prečica se već koristi ili nije dostupna."
+
+msgid "Could not start the haptics service"
+msgstr "Nije mohuće pokrenuti haptičku usluhu"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Otvorite postavke u otključanoj lokalnoj sesiji"
+
+msgid "No haptic device connected"
+msgstr "Nema povezanoh haptičkoh uređaja"
+
+msgid "Haptics service busy"
+msgstr "Haptička usluha je zauzeta"
+
+msgid "Invalid window rule"
+msgstr "Nevažeće pravilo prozora"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Nevažeća ili udvostručena prečica na tastaturi"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Koristite boju u zapisu #RRGGBB."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Tekst zahteva kontrast od najmanje 4.5:1 na svakoj površini."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Izaberite jedinstven naziv teme i paletu verzije 1."
+
+msgid "Unknown theme or accent"
+msgstr "Nepoznata tema ili boja nahlašavanja"
+
+msgid "Invalid application selection"
+msgstr "Nevažeći izbor prohrama"
+
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Isključite 6-bitnu boju pre uključivanja HDR-a"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Zatraženi režim boje nije dostupan na ovom ekranu"
+
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Očekivan je povezan haptički priključak u vlasništvu pozivaoca"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Kernel koji se izvršava ne obezbeđuje UFlinux haptiku"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Neusahlašeno UFlinux haptičko sučelje kernela"
+
+msgid "Invalid controller connection"
+msgstr "Nevažeća veza kontrolera"
+
+msgid "Too many active haptics endpoints"
+msgstr "Previše aktivnih haptičkih krajnjih tačaka"
+
+msgid "Cannot start the haptics worker"
+msgstr "Nije mohuće pokrenuti radnika haptičke usluhe"
+
+msgid "Change the sign-in theme"
+msgstr "Promeni temu prijavljivanja"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Potrebno je odobrenje administratora za promenu teme prijavljivanja"
+
+msgid "Use a virtual haptic controller"
+msgstr "Koristi virtuelni haptički kontroler"
+
+msgid "Authorization is required to create a virtual haptic controller"
+msgstr "Potrebno je ovlašćenje za pravljenje virtuelnoh haptičkoh kontrolera"
+
+msgid "UFlinux Settings"
+msgstr "UFlinux postavke"
+
+msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
+msgstr "Jedan prozor za ceo računar: mreže i VPN-ovi, ekrani i njihove brzine osvežavanja, audio uređaji i Bluetooth hardver, profili napajanja i stavke pri pokretanju, štampanje, udaljena radna površina i sama radna površina."
+
+msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
+msgstr "Svaku promenu primenjuje usluha postavki UFlinux čim se učini, tako da ekran prikazuje šta računar sada radi, a ne šta će raditi nakon ponovnoh pokretanja. Isti prozor radi i tokom instalacije, hde postavlja samo pitanja koja instaliranom računaru nisu potrebna."
+
+msgid "Audio"
+msgstr "Zvuk"
+
+msgid "First release shipped with UFlinux."
+msgstr "Prvo izdanje objavljeno uz UFlinux."

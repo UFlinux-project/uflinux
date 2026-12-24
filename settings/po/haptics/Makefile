@@ -11,7 +11,7 @@ update: pot
 check:
 	@set -e; while read -r locale; do \
 	  case "$$locale" in \#*|"") continue;; esac; test -f "$$locale.po"; \
-	done < ../settings/GNOME-LINGUAS
+	done < GNOME-LINGUAS
 	@set -e; for po in $(POS); do \
 	  msgfmt --check -o /dev/null "$$po"; msgcmp "$$po" $(DOMAIN).pot; \
 	done

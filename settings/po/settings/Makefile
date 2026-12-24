@@ -11,6 +11,7 @@ $(DOMAIN).pot:
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Rust -kmark -o $@ $$(find ../../core/src ../../system/src -name "*.rs" | LC_ALL=C sort)
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Desktop -o $@ ../../data/org.uflinux.Settings.desktop
 	xgettext --its=its/metadata.its --from-code=UTF-8 --no-location -j -o $@ ../../data/org.uflinux.settings.policy
+	xgettext --its=its/metadata.its --from-code=UTF-8 --no-location -j -o $@ ../../data/metainfo/org.uflinux.Settings.metainfo.xml
 	sed -i '/^"POT-Creation-Date:/d' $@
 update: pot
 	@set -e; for po in $(POS); do msgmerge -U --backup=none "$$po" $(DOMAIN).pot; done
@@ -37,3 +38,9 @@ install: check
 	sed '/^[[:space:]]*<[^>]* xml:lang=/d' ../../data/org.uflinux.settings.policy > "$$temp/org.uflinux.settings.policy"; \
 	mkdir -p "$(DESTDIR)/usr/share/polkit-1/actions"; \
 	GETTEXTDATADIRS="$(CURDIR)" msgfmt --xml -d "$$temp" --template="$$temp/org.uflinux.settings.policy" -o "$(DESTDIR)/usr/share/polkit-1/actions/org.uflinux.settings.policy"
+
+	@set -e; temp=$$(mktemp -d); trap 'rm -rf "$$temp"' EXIT; \
+	for po in $(POS); do cp "$$po" "$$temp"; echo "$${po%.po}" >> "$$temp/LINGUAS"; done; \
+	sed '/^[[:space:]]*<[^>]* xml:lang=/d' ../../data/metainfo/org.uflinux.Settings.metainfo.xml > "$$temp/org.uflinux.Settings.metainfo.xml"; \
+	mkdir -p "$(DESTDIR)/usr/share/metainfo"; \
+	GETTEXTDATADIRS="$(CURDIR)" msgfmt --xml -d "$$temp" --template="$$temp/org.uflinux.Settings.metainfo.xml" -o "$(DESTDIR)/usr/share/metainfo/org.uflinux.Settings.metainfo.xml"

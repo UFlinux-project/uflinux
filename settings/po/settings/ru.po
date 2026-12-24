@@ -44,13 +44,6 @@ msgstr ""
 msgid "Virtual desktops"
 msgstr "Виртуальные рабочие столы"
 
-msgid ""
-"Open Overview with Super+Tab. Drag a window to another desktop or press "
-"Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"Откройте обзор сочетанием Super+Tab. Перетащите окно на другой рабочий стол "
-"или нажмите Super+Ctrl+Shift+стрелка влево либо вправо."
-
 msgid "Dynamic"
 msgstr "Динамичный"
 
@@ -1268,9 +1261,6 @@ msgstr "Чувствительность активации"
 
 msgid "Window gaps"
 msgstr "Зазоры между окнами"
-
-msgid "Space around snapped and maximized windows, in logical pixels"
-msgstr "Зазор вокруг прикреплённых и развёрнутых окон, в логических пикселях"
 
 msgid "Layouts"
 msgstr "Раскладки"
@@ -3766,10 +3756,10 @@ msgstr "Все приложения"
 
 # Matched against installed GNOME translation catalogs.
 msgid "User menu"
-msgstr ""
+msgstr "Меню пользователя"
 
 msgid "User Settings"
-msgstr ""
+msgstr "Настройки пользователя"
 
 msgid "Lock"
 msgstr "Заблокировать"
@@ -4800,9 +4790,6 @@ msgstr "Сначала подтвердите или отмените преды
 msgid "Output management is unavailable"
 msgstr "Управление выводами недоступно"
 
-msgid "Pila supports SDR output only"
-msgstr "Pila поддерживает только вывод SDR"
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr "Запросившее приложение закрылось; изменение дисплея отменено"
 
@@ -4995,42 +4982,6 @@ msgstr "Размер текста должен быть от 80% до 200%"
 
 msgid "Text settings are unavailable"
 msgstr "Настройки текста недоступны"
-
-msgid "XML nesting limit"
-msgstr "Превышен предел вложенности XML"
-
-msgid "unsupported XML declaration or text encoding"
-msgstr "декларация XML или кодировка текста не поддерживается"
-
-msgid "expected one complete labwc_config document"
-msgstr "Требуется один полный документ labwc_config"
-
-msgid "unsupported modifier"
-msgstr "модификатор не поддерживается"
-
-msgid "Pila combines left and right modifier taps"
-msgstr "Pila объединяет нажатия левого и правого модификаторов"
-
-msgid "requires a single action"
-msgstr "требуется одно действие"
-
-msgid "missing command"
-msgstr "отсутствует команда"
-
-msgid "unsupported direction or wrap"
-msgstr "направление или перенос не поддерживается"
-
-msgid "unsupported workspace"
-msgstr "рабочая область не поддерживается"
-
-msgid "unsupported matcher"
-msgstr "фильтр не поддерживается"
-
-msgid "missing window matcher"
-msgstr "отсутствует фильтр окна"
-
-msgid "unsupported decoration"
-msgstr "оформление не поддерживается"
 
 msgid "Invalid Settings reply"
 msgstr "Недопустимый ответ настроек"
@@ -5840,9 +5791,6 @@ msgstr "Указывающие устройства не подключены"
 msgid "Local pointing devices are unavailable in this session"
 msgstr "Локальные указывающие устройства недоступны в этом сеансе"
 
-msgid "This version of Pila detects graphics tablets. Native stylus input is unavailable."
-msgstr "Эта версия Pila обнаруживает графические планшеты. Собственный ввод пером недоступен."
-
 msgid "Pointer"
 msgstr "Указатель"
 
@@ -5998,3 +5946,414 @@ msgstr "Подключённые мыши"
 
 msgid "Buttplug"
 msgstr "Buttplug"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Перемещайте окна между рабочими столами сочетанием Super+Ctrl+Shift+стрелка влево либо вправо."
+
+msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
+msgstr "Даёт активному приложению больше времени процессора при нагрузке и защищает видеопамять для полноэкранных приложений на поддерживаемых GPU."
+
+msgid "Slow"
+msgstr "Медленно"
+
+msgid "Fast"
+msgstr "Быстро"
+
+msgid "Show desktop"
+msgstr "Показать рабочий стол"
+
+msgid "Minimize window"
+msgstr "Свернуть окно"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Нажмите новое сочетание с Super, Ctrl или Alt. Нажмите Esc для отмены."
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Это сочетание уже используется. Попробуйте другую комбинацию."
+
+msgid "Window rules"
+msgstr "Правила окон"
+
+msgid "Choose where apps open. The first matching rule applies to each new window."
+msgstr "Выберите, где открываются приложения. К каждому новому окну применяется первое подходящее правило."
+
+msgid "New Rule"
+msgstr "Новое правило"
+
+msgid "Remove rule"
+msgstr "Удалить правило"
+
+msgid "Default position"
+msgstr "Положение по умолчанию"
+
+msgid "Centered"
+msgstr "По центру"
+
+msgid "Maximized"
+msgstr "Развёрнуто"
+
+msgid "Full screen"
+msgstr "Во весь экран"
+
+msgid "Always on top"
+msgstr "Поверх всех окон"
+
+msgid "New Window Rule"
+msgstr "Новое правило для окна"
+
+msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
+msgstr "Введите идентификатор приложения или класс окна X11. Оставьте необязательные поля пустыми, чтобы подходило любое название или дисплей."
+
+msgid "Application ID"
+msgstr "Идентификатор приложения"
+
+msgid "Title contains"
+msgstr "Заголовок содержит"
+
+msgid "Display connector"
+msgstr "Разъём дисплея"
+
+msgid "Open as"
+msgstr "Открывать как"
+
+msgid "0 uses the current desktop"
+msgstr "0 — это текущий рабочий стол"
+
+msgid "Add Rule"
+msgstr "Добавить правило"
+
+msgid "Power saving"
+msgstr "Экономия энергии"
+
+msgid "High performance"
+msgstr "Высокая производительность"
+
+msgid "Graphics cards"
+msgstr "Видеокарты"
+
+msgid "Integrated graphics"
+msgstr "Встроенная графика"
+
+msgid "Discrete graphics"
+msgstr "Дискретная графика"
+
+msgid "Graphics processor"
+msgstr "Графический процессор"
+
+msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
+msgstr "Выбор GPU требует двух или более совместимых видеокарт. Сейчас приложения используют параметры, принятые в системе."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Некоторые драйверы графики не позволяют выбирать отдельную видеокарту."
+
+msgid "Application preferences"
+msgstr "Параметры приложений"
+
+msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
+msgstr "Полностью закройте приложение и откройте его снова, чтобы оно использовало выбранный GPU. Некоторые приложения выбирают видеокарту сами."
+
+msgid "Customized"
+msgstr "Настроено"
+
+msgid "Search applications"
+msgstr "Поиск приложений"
+
+msgid "No matching applications"
+msgstr "Нет подходящих приложений"
+
+msgid "Reset to Automatic"
+msgstr "Сбросить на «Автоматически»"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (для пользователя)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (для системы)"
+
+msgid "Native"
+msgstr "Нативный"
+
+msgid "System default"
+msgstr "Системные параметры по умолчанию"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU недоступен · используется «Автоматически»"
+
+msgid "Specific GPU"
+msgstr "Определённый GPU"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Вводом пера управляет композитор."
+
+msgid "UFLinux test page"
+msgstr "Тестовая страница UFLinux"
+
+msgid "Teal"
+msgstr "Бирюзовый"
+
+msgid "Green"
+msgstr "Зелёный"
+
+msgid "Yellow"
+msgstr "Жёлтый"
+
+msgid "Orange"
+msgstr "Оранжевый"
+
+msgid "Pink"
+msgstr "Розовый"
+
+msgid "Slate"
+msgstr "Серо-синий"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "Тема применена. Чтобы обновить цвета, перезапустите приложения и браузер."
+
+msgid "Accent color"
+msgstr "Акцентный цвет"
+
+msgid "Themes"
+msgstr "Темы"
+
+msgid "Custom themes"
+msgstr "Пользовательские темы"
+
+msgid "Duplicate"
+msgstr "Создать копию"
+
+msgid "Edit"
+msgstr "Изменить"
+
+msgid "Import…"
+msgstr "Импорт…"
+
+msgid "Export…"
+msgstr "Экспорт…"
+
+msgid "Delete"
+msgstr "Удалить"
+
+msgid "Create theme"
+msgstr "Создать тему"
+
+msgid "Copy"
+msgstr "Копировать"
+
+msgid "Blur and transparency"
+msgstr "Размытие и прозрачность"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Режим высокого контраста временно отключает настраиваемые цвета и размытие."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Смягчает фон за панелями и поддерживаемыми элементами."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Пока недоступно аппаратное размытие, используются однотонные фоны."
+
+msgid "Flatpak themes"
+msgstr "Темы Flatpak"
+
+msgid "Restore default theme"
+msgstr "Восстановить тему по умолчанию"
+
+msgid "Delete this theme?"
+msgstr "Удалить эту тему?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Рабочий стол вернётся к палитре по умолчанию."
+
+msgid "UFlinux themes"
+msgstr "Темы UFlinux"
+
+msgid "Choose a local file."
+msgstr "Выберите локальный файл."
+
+msgid "Invalid theme file"
+msgstr "Недопустимый файл темы"
+
+msgid "Custom theme"
+msgstr "Пользовательская тема"
+
+msgid "Dark"
+msgstr "Тёмная"
+
+msgid "View"
+msgstr "Вид"
+
+msgid "Sidebar"
+msgstr "Боковая панель"
+
+msgid "Header bar"
+msgstr "Панель заголовка"
+
+msgid "Card"
+msgstr "Карточка"
+
+msgid "Save and apply"
+msgstr "Сохранить и применить"
+
+msgid "That theme name is already in use."
+msgstr "Это название темы уже используется."
+
+msgid "The theme library is full."
+msgstr "Библиотека тем заполнена."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Применять темы к приложениям Flatpak"
+
+msgid "No Flatpak apps installed."
+msgstr "Приложения Flatpak не установлены."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "Для полноценного оформления GTK 3 установите обе темы Flatpak adw-gtk3."
+
+msgid "Could not list Flatpak apps."
+msgstr "Не удалось получить список приложений Flatpak."
+
+msgid "Sign-in theme"
+msgstr "Тема экрана входа"
+
+msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
+msgstr "Применяется для всех при локальном входе и входе через Moonlight. Настраиваемые цвета копируются на это устройство."
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Sign-in theme saved"
+msgstr "Тема экрана входа сохранена"
+
+msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
+msgstr "Перетащите окно к верхней границе по центру и отпустите над плиткой. Чтобы развернуть окно, перетащите его к другому участку верхней границы."
+
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Зазор вокруг прикреплённых окон, в логических пикселях"
+
+msgid "Resume recording"
+msgstr "Возобновить запись"
+
+msgid "Software encoding"
+msgstr "Программное кодирование"
+
+msgid "High dynamic range (HDR)"
+msgstr "Высокий динамический диапазон (HDR)"
+
+msgid "6-bit color (SDR only)"
+msgstr "6-битный цвет (только SDR)"
+
+msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
+msgstr "Снижает точность цветопередачи, чтобы на некоторых дисплеях были доступны более высокие разрешения или частоты обновления."
+
+msgid "Plugged in"
+msgstr "От сети"
+
+msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
+msgstr "gpu приложения графическая карта экономия энергии высокая производительность встроенная дискретная графика prime offload"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "хаптика вибрация датчики геймпад сервер Lovense"
+
+msgid "colors presets custom palette import export"
+msgstr "цвета пресеты настраиваемая палитра импорт экспорт"
+
+msgid "highlight swatches"
+msgstr "акцентные образцы"
+
+msgid "effects translucent glass"
+msgstr "эффекты полупрозрачность стекло"
+
+msgid "application colors"
+msgstr "цвета приложений"
+
+msgid "login greeter colors"
+msgstr "вход приветствие цвета"
+
+msgid "This display supports SDR output only"
+msgstr "Этот дисплей поддерживает только вывод SDR"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Это сочетание уже используется или недоступно."
+
+msgid "Could not start the haptics service"
+msgstr "Не удалось запустить службу хаптики"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Откройте «Настройки» в разблокированном локальном сеансе"
+
+msgid "No haptic device connected"
+msgstr "Хаптическое устройство не подключено"
+
+msgid "Haptics service busy"
+msgstr "Служба хаптики занята"
+
+msgid "Invalid window rule"
+msgstr "Недопустимое правило окон"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Недопустимая или повторяющаяся горячая клавиша"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Используйте цвет в формате #RRGGBB."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Контрастность текста должна быть не менее 4.5:1 на каждой поверхности."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Укажите уникальное название темы и палитру версии 1."
+
+msgid "Unknown theme or accent"
+msgstr "Неизвестная тема или акцент"
+
+msgid "Invalid application selection"
+msgstr "Недопустимый выбор приложения"
+
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Отключите 6-битный цвет перед включением HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Запрошенный цветовой режим недоступен на этом дисплее"
+
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Ожидался подключённый сокет хаптики, принадлежащий вызывающей стороне"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Загруженное ядро не поддерживает хаптику UFlinux"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Несовместимый интерфейс хаптики UFlinux в ядре"
+
+msgid "Invalid controller connection"
+msgstr "Недопустимое подключение контроллера"
+
+msgid "Too many active haptics endpoints"
+msgstr "Слишком много активных конечных точек хаптики"
+
+msgid "Cannot start the haptics worker"
+msgstr "Не удалось запустить процесс хаптики"
+
+msgid "Change the sign-in theme"
+msgstr "Изменить тему экрана входа"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Для изменения темы экрана входа требуется подтверждение администратора"
+
+msgid "Use a virtual haptic controller"
+msgstr "Использовать виртуальный хаптический контроллер"
+
+msgid "Authorization is required to create a virtual haptic controller"
+msgstr "Для создания виртуального хаптического контроллера требуется авторизация"
+
+msgid "UFlinux Settings"
+msgstr "Настройки UFlinux"
+
+msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
+msgstr "Одно окно для всего компьютера: сети и VPN, дисплеи и их частоты обновления, аудиоустройства и адаптеры Bluetooth, профили питания и варианты загрузки, печать, удалённый рабочий стол и сам рабочий стол."
+
+msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
+msgstr "Каждое изменение сразу применяет служба параметров UFlinux, поэтому на экране видно то, что машина делает сейчас, а не то, что она сделает после перезапуска. Это же окно работает и во время установки: там оно задаёт только те вопросы, которые установленной системе задавать не нужно."
+
+msgid "Audio"
+msgstr "Звук"
+
+msgid "First release shipped with UFlinux."
+msgstr "Первый выпуск, вышедший вместе с UFlinux."

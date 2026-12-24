@@ -41,13 +41,6 @@ msgstr "搜尋需要 UFlinux 檔案。內容比對僅限於已啟用內容索引
 msgid "Virtual desktops"
 msgstr "虛擬桌面"
 
-msgid ""
-"Open Overview with Super+Tab. Drag a window to another desktop or press "
-"Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"按 Super+Tab 開啟總覽。將視窗拖曳到另一個桌面，或按 Super+Ctrl+Shift+←，也可"
-"以用相同的輔助鍵搭配向右鍵。"
-
 msgid "Dynamic"
 msgstr "動態"
 
@@ -1194,9 +1187,6 @@ msgstr "啟用靈敏度"
 
 msgid "Window gaps"
 msgstr "視窗間隙"
-
-msgid "Space around snapped and maximized windows, in logical pixels"
-msgstr "貼齊和最大化視窗周圍的間距，以邏輯像素為單位"
 
 msgid "Layouts"
 msgstr "佈局"
@@ -3566,10 +3556,10 @@ msgid "All Applications"
 msgstr "所有應用程式"
 
 msgid "User menu"
-msgstr ""
+msgstr "使用者選單"
 
 msgid "User Settings"
-msgstr ""
+msgstr "使用者設定"
 
 msgid "Lock"
 msgstr "鎖定"
@@ -4584,9 +4574,6 @@ msgstr "請先確認或回復上一筆顯示器變更"
 msgid "Output management is unavailable"
 msgstr "輸出管理無法使用"
 
-msgid "Pila supports SDR output only"
-msgstr "Pila 僅支援 SDR 輸出"
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr "提出要求之應用程式已結束；顯示變更已復原"
 
@@ -4778,42 +4765,6 @@ msgstr "文字大小必須介於 80% 到 200% 之間"
 
 msgid "Text settings are unavailable"
 msgstr "文字設定無法使用"
-
-msgid "XML nesting limit"
-msgstr "XML 巢狀層級達上限"
-
-msgid "unsupported XML declaration or text encoding"
-msgstr "不支援的 XML 宣告或文字編碼"
-
-msgid "expected one complete labwc_config document"
-msgstr "需要一份完整的 labwc_config 文件"
-
-msgid "unsupported modifier"
-msgstr "不支援的修改鍵"
-
-msgid "Pila combines left and right modifier taps"
-msgstr "Pila 會合併左右修改鍵的單擊"
-
-msgid "requires a single action"
-msgstr "需要單一動作"
-
-msgid "missing command"
-msgstr "缺少命令"
-
-msgid "unsupported direction or wrap"
-msgstr "不支援的方向或繞排"
-
-msgid "unsupported workspace"
-msgstr "不支援的工作區"
-
-msgid "unsupported matcher"
-msgstr "不支援的比對條件"
-
-msgid "missing window matcher"
-msgstr "缺少視窗比對條件"
-
-msgid "unsupported decoration"
-msgstr "不支援的裝飾"
 
 msgid "Invalid Settings reply"
 msgstr "設定回覆無效"
@@ -5596,9 +5547,6 @@ msgstr "未連線指標裝置"
 msgid "Local pointing devices are unavailable in this session"
 msgstr "此工作階段中無法使用本機指標裝置"
 
-msgid "This version of Pila detects graphics tablets. Native stylus input is unavailable."
-msgstr "此版本的 Pila 可偵測繪圖板。原生觸控筆輸入無法使用。"
-
 msgid "Pointer"
 msgstr "指標"
 
@@ -5754,3 +5702,414 @@ msgstr "已連線的滑鼠"
 
 msgid "Buttplug"
 msgstr "Buttplug"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "按 Super+Ctrl+Shift+← 或 →，即可在桌面之間移動視窗。"
+
+msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
+msgstr "在高負載下為使用中的應用程式提供更多 CPU 時間，並在受支援的 GPU 上為全螢幕應用程式保留視訊記憶體。"
+
+msgid "Slow"
+msgstr "慢"
+
+msgid "Fast"
+msgstr "快"
+
+msgid "Show desktop"
+msgstr "顯示桌面"
+
+msgid "Minimize window"
+msgstr "最小化視窗"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "按下包含 Super、Ctrl 或 Alt 的新快捷鍵。按 Esc 取消。"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "該快捷鍵已有人使用。請嘗試其他組合。"
+
+msgid "Window rules"
+msgstr "視窗規則"
+
+msgid "Choose where apps open. The first matching rule applies to each new window."
+msgstr "選擇應用程式的開啟位置。每個新視窗都會套用第一個符合的規則。"
+
+msgid "New Rule"
+msgstr "新增規則"
+
+msgid "Remove rule"
+msgstr "移除規則"
+
+msgid "Default position"
+msgstr "預設位置"
+
+msgid "Centered"
+msgstr "置中"
+
+msgid "Maximized"
+msgstr "最大化"
+
+msgid "Full screen"
+msgstr "全螢幕"
+
+msgid "Always on top"
+msgstr "永遠置頂"
+
+msgid "New Window Rule"
+msgstr "新增視窗規則"
+
+msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
+msgstr "輸入應用程式 ID 或 X11 視窗類別。選填欄位留白即可符合任何標題或顯示器。"
+
+msgid "Application ID"
+msgstr "應用程式 ID"
+
+msgid "Title contains"
+msgstr "標題包含"
+
+msgid "Display connector"
+msgstr "顯示器介面"
+
+msgid "Open as"
+msgstr "開啟方式"
+
+msgid "0 uses the current desktop"
+msgstr "0 表示使用目前的桌面"
+
+msgid "Add Rule"
+msgstr "新增規則"
+
+msgid "Power saving"
+msgstr "省電"
+
+msgid "High performance"
+msgstr "高效能"
+
+msgid "Graphics cards"
+msgstr "顯示卡"
+
+msgid "Integrated graphics"
+msgstr "內建顯示卡"
+
+msgid "Discrete graphics"
+msgstr "獨立顯示卡"
+
+msgid "Graphics processor"
+msgstr "圖形處理器"
+
+msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
+msgstr "選擇 GPU 需要兩張以上相容的顯示卡。應用程式目前使用系統預設值。"
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "部分圖形驅動程式不支援個別選擇顯示卡。"
+
+msgid "Application preferences"
+msgstr "應用程式偏好設定"
+
+msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
+msgstr "請完全結束並重新開啟應用程式，以使用其偏好的 GPU。部分應用程式會自行選擇顯示卡。"
+
+msgid "Customized"
+msgstr "已自訂"
+
+msgid "Search applications"
+msgstr "搜尋應用程式"
+
+msgid "No matching applications"
+msgstr "找不到相符的應用程式"
+
+msgid "Reset to Automatic"
+msgstr "重設為自動"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak（使用者）"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak（系統）"
+
+msgid "Native"
+msgstr "原生"
+
+msgid "System default"
+msgstr "系統預設值"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU 無法使用 · 使用自動"
+
+msgid "Specific GPU"
+msgstr "指定 GPU"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "觸控筆輸入由合成器管理。"
+
+msgid "UFLinux test page"
+msgstr "UFLinux 測試頁"
+
+msgid "Teal"
+msgstr "藍綠色"
+
+msgid "Green"
+msgstr "綠色"
+
+msgid "Yellow"
+msgstr "黃色"
+
+msgid "Orange"
+msgstr "橘色"
+
+msgid "Pink"
+msgstr "粉紅色"
+
+msgid "Slate"
+msgstr "石板灰"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "主題已套用。請重新開啟應用程式和瀏覽器以更新色彩。"
+
+msgid "Accent color"
+msgstr "強調色"
+
+msgid "Themes"
+msgstr "主題"
+
+msgid "Custom themes"
+msgstr "自訂主題"
+
+msgid "Duplicate"
+msgstr "建立副本"
+
+msgid "Edit"
+msgstr "編輯"
+
+msgid "Import…"
+msgstr "匯入…"
+
+msgid "Export…"
+msgstr "匯出…"
+
+msgid "Delete"
+msgstr "刪除"
+
+msgid "Create theme"
+msgstr "建立主題"
+
+msgid "Copy"
+msgstr "複製"
+
+msgid "Blur and transparency"
+msgstr "模糊與透明度"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "高對比模式會暫時停用自訂色彩和模糊效果。"
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "柔化面板和支援的控制項背後的背景。"
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "硬體模糊功能可用前，會使用純色背景。"
+
+msgid "Flatpak themes"
+msgstr "Flatpak 主題"
+
+msgid "Restore default theme"
+msgstr "還原預設主題"
+
+msgid "Delete this theme?"
+msgstr "要刪除此主題嗎？"
+
+msgid "The desktop will return to the default palette."
+msgstr "桌面將恢復為預設配色。"
+
+msgid "UFlinux themes"
+msgstr "UFlinux 主題"
+
+msgid "Choose a local file."
+msgstr "請選擇本機檔案。"
+
+msgid "Invalid theme file"
+msgstr "主題檔案無效"
+
+msgid "Custom theme"
+msgstr "自訂主題"
+
+msgid "Dark"
+msgstr "深色"
+
+msgid "View"
+msgstr "檢視"
+
+msgid "Sidebar"
+msgstr "側邊欄"
+
+msgid "Header bar"
+msgstr "標題列"
+
+msgid "Card"
+msgstr "卡片"
+
+msgid "Save and apply"
+msgstr "儲存並套用"
+
+msgid "That theme name is already in use."
+msgstr "該主題名稱已有人使用。"
+
+msgid "The theme library is full."
+msgstr "主題庫已滿。"
+
+msgid "Apply themes to Flatpak apps"
+msgstr "將主題套用至 Flatpak 應用程式"
+
+msgid "No Flatpak apps installed."
+msgstr "未安裝 Flatpak 應用程式。"
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "若要完整套用 GTK 3 樣式，請安裝兩個 adw-gtk3 Flatpak 主題。"
+
+msgid "Could not list Flatpak apps."
+msgstr "無法列出 Flatpak 應用程式。"
+
+msgid "Sign-in theme"
+msgstr "登入主題"
+
+msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
+msgstr "適用於所有人的本機和 Moonlight 登入。自訂色彩會複製到此裝置。"
+
+msgid "Theme"
+msgstr "主題"
+
+msgid "Sign-in theme saved"
+msgstr "登入主題已儲存"
+
+msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
+msgstr "將視窗拖曳到頂端中央，並在其中一個磁磚上放開。拖曳到頂端邊緣的其他位置即可最大化。"
+
+msgid "Space around snapped windows, in logical pixels"
+msgstr "貼齊視窗周圍的間距，以邏輯像素為單位"
+
+msgid "Resume recording"
+msgstr "繼續錄製"
+
+msgid "Software encoding"
+msgstr "軟體編碼"
+
+msgid "High dynamic range (HDR)"
+msgstr "高動態範圍（HDR）"
+
+msgid "6-bit color (SDR only)"
+msgstr "6 位元色彩（僅限 SDR）"
+
+msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
+msgstr "降低色彩精確度，讓部分顯示器能使用更高的解析度或更新率。"
+
+msgid "Plugged in"
+msgstr "接通電源"
+
+msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
+msgstr "gpu 應用程式 圖形 顯示卡 省電 高效能 內建 獨立 圖形 prime offload"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "觸覺迴饋 震動 感測器 遊戲控制器 伺服器 Lovense"
+
+msgid "colors presets custom palette import export"
+msgstr "色彩 預設 自訂 配色 匯入 匯出"
+
+msgid "highlight swatches"
+msgstr "高亮 色票"
+
+msgid "effects translucent glass"
+msgstr "效果 半透明 玻璃"
+
+msgid "application colors"
+msgstr "應用程式 色彩"
+
+msgid "login greeter colors"
+msgstr "登入 登入畫面 色彩"
+
+msgid "This display supports SDR output only"
+msgstr "此顯示器僅支援 SDR 輸出"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "此快捷鍵已有人使用或無法使用。"
+
+msgid "Could not start the haptics service"
+msgstr "無法啟動觸覺服務"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "請在已解鎖的本機工作階段中開啟設定"
+
+msgid "No haptic device connected"
+msgstr "未連接觸覺裝置"
+
+msgid "Haptics service busy"
+msgstr "觸覺服務忙碌中"
+
+msgid "Invalid window rule"
+msgstr "視窗規則無效"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "鍵盤快捷鍵無效或重複"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "請使用 #RRGGBB 格式的色彩。"
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "文字在每個底色上的對比度都必須至少為 4.5:1。"
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "請選擇不重複的主題名稱和版本 1 配色。"
+
+msgid "Unknown theme or accent"
+msgstr "未知的主題或強調色"
+
+msgid "Invalid application selection"
+msgstr "應用程式選取無效"
+
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "啟用 HDR 前請先關閉 6 位元色彩"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "此顯示器無法使用要求的色彩模式"
+
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "需要由呼叫端擁有且已連線的觸覺插槽"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "目前執行的核心未提供 UFlinux 觸覺功能"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "UFlinux 觸覺核心介面不相容"
+
+msgid "Invalid controller connection"
+msgstr "控制器連線無效"
+
+msgid "Too many active haptics endpoints"
+msgstr "作用中的觸覺端點過多"
+
+msgid "Cannot start the haptics worker"
+msgstr "無法啟動觸覺服務執行緒"
+
+msgid "Change the sign-in theme"
+msgstr "變更登入主題"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "變更登入主題需要管理員核准"
+
+msgid "Use a virtual haptic controller"
+msgstr "使用虛擬觸覺控制器"
+
+msgid "Authorization is required to create a virtual haptic controller"
+msgstr "建立虛擬觸覺控制器需要授權"
+
+msgid "UFlinux Settings"
+msgstr "UFlinux 設定"
+
+msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
+msgstr "用一個視窗管理整部電腦：網路和 VPN、顯示器及其更新率、音訊裝置和藍牙硬體、電源設定檔和開機項目、列印、遠端桌面，以及桌面本身。"
+
+msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
+msgstr "每項變更都會由 UFlinux 設定服務立即套用，因此畫面會顯示電腦目前的行為，而非重新啟動後才會有的變化。同一個視窗也會在安裝期間執行，只詢問已安裝系統不需要回答的問題。"
+
+msgid "Audio"
+msgstr "音訊"
+
+msgid "First release shipped with UFlinux."
+msgstr "隨 UFlinux 一同發行的首個版本。"

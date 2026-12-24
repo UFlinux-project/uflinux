@@ -43,13 +43,6 @@ msgstr ""
 msgid "Virtual desktops"
 msgstr "仮想デスクトップ"
 
-msgid ""
-"Open Overview with Super+Tab. Drag a window to another desktop or press "
-"Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"Super+Tab でウィンドウ一覧を開きます。ウィンドウを別のデスクトップにドラッグ"
-"するか、Super+Ctrl+Shift+← または同じ修飾キーと → を押します。"
-
 msgid "Dynamic"
 msgstr "動的"
 
@@ -1275,9 +1268,6 @@ msgstr "アクティベーション感度"
 
 msgid "Window gaps"
 msgstr "ウィンドウ間隔"
-
-msgid "Space around snapped and maximized windows, in logical pixels"
-msgstr "スナップおよび最大化したウィンドウの周りの余白（論理ピクセル）"
 
 msgid "Layouts"
 msgstr "レイアウト"
@@ -3758,10 +3748,10 @@ msgstr "すべてのアプリケーション"
 
 # Matched against installed GNOME translation catalogs.
 msgid "User menu"
-msgstr ""
+msgstr "ユーザーメニュー"
 
 msgid "User Settings"
-msgstr ""
+msgstr "ユーザー設定"
 
 msgid "Lock"
 msgstr "ロック"
@@ -4791,9 +4781,6 @@ msgstr "先に前のディスプレイ変更を確定するか元に戻してく
 msgid "Output management is unavailable"
 msgstr "出力管理が利用できません"
 
-msgid "Pila supports SDR output only"
-msgstr "Pila は SDR 出力のみ対応しています"
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr "要求元のアプリが終了したため、ディスプレイの変更を取り消しました"
 
@@ -4985,42 +4972,6 @@ msgstr "テキストのサイズは 80% から 200% の間でなければなり�
 
 msgid "Text settings are unavailable"
 msgstr "テキストの設定を使用できません"
-
-msgid "XML nesting limit"
-msgstr "XML の入れ子上限です"
-
-msgid "unsupported XML declaration or text encoding"
-msgstr "XML 宣言またはテキストエンコーディングに対応していません"
-
-msgid "expected one complete labwc_config document"
-msgstr "完全な labwc_config ドキュメントを 1 つ指定してください"
-
-msgid "unsupported modifier"
-msgstr "修飾キーに対応していません"
-
-msgid "Pila combines left and right modifier taps"
-msgstr "Pila は左右の修飾キーのタップをまとめます"
-
-msgid "requires a single action"
-msgstr "アクションを 1 つ指定してください"
-
-msgid "missing command"
-msgstr "コマンドがありません"
-
-msgid "unsupported direction or wrap"
-msgstr "方向または折り返しに対応していません"
-
-msgid "unsupported workspace"
-msgstr "ワークスペースに対応していません"
-
-msgid "unsupported matcher"
-msgstr "マッチャーに対応していません"
-
-msgid "missing window matcher"
-msgstr "ウィンドウマッチャーがありません"
-
-msgid "unsupported decoration"
-msgstr "装飾に対応していません"
 
 msgid "Invalid Settings reply"
 msgstr "設定からの応答が無効です"
@@ -5830,9 +5781,6 @@ msgstr "ポインティング デバイスが接続されていません"
 msgid "Local pointing devices are unavailable in this session"
 msgstr "このセッションではローカルのポインティング デバイスは使用できません"
 
-msgid "This version of Pila detects graphics tablets. Native stylus input is unavailable."
-msgstr "このバージョンの Pila はグラフィック タブレットを検出します。ネイティブのスタイラス入力は使用できません。"
-
 msgid "Pointer"
 msgstr "ポインター"
 
@@ -5988,3 +5936,414 @@ msgstr "接続されているマウス"
 
 msgid "Buttplug"
 msgstr "Buttplug"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Super+Ctrl+Shift+左または右で、ウィンドウを仮想デスクトップ間へ移動します。"
+
+msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
+msgstr "負荷がかかっているときにアクティブなアプリへ多くの CPU 時間を割り当て、対応 GPU では全画面アプリ用にビデオメモリを保護します。"
+
+msgid "Slow"
+msgstr "低速"
+
+msgid "Fast"
+msgstr "高速"
+
+msgid "Show desktop"
+msgstr "デスクトップを表示"
+
+msgid "Minimize window"
+msgstr "ウィンドウを最小化"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Super、Ctrl、Alt を使った新しいショートカットを押してください。Esc で取り消せます。"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "このショートカットは既に使われています。別の組み合わせを試してください。"
+
+msgid "Window rules"
+msgstr "ウィンドウのルール"
+
+msgid "Choose where apps open. The first matching rule applies to each new window."
+msgstr "アプリを開く位置を選択します。最初に一致したルールが新しいウィンドウに適用されます。"
+
+msgid "New Rule"
+msgstr "新しいルール"
+
+msgid "Remove rule"
+msgstr "ルールを削除"
+
+msgid "Default position"
+msgstr "既定の位置"
+
+msgid "Centered"
+msgstr "中央"
+
+msgid "Maximized"
+msgstr "最大化"
+
+msgid "Full screen"
+msgstr "全画面"
+
+msgid "Always on top"
+msgstr "常に手前に表示"
+
+msgid "New Window Rule"
+msgstr "新しいウィンドウのルール"
+
+msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
+msgstr "アプリケーション ID または X11 ウィンドウ クラスを入力します。省略できる項目を空にすると、すべてのタイトルやディスプレイに一致します。"
+
+msgid "Application ID"
+msgstr "アプリケーション ID"
+
+msgid "Title contains"
+msgstr "タイトルに次を含む"
+
+msgid "Display connector"
+msgstr "ディスプレイのコネクタ"
+
+msgid "Open as"
+msgstr "開く方法"
+
+msgid "0 uses the current desktop"
+msgstr "0 は現在のデスクトップを使用します"
+
+msgid "Add Rule"
+msgstr "ルールを追加"
+
+msgid "Power saving"
+msgstr "省電力"
+
+msgid "High performance"
+msgstr "高パフォーマンス"
+
+msgid "Graphics cards"
+msgstr "グラフィックカード"
+
+msgid "Integrated graphics"
+msgstr "内蔵グラフィックス"
+
+msgid "Discrete graphics"
+msgstr "ディスクリートグラフィックス"
+
+msgid "Graphics processor"
+msgstr "グラフィックプロセッサー"
+
+msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
+msgstr "GPU の選択には 2 つ以上の対応するグラフィックカードが必要です。現在、アプリはシステム既定値を使用しています。"
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "一部のグラフィックドライバーでは個々のカードの選択に対応していません。"
+
+msgid "Application preferences"
+msgstr "アプリの設定"
+
+msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
+msgstr "優先する GPU を使うには、アプリを完全に終了して開き直してください。一部のアプリは自身のグラフィックカードを自分で選びます。"
+
+msgid "Customized"
+msgstr "カスタム設定"
+
+msgid "Search applications"
+msgstr "アプリを検索"
+
+msgid "No matching applications"
+msgstr "一致するアプリはありません"
+
+msgid "Reset to Automatic"
+msgstr "自動にリセット"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (ユーザー)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (システム)"
+
+msgid "Native"
+msgstr "ネイティブ"
+
+msgid "System default"
+msgstr "システム既定値"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU は利用できません · 自動を使用"
+
+msgid "Specific GPU"
+msgstr "特定の GPU"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "スタイラス入力はコンポジターが管理します。"
+
+msgid "UFLinux test page"
+msgstr "UFLinux テストページ"
+
+msgid "Teal"
+msgstr "ティール"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Yellow"
+msgstr "黄"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Pink"
+msgstr "ピンク"
+
+msgid "Slate"
+msgstr "スレート"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "テーマを適用しました。アプリとブラウザーを開き直すと色が更新されます。"
+
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+msgid "Themes"
+msgstr "テーマ"
+
+msgid "Custom themes"
+msgstr "カスタムテーマ"
+
+msgid "Duplicate"
+msgstr "複製"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Import…"
+msgstr "インポート…"
+
+msgid "Export…"
+msgstr "エクスポート…"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Create theme"
+msgstr "テーマを作成"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Blur and transparency"
+msgstr "ぼかしと透明感"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "ハイコントラストでは、カスタムの色とぼかしが一時的に無効になります。"
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "パネルと対応するコントロールの後ろの背景を柔らかくします。"
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "ハードウェアのぼかしが利用できるようになるまで、単色の背景を使用します。"
+
+msgid "Flatpak themes"
+msgstr "Flatpak のテーマ"
+
+msgid "Restore default theme"
+msgstr "既定のテーマに戻す"
+
+msgid "Delete this theme?"
+msgstr "このテーマを削除しますか?"
+
+msgid "The desktop will return to the default palette."
+msgstr "デスクトップは既定のカラーパレットに戻ります。"
+
+msgid "UFlinux themes"
+msgstr "UFlinux テーマ"
+
+msgid "Choose a local file."
+msgstr "ローカルのファイルを選択してください。"
+
+msgid "Invalid theme file"
+msgstr "無効なテーマファイル"
+
+msgid "Custom theme"
+msgstr "カスタムテーマ"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "View"
+msgstr "表示"
+
+msgid "Sidebar"
+msgstr "サイドバー"
+
+msgid "Header bar"
+msgstr "ヘッダーバー"
+
+msgid "Card"
+msgstr "カード"
+
+msgid "Save and apply"
+msgstr "保存して適用"
+
+msgid "That theme name is already in use."
+msgstr "そのテーマ名は既に使われています。"
+
+msgid "The theme library is full."
+msgstr "テーマライブラリが満杯です。"
+
+msgid "Apply themes to Flatpak apps"
+msgstr "テーマを Flatpak アプリに適用"
+
+msgid "No Flatpak apps installed."
+msgstr "Flatpak アプリはインストールされていません。"
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "GTK 3 の完全なスタイルにするには、adw-gtk3 の Flatpak テーマを両方インストールしてください。"
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak アプリを一覧表示できませんでした。"
+
+msgid "Sign-in theme"
+msgstr "ログイン画面のテーマ"
+
+msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
+msgstr "すべてのユーザーのローカルと Moonlight のログインに適用されます。カスタムの色はこのデバイスにコピーされます。"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Sign-in theme saved"
+msgstr "ログイン画面のテーマを保存しました"
+
+msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
+msgstr "ウィンドウを上部中央にドラッグして、タイルの上に離します。上辺の別の箇所にドラッグすると最大化します。"
+
+msgid "Space around snapped windows, in logical pixels"
+msgstr "スナップしたウィンドウの周りの余白 (論理ピクセル)"
+
+msgid "Resume recording"
+msgstr "録画を続行"
+
+msgid "Software encoding"
+msgstr "ソフトウェアエンコード"
+
+msgid "High dynamic range (HDR)"
+msgstr "ハイダイナミックレンジ (HDR)"
+
+msgid "6-bit color (SDR only)"
+msgstr "6bit カラー (SDR のみ)"
+
+msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
+msgstr "色の精度を下げて、一部のディスプレイでより高い解像度やリフレッシュレートを使用できるようにします。"
+
+msgid "Plugged in"
+msgstr "AC 電源接続時"
+
+msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
+msgstr "gpu アプリ グラフィック カード 電力 節約 高 パフォーマンス 内蔵 ディスクリート グラフィックス prime offload"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "ハプティクス 振動 センサー ゲームパッド サーバー Lovense"
+
+msgid "colors presets custom palette import export"
+msgstr "色 プリセット カスタム パレット インポート エクスポート"
+
+msgid "highlight swatches"
+msgstr "ハイライト スウォッチ"
+
+msgid "effects translucent glass"
+msgstr "効果 半透明 ガラス"
+
+msgid "application colors"
+msgstr "アプリ 色"
+
+msgid "login greeter colors"
+msgstr "ログイン グリーター 色"
+
+msgid "This display supports SDR output only"
+msgstr "このディスプレイは SDR 出力のみ対応しています"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "このショートカットは既に使われているか、使用できません。"
+
+msgid "Could not start the haptics service"
+msgstr "ハプティクス サービスを開始できませんでした"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "ロックされていないローカルセッションで設定を開いてください"
+
+msgid "No haptic device connected"
+msgstr "ハプティクス デバイスが接続されていません"
+
+msgid "Haptics service busy"
+msgstr "ハプティクス サービスは使用中です"
+
+msgid "Invalid window rule"
+msgstr "無効なウィンドウのルール"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "無効または重複したキーボードショートカット"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "#RRGGBB 形式の色を使用してください。"
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "テキストはすべての面で少なくとも 4.5:1 のコントラストが必要です。"
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "一意のテーマ名とバージョン 1 のカラーパレットを選択してください。"
+
+msgid "Unknown theme or accent"
+msgstr "不明なテーマまたはアクセントカラー"
+
+msgid "Invalid application selection"
+msgstr "無効なアプリの選択"
+
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR を有効にする前に 6bit カラーを無効にしてください"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "要求されたカラーモードはこのディスプレイでは使用できません"
+
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "呼び出し元が所有する接続済みのハプティクス ソケットが必要です"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "実行中のカーネルは UFlinux ハプティクスを提供していません"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "UFlinux ハプティクスのカーネルインターフェースが互換性ありません"
+
+msgid "Invalid controller connection"
+msgstr "無効なコントローラーの接続"
+
+msgid "Too many active haptics endpoints"
+msgstr "アクティブなハプティクス エンドポイントが多すぎます"
+
+msgid "Cannot start the haptics worker"
+msgstr "ハプティクス ワーカーを開始できません"
+
+msgid "Change the sign-in theme"
+msgstr "ログイン画面のテーマを変更"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "ログイン画面のテーマを変更するには管理者の承認が必要です"
+
+msgid "Use a virtual haptic controller"
+msgstr "仮想ハプティクス コントローラーを使用する"
+
+msgid "Authorization is required to create a virtual haptic controller"
+msgstr "仮想ハプティクス コントローラーを作成するには認可が必要です"
+
+msgid "UFlinux Settings"
+msgstr "UFlinux 設定"
+
+msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
+msgstr "コンピューター全体を 1 つのウィンドウで: ネットワークと VPN、ディスプレイとそのリフレッシュレート、オーディオ機器と Bluetooth ハードウェア、電源プロフィールとブートエントリー、印刷、リモートデスクトップ、そしてデスクトップ自体。"
+
+msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
+msgstr "すべての変更は UFlinux の設定サービスによって行われた直後に適用されるため、画面は再起動後に何をするかではなく、今このコンピューターが何をしているかを表示します。同じウィンドウはインストール中にも使われ、インストール済みのコンピューターでは不要な質問だけを尋ねます。"
+
+msgid "Audio"
+msgstr "オーディオ"
+
+msgid "First release shipped with UFlinux."
+msgstr "UFlinux と同時に公開された最初のリリース。"

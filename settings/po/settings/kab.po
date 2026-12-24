@@ -43,13 +43,6 @@ msgstr ""
 msgid "Virtual desktops"
 msgstr "Tinaritin tuhlistin"
 
-msgid ""
-"Open Overview with Super+Tab. Drag a window to another desktop or press "
-"Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"Ldi Agzul s Super+Tab. Zuɣer asfaylu ɣer tanarit-nniḍen neɣ ssed "
-"Super+Ctrl+Shift+Left neɣ tanast n uyeffus s yiwet n teqfalt n tnaseft."
-
 msgid "Dynamic"
 msgstr "Amuddir"
 
@@ -1263,9 +1256,6 @@ msgstr "Sensittività tal-attivazzjoni"
 msgid "Window gaps"
 msgstr "Spazji bejn il-fenettri"
 
-msgid "Space around snapped and maximized windows, in logical pixels"
-msgstr "Aḍil gar isfuyla yekkatin d wid i d-yemlen, s ipiksil ittrununin"
-
 msgid "Layouts"
 msgstr "Tqassimiet"
 
@@ -2086,12 +2076,8 @@ msgstr "Umenu n usebdadu imedda"
 msgid "The settings service is unavailable."
 msgstr "Addad n iɣewwaren ulac-it."
 
-msgid ""
-"The settings service could not start. Check the session D-Bus and service "
-"package."
-msgstr ""
-"Addad n tɣewwarin ur izmir ara ad yekker. Senqed D-Bus n sesyon akked "
-"uɣebbar n uεeddac."
+msgid "The settings service could not start. Check the session D-Bus and service package."
+msgstr "Asnasi n yiɣewwaren ur izmir ara ad yekker. Senqed D-Bus n tɣimit d ukerkis n yismasen."
 
 #, rust-format
 msgid "Could not start desktop authorization agent: {error}"
@@ -3113,7 +3099,7 @@ msgstr "buttuna tal-enerġija"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Suspend"
-msgstr "Ḥbes di leεḍil"
+msgstr "Ḥbes"
 
 msgid "Do nothing"
 msgstr "Gen wala"
@@ -3159,7 +3145,7 @@ msgstr ""
 "jeħtieġu awtorizzazzjoni tal-amministratur."
 
 msgid "Dim, turn off displays or suspend"
-msgstr "Seḥbes tafat, seḥbes ibeqqiḍen neɣ ḥbes di leεḍil"
+msgstr "Sḥebbes tafat, kkes ibeqqiḍen neɣ ḥbes"
 
 msgid ""
 "Minutes until each action. Set zero to disable. The live session skips "
@@ -3301,7 +3287,7 @@ msgid "Email"
 msgstr "imèil"
 
 msgid "mail mailto"
-msgstr "መልእክት mailto"
+msgstr "imayl mailto"
 
 msgid "File manager"
 msgstr "Manajer faylalen"
@@ -3316,14 +3302,14 @@ msgid "PDF"
 msgstr "PDF"
 
 msgid "viewer documents"
-msgstr "ተመልካች ሰነዶች"
+msgstr "amagraw isemliyen"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Images"
 msgstr "Tugniwin"
 
 msgid "photos pictures"
-msgstr "ፎቶዎች ምስ"
+msgstr "tiwlif tugniwin"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Music"
@@ -3741,10 +3727,10 @@ msgstr "Toutes les applications"
 
 # Matched against installed GNOME translation catalogs.
 msgid "User menu"
-msgstr ""
+msgstr "Umuɣ n useqdac"
 
 msgid "User Settings"
-msgstr ""
+msgstr "Iɣewwaren n useqdac"
 
 msgid "Lock"
 msgstr "Sekkeṛ"
@@ -4773,9 +4759,6 @@ msgstr "Sentem neɣ werreḍ asebdedu n wekran aqbel"
 msgid "Output management is unavailable"
 msgstr "Unegmu n tuffɣa ulac-it"
 
-msgid "Pila supports SDR output only"
-msgstr "Pila yettalleɣ kan tuffɣa SDR"
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr "Asnas yettusqaren yemdel; abeddel n uɛekki yerra"
 
@@ -4967,42 +4950,6 @@ msgstr "Tiddi n uḍris ilaq ad telli gar 80% d 200%"
 
 msgid "Text settings are unavailable"
 msgstr "Iɣewwaren n uḍris ulac-iten"
-
-msgid "XML nesting limit"
-msgstr "Talast n usekkes XML"
-
-msgid "unsupported XML declaration or text encoding"
-msgstr "tanenna XML neɣ tikdi n uḍris ur yettalleɣ ara"
-
-msgid "expected one complete labwc_config document"
-msgstr "yettwaṛǧa yiwen n uḍris labwc_config ummid"
-
-msgid "unsupported modifier"
-msgstr "asnifel ur yettalleɣ ara"
-
-msgid "Pila combines left and right modifier taps"
-msgstr "Pila d-ttger asitten n usnifel azelmaḍ d uzelmaḍ d yiwen"
-
-msgid "requires a single action"
-msgstr "yesraḥ yiwen n umahil"
-
-msgid "missing command"
-msgstr "tantit: ulac"
-
-msgid "unsupported direction or wrap"
-msgstr "tinira neɣ tikettit ur yettalleɣ ara"
-
-msgid "unsupported workspace"
-msgstr "adig n umahil ur yettalleɣ ara"
-
-msgid "unsupported matcher"
-msgstr "amsefrak ur yettalleɣ ara"
-
-msgid "missing window matcher"
-msgstr "amsefrak n usfaylu: ulac"
-
-msgid "unsupported decoration"
-msgstr "taflest ur yettalleɣ ara"
 
 msgid "Invalid Settings reply"
 msgstr "Tiririt n izerfan mačči d tameɣtut"
@@ -5810,9 +5757,6 @@ msgstr "Ula d asekar n umawal yettwyddsen"
 msgid "Local pointing devices are unavailable in this session"
 msgstr "Isekaren n umawal adiganen ur llin ara deg tmesmirit-a"
 
-msgid "This version of Pila detects graphics tablets. Native stylus input is unavailable."
-msgstr "Lqem-a n Pila yettafa-d alaxxayen n tneflit. Afar n yimru amaynut ur yelli ara."
-
 msgid "Pointer"
 msgstr "Amawal"
 
@@ -5968,3 +5912,414 @@ msgstr "Tidukatin yeddsen"
 
 msgid "Buttplug"
 msgstr "Buttplug"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Senhuy tsutla gar tinaritin s Super+Ctrl+Shift+Left neɣ Right."
+
+msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
+msgstr "Ittaka-d ugar n wakud n CPU i usnas urmiden mi yettuẓal, yetthazza daɣen tadukta n uvidyu i yisnasen n wegdil ummid ɣef GPU yettwaheglan."
+
+msgid "Slow"
+msgstr "Ayendaz"
+
+msgid "Fast"
+msgstr "S tazzla"
+
+msgid "Show desktop"
+msgstr "Sken tanarit"
+
+msgid "Minimize window"
+msgstr "Simeẓ tasutla"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Ssed asegzal amaynut s Super, Ctrl neɣ Alt. Ssed Esc i usemmet."
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Asegzal-a yettuseqdac yakan. Ɛreḍ tiqfalt nniḍen."
+
+msgid "Window rules"
+msgstr "Irgalen n tsutla"
+
+msgid "Choose where apps open. The first matching rule applies to each new window."
+msgstr "Fren anda ara ldint tsutla. Aregla amezwaru i d-yemṣadan yettusnes i yal tasutla tamaynut."
+
+msgid "New Rule"
+msgstr "Aregla amaynut"
+
+msgid "Remove rule"
+msgstr "Kkes aregla"
+
+msgid "Default position"
+msgstr "Amkan amezwer"
+
+msgid "Centered"
+msgstr "Deg tlemmast"
+
+msgid "Maximized"
+msgstr "Yemlel agdil"
+
+msgid "Full screen"
+msgstr "Agdil ummid"
+
+msgid "Always on top"
+msgstr "Dima nnig"
+
+msgid "New Window Rule"
+msgstr "Aregla amaynut n tsutla"
+
+msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
+msgstr "Kcem ID n usnas neɣ aklas n tsutla X11. Eǧǧ iḥricen ifren ilem i usebges n yal azwel neɣ agdil."
+
+msgid "Application ID"
+msgstr "ID n usnas"
+
+msgid "Title contains"
+msgstr "Azwel yesɛa"
+
+msgid "Display connector"
+msgstr "Aseɣwen n wegdil"
+
+msgid "Open as"
+msgstr "Ldi am"
+
+msgid "0 uses the current desktop"
+msgstr "0 iseqdac tanarit tamirant"
+
+msgid "Add Rule"
+msgstr "Snemmel aregla"
+
+msgid "Power saving"
+msgstr "Aḥezzeb n tnezmert"
+
+msgid "High performance"
+msgstr "Tazzla tameqqrt"
+
+msgid "Graphics cards"
+msgstr "Tikarḍiwin n uskan"
+
+msgid "Integrated graphics"
+msgstr "Askan yedmunen"
+
+msgid "Discrete graphics"
+msgstr "Askan yemgagalan"
+
+msgid "Graphics processor"
+msgstr "Aprosesur n uskan"
+
+msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
+msgstr "Afren n GPU yesra sin neɣ ugar n tkarḍiwin n uskan yemsaḍan. Isnasen tura sqadan-d amezwer n unagraw."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Kra n inuḍafen n uskan ur ssefraken ara afren n tkarḍa timaḍi."
+
+msgid "Application preferences"
+msgstr "Iɣewwaren n isnasen"
+
+msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
+msgstr "Mdel asnas s ummid sakin ldi-t-id i useqdec n GPU i tferna. Kra n yisnasen ffren tkarḍa-nsen n uskan."
+
+msgid "Customized"
+msgstr "Yettubeddel"
+
+msgid "Search applications"
+msgstr "Nadi isnasen"
+
+msgid "No matching applications"
+msgstr "Ulac isnasen yemṣadan"
+
+msgid "Reset to Automatic"
+msgstr "Wennez ɣer Awurman"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (useqdac)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (unagraw)"
+
+msgid "Native"
+msgstr "Aziran"
+
+msgid "System default"
+msgstr "Amezwer n unagraw"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU ulac-it · Ittseqdac Awurman"
+
+msgid "Specific GPU"
+msgstr "GPU yettwafren"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Anekcum n ustylus yettusefrek sɣur umsefrak n uskan."
+
+msgid "UFLinux test page"
+msgstr "Asebter n ukeyyad UFLinux"
+
+msgid "Teal"
+msgstr "Azegzaw azeqqaq"
+
+msgid "Green"
+msgstr "Azegzaw"
+
+msgid "Yellow"
+msgstr "Awrir"
+
+msgid "Orange"
+msgstr "Ačiču"
+
+msgid "Pink"
+msgstr "Awerd"
+
+msgid "Slate"
+msgstr "Adeggay"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "Aglam yettusnes. Ldi-d isnasen d navigatur web i usemḍil n initen."
+
+msgid "Accent color"
+msgstr "Ini n usnerni"
+
+msgid "Themes"
+msgstr "Iglamen"
+
+msgid "Custom themes"
+msgstr "Iglamen usligen"
+
+msgid "Duplicate"
+msgstr "Oɛawed"
+
+msgid "Edit"
+msgstr "Ẓreg"
+
+msgid "Import…"
+msgstr "Kcem…"
+
+msgid "Export…"
+msgstr "Sifeḍ…"
+
+msgid "Delete"
+msgstr "Kkes"
+
+msgid "Create theme"
+msgstr "Sulfu aglam"
+
+msgid "Copy"
+msgstr "Nɣel"
+
+msgid "Blur and transparency"
+msgstr "Abeḥbel d tcekbit"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Umgal meqqren issexsay i kra n wakud initen usligen d ubeḥbel."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Rfaḥ i deffir n ipanelen d yimenɣiyen yettwaheglan."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Tettuseqdacent iɛebbuḍen umiden ar d-yaweḍ ubeḥbel n hardware."
+
+msgid "Flatpak themes"
+msgstr "Iglamen n Flatpak"
+
+msgid "Restore default theme"
+msgstr "Err-d aglam amezwer"
+
+msgid "Delete this theme?"
+msgstr "Kkes aglam-a?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Tanarit ad tuɣal ɣer wapaleṭ amezwer."
+
+msgid "UFlinux themes"
+msgstr "Iglamen n UFlinux"
+
+msgid "Choose a local file."
+msgstr "Fren afaylu adigan."
+
+msgid "Invalid theme file"
+msgstr "Afaylu n uglam d arameɣtu"
+
+msgid "Custom theme"
+msgstr "Aglam uslig"
+
+msgid "Dark"
+msgstr "Aberkan"
+
+msgid "View"
+msgstr "Tanallayt"
+
+msgid "Sidebar"
+msgstr "Afeggag n tama"
+
+msgid "Header bar"
+msgstr "Afeggag n uzwel"
+
+msgid "Card"
+msgstr "Takarḍa"
+
+msgid "Save and apply"
+msgstr "Sejvji u snes"
+
+msgid "That theme name is already in use."
+msgstr "Isem n uglam-a yettuseqdac yakan."
+
+msgid "The theme library is full."
+msgstr "Tamakayt n yiglamen temleḥ."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Snes iglamen ɣef yisnasen Flatpak"
+
+msgid "No Flatpak apps installed."
+msgstr "Ulac isnasen Flatpak yettwasbedden."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "I tmeẓri GTK 3 tummid, sebded sin n yiglamen Flatpak adw-gtk3."
+
+msgid "Could not list Flatpak apps."
+msgstr "Ur nezmir ara ad d-nessuffɣeɣ tabdart n yisnasen Flatpak."
+
+msgid "Sign-in theme"
+msgstr "Aglam n ukcem"
+
+msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
+msgstr "Ittusnes i ukcem aziran d n Moonlight i meṛṛa. Initen usligen ttusifen ɣer wallal-a."
+
+msgid "Theme"
+msgstr "Aglam"
+
+msgid "Sign-in theme saved"
+msgstr "Aglam n ukcem yettusejvja"
+
+msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
+msgstr "Zuɣer tasutla ɣer tlemmast n ufella sakin serreḥ-tt ɣef tfelfast. Zuɣer-tt ɣer tma nniḍen n ufella i usemqqel."
+
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Aḍil ɣer tama n tsutla yekkatin, s ipiksil ittrununin"
+
+msgid "Resume recording"
+msgstr "Kemmel asekles"
+
+msgid "Software encoding"
+msgstr "Amkwder s useɣẓan"
+
+msgid "High dynamic range (HDR)"
+msgstr "Awwaḍ udinamiki meqqren (HDR)"
+
+msgid "6-bit color (SDR only)"
+msgstr "Ini n 6 n ibitud (SDR kan)"
+
+msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
+msgstr "Isenqus sedqa n initen i useḍmen n tagnit neɣ n usmel n tfirit yugaren ɣef kra n wegdil."
+
+msgid "Plugged in"
+msgstr "Yeqqen"
+
+msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
+msgstr "gpu asnasi takarḍa uskan aḥezzeb tnezmert tazzla ameqqrt yedmunen yemgagalan askan prime offload"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "ahaptik tazerzit isensuren gamepad tmeẓlut Lovense"
+
+msgid "colors presets custom palette import export"
+msgstr "initen iɣewwaren uslig apaleṭ kcmen sifeḍen"
+
+msgid "highlight swatches"
+msgstr "asnerni tselfast"
+
+msgid "effects translucent glass"
+msgstr "isenanen acekkan uzzag"
+
+msgid "application colors"
+msgstr "initen isnasen"
+
+msgid "login greeter colors"
+msgstr "ukcem aglam initen"
+
+msgid "This display supports SDR output only"
+msgstr "Agdil-a yettsefrak tuffɣa SDR kan"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Asegzal-a yettuseqdac yakan neɣ ulac-it."
+
+msgid "Could not start the haptics service"
+msgstr "Ur nezmir ara ad nesker tmeẓlut n tazerzit"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Ldi Iɣewwaren deg tmsesrit tazirant ur nekkmin"
+
+msgid "No haptic device connected"
+msgstr "Ulac ibnek n tazerzit yeqqnen"
+
+msgid "Haptics service busy"
+msgstr "Tmeẓlut n tazerzit tettwaṭṭef"
+
+msgid "Invalid window rule"
+msgstr "Aregla n tsutla d arameɣtu"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Asegzal n uklavya d arameɣtu neɣ yettwuɛawed"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Seqdec ini s tira #RRGGBB."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Aḍris yesra umgal n 4.5:1 neɣ ugar ɣef yal tanila."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Fren isem n uglam ufrin d wapaleṭ n lversyen 1."
+
+msgid "Unknown theme or accent"
+msgstr "Aglam neɣ asnerni d arusmaf"
+
+msgid "Invalid application selection"
+msgstr "Afren n usnas d arameɣtu"
+
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Sens ini n 6 n ibitud send sefra n HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Askar n initen i d-yeṭṭfen ulac-it ɣef ugdil-a"
+
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Yettwaṛǧa asoket n tazerzit yeqqnen, n win i d-yessawḍen"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Akernu iteddun ur d-yettaka ara tazerzit n UFlinux"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Uddir n ukernu n tazerzit n UFlinux ur yemsaḍan"
+
+msgid "Invalid controller connection"
+msgstr "Tuqqna n uwelleḍ d tarameɣtut"
+
+msgid "Too many active haptics endpoints"
+msgstr "Aṭas n iɣerbazen n tazerzit iteddun"
+
+msgid "Cannot start the haptics worker"
+msgstr "Ur nezmir ara ad nesker amahel n tazerzit"
+
+msgid "Change the sign-in theme"
+msgstr "Beddel aglam n ukcem"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Ilaq asentem n uneɣnas i usebdel n uglam n ukcem"
+
+msgid "Use a virtual haptic controller"
+msgstr "Seqdec awelleḍ n tazerzit uhlistan"
+
+msgid "Authorization is required to create a virtual haptic controller"
+msgstr "Ilaq uǧǧuǧeg i useflul n uwelleḍ n tazerzit uhlistan"
+
+msgid "UFlinux Settings"
+msgstr "Iɣewwaren n UFlinux"
+
+msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
+msgstr "Yiwet n tsutla i uselkim: iẓeṭṭa d VPN, ibeqqiḍen d usmel n tfirit-nten, ibnek n uṭiṭ d hardware Bluetooth, iɣewwaren n tnezmert d inekcam n usekker, tbaɛt, tanarit tagwemmaḍṭ d tnarit s timmad-is."
+
+msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
+msgstr "Yal abeddel ttusnesent-t tmeẓlut n yiɣewwaren n UFlinux mi ara yettuga, akka i t-yan wegdil iskan-d ayen ittgas uselkim tura, ur d ayen ara yeg deffir n tnekra. Tettuseqdac yiwet n tsutla deg usbedu, anda i d-tettqaleb kan isqaliyen ur yesraḥen ara uselkim yettwasbedden."
+
+msgid "Audio"
+msgstr "Uṭiṭ"
+
+msgid "First release shipped with UFlinux."
+msgstr "Anufar amezwaru yettwaǧzen d UFlinux."

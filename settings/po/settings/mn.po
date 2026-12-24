@@ -44,13 +44,6 @@ msgstr ""
 msgid "Virtual desktops"
 msgstr "Виртуал дэлгэцүүд"
 
-msgid ""
-"Open Overview with Super+Tab. Drag a window to another desktop or press "
-"Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"Super+Tab дарж Тоймыг нээ. Цонхыг өөр дэлгэц рүү чир эсвэл "
-"Super+Ctrl+Shift+Left эсвэл Right дар."
-
 msgid "Dynamic"
 msgstr "Динамик"
 
@@ -1256,9 +1249,6 @@ msgstr "Идэвхжүүлэх мэдрэмтгий байдал"
 
 msgid "Window gaps"
 msgstr "Цонхны завсар"
-
-msgid "Space around snapped and maximized windows, in logical pixels"
-msgstr "Наажуулсан болон дүүргэсэн цонхны тойрох зай, логик пикселиар"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Layouts"
@@ -3706,10 +3696,10 @@ msgid "All Applications"
 msgstr "Бүх Аппликейшнууд"
 
 msgid "User menu"
-msgstr ""
+msgstr "Хэрэглэгчийн цэс"
 
 msgid "User Settings"
-msgstr ""
+msgstr "Хэрэглэгчийн тохиргоо"
 
 msgid "Lock"
 msgstr "Түгжих"
@@ -4730,9 +4720,6 @@ msgstr "Өмнөх дэлгэцийн өөрчлөлтийг эхлээд бат
 msgid "Output management is unavailable"
 msgstr "Гаралтын удирдлага боломжгүй"
 
-msgid "Pila supports SDR output only"
-msgstr "Pila зөвхөн SDR гаралтыг дэмждэг"
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr "Хүсэлт гаргасан апп хаагдсан; дэлгэцийн өөрчлөлтийг буцаав"
 
@@ -4924,42 +4911,6 @@ msgstr "Текстын хэмжээ 80%-иас 200% хооронд байх ёс
 
 msgid "Text settings are unavailable"
 msgstr "Текстын тохиргоо боломжгүй"
-
-msgid "XML nesting limit"
-msgstr "XML-ийн үүрлэлтийн хязгаар"
-
-msgid "unsupported XML declaration or text encoding"
-msgstr "дэмжигдээгүй XML тунхаглал эсвэл текстийн кодчилол"
-
-msgid "expected one complete labwc_config document"
-msgstr "нэг бүтэн labwc_config баримт бичиг хүлээгдэж байсан"
-
-msgid "unsupported modifier"
-msgstr "дэмжигдээгүй өөрчлөгч түлхүүр"
-
-msgid "Pila combines left and right modifier taps"
-msgstr "Pila зүүн, баруун өөрчлөгч даралтыг нэгтгэдэг"
-
-msgid "requires a single action"
-msgstr "ганц үйлдэл шаарддаг"
-
-msgid "missing command"
-msgstr "команд дутуу"
-
-msgid "unsupported direction or wrap"
-msgstr "дэмжигдээгүй чиглэл эсвэл эргэлт"
-
-msgid "unsupported workspace"
-msgstr "дэмжигдээгүй ажлын талбай"
-
-msgid "unsupported matcher"
-msgstr "дэмжигдээгүй тохируулагч"
-
-msgid "missing window matcher"
-msgstr "цонхны тохируулагч дутуу"
-
-msgid "unsupported decoration"
-msgstr "дэмжигдээгүй чимэглэл"
 
 msgid "Invalid Settings reply"
 msgstr "Тохиргооны буруу хариу"
@@ -5764,9 +5715,6 @@ msgstr "Зааглалтын төхөөрөмж холбогдоогүй"
 msgid "Local pointing devices are unavailable in this session"
 msgstr "Энэ сессид локал зааглалтын төхөөрөмж боломжгүй"
 
-msgid "This version of Pila detects graphics tablets. Native stylus input is unavailable."
-msgstr "Pila-гийн энэ хувилбар график самбарыг илрүүлдэг. Үндсэн оосны оруулга боломжгүй."
-
 msgid "Pointer"
 msgstr "Курсор"
 
@@ -5922,3 +5870,414 @@ msgstr "Холбогдсон хулганууд"
 
 msgid "Buttplug"
 msgstr "Buttplug"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Super+Ctrl+Shift+Left эсвэл Right дарж цонхнуудыг дэлгэцүүдийн хооронд зөөх."
+
+msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
+msgstr "Ачаалалтай үед идэвхтэй програмд илүү их CPU цаг олгож, дэмжигдсэн GPU дээр бүтэн дэлгэцийн програмуудын видео санах ойг хамгаална."
+
+msgid "Slow"
+msgstr "Удаан"
+
+msgid "Fast"
+msgstr "Хурдан"
+
+msgid "Show desktop"
+msgstr "Дэлгэцийг харуулах"
+
+msgid "Minimize window"
+msgstr "Цонхыг багасгах"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Super, Ctrl эсвэл Alt ашиглан шинэ товчлол дарна уу. Цуцлахын тулд Esc дарна уу."
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Тэр товчлол аль хэдийн ашиглагдаж байна. Өөр хослол сонгоно уу."
+
+msgid "Window rules"
+msgstr "Цонхны дүрэм"
+
+msgid "Choose where apps open. The first matching rule applies to each new window."
+msgstr "Програмууд хаа нээгдэхийг сонгоно уу. Шинэ цонх бүрт тохирох эхний дүрэм үйлчилнэ."
+
+msgid "New Rule"
+msgstr "Шинэ дүрэм"
+
+msgid "Remove rule"
+msgstr "Дүрэм устгах"
+
+msgid "Default position"
+msgstr "Өгөгдмөл байрлал"
+
+msgid "Centered"
+msgstr "Төвд"
+
+msgid "Maximized"
+msgstr "Дүүргэгдсэн"
+
+msgid "Full screen"
+msgstr "Бүтэн дэлгэц"
+
+msgid "Always on top"
+msgstr "Үргэлж дээр"
+
+msgid "New Window Rule"
+msgstr "Шинэ цонхны дүрэм"
+
+msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
+msgstr "Програмын ID эсвэл X11 цонхны классыг оруулна уу. Аль ч гарчиг эсвэл дэлгэцэд тохирох бол заавал биш талбаруудыг хоосон үлдээ."
+
+msgid "Application ID"
+msgstr "Програмын ID"
+
+msgid "Title contains"
+msgstr "Гарчигт агуулагдах"
+
+msgid "Display connector"
+msgstr "Дэлгэцийн холболт"
+
+msgid "Open as"
+msgstr "Дараах байдлаар нээх"
+
+msgid "0 uses the current desktop"
+msgstr "0 нь одоогийн дэлгэцийг ашиглана"
+
+msgid "Add Rule"
+msgstr "Дүрэм нэмэх"
+
+msgid "Power saving"
+msgstr "Эрчим хүч хэмнэх"
+
+msgid "High performance"
+msgstr "Өндөр гүйцэтгэл"
+
+msgid "Graphics cards"
+msgstr "График картнууд"
+
+msgid "Integrated graphics"
+msgstr "Дотоод график"
+
+msgid "Discrete graphics"
+msgstr "Гадаад график"
+
+msgid "Graphics processor"
+msgstr "График процессор"
+
+msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
+msgstr "GPU сонгохын тулд хоёр буюу түүнээс дээш нийцтэй график карт хэрэгтэй. Одоогоор програмууд системийн өгөгдмөлийг ашиглаж байна."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Зарим график драйвер тус бүр карт сонгохыг дэмждэггүй."
+
+msgid "Application preferences"
+msgstr "Програмын тохиргоо"
+
+msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
+msgstr "Програм өөрийн сонгосон GPU-гаа ашиглахын тулд түүнийг бүрэн хаагаад дахин нээнэ үү. Зарим програм график картаа өөрөө сонгодог."
+
+msgid "Customized"
+msgstr "Захиалгат"
+
+msgid "Search applications"
+msgstr "Програм хайх"
+
+msgid "No matching applications"
+msgstr "Тохирох програм олдсонгүй"
+
+msgid "Reset to Automatic"
+msgstr "Автомат руу ресетлэх"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (хэрэглэгч)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (систем)"
+
+msgid "Native"
+msgstr "Орон нутгийн"
+
+msgid "System default"
+msgstr "Системийн өгөгдмөл"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU боломжгүй · Автомат ашиглаж байна"
+
+msgid "Specific GPU"
+msgstr "Тодорхой GPU"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Стилусын оролтыг композитор удирддаг."
+
+msgid "UFLinux test page"
+msgstr "UFLinux туршилтын хуудас"
+
+msgid "Teal"
+msgstr "Хөх ногоон"
+
+msgid "Green"
+msgstr "Ногоон"
+
+msgid "Yellow"
+msgstr "Шар"
+
+msgid "Orange"
+msgstr "Улбар шар"
+
+msgid "Pink"
+msgstr "Пинк"
+
+msgid "Slate"
+msgstr "Саарал"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "Загвар хэрэгжлээ. Өнгийг шинэчлэхийн тулд програмууд болон браузераа дахин нээнэ үү."
+
+msgid "Accent color"
+msgstr "Онцлох өнгө"
+
+msgid "Themes"
+msgstr "Загварууд"
+
+msgid "Custom themes"
+msgstr "Захиалгат загварууд"
+
+msgid "Duplicate"
+msgstr "Хуулбарлах"
+
+msgid "Edit"
+msgstr "Засварлах"
+
+msgid "Import…"
+msgstr "Импортлох…"
+
+msgid "Export…"
+msgstr "Экспортлох…"
+
+msgid "Delete"
+msgstr "Устгах"
+
+msgid "Create theme"
+msgstr "Загвар үүсгэх"
+
+msgid "Copy"
+msgstr "Хуулах"
+
+msgid "Blur and transparency"
+msgstr "Манантуулалт ба тунгалаг байдал"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Өндөр контраст нь захиалгат өнгө болон манантуулалтыг түр идэвхгүй болгоно."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Самбарууд болон дэмжигдсэн удирдлагуудын ард байгаа дэвсгэрийг зөөлрүүлнэ."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Хардверын манантуулалт боломжтой болох хүртэл дан өнгөтэй дэвсгэр ашиглана."
+
+msgid "Flatpak themes"
+msgstr "Flatpak загварууд"
+
+msgid "Restore default theme"
+msgstr "Өгөгдмөл загварт буцаах"
+
+msgid "Delete this theme?"
+msgstr "Энэ загварыг устгах уу?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Дэлгэц өгөгдмөл паллет руугаа буцна."
+
+msgid "UFlinux themes"
+msgstr "UFlinux загварууд"
+
+msgid "Choose a local file."
+msgstr "Орон нутгийн файлаа сонгоно уу."
+
+msgid "Invalid theme file"
+msgstr "Буруу загварын файл"
+
+msgid "Custom theme"
+msgstr "Захиалгат загвар"
+
+msgid "Dark"
+msgstr "Харанхуй"
+
+msgid "View"
+msgstr "Харагдац"
+
+msgid "Sidebar"
+msgstr "Хажуугийн самбар"
+
+msgid "Header bar"
+msgstr "Толгойн самбар"
+
+msgid "Card"
+msgstr "Карт"
+
+msgid "Save and apply"
+msgstr "Хадгалах ба хэрэглэх"
+
+msgid "That theme name is already in use."
+msgstr "Тэр загварын нэр аль хэдийн ашиглагдаж байна."
+
+msgid "The theme library is full."
+msgstr "Загварын сан дүүрсэн."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Flatpak програмуудад загвар хэрэглэх"
+
+msgid "No Flatpak apps installed."
+msgstr "Flatpak програм суулгаагүй байна."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "GTK 3 хэв маягийг бүрэн ашиглахын тулд adw-gtk3 Flatpak загвар хоёуланг нь суулгана уу."
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak програмуудын жагсаалтыг гаргаж чадсангүй."
+
+msgid "Sign-in theme"
+msgstr "Нэвтрэх загвар"
+
+msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
+msgstr "Орон нутгийн болон Moonlight нэвтрэлтэд бүх хэрэглэгчдэд үйлчилнэ. Захиалгат өнгөнүүдийг энэ төхөөрөмжид хуулна."
+
+msgid "Theme"
+msgstr "Загвар"
+
+msgid "Sign-in theme saved"
+msgstr "Нэвтрэх загвар хадгалагдлаа"
+
+msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
+msgstr "Цонхыг дээд талын дунд рүү нь чирээд квадратын дээр нь тавина уу. Дүүргэхийн тулд дээд ирмэгийн өөр хэсэг рүү чир."
+
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Наажуулсан цонхны тойрох зай, логик пикселиар"
+
+msgid "Resume recording"
+msgstr "Бичлэгийг үргэлжлүүлэх"
+
+msgid "Software encoding"
+msgstr "Програм хангамжийн кодлолт"
+
+msgid "High dynamic range (HDR)"
+msgstr "Өндөр динамик муж (HDR)"
+
+msgid "6-bit color (SDR only)"
+msgstr "6-бит өнгө (зөвхөн SDR)"
+
+msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
+msgstr "Зарим дэлгэц дээр илүү өндөр резолуци эсвэл шинэчлэлийн давтамж ашиглахын тулд өнгөний нарийвчлалыг бууруулна."
+
+msgid "Plugged in"
+msgstr "Залгасан"
+
+msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
+msgstr "gpu програм график карт тэжээл хэмнэлт өндөр гүйцэтгэл дотоод гадаад график prime offload"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "хаптик чичрэлт мэдрэгчид геймпад сервер Lovense"
+
+msgid "colors presets custom palette import export"
+msgstr "өнгө пресет захиалгат паллет импортлох экспортлох"
+
+msgid "highlight swatches"
+msgstr "онцлох дээж"
+
+msgid "effects translucent glass"
+msgstr "эффект тунгалаг шил"
+
+msgid "application colors"
+msgstr "програмын өнгө"
+
+msgid "login greeter colors"
+msgstr "нэвтрэлт дэлгэц өнгө"
+
+msgid "This display supports SDR output only"
+msgstr "Энэ дэлгэц зөвхөн SDR гаралтыг дэмждэг"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Энэ товчлол аль хэдийн ашиглагдаж байна эсвэл боломжгүй."
+
+msgid "Could not start the haptics service"
+msgstr "Хаптика үйлчилгээг эхлүүлж чадсангүй"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Түгжээгүй орон нутгийн сессид Тохиргоог нээ"
+
+msgid "No haptic device connected"
+msgstr "Хаптика төхөөрөмж холбогдоогүй"
+
+msgid "Haptics service busy"
+msgstr "Хаптика үйлчилгээ завгүй"
+
+msgid "Invalid window rule"
+msgstr "Буруу цонхны дүрэм"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Буруу эсвэл давхардсан гарын товчлол"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "#RRGGBB форматтай өнгө ашиглана уу."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Текст гадаргуу бүр дээр дор хаяж 4.5:1 контрасттай байх ёстой."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Өвөрмөц загварын нэр болон 1 хувилбарын паллет сонгоно уу."
+
+msgid "Unknown theme or accent"
+msgstr "Үл мэдэгдэх загвар эсвэл онцлох өнгө"
+
+msgid "Invalid application selection"
+msgstr "Буруу програм сонголт"
+
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR-ийг идэвхжүүлэхээс өмнө 6-бит өнгийг унтраа"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Хүссэн өнгөний горим энэ дэлгэц дээр боломжгүй"
+
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Дуудлага хийгчид харьяалагдах холбогдсон хаптик сокет хүлээгдэж байна"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Ажиллаж буй цөм UFlinux хаптикийг олгодоггүй"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Нийцэхгүй UFlinux хаптикийн цөмийн интерфэйс"
+
+msgid "Invalid controller connection"
+msgstr "Буруу контроллерын холболт"
+
+msgid "Too many active haptics endpoints"
+msgstr "Идэвхтэй хаптик цэг хэт олон"
+
+msgid "Cannot start the haptics worker"
+msgstr "Хаптика ажилтныг эхлүүлэх боломжгүй"
+
+msgid "Change the sign-in theme"
+msgstr "Нэвтрэх загварыг өөрчлөх"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Нэвтрэх загварыг өөрчлөхөд администраторын зөвшөөрөл шаардагдана"
+
+msgid "Use a virtual haptic controller"
+msgstr "Виртуал хаптик контроллер ашиглах"
+
+msgid "Authorization is required to create a virtual haptic controller"
+msgstr "Виртуал хаптик контроллер үүсгэхэд зөвшөөрөл шаардагдана"
+
+msgid "UFlinux Settings"
+msgstr "UFlinux Тохиргоо"
+
+msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
+msgstr "Машины нэг цонх: сүлжээ болон VPN, дэлгэцүүд болон тэдгээрийн шинэчлэлийн давтамж, аудио төхөөрөмж болон Bluetooth тоног төхөөрөмж, тэжээлийн профайлууд болон ачаалалтын бичилтүүд, хэвлэлт, алслагдсан дэлгэц, мөн дэлгэц өөрөө."
+
+msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
+msgstr "Хийгдэх бүр тутамд UFlinux тохиргооны үйлчилгээ аливаа өөрчлөлтийг хэрэгжүүлдэг тул дэлгэц машиныг дахин эхлүүлсний дараа юу хийх вэ гэхээс илүүтэйгээр одоо юу хийж байгааг харуулна. Суулгалтын үед ч ижил цонх ажилладаг бөгөөд тэнд суулгагдсан машинд шаардлагагүй асуултуудыг л асуудаг."
+
+msgid "Audio"
+msgstr "Аудио"
+
+msgid "First release shipped with UFlinux."
+msgstr "UFlinux-тэй хамт гарсан эхний хувилбар."
