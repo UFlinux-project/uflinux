@@ -133,6 +133,11 @@ impl Portal {
         }
         #[cfg(feature = "account")]
         add!(Account::new(proxy, session_manager.clone()));
+        #[cfg(feature = "screencast")]
+        add!(crate::portals::screencast::ScreenCast::new(
+            proxy.clone(),
+            session_manager.clone()
+        ));
         #[cfg(feature = "notification")]
         add!(Notification::new(Some(session.clone())).await);
         #[cfg(feature = "dynamic_launcher")]

@@ -134,8 +134,13 @@ The built-in capture tool creates a Mutter ScreenCast session for its selected
 display, region or window. It passes a connected PipeWire socket on standard
 input and the selected node in `UFLINUX_PIPEWIRE_NODE` to the bundled
 gpu-screen-recorder. The process owning the session closes it on exit.
-Third-party ScreenCast requests still use the GNOME portal. No permission
-exception is registered for another app.
+
+Apps that use the XDG ScreenCast portal get the UFLinux sharing dialog for
+displays, windows, and virtual displays. After approval, the portal opens a
+Mutter capture session and the XDG frontend gives the app access to the
+selected PipeWire streams. Apps can request remembered selections, which
+require explicit user approval. Closing the app or locking the desktop ends
+the share.
 
 On a software renderer without DMA-BUF, GStreamer encodes H.264 using x264
 and AAC for requested audio. Window video follows the source crop and keeps

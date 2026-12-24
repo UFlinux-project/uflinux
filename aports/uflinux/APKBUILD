@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=113
+pkgrel=114
 pkgdesc="Minimal Alpine desktop with UFlinux Compositor"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="all"
@@ -269,8 +269,8 @@ desktop() {
 	# transaction then needs both.
 	depends="desktop-file-utils uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel python3
-		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak libnotify uflinux-desktop>=0.1.0-r103 uflinux-settings uflinux-screencapture gpu-screen-recorder
-		xdg-desktop-portal xdg-desktop-portal-gnome ptyxis loupe htop gnome-text-editor amberol papers
+		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak libnotify uflinux-desktop>=0.1.0-r104 uflinux-settings uflinux-screencapture gpu-screen-recorder
+		xdg-desktop-portal ptyxis loupe htop gnome-text-editor amberol papers
 		snapshot gnome-calculator gnome-characters gnome-font-viewer
 		fragments celluloid gnome-disk-utility file-roller
 		udisks2 libblockdev dosfstools exfatprogs ntfs-3g ntfs-3g-progs e2fsprogs e2fsprogs-extra
@@ -449,7 +449,7 @@ c695c493550386d622db35d800616b5c7c748a2ec0907ac0dc3606d00aa682844115f757094ec346
 a4771b4313e80d927e7bb2d05925f6b438144926a920b36a525dc2e58d2b442f8ac598c5e45c44f6f4ecc626a71c2b6ada61d3d0e9b37ceeb752d755a3ace9cb  90-uflinux.gschema.override
 0233ac359f17c3ee19aa4cf6983216f821ab0f78660a0f3ff3f105139695cd10639163731ee99c2748d182daef1d6027e478e1587f639b5dfef05736e12c1a0a  45-uflinux-fonts.conf
 e66c6e8e3c9381090221eb26517651c62dae180f1df7afac010d9e900da1e552fa22aa7b759724ad1a12592c50a44c119f0ed2103baacc3befa381fdeaa5096c  firefox-defaults.js
-7f881f33c300407f4220a5069ac9dea310b26b023430be89fc53570f5e7b765511589c6b61effe297cf7f490ccbe4466af360c18abb68dc738b43ec21b377253  uflinux-portals.conf
+a1b6af3ca590d7b597b019a6d89d00833b51fbe09a61eb8c7f9d8e5881d2ddb56b7cdf267bd80277126dda4349ae2655b7e42a60ede267ecff7e06aa178537d5  uflinux-portals.conf
 500f2d053dca7bad561db6243ea4dae415297d0d2fa6f013eb7c8da0e8f514941fffa7fc0433a614fcd44ab19848f920b7d07fbffdb8ecfe5076a43b94642fa5  greetd-installed.toml
 8e62b096b1fd9fbdff19d48c1fc6448b186abaa22708d65da0d4c80c45f2eeac305eeea95dc290ac5e7791a1429a7cb4699b95f4372e6dba588712ee96ef07b7  greetd-live.toml
 bbf0435b3dba10dc9950f1db4cf1e19ef99d445d1f23a2ca8fc0163007fa860ec405d9f92c9ac05f6a9dd72028b8fc7e0f6d8dfc492acc0850df806672093f73  greetd.pam

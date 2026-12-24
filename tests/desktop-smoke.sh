@@ -102,7 +102,7 @@ dbus-update-activation-environment WAYLAND_DISPLAY XDG_RUNTIME_DIR XDG_CURRENT_D
 wayland-info > "$results/wayland.txt"
 grep -q xdg_wm_base "$results/wayland.txt"
 # Start PipeWire before anything can D-Bus-activate the portals.
-# GNOME handles ScreenCast. The desktop handles screenshots and global shortcuts.
+# The desktop handles ScreenCast, screenshots and global shortcuts.
 # Alpine 3.25 removed the pipewire-launcher shim that stood here, so this starts
 # what the session's own autostart starts: the server, then the policy, then the
 # PulseAudio endpoint.
@@ -230,7 +230,7 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
                 --method org.uflinux.MissionCenter.Telemetry1.NetworkTotals 2>&1 || :
         } > "$results/mission-center-telemetry.txt"
     fi
-    # Wait until xdg-desktop-portal discovers the GNOME backend.
+    # Wait until xdg-desktop-portal discovers the UFLinux ScreenCast backend.
     screencast_ready=0
     for _attempt in $(seq 1 30); do
         if gdbus call --session --dest org.freedesktop.portal.Desktop \
@@ -244,19 +244,12 @@ if [ "${UFLINUX_TEST_PORTALS:-}" = 1 ]; then
         echo 'ScreenCast portal interface was never exported' >&2
         exit 1
     fi
-    for backend in uflinux gnome; do
-        backend_ready=0
-        for _attempt in $(seq 1 30); do
-            if gdbus call --session --dest org.freedesktop.DBus \
-                --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner \
-                "org.freedesktop.impl.portal.desktop.$backend" | grep -q true; then backend_ready=1; break; fi
-            sleep 1
-        done
-        if [ "$backend_ready" != 1 ]; then
-            echo "Portal backend $backend did not register on D-Bus" >&2
-            exit 1
-        fi
-    done
+    gdbus call --session --dest org.freedesktop.DBus \
+        --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner \
+        org.freedesktop.impl.portal.desktop.uflinux | grep -q true
+    gdbus call --session --dest org.freedesktop.DBus \
+        --object-path /org/freedesktop/DBus --method org.freedesktop.DBus.NameHasOwner \
+        org.freedesktop.impl.portal.desktop.gnome | grep -q false
     python3 /project/tests/desktop-picker-protocol.py
 fi
 ptyxis --standalone --title=UFLinux-Smoke -x 'sleep 600' > "$results/ptyxis.log" 2>&1 &
@@ -312,4 +305,11 @@ if grep -Eiq 'panicked at|thread.*panicked|CRITICAL|assertion.*failed' "$results
 fi
 python3 "$(dirname "$0")/compositor_control.py" screenshot "$results/desktop.png"
 ps -o pid,rss,args -p "$compositor","$panel","$terminal" > "$results/memory.txt"
+if [ "${UFLINUX_TEST_PORTALS:-0}" = 1 ]; then
+    # The final ScreenCast case locks this disposable compositor.
+    if ! python3 /project/tests/desktop-screencast-protocol.py > "$results/portal-stream.txt" 2>&1; then
+        cat "$results/portal-stream.txt" >&2
+        exit 1
+    fi
+fi
 printf '%s\n' 'headless compositor, configuration, panel, terminal, toplevel controls, missing battery, audio volume changes and the notification service passed' > "$results/result.txt"

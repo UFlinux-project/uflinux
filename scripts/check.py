@@ -283,7 +283,7 @@ check("color-scheme='prefer-dark'" in override, \
     "the image must set the colour scheme AdwStyleManager and GTK both read")
 portal = (ROOT / "settings/desktop/data/uflinux.portal").read_text()
 check("DBusName=org.freedesktop.impl.portal.desktop.uflinux" in portal)
-check(len(re.findall(r"org.freedesktop.impl.portal.\w+;", portal)) == 15)
+check(len(re.findall(r"org.freedesktop.impl.portal.\w+;", portal)) == 16)
 cursors = (ROOT / "aports/simp1e-cursors/APKBUILD").read_text()
 for source in ("simp1e-cursors", "cursor-generator"):
     check(lock["sources"][source]["sha512"] in cursors, f"simp1e-cursors recipe must pin {source}")
@@ -321,11 +321,14 @@ for manifest in ("settings/daemon/Cargo.toml", "settings/system/Cargo.toml",
               if "adwaita" in name or "adwaita" in str(spec)}
     check(not linked, f"{manifest} must not depend on libadwaita, links {linked}")
 apk_tools = (ROOT / "aports/apk-tools/APKBUILD").read_text()
-for variable, key in (("pkgver", "version"), ("pkgrel", "revision")):
-    check(f'{variable}={lock["apk-tools"][key]}\n' in apk_tools, \
+apk_tools_lock = lock["apk-tools"]
+for variable, key in (("pkgver", "version"), ("pkgrel", "revision"), ("_upstreamver", "upstream_version")):
+    check(f'{variable}={apk_tools_lock[key]}\n' in apk_tools, \
         f"apk-tools {variable} differs from the source lock")
-check(f'/apk-tools-$pkgver-r$pkgrel/' in apk_tools, \
-    "the recipe must name its release asset with its own revision, not a literal one")
+check(apk_tools_lock["version"] == f'99.{apk_tools_lock["upstream_version"]}',
+      "apk-tools package version must prefix the upstream version with 99")
+check('/apk-tools-$_upstreamver-r$pkgrel/apk-tools-v$_upstreamver.tar.gz' in apk_tools,
+      "apk-tools must fetch the mirrored upstream source archive")
 import apk3
 check(f"version={apk3.VERSION}\n" in (ROOT / "repository/toolchain/bootstrap.sh").read_text(),
       "manual and CI bootstrap clients must use the same signed seed")

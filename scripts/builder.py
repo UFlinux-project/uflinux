@@ -1933,6 +1933,14 @@ class Builder:
         # Only the live session should pull in the installation tools.
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb",
                     "uflinux", *browser_packages(self.args.arch))
+        self.chroot("sh", "-ec", """
+            for package in xdg-desktop-portal-gnome nautilus papers-nautilus; do
+                if apk info -e "$package"; then
+                    echo "Default desktop pulled in $package" >&2
+                    exit 1
+                fi
+            done
+        """)
         self.chroot("sh", "-ec", "! apk info -e uflinux-install")
         self.chroot("sh", "-ec", "! apk info -e uflinux-ananicy")
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", ananicy_sources.PACKAGE)

@@ -22,6 +22,8 @@ pub mod lockdown;
 pub mod notification;
 #[cfg(feature = "print")]
 pub mod print;
+#[cfg(feature = "screencast")]
+pub mod screencast;
 #[cfg(feature = "settings")]
 pub mod settings;
 #[cfg(feature = "usb")]

@@ -19,12 +19,9 @@ parking_lot = "0.12"
 rustix = { version = "1", features = ["fs", "pipe", "process"] }
 serde = { version = "1", features = ["derive"] }
 thiserror = "2"
-tokio = { version = "1", features = ["macros", "rt", "sync"] }
+tokio = { version = "1", features = ["macros", "rt", "sync", "time"] }
 tracing = "0.1"
 zbus = { version = "5", default-features = false, features = ["tokio"] }
-
-[dev-dependencies]
-tokio = { version = "1", features = ["time"] }
 
 [features]
 default = [
@@ -39,6 +36,7 @@ default = [
   "lockdown",
   "notification",
   "print",
+  "screencast",
   "settings",
   "usb",
 ]
@@ -54,5 +52,6 @@ inhibit = []
 lockdown = []
 notification = ["dep:gdk-pixbuf"]
 print = ["dep:fastrand"]
+screencast = []
 settings = []
 usb = []

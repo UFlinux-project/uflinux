@@ -29,11 +29,12 @@ class PortalTests(unittest.TestCase):
         config = ConfigParser()
         config.read_string(read(UFLINUX / 'uflinux-portals.conf'))
         self.assertEqual(config['preferred']['default'], 'uflinux')
-        self.assertEqual(config['preferred']['org.freedesktop.impl.portal.ScreenCast'], 'gnome')
+        self.assertEqual(config['preferred']['org.freedesktop.impl.portal.ScreenCast'], 'uflinux')
         portal = read(ROOT / "settings/desktop/data/uflinux.portal")
-        for interface in ("Screenshot", "GlobalShortcuts"):
+        for interface in ("ScreenCast", "Screenshot", "GlobalShortcuts"):
             self.assertIn("org.freedesktop.impl.portal." + interface + ";", portal)
         self.assertNotIn('xdg-desktop-portal-wlr', self.apkbuild)
+        self.assertNotIn('xdg-desktop-portal-gnome', self.apkbuild)
 
     def test_desktop_meta_pulls_in_the_capture_stack(self):
         desktop = self.apkbuild.split('desktop() {')[1]

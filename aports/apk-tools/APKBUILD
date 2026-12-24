@@ -1,11 +1,10 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
-# The package manager of the distribution has to be the newest apk on the machine: an
-# image installs Alpine's apk first and then upgrades, and an apk taken from Alpine reads
-# this feed's index without the Zstandard decoder, which loses every UFLinux package from
-# the transaction. Alpine's own version therefore has to be matched here, revision first.
+# The 99 prefix makes the Zstandard-enabled UFLinux build sort ahead of Alpine's
+# apk-tools when both repositories are enabled.
 pkgname=apk-tools
-pkgver=3.0.15
+pkgver=99.3.0.15
 pkgrel=100
+_upstreamver=3.0.15
 pkgdesc="Alpine Package Keeper with UFLinux Zstandard support"
 arch="x86_64 aarch64 riscv64 ppc64le"
 url="https://gitlab.alpinelinux.org/alpine/apk-tools"
@@ -20,9 +19,9 @@ subpackages="libapk $pkgname-static:static"
 # the build runners with 418 for an archive download, and Alpine's own distfiles mirror
 # carries a version only once its build bot has fetched it, which lags a release by days.
 # The asset holds the unchanged archive: the checksum below is Alpine's own for this tag.
-source="https://github.com/UFlinux-project/uflinux/releases/download/apk-tools-$pkgver-r$pkgrel/apk-tools-v$pkgver.tar.gz
+source="https://github.com/UFlinux-project/uflinux/releases/download/apk-tools-$_upstreamver-r$pkgrel/apk-tools-v$_upstreamver.tar.gz
  repo-hash-sha1.patch build.sh"
-builddir="$srcdir/apk-tools-v$pkgver"
+builddir="$srcdir/apk-tools-v$_upstreamver"
 
 build() {
     VERSION="$pkgver-r$pkgrel" sh "$srcdir/build.sh"
