@@ -1829,6 +1829,10 @@ pub enum PrintingSystemAction {
     },
     TestPage {
         name: String,
+        /// The job title the print queue shows. The helper has no catalog of its
+        /// own, so the window that asks for the page sends the wording it shows.
+        #[serde(default)]
+        title: Option<String>,
     },
 }
 /// What the in-package uflinux-rds-system helper is allowed to do over its own
@@ -2355,6 +2359,7 @@ mod rdp_tests {
                 Action::PrintingSystem {
                     operation: PrintingSystemAction::TestPage {
                         name: "Office".into(),
+                        title: None,
                     },
                 },
             ),

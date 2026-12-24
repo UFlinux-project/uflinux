@@ -259,6 +259,7 @@ fn printer_row(app: &Rc<App>, queue: &PrinterQueue) -> adw::ExpanderRow {
                 Action::PrintingSystem {
                     operation: PrintingSystemAction::TestPage {
                         name: target.clone(),
+                        title: Some(tr("UFLinux test page").into()),
                     },
                 },
                 Some(button.clone().upcast()),

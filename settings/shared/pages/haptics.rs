@@ -12,6 +12,11 @@ use std::{
     time::Duration,
 };
 
+/// The heading of a group that shows none. Spelled as a constant rather than as
+/// `""` at the call site because `section` is one of the domain's translatable
+/// keywords, and xgettext would extract the empty literal, warn that an empty
+/// msgid is reserved for the catalog's header entry, and drop it anyway.
+const NO_HEADING: &str = "";
 const fn hmark(text: &'static str) -> &'static str {
     text
 }
@@ -792,7 +797,7 @@ fn selected_group(dropdown: &gtk::DropDown, names: &[String]) -> Option<String> 
         .cloned()
 }
 fn device(app: &Rc<App>, body: &gtk::Box, d: &Device, s: &State) {
-    let outer = section(body, "");
+    let outer = section(body, NO_HEADING);
     let summary = column();
     let summary_header = info(app, d, false);
     summary.append(&summary_header);

@@ -356,8 +356,10 @@ fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
     ));
     let policy = app.state.borrow().idle.clone();
     let mut fields = Vec::new();
-    for (name, battery) in [("Plugged in", false), ("Battery", true)] {
-        let controls = group_box(name);
+    // Translated here rather than at `group_box`: a literal that reaches a keyword call
+    // through a variable is invisible to `xgettext`, and this heading had no `msgid`.
+    for (name, battery) in [(tr("Plugged in"), false), (tr("Battery"), true)] {
+        let controls = group_box(&name);
         parent.append(&controls);
         for (label, minutes) in [
             flyout::mark("Dim backlight"),

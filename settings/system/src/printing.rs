@@ -138,7 +138,7 @@ pub fn execute(action: PrintingSystemAction) -> Result<Value> {
             let _ = command(flow, &[&name], 20);
             Ok(json!({"ok": true}))
         }
-        TestPage { name } => {
+        TestPage { name, title } => {
             valid_printer(&name)?;
             if !queue_names().contains(&name) {
                 return Err(format!("{name} is not a configured printer"));
@@ -146,11 +146,10 @@ pub fn execute(action: PrintingSystemAction) -> Result<Value> {
             if !Path::new(TEST_PAGE).exists() {
                 return Err(crate::mark("The CUPS test page is missing from this image").into());
             }
-            command(
-                "/usr/bin/lp",
-                &["-d", &name, "-t", "UFLinux test page", TEST_PAGE],
-                20,
-            )?;
+            // The queue keeps the title the caller's language wrote; the fallback is
+            // what an older Settings window sends.
+            let title = title.as_deref().unwrap_or("UFLinux test page");
+            command("/usr/bin/lp", &["-d", &name, "-t", title, TEST_PAGE], 20)?;
             Ok(json!({"ok": true}))
         }
     }
