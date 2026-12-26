@@ -530,7 +530,7 @@ fi
 """
 
 
-def wait_handoff(child, live=False, *, overlay=True):
+def wait_handoff(child, live=False, *, overlay=True, state=None, out=None):
     guest(child, """
         for i in $(seq 1 60); do
             if [ -f /run/uflinux-splash/completed ] && [ ! -e /run/uflinux-splash/started ] &&
@@ -542,25 +542,35 @@ def wait_handoff(child, live=False, *, overlay=True):
         # Each check on its own is a file test that says nothing about why the
         # handoff was not the smooth one, so the state the daemon left behind is
         # printed rather than guessed at from the console recording.
-        guest(child, """
-            state=/run/uflinux-splash
-            if grep -qw 'uflinux[.]smooth_boot=1' /proc/cmdline &&
-                grep -q '^Presented greeter crossfade$' "$state/daemon.log" &&
-                test ! -e "$state/released" && test ! -e /run/uflinux-first-frame &&
-                test ! -d /run/uflinux-handoff; then exit 0; fi
-            echo 'Expected a smooth boot handed off to a crossfaded greeter'
-            echo 'kernel command line:'
-            cat /proc/cmdline
-            echo 'splash state:'
-            ls -la "$state" || :
-            echo 'daemon log:'
-            cat "$state/daemon.log" || :
-            echo 'greeter log:'
-            cat "$state/greeter.log" || :
-            echo 'handoff directory:'
-            ls -la /run/uflinux-handoff || :
-            exit 1
-        """)
+        try:
+            guest(child, """
+                state=/run/uflinux-splash
+                if grep -qw 'uflinux[.]smooth_boot=1' /proc/cmdline &&
+                    grep -q '^Presented greeter crossfade$' "$state/daemon.log" &&
+                    test ! -e "$state/released" && test ! -e /run/uflinux-first-frame &&
+                    test ! -d /run/uflinux-handoff; then exit 0; fi
+                echo 'Expected a smooth boot handed off to a crossfaded greeter'
+                echo 'kernel command line:'
+                cat /proc/cmdline
+                echo 'splash state:'
+                ls -la "$state" || :
+                echo 'daemon log:'
+                cat "$state/daemon.log" || :
+                echo 'greeter log:'
+                cat "$state/greeter.log" || :
+                echo 'greeter processes:'
+                ps www | grep -E 'greetd|uflinux-compositor|uflinux-lockscreen' | grep -v grep || :
+                echo 'handoff directory:'
+                ls -la /run/uflinux-handoff || :
+                exit 1
+            """)
+        except RuntimeError:
+            # Once the daemon has cleaned its state away the screen is the only
+            # witness left, so record what the greeter actually drew.
+            if state is not None and out is not None:
+                with qmp(state) as request:
+                    request("screendump", {"filename": str(out / "handoff-failure.ppm")})
+            raise
     elif not overlay:
         # A failed SquashFS check still boots live, using the offline APKs.
         guest(child, "grep -q ' / tmpfs ' /proc/mounts && test -e /run/uflinux-live")
@@ -798,7 +808,7 @@ def main():
                 child.expect(PASSWORD_PROMPT)
                 child.sendline("uflinux-test-password")
                 child.expect(SHELL_PROMPT)
-                wait_handoff(child)
+                wait_handoff(child, state=state, out=out)
             splash_report["installed_handoff_without_daemon"] = True
             try:
                 handoff_seconds = time.monotonic() - installed_start

@@ -45,6 +45,7 @@ static void boot_clear(void)
 
 static gboolean boot_expired(gpointer data)
 {
+    g_message("Splash handoff: no presented frame before the deadline");
     boot_timeout = 0;
     boot_clear();
     return G_SOURCE_REMOVE;
@@ -102,6 +103,7 @@ static gboolean boot_presented(ClutterStage *stage, ClutterStageView *view, Clut
         boot_wait(stage);
         return FALSE;
     }
+    g_message("Splash handoff: fading the frozen frame away");
     g_signal_connect(boot_cover, "transition-stopped::opacity", G_CALLBACK(boot_finished), stage);
     clutter_actor_save_easing_state(boot_cover);
     clutter_actor_set_easing_duration(boot_cover, 180);
@@ -113,8 +115,15 @@ static gboolean boot_presented(ClutterStage *stage, ClutterStageView *view, Clut
 
 static void boot_start(UfPlugin *self, ClutterActor *stage)
 {
-    if ((strcmp(role, "greeter") && strcmp(role, "oobe")) ||
-        access("/run/uflinux-first-frame", W_OK) || access("/run/uflinux-handoff", X_OK)) return;
+    if (strcmp(role, "greeter") && strcmp(role, "oobe")) return;
+    if (access("/run/uflinux-first-frame", W_OK)) {
+        g_message("Splash handoff: nothing to answer");
+        return;
+    }
+    if (access("/run/uflinux-handoff", X_OK)) {
+        g_message("Splash handoff: no frame was handed over");
+        return;
+    }
     for (GList *l = clutter_stage_peek_stage_views(CLUTTER_STAGE(stage)); l; l = l->next) {
         MtkRectangle bounds;
         clutter_stage_view_get_layout(l->data, &bounds);
@@ -134,7 +143,10 @@ static void boot_start(UfPlugin *self, ClutterActor *stage)
         clutter_actor_set_content(output, image);
         clutter_actor_add_child(boot_cover, output);
     }
-    if (!boot_cover) return;
+    if (!boot_cover) {
+        g_message("Splash handoff: no frame for these outputs");
+        return;
+    }
     g_signal_connect_object(stage, "after-paint", G_CALLBACK(boot_painted), self, 0);
     g_signal_connect_object(meta_backend_get_monitor_manager(self->backend), "monitors-changed",
                             G_CALLBACK(boot_clear), self, G_CONNECT_SWAPPED);

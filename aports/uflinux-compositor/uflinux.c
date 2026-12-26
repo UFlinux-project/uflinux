@@ -1120,7 +1120,10 @@ static void presented(ClutterStage *stage, ClutterStageView *view, ClutterFrameI
     int fd = open("/run/uflinux-first-frame", O_WRONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
     if (fd >= 0) {
         g_autofree char *ack = g_strconcat(role, boot_crossfaded ? " crossfade" : "", NULL);
-        if (write(fd, ack, strlen(ack)) < 0) g_warning("Splash handoff failed");
+        if (write(fd, ack, strlen(ack)) < 0)
+            g_warning("Splash handoff failed");
+        else
+            g_message("Splash handoff: answered %s", ack);
         close(fd);
     }
 }
@@ -1129,7 +1132,10 @@ static void first_frame(MetaWindowActor *actor, UfPlugin *self)
 {
     if (!painted && clutter_actor_is_mapped(CLUTTER_ACTOR(actor))) {
         painted = TRUE;
-        if (boot_cover && !boot_views) boot_wait(CLUTTER_STAGE(meta_backend_get_stage(self->backend)));
+        if (boot_cover && !boot_views) {
+            g_message("Splash handoff: the greeter has a first frame");
+            boot_wait(CLUTTER_STAGE(meta_backend_get_stage(self->backend)));
+        }
         clutter_actor_queue_redraw(CLUTTER_ACTOR(actor));
     }
 }
