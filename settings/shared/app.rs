@@ -1343,7 +1343,10 @@ impl App {
         content.add_css_class("quick");
         let (banner, strip) = widgets::error_banner();
         // A collapsed banner still occupies a row gap in GtkBox.
-        strip.bind_property("revealed", &strip, "visible").sync_create().build();
+        strip
+            .bind_property("revealed", &strip, "visible")
+            .sync_create()
+            .build();
         content.append(&strip);
         self.banner.borrow_mut().push(banner);
         pages::quick(self, &content, panel);

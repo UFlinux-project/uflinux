@@ -330,7 +330,12 @@ fn settings_window() {
                 app.receive_snapshot(&network_change);
                 settle();
                 check_name(&root, "eth0");
-                network_change.network.services.last_mut().unwrap().interface = "enp1s0".into();
+                network_change
+                    .network
+                    .services
+                    .last_mut()
+                    .unwrap()
+                    .interface = "enp1s0".into();
                 app.receive_snapshot(&network_change);
                 settle();
                 check_name(&root, "enp1s0");

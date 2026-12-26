@@ -530,7 +530,7 @@ fi
 """
 
 
-def wait_handoff(child, live=False):
+def wait_handoff(child, live=False, *, overlay=True):
     guest(child, """
         for i in $(seq 1 60); do
             if [ -f /run/uflinux-splash/completed ] && [ ! -e /run/uflinux-splash/started ] &&
@@ -546,7 +546,10 @@ def wait_handoff(child, live=False):
             test ! -e /run/uflinux-first-frame
             test ! -d /run/uflinux-handoff
         """)
-    if live:
+    elif not overlay:
+        # A failed SquashFS check still boots live, using the offline APKs.
+        guest(child, "grep -q ' / tmpfs ' /proc/mounts && test -e /run/uflinux-live")
+    else:
         guest(child, """
             grep -q ' / overlay ' /proc/mounts &&
             grep -q ' /run/desktop squashfs ro,' /proc/mounts &&

@@ -149,7 +149,22 @@ create_image_iso() {
 		sed -i 's|device;:\\boot|device;:,\\boot|' "$chrp" || return 1
 		grep -Fq '&device;:,\boot\grub\powerpc.elf' "$chrp" || return 1
 	fi
-	/usr/lib/uflinux/grub/bin/grub-mkrescue --output "${OUTDIR}/${output_filename}" "$DESTDIR" -follow-links -sysid LINUX -volid "$(gen_volid)" || return 1
+	# GRUB enables an Apple partition when building x86 EFI media. Switch
+	# xorriso back to native commands after the mkisofs arguments.
+	set --
+	if [ "$ARCH" = x86_64 ]; then
+		set -- -- -hfsplus off
+	fi
+	/usr/lib/uflinux/grub/bin/grub-mkrescue --output "${OUTDIR}/${output_filename}" "$DESTDIR" -follow-links -sysid LINUX -volid "$(gen_volid)" "$@" || return 1
+	if [ "$ARCH" = x86_64 ]; then
+		local layout
+		layout=$(xorriso -indev "${OUTDIR}/${output_filename}" -report_system_area plain) || return 1
+		# xorriso prints GPT type GUIDs in on-disk byte order.
+		if echo "$layout" | grep -Eq '^System area summary:.* APM|^GPT type GUID .*005346480000aa11aa1100306543ecac'; then
+			echo "Unexpected Apple partition on x86_64 installer media" >&2
+			return 1
+		fi
+	fi
 	if [ "$ARCH" = ppc64le ]; then
 		xorriso -osirrox on -indev "${OUTDIR}/${output_filename}" -extract /ppc/bootinfo.txt /tmp/uflinux-bootinfo.txt || return 1
 		cmp "$chrp" /tmp/uflinux-bootinfo.txt || return 1

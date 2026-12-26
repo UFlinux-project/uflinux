@@ -56,10 +56,12 @@ fn network_addresses() {
     paint("wifi-ipv6");
     let check = |address: &str| {
         let subtitle = find(&card, &|widget| {
-            widget
-                .downcast_ref::<gtk::Label>()
-                .is_some_and(|label| label.text().split_once('\n')
-                    .is_some_and(|(status, ip)| !status.is_empty() && ip == address))
+            widget.downcast_ref::<gtk::Label>().is_some_and(|label| {
+                label
+                    .text()
+                    .split_once('\n')
+                    .is_some_and(|(status, ip)| !status.is_empty() && ip == address)
+            })
         })
         .expect("address in quick subtitle");
         let details = subtitle.ancestor(gtk::Button::static_type()).unwrap();

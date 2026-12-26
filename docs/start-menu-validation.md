@@ -28,8 +28,8 @@ has since been merged into the taskbar binary, so the current Start menu runs in
   clicks, direct taskbar switching to quick settings, explicit output selection,
   output removal, fractional scaling and a 640×480 output.
 - A private login1 fixture records and denies power operations. Cancel produces
-  no operation; confirmed Restart sends one interactive request and preserves
-  the menu and its error on denial. No host power action is issued by these tests.
+  no operation. Confirming Restart closes Start and sends one interactive request.
+  A desktop notification explains the denial. The tests issue no host power action.
 - Closing the last window exits the GUI. Opening Start while full Settings is
   open reuses its process. Menu models, subscriptions and widgets are released.
 

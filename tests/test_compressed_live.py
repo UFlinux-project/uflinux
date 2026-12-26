@@ -55,6 +55,10 @@ if [ "$FAIL" = 1 ]; then exit 1; fi
                     test -z "$(ls -A scratch)"
                     if grep -F "$TMPDIR/" /proc/self/mountinfo; then exit 1; fi
                 done
+                LC_ALL=C unsquashfs -s media/desktop.squashfs > superblock
+                grep -qx 'Compression zstd' superblock
+                grep -Eq '^[[:space:]]+compression-level 9$' superblock
+                grep -qx 'Block size 262144' superblock
                 unsquashfs -d extracted media/desktop.squashfs
                 test -f extracted/installed
                 for dir in proc dev; do

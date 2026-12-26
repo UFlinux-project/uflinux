@@ -725,7 +725,7 @@ mod tests {
 
     #[test]
     fn a_card_row_names_the_recommended_driver() {
-        assert_eq!(gpu_detail(&gpu("1b80", false)), "PCI id 1b80");
-        assert_eq!(gpu_detail(&gpu("2204", true)), "PCI id 2204");
+        assert_eq!(gpu_detail(&gpu("1b80", false)), "PCI ID 1b80");
+        assert_eq!(gpu_detail(&gpu("2204", true)), "PCI ID 2204");
     }
 }

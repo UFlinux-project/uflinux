@@ -26,9 +26,7 @@ def measure(iso, memory, overlay, out):
         try:
             vm.login(child, 'live', 'live')
             elapsed = time.monotonic() - start
-            vm.wait_handoff(child, live=overlay)
-            if not overlay:
-                vm.guest(child, "grep -q ' / tmpfs ' /proc/mounts && test -e /run/uflinux-live")
+            vm.wait_handoff(child, live=True, overlay=overlay)
             report = vm.try_live_desktop(child, state, out, start)
             report.update(boot_seconds=round(elapsed, 2), iso_bytes=iso.stat().st_size,
                           memory_mib=memory, overlay=overlay)

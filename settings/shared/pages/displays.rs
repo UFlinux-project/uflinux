@@ -50,7 +50,9 @@ impl ScaleSlider {
     }
 
     fn set_mode(&self, index: u32, config: &mut OutputConfig) {
-        let supported = self.modes.get(index as usize)
+        let supported = self
+            .modes
+            .get(index as usize)
             .map(|mode| mode.choices(&mut config.adaptive_sync));
         let (values, selected) = scale_choices(supported, config.scale);
         config.scale = values[selected];

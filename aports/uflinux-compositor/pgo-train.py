@@ -54,6 +54,17 @@ render()
 image.destroy()
 wait_for(lambda: not call("ListWindows")[0])
 
+# The desktop owns the overview. Receive its activation on the private
+# training bus so we can check the compositor forwarded the active output.
+requests = []
+desktop = Gio.SimpleActionGroup.new()
+overview = Gio.SimpleAction.new("overview", GLib.VariantType.new("s"))
+overview.connect("activate", lambda _, output: requests.append(output.get_string()))
+desktop.add_action(overview)
+bus.export_action_group("/org/uflinux/Desktop", desktop)
+call("RequestName", "(su)", "org.uflinux.Desktop", 4, dest="org.freedesktop.DBus",
+     path="/org/freedesktop/DBus", interface="org.freedesktop.DBus")
+
 windows = []
 for i in range(4):
     window = Gtk.Window(title=f"Editor {i}", decorated=False)
@@ -71,11 +82,14 @@ for i, window in enumerate(windows):
     action("minimize", target)
     action("restore", target)
     action("focus", target)
-    for picker in ("overview", "snap"):
-        action(picker)
-        if not call("TestState")[4]:
-            raise RuntimeError(f"{picker} failed to open")
-        action(picker)
+    action("overview")
+    wait_for(lambda: requests)
+    if requests.pop() != call("TestState")[0][0][0]:
+        raise RuntimeError("overview requested on the wrong output")
+    action("snap")
+    if not call("TestState")[4]:
+        raise RuntimeError("snap failed to open")
+    action("snap")
 
 # A keyboard-only session needs no PipeWire daemon.
 session, = call("CreateSession", dest=remote, path="/org/gnome/Mutter/RemoteDesktop", interface=remote)

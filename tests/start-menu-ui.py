@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real GTK/UFlinux launcher interactions in the private desktop smoke session."""
 import json
-from compositor_control import mode, scale, screenshot, state as compositor_state, output as hotplug_output, pointer_click, primary_size
+from compositor_control import mode, scale, screenshot, state as compositor_state, output as hotplug_output, pointer_click, pointer_move, primary_size
 import os
 from pathlib import Path
 import signal
@@ -383,6 +383,11 @@ try:
         if json.loads(status)['ready']: break
         time.sleep(.05)
     else: raise AssertionError('Resident Start menu was not prepared')
+    # Give the headless seat keyboard and pointer capabilities before GTK
+    # tries to focus Start. Shift alone leaves the focused application intact.
+    command('wtype', '-k', 'Shift_L')
+    width, height = primary_size()
+    pointer_move(width // 2, height // 2)
     # Take down a provider an earlier test activated. Whether the desktop starts
     # it on its own is what the check after opening Start says.
     stop_search_provider()
@@ -488,11 +493,13 @@ try:
     # and ask for a second crawl before blaming the entry for a miss.
     search(search_file.stem)
     status = wait_for_quiet_index()
-    hit = search_until(search_file.stem, search_file.name)
-    if not hit:
+    # A quiet provider can still have an index from the previous session.
+    # Refresh a confirmed miss before polling the UI for up to five minutes.
+    reply = provider_search(search_file.stem)
+    if isinstance(reply, dict) and reply.get('total') == 0:
         reindex()
         status = wait_for_quiet_index()
-        hit = search_until(search_file.stem, search_file.name)
+    hit = search_until(search_file.stem, search_file.name)
     assert hit, ('Start search did not show the indexed file: %s' % json.dumps(
         # The provider's own answer separates an index that never held the file from
         # an entry that was not told to ask again.
@@ -618,11 +625,16 @@ try:
     click(restart)
     confirms = wait(lambda: [a for a in tree() if name_of(a)=='Restart' and role_of(a) in ('button','push button') and a!=restart], 'Restart confirmation missing')
     click(confirms[-1])
-    wait(lambda: any('Fixture denied power operation' in (name_of(a) or '') for a in tree()), 'Authorization denial was not shown inline')
-    assert menu(), 'Denial dismissed Start'
+    wait(lambda: not menu(), 'Confirmed Restart did not dismiss Start')
+    def denial_notification():
+        frame = find('Notifications', 'frame')
+        if frame:
+            labels = [name_of(a) or '' for a in tree(frame) if role_of(a) == 'label']
+            return 'Action could not be completed' in labels and any(
+                'Fixture denied power operation' in label for label in labels)
+    wait(denial_notification, 'Desktop notification did not explain the authorization denial')
     calls = [json.loads(line) for line in Path('/tmp/uflinux-login1-actions.log').read_text().splitlines()]
     assert calls == [{'method':'Reboot','interactive':True}], calls
-    close_menu()
     # Modifier-only binds must not steal existing combinations.
     command('wtype', '-k', 'Super_L'); wait(menu, 'Left Super did not open Start')
     command('wtype', '-k', 'Super_L'); wait(lambda: not menu(), 'Left Super did not toggle Start closed')

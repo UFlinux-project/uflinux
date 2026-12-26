@@ -498,7 +498,7 @@ fn set(
         };
         if actual != value {
             return Err(crate::mark("The monitor reported {actual} after the write")
-                .replace("{actual}", &actual)
+                .replace("{actual}", &actual.to_string())
                 .into());
         }
     }
