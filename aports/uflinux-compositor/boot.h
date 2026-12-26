@@ -150,5 +150,9 @@ static void boot_start(UfPlugin *self, ClutterActor *stage)
     g_signal_connect_object(stage, "after-paint", G_CALLBACK(boot_painted), self, 0);
     g_signal_connect_object(meta_backend_get_monitor_manager(self->backend), "monitors-changed",
                             G_CALLBACK(boot_clear), self, G_CONNECT_SWAPPED);
-    boot_timeout = g_timeout_add_seconds(10, boot_expired, NULL);
+    // A cold sign-in reads a theme, a font and an icon set before its first frame,
+    // which is nearer twenty seconds than two on an installed machine. Giving the
+    // cover up early is a handoff answered without a crossfade, so the deadline
+    // stays under the release service's own wait and above that start.
+    boot_timeout = g_timeout_add_seconds(25, boot_expired, NULL);
 }
