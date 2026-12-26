@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "சாளர இடைவெளிகள் 0 முதல் 128 பிக்சல்கள் வரை இருக்க வேண்டும்"
 
+msgid "Incoming"
+msgstr "வரும்"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth சேவை தேடலுக்கு sdptool தேவை"
 
@@ -70,6 +73,18 @@ msgstr "சாளரம்"
 msgid "Area"
 msgstr "பகுதி"
 
+msgid "No audio"
+msgstr "ஒலி இல்லை"
+
+msgid "System output"
+msgstr "அமைப்பு வெளியீடு"
+
+msgid "Microphone"
+msgstr "மைக்ரோஃபோன்"
+
+msgid "System output and microphone"
+msgstr "அமைப்பு வெளியீடு மற்றும் மைக்ரோஃபோன்"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "மின்சேமிப்பு, சமநிலை அல்லது செயல்திறனைத் தேர்வுசெய்யவும்"
 
@@ -91,14 +106,78 @@ msgstr "boot_menu என்பதற்கு menu அல்லது hidden ஐ
 msgid "Boot configuration has not been read yet"
 msgstr "தொடக்க அமைப்பு பிஸியாக உள்ளது"
 
+msgid "Missing video bus"
+msgstr "வீடியோ பேருந்து இல்லை"
+
+msgid "Video pipeline timed out"
+msgstr "வீடியோ பைப்லைன் நேரம் முடிந்தது"
+
+msgid "No video received"
+msgstr "வீடியோ கிடைக்கவில்லை"
+
+msgid "{program} is not installed"
+msgstr "{program} நிறுவப்படவில்லை"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire இயக்க நேர கோப்பகம் இல்லை"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire உடன் இணைக்க முடியவில்லை: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "பதிவியைத் தொடங்க முடியவில்லை: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "பதிவாளர் எந்த வீடியோவையும் எழுதவில்லை"
+
+msgid "Recorder failed (exit {code})"
+msgstr "பதிவி தோல்வி (வெளியேறு {code})"
 
 msgid "Recording was interrupted"
 msgstr "பதிவில் இடையூறு ஏற்பட்டது"
 
 msgid "Recorder exited before the request finished"
 msgstr "கோரிக்கை முடிவடையாததால் பதிவாளர் வெளியேறியது"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ரெக்கார்டரின் எதிர்பாராத பதில்: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - திரைப்பிடிப்பு, திரைப் பதிவு\n"
+"\n"
+"பயன்பாடு:\n"
+"  uflinux-screencapture [options]                பிடிப்புத் தேர்வைக் காட்டு\n"
+"  uflinux-screencapture --screenshot [options]   திரைப்பிடிப்பை எடு\n"
+"  uflinux-screencapture --record [options]       பதிவைத் தொடங்கு\n"
+"\n"
+"விருப்பங்கள்:\n"
+"  --target screen|window|area   பிடிப்பு இலக்கைத் தேர்ந்தெடு (இயல்புநிலை: "
+"அமைப்புகளிலிருந்து)\n"
+"  --delay SECONDS               பிடிக்கும் முன் கூடுதல் தாமதம் (அதிகபட்சம் 30)\n"
+"  --stop                        இயங்கும் பதிவை நிறுத்து\n"
+"  --silent                      தோல்வியடைந்தால் அறிவிப்பைக் காட்டாதே\n"
+"  -h, --help                    இந்த உதவியைக் காட்டு\n"
+"\n"
+"திரைப்பிடிப்புகளும் பதிவுகளும் அமைப்புகளில் அமைக்கப்பட்ட கோப்புறையையே பயன்படுத்தும்.\n"
+"பணிக்கோவையிலிருந்து பதிவைக் கட்டுப்படுத்தவும்."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "திரைப் பிடிப்புக்கு layer shell கொண்ட Wayland அமர்வு தேவைப்படுகிறது"
@@ -122,19 +201,26 @@ msgstr "WebM கருவியமைப்பு குறியீட்டா
 msgid "--delay needs a value"
 msgstr "--delay-க்கு ஒரு மதிப்பு தேவை"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "தவறான தாமதம்: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "தாமதம் அதிகபட்சம் {max} வினாடிகளாக இருக்க வேண்டும்"
 
 msgid "--target needs a value"
 msgstr "--target-க்கு ஒரு மதிப்பு தேவை"
 
+msgid "unknown option: {option}"
+msgstr "தெரியாத விருப்பம்: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target-க்கு --screenshot அல்லது --record தேவை"
+
+msgid "unknown target: {target}"
+msgstr "தெரியாத இலக்கு: {target}"
+
+msgid "Drag to select an area"
+msgstr "ஒரு பகுதியைத் தேர்ந்தெடுக்க இழுக்கவும்"
 
 msgid "Start Recording"
 msgstr "பதிவைத் தொடங்கு"
@@ -143,82 +229,14 @@ msgstr "பதிவைத் தொடங்கு"
 msgid "Capture"
 msgstr "பதிவுசெய்"
 
+msgid "Display"
+msgstr "திரை"
+
 msgid "Screenshot"
 msgstr "திரைபடம்"
 
 msgid "Record"
 msgstr "பதிவுசெய்"
-
-msgid "Drag to select an area"
-msgstr "ஒரு பகுதியைத் தேர்ந்தெடுக்க இழுக்கவும்"
-
-msgid "Finding windows…"
-msgstr "சாளரங்களைத் தேடுகிறது…"
-
-msgid "Cancel"
-msgstr "ரத்துசெய்"
-
-msgid "No windows available"
-msgstr "சாளரங்கள் எதுவும் இல்லை"
-
-msgid "Bad GetState reply"
-msgstr "GetState பதில் செல்லாது"
-
-msgid "Screen Capture"
-msgstr "திரை பதிவு"
-
-msgid "Take a screenshot or record the screen"
-msgstr "திரைபடம் எடுக்கவும் அல்லது திரையைப் பதிவு செய்யவும்"
-
-msgid "No audio"
-msgstr "ஒலி இல்லை"
-
-msgid "System output"
-msgstr "அமைப்பு வெளியீடு"
-
-msgid "Microphone"
-msgstr "மைக்ரோஃபோன்"
-
-msgid "System output and microphone"
-msgstr "அமைப்பு வெளியீடு மற்றும் மைக்ரோஃபோன்"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - திரைப்பிடிப்பு, திரைப் பதிவு\n"
-"\n"
-"பயன்பாடு:\n"
-"  uflinux-screencapture [options]                பிடிப்புத் தேர்வைக் காட்டு\n"
-"  uflinux-screencapture --screenshot [options]   திரைப்பிடிப்பை எடு\n"
-"  uflinux-screencapture --record [options]       பதிவைத் தொடங்கு\n"
-"\n"
-"விருப்பங்கள்:\n"
-"  --target screen|window|area   பிடிப்பு இலக்கைத் தேர்ந்தெடு (இயல்புநிலை: அமைப்புகளிலிருந்து)\n"
-"  --delay SECONDS               பிடிக்கும் முன் கூடுதல் தாமதம் (அதிகபட்சம் 30)\n"
-"  --stop                        இயங்கும் பதிவை நிறுத்து\n"
-"  --silent                      தோல்வியடைந்தால் அறிவிப்பைக் காட்டாதே\n"
-"  -h, --help                    இந்த உதவியைக் காட்டு\n"
-"\n"
-"திரைப்பிடிப்புகளும் பதிவுகளும் அமைப்புகளில் அமைக்கப்பட்ட கோப்புறையையே பயன்படுத்தும்.\n"
-"பணிக்கோவையிலிருந்து பதிவைக் கட்டுப்படுத்தவும்."
-
-msgid "Display"
-msgstr "திரை"
 
 msgid "Capture options"
 msgstr "பிடிப்பு விருப்பங்கள்"
@@ -231,3 +249,150 @@ msgstr "தாமதம் (வினாடிகள்)"
 
 msgid "Audio"
 msgstr "ஒலி"
+
+msgid "Cancel"
+msgstr "ரத்துசெய்"
+
+msgid "Finding windows…"
+msgstr "சாளரங்களைத் தேடுகிறது…"
+
+msgid "Window discovery was interrupted"
+msgstr "சாளரக் கண்டறிதல் தடைப்பட்டது"
+
+msgid "No windows available"
+msgstr "சாளரங்கள் எதுவும் இல்லை"
+
+msgid "Bad GetState reply"
+msgstr "GetState பதில் செல்லாது"
+
+msgid "A screen recording is already running"
+msgstr "திரைப் பதிவு ஏற்கனவே இயங்குகிறது"
+
+msgid "Missing session object"
+msgstr "அமர்வு பொருள் இல்லை"
+
+msgid "Missing display connector"
+msgstr "திரை இணைப்பான் இல்லை"
+
+msgid "Missing stream object"
+msgstr "ஓட்டப் பொருள் இல்லை"
+
+msgid "Capture source disappeared"
+msgstr "பிடிப்பு மூலம் மறைந்துவிட்டது"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire ஓடை கிடைக்கவில்லை"
+
+msgid "Missing video pipeline"
+msgstr "வீடியோ பைப்லைன் இல்லை"
+
+msgid "Missing video output"
+msgstr "வீடியோ வெளியீடு இல்லை"
+
+msgid "Missing crop filter"
+msgstr "க்ராப் வடிப்பான் இல்லை"
+
+msgid "Missing video canvas"
+msgstr "வீடியோ கேன்வாஸ் இல்லை"
+
+msgid "Missing crop input"
+msgstr "க்ராப் உள்ளீடு இல்லை"
+
+msgid "Untitled window"
+msgstr "தலைப்பிடப்படாத சாளரம்"
+
+msgid "The selected window was closed"
+msgstr "தேர்ந்தெடுக்கப்பட்ட சாளரம் மூடப்பட்டது"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP திரைப்பிடிப்பைக் குறியாக்கம் செய்ய முடியவில்லை"
+
+msgid "Invalid window list"
+msgstr "சரியல் சிறில பட்டியல்"
+
+msgid "Capture cancelled"
+msgstr "திரைப்பிடிப்பு ரத்து செய்யப்பட்டது"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire சட்டகம் கிடைக்கவில்லை"
+
+msgid "Invalid window crop"
+msgstr "சாளர ஒடுக்கம் தவறு"
+
+msgid "Frame exceeds capture limit"
+msgstr "சட்டகம் பிடிப்பு வரம்பை மீறுகிறது"
+
+msgid "Invalid window stride"
+msgstr "செல்லாத சாளர நடை"
+
+msgid "Missing capture pipeline"
+msgstr "பிடிப்பு ஓடை இல்லை"
+
+msgid "Missing frame sink"
+msgstr "சட்டக ஏற்பான் இல்லை"
+
+msgid "No frame format"
+msgstr "சட்டக வடிவம் இல்லை"
+
+msgid "No frame"
+msgstr "சட்டகம் இல்லை"
+
+msgid "Invalid capture region"
+msgstr "செல்லாத பிடிப்பு பகுதி"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire சட்டகம் வெட்டப்பட்டது"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "இந்த கம்போசிட்டரில் சாளர பிடிப்பு கிடைக்கவில்லை"
+
+msgid "Window capture unavailable"
+msgstr "சாளர பிடிப்பு கிடைக்கவில்லை"
+
+msgid "Screen capture unavailable"
+msgstr "திரை பிடிப்பு கிடைக்கவில்லை"
+
+msgid "The selected screen is unavailable"
+msgstr "தேர்ந்தெடுக்கப்பட்ட திரை கிடைக்கவில்லை"
+
+msgid "Image capture unavailable"
+msgstr "பட பிடிப்பு கிடைக்கவில்லை"
+
+msgid "Shared memory unavailable"
+msgstr "பகிர்வு நினைவகம் கிடைக்கவில்லை"
+
+msgid "Source exceeds capture size limit"
+msgstr "மூலம் பிடிப்பு அளவு வரம்பை மீறுகிறது"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "மூலம் குறைந்த நினைவக முன்னோட்ட வரம்பை மீறுகிறது"
+
+msgid "Unsupported capture format"
+msgstr "ஆதரிக்கப்படாத பிடிப்பு வடிவம்"
+
+msgid "Capture stopped"
+msgstr "பிடிப்பு நிறுத்தப்பட்டது"
+
+msgid "Cannot allocate capture buffer"
+msgstr "பிடிப்பு தாங்கியை ஒதுக்க முடியவில்லை"
+
+msgid "Cannot map capture buffer"
+msgstr "பிடிப்பு தாங்கியை வரைபடமாக்க முடியவில்லை"
+
+msgid "Unsupported capture transform"
+msgstr "ஆதரிக்கப்படாத பிடிப்பு மாற்றம்"
+
+msgid "Cancelled"
+msgstr "ரத்து செய்யப்பட்டது"
+
+msgid "Capture timed out"
+msgstr "பிடிப்பு நேரம் தீர்ந்தது"
+
+msgid "Wayland disconnected"
+msgstr "Wayland துண்டிக்கப்பட்டது"
+
+msgid "Screen Capture"
+msgstr "திரை பதிவு"
+
+msgid "Take a screenshot or record the screen"
+msgstr "திரைபடம் எடுக்கவும் அல்லது திரையைப் பதிவு செய்யவும்"

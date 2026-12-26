@@ -24,6 +24,9 @@ msgstr "דער אינסטאַלאַטאָר־בקשה איז צו גרויס"
 msgid "Another UFlinux installation is already running"
 msgstr "נאָך אַ UFlinux אינסטאַלאַציע לויפט שוין"
 
+msgid "Drive is in use"
+msgstr "דער דרייוו ווערט גענוצט"
+
 msgid "Unsupported drive"
 msgstr "אומגעשטיצטער דרייוו"
 
@@ -32,9 +35,6 @@ msgstr "דער דרייוו איז בלויז לייען"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "דער דרייוו אנטהאלט מאָונטירטע פֿיילסיסטעמען אָדער ליוו מעדיע"
-
-msgid "Drive is in use"
-msgstr "דער דרייוו ווערט גענוצט"
 
 msgid "Could not verify drive availability"
 msgstr "האָב נישט געקענט באַשטעטיקן די פֿאַראַנענקייט פֿון דעם דרייוו"
@@ -92,6 +92,9 @@ msgstr "אינסטאַלירן סיסטעם־פּאַקעטן און בוטלא�
 
 msgid "Finishing installation"
 msgstr "פֿאַרענדיקן די אינסטאַלאַציע"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "האָט נישט געקאָנט אָפּהענגען דאָס אינשטאַלירונג־פֿײַלסיסטעם"
 
 msgid "Installation complete"
 msgstr "אינסטאַלאַציע פֿאַרענדיקט"
@@ -174,8 +177,8 @@ msgstr "PReP פּאַרטיציע (8 MiB) און בוט־פֿיילסיסטעם 
 msgid "New partitions"
 msgstr "נײַע פּאַרטיציעס"
 
-msgid "remaining space"
-msgstr "איבעריקער פּלאַץ"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM דינער באַסיין (איבעריקער פּלאַץ)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "אָפּגעשאַצטער פֿרײַער פּלאַץ נאָך דער אינסטאַלאַציע און סוואַפּ"
@@ -192,15 +195,17 @@ msgstr "קלאַוויאַטור־אויסלייג"
 msgid "Account"
 msgstr "חשבון"
 
+msgid "Personalize your desktop"
+msgstr "פּערזענלעכט אייער דעסקטאָפּ"
+
+msgid "Light"
+msgstr "ליכט"
+
+msgid "Dark"
+msgstr "פֿינסטער"
+
 msgid "None"
 msgstr "נישטאָ"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux וועט אַראָפּלאָדן דעם NVIDIA־טרייַווער. נײַאַנפֿאַנגט נאָך דער אינסטאַלירונג צו "
-"ניצן אים. דער סטאָק־קערן בלייבט פֿאַראַן אין דעם אַנפֿאַנג־מעניו."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -299,6 +304,44 @@ msgstr "איבערגעגאַנגענער סאָפֿטווער"
 msgid "Could not install optional software"
 msgstr "האָט נישט געקענט אינסטאַלירן אָפּציאָנעלע ווייכוואַרג"
 
+msgid "Photography & Design"
+msgstr "פֿאָטאָגראַפֿיע און דיזײַן"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft און VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "לייאווט און פּובליקאַציע"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft און PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "װידעאָ, אַנימאַציע און אוידיאָ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft און LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft און OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD און פֿאַבריקאַציע"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft און MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft און Blender"
+
+msgid "Office and Productivity"
+msgstr "ביוראָ און פּראָדוקטיוויטעט"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft און NoteCraft"
+
 msgid "Development"
 msgstr "אַנטוויקלונג"
 
@@ -383,6 +426,15 @@ msgstr "פּאַראָל"
 msgid "Repeat password"
 msgstr "איבערחזרן פּאַראָל"
 
+msgid "Desktop layout"
+msgstr "דעסקטאָפּ־לעגט"
+
+msgid "Theme"
+msgstr "טעמע"
+
+msgid "Color mode"
+msgstr "פֿאַרב־מאָדוס"
+
 msgid "No"
 msgstr "ניין"
 
@@ -449,6 +501,15 @@ msgstr "↑↓ באַוועגן · ←→ ענדערן · Enter/Space אַקטי
 msgid "English installer · selected language will be installed"
 msgstr "ענגלישער אינסטאַלאַטאָר · די אויסגעקליבענע שפּראַך וועט ווערן אינסטאַלירט"
 
+msgid "The live session is required"
+msgstr "אַ לעבעדיקע זיצונג איז נייטיק"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui דאַרף אַ אינטעראַקטיווען טערמינאַל"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "ניצונג: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "זוכן"
 
@@ -482,6 +543,9 @@ msgstr "פֿאַרבינדן זיך מיט אַ נעצווערק"
 msgid "Network"
 msgstr "נעצווערק"
 
+msgid "Steps"
+msgstr "טריט"
+
 msgid "Try UFlinux"
 msgstr "פּרוּוון UFlinux"
 
@@ -491,11 +555,14 @@ msgstr "אויספֿאָרשן דעם ליוו דעסקטאָפּ אָן אינ�
 msgid "Installation details"
 msgstr "אינסטאַלאַציע־דעטאַלן"
 
-msgid "Steps"
-msgstr "טריט"
-
 msgid "Return to installer"
 msgstr "צו"
+
+msgid "Use defaults"
+msgstr "ניץ סטאַנדאַרטן"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "טויטער מאָדוס מיטן UFlinux־לעגט און טעמע"
 
 msgid "Power"
 msgstr "שטראָם"
@@ -618,7 +685,6 @@ msgstr "אָפּגעשטעלט"
 msgid "Remove"
 msgstr "אַוועקנעמען"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -631,6 +697,15 @@ msgstr "אַראָפּנעמען דעם VPN־פֿאַבינדונג?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "אין דער קאָנפֿיגוראַציע פֿעלט אַ [Interface] ווערט"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "דער קאָנפֿיגוראַציע פֿעלט אַ [Peer]־ווערט"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "די קאָנפֿיגוראַציע האָט קײן [Peer]־סוף־פּונקט"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "דער [Peer]־סוף־פּונקט האָט קײן האָסט"
 
 msgid "Open"
 msgstr "אָפּענען"
@@ -647,7 +722,6 @@ msgstr "די קאָנפֿיגוראַציע מוז זײַן UTF-8 טעקסט"
 msgid "The configuration file is too large"
 msgstr "די קאָנפֿיגוראַציע־טעקע איז צו גרויס"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -712,7 +786,6 @@ msgstr "קיין Wi-Fi נעצווערק נישט געפֿונען"
 msgid "No wired connections"
 msgstr "קיין דראָטיקע פֿאַרבינדונגען נישט"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} נעצווערק מער איז נישטאָ אין דער רשימה"
@@ -721,7 +794,6 @@ msgstr[1] "{count} נעצווערן מער זענען נישטאָ אין דער
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi אויטענטיפֿיקאַציע"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "פֿאַרבינדן זיך מיט {network}"
 
@@ -742,7 +814,6 @@ msgstr "לאָז דעם פּאַראָל ליידיק פֿאַר אַ"
 msgid "Connection"
 msgstr "פֿאַרבינדונג"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -819,7 +890,6 @@ msgstr "צוגעלייגטע רוטעס…"
 msgid "Forget this connection"
 msgstr "פֿאַרגעסן די דאָזיקע פֿאַרבינדונג"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -895,14 +965,12 @@ msgstr "מעטריק"
 msgid "Remove route"
 msgstr "אַוועקנעמען רוטע"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} דורך {gateway} · מעטריק {metric}"
 
 msgid "No active routes for this interface."
 msgstr "נישט קיין אַקטיווע רוטעס פֿאַר דעם אינטערפֿייס."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -918,6 +986,16 @@ msgstr "אימפארטיר צערטיפיקאט אדער פריוואטן שלי
 
 msgid "Cannot read certificate"
 msgstr "קען נישט לייענען דעם צערטפֿיקאַט"
+
+msgid "Certificate must be PEM text"
+msgstr "אַ צערטיפֿיקאַט מוז זײַן PEM־טעקסט"
+
+msgid "Certificate file is too large"
+msgstr "צערטיפֿיקאַט־טעקע איז צו גרויס"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"קען נישט איבערנעמען צערטיפֿיקאַט/שליסל; ניץ אַ PEM־טעקע קלענער ווי 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "אנטערפרייז Wi-Fi"
@@ -1001,6 +1079,13 @@ msgstr "שאַלט אָן Wi-Fi איידער איר זוכט"
 msgid "Connection disappeared"
 msgstr "פֿאַרבינדונג איז דורכגעפֿאַלן"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan האָט אָפּגעלײַנט {key} פֿאַר {name}. עס איז מעגלעך אַז די פֿריערדיקע "
+"פעלדער זײַנען שוין אנגעווענט; זע נאָך אַמאָל די פֿאַרבינדונג."
+
 msgid "Not a networking operation"
 msgstr "נישט קיין נעצװערק־אָפּעראַציע"
 
@@ -1013,6 +1098,12 @@ msgstr "אויטענטיפֿיקאַציע פֿאָדערלעך"
 msgid "Invalid desktop preferences"
 msgstr "אומגילטיקע שריב־אָפּשטעלונגען"
 
+msgid "Invalid window rule"
+msgstr "אומגילטיקע פֿענצטער־רעגל"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "אומגילטיקער אָדער דופּלירטער קייבאָרד־שאָרטקאַץ"
+
 msgid "Missing parent directory"
 msgstr "פֿעלט דער איבערשטער טעקע־קאַטלאָג"
 
@@ -1024,6 +1115,9 @@ msgstr "קיי פֿאַרבינדענער סקרין האָט קיין ניצב�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "פֿענצטער־צעטן מוזן זײַן צווישן 0 און 128 פּיקסעלן"
+
+msgid "Incoming"
+msgstr "געקומענע"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "זוכן Bluetooth דינסטן דאַרף sdptool"
@@ -1091,6 +1185,15 @@ msgstr "קלײַבט boot_menu menu אָדער hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "די boot־קאָנפֿיגוראַציע איז באַשעפֿטיקט"
 
+msgid "Limited connectivity"
+msgstr "באַגרענעצטע פֿאַרבינדונג"
+
+msgid "Disconnecting…"
+msgstr "די פֿאַרבינדונג ווערט אָפּגעטרייט…"
+
+msgid "Unknown"
+msgstr "אומבאַקאַנט"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf איז נישט פֿאַראַן"
 
@@ -1104,15 +1207,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "אָדיאָ איז נישט פֿאַראַן"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · באַגרענעצטע פֿאַרבינדונג"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "פֿאַרבינדט זיך מיט {name}"
 
@@ -1122,31 +1222,35 @@ msgstr "אַודיאָ נישט פֿאַראַנען"
 msgid "Sound muted"
 msgstr "קלאַנג"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "וואָלום {volume}%"
 
 msgid "External power"
 msgstr "עקסטערנער שטראָם"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "באַטעריע {percent}% · לייגט זיך"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "באַטעריע {percent}% · לייגט זיך אויס"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "באַטעריע {percent}% · פֿול געלייגט"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "באַטעריע {percent}% · ליגט נישט"
 
 msgid "Battery level unavailable"
 msgstr "באַטערי־ראָטע נישט פֿאַראַנען"
+
+msgid "This setting is unavailable for this device type"
+msgstr "די זעצונג איז נישט פֿאַראַן פֿאַר דעם אַפּאַראַט־טיפּ"
+
+msgid "Pointer speed is out of range"
+msgstr "וײַזער גיכקייט איז אויסער ראַנגע"
+
+msgid "Scroll speed is out of range"
+msgstr "שקאָלן גיכקייט איז אויסער ראַנגע"
 
 msgid "Incomplete split"
 msgstr "אומפֿאַרטיקע צעטיילונג"
@@ -1295,8 +1399,15 @@ msgstr "אומגילטיקער שירמע־סקאַלע, אָריענטירונ�
 msgid "Choose an advertised display mode"
 msgstr "קלײַבט אַ באַקענטן שירמע־מאָדוס"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR קאָנטראָל איז נישט פֿאַראַנען אויף דעם קאָמפּאָזיטאָר"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "שטעלט אויס דעם 6־ביט קאָליר איידער איר שאַלטט אָן HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "דער געבעטער קאָליר־מאָדוס איז נישט פֿאַראַן אויף דער אַנצייג"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr ""
+"קײנע Adaptive־Sync־מאָדוסן זײַנען נישט פֿאַראַן אויף דער פֿאַרבינדונג."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID מוז אַנטהאַלטן 1–32 בײַטן"
@@ -1333,6 +1444,12 @@ msgstr "געט אַן VPN־פֿאַרבינדונג אַ נאָמען פֿון �
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "דער VPN־ענטיפּונקט איז נישט אַ גילטיקער האָסט־נאָמען אָדער אַדרעס"
+
+msgid "{key} is not a valid value"
+msgstr "{key} איז נישט אַ גילטיקער ווערט"
+
+msgid "The configuration is missing {required}"
+msgstr "דער קאָנפֿיגוראַציע פֿעלט {required}"
 
 msgid "Not a VPN action"
 msgstr "נישט קיין VPN־אַקציע"
@@ -1400,6 +1517,9 @@ msgstr "צוטריט צום שירמע־האַרדװער דאַרף root"
 msgid "Invalid monitor request"
 msgstr "אומגילטיקער מאָדוס"
 
+msgid "Monitor operation failed ({status})"
+msgstr "מאָניטאָר־אָפּעראַציע איז נישט געלונגען ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "דער מאָניטאָר האָט געגעבן אַן אומגילטיקן העלקייט־ספּאַן"
 
@@ -1413,8 +1533,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "דער מאָניטאָר שטעלט נישט אַ באַװײַזבאַרן קאָנטראָל פֿאַר דער פֿונקציע"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "דער מאָניטאָר האָט געמעלדעט {actual} נאָכן שרייבן"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "דער װערט איז אויסער דעם געשטיצטן שירמע־קאָנטראָל־ספּאַן"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"קײן DDC/CI־ענטפֿער איבער DisplayPort MST. קוקט אויף דעם מאָניטאָרס "
+"DDC/CI־טענקער אָדער פּרובירט אַ דירעקטע פֿאַרבינדונג."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "דער מאָניטאָר איז אָפּגעטאָן אָדער זײַן אידענטיפֿיקאַציע האָט זיך געענדערט"
@@ -1431,11 +1561,17 @@ msgstr "דער פּראָפֿיל אַנטהאַלט אַ דופּלטע שיר�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "דער פּראָפֿיל אַנטהאַלט אַ פֿונקציע װאָס מען קען נישט צוריקשטעלן"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} איז נישט פֿאַראַן"
+
 msgid "A driver operation is already running"
 msgstr "דער סעטעינגס־דינסט לויפֿט שוין"
 
 msgid "PC setup is not pending"
 msgstr "די PC אויסשטעלונג איז נישט װאַרטנדיק"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "האָט נישט געקענט לייענען דעם בoot קערנל ווערסיע פֿון דעם גראַפֿיק טרייבער"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "צוגרייטן דעם NVIDIA initramfs אויף x86_64 דאַרף root"
@@ -1443,11 +1579,17 @@ msgstr "צוגרייטן דעם NVIDIA initramfs אויף x86_64 דאַרף root
 msgid "The NVIDIA kernel is missing"
 msgstr "דער NVIDIA קערנל פֿעלט"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "דער boot־קערנעל {version} האָט קײן פּאַסיקע אינשטאַלירטע מאָדולן"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "אומגילטיקער דינסט אָדער פּאַד פֿון דעם אָביעקט"
 
 msgid "Invalid initramfs path"
 msgstr "אומגילטיקער דינסט אָדער פּאַד פֿון דעם אָביעקט"
+
+msgid "Missing graphics driver initramfs"
+msgstr "פֿעלט דער גראַפֿיק טרייבער initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "איבערפֿירן NVIDIA boot־איינטריגער דאַרף root"
@@ -1467,6 +1609,22 @@ msgstr "דער boot־מעניו גענעראַטאָר האָט נישט געש�
 msgid "The package database is unreadable"
 msgstr "די פּאַקעטן־דאַטנבאַנק איז אומלעענדיק"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "גראַפֿיק טרייבער בייטן דאַרף אַ אינסטאַלירטן x86_64 סיסטעם"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA שטיצט נישט יעדער געפֿונען NVIDIA גראַפֿיק קאַרטל"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER איז נאָך נישט באַשטעטיקט פֿאַר יעדער געפֿונען NVIDIA גראַפֿיק קאַרטל"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"דער אויסגעוויילטער גראַפֿיק טרייבער איז איצט נישט פֿאַראַן פֿון דעם פּאַקעט "
+"רעפּאָזיטאָריע"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "מען קען נישט פֿינען דעם NVIDIA Standard boot־איינטריג"
 
@@ -1484,6 +1642,12 @@ msgstr "די באָט־איינטרעגן האָבן זיך נישט געקענ�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "דער קערנ האָט נישט געמעלדט אַן אַפּשליס פֿאַר דעם GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} האָט אָפּגעלײַנט די אָפּעראַציע"
+
+msgid "{executable} timed out"
+msgstr "{executable} איז אויסגעלאָפֿן"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "קיינע באַװיליגונג־רעגל איז נישט באַשטימט פֿאַר דער אָפּעראַציע"
@@ -1570,6 +1734,42 @@ msgstr "האָט נישט געקענט אינספּעקטירן די סיסטע�
 
 msgid "A running application is blocking this power action"
 msgstr "אַ לויפֿנדיקע אַפּליקאַציע בלאָקירט דעם פּױער־אַקציע"
+
+msgid "The driver refused the power limit"
+msgstr "דער טרייבער האָט אָפּגעזאָגט דעם קראַפט גרענעץ"
+
+msgid "Could not read back the power limit"
+msgstr "האָט נישט געקענט ווײַטער לייענען דעם קראַפט גרענעץ"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "די האַרדווער האָט נישט געהאַלטן דעם געבעטן קראַפט גרענעץ"
+
+msgid "Power limits are busy"
+msgstr "קראַפט גרענעצן זענען באַשעפטיקט"
+
+msgid "This power limit is no longer available"
+msgstr "דער קראַפט גרענעץ איז נישט מער פֿאַראַן"
+
+msgid "There is no original power limit to restore"
+msgstr "עס איז קיין אָריגינעל קראַפט גרענעץ צו צוריקשטעלן"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "דער געבעטן קראַפט גרענעץ איז אויסער דעם רעגולירבארן ראַנגע"
+
+msgid "Could not save the original power limit"
+msgstr "האָט נישט געקענט אויסהיטן דעם אָריגינעל קראַפט גרענעץ"
+
+msgid "The power management tool failed"
+msgstr "דער קראַפט־פֿאַרוואַלטונגס ווערקצײַג איז געפֿעלט"
+
+msgid "The power management tool timed out"
+msgstr "דער קראַפט־פֿאַרוואַלטונגס ווערקצײַג האָט זיך צוגעשטעלט"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "דער Ryzen SMU טרייבער איז נישט פֿאַראַן"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} איז נישט אַ קאָנפֿיגורירטער דרוקער"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "דער CUPS טעסט־בלאַט פֿעלט אין דעם בילד"
@@ -1689,110 +1889,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "אינסטאַלירן UFlinux אויף דעם קאָמפּיוטער"
 
-msgid "This setting is unavailable for this device type"
-msgstr "די זעצונג איז נישט פֿאַראַן פֿאַר דעם אַפּאַראַט־טיפּ"
+msgid "A PAM/elogind login session is required"
+msgstr "אַ PAM/elogind אײַנלאָג־זיצונג איז נייטיק"
 
-msgid "Pointer speed is out of range"
-msgstr "וײַזער גיכקייט איז אויסער ראַנגע"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"דער לעבעדיקער אינשטאַלירער איז אומערוטערט אַרויסגעגאַנג. הייבט אָן דעם "
+"דעסקטאָפּ."
 
-msgid "Scroll speed is out of range"
-msgstr "שקאָלן גיכקייט איז אויסער ראַנגע"
+#~ msgid "remaining space"
+#~ msgstr "איבעריקער פּלאַץ"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "האָט נישט געקענט לייענען דעם בoot קערנל ווערסיע פֿון דעם גראַפֿיק טרייבער"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux וועט אַראָפּלאָדן דעם NVIDIA־טרייַווער. נײַאַנפֿאַנגט נאָך דער אינסטאַלירונג "
+#~ "צו ניצן אים. דער סטאָק־קערן בלייבט פֿאַראַן אין דעם אַנפֿאַנג־מעניו."
 
-msgid "Missing graphics driver initramfs"
-msgstr "פֿעלט דער גראַפֿיק טרייבער initramfs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "גראַפֿיק טרייבער בייטן דאַרף אַ אינסטאַלירטן x86_64 סיסטעם"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA שטיצט נישט יעדער געפֿונען NVIDIA גראַפֿיק קאַרטל"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER איז נאָך נישט באַשטעטיקט פֿאַר יעדער געפֿונען NVIDIA גראַפֿיק קאַרטל"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "דער אויסגעוויילטער גראַפֿיק טרייבער איז איצט נישט פֿאַראַן פֿון דעם פּאַקעט רעפּאָזיטאָריע"
-
-msgid "The driver refused the power limit"
-msgstr "דער טרייבער האָט אָפּגעזאָגט דעם קראַפט גרענעץ"
-
-msgid "Could not read back the power limit"
-msgstr "האָט נישט געקענט ווײַטער לייענען דעם קראַפט גרענעץ"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "די האַרדווער האָט נישט געהאַלטן דעם געבעטן קראַפט גרענעץ"
-
-msgid "Power limits are busy"
-msgstr "קראַפט גרענעצן זענען באַשעפטיקט"
-
-msgid "This power limit is no longer available"
-msgstr "דער קראַפט גרענעץ איז נישט מער פֿאַראַן"
-
-msgid "There is no original power limit to restore"
-msgstr "עס איז קיין אָריגינעל קראַפט גרענעץ צו צוריקשטעלן"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "דער געבעטן קראַפט גרענעץ איז אויסער דעם רעגולירבארן ראַנגע"
-
-msgid "Could not save the original power limit"
-msgstr "האָט נישט געקענט אויסהיטן דעם אָריגינעל קראַפט גרענעץ"
-
-msgid "The power management tool failed"
-msgstr "דער קראַפט־פֿאַרוואַלטונגס ווערקצײַג איז געפֿעלט"
-
-msgid "The power management tool timed out"
-msgstr "דער קראַפט־פֿאַרוואַלטונגס ווערקצײַג האָט זיך צוגעשטעלט"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "דער Ryzen SMU טרייבער איז נישט פֿאַראַן"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft און OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft און Blender"
-
-msgid "Photography & Design"
-msgstr "פֿאָטאָגראַפֿיע און דיזײַן"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft און VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "לייאווט און פּובליקאַציע"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft און PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "װידעאָ, אַנימאַציע און אוידיאָ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft און LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD און פֿאַבריקאַציע"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft און MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ביוראָ און פּראָדוקטיוויטעט"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft און NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "אומגילטיקע פֿענצטער־רעגל"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "אומגילטיקער אָדער דופּלירטער קייבאָרד־שאָרטקאַץ"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "שטעלט אויס דעם 6־ביט קאָליר איידער איר שאַלטט אָן HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "דער געבעטער קאָליר־מאָדוס איז נישט פֿאַראַן אויף דער אַנצייג"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR קאָנטראָל איז נישט פֿאַראַנען אויף דעם קאָמפּאָזיטאָר"

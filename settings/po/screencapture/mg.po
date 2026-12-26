@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Tokony ho anelanelan'ny 0 sy 128 pikosela ny elanelan'ny varavarankely"
 
+msgid "Incoming"
+msgstr "Fidirana"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Mila sdptool ny fikarohana serivisy Bluetooth"
 
@@ -70,6 +73,18 @@ msgstr "Fenetra"
 msgid "Area"
 msgstr "Faritra"
 
+msgid "No audio"
+msgstr "Tsy misy feo"
+
+msgid "System output"
+msgstr "Fivoahan'ny rafitra"
+
+msgid "Microphone"
+msgstr "Mikrôfôna"
+
+msgid "System output and microphone"
+msgstr "Fivoahan'ny rafitra sy mikrôfôna"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Safidio fampihenana herina, mifandanjara na fahombiazana"
 
@@ -91,8 +106,32 @@ msgstr "Safidio menu na hidden ho an'ny boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Bebola ny fanamboarana ny fombohana"
 
+msgid "Missing video bus"
+msgstr "Tsy mety ny bus video"
+
+msgid "Video pipeline timed out"
+msgstr "Lany ny fotoana ho an'ny pipeline video"
+
+msgid "No video received"
+msgstr "Tsy nisy video azo"
+
+msgid "{program} is not installed"
+msgstr "Tsy mbola voalamina ny {program}"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Mangitra ny kandrana PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Tsy azo mampifandray ny PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Tsy azo manomboka ny famakiana: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Tsy nisy horonantsary nosoratanan'ny mpandraketana"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Tsy nahomby ny famakiana (famoana {code})"
 
 msgid "Recording was interrupted"
 msgstr "Nohesorina ny fandraketana efijery"
@@ -100,6 +139,50 @@ msgstr "Nohesorina ny fandraketana efijery"
 msgid "Recorder exited before the request finished"
 msgstr ""
 "Nisy fihavanana ny mpikaroka aloha noho ny fampandresena ny fangatahana"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Tsy nohehirizina ny valin'ny mpandrindra: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - sary efijery sy fandraketana efijery\n"
+"\n"
+"Fampiasana:\n"
+"  uflinux-screencapture [options]                Aseho ny safidy fakana "
+"sary\n"
+"  uflinux-screencapture --screenshot [options]   Maka sary efijery\n"
+"  uflinux-screencapture --record [options]       Atombohy ny fandraketana\n"
+"\n"
+"Safidy:\n"
+"  --target screen|window|area   Safidio ny takiana haka sary (mahazatra: avy "
+"amin'ny Fandrindrana)\n"
+"  --delay SECONDS               Fahatarana fanampiny alohan'ny fakana sary "
+"(max 30)\n"
+"  --stop                        Atsaharo ny fandraketana mandeha\n"
+"  --silent                      Tsy mampiseho fampandrenesana rehefa tsy "
+"nahomby\n"
+"  -h, --help                    Aseho ity fanoroana ity\n"
+"\n"
+"Mampiasa ny lahatahiry voafaritra amin'ny Fandrindrana ny sary efijery sy ny "
+"fandraketana.\n"
+"Ny barana asa no mpanapaka ny fandraketana."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Mila fiantsonana Wayland misy layer shell ny fakana efijery"
@@ -123,19 +206,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay mila isa"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "Tsy mety ny fahatairana: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "Tokony tsy ho mihoatra ny {max} segondra ny fahatairana"
 
 msgid "--target needs a value"
 msgstr "--target mila isa"
 
+msgid "unknown option: {option}"
+msgstr "safidy tsy fantatra: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target mila --screenshot na --record"
+
+msgid "unknown target: {target}"
+msgstr "tanjona tsy fantatra: {target}"
+
+msgid "Drag to select an area"
+msgstr "Sokafy mba hifidy faritra"
 
 msgid "Start Recording"
 msgstr "Ampidiro ny Fikarohana"
@@ -143,83 +233,14 @@ msgstr "Ampidiro ny Fikarohana"
 msgid "Capture"
 msgstr "Karoka"
 
+msgid "Display"
+msgstr "Fampisehoana"
+
 msgid "Screenshot"
 msgstr "Sary efijery"
 
 msgid "Record"
 msgstr "Karoka"
-
-msgid "Drag to select an area"
-msgstr "Sokafy mba hifidy faritra"
-
-msgid "Finding windows…"
-msgstr "Manadihady fenetra…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Ajanony"
-
-msgid "No windows available"
-msgstr "Tsy misy fenetra azo ampiasaina"
-
-msgid "Bad GetState reply"
-msgstr "Tsy mety ny valiny GetState"
-
-msgid "Screen Capture"
-msgstr "Fikarohana ny Efijery"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Avoaka sary efijery na karoka ny efijery"
-
-msgid "No audio"
-msgstr "Tsy misy feo"
-
-msgid "System output"
-msgstr "Fivoahan'ny rafitra"
-
-msgid "Microphone"
-msgstr "Mikrôfôna"
-
-msgid "System output and microphone"
-msgstr "Fivoahan'ny rafitra sy mikrôfôna"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - sary efijery sy fandraketana efijery\n"
-"\n"
-"Fampiasana:\n"
-"  uflinux-screencapture [options]                Aseho ny safidy fakana sary\n"
-"  uflinux-screencapture --screenshot [options]   Maka sary efijery\n"
-"  uflinux-screencapture --record [options]       Atombohy ny fandraketana\n"
-"\n"
-"Safidy:\n"
-"  --target screen|window|area   Safidio ny takiana haka sary (mahazatra: avy amin'ny Fandrindrana)\n"
-"  --delay SECONDS               Fahatarana fanampiny alohan'ny fakana sary (max 30)\n"
-"  --stop                        Atsaharo ny fandraketana mandeha\n"
-"  --silent                      Tsy mampiseho fampandrenesana rehefa tsy nahomby\n"
-"  -h, --help                    Aseho ity fanoroana ity\n"
-"\n"
-"Mampiasa ny lahatahiry voafaritra amin'ny Fandrindrana ny sary efijery sy ny fandraketana.\n"
-"Ny barana asa no mpanapaka ny fandraketana."
-
-msgid "Display"
-msgstr "Fampisehoana"
 
 msgid "Capture options"
 msgstr "Safidin'ny fakana sary"
@@ -232,3 +253,152 @@ msgstr "Fahatarana (segondra)"
 
 msgid "Audio"
 msgstr "Feo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Ajanony"
+
+msgid "Finding windows…"
+msgstr "Manadihady fenetra…"
+
+msgid "Window discovery was interrupted"
+msgstr "Nohajaraina ny fikarohana fenetra"
+
+msgid "No windows available"
+msgstr "Tsy misy fenetra azo ampiasaina"
+
+msgid "Bad GetState reply"
+msgstr "Tsy mety ny valiny GetState"
+
+msgid "A screen recording is already running"
+msgstr "Efa mandeha ny fandraketana efijery"
+
+msgid "Missing session object"
+msgstr "Tsy misy ny objetan'ny fampiasana"
+
+msgid "Missing display connector"
+msgstr "Tsy misy ny mpampitohy fampisehoana"
+
+msgid "Missing stream object"
+msgstr "Tsy misy ny objetan'ny lamina"
+
+msgid "Capture source disappeared"
+msgstr "Very ny loharanon'ny kapoka"
+
+msgid "PipeWire stream unavailable"
+msgstr "Tsy azo ny onjam-peo PipeWire"
+
+msgid "Missing video pipeline"
+msgstr "Mangitra ny fantatra horonan-tsary"
+
+msgid "Missing video output"
+msgstr "Tsy misy ny famoahana horonan-tsary"
+
+msgid "Missing crop filter"
+msgstr "Tsy misy ny sivana tapaka"
+
+msgid "Missing video canvas"
+msgstr "Tsy misy ny kanvasy horonan-tsary"
+
+msgid "Missing crop input"
+msgstr "Tsy misy ny fampidirana tapaka"
+
+msgid "Untitled window"
+msgstr "Fenetra tsy misy lohateny"
+
+msgid "The selected window was closed"
+msgstr "Nakatona ny varavarankely nosafidiana"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Tsy azo nokodiana ny sary efijery WebP"
+
+msgid "Invalid window list"
+msgstr "Tsisin'ny varavara tsy mety"
+
+msgid "Capture cancelled"
+msgstr "Novaozina ny sarin'efamira"
+
+msgid "PipeWire frame unavailable"
+msgstr "Tsy azo ny sary PipeWire"
+
+msgid "Invalid window crop"
+msgstr "Fanaovana ny varavara tsy mety"
+
+msgid "Frame exceeds capture limit"
+msgstr "Mihoatra ny fetran'ny fakantsary ny sary"
+
+msgid "Invalid window stride"
+msgstr "Tsy mety ny dingan'ny varavarankely"
+
+msgid "Missing capture pipeline"
+msgstr "Mangitra ny fantatra fakana"
+
+msgid "Missing frame sink"
+msgstr "TSY mety ny fandraisana sary"
+
+msgid "No frame format"
+msgstr "Tsy misy ny endrika sary"
+
+msgid "No frame"
+msgstr "Tsy misy sary"
+
+msgid "Invalid capture region"
+msgstr "Tsy mety ny faritry ny fakana"
+
+msgid "Truncated PipeWire frame"
+msgstr "Vonin'ny sary PipeWire natao fohy"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Tsy azo ny fakana ny varavarankely amin'ity compositor ity"
+
+msgid "Window capture unavailable"
+msgstr "Tsy azo ampiasaina ny fakana ny varavarankely"
+
+msgid "Screen capture unavailable"
+msgstr "Tsy azo ampiasaina ny fikarohana ny efijery"
+
+msgid "The selected screen is unavailable"
+msgstr "Tsy azo ampiasaina ny efijery nosafidiana"
+
+msgid "Image capture unavailable"
+msgstr "Tsy azo ampiasaina ny fakana sary"
+
+msgid "Shared memory unavailable"
+msgstr "Tsy azo ampiasaina ny fahatsiarovana zaraina"
+
+msgid "Source exceeds capture size limit"
+msgstr "Mihoatra ny fetran'ny habe fakana sary ny loharano"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr ""
+"Mihoatra ny fetran'ny fijery mialoha amin'ny fitadidiana kely ny loharano"
+
+msgid "Unsupported capture format"
+msgstr "Endrika fikarohana tsy tohanana"
+
+msgid "Capture stopped"
+msgstr "Ajomy ny fakana sary"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Tsy azo omena toerana ny buffer fakana sary"
+
+msgid "Cannot map capture buffer"
+msgstr "Tsy azo ampifandray ny buffer fakana sary"
+
+msgid "Unsupported capture transform"
+msgstr "Fiovana amin'ny fikarohana tsy tohanana"
+
+msgid "Cancelled"
+msgstr "Nofoanana"
+
+msgid "Capture timed out"
+msgstr "Lany ny fotoana amin'ny fikarohana"
+
+msgid "Wayland disconnected"
+msgstr "Tapaka ny fifandraisana amin'ny Wayland"
+
+msgid "Screen Capture"
+msgstr "Fikarohana ny Efijery"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Avoaka sary efijery na karoka ny efijery"

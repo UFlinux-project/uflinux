@@ -67,8 +67,29 @@ msgstr "キーボードレイアウト"
 msgid "Account"
 msgstr "アカウント"
 
+msgid "Personalize your desktop"
+msgstr "デスクトップをカスタマイズ"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
 msgid "None"
 msgstr "なし"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinuxはNVIDIAドライバをダウンロードします。セットアップ後に再起動して使用してください。標準カーネルはブートメニューで引き続き利用可能です。"
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "オフラインです。設定で後ほど NVIDIA ドライバーをインストールしてください。"
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA グラフィックスを検出しました"
 
 msgid "Invalid user name"
 msgstr "ユーザー名が無効です"
@@ -139,6 +160,44 @@ msgstr "スキップされたソフトウェア"
 
 msgid "Could not install optional software"
 msgstr "オプションのソフトウェアをインストールできませんでした"
+
+msgid "Photography & Design"
+msgstr "写真 & デザイン"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft、LightCraft と VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "レイアウトと出版"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft、FigCraft と PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "動画、アニメーションとオーディオ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft と LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft と OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD と製造"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft と MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft と Blender"
+
+msgid "Office and Productivity"
+msgstr "オフィスと生産性"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft、GridCraft、DeckCraft と NoteCraft"
 
 msgid "Development"
 msgstr "開発"
@@ -226,6 +285,15 @@ msgstr "パスワード"
 msgid "Repeat password"
 msgstr "パスワードを再入力"
 
+msgid "Desktop layout"
+msgstr "デスクトップレイアウト"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Color mode"
+msgstr "カラーモード"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "戻る"
@@ -266,6 +334,12 @@ msgstr ""
 "セットアップは英語で続行されます。デスクトップでは選択した言語が使用されま"
 "す。"
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui には対話型端末が必要です"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "使用法: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "検索"
@@ -284,6 +358,12 @@ msgstr "キーボードレイアウトが利用できません"
 
 msgid "Sign in with your new account to continue."
 msgstr "新しいアカウントでサインインして続行してください。"
+
+msgid "Use defaults"
+msgstr "既定値を使用"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux のレイアウトとテーマを使ったダークモード"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux セットアップ"
@@ -429,7 +509,6 @@ msgstr "接続解除済み"
 msgid "Remove"
 msgstr "削除"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -442,6 +521,15 @@ msgstr "この VPN 接続を削除しますか?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "設定に [Interface] の値がありません"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "設定に [Peer] の値がありません"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "設定に [Peer] Endpoint がありません"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint にホストがありません"
 
 msgid "Open"
 msgstr "開く(_O)"
@@ -458,7 +546,6 @@ msgstr "設定は UTF-8 テキストである必要があります"
 msgid "The configuration file is too large"
 msgstr "設定ファイルが大きすぎます"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -522,7 +609,6 @@ msgstr "Wi-Fiネットワークが見つかりません"
 msgid "No wired connections"
 msgstr "有線接続がありません"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ほか {count} 件のネットワークは一覧に表示されていません"
@@ -530,7 +616,6 @@ msgstr[0] "ほか {count} 件のネットワークは一覧に表示されてい
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 認証"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} に接続"
 
@@ -553,7 +638,6 @@ msgstr ""
 msgid "Connection"
 msgstr "接続"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -630,7 +714,6 @@ msgstr "追加ルート…"
 msgid "Forget this connection"
 msgstr "この接続を忘れる"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -705,14 +788,12 @@ msgstr "メトリック"
 msgid "Remove route"
 msgstr "ルートを削除"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · メトリック {metric}"
 
 msgid "No active routes for this interface."
 msgstr "このインターフェースにはアクティブなルートがありません。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -728,6 +809,15 @@ msgstr "証明書または秘密鍵をインポート"
 
 msgid "Cannot read certificate"
 msgstr "証明書を読み取れません"
+
+msgid "Certificate must be PEM text"
+msgstr "証明書は PEM テキストである必要があります"
+
+msgid "Certificate file is too large"
+msgstr "証明書ファイルが大きすぎます"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "証明書/鍵をインポートできません。128 KiB 未満の PEM ファイルを使用してください"
 
 msgid "Enterprise Wi-Fi"
 msgstr "エンタープライズ Wi-Fi"
@@ -782,38 +872,25 @@ msgstr "元のユーザー名でセットアップを再開します"
 msgid "Choose a user name that is not already in use"
 msgstr "既に使用されていないユーザー名を選択してください"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft と OBS Studio"
+msgid "Limited connectivity"
+msgstr "制限された接続"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft と Blender"
+msgid "Disconnecting…"
+msgstr "切断中…"
 
-msgid "Photography & Design"
-msgstr "写真 & デザイン"
+msgid "Unknown"
+msgstr "不明"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft、LightCraft と VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan が利用できません"
 
-msgid "Layout and Publishing"
-msgstr "レイアウトと出版"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "非公開ネットワークが見つかりません。名称、電波強度、無線の状態を確認してから、もう一度スキャンしてください。"
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft、FigCraft と PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN が利用できません"
 
-msgid "Video, Animation and Audio"
-msgstr "動画、アニメーションとオーディオ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft と LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD と製造"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft と MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "オフィスと生産性"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft、GridCraft、DeckCraft と NoteCraft"
+msgid "Not a networking operation"
+msgstr "ネットワークの操作ではありません"

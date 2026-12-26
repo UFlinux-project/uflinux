@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Тәрәзә арасы 0 белән 128 пиксель арасында булырга тиеш"
 
+msgid "Incoming"
+msgstr "керүче"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth хезмәтләрен эзләү өчен sdptool кирәк"
 
@@ -69,6 +72,18 @@ msgstr "Тәрәзә"
 msgid "Area"
 msgstr "Өлкә"
 
+msgid "No audio"
+msgstr "Аудио юк"
+
+msgid "System output"
+msgstr "Система чыгаруы"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "System output and microphone"
+msgstr "Система чыгаруы һәм микрофон"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "энергияне саклау, тигез яки җитештерүчәнлек сайлагыз"
 
@@ -90,8 +105,32 @@ msgstr "boot_menu өчен menu яки hidden сайлагыз"
 msgid "Boot configuration has not been read yet"
 msgstr "Йөкләнеш көйләве мәшгуль"
 
+msgid "Missing video bus"
+msgstr "Видео автобусы юк"
+
+msgid "Video pipeline timed out"
+msgstr "Видео каналы вакыты бетте"
+
+msgid "No video received"
+msgstr "Видео кабул ителмәде"
+
+msgid "{program} is not installed"
+msgstr "{program} урнаштырылмаган"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire эшләү каталогы юк"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire-га кушыла алмады: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Язгычны башлап булмады: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Яздыру программасы бернинди видео да язмады"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Язгыч хата (чыгу {code})"
 
 msgid "Recording was interrupted"
 msgstr "Язу өзеп куелды"
@@ -99,85 +138,8 @@ msgstr "Язу өзеп куелды"
 msgid "Recorder exited before the request finished"
 msgstr "Сорау тәмамланганчы яздыру программасы ябылды"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "Экран төшерү өчен layer shell булган Wayland сессиясе кирәк"
-
-msgid "No screen available"
-msgstr "Экран табылмады"
-
-msgid "Capture failed"
-msgstr "Тоту уңышсыз"
-
-msgid "Capture was interrupted"
-msgstr "Тоту өзеп куелды"
-
-msgid "Screen recording"
-msgstr "Экран язуы"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "WebM аппарат кодировкачысы булмаганлыктан, MP4 рәвешендә саклыйм."
-
-msgid "--delay needs a value"
-msgstr "--delay өчен кыйммәт күрсәтергә кирәк"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "дөрес булмаган тоткарлык: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "тоткарлык иң күбе {max} секунд булырга тиеш"
-
-msgid "--target needs a value"
-msgstr "--target өчен кыйммәт күрсәтергә кирәк"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target белән --screenshot яки --record күрсәтергә кирәк"
-
-msgid "Start Recording"
-msgstr "Яздыра башлау"
-
-msgid "Capture"
-msgstr "Төшерү"
-
-msgid "Screenshot"
-msgstr "Экран сурәте"
-
-msgid "Record"
-msgstr "Яздыру"
-
-msgid "Drag to select an area"
-msgstr "Өлкәне сайлау өчен күрсәткечне сөйрәгез"
-
-msgid "Finding windows…"
-msgstr "Тәрәзәләр эзләнә…"
-
-msgid "Cancel"
-msgstr "Баш тарту"
-
-msgid "No windows available"
-msgstr "Тәрәзәләр юк"
-
-msgid "Bad GetState reply"
-msgstr "GetState дөрес булмаган җавап кайтарды"
-
-msgid "Screen Capture"
-msgstr "Экранны төшерү"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Экран сурәтен алыгыз яки экранны яздырыгыз"
-
-msgid "No audio"
-msgstr "Аудио юк"
-
-msgid "System output"
-msgstr "Система чыгаруы"
-
-msgid "Microphone"
-msgstr "Микрофон"
-
-msgid "System output and microphone"
-msgstr "Система чыгаруы һәм микрофон"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Язгычның көтелмәгән җавабы: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -188,7 +150,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -214,8 +177,62 @@ msgstr ""
 "Экран күренешләре һәм язмалар Көйләүләрдә билгеләнгән папкада саклана.\n"
 "Язуны эш панель аша идарә итегез."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "Экран төшерү өчен layer shell булган Wayland сессиясе кирәк"
+
+msgid "No screen available"
+msgstr "Экран табылмады"
+
+msgid "Capture failed"
+msgstr "Тоту уңышсыз"
+
+msgid "Capture was interrupted"
+msgstr "Тоту өзеп куелды"
+
+msgid "Screen recording"
+msgstr "Экран язуы"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "WebM аппарат кодировкачысы булмаганлыктан, MP4 рәвешендә саклыйм."
+
+msgid "--delay needs a value"
+msgstr "--delay өчен кыйммәт күрсәтергә кирәк"
+
+msgid "invalid delay: {value}"
+msgstr "дөрес булмаган тоткарлык: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "тоткарлык иң күбе {max} секунд булырга тиеш"
+
+msgid "--target needs a value"
+msgstr "--target өчен кыйммәт күрсәтергә кирәк"
+
+msgid "unknown option: {option}"
+msgstr "билгесез сайлау: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target белән --screenshot яки --record күрсәтергә кирәк"
+
+msgid "unknown target: {target}"
+msgstr "билгесез максат: {target}"
+
+msgid "Drag to select an area"
+msgstr "Өлкәне сайлау өчен күрсәткечне сөйрәгез"
+
+msgid "Start Recording"
+msgstr "Яздыра башлау"
+
+msgid "Capture"
+msgstr "Төшерү"
+
 msgid "Display"
 msgstr "Дисплей"
+
+msgid "Screenshot"
+msgstr "Экран сурәте"
+
+msgid "Record"
+msgstr "Яздыру"
 
 msgid "Capture options"
 msgstr "Тоту көйләүләре"
@@ -228,3 +245,150 @@ msgstr "Көтү (секунд)"
 
 msgid "Audio"
 msgstr "Аудио"
+
+msgid "Cancel"
+msgstr "Баш тарту"
+
+msgid "Finding windows…"
+msgstr "Тәрәзәләр эзләнә…"
+
+msgid "Window discovery was interrupted"
+msgstr "Тәрәзәләр табу туктатылды"
+
+msgid "No windows available"
+msgstr "Тәрәзәләр юк"
+
+msgid "Bad GetState reply"
+msgstr "GetState дөрес булмаган җавап кайтарды"
+
+msgid "A screen recording is already running"
+msgstr "Экран язуы инде бара"
+
+msgid "Missing session object"
+msgstr "Сессия объекты юк"
+
+msgid "Missing display connector"
+msgstr "Экран тоташтыргычы юк"
+
+msgid "Missing stream object"
+msgstr "Агым объекты юк"
+
+msgid "Capture source disappeared"
+msgstr "Төшерү чыганагы югалды"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire агымы кулланып булмый"
+
+msgid "Missing video pipeline"
+msgstr "Видео каналы юк"
+
+msgid "Missing video output"
+msgstr "Видео чыгаруы юк"
+
+msgid "Missing crop filter"
+msgstr "Кисемә фильтры юк"
+
+msgid "Missing video canvas"
+msgstr "Видео өслеге юк"
+
+msgid "Missing crop input"
+msgstr "Кисемә керүе юк"
+
+msgid "Untitled window"
+msgstr "Исемсез тәрәзә"
+
+msgid "The selected window was closed"
+msgstr "Сайланган тәрәзә ябылды"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Экран сурәтен WebP итеп кодлап булмады"
+
+msgid "Invalid window list"
+msgstr "Терезә исемлеге дөрес тыгыльмию"
+
+msgid "Capture cancelled"
+msgstr "Экран сурәте алу бетерелде"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire кадры кулланыла алмый"
+
+msgid "Invalid window crop"
+msgstr "Тереза кисеме дөрес түгел"
+
+msgid "Frame exceeds capture limit"
+msgstr "Кадр төшерү чигеннән арткан"
+
+msgid "Invalid window stride"
+msgstr "Тәрәзә адымы дөрес түгел"
+
+msgid "Missing capture pipeline"
+msgstr "Язу каналы юк"
+
+msgid "Missing frame sink"
+msgstr "Кадр кабул иткеч юк"
+
+msgid "No frame format"
+msgstr "Кадр форматы юк"
+
+msgid "No frame"
+msgstr "Кадр юк"
+
+msgid "Invalid capture region"
+msgstr "Язу төбәге дөрес түгел"
+
+msgid "Truncated PipeWire frame"
+msgstr "Кадр PipeWire кискәре"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Бу композиторда тәрәзәне төшереп булмый"
+
+msgid "Window capture unavailable"
+msgstr "Тәрәзәне төшереп булмый"
+
+msgid "Screen capture unavailable"
+msgstr "Экранны төшереп булмый"
+
+msgid "The selected screen is unavailable"
+msgstr "Сайланган экран кулланып булмый"
+
+msgid "Image capture unavailable"
+msgstr "Рәсемне төшереп булмый"
+
+msgid "Shared memory unavailable"
+msgstr "Уртак хәтер кулланып булмый"
+
+msgid "Source exceeds capture size limit"
+msgstr "Чыганак төшерү зурлыгы чикләреннән артып китә"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Чыганак аз хәтерле алдан карау чикләреннән артып китә"
+
+msgid "Unsupported capture format"
+msgstr "Төшерү форматы хупланмый"
+
+msgid "Capture stopped"
+msgstr "Тоту туктатылды"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Төшерү буферы өчен хәтер бүлеп булмый"
+
+msgid "Cannot map capture buffer"
+msgstr "Төшерү буферын картага бәйләп булмый"
+
+msgid "Unsupported capture transform"
+msgstr "Төшерү әверелеше хупланмый"
+
+msgid "Cancelled"
+msgstr "Юкка чыгарылды"
+
+msgid "Capture timed out"
+msgstr "Төшерү өчен вакыт бетте"
+
+msgid "Wayland disconnected"
+msgstr "Wayland өзелде"
+
+msgid "Screen Capture"
+msgstr "Экранны төшерү"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Экран сурәтен алыгыз яки экранны яздырыгыз"

@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "উইণ্ড'ৰ ব্যৱধান 0 আৰু 128 পিক্সেলৰ মাজত হ'ব লাগিব"
 
+msgid "Incoming"
+msgstr "আহে"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth সেৱা সন্ধানৰ বাবে sdptool প্ৰয়োজন"
 
@@ -70,6 +73,18 @@ msgstr "ৱিণ্ডো"
 msgid "Area"
 msgstr "এলেকা"
 
+msgid "No audio"
+msgstr "কোনো অডিঅ’ নাই"
+
+msgid "System output"
+msgstr "চিষ্টেম আউটপুট"
+
+msgid "Microphone"
+msgstr "মাইক্ৰ’ফোন"
+
+msgid "System output and microphone"
+msgstr "চিষ্টেম আউটপুট আৰু মাইক্ৰ’ফোন"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver, balanced বা performance বাছক"
 
@@ -91,8 +106,32 @@ msgstr "boot_menu বাছক menu বা hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "বুট বিন্যাস ব্যস্ত"
 
+msgid "Missing video bus"
+msgstr "ভিডিঅ' বাছ অনুপস্থিত"
+
+msgid "Video pipeline timed out"
+msgstr "ভিডিঅ' প্ৰক্ৰিয়াৰ সময় শেষ"
+
+msgid "No video received"
+msgstr "ভিডিঅ' পোৱা নগ'ল"
+
+msgid "{program} is not installed"
+msgstr "{program} ইনস্টল কৰা নাই"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire ৰানটাইম নিৰ্দেশিকা অনুপস্থিত"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire-ৰ সৈতে সংযোগ কৰিব নোৱাৰি: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "PipeWire আৰম্ভ কৰিব নোৱাৰি: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "ৰেকৰ্ডাৰে কোনো ভিডিঅ’ লিখা নাই"
+
+msgid "Recorder failed (exit {code})"
+msgstr "ৰেকৰ্ডাৰ ব্যর্থ (নিৰ্গমন {code})"
 
 msgid "Recording was interrupted"
 msgstr "ৰেকৰ্ডিং বাধাপ্ৰাপ্ত হ’ল"
@@ -100,88 +139,8 @@ msgstr "ৰেকৰ্ডিং বাধাপ্ৰাপ্ত হ’ল"
 msgid "Recorder exited before the request finished"
 msgstr "ৰেকৰ্ডাৰে অনুৰোধ সম্পূৰ্ণ হোৱাৰ আগ"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "স্ক্ৰিন কেপচাৰৰ বাবে লেয়াৰ শ্যেল থকা Wayland অধিবেশন প্ৰয়োজন"
-
-msgid "No screen available"
-msgstr "কোনো পৰ্দা উপলব্ধ নাই"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture failed"
-msgstr "কেপচাৰ ব্যৰ্থ হ’ল"
-
-msgid "Capture was interrupted"
-msgstr "কেপচাৰ বাধাপ্ৰাপ্ত হ’ল"
-
-msgid "Screen recording"
-msgstr "স্ক্ৰীন ৰেকৰ্ডিং"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "WebM হাৰ্ডৱেৰ এনক’ডাৰ উপলব্ধ নহোৱা বাবে MP4 হিচাপে সংৰক্ষণ কৰা হৈছে।"
-
-msgid "--delay needs a value"
-msgstr "--delay ৰ এটা মানৰ প্ৰয়োজন"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "অবৈধ পলম: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "পলম সৰ্বাধিক {max} ছেকেণ্ড হ'ব লাগিব"
-
-msgid "--target needs a value"
-msgstr "--target ৰ এটা মানৰ প্ৰয়োজন"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target-এ --screenshot বা --record প্ৰয়োজন"
-
-msgid "Start Recording"
-msgstr "ৰেকৰ্ডিং আৰম্ভ কৰক"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture"
-msgstr "ধৰক"
-
-msgid "Screenshot"
-msgstr "স্ক্ৰীণশট"
-
-msgid "Record"
-msgstr "ৰেকৰ্ড কৰক"
-
-msgid "Drag to select an area"
-msgstr "এখন অঞ্চল বাছনি কৰিবলৈ ড্ৰেগ কৰক"
-
-msgid "Finding windows…"
-msgstr "ৱিণ্ডো বিচাৰি আছে…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "বাতিল কৰক"
-
-msgid "No windows available"
-msgstr "কোনো ৱিণ্ডো উপলব্ধ নাই"
-
-msgid "Bad GetState reply"
-msgstr "GetState-ৰ খৰাপ উত্তৰ"
-
-msgid "Screen Capture"
-msgstr "স্ক্ৰীণ কেপচাৰ"
-
-msgid "Take a screenshot or record the screen"
-msgstr "এটা স্ক্ৰীণশট লওক বা স্ক্ৰীন ৰেকৰ্ড ক"
-
-msgid "No audio"
-msgstr "কোনো অডিঅ’ নাই"
-
-msgid "System output"
-msgstr "চিষ্টেম আউটপুট"
-
-msgid "Microphone"
-msgstr "মাইক্ৰ’ফোন"
-
-msgid "System output and microphone"
-msgstr "চিষ্টেম আউটপুট আৰু মাইক্ৰ’ফোন"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ৰেকৰ্ডাৰৰ অপ্ৰত্যাশিত সঁহাৰি: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -192,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -218,8 +178,64 @@ msgstr ""
 "স্ক্ৰিনশ্বট আৰু ৰেকৰ্ডিঙে ছেটিংছত সংহতি কৰা ফোল্ডাৰ ব্যৱহাৰ কৰে।\n"
 "টাস্কবাৰৰ পৰা ৰেকৰ্ডিং নিয়ন্ত্ৰণ কৰক।"
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "স্ক্ৰিন কেপচাৰৰ বাবে লেয়াৰ শ্যেল থকা Wayland অধিবেশন প্ৰয়োজন"
+
+msgid "No screen available"
+msgstr "কোনো পৰ্দা উপলব্ধ নাই"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture failed"
+msgstr "কেপচাৰ ব্যৰ্থ হ’ল"
+
+msgid "Capture was interrupted"
+msgstr "কেপচাৰ বাধাপ্ৰাপ্ত হ’ল"
+
+msgid "Screen recording"
+msgstr "স্ক্ৰীন ৰেকৰ্ডিং"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "WebM হাৰ্ডৱেৰ এনক’ডাৰ উপলব্ধ নহোৱা বাবে MP4 হিচাপে সংৰক্ষণ কৰা হৈছে।"
+
+msgid "--delay needs a value"
+msgstr "--delay ৰ এটা মানৰ প্ৰয়োজন"
+
+msgid "invalid delay: {value}"
+msgstr "অবৈধ পলম: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "পলম সৰ্বাধিক {max} ছেকেণ্ড হ'ব লাগিব"
+
+msgid "--target needs a value"
+msgstr "--target ৰ এটা মানৰ প্ৰয়োজন"
+
+msgid "unknown option: {option}"
+msgstr "অজ্ঞাত বিকল্প: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target-এ --screenshot বা --record প্ৰয়োজন"
+
+msgid "unknown target: {target}"
+msgstr "অজ্ঞাত লক্ষ্য: {target}"
+
+msgid "Drag to select an area"
+msgstr "এখন অঞ্চল বাছনি কৰিবলৈ ড্ৰেগ কৰক"
+
+msgid "Start Recording"
+msgstr "ৰেকৰ্ডিং আৰম্ভ কৰক"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture"
+msgstr "ধৰক"
+
 msgid "Display"
 msgstr "প্ৰদৰ্শন"
+
+msgid "Screenshot"
+msgstr "স্ক্ৰীণশট"
+
+msgid "Record"
+msgstr "ৰেকৰ্ড কৰক"
 
 msgid "Capture options"
 msgstr "ধৰাৰ বিকল্পসমূহ"
@@ -232,3 +248,151 @@ msgstr "বিলম্ব (ছেকেণ্ড)"
 
 msgid "Audio"
 msgstr "অডিঅ’"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "বাতিল কৰক"
+
+msgid "Finding windows…"
+msgstr "ৱিণ্ডো বিচাৰি আছে…"
+
+msgid "Window discovery was interrupted"
+msgstr "ৱিণ্ডো সন্ধান বাধাপ্ৰাপ্ত হ’ল"
+
+msgid "No windows available"
+msgstr "কোনো ৱিণ্ডো উপলব্ধ নাই"
+
+msgid "Bad GetState reply"
+msgstr "GetState-ৰ খৰাপ উত্তৰ"
+
+msgid "A screen recording is already running"
+msgstr "স্ক্ৰীন ৰেকৰ্ডিং ইতিমধ্যে চলি আছে"
+
+msgid "Missing session object"
+msgstr "অধিবেশন বস্তু নাই"
+
+msgid "Missing display connector"
+msgstr "প্ৰদৰ্শন সংযোগক নাই"
+
+msgid "Missing stream object"
+msgstr "সোঁত বস্তু নাই"
+
+msgid "Capture source disappeared"
+msgstr "কেপচাৰৰ উৎস নোহোৱা হ’ল"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire ষ্ট্ৰীম অনুপলব্ধ"
+
+msgid "Missing video pipeline"
+msgstr "ভিডিঅ’ পাইপলাইন নাই"
+
+msgid "Missing video output"
+msgstr "ভিডিঅ’ আউটপুট নাই"
+
+msgid "Missing crop filter"
+msgstr "ক্ৰপ ফিল্টাৰ নাই"
+
+msgid "Missing video canvas"
+msgstr "ভিডিঅ’ কেনভাছ নাই"
+
+msgid "Missing crop input"
+msgstr "ক্ৰপ ইনপুট নাই"
+
+msgid "Untitled window"
+msgstr "শিৰোনামহীন ৱিণ্ডো"
+
+msgid "The selected window was closed"
+msgstr "নিৰ্বাচিত উইন্ডোটো বন্ধ কৰা হৈছিল"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP স্ক্ৰিনশ্বট এনক’ড কৰিব পৰা নগ’ল"
+
+msgid "Invalid window list"
+msgstr "অবৈধ উইন্ডো তালিকা"
+
+msgid "Capture cancelled"
+msgstr "গ্ৰহণ বাতিল"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire ফ্ৰেম উপলব্ধ নহয়"
+
+msgid "Invalid window crop"
+msgstr "অবৈধ উইন্ডো কৰ্তন"
+
+msgid "Frame exceeds capture limit"
+msgstr "ফ্ৰেমে গ্ৰহণৰ সীমা অতিক্ৰম কৰে"
+
+msgid "Invalid window stride"
+msgstr "অবৈধ জাননা ষ্ট্ৰাইড"
+
+msgid "Missing capture pipeline"
+msgstr "ধৰা প্ৰক্ৰিয়া অনুপস্থিত"
+
+msgid "Missing frame sink"
+msgstr "ফ্ৰেম গ্ৰহণকাৰী অনুপস্থিত"
+
+msgid "No frame format"
+msgstr "কোনো ফ্ৰেম বিন্যাস নাই"
+
+msgid "No frame"
+msgstr "ফ্ৰেম নাই"
+
+msgid "Invalid capture region"
+msgstr "অবৈধ ধৰা অঞ্চল"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire ফ্ৰেম কটা হৈছে"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "এই কম্পজিটাৰত উইন্ডো কেপচাৰ উপলব্ধ নহয়"
+
+msgid "Window capture unavailable"
+msgstr "উইন্ডো কেপচাৰ উপলব্ধ নহয়"
+
+msgid "Screen capture unavailable"
+msgstr "স্ক্ৰিন কেপচাৰ উপলব্ধ নহয়"
+
+msgid "The selected screen is unavailable"
+msgstr "নিৰ্বাচিত স্ক্ৰিনটো উপলব্ধ নহয়"
+
+msgid "Image capture unavailable"
+msgstr "ছবি কেপচাৰ উপলব্ধ নহয়"
+
+msgid "Shared memory unavailable"
+msgstr "শেয়াৰ কৰা মেমৰি উপলব্ধ নহয়"
+
+msgid "Source exceeds capture size limit"
+msgstr "উৎসে কেপচাৰৰ আকাৰৰ সীমা অতিক্ৰম কৰে"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "উৎসে কম-মেমৰী প্ৰিভিউৰ সীমা অতিক্ৰম কৰে"
+
+msgid "Unsupported capture format"
+msgstr "অসমৰ্থিত কেপচাৰ ফৰ্মেট"
+
+msgid "Capture stopped"
+msgstr "কেপচাৰ বন্ধ হ’ল"
+
+msgid "Cannot allocate capture buffer"
+msgstr "কেপচাৰ বাফাৰ বণ্টন কৰিব পৰা নগ’ল"
+
+msgid "Cannot map capture buffer"
+msgstr "কেপচাৰ বাফাৰ মেপ কৰিব পৰা নগ’ল"
+
+msgid "Unsupported capture transform"
+msgstr "অসমৰ্থিত কেপচাৰ ৰূপান্তৰ"
+
+msgid "Cancelled"
+msgstr "বাতিল কৰা হ'ল"
+
+msgid "Capture timed out"
+msgstr "কেপচাৰৰ সময় শেষ"
+
+msgid "Wayland disconnected"
+msgstr "Wayland সংযোগ বিচ্ছিন্ন"
+
+msgid "Screen Capture"
+msgstr "স্ক্ৰীণ কেপচাৰ"
+
+msgid "Take a screenshot or record the screen"
+msgstr "এটা স্ক্ৰীণশট লওক বা স্ক্ৰীন ৰেকৰ্ড ক"

@@ -67,8 +67,30 @@ msgstr "키보드 레이아웃"
 msgid "Account"
 msgstr "계정"
 
+msgid "Personalize your desktop"
+msgstr "데스크톱 개인 설정"
+
+msgid "Light"
+msgstr "밝게"
+
+msgid "Dark"
+msgstr "어둡게"
+
 msgid "None"
 msgstr "없음"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux는 NVIDIA 드라이버를 다운로드합니다. 설정 후 재시작하여 사용하십시오. 기본 커널은 부팅 메뉴에서 계속 사용할 수"
+"있습니다."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "오프라인 상태입니다. 나중에 설정에서 NVIDIA 드라이버를 설치하세요."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA 그래픽 장치를 감지했습니다"
 
 msgid "Invalid user name"
 msgstr "잘못된 사용자 이름"
@@ -139,6 +161,44 @@ msgstr "건너뛴 소프트웨어"
 
 msgid "Could not install optional software"
 msgstr "선택 소프트웨어를 설치할 수 없습니다"
+
+msgid "Photography & Design"
+msgstr "사진 및 디자인"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft 및 VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "레이아웃 및 출판"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft 및 PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "비디오, 애니메이션 및 오디오"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft 및 LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft 및 OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD 및 제작"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft 및 MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft 및 Blender"
+
+msgid "Office and Productivity"
+msgstr "오피스 및 생산성"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft 및 NoteCraft"
 
 msgid "Development"
 msgstr "개발"
@@ -228,6 +288,15 @@ msgstr "비밀번호"
 msgid "Repeat password"
 msgstr "비밀번호 반복 입력"
 
+msgid "Desktop layout"
+msgstr "바탕화면 레이아웃"
+
+msgid "Theme"
+msgstr "테마"
+
+msgid "Color mode"
+msgstr "색상 모드"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "뒤로"
@@ -266,6 +335,12 @@ msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
 msgstr "설정을 영어로 계속합니다. 데스크톱에는 선택한 언어를 사용합니다."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui는 대화형 터미널이 필요합니다"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "사용법: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "검색"
 
@@ -283,6 +358,12 @@ msgstr "키보드 레이아웃 사용 불가"
 
 msgid "Sign in with your new account to continue."
 msgstr "계속하려면 새 계정으로 로그인하세요."
+
+msgid "Use defaults"
+msgstr "기본값 사용"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux 레이아웃과 테마를 적용한 다크 모드"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux 설정"
@@ -429,7 +510,6 @@ msgstr "연결 끊김"
 msgid "Remove"
 msgstr "제거"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -442,6 +522,15 @@ msgstr "이 VPN 연결을 제거하시겠습니까?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "설정에 [Interface] 값이 없습니다"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "구성에 [Peer] 값이 없습니다"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "구성에 [Peer] Endpoint가 없습니다"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint에 호스트가 없습니다"
 
 msgid "Open"
 msgstr "열기"
@@ -458,7 +547,6 @@ msgstr "설정은 UTF-8 텍스트여야 합니다"
 msgid "The configuration file is too large"
 msgstr "설정 파일이 너무 큽니다"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -521,7 +609,6 @@ msgstr "Wi-Fi 네트워크를 찾을 수 없음"
 msgid "No wired connections"
 msgstr "유선 연결 없음"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
@@ -529,7 +616,6 @@ msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 인증"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}에 연결"
 
@@ -552,7 +638,6 @@ msgstr ""
 msgid "Connection"
 msgstr "연결"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -627,7 +712,6 @@ msgstr "추가 경로…"
 msgid "Forget this connection"
 msgstr "이 연결 잊기"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -702,14 +786,12 @@ msgstr "메트릭"
 msgid "Remove route"
 msgstr "경로 제거"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{gateway}을(를) 통해 {destination}/{prefix} · 메트릭 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "이 인터페이스에 활성 경로가 없습니다."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -725,6 +807,15 @@ msgstr "인증서 또는 개인 키 가져오기"
 
 msgid "Cannot read certificate"
 msgstr "인증서를 읽을 수 없습니다"
+
+msgid "Certificate must be PEM text"
+msgstr "인증서는 PEM 텍스트여야 합니다"
+
+msgid "Certificate file is too large"
+msgstr "인증서 파일이 너무 큽니다"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "인증서/키를 가져올 수 없습니다. 128KiB 미만 PEM 파일을 사용하세요"
 
 msgid "Enterprise Wi-Fi"
 msgstr "엔터프라이즈 Wi-Fi"
@@ -779,38 +870,25 @@ msgstr "처음에 입력한 사용자 이름으로 설정을 계속하세요"
 msgid "Choose a user name that is not already in use"
 msgstr "아직 사용 중이지 않은 사용자 이름을 선택하세요"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft 및 OBS Studio"
+msgid "Limited connectivity"
+msgstr "제한된 연결"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft 및 Blender"
+msgid "Disconnecting…"
+msgstr "연결 해제 중…"
 
-msgid "Photography & Design"
-msgstr "사진 및 디자인"
+msgid "Unknown"
+msgstr "알 수 없음"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft 및 VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan을 사용할 수 없습니다"
 
-msgid "Layout and Publishing"
-msgstr "레이아웃 및 출판"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "숨겨진 네트워크를 찾을 수 없습니다. 이름, 신호, 무선 상태를 확인한 후 다시 검색하십시오."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft 및 PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN을 사용할 수 없습니다"
 
-msgid "Video, Animation and Audio"
-msgstr "비디오, 애니메이션 및 오디오"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft 및 LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD 및 제작"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft 및 MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "오피스 및 생산성"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft 및 NoteCraft"
+msgid "Not a networking operation"
+msgstr "네트워크 작업이 아닙니다"

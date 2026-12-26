@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Medzery medzi oknami musia byť od 0 do 128 pixelov"
 
+msgid "Incoming"
+msgstr "Pristupujúce"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Vyhľadávanie služieb Bluetooth vyžaduje sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Okno"
 msgid "Area"
 msgstr "Oblasť"
 
+msgid "No audio"
+msgstr "Žiadny zvuk"
+
+msgid "System output"
+msgstr "Systémový výstup"
+
+msgid "Microphone"
+msgstr "Mikrofón"
+
+msgid "System output and microphone"
+msgstr "Systémový výstup a mikrofón"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Vyberte power-saver, balanced alebo performance"
 
@@ -91,14 +106,79 @@ msgstr "Vyberte boot_menu menu alebo hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Konfigurácia zavádzania je zaneprázdnená"
 
+msgid "Missing video bus"
+msgstr "Chýba video zbernica"
+
+msgid "Video pipeline timed out"
+msgstr "Časový limit video kanála vypršal"
+
+msgid "No video received"
+msgstr "Neobdržané žiadne video"
+
+msgid "{program} is not installed"
+msgstr "{program} nie je nainštalovaný"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Chýba behový adresár PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nie je možné pripojiť sa k PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nie je možné spustiť rekordér: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Nahrávač nevytvoril žiadne video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Záznamník zlyhal (ukončenie {code})"
 
 msgid "Recording was interrupted"
 msgstr "Nahrávanie bolo prerušené"
 
 msgid "Recorder exited before the request finished"
 msgstr "Záznam sa ukončil pred dokončením požiadavky"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Neočakávaná odpoveď záznamníka: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - snímka obrazovky a nahrávanie obrazovky\n"
+"\n"
+"Použitie:\n"
+"  uflinux-screencapture [options]                Zobraziť voľbu zachytenia\n"
+"  uflinux-screencapture --screenshot [options]   Obstará snímku obrazovky\n"
+"  uflinux-screencapture --record [options]       Spustí nahrávanie\n"
+"\n"
+"Voľby:\n"
+"  --target screen|window|area   Zvoliť cieľ zachytenia (predvolené: z "
+"nastavení)\n"
+"  --delay SECONDS               Dodatočné oneskorenie pred zachytením (max "
+"30)\n"
+"  --stop                        Zastaviť aktívne nahrávanie\n"
+"  --silent                      Pri zlyhaní nezobraziť oznámenie\n"
+"  -h, --help                    Zobraziť túto pomôcku\n"
+"\n"
+"Snímky obrazovky a nahrávania používajú priečinok nastavený v Nastaveniach.\n"
+"Nahrávanie ovládajte z panela úloh."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Snímanie obrazovky vyžaduje reláciu Wayland s layer shell"
@@ -123,19 +203,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay vyžaduje hodnotu"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "neplatné oneskorenie: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "oneskorenie môže byť najviac {max} sekúnd"
 
 msgid "--target needs a value"
 msgstr "--target vyžaduje hodnotu"
 
+msgid "unknown option: {option}"
+msgstr "neznáma voľba: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target vyžaduje --screenshot alebo --record"
+
+msgid "unknown target: {target}"
+msgstr "neznámy cieľ: {target}"
+
+msgid "Drag to select an area"
+msgstr "Ťahaním vyberte oblasť"
 
 msgid "Start Recording"
 msgstr "Spustiť záznam"
@@ -144,84 +231,15 @@ msgstr "Spustiť záznam"
 msgid "Capture"
 msgstr "Zachytenie"
 
+msgid "Display"
+msgstr "Displej"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Snímka obrazovky"
 
 msgid "Record"
 msgstr "Záznam"
-
-msgid "Drag to select an area"
-msgstr "Ťahaním vyberte oblasť"
-
-msgid "Finding windows…"
-msgstr "Hľadanie okien…"
-
-msgid "Cancel"
-msgstr "Zrušiť"
-
-msgid "No windows available"
-msgstr "Nedostupné okná"
-
-msgid "Bad GetState reply"
-msgstr "Zlá odpoveď GetState"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Zachytenie obrazovky"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Urobiť snímku obrazovky alebo záznam obrazovky"
-
-msgid "No audio"
-msgstr "Žiadny zvuk"
-
-msgid "System output"
-msgstr "Systémový výstup"
-
-msgid "Microphone"
-msgstr "Mikrofón"
-
-msgid "System output and microphone"
-msgstr "Systémový výstup a mikrofón"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - snímka obrazovky a nahrávanie obrazovky\n"
-"\n"
-"Použitie:\n"
-"  uflinux-screencapture [options]                Zobraziť voľbu zachytenia\n"
-"  uflinux-screencapture --screenshot [options]   Obstará snímku obrazovky\n"
-"  uflinux-screencapture --record [options]       Spustí nahrávanie\n"
-"\n"
-"Voľby:\n"
-"  --target screen|window|area   Zvoliť cieľ zachytenia (predvolené: z nastavení)\n"
-"  --delay SECONDS               Dodatočné oneskorenie pred zachytením (max 30)\n"
-"  --stop                        Zastaviť aktívne nahrávanie\n"
-"  --silent                      Pri zlyhaní nezobraziť oznámenie\n"
-"  -h, --help                    Zobraziť túto pomôcku\n"
-"\n"
-"Snímky obrazovky a nahrávania používajú priečinok nastavený v Nastaveniach.\n"
-"Nahrávanie ovládajte z panela úloh."
-
-msgid "Display"
-msgstr "Displej"
 
 msgid "Capture options"
 msgstr "Možnosti zachytenia"
@@ -234,3 +252,151 @@ msgstr "Oneskorenie (sekundy)"
 
 msgid "Audio"
 msgstr "Zvuk"
+
+msgid "Cancel"
+msgstr "Zrušiť"
+
+msgid "Finding windows…"
+msgstr "Hľadanie okien…"
+
+msgid "Window discovery was interrupted"
+msgstr "Zisťovanie okien bolo prerušené"
+
+msgid "No windows available"
+msgstr "Nedostupné okná"
+
+msgid "Bad GetState reply"
+msgstr "Zlá odpoveď GetState"
+
+msgid "A screen recording is already running"
+msgstr "Nahrávanie obrazovky už prebieha"
+
+msgid "Missing session object"
+msgstr "Chýba objekt relácie"
+
+msgid "Missing display connector"
+msgstr "Chýba konektor displeja"
+
+msgid "Missing stream object"
+msgstr "Chýba objekt prúdu"
+
+msgid "Capture source disappeared"
+msgstr "Zdroj zachytávania zmizol"
+
+msgid "PipeWire stream unavailable"
+msgstr "Tok PipeWire nie je k dispozícii"
+
+msgid "Missing video pipeline"
+msgstr "Chýba video kanál"
+
+msgid "Missing video output"
+msgstr "Chýba video výstup"
+
+msgid "Missing crop filter"
+msgstr "Chýba filter orezania"
+
+msgid "Missing video canvas"
+msgstr "Chýba video plátno"
+
+msgid "Missing crop input"
+msgstr "Chýba vstup orezania"
+
+msgid "Untitled window"
+msgstr "Okno bez názvu"
+
+msgid "The selected window was closed"
+msgstr "Vybrané okno bolo zatvorené"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Nepodarilo sa zakódovať snímku obrazovky WebP"
+
+msgid "Invalid window list"
+msgstr "Neplatná zoznam okien"
+
+msgid "Capture cancelled"
+msgstr "Snímok zrušený"
+
+msgid "PipeWire frame unavailable"
+msgstr "Snímok PipeWire nie je dostupný"
+
+msgid "Invalid window crop"
+msgstr "Neplatný výrez okna"
+
+msgid "Frame exceeds capture limit"
+msgstr "Snímok presahuje limit snímania"
+
+msgid "Invalid window stride"
+msgstr "Neplatný krok okna"
+
+msgid "Missing capture pipeline"
+msgstr "Chýba zachytávací kanál"
+
+msgid "Missing frame sink"
+msgstr "Chýba cieľ snímok"
+
+msgid "No frame format"
+msgstr "Žiadny formát snímok"
+
+msgid "No frame"
+msgstr "Žiadna snímka"
+
+msgid "Invalid capture region"
+msgstr "Neplatná oblasť záznamu"
+
+msgid "Truncated PipeWire frame"
+msgstr "Snímka PipeWire bola skrátená"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Zachytávanie okien nie je na tomto kompozitore k dispozícii"
+
+msgid "Window capture unavailable"
+msgstr "Zachytávanie okien nie je k dispozícii"
+
+msgid "Screen capture unavailable"
+msgstr "Zachytávanie obrazovky nie je k dispozícii"
+
+msgid "The selected screen is unavailable"
+msgstr "Vybraná obrazovka nie je k dispozícii"
+
+msgid "Image capture unavailable"
+msgstr "Zachytávanie obrázka nie je k dispozícii"
+
+msgid "Shared memory unavailable"
+msgstr "Zdieľaná pamäť nie je k dispozícii"
+
+msgid "Source exceeds capture size limit"
+msgstr "Zdroj presahuje limit veľkosti snímania"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Zdroj presahuje limit náhľadu pri nízkej pamäti"
+
+msgid "Unsupported capture format"
+msgstr "Nepodporovaný formát zachytávania"
+
+msgid "Capture stopped"
+msgstr "Snímanie bolo zastavené"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Nemožno prideliť vyrovnávaciu pamäť snímania"
+
+msgid "Cannot map capture buffer"
+msgstr "Nemožno zmapovať vyrovnávaciu pamäť snímania"
+
+msgid "Unsupported capture transform"
+msgstr "Nepodporovaná transformácia zachytávania"
+
+msgid "Cancelled"
+msgstr "Zrušené"
+
+msgid "Capture timed out"
+msgstr "Vypršal časový limit zachytávania"
+
+msgid "Wayland disconnected"
+msgstr "Spojenie s Wayland bolo prerušené"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Zachytenie obrazovky"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Urobiť snímku obrazovky alebo záznam obrazovky"

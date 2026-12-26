@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "জানালার ফাঁক 0 থেকে 128 পিক্সেলের মধ্যে হতে হবে"
 
+msgid "Incoming"
+msgstr "ইনকামিং"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth পরিষেবা খুঁজতে sdptool প্রয়োজন"
 
@@ -69,6 +72,18 @@ msgstr "উইন্ডো"
 msgid "Area"
 msgstr "এলাকা"
 
+msgid "No audio"
+msgstr "কোনো অডিও নেই"
+
+msgid "System output"
+msgstr "সিস্টেম আউটপুট"
+
+msgid "Microphone"
+msgstr "মাইক্রোফোন"
+
+msgid "System output and microphone"
+msgstr "সিস্টেম আউটপুট এবং মাইক্রোফোন"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver, balanced বা performance বাছুন"
 
@@ -90,14 +105,78 @@ msgstr "boot_menu হিসেবে menu বা hidden বাছুন"
 msgid "Boot configuration has not been read yet"
 msgstr "বুট কনফিগারেশন ব্যস্ত"
 
+msgid "Missing video bus"
+msgstr "ভিডিও বাস নেই"
+
+msgid "Video pipeline timed out"
+msgstr "ভিডিও পাইপলাইনের সময় শেষ"
+
+msgid "No video received"
+msgstr "কোনো ভিডিও পাননি"
+
+msgid "{program} is not installed"
+msgstr "{program} ইনস্টল করা নেই"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire রানটাইম ডিরেক্টরি নেই"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire-এর সাথে সংযোগ করা যায়নি: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "রেকর্ডার শুরু করা যায়নি: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "রেকর্ডার কোনো ভিডিও লেখেনি"
+
+msgid "Recorder failed (exit {code})"
+msgstr "রেকর্ডার ব্যর্থ (প্রস্থান {code})"
 
 msgid "Recording was interrupted"
 msgstr "রেকর্ডিং বাধাপ্রাপ্ত হয়েছে"
 
 msgid "Recorder exited before the request finished"
 msgstr "অনুরোধ সম্পন্ন হওয়ার আগেই রেকর্ডার বন্ধ হয়ে গেছে"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "রেকর্ডারের অপ্রত্যাশিত সাড়া: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - স্ক্রিনশট ও স্ক্রিন রেকর্ডিং\n"
+"\n"
+"ব্যবহার:\n"
+"  uflinux-screencapture [options]                ক্যাপচার বাছাই দেখান\n"
+"  uflinux-screencapture --screenshot [options]   একটি স্ক্রিনশট নিন\n"
+"  uflinux-screencapture --record [options]       রেকর্ডিং শুরু করুন\n"
+"\n"
+"বিকল্প:\n"
+"  --target screen|window|area   ক্যাপচারের লক্ষ্য বেছে নিন (ডিফল্ট: সেটিংস "
+"থেকে)\n"
+"  --delay SECONDS               ক্যাপচারের আগে অতিরিক্ত বিলম্ব (সর্বোচ্চ 30)\n"
+"  --stop                        চলমান রেকর্ডিং থামান\n"
+"  --silent                      ব্যর্থ হলে বিজ্ঞপ্তি দেখাবেন না\n"
+"  -h, --help                    এই সাহায্য দেখান\n"
+"\n"
+"স্ক্রিনশট ও রেকর্ডিং সেটিংসে ঠিক করা ফোল্ডারে জমা হয়।\n"
+"টাস্কবার থেকে রেকর্ডিং নিয়ন্ত্রণ করুন।"
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "স্ক্রিন ক্যাপচারের জন্য লেয়ার শেল-সহ Wayland সেসন প্রয়োজন"
@@ -121,19 +200,26 @@ msgstr "কোনো WebM হার্ডওয়্যার এনকোড�
 msgid "--delay needs a value"
 msgstr "--delay-এর জন্য একটি মান প্রয়োজন"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "অবৈধ বিলম্ব: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "বিলম্ব সর্বোচ্চ {max} সেকেন্ড হতে হবে"
 
 msgid "--target needs a value"
 msgstr "--target-এর জন্য একটি মান প্রয়োজন"
 
+msgid "unknown option: {option}"
+msgstr "অজানা অপশন: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target-এর জন্য --screenshot অথবা --record প্রয়োজন"
+
+msgid "unknown target: {target}"
+msgstr "অজানা টার্গেট: {target}"
+
+msgid "Drag to select an area"
+msgstr "এলাকা নির্বাচন করতে টেনে আনুন"
 
 msgid "Start Recording"
 msgstr "রেকর্ডিং শুরু করুন"
@@ -142,83 +228,15 @@ msgstr "রেকর্ডিং শুরু করুন"
 msgid "Capture"
 msgstr "ক্যাপচার নিন"
 
+msgid "Display"
+msgstr "প্রদর্শন"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "স্ক্রিনশট"
 
 msgid "Record"
 msgstr "রেকর্ড"
-
-msgid "Drag to select an area"
-msgstr "এলাকা নির্বাচন করতে টেনে আনুন"
-
-msgid "Finding windows…"
-msgstr "উইন্ডো খোঁজা হচ্ছে…"
-
-msgid "Cancel"
-msgstr "বাতিল"
-
-msgid "No windows available"
-msgstr "কোনো উইন্ডো উপলব্ধ নেই"
-
-msgid "Bad GetState reply"
-msgstr "GetState-এর উত্তরটি ত্রুটিপূর্ণ"
-
-msgid "Screen Capture"
-msgstr "স্ক্রিন ক্যাপচার"
-
-msgid "Take a screenshot or record the screen"
-msgstr "একটি স্ক্রিনশট নিন অথবা স্ক্রিন রেকর্ড করুন"
-
-msgid "No audio"
-msgstr "কোনো অডিও নেই"
-
-msgid "System output"
-msgstr "সিস্টেম আউটপুট"
-
-msgid "Microphone"
-msgstr "মাইক্রোফোন"
-
-msgid "System output and microphone"
-msgstr "সিস্টেম আউটপুট এবং মাইক্রোফোন"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - স্ক্রিনশট ও স্ক্রিন রেকর্ডিং\n"
-"\n"
-"ব্যবহার:\n"
-"  uflinux-screencapture [options]                ক্যাপচার বাছাই দেখান\n"
-"  uflinux-screencapture --screenshot [options]   একটি স্ক্রিনশট নিন\n"
-"  uflinux-screencapture --record [options]       রেকর্ডিং শুরু করুন\n"
-"\n"
-"বিকল্প:\n"
-"  --target screen|window|area   ক্যাপচারের লক্ষ্য বেছে নিন (ডিফল্ট: সেটিংস থেকে)\n"
-"  --delay SECONDS               ক্যাপচারের আগে অতিরিক্ত বিলম্ব (সর্বোচ্চ 30)\n"
-"  --stop                        চলমান রেকর্ডিং থামান\n"
-"  --silent                      ব্যর্থ হলে বিজ্ঞপ্তি দেখাবেন না\n"
-"  -h, --help                    এই সাহায্য দেখান\n"
-"\n"
-"স্ক্রিনশট ও রেকর্ডিং সেটিংসে ঠিক করা ফোল্ডারে জমা হয়।\n"
-"টাস্কবার থেকে রেকর্ডিং নিয়ন্ত্রণ করুন।"
-
-msgid "Display"
-msgstr "প্রদর্শন"
 
 msgid "Capture options"
 msgstr "ক্যাপচারের বিকল্প"
@@ -231,3 +249,150 @@ msgstr "বিলম্ব (সেকেন্ড)"
 
 msgid "Audio"
 msgstr "অডিও"
+
+msgid "Cancel"
+msgstr "বাতিল"
+
+msgid "Finding windows…"
+msgstr "উইন্ডো খোঁজা হচ্ছে…"
+
+msgid "Window discovery was interrupted"
+msgstr "উইন্ডো সনাক্তকরণ ব্যাহত হয়েছে"
+
+msgid "No windows available"
+msgstr "কোনো উইন্ডো উপলব্ধ নেই"
+
+msgid "Bad GetState reply"
+msgstr "GetState-এর উত্তরটি ত্রুটিপূর্ণ"
+
+msgid "A screen recording is already running"
+msgstr "স্ক্রিন রেকর্ডিং ইতিমধ্যে চলছে"
+
+msgid "Missing session object"
+msgstr "সেশন অবজেক্ট নেই"
+
+msgid "Missing display connector"
+msgstr "প্রদর্শন কানেক্টর অনুপস্থিত"
+
+msgid "Missing stream object"
+msgstr "স্ট্রিম অবজেক্ট নেই"
+
+msgid "Capture source disappeared"
+msgstr "ক্যাপচারের উৎস অদৃশ্য হয়েছে"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire স্ট্রিম অনুপলব্ধ"
+
+msgid "Missing video pipeline"
+msgstr "ভিডিও পাইপলাইন অনুপস্থিত"
+
+msgid "Missing video output"
+msgstr "ভিডিও আউটপুট অনুপস্থিত"
+
+msgid "Missing crop filter"
+msgstr "ক্রপ ফিল্টার অনুপস্থিত"
+
+msgid "Missing video canvas"
+msgstr "ভিডিও ক্যানভাস অনুপস্থিত"
+
+msgid "Missing crop input"
+msgstr "ক্রপ ইনপুট অনুপস্থিত"
+
+msgid "Untitled window"
+msgstr "শিরোনামহীন উইন্ডো"
+
+msgid "The selected window was closed"
+msgstr "নির্বাচিত উইন্ডোটি বন্ধ হয়ে গেছে"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP স্ক্রিনশট এনকোড করা যায়নি"
+
+msgid "Invalid window list"
+msgstr "অবৈধ উইন্ডো তালিকা"
+
+msgid "Capture cancelled"
+msgstr "ক্যাপচার বাতিল হয়েছে"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire ফ্রেম অনুপলব্ধ"
+
+msgid "Invalid window crop"
+msgstr "অবৈধ উইন্ডো ক্রপ"
+
+msgid "Frame exceeds capture limit"
+msgstr "ফ্রেম ক্যাপচার সীমা অতিক্রম করেছে"
+
+msgid "Invalid window stride"
+msgstr "অবৈধ উইন্ডো স্ট্রাইড"
+
+msgid "Missing capture pipeline"
+msgstr "ক্যাপচার পাইপলাইন নেই"
+
+msgid "Missing frame sink"
+msgstr "ফ্রেম সিঙ্ক নেই"
+
+msgid "No frame format"
+msgstr "কোনো ফ্রেম ফরম্যাট নেই"
+
+msgid "No frame"
+msgstr "কোনো ফ্রেম নেই"
+
+msgid "Invalid capture region"
+msgstr "অবৈধ ক্যাপচার অঞ্চল"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire ফ্রেম কাটা হয়েছে"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "এই কম্পোজিটারে উইন্ডো ক্যাপচার অনুপলব্ধ"
+
+msgid "Window capture unavailable"
+msgstr "উইন্ডো ক্যাপচার অনুপলব্ধ"
+
+msgid "Screen capture unavailable"
+msgstr "স্ক্রিন ক্যাপচার অনুপলব্ধ"
+
+msgid "The selected screen is unavailable"
+msgstr "নির্বাচিত স্ক্রিনটি অনুপলব্ধ"
+
+msgid "Image capture unavailable"
+msgstr "ইমেজ ক্যাপচার অনুপলব্ধ"
+
+msgid "Shared memory unavailable"
+msgstr "শেয়ার করা মেমরি অনুপলব্ধ"
+
+msgid "Source exceeds capture size limit"
+msgstr "উৎস ক্যাপচারের আকারের সীমা ছাড়িয়ে গেছে"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "উৎস কম-মেমোরি প্রিভিউর সীমা ছাড়িয়ে গেছে"
+
+msgid "Unsupported capture format"
+msgstr "অসমর্থিত ক্যাপচার ফরম্যাট"
+
+msgid "Capture stopped"
+msgstr "ক্যাপচার থেমে গেছে"
+
+msgid "Cannot allocate capture buffer"
+msgstr "ক্যাপচার বাফার বরাদ্দ করা যাচ্ছে না"
+
+msgid "Cannot map capture buffer"
+msgstr "ক্যাপচার বাফার ম্যাপ করা যাচ্ছে না"
+
+msgid "Unsupported capture transform"
+msgstr "অসমর্থিত ক্যাপচার রূপান্তর"
+
+msgid "Cancelled"
+msgstr "বাতিল"
+
+msgid "Capture timed out"
+msgstr "ক্যাপচারের সময় শেষ"
+
+msgid "Wayland disconnected"
+msgstr "Wayland বিচ্ছিন্ন"
+
+msgid "Screen Capture"
+msgstr "স্ক্রিন ক্যাপচার"
+
+msgid "Take a screenshot or record the screen"
+msgstr "একটি স্ক্রিনশট নিন অথবা স্ক্রিন রেকর্ড করুন"

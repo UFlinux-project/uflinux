@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Les espåces inte les fnestres divèt esse inte 0 ey 128 pixels"
 
+msgid "Incoming"
+msgstr "Advinant"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Cweraedje des siervices Bluetooth a dandjî di sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Fénêtre"
 msgid "Area"
 msgstr "Aire"
 
+msgid "No audio"
+msgstr "Nén d'ådiyo"
+
+msgid "System output"
+msgstr "Sôrtêye do sistinme"
+
+msgid "Microphone"
+msgstr "Microfo"
+
+msgid "System output and microphone"
+msgstr "Sôrtêye do sistinme et microfo"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Tchoezixhoz power-saver, balanced u performance"
 
@@ -91,14 +106,82 @@ msgstr "Tchoezixhoz po boot_menu: menu ou hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Li configuråcion d' amorcnaedje est ocupeye"
 
+msgid "Missing video bus"
+msgstr "Bus d' videyo mancant"
+
+msgid "Video pipeline timed out"
+msgstr "Li pipeline di videyo a atindu s' limit"
+
+msgid "No video received"
+msgstr "Ni do videyo rilevé"
+
+msgid "{program} is not installed"
+msgstr "{program} n' est nén astalé"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Répêrtwere di dnêyes di PipeWire mancant"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nén possibe di s' raloyî a PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nén possibe d' comincî l' eredjistreu: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "L' istindjî n' a pont scrît di videyo"
+
+msgid "Recorder failed (exit {code})"
+msgstr "L' eredjistreu a fouxh (xhouwaedje {code})"
 
 msgid "Recording was interrupted"
 msgstr "L' enregistraedje ni s' a nén fini"
 
 msgid "Recorder exited before the request finished"
 msgstr "L'istindjî a stî foû divant k' l' dmande fessî"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Response nén ratindowe do scrijheu : {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - cåpe d' ecran ey enregistraedje do waitroûle\n"
+"\n"
+"Uzåje :\n"
+"  uflinux-screencapture [options]                Mostrer l' tchoezixhaedje "
+"do captaedje\n"
+"  uflinux-screencapture --screenshot [options]   Prinde ene cåpe d' ecran\n"
+"  uflinux-screencapture --record [options]       Cmincer on enregistraedje\n"
+"\n"
+"Tchuzes :\n"
+"  --target screen|window|area   Tchoezi l' cible do captaedje (pa defoû : "
+"des rangumints)\n"
+"  --delay SECONDS               Ralintixhmint di pus divant l' captaedje "
+"(max 30)\n"
+"  --stop                        Arester l' enregistraedje en alaedje\n"
+"  --silent                      Ni nén mostrer di notifiaedje e cas d' "
+"eshifre\n"
+"  -h, --help                    Mostrer cisse pådje d' aidance\n"
+"\n"
+"Les cåpes d' ecran et les enregistraedjes eployèt l' ridant apontî dins les "
+"Rangumints.\n"
+"Controlez l' enregistraedje del barene di tchôwes."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr ""
@@ -122,19 +205,26 @@ msgstr "Savwêye come MP4 cåze ki nolu codec materiêl WebM n' est disponibe."
 msgid "--delay needs a value"
 msgstr "--delay a dmande ene valêye"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "ratardeaedje nén valide: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "li ratardeaedje doet esse al plus hôt {max} segondes"
 
 msgid "--target needs a value"
 msgstr "--target a dmande ene valêye"
 
+msgid "unknown option: {option}"
+msgstr "tchuze nén cnoxhowe : {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target a dmande --screenshot ou --record"
+
+msgid "unknown target: {target}"
+msgstr "but nén cnoxhou : {target}"
+
+msgid "Drag to select an area"
+msgstr "Tiraedje po tchoezi on aire"
 
 msgid "Start Recording"
 msgstr "Cmincî l' istindjî"
@@ -142,83 +232,14 @@ msgstr "Cmincî l' istindjî"
 msgid "Capture"
 msgstr "Caper"
 
+msgid "Display"
+msgstr "Waitroûle"
+
 msgid "Screenshot"
 msgstr "Cåpe d'ecran"
 
 msgid "Record"
 msgstr "Istindjî"
-
-msgid "Drag to select an area"
-msgstr "Tiraedje po tchoezi on aire"
-
-msgid "Finding windows…"
-msgstr "Cwèrî les fénêtres…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Rinoncî"
-
-msgid "No windows available"
-msgstr "Nol fénêtre nén disponibe"
-
-msgid "Bad GetState reply"
-msgstr "Måyone reponse di GetState"
-
-msgid "Screen Capture"
-msgstr "Cåpe d'ecran"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Prinde on cåpe d'ecran ou istindjî l' ecran"
-
-msgid "No audio"
-msgstr "Nén d'ådiyo"
-
-msgid "System output"
-msgstr "Sôrtêye do sistinme"
-
-msgid "Microphone"
-msgstr "Microfo"
-
-msgid "System output and microphone"
-msgstr "Sôrtêye do sistinme et microfo"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - cåpe d' ecran ey enregistraedje do waitroûle\n"
-"\n"
-"Uzåje :\n"
-"  uflinux-screencapture [options]                Mostrer l' tchoezixhaedje do captaedje\n"
-"  uflinux-screencapture --screenshot [options]   Prinde ene cåpe d' ecran\n"
-"  uflinux-screencapture --record [options]       Cmincer on enregistraedje\n"
-"\n"
-"Tchuzes :\n"
-"  --target screen|window|area   Tchoezi l' cible do captaedje (pa defoû : des rangumints)\n"
-"  --delay SECONDS               Ralintixhmint di pus divant l' captaedje (max 30)\n"
-"  --stop                        Arester l' enregistraedje en alaedje\n"
-"  --silent                      Ni nén mostrer di notifiaedje e cas d' eshifre\n"
-"  -h, --help                    Mostrer cisse pådje d' aidance\n"
-"\n"
-"Les cåpes d' ecran et les enregistraedjes eployèt l' ridant apontî dins les Rangumints.\n"
-"Controlez l' enregistraedje del barene di tchôwes."
-
-msgid "Display"
-msgstr "Waitroûle"
 
 msgid "Capture options"
 msgstr "Tchoix do captaedje"
@@ -231,3 +252,151 @@ msgstr "Ralintixhmint (secondes)"
 
 msgid "Audio"
 msgstr "Ådiyo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Rinoncî"
+
+msgid "Finding windows…"
+msgstr "Cwèrî les fénêtres…"
+
+msgid "Window discovery was interrupted"
+msgstr "Li cachi des fénêtres a stî interrompou"
+
+msgid "No windows available"
+msgstr "Nol fénêtre nén disponibe"
+
+msgid "Bad GetState reply"
+msgstr "Måyone reponse di GetState"
+
+msgid "A screen recording is already running"
+msgstr "On-z-a ddja enondjî l' enregistraedje d' ecran"
+
+msgid "Missing session object"
+msgstr "Objet d' session mancant"
+
+msgid "Missing display connector"
+msgstr "Li connecteu d' afitchaedje manke"
+
+msgid "Missing stream object"
+msgstr "Objet d' flouxhe mancant"
+
+msgid "Capture source disappeared"
+msgstr "Li sourdant d' cåpe a dispareu"
+
+msgid "PipeWire stream unavailable"
+msgstr "Li flô d' PipeWire n' est nén disponibe"
+
+msgid "Missing video pipeline"
+msgstr "Li pipeline video manke"
+
+msgid "Missing video output"
+msgstr "L' egzôre video manke"
+
+msgid "Missing crop filter"
+msgstr "Li filtre di cåpe manke"
+
+msgid "Missing video canvas"
+msgstr "Li cånvas video manke"
+
+msgid "Missing crop input"
+msgstr "L' intrêye di cåpe manke"
+
+msgid "Untitled window"
+msgstr "Fénêtre sins no"
+
+msgid "The selected window was closed"
+msgstr "Li penea tchoezi a stî etindowe"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Dji n' a savou coder l' imådje d' waitroûle WebP"
+
+msgid "Invalid window list"
+msgstr "Liste di fniessires nén valides"
+
+msgid "Capture cancelled"
+msgstr "Prinjhaedje anulé"
+
+msgid "PipeWire frame unavailable"
+msgstr "Imådje PipeWire nén disponibe"
+
+msgid "Invalid window crop"
+msgstr "Cortaedje di fniessire nén valåbe"
+
+msgid "Frame exceeds capture limit"
+msgstr "Li imådje dipasse l' linaedje di prinjhaedje"
+
+msgid "Invalid window stride"
+msgstr "Pas do pnåsté nén valåbe"
+
+msgid "Missing capture pipeline"
+msgstr "Falt l' pipeline di capture"
+
+msgid "Missing frame sink"
+msgstr "Falt l' reseveu d' imådjes"
+
+msgid "No frame format"
+msgstr "Ni on format d' imådje"
+
+msgid "No frame"
+msgstr "Ni on' imådje"
+
+msgid "Invalid capture region"
+msgstr "Ridjion di capture nén valåbe"
+
+msgid "Truncated PipeWire frame"
+msgstr "Imådje di PipeWire côpêye"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Li captaedje do penea n' est nén disponibe so cist compositor ci"
+
+msgid "Window capture unavailable"
+msgstr "Li captaedje do penea n' est nén disponibe"
+
+msgid "Screen capture unavailable"
+msgstr "Li captaedje do waitroûle n' est nén disponibe"
+
+msgid "The selected screen is unavailable"
+msgstr "Li waitroûle tchoezi n' est nén disponibe"
+
+msgid "Image capture unavailable"
+msgstr "Li captaedje d' imådje n' est nén disponibe"
+
+msgid "Shared memory unavailable"
+msgstr "Li memwere pahteye n' est nén disponibe"
+
+msgid "Source exceeds capture size limit"
+msgstr "Li sourdant depasse li limitch di grandeu do captaedje"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Li sourdant depasse li limitch di l' prévoeyaedje a basse memwere"
+
+msgid "Unsupported capture format"
+msgstr "Format di captaedje nén suporté"
+
+msgid "Capture stopped"
+msgstr "Li captaedje a stî aresté"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Nén moyén d' alouwer l' tampon do captaedje"
+
+msgid "Cannot map capture buffer"
+msgstr "Nén moyén d' mapper l' tampon do captaedje"
+
+msgid "Unsupported capture transform"
+msgstr "Transformåcion do captaedje nén suportêye"
+
+msgid "Cancelled"
+msgstr "Annulé"
+
+msgid "Capture timed out"
+msgstr "Li captaedje a stou houte do tins d' ratindaedje"
+
+msgid "Wayland disconnected"
+msgstr "Wayland dislatchî"
+
+msgid "Screen Capture"
+msgstr "Cåpe d'ecran"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Prinde on cåpe d'ecran ou istindjî l' ecran"

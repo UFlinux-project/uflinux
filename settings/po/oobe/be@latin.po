@@ -68,8 +68,31 @@ msgstr "Raskładka kłavijatury"
 msgid "Account"
 msgstr "Rachunak"
 
+msgid "Personalize your desktop"
+msgstr "Pjersanalizujcje pracoŭny stol"
+
+msgid "Light"
+msgstr "Svietłaja"
+
+msgid "Dark"
+msgstr "Ciomnaja"
+
 msgid "None"
 msgstr "Niama"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux zahruścić drajvier NVIDIA. Perahruście systemicu paslia naładki, kab"
+"vykarystoŭvać jaho. Standartnaje jadro zastajecca dostupnym u mieniu"
+"zahruzki."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Afłajn. Ustalavajcie drajvier NVIDIA pazniej u Naładach."
+
+msgid "NVIDIA graphics detected"
+msgstr "Vyjaŭlena hrafika NVIDIA"
 
 msgid "Invalid user name"
 msgstr "Niapravilnaje imia karystalnika"
@@ -140,6 +163,44 @@ msgstr "Prapuščanaje prahramnaje zabiespiačennie"
 
 msgid "Could not install optional software"
 msgstr "Nie atrymałasia ŭstalavać dadatkovaje prahramnaje zabiespiačennie"
+
+msgid "Photography & Design"
+msgstr "Fatahrafija i dyzajn"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft i VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Viorstka i vydannie"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft i PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Videa, animacyja i aŭdyja"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft i LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft i OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD i vytvorčasci"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft i MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft i Blender"
+
+msgid "Office and Productivity"
+msgstr "Ofis i pradukcyjnasci"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft i NoteCraft"
 
 msgid "Development"
 msgstr "Raspracoŭka"
@@ -228,6 +289,15 @@ msgstr "Parol"
 msgid "Repeat password"
 msgstr "Paŭtarycie parol"
 
+msgid "Desktop layout"
+msgstr "Kampanoŭka pracoŭnaha stala"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Kaljarovy režym"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Nazad"
@@ -268,6 +338,12 @@ msgstr ""
 "Nastrojka budzie praciahvacca na anhlijskaj movie. Vaš pracoŭny stoł budzie "
 "vykarystoŭvać vybranuju movu."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui patrabuje interaktyŭnaha terminala"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Vykarystannje: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Pošuk"
 
@@ -285,6 +361,12 @@ msgstr "Raskładka kłavijatury niedastupnaja"
 
 msgid "Sign in with your new account to continue."
 msgstr "Uvajdzicie ŭ novy ŭlikovy zapis, kab praciahnuć."
+
+msgid "Use defaults"
+msgstr "Vykarystac pradvyznačanyja"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Cjomny režym z kampanoŭkaj i temaj Uflinux"
 
 msgid "UFlinux Setup"
 msgstr "Naładžvannie UFlinux"
@@ -436,7 +518,6 @@ msgstr "Adklučana"
 msgid "Remove"
 msgstr "Vydalić"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -449,6 +530,15 @@ msgstr "Vydalić hetaje złučennie VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "U kanfihuracyi adsutničaje značennie [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "U kanfihuracyi adsutničaje značennje [peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "U kanfihuracyi njama [peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "U [peer] Endpoint njama vuzla"
 
 msgid "Open"
 msgstr "Adkryć"
@@ -465,7 +555,6 @@ msgstr "Kanfihuracyja pavinna być tekstam UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fajł kanfihuracyi zanadta vialiki"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -529,7 +618,6 @@ msgstr "Sietki Wi-Fi nie znojdzieny"
 msgid "No wired connections"
 msgstr "Niemaje pravadnych złučenniaŭ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Jašče {count} sietka nie pakazana ŭ spisie"
@@ -539,7 +627,6 @@ msgstr[2] "Jašče {count} sietak nie pakazana ŭ spisie"
 msgid "Wi-Fi authentication"
 msgstr "Aŭtentyfikacyja Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Padklučycca da {network}"
 
@@ -561,7 +648,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Złučennie"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -638,7 +724,6 @@ msgstr "Dadatkovyja maršruty…"
 msgid "Forget this connection"
 msgstr "Zabić hetaje padklučennie"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -714,14 +799,12 @@ msgstr "Metryka"
 msgid "Remove route"
 msgstr "Vydalić maršrut"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} praz {gateway} · mietryka {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Niemaje aktyŭnych maršrutaŭ dla hetaha interfiejsu."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -737,6 +820,17 @@ msgstr "Impartavać siertyfikat abo pryvatny kluč"
 
 msgid "Cannot read certificate"
 msgstr "Nie ŭdajecca pračytać siertyfikat"
+
+msgid "Certificate must be PEM text"
+msgstr "Sjertyfikat pavinjen byc tekstam Pem"
+
+msgid "Certificate file is too large"
+msgstr "Fajl sjertyfikata zanadta vjaliki"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nje ŭdalosja impartavac sjertyfikat/ključ; vykarystoŭvajcje fajl Pem "
+"pamjerammjenš za 128 Kib"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Karparatyŭnaja sietka Wi-Fi"
@@ -792,38 +886,27 @@ msgstr "Praciahnicie kanfihuracyju z pieršapačatkovym imiem karystalnika"
 msgid "Choose a user name that is not already in use"
 msgstr "Vybierycie imia karystalnika, jakoje jašče nie vykarystoŭvajecca"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft i OBS Studio"
+msgid "Limited connectivity"
+msgstr "Abmježavanaje padključennje"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft i Blender"
+msgid "Disconnecting…"
+msgstr "Adključennje…"
 
-msgid "Photography & Design"
-msgstr "Fatahrafija i dyzajn"
+msgid "Unknown"
+msgstr "Nieviadoma"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft i VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan niedastupny"
 
-msgid "Layout and Publishing"
-msgstr "Viorstka i vydannie"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Schavanaja sietka nie znajdziena. Praviercie jaje nazvu, sinyal i stan"
+"radyjo, zatym skanujcie znoŭ."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft i PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN niedastupny"
 
-msgid "Video, Animation and Audio"
-msgstr "Videa, animacyja i aŭdyja"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft i LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD i vytvorčasci"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft i MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Ofis i pradukcyjnasci"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft i NoteCraft"
+msgid "Not a networking operation"
+msgstr "Nie sietkavaja apieracyja"

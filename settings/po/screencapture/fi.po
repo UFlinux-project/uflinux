@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Ikkunoiden välien on oltava 0–128 pikseliä"
 
+msgid "Incoming"
+msgstr "Saapuva"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth-palveluiden haku vaatii ohjelman sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Ikkuna"
 msgid "Area"
 msgstr "Alue"
 
+msgid "No audio"
+msgstr "Ei ääntä"
+
+msgid "System output"
+msgstr "Järjestelmän ääni"
+
+msgid "Microphone"
+msgstr "Mikrofoni"
+
+msgid "System output and microphone"
+msgstr "Järjestelmän ääni ja mikrofoni"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Valitse virransäästö, tasapaino tai suorituskyky"
 
@@ -91,8 +106,32 @@ msgstr "Valitse boot_menu-arvoksi menu tai hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Käynnistysasetukset ovat varattuja"
 
+msgid "Missing video bus"
+msgstr "Väyläpuuttuva video"
+
+msgid "Video pipeline timed out"
+msgstr "Videoputki aikakatkaistiin"
+
+msgid "No video received"
+msgstr "Ei vastaanotettua videota"
+
+msgid "{program} is not installed"
+msgstr "{program} ei ole asennettu"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire-kansio puuttuu"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Ei voi muodostaa yhteyttä PipeWireen: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Tallenninta ei voi käynnistää: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Nauhoitusohjelma ei kirjoittanut videota"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Tallennin virhe (poistumiskoodi {code})"
 
 msgid "Recording was interrupted"
 msgstr "Tallennus keskeytyi"
@@ -100,90 +139,8 @@ msgstr "Tallennus keskeytyi"
 msgid "Recorder exited before the request finished"
 msgstr "Nauhoitusohjelma sulkeutui ennen kuin pyyntö päättyi"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "Näytön kaappaus edellyttää Wayland-istuntoa, jossa on layer shell"
-
-msgid "No screen available"
-msgstr "Ei näyttöä käytettävissä"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture failed"
-msgstr "Kuvakaappaus epäonnistui"
-
-msgid "Capture was interrupted"
-msgstr "Kuvakaappaus keskeytyi"
-
-msgid "Screen recording"
-msgstr "Näytön tallennus"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Tallennetaan MP4-muodossa, koska WebM-laitekooderia ei ole saatavilla."
-
-msgid "--delay needs a value"
-msgstr "--delay vaatii arvon"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "virheellinen viive: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "viive saa olla enintään {max} sekuntia"
-
-msgid "--target needs a value"
-msgstr "--target vaatii arvon"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target vaatii --screenshot tai --record"
-
-msgid "Start Recording"
-msgstr "Aloita nauhoitus"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture"
-msgstr "Ota kuvakaappaus"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screenshot"
-msgstr "Kuvakaappaus"
-
-msgid "Record"
-msgstr "Nauhoita"
-
-msgid "Drag to select an area"
-msgstr "Vedä valitaksesi alueen"
-
-msgid "Finding windows…"
-msgstr "Etsitään ikkunoita…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Peru"
-
-msgid "No windows available"
-msgstr "Ikkunoita ei ole käytettävissä"
-
-msgid "Bad GetState reply"
-msgstr "Virheellinen GetState-vastaus"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Näytön kaappaus"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Ota kuvakaappaus tai nauhota näyttö"
-
-msgid "No audio"
-msgstr "Ei ääntä"
-
-msgid "System output"
-msgstr "Järjestelmän ääni"
-
-msgid "Microphone"
-msgstr "Mikrofoni"
-
-msgid "System output and microphone"
-msgstr "Järjestelmän ääni ja mikrofoni"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Odottamaton tallentimen vastaus: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -194,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -220,8 +178,65 @@ msgstr ""
 "Näyttökuvissa ja tallenteissa käytetään asetuksissa määritettyä kansiota.\n"
 "Tallenteita hallitaan tehtäväpalkista."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "Näytön kaappaus edellyttää Wayland-istuntoa, jossa on layer shell"
+
+msgid "No screen available"
+msgstr "Ei näyttöä käytettävissä"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture failed"
+msgstr "Kuvakaappaus epäonnistui"
+
+msgid "Capture was interrupted"
+msgstr "Kuvakaappaus keskeytyi"
+
+msgid "Screen recording"
+msgstr "Näytön tallennus"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Tallennetaan MP4-muodossa, koska WebM-laitekooderia ei ole saatavilla."
+
+msgid "--delay needs a value"
+msgstr "--delay vaatii arvon"
+
+msgid "invalid delay: {value}"
+msgstr "virheellinen viive: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "viive saa olla enintään {max} sekuntia"
+
+msgid "--target needs a value"
+msgstr "--target vaatii arvon"
+
+msgid "unknown option: {option}"
+msgstr "tuntematon valitsin: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target vaatii --screenshot tai --record"
+
+msgid "unknown target: {target}"
+msgstr "tuntematon kohde: {target}"
+
+msgid "Drag to select an area"
+msgstr "Vedä valitaksesi alueen"
+
+msgid "Start Recording"
+msgstr "Aloita nauhoitus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture"
+msgstr "Ota kuvakaappaus"
+
 msgid "Display"
 msgstr "Näyttö"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screenshot"
+msgstr "Kuvakaappaus"
+
+msgid "Record"
+msgstr "Nauhoita"
 
 msgid "Capture options"
 msgstr "Kaappausvalinnat"
@@ -234,3 +249,152 @@ msgstr "Viive (sekuntia)"
 
 msgid "Audio"
 msgstr "Ääni"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Peru"
+
+msgid "Finding windows…"
+msgstr "Etsitään ikkunoita…"
+
+msgid "Window discovery was interrupted"
+msgstr "Ikkunoiden etsintä keskeytyi"
+
+msgid "No windows available"
+msgstr "Ikkunoita ei ole käytettävissä"
+
+msgid "Bad GetState reply"
+msgstr "Virheellinen GetState-vastaus"
+
+msgid "A screen recording is already running"
+msgstr "Näytön tallennus on jo käynnissä"
+
+msgid "Missing session object"
+msgstr "Istuntokohteita puuttuu"
+
+msgid "Missing display connector"
+msgstr "Näytön liitin puuttuu"
+
+msgid "Missing stream object"
+msgstr "Virtakohteita puuttuu"
+
+msgid "Capture source disappeared"
+msgstr "Kaappauslähde katosi"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire-virta ei ole käytettävissä"
+
+msgid "Missing video pipeline"
+msgstr "Videoputki puuttuu"
+
+msgid "Missing video output"
+msgstr "Videolähtö puuttuu"
+
+msgid "Missing crop filter"
+msgstr "Rajaus-suodatin puuttuu"
+
+msgid "Missing video canvas"
+msgstr "Videopohja puuttuu"
+
+msgid "Missing crop input"
+msgstr "Rajauksen syöte puuttuu"
+
+msgid "Untitled window"
+msgstr "Nimetön ikkuna"
+
+msgid "The selected window was closed"
+msgstr "Valittu ikkuna on suljettu"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP-kuvakaappausta ei voitu koodata"
+
+msgid "Invalid window list"
+msgstr "Virheellinen ikkunaluettelo"
+
+msgid "Capture cancelled"
+msgstr "Kaappaus peruutettu"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-kehystä ei ole käytettävissä"
+
+msgid "Invalid window crop"
+msgstr "Virheellinen ikkunan rajaus"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kehys ylittää kaappauksen rajan"
+
+msgid "Invalid window stride"
+msgstr "Virheinen ikkunan rivasku"
+
+msgid "Missing capture pipeline"
+msgstr "Kaappausputki puuttuu"
+
+msgid "Missing frame sink"
+msgstr "Kuvien kohde puuttuu"
+
+msgid "No frame format"
+msgstr "Ei kuvien muotoa"
+
+msgid "No frame"
+msgstr "Ei kuvaa"
+
+msgid "Invalid capture region"
+msgstr "Virheinen kaappausalue"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire-kuva on katkaistu"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Ikkunan kaappaus ei ole käytettävissä tällä koostimella"
+
+msgid "Window capture unavailable"
+msgstr "Ikkunan kaappaus ei ole käytettävissä"
+
+msgid "Screen capture unavailable"
+msgstr "Näytön kaappaus ei ole käytettävissä"
+
+msgid "The selected screen is unavailable"
+msgstr "Valittu näyttö ei ole käytettävissä"
+
+msgid "Image capture unavailable"
+msgstr "Kuvan kaappaus ei ole käytettävissä"
+
+msgid "Shared memory unavailable"
+msgstr "Jaettu muisti ei ole käytettävissä"
+
+msgid "Source exceeds capture size limit"
+msgstr "Lähde ylittää kaappauksen kokorajan"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Lähde ylittää vähämuistisen esikatselun rajan"
+
+msgid "Unsupported capture format"
+msgstr "Kaappausmuotoa ei tueta"
+
+msgid "Capture stopped"
+msgstr "Kaappaus pysäytetty"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Kaappauspuskuria ei voi varata"
+
+msgid "Cannot map capture buffer"
+msgstr "Kaappauspuskuria ei voi kartoittaa"
+
+msgid "Unsupported capture transform"
+msgstr "Kaappausmuunnosta ei tueta"
+
+msgid "Cancelled"
+msgstr "Peruttu"
+
+msgid "Capture timed out"
+msgstr "Kaappaus aikakatkaistiin"
+
+msgid "Wayland disconnected"
+msgstr "Wayland-yhteys katkesi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Näytön kaappaus"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Ota kuvakaappaus tai nauhota näyttö"

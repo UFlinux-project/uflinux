@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "የስራ አሞሌ"
 
+msgid "Desktop layout"
+msgstr "የሴረግ አቀማመጥ"
+
 msgid "Search box"
 msgstr "የፍለጋ ሳጥን"
 
@@ -24,11 +27,23 @@ msgstr "የፍለጋ ምልክት"
 msgid "Hidden"
 msgstr "የተደበቀ"
 
+msgid "Search"
+msgstr "ፍለግ"
+
+msgid "Overview button"
+msgstr "የአጠቃላይ እይታ አዝራር"
+
+msgid "Show desktop button"
+msgstr "ዴስክቶፕን አሳይ ቁልፍ"
+
 msgid "Current desktop"
 msgstr "የአሁኑ ዴስክቶፕ"
 
 msgid "All desktops"
 msgstr "ሁሉም ዴስክቶፖች"
+
+msgid "Running apps"
+msgstr "በሂደት ላይ ያሉ መተግበሪያዎች"
 
 msgid "Search in Start and the taskbar"
 msgstr "በጀምር እና በስራ አሞሌ ውስጥ ፈልግ"
@@ -39,14 +54,35 @@ msgid ""
 msgstr ""
 "ፍለጋ UFlinux ፋይሎችን ይጠይቃል። የይዘት ማዛመዶች የይዘት ጠቋሚ ተነቃቃላቸው በሚገኙ ዓቅፎች ውስጥ ብቻ ይገደባሉ።"
 
+msgid "Show search in Start menu"
+msgstr "የፍለጋን በመጀመሪያ ምናሌ ውስጥ አሳይ"
+
+msgid "Include files"
+msgstr "ፋይሎችን ጨምር"
+
+msgid "Include hidden files"
+msgstr "የተደበቁ ፋይሎችን ጨምር"
+
+msgid "Search file contents"
+msgstr "የፋይል ይዘትን ፈልግ"
+
 msgid "Virtual desktops"
 msgstr "ምናባዊ ዴስክቶፖች"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Super+Ctrl+Shift+Left ወይም Right በመጠቀም መስኮቶችን በዴስክቶፖች መካከል ያዛውሩ።"
 
 msgid "Dynamic"
 msgstr "ሞባይል"
 
 msgid "Single desktop"
 msgstr "አንድ ዴስክቶፕ"
+
+msgid "Desktops"
+msgstr "ዴስክቶፖች"
+
+msgid "Open Overview from a hot corner"
+msgstr "አጠቃላይ እይታን ከንቁ ጥግ ክፈት"
 
 msgid "Top left"
 msgstr "ላይ ግራ"
@@ -60,8 +96,24 @@ msgstr "ታች ግራ"
 msgid "Bottom right"
 msgstr "ታች ቀኝ"
 
+msgid "Hot corner"
+msgstr "ሞባይል ጥግ"
+
 msgid "Corner delay (ms)"
 msgstr "የጥግ ጊዜ (ሚሊሰከንድ)"
+
+msgid "Performance"
+msgstr "አፈጻጸም"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"በከባድ ስራ ሰዓት ንቁውን መተግበሪያ ተጨማሪ የ-CPU ጊዜ ይስጡት፣ እና በሚደገፉ GPUs ላይ ለሙሉ ማያ መተግበሪያዎች "
+"የቪዲዮ ማህደረ ቦታን ይጠብቁ።"
+
+msgid "Prioritize the active app"
+msgstr "ገቢር መተግበሪያን ቅድሚያ ስጥ"
 
 msgid "Motion"
 msgstr "እንቅስቃሴ"
@@ -78,18 +130,245 @@ msgstr "በርቷል"
 msgid "Off"
 msgstr "ጠፍቷል"
 
+msgid "Reduced motion"
+msgstr "የተቀነሰ እንቅስቃሴ"
+
 msgid "Animations"
 msgstr "አኒሜሽኖች"
+
+msgid "Slow"
+msgstr "ቀስ ያለ"
+
+msgid "Standard"
+msgstr "መደበኛ"
+
+msgid "Fast"
+msgstr "ፈጣን"
+
+msgid "Animation speed"
+msgstr "የአኒሜሽን ፍጥነት"
+
+msgid "Open windows"
+msgstr "ፊደሎችን ክፈት"
+
+msgid "Close windows"
+msgstr "ፊደሎችን ዝጋ"
+
+msgid "Minimize and restore"
+msgstr "አሳውቅ እና አስገኝ"
+
+msgid "Switch desktops"
+msgstr "ዴስክቶፖችን ቀይር"
+
+msgid "Overview"
+msgstr "አጠቃላይ እይታ"
+
+msgid "Move and resize windows"
+msgstr "ዳሪኮችን ማንቀሳቀስ እና መጠን መቀየር"
+
+msgid "Shell popups"
+msgstr "ሼል ፖፕአፕስ"
+
+msgid "Show desktop"
+msgstr "ዴስክቶፕን አሳይ"
+
+msgid "Window snapping"
+msgstr "የመስኮት ማስተካከል"
+
+msgid "Minimize window"
+msgstr "መስኮት አሳውቅ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "ፋይሎች"
+
+msgid "Settings"
+msgstr "ቅንብሮች"
+
+msgid "Keyboard shortcuts"
+msgstr "የቁልፍ ሰሌዳ የቅርብ መንገዶች"
+
+msgid "Restore Defaults"
+msgstr "መደበኛዎችን መልሶ ማስቀመጥ"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Super፣ Ctrl ወይም Alt የያዘ አዲስ አቋራጭ ይጫኑ። ለመሰረዝ Esc ይጫኑ።"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ተወው"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "ያ አቋራጭ ቀድሞውኑ በመጠቀም ላይ ነው። ሌላ ውህድ ይሞክሩ።"
+
+msgid "Window rules"
+msgstr "የመስኮት ደንቦች"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr "መተግበሪያዎች የት እንደሚከፈቱ ይምረጡ። የመጀመሪያው ተዛማጅ ደንብ በእያንዳንዱ አዲስ መስኮት ላይ ይተገበራል።"
+
+msgid "New Rule"
+msgstr "አዲስ ደንብ"
+
+msgid "Remove rule"
+msgstr "ደንብ አስወግድ"
+
+msgid "Desktop"
+msgstr "ሠሌዳ"
+
+msgid "Default position"
+msgstr "የነባሪ ቦታ"
+
+msgid "Centered"
+msgstr "በመሃል"
+
+msgid "Maximized"
+msgstr "የተጋነነ"
+
+msgid "Full screen"
+msgstr "ሙሉ ማያ"
+
+msgid "Always on top"
+msgstr "ሁልጊዜ በላይ"
+
+msgid "New Window Rule"
+msgstr "አዲስ የመስኮት ደንብ"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"የመተግበሪያ መታወቂያ ወይም የX11 መስኮት ክፍል ያስገቡ። አማራጭ መስኮችን ባዶ ይተዋቸው፤ ማንኛውም አርዕስ ወይም "
+"ማሳያ ይዛመዳል።"
+
+msgid "Application ID"
+msgstr "የመተግበሪያ መታወቂያ"
+
+msgid "Title contains"
+msgstr "አርዕሱ ይዟል"
+
+msgid "Display connector"
+msgstr "የማሳያ መገናኛ"
+
+msgid "Open as"
+msgstr "የመክፈቻ ዘይቤ"
+
+msgid "0 uses the current desktop"
+msgstr "0 የአሁኑን ዴስክቶፕ ይጠቀማል"
+
+msgid "Add Rule"
+msgstr "ደንብ ጨምር"
+
+msgid "Power saving"
+msgstr "የኃይል ቆጣቢ"
+
+msgid "High performance"
+msgstr "ከፍተኛ አፈጻጸም"
+
+msgid "Graphics cards"
+msgstr "የግራፊክስ ካርዶች"
+
+msgid "Integrated graphics"
+msgstr "የተቀናጀ ግራፊክስ"
+
+msgid "Discrete graphics"
+msgstr "የተለየ ግራፊክስ"
+
+msgid "Graphics processor"
+msgstr "የግራፊክስ ማቀነባበሪያ"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"የGPU ምርጫ ሁለት ወይም ከዚያ በላይ ተኳኋኝ የግራፊክስ ካርዶችን ይጠይቃል። መተግበሪያዎች በአሁኑ ሰዓት የሲስተሙን "
+"ነባሪ ይጠቀማሉ።"
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "አንዳንድ የግራፊክስ ድራይቨሮች ለየብቻ ካርድ መምረጥን አይደግፉም።"
+
+msgid "Application preferences"
+msgstr "የመተግበሪያ ቅድመ-ምርጫዎች"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"የሚመርጠውን GPU ለመጠቀም መተግበሪያውን ሙሉ በሙሉ ዘግተው እንደገና ይክፈቱት። አንዳንድ መተግበሪያዎች የራሳቸውን "
+"የግራፊክስ ካርድ ይመርጣሉ።"
+
+msgid "Customized"
+msgstr "በእጅ የተመረጠ"
+
+msgid "Search applications"
+msgstr "መተግበሪያዎችን ፈልግ"
+
+msgid "No matching applications"
+msgstr "ምንም ተዛማጅ መተግበሪያ የለም"
+
+msgid "Reset to Automatic"
+msgstr "ወደ አውቶማቲክ ዳግም አስጀምር"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (ተጠቃሚ)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (ሲስተም)"
+
+msgid "Native"
+msgstr "ተፈጥሯዊ"
+
+msgid "System default"
+msgstr "የሲስተም ነባሪ"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU አይገኝም · አውቶማቲክ ጥቅም ላይ ውሏል"
+
+msgid "Specific GPU"
+msgstr "የተወሰነ GPU"
+
+msgid "Desktop rendering"
+msgstr "የሠሌዳ ማቅረቢያ"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr "UFLINUX_FRAME_SCHEDULER ይህን ምርጫ ይተካል። ምርጫዎን ለመጠቀም ያለ እሱ ይግቡ።"
+
+msgid "Adaptive (default)"
+msgstr "ተስማሚ (ነባሪ)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "በቀጥታ"
+
+msgid "Frame scheduler"
+msgstr "የፍሬም መርሐ ግብር"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Mutter በተሰጠው የፍሬም ጊዜ ማስተዳደር ተጠቀም።"
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr "ቅንጥብ ማቅረብ እንደቻለ በጣም ቀድሞ ጀምር። ይህ የግብአት መዘግየትን ሊጨምር ይችላል።"
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr "ጊዜውን እንደ እያንዳንዱ ማሳያ ማራገቢያ ፍጥነት አስተካክልና የጠፉ ፍሬሞችን መልሰህ ሰብስብ።"
+
+msgid "Applications"
+msgstr "መጠቀሚያ ፕሮግራሞች"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA ግራፊክስ"
 
 msgid "Date & Time"
 msgstr "ቀን እና ጊዜ"
 
 msgid "Restore system defaults"
 msgstr "የሲስተም መደበኛ ቅንብሮችን መልስ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ተወው"
 
 msgid "Apply"
 msgstr "ተግባራዊ አድርግ"
@@ -173,6 +452,21 @@ msgstr "አንብብ"
 msgid "Monitor information"
 msgstr "የሞኒተር መረጃ"
 
+msgid "Manufacturer"
+msgstr "አምራች"
+
+msgid "Model"
+msgstr "ሞዴል"
+
+msgid "Serial number"
+msgstr "ተከታታይ ቁጥር"
+
+msgid "Connector"
+msgstr "አገናኝ"
+
+msgid "Device"
+msgstr "መሣሪያ"
+
 msgid "MCCS version"
 msgstr "የMCCS ስሪት"
 
@@ -190,6 +484,9 @@ msgstr "የዴስክቶፕ ጥራት እና የማደሻ ፍጥነት"
 
 msgid "Desktop variable refresh rate"
 msgstr "የዴስክቶፕ ተለዋዋጭ የማደሻ ፍጥነት"
+
+msgid "Unavailable on this connection"
+msgstr "በዚ ማገናኛ ላይ አይገኝም"
 
 msgid "Desktop HDR status"
 msgstr "የዴስክቶፕ HDR ሁኔታ"
@@ -242,7 +539,6 @@ msgstr "ይህ ፕሮፋይል ለሌላ ሞኒተር ነው"
 msgid "Restore monitor profile?"
 msgstr "የሞኒተር ፕሮፋይልን ይመልሱ?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "ከመልሰው ማቆሙ በፊት {applied} ቁጥጥሮች ተተግብረዋል። {error}"
 
@@ -267,6 +563,35 @@ msgstr "የግራፊክስ ድራይቨር"
 msgid "Install the NVIDIA driver"
 msgstr "የNVIDIA ድራይቨር ይጫኑ"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "የተገኙት NVIDIA ካርዶች ምንም የግራፊክስ አሽከርካሪ የታሰሩባቸው የሉም።"
+
+msgid "{driver} is in use."
+msgstr "{driver} በመጠቀም ላይ ነው።"
+
+msgid "Driver for the next boot"
+msgstr "ለቀጣይ ማስጀመሪያ አሽከርካሪ"
+
+msgid "Apply driver selection"
+msgstr "የአሽከርካሪ ምርጫ ተግብር"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA ሁሉንም የተገኙ NVIDIA ግራፊክስ ካርዶች አይደግፍም።"
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr "NVDRIVER ለተገኙት NVIDIA ግራፊክስ ካርዶች ሁሉ አልተረጋገጠም።"
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER ለጊዜው ከጥቅልል መጋዘን አይገኝም።"
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr "NVDRIVER ሙከራ ላይ ያለ ነው። መደበኛው ከርነል በላቸ ምርጫዎች ይገኛል።"
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER ስሪት {version}"
+
 msgid "GPU unlock"
 msgstr "የGPU መከለል ማስወገድ"
 
@@ -284,6 +609,9 @@ msgstr "NVIDIA የግራፊክስ ካርድ"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "የNVIDIA ክፍት የኬርኔል ሞጁልን ይደግፋል"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "ቅርስ NVIDIA ግራፊክስ"
 
 msgid "GPU unlock working"
 msgstr "የGPU መከለል ማስወገድ እየሰረ ነው"
@@ -312,7 +640,6 @@ msgstr "ድራይቨሩን ያስወግዱ እና ወደ መጀመሪያው ኮ�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "በዚህ ማሽን ውስጥ ምንም NVIDIA የግራፊክስ ካርድ አልተገኘም."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -323,7 +650,6 @@ msgid ""
 "this computer."
 msgstr "የNVIDIA የግራፊክስ ካርድ ተገኝቷል፣ ግን ለዚህ ኮምፒውተር የወጣ የNVIDIA ድራይቨር የለም።"
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -342,28 +668,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ድራይቨሩ ተጭኗል። ለመጨረሻ እንደገና ያስጀምሩ።"
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " በ{count} ግራፊክ ካርድ ላይ"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " በ{count} ግራፊክ ካርዶች ላይ"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "የNVIDIA አሽከርካሪ{version} በአጠቃቀም ላይ ነው{cards}።"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "ድራይቨሩ ተጭኗል ግን የኬርኔል ሞጁሎቹ አልጫኑም።"
 
-#, rust-format
 msgid " version {version}"
 msgstr " ስሪት {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " በnouveau ላይ መቆየት ያለባቸው ካርዶች፦ {ids}።"
+
+msgid "PCI ID {device}"
+msgstr "የPCI መታወቂያ {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · መሣሪያ መታወቂያ {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -426,6 +753,9 @@ msgid ""
 "settings."
 msgstr "የቡት ምናሌው ወደ መልሶ ማግኛ፣ ዝርዝር መጀመር እና የፈርምዌር ቅንብሮች መዳረሻ ይሰጣል።"
 
+msgid "Show the boot menu"
+msgstr "የቡት ምናሌን አሳይ"
+
 msgid "The menu will appear at the next restart."
 msgstr "ምናሌው በሚቀጥለው እንደገና ማስጀመሪያ ይታያል።"
 
@@ -435,21 +765,98 @@ msgstr "ቀጣዩ እንደገና ማስጀመሪያ ምናሌውን ይዘላ�
 msgid "The boot entries could not be read."
 msgstr "የማስነሻ ዝርዝሮችን ማንበብ አልተቻለም።"
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "የተቋቋመ፦ {state}። {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
 msgstr ""
 "የተቋቋመ፦ {state}። ስርዓቱ ገና {running} መዐደያዎችን እየተጠቀመ ነው፤ ለውጡን ለመተግበር እንደገና ያስጀምሩ።"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "የተቋቋመ፦ {state}። ስርዓቱ {running} መዐደያዎችን እየተጠቀመ ነው።"
+
+msgid "Mouse"
+msgstr "አይጥ"
+
+msgid "Touchpad"
+msgstr "ቻች ፓድ"
+
+msgid "Trackpoint"
+msgstr "ትራክፖይንት"
+
+msgid "Trackball"
+msgstr "ትራክቦል"
+
+msgid "Graphics Tablet"
+msgstr "የግራፊክስ ሰሌዳ"
+
+msgid "No pointing devices connected"
+msgstr "ምንም የመጠቆሚያ መሣሪያዎች አልተገናኙም"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "አካባቢያዊ የመጠቆሚያ መሣሪያዎች በዚህ ክፍለ ጊዜ ውስጥ አይገኙም"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "የስታይለስ ግብዓት በኮምፖዚተሩ ይቆጣጠራል።"
+
+msgid "Connected mice"
+msgstr "የተገናኙ አይጦች"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr "ይህ አይጥ ለየብቻ ስለማይታወቅ የነባሪ ቅንብሮችን ይጋራል።"
+
+msgid "Pointer"
+msgstr "ማመልከቻ"
+
+msgid "Scrolling"
+msgstr "መሸብለል"
+
+msgid "Buttons and tapping"
+msgstr "ቁልፎች እና መታ"
+
+msgid "Buttons"
+msgstr "ቁልፎች"
+
+msgid "Flat"
+msgstr "ጠፍጣፋ"
+
+msgid "Adaptive"
+msgstr "ተስማሚ"
+
+msgid "Device default"
+msgstr "የመሣሪያ ነባሪ"
+
+msgid "Acceleration profile"
+msgstr "የፍጥነት ማሻሻያ መገለጫ"
+
+msgid "Pointer speed"
+msgstr "የማመልከቻ ፍጥነት"
+
+msgid "Scroll speed"
+msgstr "የመሸብለል ፍጥነት"
+
+msgid "Natural scrolling"
+msgstr "ተፈጥሯዊ መሸብለል"
+
+msgid "Left-handed buttons"
+msgstr "የግራ እጅ ቁልፎች"
+
+msgid "Middle-click emulation"
+msgstr "የመሃል ቁልፍ ማስመሰያ"
+
+msgid "Tap to click"
+msgstr "መታ በቀለም"
+
+msgid "Disable while typing"
+msgstr "እየጻፉ ሲሆን አንቀስ"
+
+msgid "Use shared setting"
+msgstr "የተጋራ ቅንብር ተጠቀም"
 
 msgid "Internet"
 msgstr "ኢንተርኔት"
@@ -459,6 +866,31 @@ msgstr "ፋይሎች እና ሰነዶች"
 
 msgid "Media"
 msgstr "ሚዲያ"
+
+msgid "Web browser"
+msgstr "የድረ-ገጽ ብራውዘር"
+
+msgid "Email"
+msgstr "ኢሜይል"
+
+msgid "File manager"
+msgstr "የፋይል አስተዳዳሪ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "ጽሑፍ"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Images"
+msgstr "ምስሎች"
+
+msgid "Music"
+msgstr "ሙዚቃ"
+
+msgid "Video"
+msgstr "ቪዲዮ"
 
 msgid "No application installed"
 msgstr "ምንም መተግበሪያ አልተጫነም"
@@ -515,7 +947,6 @@ msgstr "ኔትወርክ እና ተተኪ ሰርቨሮች"
 msgid "No time server is currently configured."
 msgstr "በአሁኑ ሰዓት ምንም የሰዓት ማገልገያ አልተቋቋመም።"
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -523,6 +954,9 @@ msgid ""
 msgstr ""
 "{servers}\n"
 "ConnMan በመጀመሪያ በተገናኘው አውታረ መረብ የተታወቁ ማገልገያዎችን ይጠቀማል፣ ከዚያም የተቋቋመውን ምት ዝርዝር።"
+
+msgid "Automatic date and time"
+msgstr "አውቶማቲክ ቀን እና ጊዜ"
 
 msgid "Time zone"
 msgstr "የጊዜ ቀበቶ"
@@ -548,6 +982,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "አካባቢያዊ ጊዜ"
+
+msgid "Hour"
+msgstr "ሰዓት"
+
+msgid "Minute"
+msgstr "ደቂቃ"
+
+msgid "Second"
+msgstr "ሰከንድ"
 
 msgid "Set date and time"
 msgstr "ቀንና ጊዜ ያዘጋጁ"
@@ -575,6 +1018,9 @@ msgstr "ጣይል"
 
 msgid "Style"
 msgstr "ዘይቤ"
+
+msgid "Window previews"
+msgstr "የመስኮቶች ቅድመ እይታዎች"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "ትሪምፎቶዎችን በተግባር አሞሌ ላይ እና በAlt+Tab ውስጥ አሳያ።"
@@ -656,7 +1102,6 @@ msgstr "ምንም ማተሚያዎች አልተዘጋጁም"
 msgid "1 printer is configured"
 msgstr "1 ማተሚያ ተዘጋጅቷል"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} ማተሚያዎች ተዘጋጅተዋል"
 
@@ -666,11 +1111,9 @@ msgstr "ምንም መቃኛዎች አልተገኙም"
 msgid "1 scanner detected"
 msgstr "1 መቃኛ ተገኝቷል"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} መቃኛዎች ተገኝተዋል"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "የማተሚያ አገልግሎት በርቷል፣ {printers}፣ {scanners}።"
 
@@ -706,6 +1149,9 @@ msgstr " · ተግባራትን አይቀበልም"
 msgid "Print test page"
 msgstr "የሙከራ ገጽ ህትመት"
 
+msgid "UFLinux test page"
+msgstr "የUFLinux የሙከራ ገጽ"
+
 msgid "Pause"
 msgstr "አቆም"
 
@@ -719,7 +1165,6 @@ msgstr "መደበኛ ያድርግ"
 msgid "Remove"
 msgstr "አስወግድ (_R)"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -808,6 +1253,13 @@ msgstr "አድራሻ ያስፈልጋል"
 msgid "The address cannot contain spaces"
 msgstr "አድራሻው ክፍተት ሊኖረው አይችልም"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"አድናሱ በ ipp://, https://, socket://, lpd://, smb://, dnssd:// ወይ hp: ላይ መጀመር "
+"አለበት"
+
 msgid "Desktop sharing"
 msgstr "ዴስክቶፕ መጋራት"
 
@@ -850,7 +1302,6 @@ msgstr "ሁኔታን አድሳ"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight የመጣመሪያ PIN አልሰጠም።"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -873,7 +1324,6 @@ msgstr "Moonlight ጠፍቷል"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlightን ለመጠቀም uflinux-rds-moonlight ይጫኑ።"
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "ከ{client} የተላከ የማጣመር ጥያቄ"
 
@@ -883,19 +1333,20 @@ msgstr "በMoonlight ውስጥ የሚታየው PIN"
 msgid "Enter client PIN"
 msgstr "የደንበኛውን PIN ያስገቡ"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "የ{client} ደንበኛ ፈቃድ ሰርዝ"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "የርቀት ዴስክቶፕ አገልግሎት በዚህ ስርዓት ላይ አልተጫነም።"
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "የርቀት ገጽታ ተክፍቷል፣ በቁጥር {port} ላይ ግንኙነቶችን ይቀበላል።"
 
 msgid "Remote Desktop is off."
 msgstr "የርቀት ዴስክቶፕ ጠፍቷል."
+
+msgid "Share this desktop"
+msgstr "ይህን ዴስክቶፕ አጋራ"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -984,7 +1435,6 @@ msgstr "RemoteFX አፍቅ"
 msgid "Hardware acceleration"
 msgstr "የሃርድዌር ማፋጠን"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "የሃርድዌር አንኮደር ተገኝቷል: {device}."
 
@@ -1022,7 +1472,6 @@ msgstr "ሴሽንን ያቁም"
 msgid "Native client"
 msgstr "ዋና ደንበኛ"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · ተገናኝቷል {since}"
 
@@ -1106,7 +1555,6 @@ msgstr "ቤክንድ"
 msgid "GPU screen recorder"
 msgstr "GPU ማያ ገጽ መቅጃ"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} የምስል ቅርጸቶች፣ {codecs} ኮዴኮች፣ {containers} መያዣዎች"
@@ -1127,9 +1575,6 @@ msgstr "የቀረጻ መቅጃው እየተፈተሸ ነው…"
 msgid "Refresh"
 msgstr "እንደገና አዘምን"
 
-msgid "Keyboard shortcuts"
-msgstr "የቁልፍ ሰሌዳ የቅርብ መንገዶች"
-
 msgid "Open the capture tool"
 msgstr "የመያዣ መሳሪያውን ክፈት"
 
@@ -1144,10 +1589,6 @@ msgstr "ጽሑፉን ለማሳያው በራስ-ሰር አስማት"
 
 msgid "Align letters to pixels for small text"
 msgstr "ለትንሽ ጽሑፍ ፊደላትን ከፒክሰሎች ጋር ያስተካክሉ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "ጽሑፍ"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "ለውጦቹ ለማየት አንዳንድ መተግበሪያዎችን እንደገና መክፈት ያስፈልጋል።"
@@ -1177,8 +1618,281 @@ msgstr "የጽሑፍ ቅድመ ዕይታ"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "ፈጣኑ ቡናማ ጦጣ ሰነፉን ውሻ አለፈ።"
 
-msgid "Window snapping"
-msgstr "የመስኮት ማስተካከል"
+msgid "Blue"
+msgstr "ሰማያዊ"
+
+msgid "Teal"
+msgstr "ሰማያዊ-አረንጓዴ"
+
+msgid "Green"
+msgstr "አረንጓዴ"
+
+msgid "Yellow"
+msgstr "ቢጫ"
+
+msgid "Orange"
+msgstr "ብርቱካናዊ"
+
+msgid "Red"
+msgstr "ቀይ"
+
+msgid "Pink"
+msgstr "ሮዝ"
+
+msgid "Purple"
+msgstr "ቫዮሌት"
+
+msgid "Slate"
+msgstr "የግርዶሻ ጥላ"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "ጭብጡ ተተገብሯል። ቀለሞችን ለማደስ መተግበሪያዎችንና ድረ-ገጽ ተመራሹን እንደገና ይክፈቱ።"
+
+msgid "Undo"
+msgstr "መልሶ ሰርዝ"
+
+msgid "Accent color"
+msgstr "የአክሰንት ቀለም"
+
+msgid "Themes"
+msgstr "ጭብጦች"
+
+msgid "Custom themes"
+msgstr "የራስዎ ጭብጦች"
+
+msgid "Duplicate"
+msgstr "ባቢ ፍጠር"
+
+msgid "Edit"
+msgstr "አርትዕ"
+
+msgid "Import…"
+msgstr "አስገባ…"
+
+msgid "Export…"
+msgstr "ላክ…"
+
+msgid "Delete"
+msgstr "አጥፋ"
+
+msgid "Create theme"
+msgstr "ጭብጥ ፍጠር"
+
+msgid "Copy"
+msgstr "ቅዳ"
+
+msgid "Blur and transparency"
+msgstr "ማተር እና ግልጽነት"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "ከፍተኛ ንጽጽር የራስዎን ቀለሞችና ማተር ለጊዜው ያግዳል።"
+
+msgid "This theme always uses solid backgrounds."
+msgstr "ይህ ቅርጸት ሁልጊዜ ጠንካራ ዳራ ይጠቀማል።"
+
+msgid "This theme always uses transparency."
+msgstr "ይህ ቅርጸት ሁልጊዜ ግልጽነት ይጠቀማል።"
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "በፓነሎችና በሚደገፉ መቆጣጠሪያዎች ኋላ ያለውን ዳራ አስተርፍ።"
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "የሃርድዌር ማተር እስኪገኝ ድረስ ጠጣር ዳራዎች ጥቅም ላይ ይውላሉ።"
+
+msgid "Flatpak themes"
+msgstr "የFlatpak ጭብጦች"
+
+msgid "Restore default theme"
+msgstr "የነባሪ ጭብጥን መልስ"
+
+msgid "Delete this theme?"
+msgstr "ይህን ጭብጥ አጥፋ?"
+
+msgid "The desktop will return to the default palette."
+msgstr "ዴስክቶፑ ወደ ነባሪው የቀለም ስብስብ ይመለሳል።"
+
+msgid "UFlinux themes"
+msgstr "የUFlinux ጭብጦች"
+
+msgid "Choose a local file."
+msgstr "የአካባቢ ፋይል ይምረጡ።"
+
+msgid "Invalid theme file"
+msgstr "ልክ ያልሆነ የጭብጥ ፋይል"
+
+msgid "Custom theme"
+msgstr "የራስዎ ጭብጥ"
+
+msgid "Name"
+msgstr "ስም"
+
+msgid "Follow system"
+msgstr "ስርዓትን ተከተል"
+
+msgid "Always on"
+msgstr "ሁልጊዜ በርቷል"
+
+msgid "Always off"
+msgstr "ሁልጊዜ ጠፍቷል"
+
+msgid "Transparency"
+msgstr "ግልጽነት"
+
+msgid "Light"
+msgstr "ብሩህ"
+
+msgid "Dark"
+msgstr "ጨለማ"
+
+msgid "Window"
+msgstr "ወርክሾፕ"
+
+msgid "View"
+msgstr "እይታ"
+
+msgid "Sidebar"
+msgstr "የጎን ባሮ"
+
+msgid "Header bar"
+msgstr "የራስጌ ባሮ"
+
+msgid "Card"
+msgstr "ካርድ"
+
+msgid "Window transparency (%)"
+msgstr "የዳሪክ ግልጽነት (%)"
+
+msgid "Window background"
+msgstr "የዳሪክ ዳራ"
+
+msgid "Main content"
+msgstr "የዋናው ነጥብ"
+
+msgid "Sidebar transparency (%)"
+msgstr "የጎን ማሳያ ግልጽነት (%)"
+
+msgid "Header bars"
+msgstr "የራስ መስመሮች"
+
+msgid "Cards"
+msgstr "ካርዶች"
+
+msgid "Dialogs"
+msgstr "ውያሎጎች"
+
+msgid "Buttons and inputs"
+msgstr "ቁልፎች እና ግብዓቶች"
+
+msgid "Desktop transparency (%)"
+msgstr "የሴረግ ግልጽነት (%)"
+
+msgid "Start menu"
+msgstr "የመጀመሪያ ምናሌ"
+
+msgid "Quick settings"
+msgstr "ፈጣን ቅንብሮች"
+
+msgid "Menus and popovers"
+msgstr "ምናኞች እና ማሳወቂያዎች"
+
+msgid "Notifications"
+msgstr "ማሳወቂያዎች"
+
+msgid "Volume and brightness"
+msgstr "ድምጽ እና ብሩህነት"
+
+msgid "Overview and snap layouts"
+msgstr "ጠቅላላ እና ማቀመጫ አቀማመጦች"
+
+msgid "Lock and sign-in cards"
+msgstr "ቁልግ እና ግባ በይግቡ ካርዶች"
+
+msgid "Reset transparency levels"
+msgstr "የግልጽነት ደረጃዎችን መልስ"
+
+msgid "Save and apply"
+msgstr "አስቀምጥና ተግብር"
+
+msgid "That theme name is already in use."
+msgstr "ይህ የጭብጥ ስም ቀድሞውኑ በመጠቀም ላይ ነው።"
+
+msgid "The theme library is full."
+msgstr "የጭብጥ ቤተ-መጻሕፍቱ ሞልቷል።"
+
+msgid "Apply themes to Flatpak apps"
+msgstr "ጭብጦችን በFlatpak መተግበሪያዎች ላይ ተግብር"
+
+msgid "No Flatpak apps installed."
+msgstr "ምንም Flatpak መተግበሪያ አልተጫነም።"
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "ሙሉ የGTK 3 ዘይቤ ለማግኘት ሁለቱንም adw-gtk3 የFlatpak ጭብጦች ይጫኑ።"
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak መተግበሪያዎችን ማውጣት አልተሳካም።"
+
+msgid "Sign-in theme"
+msgstr "የመግቢያ ጭብጥ"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"ለሁሉም ሰው በአካባቢም ሆነ በMoonlight በመግቢያ ላይ ተግባራዊ ነው። የራስዎ ቀለሞች ወደዚህ መሣሪያ ይባበራሉ።"
+
+msgid "Theme"
+msgstr "ጭብጥ"
+
+msgid "Sign-in theme saved"
+msgstr "የመግቢያ ጭብጥ ተቀምጧል"
+
+msgid "Desktop layout applied"
+msgstr "የሴረግ አቀማመጥ ተተገቢሪ ሆኗል"
+
+msgid "Bottom"
+msgstr "ታች"
+
+msgid "Left"
+msgstr "ግራ"
+
+msgid "Right"
+msgstr "ቀኝ"
+
+msgid "Top"
+msgstr "ላይ"
+
+msgid "Dock position"
+msgstr "የማረፊያ ቦታ"
+
+msgid "Taskbar position"
+msgstr "የተግባር ባር ቦታ"
+
+msgid "Automatically hide dock"
+msgstr "ማረፊያ በራስ-ሰር ደብቅ"
+
+msgid "Global menu"
+msgstr "አጠቃላይ ምናኛ"
+
+msgid "Show supported application menus in the top panel"
+msgstr "የሚደገፉ የመተግበሪያ ምናሌዎችን በላይኛው ፓነል ላይ አሳይ"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"መስኮትን ወደ ላይኛው መሃል ጎትተው በአንድ ጣይል ላይ ይለቁት። ለማጋነን ወደ ላይኛው ዳር ሌላ ክፍል ይጎትቱት።"
+
+msgid "Tiling flyout"
+msgstr "የታይል ፍላይአውት"
+
+msgid "Show drag indicator"
+msgstr "የመጎተት አመልካች ማሳየት"
+
+msgid "Placement preview"
+msgstr "የመቀመጫ ቅድመ"
+
+msgid "Enable keyboard shortcut"
+msgstr "የቁልፍ ሰሌዳ አቋራጭ አንቃ"
 
 msgid "Low"
 msgstr "ዝቅተኛ"
@@ -1195,14 +1909,14 @@ msgstr "የማንቃት ስሜታዊነት"
 msgid "Window gaps"
 msgstr "የመስኮት ክፍተቶች"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "ለተስተካከሉ መስኮቶች ዙሪያ ያለ ክፍተት፣ በሎጂካል ፒክሰል"
+
 msgid "Layouts"
 msgstr "አቀማመጦች"
 
 msgid "New Layout"
 msgstr "አዲስ አቀማመጥ"
-
-msgid "Restore Defaults"
-msgstr "መደበኛዎችን መልሶ ማስቀመጥ"
 
 msgid "Restore default layouts and settings?"
 msgstr "የነባሪ አቀማመጦችና ቅንብሮች ይመለሱ?"
@@ -1213,7 +1927,9 @@ msgstr "ይህ የራስዎን አቀማመጦች ያስወግዳል።"
 msgid "Restore"
 msgstr "መልስ"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout} አሳይ"
+
 msgid "{layout} options"
 msgstr "የ{layout} አማራጮች"
 
@@ -1225,6 +1941,12 @@ msgstr "ወደኋላ አንቀሳቅስ"
 
 msgid "Delete layout?"
 msgstr "አቀማመጥ አጥፋ?"
+
+msgid "Tile {number}"
+msgstr "ጣይል {number}"
+
+msgid "Divider {number}"
+msgstr "መከፋፈያ {number}"
 
 msgid "Edit Layout"
 msgstr "አቀማመጥ አርትዕ"
@@ -1243,9 +1965,6 @@ msgstr "ታይል ወይም አካፋ"
 
 msgid "Divider position in percent"
 msgstr "የመከፋፈያ ቦታ በመቶኛ"
-
-msgid "Undo"
-msgstr "መልሶ ሰርዝ"
 
 msgid "Merge"
 msgstr "ያጣምሩ"
@@ -1288,9 +2007,6 @@ msgstr "የተጠቃሚ መለያዎችን በመግቢያ ማሳያ ላይ ደ�
 
 msgid "Administrator"
 msgstr "አስተዳዳሪ"
-
-msgid "Standard"
-msgstr "መደበኛ"
 
 msgid "No local profile"
 msgstr "የአካባቢ መገለጫ የለም"
@@ -1387,7 +2103,6 @@ msgstr "የይለፍ ቃሎች አይዛመዱም።"
 msgid "The current password is too long."
 msgstr "የአሁኑ የይለፍ ቃል ረጅም ሆኗል።"
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1399,7 +2114,6 @@ msgstr "እነዚህ ፋይሎች ለዘላቸው ይጠፉ?"
 msgid "Delete Files"
 msgstr "ፋይሎችን አጥፋ"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "አስተዳዳሪ ፋይሎቹን ከ{path} ማገገም ይችላል።"
 
@@ -1436,17 +2150,26 @@ msgstr "የተለየ ፍለጋ ይሞክሩ።"
 msgid "This setting is unavailable on this device."
 msgstr "ይህ ቅንብር በዚህ መሣሪያ ላይ አይገኝም."
 
+msgid "Connectivity"
+msgstr "ግንኙነት"
+
+msgid "Personalization"
+msgstr "የግል ማስጌጫ"
+
+msgid "System"
+msgstr "ሲስተም"
+
 msgid "Applying…"
 msgstr "ተግባራዊ አድርግ"
-
-msgid "Settings"
-msgstr "ቅንብሮች"
 
 msgid "Search settings"
 msgstr "የፍለጋ ቅንብሮች"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "የመስኮት ክፍተቶች በ0 እና በ128 ፒክሰል መካከል መሆን አለባቸው"
+
+msgid "Incoming"
+msgstr "ገቢ"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "የብሉቱዝ አገልግሎት ፍለጋ sdptool ይፈልጋል"
@@ -1505,9 +2228,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "እስክሪን"
-
-msgid "Window"
-msgstr "ወርክሾፕ"
 
 msgid "Area"
 msgstr "አካባቢ"
@@ -1638,6 +2358,9 @@ msgstr "ይህ ኮምፒውተር"
 msgid "Recycle Bin"
 msgstr "መጣያ"
 
+msgid "Unknown theme or accent"
+msgstr "ያልታወቀ ጭብጥ ወይም አክሰንት"
+
 msgid "Text Document"
 msgstr "የጽሑፍ ሰነድ"
 
@@ -1724,7 +2447,6 @@ msgstr "የተጠቃሚ D-Bus ክፍለ ጊዜ አልተገኘም"
 msgid "Applications could not be loaded"
 msgstr "መተግበሪያዎች ሊጫኑ አልቻሉም"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "ቅንብሮችን መክፈት አልተቻለም፦ {error}"
 
@@ -1761,11 +2483,20 @@ msgstr "በፋይሎች ውስጥ አሳይ"
 msgid "Move to Trash"
 msgstr "ወደ ቆሻሻ አዛውር"
 
+msgid "More"
+msgstr "ተጨማሪ"
+
+msgid "Missing panel name"
+msgstr "የፓነል ስም ጠፍቷል"
+
+msgid "Unknown panel: {panel}"
+msgstr "ያልተወቀ ፓነል፦ {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "ዴስክቶፕ እየተጠፋ ነው"
 
-msgid "Notifications"
-msgstr "ማሳወቂያዎች"
+msgid "UFlinux Desktop"
+msgstr "UFlinux ዴስክቶፕ"
 
 msgid "Do Not Disturb"
 msgstr "አትረብሽ"
@@ -1788,16 +2519,82 @@ msgstr "ሰብስብ"
 msgid "Mute banners from this app"
 msgstr "ከዚህ መተግበሪያ የሚመጡ ባነሮችን ዝም አድርግ"
 
+msgid "On-screen display"
+msgstr "በስክሪን ላይ ያለ ትርዕት"
+
+msgid "Built-in display"
+msgstr "የተካተተ ስክሪን"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "ድምፅ"
+
+msgid "Volume"
+msgstr "ድምጽ"
+
+msgid "Brightness"
+msgstr "ብሩህነት"
+
 msgid "Search apps and files"
 msgstr "መተግበሪያዎችን እና ፋይሎችን ፈልግ"
 
 msgid "Search apps"
 msgstr "መተግበሪያዎችን ፈልግ"
 
+msgid "Rename folder"
+msgstr "አቃጭ ስም ቀይር"
+
+msgid "Back"
+msgstr "ወደ ኋላ"
+
+msgid "Show applications"
+msgstr "መተግበሪያዎች አሳይ"
+
+msgid "New window"
+msgstr "አዲስ መስኮት"
+
+msgid "Unpin from taskbar"
+msgstr "ከተራ ሰንሰለት አውጣ"
+
+msgid "Pin to taskbar"
+msgstr "ወደ ተራ ሰንሰለት አስገባ"
+
+msgid "Remove from folder"
+msgstr "ከአቃጭ አስወግድ"
+
+msgid "Remove folder"
+msgstr "አቃጭ አስወግድ"
+
+msgid "Folder"
+msgstr "አቃጭ"
+
+msgid "Files and folders"
+msgstr "ፋይሎች እና ፎልደሮች"
+
+msgid "Could not open file"
+msgstr "ፋይልን መክፈት አልተቻለም"
+
+msgid "Searching…"
+msgstr "እየፈለግን ነው…"
+
+msgid "No results"
+msgstr "ውጤት የለም"
+
+msgid "Close"
+msgstr "መዝጋት"
+
+msgid "The application layout changed on disk"
+msgstr "የመተግበሪያ አቀማመጥ በዲስክ ላይ ተቀይሯል"
+
+msgid "Could not save application layout"
+msgstr "የመተግበሪያ አቀማመጥ ማስቀመጥ አልተቻለም"
+
+msgid "Application layout writer stopped"
+msgstr "የመተግበሪያ አቀማመጥ ጻፊ ቆሟል"
+
 msgid "Show 1 hidden icon"
 msgstr "1 የተደበቀ አዶ አሳይ"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} የተደበቁ አዶዎችን ያሳዩ"
 
@@ -1807,24 +2604,17 @@ msgstr "የስራ አሞሌ ማስጀመሪያዎችን ማስቀመጥ አል�
 msgid "Application unavailable"
 msgstr "መተግበሪያ አይገኝም"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} ማግኘት አልተቻለም። ከመሰው ለማንጠልጣል አዶውን በቀኝ ይጫኑ።"
+
+msgid "Could not launch application"
+msgstr "መተግበሪያውን ማስጀመር አልተቻለም"
 
 msgid "Close window"
 msgstr "መስኮቱን ዝጋ"
 
-msgid "New Window"
-msgstr "አዲስ መስኮት"
-
 msgid "Activate"
 msgstr "አግብር"
-
-msgid "Unpin from taskbar"
-msgstr "ከተራ ሰንሰለት አውጣ"
-
-msgid "Pin to taskbar"
-msgstr "ወደ ተራ ሰንሰለት አስገባ"
 
 msgid "Close all windows"
 msgstr "ሁሉንም መስኮቶች ዝጋ"
@@ -1838,14 +2628,17 @@ msgstr "ጀምር"
 msgid "Search (Super+S)"
 msgstr "ፍለግ (Super+S)"
 
-msgid "Search"
-msgstr "ፍለግ"
-
 msgid "Overview (Super+Tab)"
 msgstr "አጠቃላይ እይታ (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "ዴስክቶፕን አሳይ (Super+D)"
+
+msgid "Activities"
+msgstr "እንቅስቃሴዎች"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux ማረፊያ"
 
 msgid "Hidden icons"
 msgstr "የተደበቁ አዶዎች"
@@ -1856,7 +2649,6 @@ msgstr "Bluetooth ጠፍቷል"
 msgid "Bluetooth on"
 msgstr "Bluetooth በርቷል"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} ተገናኝተዋል"
 
@@ -1872,14 +2664,26 @@ msgstr "ቀዳሚ መስኮት"
 msgid "Next window"
 msgstr "ቀጣይ መስኮት"
 
-msgid "Stop recording"
-msgstr "ቀረጻውን ያቁም"
+msgid "Close {title}"
+msgstr "{title}ን ዝጋ"
+
+msgid "Preview of {title}"
+msgstr "የ{title} ቅድመ እይታ"
 
 msgid "Pause recording"
 msgstr "ቀረጻውን"
 
+msgid "Stop recording"
+msgstr "ቀረጻውን ያቁም"
+
+msgid "Resume recording"
+msgstr "ቀረጻውን ቀጥል"
+
 msgid "Starting…"
 msgstr "በመጀመር ላይ…"
+
+msgid "Software encoding"
+msgstr "የሶፍትዌር ኮዲንግ"
 
 msgid "Capture worker stopped"
 msgstr "የመያዣ ሂደት ቆሟል"
@@ -1905,6 +2709,12 @@ msgstr "እየተጫነ…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "የመጠቆሚያ መሣሪያዎች"
+
 msgid "Displays"
 msgstr "ማሳያዎች"
 
@@ -1914,9 +2724,6 @@ msgstr "ድምፅ"
 
 msgid "Power"
 msgstr "ኃይል"
-
-msgid "Performance"
-msgstr "አፈጻጸም"
 
 msgid "Default Applications"
 msgstr "መደበኛ መተግበሪያዎች"
@@ -1930,9 +2737,6 @@ msgstr "ተጠቃሚዎች"
 msgid "Appearance"
 msgstr "ገጽታ"
 
-msgid "Desktop"
-msgstr "ሠሌዳ"
-
 msgid "Window Tiling"
 msgstr "የመስኮት ንጣፍ አደረጃጀት"
 
@@ -1941,9 +2745,6 @@ msgstr "የስክሪን ይዕ"
 
 msgid "Remote Desktop"
 msgstr "የርቀት ዴስክቶፕ"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA ግራፊክስ"
 
 msgid "About"
 msgstr "ስለ"
@@ -1980,9 +2781,11 @@ msgid ""
 "package."
 msgstr "የቅንብሮች አገልግሎቱ ማስጀመር አልተቻለም። የሴሽኑን D-Bus እና የአገልግሎት ጥቅል ይፈትሹ።"
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "የስርዓተ ገጽታ ፈቃድ ወኪል ማስጀመር አልተቻለም፦ {error}"
+
+msgid "The connection is no longer available"
+msgstr "አገናኙ ሕጂ አይገኝም"
 
 msgid "Loading settings…"
 msgstr "ቅንብሮች እየተጫኑ…"
@@ -2044,6 +2847,48 @@ msgstr "በከፊል የተተረጎመ · የእንግሊዝኛ አማራጭ"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux ትርጉሞች ባልተገኙበት ጊዜ እንግሊዝኛን ይጠቀማል"
 
+msgid "Invalid window list"
+msgstr "ውልጽ ያልሆነ የመስኮት ዝርዝር"
+
+msgid "Capture cancelled"
+msgstr "ቅኝት ተሰርዟል"
+
+msgid "Missing session object"
+msgstr "የክፍል ነገር ጠፍቷል"
+
+msgid "Missing stream object"
+msgstr "የፍሰት ነገር ጠፍቷል"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire ፍሬም ሊገኝ አልተቻለም"
+
+msgid "Invalid window crop"
+msgstr "ውልጽ ያልሆነ የመስኮት መቁረጫ"
+
+msgid "Frame exceeds capture limit"
+msgstr "ፍሬም የቅኝት ገደብን አልፏል"
+
+msgid "Invalid window stride"
+msgstr "የዳሪክ ስህተት እርግዝና"
+
+msgid "Missing capture pipeline"
+msgstr "ቪዲዮ አውቶብስ ጠፍቷል"
+
+msgid "Missing frame sink"
+msgstr "ቪዲዮ አውቶብስ ጠፍቷል"
+
+msgid "No frame format"
+msgstr "የፍሬም ቅርጸት የለም"
+
+msgid "No frame"
+msgstr "ፍሬም የለም"
+
+msgid "Invalid capture region"
+msgstr "የመያዝ ክልል ስህተት"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire ፍሬም ተቆርጧል"
+
 msgid "Output"
 msgstr "ውጤት"
 
@@ -2077,17 +2922,14 @@ msgstr "የውጤት ድምጽ"
 msgid "Device profiles"
 msgstr "የመሣሪያ ፕሮፋይሎች"
 
-msgid "Applications"
-msgstr "መጠቀሚያ ፕሮግራሞች"
-
 msgid "Applications using this device will appear here."
 msgstr "ይህን መሣሪያ የሚጠቀሙ መተግበሪያዎች እዚህ ይታያሉ።"
 
 msgid "Mute application"
 msgstr "መተግበሪያውን ዝም"
 
-msgid "Volume"
-msgstr "ድምጽ"
+msgid "Mute"
+msgstr "ድምፅ አጥፋ"
 
 msgid "Balance (left → right)"
 msgstr "ሚዛን (ግራ → ቀኝ)"
@@ -2100,9 +2942,6 @@ msgstr "የግቤት መሣሪያን ይምረጡ"
 
 msgid "Choose output device"
 msgstr "የውጤት መሣሪያን ይምረጡ"
-
-msgid "Back"
-msgstr "ወደ ኋላ"
 
 msgid "(selected)"
 msgstr "(የተመረጠ)"
@@ -2137,11 +2976,9 @@ msgstr "ሬ"
 msgid "No devices connected"
 msgstr "የተገናኙ መሣሪያዎች የሉም"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "ተገናኘ · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} መሣሪያዎች ተገናኝተዋል"
@@ -2156,7 +2993,6 @@ msgstr "መቀበልን ያቁም"
 msgid "Receive Files"
 msgstr "ፋይሎችን ተቀበል"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "ከ{device} ጋር መጣመር"
 
@@ -2227,12 +3063,8 @@ msgstr "ርዕስ እና ቅድመ እይታ"
 msgid "Show"
 msgstr "ያሳያ"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "የመሣሪያ ሞጁል · {module}"
-
-msgid "Name"
-msgstr "ስም"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Rename"
@@ -2247,12 +3079,12 @@ msgstr "መሣሪያውን እመን"
 msgid "Forget Device…"
 msgstr "መሣሪ"
 
-msgid "Forget Device?"
-msgstr "መሣሪያን ረስበህ?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr "ይህ ጥምረትን እና የተቀመጡ ምርጫዎችን ያስወግዳል። እንደገና ማጣመር ያስፈልግሃል።"
+
+msgid "Forget Device?"
+msgstr "መሣሪያን ረስበህ?"
 
 msgid "Forget Device"
 msgstr "መሣሪያን"
@@ -2260,18 +3092,15 @@ msgstr "መሣሪያን"
 msgid "Send via Bluetooth"
 msgstr "በBluetooth በኩል ይላኩ"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "ለ{count} ፋይል(ዎች) የተጣመረ መሣሪያ ይምረጡ"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bluetooth በርዝ እና መጀመሪያ መሣሪያ አጣምር።"
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · እየተሞላ ነው"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2289,9 +3118,6 @@ msgstr "መደበኛውን ያዘጋጁ"
 
 msgid "Unmute"
 msgstr "ድምፅ አብራ"
-
-msgid "Mute"
-msgstr "ድምፅ አጥፋ"
 
 msgid "Refresh live readings"
 msgstr "ቀጥታ ንባቦችን አዲስ አድርግ"
@@ -2333,7 +3159,6 @@ msgstr "ጥንድ"
 msgid "Presets"
 msgstr "አስቀድመው የተዘጋጁ ቅንብሮች"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "መጨረሻ የተገናኘው · {time}"
 
@@ -2434,6 +3259,9 @@ msgid ""
 "opens. The connection preset returns when the last matching stream closes."
 msgstr "ድምጽን በአንድ መተግበሪያ ውስጥ አጫውት እዚህ እንዲዘረዝር። የተገናኘ ቅድመ-ቅንብር የቪዲዮ ማጫወቻው ሲ"
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr "ይህ ሪዞሉሽንና የማደስ ፍጥነት አንድ የማደሻ ሁነታን ብቻ ይፈቅዳል።"
+
 msgid "Display layout"
 msgstr "የማሳያ አቀማመጥ"
 
@@ -2479,6 +3307,23 @@ msgstr "አቅጣጫ"
 msgid "Variable refresh rate"
 msgstr "ተለዋዋጭ የማደስ ፍጥነት"
 
+msgid "High dynamic range (HDR)"
+msgstr "ከፍተኛ ዳይናሚክ ክልል (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr "ምንም የHDR ሁነታ የለም። DisplayPort MST ከተነቃቃ SST ይሞክሩ።"
+
+msgid "No HDR mode is available on this connection."
+msgstr "በዚህ ማገናኛ ላይ ምንም የHDR ሁነታ የለም።"
+
+msgid "6-bit color (SDR only)"
+msgstr "6-ቢት ቀለም (SDR ብቻ)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr "በአንዳንድ ማሳያዎች ላይ ከፍተኛ ጥራት ወይም የማደሻ ፍጥነት ለማስቻል የቀለም ትክክልነትን ቀንስ።"
+
 msgid "Position"
 msgstr "ቦታ"
 
@@ -2491,13 +3336,9 @@ msgstr "ቁመታዊ አቀማመጥ"
 msgid "Apply display settings"
 msgstr "የማሳያ ቅንብሮችን ተግብር"
 
-msgid "Brightness"
-msgstr "ብሩህነት"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "ሊቆጣጠር የሚቻል የጀርባ ብርሃን ወይም DDC/CI ማሳያ አልተገኘም።"
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2604,7 +3445,6 @@ msgstr "ግንኙነቱ አልተሳካም"
 msgid "Disconnected"
 msgstr "ተለያየ"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2615,6 +3455,15 @@ msgstr "ይህን VPN ግንኙነት አስወግድ?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "በቅንብሩ ውስጥ የ[Interface] እሴት ጎድሏል"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "በቅንብሩ ውስጥ የ[Peer] እሴት ጎድሏል"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ቅንብሩ የ[Peer] መጨረሻ ነጥብ የለውም"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "የ[Peer] መጨረሻ ነጥብ አስተናጋጅ የለውም"
 
 msgid "Import WireGuard configuration"
 msgstr "የWireGuard ቅንብር አስመጣ"
@@ -2628,7 +3477,6 @@ msgstr "ቅንብሩ የUTF-8 ጽሑፍ መሆን አለበት"
 msgid "The configuration file is too large"
 msgstr "የቅንብር ፋይሉ በጣም ትልቅ ነው"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2683,7 +3531,6 @@ msgstr "ምንም Wi-Fi ኔትወርኮች አልተገኙም"
 msgid "No wired connections"
 msgstr "የሽቦ ግንኙነቶች የሉም"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ተጨማሪ {count} ኔትወርክ አልተካተተም"
@@ -2692,7 +3539,6 @@ msgstr[1] "ተጨማሪ {count} ኔትወርኮች አልተካተቱም"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ማረጋገጫ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "ከ{network} ጋር ተገናኝ"
 
@@ -2716,7 +3562,6 @@ msgstr "ለክፍት ኔትወርክ የይለፍ ቃሉን ባዶ አትተው�
 msgid "Connection"
 msgstr "ግንኙነት"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2791,7 +3636,6 @@ msgstr "ተጨማሪ መንገዶች…"
 msgid "Forget this connection"
 msgstr "ይህን ግንኙነት ርህራሄ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2866,14 +3710,12 @@ msgstr "ሜትሪክ"
 msgid "Remove route"
 msgstr "መንገድ ያስወግድ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} በ{gateway} በኩል · መለኪያ {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ለዚህ በይነገጽ ንቁ መንገዶች የሉም።"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2889,6 +3731,15 @@ msgstr "ሰርተፊኬት ወይም የግላዊ ቁልፍ ይመግቡ"
 
 msgid "Cannot read certificate"
 msgstr "ሰርተፊኬቱን ማንበብ አልተቻለም"
+
+msgid "Certificate must be PEM text"
+msgstr "ሰርተፊኬቱ የPEM ጽሑፍ መሆን አለበት"
+
+msgid "Certificate file is too large"
+msgstr "የሰርተፊኬት ፋይሉ በጣም ትልቅ ነው"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "የሰርተፊኬቱን/ቁልፉን ማስመጣት አልተቻለም፤ ከ128 KiB በታች የPEM ፋይል ይጠቀሙ"
 
 msgid "Enterprise Wi-Fi"
 msgstr "ኢንተርፕራይዝ Wi-Fi"
@@ -3007,6 +3858,12 @@ msgstr ""
 "እያንዳንዱ ተግባር ለመስራት የሚፈልገው ደቂቃዎች። ለማጥፋት ዜሮ ያድርጉ። የቀጥታ ክፍለ ጊዜ ራሱን የሚያቆም ሂደት "
 "ይዘለልዋል።"
 
+msgid "Plugged in"
+msgstr "ሲገናኝ"
+
+msgid "Battery"
+msgstr "ባትሪ"
+
 msgid "Dim backlight"
 msgstr "የኋላ ብርሃንን አጥልቅ"
 
@@ -3021,6 +3878,18 @@ msgstr "ማንሳት በዚህ ሲስተም አይገኝም።"
 
 msgid "Apply inactivity settings"
 msgstr "የእንቅስቃሴ-አለመኖር ቅንብሮችን ተግባራዊ ያድርጉ"
+
+msgid "Checking whether this action is available…"
+msgstr "ይህ ተግባር ይገኛ እንደሆነ እየተመረመረ…"
+
+msgid "Authorization may be required"
+msgstr "ፈቃድ ሊያስፈልግ ይችላል"
+
+msgid "This action is unavailable on this system"
+msgstr "ይህ ተግባር በዚህ ሲስተም ላይ አይገኝም"
+
+msgid "Session manager unavailable"
+msgstr "የሴሽን አስተዳዳሪ አይገኝም"
 
 msgid "On battery"
 msgstr "በባትሪ"
@@ -3040,6 +3909,44 @@ msgstr "አለመሙላት"
 msgid "Unknown charge"
 msgstr "ያልታወቀ ክፍያ"
 
+msgid "CPU package {package}"
+msgstr "CPU ጥቅልል {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} የኃይል ገደብ"
+
+msgid "Restore default"
+msgstr "ነባሪ ዳግም አስገኝ"
+
+msgid "Restore original"
+msgstr "ምንጭ ዳግም አስገኝ"
+
+msgid "Power limits"
+msgstr "የኃይል ገደቦች"
+
+msgid "Checking device power limits…"
+msgstr "የመሣሪያ ኃይል ገደቦችን ይመረምራል…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "በዚ ስርዓት ላይ ሊስተካከሉ የሚችሉ የኃይል ገደቦች አልተገኙም።"
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr "ፊርማወር ወይ የኃይል ሁነታ ለውጥ እነዚህን ገደቦች ሊያስጀምሩ ይችላሉ።"
+
+msgid "Power limit"
+msgstr "የኃይል ገደብ"
+
+msgid "Power limit device"
+msgstr "የኃይል ገደብ መሣሪያ"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr "gpu መተግበሪያ ግራፊክስ ካርድ ኃይል ቆጣቢ ከፍተኛ አፈጻጸም የተቀናጀ የተለየ ግራፊክስ prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr "የwifi ሽቦ አልባ ኢንተርኔት ስካን የተደበቀ ኢንተርፕራይዝ ዲኤንኤስ ፕሮክሲ መንገዶች አድራሻ አሰጣጥ"
@@ -3047,8 +3954,23 @@ msgstr "የwifi ሽቦ አልባ ኢንተርኔት ስካን የተደበቀ �
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "የሽቦ ላን ኢንተርኔት ዲኤንኤስ ፕሮክሲ አይፒ አድራሻ መንገዶች"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr "መሣሪያ ጨምር ጥንድ ፍለግ አገናኝ መሣሪያዎች የጆሮ ማዳመጫዎች ሬዲዮ ድምጽ ማጥፋት anc"
+
 msgid "send transfer obex sharing"
 msgstr "የማስተላለፍ ኦቤክስ መጋራት ይላኩ"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "ሃፕቲክስ ንዝረት አዳማሾች ጌምፓድ አገልግሎት Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"አይጥ ቻች ፓድ ትራክፖይንት ትራክቦል ግራፊክስ ሰሌዳ መስመር ፍጥነት ማሻሻያ ጠፍጣፋ ተስማሚ ማመልከቻ ፍጥነት ተፈጥሯዊ "
+"መሸብለል"
 
 msgid "wireguard import tunnel"
 msgstr "ዋይርጋርድ ቱ"
@@ -3070,6 +3992,9 @@ msgstr "ማሽከርከር rotate"
 
 msgid "vrr adaptive sync"
 msgstr "vrr ላይንግ ሲንክ"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "የጀርባ ብርሃን DDC"
@@ -3095,14 +4020,14 @@ msgstr "የመተግበሪያ ድምጽ"
 msgid "mixer stream playback"
 msgstr "የሚክሰር ስት"
 
-msgid "Battery"
-msgstr "ባትሪ"
-
 msgid "charge energy"
 msgstr "የኃይል መሙያ"
 
 msgid "saver balanced performance profile tlp"
 msgstr "ሰቨር ሚዛናዊ የአፈጻጸም መገለጫ tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp የኃይል ገደብ ዋት ዋቶች cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "ይጫኑ ማጥፋት ማቆም"
@@ -3126,20 +4051,11 @@ msgstr "የ"
 msgid "boot recovery console firmware"
 msgstr "የቡት ሪካቨሪ ኮንሶል ፈርምዌር"
 
-msgid "Web browser"
-msgstr "የድረ-ገጽ ብራውዘር"
-
 msgid "internet http https"
 msgstr "ኢንተርኔት http https"
 
-msgid "Email"
-msgstr "ኢሜይል"
-
 msgid "mail mailto"
 msgstr "መልእክት mailto"
-
-msgid "File manager"
-msgstr "የፋይል አስተዳዳሪ"
 
 msgid "files folders directory"
 msgstr "ፋይሎች መደርደሪያዎች ዳይሬክተሪ"
@@ -3147,26 +4063,14 @@ msgstr "ፋይሎች መደርደሪያዎች ዳይሬክተሪ"
 msgid "editor documents"
 msgstr "አርታኢ ሰነዶች"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "ተመልካች ሰነዶች"
-
-msgid "Images"
-msgstr "ምስሎች"
 
 msgid "photos pictures"
 msgstr "ፎቶዎች ምስሎች"
 
-msgid "Music"
-msgstr "ሙዚቃ"
-
 msgid "player audio"
 msgstr "አጫዋች ድምጽ"
-
-msgid "Video"
-msgstr "ቪዲዮ"
 
 msgid "player movies"
 msgstr "አጫዋች ፊልሞች"
@@ -3185,9 +4089,6 @@ msgstr "ክልል ቀን ቁጥር ቅርጸት ምንዛሬ"
 
 msgid "keyboard layout variant input"
 msgstr "የኪቦርድ አቀማመጥ ዓይነት ግቤት"
-
-msgid "Automatic date and time"
-msgstr "አውቶማቲክ ቀን እና ጊዜ"
 
 msgid "clock sntp synchronization sync"
 msgstr "ሰዓት Sntp ማመሳሰል sync"
@@ -3219,6 +4120,21 @@ msgstr "መግቢያ የግድግዳ ሽፋኖች ምስሎች የመግቢያ �
 msgid "theme dark light color scheme"
 msgstr "ጭብጥ ጨለማ ብርሃን የቀለም እቅድ"
 
+msgid "colors presets custom palette import export"
+msgstr "ቀለሞች ቅድመ-ቅንብሮች ራስ ቀለም-ስብስብ ማስገባት ማስወጣት"
+
+msgid "highlight swatches"
+msgstr "አክሰንት ናሙናዎች"
+
+msgid "effects translucent glass"
+msgstr "ኤፌክቶች ግልጽ ብርጭቆ"
+
+msgid "application colors"
+msgstr "መተግበሪያ ቀለሞች"
+
+msgid "login greeter colors"
+msgstr "መግቢያ ተቀባይ ቀለሞች"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "ፊደል ጽሑፍ ማለስላስ ማስተካከያ ተፈጥሯዊ ሚዛናዊ ግልጽ"
 
@@ -3234,65 +4150,42 @@ msgstr "የምስል መጣጣም"
 msgid "crop stretch tile"
 msgstr "መቁረጥ መለጠጥ ታይል"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr "የስራ አሞሌ ማረፊያ ቦታ በራስ-ሰር ደብቅ አጠቃላይ ምናኛ UFlinux Eleven Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "የአኒሜሽን ማስተካከል"
+
 msgid "files apps launcher box icon hidden"
 msgstr "ፋይሎች መተግበሪያዎች ላውንቸር ሳጥን ምልክት የተደበቀ"
-
-msgid "Show search in Start menu"
-msgstr "የፍለጋን በመጀመሪያ ምናሌ ውስጥ አሳይ"
 
 msgid "launcher box hide show"
 msgstr "አስጀማሪ የፍለጋ ሳጥን ደብቅ አሳይ"
 
-msgid "Overview button"
-msgstr "የአጠቃላይ እይታ አዝራር"
-
 msgid "windows spread super tab"
 msgstr "መስኮቶች ስፋት Super Tab"
-
-msgid "Show desktop button"
-msgstr "ዴስክቶፕን አሳይ ቁልፍ"
 
 msgid "minimize restore super d"
 msgstr "ቀንስ ዳግም አስገባ Super D"
 
-msgid "Running apps"
-msgstr "በሂደት ላይ ያሉ መተግበሪያዎች"
-
 msgid "current all taskbar workspaces"
 msgstr "የአሁኑ ሁሉም የስራ አሞሌ የስራ ቦታዎች"
-
-msgid "Include files"
-msgstr "ፋይሎችን ጨምር"
 
 msgid "documents folders index"
 msgstr "ሰነዶች ዓቅፎች ጠቋሚ"
 
-msgid "Include hidden files"
-msgstr "የተደበቁ ፋይሎችን ጨምር"
-
 msgid "dotfiles"
 msgstr "ዶት ፋይሎች"
-
-msgid "Search file contents"
-msgstr "የፋይል ይዘትን ፈልግ"
 
 msgid "index full text"
 msgstr "ሙሉ ጽሑፍ ጠቋሚ"
 
-msgid "Desktops"
-msgstr "ዴስክቶፖች"
-
 msgid "dynamic single virtual workspaces"
 msgstr "ሞባይል አንድ ምናባዊ የስራ ቦታዎች"
 
-msgid "Open Overview from a hot corner"
-msgstr "አጠቃላይ እይታን ከንቁ ጥግ ክፈት"
-
 msgid "overview mouse"
 msgstr "አጠቃላይ እይታ አይጥ"
-
-msgid "Hot corner"
-msgstr "ሞባይል ጥግ"
 
 msgid "position top left right bottom"
 msgstr "ቦታ ላይ ግራ ቀኝ ታች"
@@ -3300,59 +4193,29 @@ msgstr "ቦታ ላይ ግራ ቀኝ ታች"
 msgid "delay milliseconds"
 msgstr "ጊዜ ሚሊሰከንድ"
 
-msgid "Reduced motion"
-msgstr "የተቀነሰ እንቅስቃሴ"
-
 msgid "animation accessibility software rendering"
 msgstr "የእንቅስቃሴ ተደራሽነት ሶፍትዌር ሪንደሪንግ"
-
-msgid "Open windows"
-msgstr "ፊደሎችን ክፈት"
 
 msgid "animations"
 msgstr "እንቅስቃሴዎች"
 
-msgid "Close windows"
-msgstr "ፊደሎችን ዝጋ"
-
-msgid "Minimize and restore"
-msgstr "አሳውቅ እና አስገኝ"
-
-msgid "Switch desktops"
-msgstr "ዴስክቶፖችን ቀይር"
-
 msgid "workspace animation slide"
 msgstr "የስራ ቦታ እንቅስቃሴ ስላይድ"
-
-msgid "Overview"
-msgstr "አጠቃላይ እይታ"
 
 msgid "spread windows animation"
 msgstr "ፊደሎችን ስፋት እንቅስቃሴ"
 
-msgid "Shell popups"
-msgstr "ሼል ፖፕአፕስ"
-
 msgid "menu animation"
 msgstr "ምናሌ እንቅስቃሴ"
 
-msgid "Tiling flyout"
-msgstr "የታይል ፍላይአውት"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "ስናፕ አቀማመጦች መስኮቶች መጎተት የላይኛው አስማተኛ"
-
-msgid "Show drag indicator"
-msgstr "የመጎተት አመልካች ማሳየት"
 
 msgid "window tiling guide"
 msgstr "የመስኮት ታይል መመሪያ"
 
 msgid "tiling trigger"
 msgstr "የታይል ተነሳሽ"
-
-msgid "Placement preview"
-msgstr "የመቀመጫ ቅድመ"
 
 msgid "snap highlight"
 msgstr "ስናፕ ማጉላት"
@@ -3417,9 +4280,6 @@ msgstr "የድምፅ ምንጭ"
 msgid "microphone recording"
 msgstr "የማይክሮፎን ቀረጻ"
 
-msgid "Window previews"
-msgstr "የመስኮቶች ቅድመ እይታዎች"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "የተግባር አሞሌ ትሪምሶች alt tab"
 
@@ -3453,9 +4313,6 @@ msgstr "የgpu ስክሪን ሪከር"
 msgid "printscreen keys"
 msgstr "የፕሪንትስክሪን ቁልፎች"
 
-msgid "Share this desktop"
-msgstr "ይህን ዴስክቶፕ አጋራ"
-
 msgid "rdp connect server"
 msgstr "ከRDP ጋር ወደ አገልጋይ ተገናኝ"
 
@@ -3464,9 +4321,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "የጨዋታ ስትሪም ፒን ጥምረት ስት"
-
-msgid "Connectivity"
-msgstr "ግንኙነት"
 
 msgid "rdp port web https"
 msgstr "rdp ወደብ web https"
@@ -3491,6 +4345,11 @@ msgstr "ሰነድን ስካን ሳን"
 
 msgid "printer network share"
 msgstr "የፕሪንተር የኔትወርክ መጋራት"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr "gpu ዴስክቶፕ ማሳየት የፍሬም ፍጥነት ተስማሚ mutter ወዲያውኑ የማደስ ፍጥነት መዘግየት"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA ድራይቨር"
@@ -3558,11 +4417,23 @@ msgstr "የመያዣ ባፈርን ካርታ ማድረግ አልተቻለም"
 msgid "Unsupported capture transform"
 msgstr "ያልተደገፈ የመያዣ ልወጣ"
 
+msgid "Cancelled"
+msgstr "ተሰርዟል"
+
 msgid "Capture timed out"
 msgstr "የመያዣው ጊዜ አልፏል"
 
-msgid "Start menu"
-msgstr "የመጀመሪያ ምናሌ"
+msgid "Wayland disconnected"
+msgstr "Wayland ተቋረጠ"
+
+msgid "All"
+msgstr "ሁሉም"
+
+msgid "Open containing folder"
+msgstr "ያካተተውን ፎልደር ክፈት"
+
+msgid "Could not open folder"
+msgstr "ፎልደርን ማከፍት አልተቻለም"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Favorites"
@@ -3589,16 +4460,6 @@ msgstr "መተግበሪያዎችን እና ፋይሎችን ፈልግ"
 msgid "Try again"
 msgstr "እንደገና ሞክር"
 
-msgid "All"
-msgstr "ሁሉም"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "ፋይሎች"
-
-msgid "Files and folders"
-msgstr "ፋይሎች እና ፎልደሮች"
-
 msgid "Applications and files"
 msgstr "መተግበሪያዎች እና ፋይሎች"
 
@@ -3608,14 +4469,8 @@ msgstr "መተግበሪያዎችን እና ፋይሎችን ፈልግ…"
 msgid "Search applications…"
 msgstr "መተግበሪያዎችን ፈልግ…"
 
-msgid "New window"
-msgstr "አዲስ መስኮት"
-
-msgid "Open containing folder"
-msgstr "ያካተተውን ፎልደር ክፈት"
-
-msgid "Searching…"
-msgstr "እየፈለግን ነው…"
+msgid "Back to favorites"
+msgstr "ወደ ተወደዱት መለስ"
 
 msgid "File search unavailable"
 msgstr "የፋይል ፍለጋ አይገኝም"
@@ -3632,20 +4487,17 @@ msgstr "መተግበሪያዎችን እየጫንን ነው…"
 msgid "Search results"
 msgstr "የፍለጋ ውጤቶች"
 
-msgid "Back to favorites"
-msgstr "ወደ ተወደዱት መለስ"
+msgid "No matching results"
+msgstr "ምንም የሚዛመዱ ውጤቶች የሉም"
 
 msgid "No applications available"
 msgstr "ምንም መተግበሪያ አይገኝም"
 
-msgid "No matching results"
-msgstr "ምንም የሚዛመዱ ውጤቶች የሉም"
+msgid "Terminal is not installed"
+msgstr "ተርሚናል አልተጫነም"
 
 msgid "This application is no longer available"
 msgstr "ይህ መተግበሪያ ከእንግዲህ አይገኝም"
-
-msgid "Could not open file"
-msgstr "ፋይልን መክፈት አልተቻለም"
 
 msgid "Home"
 msgstr "መጀመሪያ"
@@ -3664,29 +4516,17 @@ msgstr "ሥዕሎች"
 msgid "Videos"
 msgstr "ቪዲዮዎች"
 
-msgid "Could not launch application"
-msgstr "መተግበሪያውን ማስጀመር አልተቻለም"
-
-msgid "Terminal is not installed"
-msgstr "ተርሚናል አልተጫነም"
-
-msgid "Could not open folder"
-msgstr "ፎልደርን ማከፍት አልተቻለም"
-
 msgid "This folder is not configured or does not exist"
 msgstr "ይህ ፎልደር አልተዋቀረም ወይም አይገኝም"
 
-msgid "Checking whether this action is available…"
-msgstr "ይህ ተግባር ይገኛ እንደሆነ እየተመረመረ…"
+msgid "Log out?"
+msgstr "ከስርዓት ወጣ?"
 
-msgid "Authorization may be required"
-msgstr "ፈቃድ ሊያስፈልግ ይችላል"
+msgid "Restart?"
+msgstr "እንደገና ጀምር?"
 
-msgid "This action is unavailable on this system"
-msgstr "ይህ ተግባር በዚህ ሲስተም ላይ አይገኝም"
-
-msgid "Session manager unavailable"
-msgstr "የሴሽን አስተዳዳሪ አይገኝም"
+msgid "Shut down?"
+msgstr "አጥፋ?"
 
 msgid "Action could not be completed"
 msgstr "ተግባሩን ማጠናቀቅ አልተቻለም"
@@ -3720,6 +4560,13 @@ msgstr "የኃይል ተግባር አይገኝም"
 
 msgid "Welcome"
 msgstr "እንኳን በደህና መጡ"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"አጠቃቀም፦ uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "የWi-Fi የይለፍ ቃል"
@@ -3759,12 +4606,6 @@ msgstr "የሚዛመድ Samsung መልእክት የለም"
 
 msgid "No recognized device response"
 msgstr "የተለየ የመሣሪያ ምላሽ የለም"
-
-msgid "Left"
-msgstr "ግራ"
-
-msgid "Right"
-msgstr "ቀኝ"
 
 msgid "Case"
 msgstr "ሳጥኑ"
@@ -3870,9 +4711,6 @@ msgstr "የተለየ ድምጽ መጠን"
 
 msgid "Conversation awareness"
 msgstr "የድርድር ግንዛቤ"
-
-msgid "Adaptive"
-msgstr "ተስማሚ"
 
 msgid "Noise control"
 msgstr "የድምፅ ቁጥጥር"
@@ -4073,9 +4911,6 @@ msgstr "መደበኛ"
 msgid "Bass Boost"
 msgstr "ባስ ጨምር"
 
-msgid "Flat"
-msgstr "ጠፍጣፋ"
-
 msgid "Unknown preset"
 msgstr "ያልታወቀ ቅድመ-ቅንብር"
 
@@ -4096,12 +4931,6 @@ msgstr "አመሳስል"
 
 msgid "Watch time"
 msgstr "የሰዓት ጊዜ"
-
-msgid "Model"
-msgstr "ሞዴል"
-
-msgid "Manufacturer"
-msgstr "አምራች"
 
 msgid "HID++ request timed out"
 msgstr "የHID++ ጥያቄ ጊዜው አልፏል"
@@ -4181,26 +5010,14 @@ msgstr "የዘንግ ናሙና"
 msgid "Input features"
 msgstr "የግቤት ባህሪያት"
 
-msgid "Blue"
-msgstr "ሰማያዊ"
-
 msgid "Mint"
 msgstr "ሚንት"
-
-msgid "Purple"
-msgstr "ቫዮሌት"
 
 msgid "Amber"
 msgstr "አምበር"
 
-msgid "Red"
-msgstr "ቀይ"
-
 msgid "Release"
 msgstr "ለቀቅ"
-
-msgid "Light"
-msgstr "ብሩህ"
 
 msgid "Firm"
 msgstr "ጠንካራ"
@@ -4427,9 +5244,6 @@ msgstr "ሌላ የማሳያ ለውጥ በመጠባበቅ ላይ ነው"
 msgid "Display event polling failed"
 msgstr "የማሳያ ክስተት ማሰስ አልተሳካም"
 
-msgid "Wayland disconnected"
-msgstr "Wayland ተቋረጠ"
-
 msgid "Output manager disappeared"
 msgstr "የውጤት አስተዳዳሪ ጠፍቷል"
 
@@ -4553,6 +5367,12 @@ msgstr "ሊቆጣጠር የሚቻል የጀርባ ብርሃን ወይም DDC/CI 
 msgid "Display confirmation expired or belongs to another window"
 msgstr "የማሳያ ማረጋገጫ ጊዜው አልፏል ወይም ለሌላ መስኮት ነው"
 
+msgid "The selected mouse is no longer available"
+msgstr "የተመረጠው አይጥ ወደፊት አይገኝም"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ይህ ቅንብር ለዚህ የመሣሪያ ዓይነት አይገኝም"
+
 msgid "Invalid capture state"
 msgstr "ልክ ያልሆነ የመያዣ ሁኔታ"
 
@@ -4575,6 +5395,9 @@ msgstr "የውጭ ስክሪን ብሩህነት አይገኝም። አንድ ን�
 
 msgid "Invalid boot state"
 msgstr "ልክ ያልሆነ የማስጀመሪያ ሁኔታ"
+
+msgid "Invalid system response"
+msgstr "ልክ ያልሆነ የስርዓት ምላሽ"
 
 msgid "Unknown brightness device"
 msgstr "ያልታወቀ የብሩህነት መሣሪያ"
@@ -4620,6 +5443,9 @@ msgstr "የግድግዳ ምስሉ ከ16 ሜጋ ፒክሰል የማህደረ ት�
 
 msgid "Wallpaper worker failed"
 msgstr "የገጽታ ምስል ሠራተኛ ወድቋል"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "ይህ አቋራጭ ቀድሞውኑ በመጠቀም ላይ ነው ወይም አይገኝም።"
 
 msgid "Enter the PIN shown on the device"
 msgstr "በመሣሪያው ላይ የታየውን ፒን ያስገቡ"
@@ -4756,6 +5582,9 @@ msgstr "ልክ ያልሆነ የማውረዶች አቃፊ"
 msgid "Request expired"
 msgstr "ጥያቄው ጊዜው አልፏል"
 
+msgid "Receiving"
+msgstr "በመቀበል ላይ"
+
 msgid "Pair this device first"
 msgstr "መጀመሪያ ይህን መሣሪያ ያጣምሩ"
 
@@ -4774,6 +5603,9 @@ msgstr "መሣሪያው ሽግግሩን አልተቀበለውም"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth ተጠፋ"
 
+msgid "Sending"
+msgstr "በመላክ ላይ"
+
 msgid "Invalid transfer"
 msgstr "ልክ ያልሆነ ሽግግር"
 
@@ -4786,17 +5618,32 @@ msgstr "የጽሑፍ መጠን በ80% እና በ200% መካከል መሆን አ�
 msgid "Text settings are unavailable"
 msgstr "የጽሑፍ ቅንብሮች አይገኙም"
 
+msgid "Could not start the haptics service"
+msgstr "የሃፕቲክስ አገልግሎቱን ማስጀመር አልተሳካም"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "ቅንብሮችን በክፍት የአካባቢ ክፍለ ጊዜ ውስጥ ይክፈቱ"
+
+msgid "No haptic device connected"
+msgstr "ምንም ሃፕቲክ መሣሪያ አልተገናኘም"
+
+msgid "Haptics service busy"
+msgstr "የሃፕቲክስ አገልግሎቱ ስሙር ነው"
+
+msgid "Invalid mouse profile identifier"
+msgstr "ልክ ያልሆነ የአይጥ መገለጫ መታወቂያ"
+
+msgid "Invalid power limit state"
+msgstr "ልክ ያልሆነ የኃይል ገደብ ሁኔታ"
+
+msgid "Could not read device power limits"
+msgstr "የመሣሪያ ኃይል ገደቦችን ማንበብ አልተቻለም"
+
 msgid "Invalid Settings reply"
 msgstr "ልክ ያልሆነ የቅንብሮች ምላሽ"
 
-msgid "Invalid system response"
-msgstr "ልክ ያልሆነ የስርዓት ምላሽ"
-
 msgid "Settings service is already running"
 msgstr "የቅንብሮች አገልግሎት አስቀድሞ እየሰራ ነው"
-
-msgid "The connection is no longer available"
-msgstr "አገናኙ ሕጂ አይገኝም"
 
 msgid "Invalid ConnMan properties"
 msgstr "ልክ ያልሆነ የConnMan ባህሪያት"
@@ -4816,6 +5663,13 @@ msgstr "ከመቃኘትዎ በፊት Wi-Fi ያብሉ"
 msgid "Connection disappeared"
 msgstr "አገናኙ ጠፍቷል"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ለ{name} {key}ን ውድቅ አድርጓል። ቀደምት መስኮች አስቀድመው ተተግብረው ሊሆኑ ይችላሉ፤ አገናኙን "
+"ይገምግሙ።"
+
 msgid "Not a networking operation"
 msgstr "የአውታረ መረብ ተግባር አይደለም"
 
@@ -4828,6 +5682,12 @@ msgstr "የማረጋገጫ ጥያቄ ጊዜው አልፏል"
 msgid "Invalid desktop preferences"
 msgstr "ልክ ያልሆኑ የዴስክቶፕ ምርጫዎች"
 
+msgid "Invalid window rule"
+msgstr "ልክ ያልሆነ የመስኮት ደንብ"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "ልክ ያልሆነ ወይም ድጋሚ የቁልፍ ሰሌዳ አቋራጭ"
+
 msgid "Missing parent directory"
 msgstr "ወላጅ አቃፊ ጠፍቷል"
 
@@ -4836,6 +5696,12 @@ msgstr "ያልተደገፈ የገጽታ ምስል"
 
 msgid "No connected display has a usable mode"
 msgstr "የተገናኘ ማሳያ ጠቃሚ ሁነታ የለውም"
+
+msgid "Limited connectivity"
+msgstr "የተገደበ ግንኙነት"
+
+msgid "Disconnecting…"
+msgstr "በመንጠል ላይ…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan አይገኝም"
@@ -4848,47 +5714,56 @@ msgstr "የተደበቀ ኔትወርክ አልተገኘም። ስሙን፣ ም�
 msgid "VPN is unavailable"
 msgstr "VPN አይገኝም"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · የተገደበ ግንኙነት"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "ከ{name} ጋር በመገናኘት ላይ"
 
 msgid "Audio unavailable"
 msgstr "ኦዲዮ አይገኝም"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "ድምፅ"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ድምጽ {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ባትሪ {percent}% · በመሙላት ላይ"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ባትሪ {percent}% · በመውጣት ላይ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ባትሪ {percent}% · ሙሉ በሙሉ ተሞልቷል"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ባትሪ {percent}% · አይሞላም"
 
 msgid "Battery level unavailable"
 msgstr "የባትሪ ደረጃ አይገኝም"
+
+msgid "Pointer speed is out of range"
+msgstr "የማመልከቻ ፍጥነት ከክልል ውጭ ነው"
+
+msgid "Scroll speed is out of range"
+msgstr "የመሸብለል ፍጥነት ከክልል ውጭ ነው"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "ቀለምን በ#RRGGBB ቅርጸት ይጠቀሙ።"
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "ግልጽነት በ0 እና በ100 በመቶ መካከል መሆን አለበት።"
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "ጽሑፍ በእያንዳንዱ ገጽታ ቢያንስ 4.5:1 ንጽጽር ይጠይቃል።"
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "የለሽ የጭብጥ ስምና የእትት 1 የቀለም ስብስብ ይምረጡ።"
+
+msgid "Invalid application selection"
+msgstr "ልክ ያልሆነ የመተግበሪያ ምርጫ"
 
 msgid "Incomplete split"
 msgstr "ያልተጠናቀቀ መከፋፈል"
@@ -5034,8 +5909,14 @@ msgstr "ልክ ያልሆነ የማሳያ አሃዝ፣ አቀማመጥ ወይም 
 msgid "Choose an advertised display mode"
 msgstr "የቀረበ የማሳያ ሁነታ ይምረጡ"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "የVRR መቆጣጠሪያ በዚህ ኮምፖዚተር ላይ አይገኝም"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR ከማንቃት በፊት 6-ቢት ቀለምን አጥፋ"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "የተጠየቀው የቀለም ሁነታ በዚህ ማሳያ ላይ አይገኝም"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "በዚህ ማገናኛ ላይ ምንም የAdaptive-Sync ሁነቶች የሉም።"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID በውስጡ 1–32 ባይቶች ሊኖሩት ይገባል"
@@ -5072,6 +5953,12 @@ msgstr "ለVPN አገናኙ እስከ 64 ፊደላት ያለው ስም ይስጡ
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "የVPN መጨረሻው ልክ ያለው የአስተናጋጅ ስም ወይም አድራሻ አይደለም"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ትክክለኛ ዋጋ አይደለም"
+
+msgid "The configuration is missing {required}"
+msgstr "በቅንብሩ ውስጥ {required} ጎድሏል"
 
 msgid "Not a VPN action"
 msgstr "የVPN እርምጃ አይደለም"
@@ -5115,6 +6002,24 @@ msgstr "መሣሪያው ሽግግሩን አልተቀበለውም"
 msgid "The boot partition is missing"
 msgstr "የኮሙፕተር ጭነት ክፍል ጠፍቷል"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "የጠሪው የሆነ የተገናኘ የሃፕቲክስ ሶኬት ተጠብቷል"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "የሚሰራው ከርነል የUFlinux ሃፕቲክስ አያቀርብም"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "ተኳኋኝ ያልሆነ የUFlinux ሃፕቲክስ የከርነል በይነገጽ"
+
+msgid "Invalid controller connection"
+msgstr "ልክ ያልሆነ የመቆጣጠሪያ ግንኙነት"
+
+msgid "Too many active haptics endpoints"
+msgstr "ከመጠን በላይ ንቁ የሃፕቲክስ መዳረሻዎች"
+
+msgid "Cannot start the haptics worker"
+msgstr "የሃፕቲክስ ሠራተኛውን ማስጀመር አልተሳካም"
+
 msgid "Monitor worker is unavailable"
 msgstr "የማሳያ ሠራተኛ አይገኝም"
 
@@ -5139,6 +6044,9 @@ msgstr "የማሳያ አካል መዳረሻ root ይጠይቃል"
 msgid "Invalid monitor request"
 msgstr "ልክ ያልሆነ የማሳያ ጥያቄ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "የሞኒተር ተግባር አልተሳካም ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "ማሳያው ልክ ያልሆነ የብሩህነት ክልል መልሷል"
 
@@ -5150,8 +6058,18 @@ msgstr "ክትትል ማሳያው ሙሉ የችል አዝማሚያ ዝርዝር 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ማሳያው ለዚህ ባህሪ ሊጻፍ የሚችል መቆጣጠሪያ አያቀርብም"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "ሞኒተሩ ከጽሑፉ በኋላ {actual} ተዘግቧል"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "እሴቱ ከተደገፈው የማሳያ መቆጣጠሪያ ክልል ውጭ ነው"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"በDisplayPort MST ላይ ምንም የDDC/CI ምላሽ የለም። የሞኒተሩን የDDC/CI ቅንብር ያረጋግጡ ወይም ቀጥተኛ "
+"ግንኙነት ይሞክሩ።"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "ማሳያው ተለይቷል ወይም መታወቂያው ተቀይሯል"
@@ -5168,11 +6086,17 @@ msgstr "መገለጫው የተደጋገመ የማሳያ ባህሪ ይዟል"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "መገለጫው ሊመለስ የማይችል ባህሪ ይዟል"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} አይገኝም"
+
 msgid "A driver operation is already running"
 msgstr "የአሽከርካሪ ተግባር አስቀድሞ እየሰራ ነው"
 
 msgid "PC setup is not pending"
 msgstr "የPC ዝግጅት በመጠባበቅ ላይ አይደለም"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "የግራፊክስ አሽከርካሪ ማስጀመሪያ ከርነል ስሪት ማንበብ አልተቻለም"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "የNVIDIA initramfs ማዘጋጀት በx86_64 root ይጠይቃል"
@@ -5180,11 +6104,17 @@ msgstr "የNVIDIA initramfs ማዘጋጀት በx86_64 root ይጠይቃል"
 msgid "The NVIDIA kernel is missing"
 msgstr "የNVIDIA ኒውክሊየስ ጠፍቷል"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "የማስነሻ ኮርነል {version} ተጣጣሚ የተጫኑ ሞጁሎች የሉትም"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "ልክ ያልሆነ የmkinitfs ቅንብር መንገድ"
 
 msgid "Invalid initramfs path"
 msgstr "ልክ ያልሆነ የinitramfs መንገድ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "የጠፋ የግራፊክስ አሽከርካሪ initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "የNVIDIA የማስጀመሪያ ዝርዝሮችን ማዛወር root ይጠይቃል"
@@ -5204,6 +6134,20 @@ msgstr "የማስጀመሪያ ዝርዝር ሠሪው ምንም ዝርዝር አ�
 msgid "The package database is unreadable"
 msgstr "የጥቅል መረጃ ማከማቻው ማንበብ አይቻልም"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "የግራፊክስ አሽከርካሪ መቀያየር የተጫነ x86_64 ስርዓት ይጠይቃል"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ሁሉንም የተገኙ NVIDIA ግራፊክስ ካርዶች አይደግፍም።"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER ለተገኙት NVIDIA ግራፊክስ ካርዶች ሁሉ አልተረጋገጠም።"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "የተመረጠው የግራፊክስ አሽከርካሪ ለጊዜው ከጥቅልል መጋዘን አይገኝም"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "የNVIDIA Standard የማስጀመሪያ ዝርዝር ማግኘት አልተቻለም"
 
@@ -5221,6 +6165,12 @@ msgstr "የማስነሻ ዝርዝሮችን ማንበብ አልተቻለም።"
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ከርነሉ ለዚህ GPU ነፃ ማውጣት አልዘገበም"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ክንዉድሉን ውድቅ አደረገው"
+
+msgid "{executable} timed out"
+msgstr "ለ{executable} ጊዜ አልቋል"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ለዚህ ተግባር ፍቃድ ደንብ አልተወሰነም"
@@ -5298,6 +6248,42 @@ msgstr "የስርዓት ኃይል አግዳሮቶችን መመርመር አል�
 
 msgid "A running application is blocking this power action"
 msgstr "አንድ እየሰራ ያለ መተግበሪያ ይህን የኃይል እርምጃ እያገደ ነው"
+
+msgid "The driver refused the power limit"
+msgstr "አሽከርካሪው የኃይል ገደቡን ውድቅ አደረገው"
+
+msgid "Could not read back the power limit"
+msgstr "የኃይል ገደቡን መልሶ ማንበብ አልተቻለም"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "ሃርድዌየር የተጠየቀውን የኃይል ገደብ አልጠበቀም"
+
+msgid "Power limits are busy"
+msgstr "የኃይል ገደቦች ቢዝ ናቸው"
+
+msgid "This power limit is no longer available"
+msgstr "ይህ የኃይል ገደብ ወደፊት አይገኝም"
+
+msgid "There is no original power limit to restore"
+msgstr "ለማስገኘት ምንም የመጀመሪያ የኃይል ገደብ የለም"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "የተጠየቀው የኃይል ገደብ ከሚስተካከለው ክልል ውጭ ነው"
+
+msgid "Could not save the original power limit"
+msgstr "የመጀመሪያውን የኃይል ገደብ መጠበቅ አልተቻለም"
+
+msgid "The power management tool failed"
+msgstr "የኃይል አስተዳደሪያው መሣሪያ ወድቋል"
+
+msgid "The power management tool timed out"
+msgstr "የኃይል አስተዳደሪያ መሣሪያ ጊዜ አልቋል"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "ሆ Ryzen SMU አሽከርካሪ አይገኝም"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} የተዘጋጀ ማተሚያ አይደለም"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "የCUPS የፈተና ገጽ በዚህ ምስል ውስጥ ጠፍቷል"
@@ -5417,6 +6403,12 @@ msgstr "የሲስተም የኃይል መገለጫን"
 msgid "Authorization is required to change the power profile"
 msgstr "የኃይል መገለጫውን ለመቀየር ፈቃድ ያስፈልጋል"
 
+msgid "Change device power limits"
+msgstr "የመሣሪያ የኃይል ገደቦችን ለውጥ"
+
+msgid "Authorization is required to change device power limits"
+msgstr "የመሣሪያ የኃይል ገደቦችን ለመቀየር ፍቃድ ያስፈልጋል"
+
 msgid "Configure physical power-button behavior"
 msgstr "የአካላዊ የኃይል ቁልፍ ባህሪን ያዋቅሩ"
 
@@ -5428,6 +6420,12 @@ msgstr "የአካባቢ የተጠቃሚ መለያዎችን አስተዳድር"
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr "የአካባቢ የተጠቃሚ መለያዎችን ለማስተዳደር የአስተዳዳሪ ፍቃድ ያስፈልጋል"
+
+msgid "Change the sign-in theme"
+msgstr "የመግቢያ ጭብጥ ቀይር"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "የመግቢያ ጭብጡን ለመቀየር የአስተዳዳሪ ፍቃድ ያስፈልጋል"
 
 msgid "Change the sign-in background"
 msgstr "የመግቢያ ዳራ ቀይር"
@@ -5472,6 +6470,9 @@ msgstr "ህትመትንና ስካኒን ማንቃት እና ፕሪንተሮች�
 msgid "Authentication is required to change printing settings"
 msgstr "የህትመት ቅንብሮችን ለመቀየር ማረጋገጫ ያስፈልጋል"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "ለNVIDIA GPU የግራፊክስ አሽከርካሪ ይምረጡ"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "የግራፊክስ ድራይቨርን ለመቀየር ማረጋገጫ ያስፈልጋል"
 
@@ -5487,633 +6488,6 @@ msgstr "Bluetooth ያብሩ ወይም ያጥፉ"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth ኃይልን ለመቀየር ፈቃድ ያስፈልጋል"
 
-msgid "On-screen display"
-msgstr "በስክሪን ላይ ያለ ትርዕት"
-
-msgid "Built-in display"
-msgstr "የተካተተ ስክሪን"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "መሣሪያ ጨምር ጥንድ ፍለግ አገናኝ መሣሪያዎች የጆሮ ማዳመጫዎች ሬዲዮ ድምጽ ማጥፋት anc"
-
-msgid "Driver for the next boot"
-msgstr "ለቀጣይ ማስጀመሪያ አሽከርካሪ"
-
-msgid "Apply driver selection"
-msgstr "የአሽከርካሪ ምርጫ ተግብር"
-
-msgid "{driver} is in use."
-msgstr "{driver} በመጠቀም ላይ ነው።"
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "የተገኙት NVIDIA ካርዶች ምንም የግራፊክስ አሽከርካሪ የታሰሩባቸው የሉም።"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA ሁሉንም የተገኙ NVIDIA ግራፊክስ ካርዶች አይደግፍም።"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER ለተገኙት NVIDIA ግራፊክስ ካርዶች ሁሉ አልተረጋገጠም።"
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER ለጊዜው ከጥቅልል መጋዘን አይገኝም።"
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER ሙከራ ላይ ያለ ነው። መደበኛው ከርነል በላቸ ምርጫዎች ይገኛል።"
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER ስሪት {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "ቅርስ NVIDIA ግራፊክስ"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "ለNVIDIA GPU የግራፊክስ አሽከርካሪ ይምረጡ"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "የተመረጠው የግራፊክስ አሽከርካሪ ለጊዜው ከጥቅልል መጋዘን አይገኝም"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "የግራፊክስ አሽከርካሪ መቀያየር የተጫነ x86_64 ስርዓት ይጠይቃል"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ሁሉንም የተገኙ NVIDIA ግራፊክስ ካርዶች አይደግፍም።"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ለተገኙት NVIDIA ግራፊክስ ካርዶች ሁሉ አልተረጋገጠም።"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "የግራፊክስ አሽከርካሪ ማስጀመሪያ ከርነል ስሪት ማንበብ አልተቻለም"
-
-msgid "Missing graphics driver initramfs"
-msgstr "የጠፋ የግራፊክስ አሽከርካሪ initramfs"
-
-msgid "Mouse"
-msgstr "አይጥ"
-
-msgid "Touchpad"
-msgstr "ቻች ፓድ"
-
-msgid "Trackpoint"
-msgstr "ትራክፖይንት"
-
-msgid "Trackball"
-msgstr "ትራክቦል"
-
-msgid "Graphics Tablet"
-msgstr "የግራፊክስ ሰሌዳ"
-
-msgid "No pointing devices connected"
-msgstr "ምንም የመጠቆሚያ መሣሪያዎች አልተገናኙም"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "አካባቢያዊ የመጠቆሚያ መሣሪያዎች በዚህ ክፍለ ጊዜ ውስጥ አይገኙም"
-
-msgid "Pointer"
-msgstr "ማመልከቻ"
-
-msgid "Device default"
-msgstr "የመሣሪያ ነባሪ"
-
-msgid "Acceleration profile"
-msgstr "የፍጥነት ማሻሻያ መገለጫ"
-
-msgid "Pointer speed"
-msgstr "የማመልከቻ ፍጥነት"
-
-msgid "Scrolling"
-msgstr "መሸብለል"
-
-msgid "Scroll speed"
-msgstr "የመሸብለል ፍጥነት"
-
-msgid "Natural scrolling"
-msgstr "ተፈጥሯዊ መሸብለል"
-
-msgid "Buttons and tapping"
-msgstr "ቁልፎች እና መታ"
-
-msgid "Left-handed buttons"
-msgstr "የግራ እጅ ቁልፎች"
-
-msgid "Middle-click emulation"
-msgstr "የመሃል ቁልፍ ማስመሰያ"
-
-msgid "Tap to click"
-msgstr "መታ በቀለም"
-
-msgid "Disable while typing"
-msgstr "እየጻፉ ሲሆን አንቀስ"
-
-msgid "This setting is unavailable for this device type"
-msgstr "ይህ ቅንብር ለዚህ የመሣሪያ ዓይነት አይገኝም"
-
-msgid "Pointer speed is out of range"
-msgstr "የማመልከቻ ፍጥነት ከክልል ውጭ ነው"
-
-msgid "Scroll speed is out of range"
-msgstr "የመሸብለል ፍጥነት ከክልል ውጭ ነው"
-
-msgid "Pointing Devices"
-msgstr "የመጠቆሚያ መሣሪያዎች"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "አይጥ ቻች ፓድ ትራክፖይንት ትራክቦል ግራፊክስ ሰሌዳ መስመር ፍጥነት ማሻሻያ ጠፍጣፋ ተስማሚ ማመልከቻ ፍጥነት ተፈጥሯዊ መሸብለል"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU ጥቅልል {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} የኃይል ገደብ"
-
-msgid "Restore default"
-msgstr "ነባሪ ዳግም አስገኝ"
-
-msgid "Restore original"
-msgstr "ምንጭ ዳግም አስገኝ"
-
-msgid "Could not read device power limits"
-msgstr "የመሣሪያ ኃይል ገደቦችን ማንበብ አልተቻለም"
-
-msgid "Power limits"
-msgstr "የኃይል ገደቦች"
-
-msgid "Checking device power limits…"
-msgstr "የመሣሪያ ኃይል ገደቦችን ይመረምራል…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "በዚ ስርዓት ላይ ሊስተካከሉ የሚችሉ የኃይል ገደቦች አልተገኙም።"
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "ፊርማወር ወይ የኃይል ሁነታ ለውጥ እነዚህን ገደቦች ሊያስጀምሩ ይችላሉ።"
-
-msgid "Power limit"
-msgstr "የኃይል ገደብ"
-
-msgid "Power limit device"
-msgstr "የኃይል ገደብ መሣሪያ"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp የኃይል ገደብ ዋት ዋቶች cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "ልክ ያልሆነ የኃይል ገደብ ሁኔታ"
-
-msgid "The driver refused the power limit"
-msgstr "አሽከርካሪው የኃይል ገደቡን ውድቅ አደረገው"
-
-msgid "Could not read back the power limit"
-msgstr "የኃይል ገደቡን መልሶ ማንበብ አልተቻለም"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "ሃርድዌየር የተጠየቀውን የኃይል ገደብ አልጠበቀም"
-
-msgid "Power limits are busy"
-msgstr "የኃይል ገደቦች ቢዝ ናቸው"
-
-msgid "This power limit is no longer available"
-msgstr "ይህ የኃይል ገደብ ወደፊት አይገኝም"
-
-msgid "There is no original power limit to restore"
-msgstr "ለማስገኘት ምንም የመጀመሪያ የኃይል ገደብ የለም"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "የተጠየቀው የኃይል ገደብ ከሚስተካከለው ክልል ውጭ ነው"
-
-msgid "Could not save the original power limit"
-msgstr "የመጀመሪያውን የኃይል ገደብ መጠበቅ አልተቻለም"
-
-msgid "The power management tool failed"
-msgstr "የኃይል አስተዳደሪያው መሣሪያ ወድቋል"
-
-msgid "The power management tool timed out"
-msgstr "የኃይል አስተዳደሪያ መሣሪያ ጊዜ አልቋል"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "ሆ Ryzen SMU አሽከርካሪ አይገኝም"
-
-msgid "Change device power limits"
-msgstr "የመሣሪያ የኃይል ገደቦችን ለውጥ"
-
-msgid "Authorization is required to change device power limits"
-msgstr "የመሣሪያ የኃይል ገደቦችን ለመቀየር ፍቃድ ያስፈልጋል"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "ይህ አይጥ ለየብቻ ስለማይታወቅ የነባሪ ቅንብሮችን ይጋራል።"
-
-msgid "The selected mouse is no longer available"
-msgstr "የተመረጠው አይጥ ወደፊት አይገኝም"
-
-msgid "Invalid mouse profile identifier"
-msgstr "ልክ ያልሆነ የአይጥ መገለጫ መታወቂያ"
-
-msgid "Buttons"
-msgstr "ቁልፎች"
-
-msgid "Use shared setting"
-msgstr "የተጋራ ቅንብር ተጠቀም"
-
-msgid "Connected mice"
-msgstr "የተገናኙ አይጦች"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Super+Ctrl+Shift+Left ወይም Right በመጠቀም መስኮቶችን በዴስክቶፖች መካከል ያዛውሩ።"
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "በከባድ ስራ ሰዓት ንቁውን መተግበሪያ ተጨማሪ የ-CPU ጊዜ ይስጡት፣ እና በሚደገፉ GPUs ላይ ለሙሉ ማያ መተግበሪያዎች የቪዲዮ ማህደረ ቦታን ይጠብቁ።"
-
-msgid "Slow"
-msgstr "ቀስ ያለ"
-
-msgid "Fast"
-msgstr "ፈጣን"
-
-msgid "Show desktop"
-msgstr "ዴስክቶፕን አሳይ"
-
-msgid "Minimize window"
-msgstr "መስኮት አሳውቅ"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Super፣ Ctrl ወይም Alt የያዘ አዲስ አቋራጭ ይጫኑ። ለመሰረዝ Esc ይጫኑ።"
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "ያ አቋራጭ ቀድሞውኑ በመጠቀም ላይ ነው። ሌላ ውህድ ይሞክሩ።"
-
-msgid "Window rules"
-msgstr "የመስኮት ደንቦች"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "መተግበሪያዎች የት እንደሚከፈቱ ይምረጡ። የመጀመሪያው ተዛማጅ ደንብ በእያንዳንዱ አዲስ መስኮት ላይ ይተገበራል።"
-
-msgid "New Rule"
-msgstr "አዲስ ደንብ"
-
-msgid "Remove rule"
-msgstr "ደንብ አስወግድ"
-
-msgid "Default position"
-msgstr "የነባሪ ቦታ"
-
-msgid "Centered"
-msgstr "በመሃል"
-
-msgid "Maximized"
-msgstr "የተጋነነ"
-
-msgid "Full screen"
-msgstr "ሙሉ ማያ"
-
-msgid "Always on top"
-msgstr "ሁልጊዜ በላይ"
-
-msgid "New Window Rule"
-msgstr "አዲስ የመስኮት ደንብ"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "የመተግበሪያ መታወቂያ ወይም የX11 መስኮት ክፍል ያስገቡ። አማራጭ መስኮችን ባዶ ይተዋቸው፤ ማንኛውም አርዕስ ወይም ማሳያ ይዛመዳል።"
-
-msgid "Application ID"
-msgstr "የመተግበሪያ መታወቂያ"
-
-msgid "Title contains"
-msgstr "አርዕሱ ይዟል"
-
-msgid "Display connector"
-msgstr "የማሳያ መገናኛ"
-
-msgid "Open as"
-msgstr "የመክፈቻ ዘይቤ"
-
-msgid "0 uses the current desktop"
-msgstr "0 የአሁኑን ዴስክቶፕ ይጠቀማል"
-
-msgid "Add Rule"
-msgstr "ደንብ ጨምር"
-
-msgid "Power saving"
-msgstr "የኃይል ቆጣቢ"
-
-msgid "High performance"
-msgstr "ከፍተኛ አፈጻጸም"
-
-msgid "Graphics cards"
-msgstr "የግራፊክስ ካርዶች"
-
-msgid "Integrated graphics"
-msgstr "የተቀናጀ ግራፊክስ"
-
-msgid "Discrete graphics"
-msgstr "የተለየ ግራፊክስ"
-
-msgid "Graphics processor"
-msgstr "የግራፊክስ ማቀነባበሪያ"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "የGPU ምርጫ ሁለት ወይም ከዚያ በላይ ተኳኋኝ የግራፊክስ ካርዶችን ይጠይቃል። መተግበሪያዎች በአሁኑ ሰዓት የሲስተሙን ነባሪ ይጠቀማሉ።"
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "አንዳንድ የግራፊክስ ድራይቨሮች ለየብቻ ካርድ መምረጥን አይደግፉም።"
-
-msgid "Application preferences"
-msgstr "የመተግበሪያ ቅድመ-ምርጫዎች"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "የሚመርጠውን GPU ለመጠቀም መተግበሪያውን ሙሉ በሙሉ ዘግተው እንደገና ይክፈቱት። አንዳንድ መተግበሪያዎች የራሳቸውን የግራፊክስ ካርድ ይመርጣሉ።"
-
-msgid "Customized"
-msgstr "በእጅ የተመረጠ"
-
-msgid "Search applications"
-msgstr "መተግበሪያዎችን ፈልግ"
-
-msgid "No matching applications"
-msgstr "ምንም ተዛማጅ መተግበሪያ የለም"
-
-msgid "Reset to Automatic"
-msgstr "ወደ አውቶማቲክ ዳግም አስጀምር"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (ተጠቃሚ)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (ሲስተም)"
-
-msgid "Native"
-msgstr "ተፈጥሯዊ"
-
-msgid "System default"
-msgstr "የሲስተም ነባሪ"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU አይገኝም · አውቶማቲክ ጥቅም ላይ ውሏል"
-
-msgid "Specific GPU"
-msgstr "የተወሰነ GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "የስታይለስ ግብዓት በኮምፖዚተሩ ይቆጣጠራል።"
-
-msgid "UFLinux test page"
-msgstr "የUFLinux የሙከራ ገጽ"
-
-msgid "Teal"
-msgstr "ሰማያዊ-አረንጓዴ"
-
-msgid "Green"
-msgstr "አረንጓዴ"
-
-msgid "Yellow"
-msgstr "ቢጫ"
-
-msgid "Orange"
-msgstr "ብርቱካናዊ"
-
-msgid "Pink"
-msgstr "ሮዝ"
-
-msgid "Slate"
-msgstr "የግርዶሻ ጥላ"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "ጭብጡ ተተገብሯል። ቀለሞችን ለማደስ መተግበሪያዎችንና ድረ-ገጽ ተመራሹን እንደገና ይክፈቱ።"
-
-msgid "Accent color"
-msgstr "የአክሰንት ቀለም"
-
-msgid "Themes"
-msgstr "ጭብጦች"
-
-msgid "Custom themes"
-msgstr "የራስዎ ጭብጦች"
-
-msgid "Duplicate"
-msgstr "ባቢ ፍጠር"
-
-msgid "Edit"
-msgstr "አርትዕ"
-
-msgid "Import…"
-msgstr "አስገባ…"
-
-msgid "Export…"
-msgstr "ላክ…"
-
-msgid "Delete"
-msgstr "አጥፋ"
-
-msgid "Create theme"
-msgstr "ጭብጥ ፍጠር"
-
-msgid "Copy"
-msgstr "ቅዳ"
-
-msgid "Blur and transparency"
-msgstr "ማተር እና ግልጽነት"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "ከፍተኛ ንጽጽር የራስዎን ቀለሞችና ማተር ለጊዜው ያግዳል።"
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "በፓነሎችና በሚደገፉ መቆጣጠሪያዎች ኋላ ያለውን ዳራ አስተርፍ።"
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "የሃርድዌር ማተር እስኪገኝ ድረስ ጠጣር ዳራዎች ጥቅም ላይ ይውላሉ።"
-
-msgid "Flatpak themes"
-msgstr "የFlatpak ጭብጦች"
-
-msgid "Restore default theme"
-msgstr "የነባሪ ጭብጥን መልስ"
-
-msgid "Delete this theme?"
-msgstr "ይህን ጭብጥ አጥፋ?"
-
-msgid "The desktop will return to the default palette."
-msgstr "ዴስክቶፑ ወደ ነባሪው የቀለም ስብስብ ይመለሳል።"
-
-msgid "UFlinux themes"
-msgstr "የUFlinux ጭብጦች"
-
-msgid "Choose a local file."
-msgstr "የአካባቢ ፋይል ይምረጡ።"
-
-msgid "Invalid theme file"
-msgstr "ልክ ያልሆነ የጭብጥ ፋይል"
-
-msgid "Custom theme"
-msgstr "የራስዎ ጭብጥ"
-
-msgid "Dark"
-msgstr "ጨለማ"
-
-msgid "View"
-msgstr "እይታ"
-
-msgid "Sidebar"
-msgstr "የጎን ባሮ"
-
-msgid "Header bar"
-msgstr "የራስጌ ባሮ"
-
-msgid "Card"
-msgstr "ካርድ"
-
-msgid "Save and apply"
-msgstr "አስቀምጥና ተግብር"
-
-msgid "That theme name is already in use."
-msgstr "ይህ የጭብጥ ስም ቀድሞውኑ በመጠቀም ላይ ነው።"
-
-msgid "The theme library is full."
-msgstr "የጭብጥ ቤተ-መጻሕፍቱ ሞልቷል።"
-
-msgid "Apply themes to Flatpak apps"
-msgstr "ጭብጦችን በFlatpak መተግበሪያዎች ላይ ተግብር"
-
-msgid "No Flatpak apps installed."
-msgstr "ምንም Flatpak መተግበሪያ አልተጫነም።"
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "ሙሉ የGTK 3 ዘይቤ ለማግኘት ሁለቱንም adw-gtk3 የFlatpak ጭብጦች ይጫኑ።"
-
-msgid "Could not list Flatpak apps."
-msgstr "Flatpak መተግበሪያዎችን ማውጣት አልተሳካም።"
-
-msgid "Sign-in theme"
-msgstr "የመግቢያ ጭብጥ"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "ለሁሉም ሰው በአካባቢም ሆነ በMoonlight በመግቢያ ላይ ተግባራዊ ነው። የራስዎ ቀለሞች ወደዚህ መሣሪያ ይባበራሉ።"
-
-msgid "Theme"
-msgstr "ጭብጥ"
-
-msgid "Sign-in theme saved"
-msgstr "የመግቢያ ጭብጥ ተቀምጧል"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "መስኮትን ወደ ላይኛው መሃል ጎትተው በአንድ ጣይል ላይ ይለቁት። ለማጋነን ወደ ላይኛው ዳር ሌላ ክፍል ይጎትቱት።"
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "ለተስተካከሉ መስኮቶች ዙሪያ ያለ ክፍተት፣ በሎጂካል ፒክሰል"
-
-msgid "Resume recording"
-msgstr "ቀረጻውን ቀጥል"
-
-msgid "Software encoding"
-msgstr "የሶፍትዌር ኮዲንግ"
-
-msgid "High dynamic range (HDR)"
-msgstr "ከፍተኛ ዳይናሚክ ክልል (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6-ቢት ቀለም (SDR ብቻ)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "በአንዳንድ ማሳያዎች ላይ ከፍተኛ ጥራት ወይም የማደሻ ፍጥነት ለማስቻል የቀለም ትክክልነትን ቀንስ።"
-
-msgid "Plugged in"
-msgstr "ሲገናኝ"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu መተግበሪያ ግራፊክስ ካርድ ኃይል ቆጣቢ ከፍተኛ አፈጻጸም የተቀናጀ የተለየ ግራፊክስ prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "ሃፕቲክስ ንዝረት አዳማሾች ጌምፓድ አገልግሎት Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "ቀለሞች ቅድመ-ቅንብሮች ራስ ቀለም-ስብስብ ማስገባት ማስወጣት"
-
-msgid "highlight swatches"
-msgstr "አክሰንት ናሙናዎች"
-
-msgid "effects translucent glass"
-msgstr "ኤፌክቶች ግልጽ ብርጭቆ"
-
-msgid "application colors"
-msgstr "መተግበሪያ ቀለሞች"
-
-msgid "login greeter colors"
-msgstr "መግቢያ ተቀባይ ቀለሞች"
-
-msgid "This display supports SDR output only"
-msgstr "ይህ ማሳያ የSDR ውጤት ብቻ ይደግፋል"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "ይህ አቋራጭ ቀድሞውኑ በመጠቀም ላይ ነው ወይም አይገኝም።"
-
-msgid "Could not start the haptics service"
-msgstr "የሃፕቲክስ አገልግሎቱን ማስጀመር አልተሳካም"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "ቅንብሮችን በክፍት የአካባቢ ክፍለ ጊዜ ውስጥ ይክፈቱ"
-
-msgid "No haptic device connected"
-msgstr "ምንም ሃፕቲክ መሣሪያ አልተገናኘም"
-
-msgid "Haptics service busy"
-msgstr "የሃፕቲክስ አገልግሎቱ ስሙር ነው"
-
-msgid "Invalid window rule"
-msgstr "ልክ ያልሆነ የመስኮት ደንብ"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "ልክ ያልሆነ ወይም ድጋሚ የቁልፍ ሰሌዳ አቋራጭ"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "ቀለምን በ#RRGGBB ቅርጸት ይጠቀሙ።"
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "ጽሑፍ በእያንዳንዱ ገጽታ ቢያንስ 4.5:1 ንጽጽር ይጠይቃል።"
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "የለሽ የጭብጥ ስምና የእትት 1 የቀለም ስብስብ ይምረጡ።"
-
-msgid "Unknown theme or accent"
-msgstr "ያልታወቀ ጭብጥ ወይም አክሰንት"
-
-msgid "Invalid application selection"
-msgstr "ልክ ያልሆነ የመተግበሪያ ምርጫ"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR ከማንቃት በፊት 6-ቢት ቀለምን አጥፋ"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "የተጠየቀው የቀለም ሁነታ በዚህ ማሳያ ላይ አይገኝም"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "የጠሪው የሆነ የተገናኘ የሃፕቲክስ ሶኬት ተጠብቷል"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "የሚሰራው ከርነል የUFlinux ሃፕቲክስ አያቀርብም"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "ተኳኋኝ ያልሆነ የUFlinux ሃፕቲክስ የከርነል በይነገጽ"
-
-msgid "Invalid controller connection"
-msgstr "ልክ ያልሆነ የመቆጣጠሪያ ግንኙነት"
-
-msgid "Too many active haptics endpoints"
-msgstr "ከመጠን በላይ ንቁ የሃፕቲክስ መዳረሻዎች"
-
-msgid "Cannot start the haptics worker"
-msgstr "የሃፕቲክስ ሠራተኛውን ማስጀመር አልተሳካም"
-
-msgid "Change the sign-in theme"
-msgstr "የመግቢያ ጭብጥ ቀይር"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "የመግቢያ ጭብጡን ለመቀየር የአስተዳዳሪ ፍቃድ ያስፈልጋል"
-
 msgid "Use a virtual haptic controller"
 msgstr "ምናባዊ የሃፕቲክስ መቆጣጠሪያ ይጠቀሙ"
 
@@ -6123,14 +6497,44 @@ msgstr "ምናባዊ የሃፕቲክስ መቆጣጠሪያ ለመፍጠር ፍ�
 msgid "UFlinux Settings"
 msgstr "የUFlinux ቅንብሮች"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "ለማሽኑ አንድ መስኮት፦ ኔትወርኮችና VPNዎች፣ ማሳያዎችና የማደሻ ፍጥነታቸው፣ የድምጽ መሣሪያዎችና የBluetooth ሃርድዌር፣ የኃይል መገለጫዎችና የስርዓተ ግስጋሴ መግቢያዎች፣ ህትመት፣ ሩቅ ዴስክቶፕ እና ዴስክቶፑ ራሱ።"
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"ለማሽኑ አንድ መስኮት፦ ኔትወርኮችና VPNዎች፣ ማሳያዎችና የማደሻ ፍጥነታቸው፣ የድምጽ መሣሪያዎችና የBluetooth "
+"ሃርድዌር፣ የኃይል መገለጫዎችና የስርዓተ ግስጋሴ መግቢያዎች፣ ህትመት፣ ሩቅ ዴስክቶፕ እና ዴስክቶፑ ራሱ።"
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "እያንዳንዱ ለውጥ በሚደረግበት ወቅት በUFlinux የቅንብር አገልግሎት ይተገበራል፤ ስለዚህ ማሳያው ከእንደገና ግስጋሴ በኋላ የሚሆነውን ሳይሆን ማሽኑ አሁን የሚያደርገውን ያሳያል። ተመሳሳዩ መስኮት በመጫን ጊዜም ይሰራል፤ በዚያን ጊዜ የተጫነ ማሽን ለመጠየቅ የማያስፈልጉትን ጥያቄዎች ብቻ ይጠይቃል።"
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"እያንዳንዱ ለውጥ በሚደረግበት ወቅት በUFlinux የቅንብር አገልግሎት ይተገበራል፤ ስለዚህ ማሳያው ከእንደገና ግስጋሴ "
+"በኋላ የሚሆነውን ሳይሆን ማሽኑ አሁን የሚያደርገውን ያሳያል። ተመሳሳዩ መስኮት በመጫን ጊዜም ይሰራል፤ በዚያን ጊዜ "
+"የተጫነ ማሽን ለመጠየቅ የማያስፈልጉትን ጥያቄዎች ብቻ ይጠይቃል።"
 
 msgid "Audio"
 msgstr "ድምፅ"
 
 msgid "First release shipped with UFlinux."
 msgstr "UFlinux ሲወጣ የተካተተ የመጀመሪያው እትም."
+
+msgid "Screen not locked"
+msgstr "ስክሪኑ አልተቆለለም"
+
+msgid "Log out to end this remote session."
+msgstr "ይህን የርቀት ክፍለ ጊዜ ለማብቃት ከሲስተም ውጪ ይወጡ"
+
+msgid "The lock could not be acquired."
+msgstr "ቁልፉን መያዝ አልተቻለም።"
+
+#~ msgid "New Window"
+#~ msgstr "አዲስ መስኮት"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "የVRR መቆጣጠሪያ በዚህ ኮምፖዚተር ላይ አይገኝም"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "ይህ ማሳያ የSDR ውጤት ብቻ ይደግፋል"

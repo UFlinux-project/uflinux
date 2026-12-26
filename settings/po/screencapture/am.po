@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "የመስኮት ክፍተቶች በ0 እና በ128 ፒክሰል መካከል መሆን አለባቸው"
 
+msgid "Incoming"
+msgstr "ገቢ"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "የብሉቱዝ አገልግሎት ፍለጋ sdptool ይፈልጋል"
 
@@ -70,6 +73,18 @@ msgstr "ወርክሾፕ"
 msgid "Area"
 msgstr "አካባቢ"
 
+msgid "No audio"
+msgstr "የድምጽ አልባ"
+
+msgid "System output"
+msgstr "የሲስተም ውጤት"
+
+msgid "Microphone"
+msgstr "ማይክሮፎን"
+
+msgid "System output and microphone"
+msgstr "የሲስተም ውጤት እና ማይክሮፎን"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver፣ balanced ወይም performance ይምረጡ"
 
@@ -91,8 +106,32 @@ msgstr "boot_menu menu ወይም hidden ይምረጡ"
 msgid "Boot configuration has not been read yet"
 msgstr "የማስጀመሪያ ቅንብር ስራ ላይ ነው"
 
+msgid "Missing video bus"
+msgstr "ቪዲዮ አውቶብስ ጠፍቷል"
+
+msgid "Video pipeline timed out"
+msgstr "ቪዲዮ ቧንቧ ጊዜ አልፏል"
+
+msgid "No video received"
+msgstr "ቪዲዮ አልተቀበለም"
+
+msgid "{program} is not installed"
+msgstr "{program} አልተጫነም"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "ቪዲዮ አውቶብስ ጠፍቷል"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire ማገናኘት አልተቻለም፦ {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "መቅሱጫ መጀመር አልተቻለም፦ {error}"
+
 msgid "Recorder did not write any video"
 msgstr "መቅረጃው ምንም ቪዲዮ አልጻፈም"
+
+msgid "Recorder failed (exit {code})"
+msgstr "መቅሱጫው አልተሳካም (መውጫ {code})"
 
 msgid "Recording was interrupted"
 msgstr "ቀረጻው ተቋረጠ"
@@ -100,86 +139,8 @@ msgstr "ቀረጻው ተቋረጠ"
 msgid "Recorder exited before the request finished"
 msgstr "መቅረጫው ጥያቄው ከመጠ"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "የስክሪን መያዝ ሌየር ሼል ያለውን የWayland ክፍለ ጊዜ ይፈልጋል"
-
-msgid "No screen available"
-msgstr "የሚገኝ ስክሪን የለም"
-
-msgid "Capture failed"
-msgstr "መያዝ አልተሳካም"
-
-msgid "Capture was interrupted"
-msgstr "መያዙ ተቋረጠ"
-
-msgid "Screen recording"
-msgstr "የስክሪን ቀረጻ"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "ምንም የWebM ሃርድዌር ኢንኮደር ስለሌለ እንደ MP4 እያስቀመጥኩ።"
-
-msgid "--delay needs a value"
-msgstr "--delay እሴት ይፈልጋል"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "ልክ ያልሆነ ማዘጋየት፦ {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "ማዘጋየቱ ከ{max} ሰከንድ መብለጥ የለበትም"
-
-msgid "--target needs a value"
-msgstr "--target እሴት ይፈልጋል"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target --screenshot ወይም --record ይፈልጋል"
-
-msgid "Start Recording"
-msgstr "መቅረጽ ጀምር"
-
-msgid "Capture"
-msgstr "ይዕስል"
-
-msgid "Screenshot"
-msgstr "የስክሪን ምስል"
-
-msgid "Record"
-msgstr "ቀረጽ"
-
-msgid "Drag to select an area"
-msgstr "አካባቢ ለመምረጥ ጎትተህ ይጎትታል"
-
-msgid "Finding windows…"
-msgstr "መስኮቶችን እየፈለግ…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ተወው"
-
-msgid "No windows available"
-msgstr "የሚገኙ መስኮቶች የሉም"
-
-msgid "Bad GetState reply"
-msgstr "መጥፎ የGetState መልስ"
-
-msgid "Screen Capture"
-msgstr "የስክሪን ይዕ"
-
-msgid "Take a screenshot or record the screen"
-msgstr "ስክሪን ምስል ይውሰዱ ወይም ስክሪኑን ይቀርጹ"
-
-msgid "No audio"
-msgstr "የድምጽ አልባ"
-
-msgid "System output"
-msgstr "የሲስተም ውጤት"
-
-msgid "Microphone"
-msgstr "ማይክሮፎን"
-
-msgid "System output and microphone"
-msgstr "የሲስተም ውጤት እና ማይክሮፎን"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ያልተጠበቀ የመቅጃው ምላሽ፦ {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -190,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -216,8 +178,62 @@ msgstr ""
 "የስክሪን ምስሎችና ቀረጻዎች በቅንብሮች ውስጥ የተዋቀረውን አቃፊ ይጠቀማሉ።\n"
 "ቀረጻውን ከስራ ባሮ ይቆጣጠሩ።"
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "የስክሪን መያዝ ሌየር ሼል ያለውን የWayland ክፍለ ጊዜ ይፈልጋል"
+
+msgid "No screen available"
+msgstr "የሚገኝ ስክሪን የለም"
+
+msgid "Capture failed"
+msgstr "መያዝ አልተሳካም"
+
+msgid "Capture was interrupted"
+msgstr "መያዙ ተቋረጠ"
+
+msgid "Screen recording"
+msgstr "የስክሪን ቀረጻ"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "ምንም የWebM ሃርድዌር ኢንኮደር ስለሌለ እንደ MP4 እያስቀመጥኩ።"
+
+msgid "--delay needs a value"
+msgstr "--delay እሴት ይፈልጋል"
+
+msgid "invalid delay: {value}"
+msgstr "ልክ ያልሆነ ማዘጋየት፦ {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "ማዘጋየቱ ከ{max} ሰከንድ መብለጥ የለበትም"
+
+msgid "--target needs a value"
+msgstr "--target እሴት ይፈልጋል"
+
+msgid "unknown option: {option}"
+msgstr "ያልታወቀ ምርጫ፦ {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target --screenshot ወይም --record ይፈልጋል"
+
+msgid "unknown target: {target}"
+msgstr "ያልታወቀ ግብ፦ {target}"
+
+msgid "Drag to select an area"
+msgstr "አካባቢ ለመምረጥ ጎትተህ ይጎትታል"
+
+msgid "Start Recording"
+msgstr "መቅረጽ ጀምር"
+
+msgid "Capture"
+msgstr "ይዕስል"
+
 msgid "Display"
 msgstr "ማሳያ"
+
+msgid "Screenshot"
+msgstr "የስክሪን ምስል"
+
+msgid "Record"
+msgstr "ቀረጽ"
 
 msgid "Capture options"
 msgstr "የመያዣ አማራጮች"
@@ -230,3 +246,151 @@ msgstr "መዘግየት (ሰከንዶች)"
 
 msgid "Audio"
 msgstr "ድምፅ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ተወው"
+
+msgid "Finding windows…"
+msgstr "መስኮቶችን እየፈለግ…"
+
+msgid "Window discovery was interrupted"
+msgstr "የመስኮቶች ፍለጋ ቋሟል"
+
+msgid "No windows available"
+msgstr "የሚገኙ መስኮቶች የሉም"
+
+msgid "Bad GetState reply"
+msgstr "መጥፎ የGetState መልስ"
+
+msgid "A screen recording is already running"
+msgstr "የስክሪን ቀረጻ አስቀድሞ እየሰራ ነው"
+
+msgid "Missing session object"
+msgstr "የክፍል ነገር ጠፍቷል"
+
+msgid "Missing display connector"
+msgstr "የማሳያ መገናኛ ጠፍቷል"
+
+msgid "Missing stream object"
+msgstr "የፍሰት ነገር ጠፍቷል"
+
+msgid "Capture source disappeared"
+msgstr "የመያዣ ምንጭ ጠፍቷል"
+
+msgid "PipeWire stream unavailable"
+msgstr "የPipeWire ፍሰት አይገኝም"
+
+msgid "Missing video pipeline"
+msgstr "የቪዲዮ አውቶብስ ጠፍቷል"
+
+msgid "Missing video output"
+msgstr "የቪዲዮ ውጤት ጠፍቷል"
+
+msgid "Missing crop filter"
+msgstr "የቁረጥ ማጣሪያ ጠፍቷል"
+
+msgid "Missing video canvas"
+msgstr "የቪዲዮ ገጽታ ጠፍቷል"
+
+msgid "Missing crop input"
+msgstr "የቁረጥ ግብዓት ጠፍቷል"
+
+msgid "Untitled window"
+msgstr "ርዕስ የሌለው መስኮት"
+
+msgid "The selected window was closed"
+msgstr "የተመረጠው መስኮት ተዘግቷል"
+
+msgid "Could not encode WebP screenshot"
+msgstr "የWebP የስክሪን ምስልን ማኮድ አልተቻለም"
+
+msgid "Invalid window list"
+msgstr "ውልጽ ያልሆነ የመስኮት ዝርዝር"
+
+msgid "Capture cancelled"
+msgstr "ቅኝት ተሰርዟል"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire ፍሬም ሊገኝ አልተቻለም"
+
+msgid "Invalid window crop"
+msgstr "ውልጽ ያልሆነ የመስኮት መቁረጫ"
+
+msgid "Frame exceeds capture limit"
+msgstr "ፍሬም የቅኝት ገደብን አልፏል"
+
+msgid "Invalid window stride"
+msgstr "የዳሪክ ስህተት እርግዝና"
+
+msgid "Missing capture pipeline"
+msgstr "ቪዲዮ አውቶብስ ጠፍቷል"
+
+msgid "Missing frame sink"
+msgstr "ቪዲዮ አውቶብስ ጠፍቷል"
+
+msgid "No frame format"
+msgstr "የፍሬም ቅርጸት የለም"
+
+msgid "No frame"
+msgstr "ፍሬም የለም"
+
+msgid "Invalid capture region"
+msgstr "የመያዝ ክልል ስህተት"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire ፍሬም ተቆርጧል"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "የመስኮት መያዣ በዚህ ኮምፖዚተር ላይ አይገኝም"
+
+msgid "Window capture unavailable"
+msgstr "የመስኮት መያዣ አይገኝም"
+
+msgid "Screen capture unavailable"
+msgstr "የስክሪን መያዣ አይገኝም"
+
+msgid "The selected screen is unavailable"
+msgstr "የተመረጠው ስክሪን አይገኝም"
+
+msgid "Image capture unavailable"
+msgstr "የምስል መያዣ አይገኝም"
+
+msgid "Shared memory unavailable"
+msgstr "የተጋራ ማህደረ ትውስታ አይገኝም"
+
+msgid "Source exceeds capture size limit"
+msgstr "ምንጩ የመያዝ መጠን ገደብ አልፏል"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "ምንጩ የዝቅተኛ ማህደረ ትውስታ ቅድመ እይታ ገደብ አልፏል"
+
+msgid "Unsupported capture format"
+msgstr "ያልተደገፈ የመያዣ ቅርጸት"
+
+msgid "Capture stopped"
+msgstr "መያዙ ቆሟል"
+
+msgid "Cannot allocate capture buffer"
+msgstr "የመያዣ ባፈር መመደብ አልተቻለም"
+
+msgid "Cannot map capture buffer"
+msgstr "የመያዣ ባፈርን ካርታ ማድረግ አልተቻለም"
+
+msgid "Unsupported capture transform"
+msgstr "ያልተደገፈ የመያዣ ልወጣ"
+
+msgid "Cancelled"
+msgstr "ተሰርዟል"
+
+msgid "Capture timed out"
+msgstr "የመያዣው ጊዜ አልፏል"
+
+msgid "Wayland disconnected"
+msgstr "Wayland ተቋረጠ"
+
+msgid "Screen Capture"
+msgstr "የስክሪን ይዕ"
+
+msgid "Take a screenshot or record the screen"
+msgstr "ስክሪን ምስል ይውሰዱ ወይም ስክሪኑን ይቀርጹ"

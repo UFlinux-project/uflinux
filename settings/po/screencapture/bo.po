@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "སྒྲོམ་གྱི་ཐག་རིང་ཚད་ 0 ནས་ 128 པིཀ་སེལ་བར་ཡིན་དགོས"
 
+msgid "Incoming"
+msgstr "འབྲོར་བ།"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth ཞབས་ཞུ་འཚོལ་བར་ sdptool དགོ"
 
@@ -69,6 +72,18 @@ msgstr "ོཏ"
 msgid "Area"
 msgstr "ལས་ཁུལ"
 
+msgid "No audio"
+msgstr "སྒྲ་མེད"
+
+msgid "System output"
+msgstr "མ་ལག་གི་ཕྱིར་འདོན"
+
+msgid "Microphone"
+msgstr "སྒྲ་འཛིན་ཆས"
+
+msgid "System output and microphone"
+msgstr "མ་ལག་གི་ཕྱིར་གཏོང་དང་སྒྲ་འཛིན་ཆས"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver ཡང་ན་ balanced ཡང་ན་ performance འདེམས"
 
@@ -90,8 +105,32 @@ msgstr "boot_menu ལ་ menu ཡང་ན་ hidden འདེམས"
 msgid "Boot configuration has not been read yet"
 msgstr "འགོ་འཛུགས་སྒྲིག་འགོད་ལས་ཀ་བྱེད་བཞིན་ཡོད"
 
+msgid "Missing video bus"
+msgstr "བརྙན་ཐིག་ནོར།"
+
+msgid "Video pipeline timed out"
+msgstr "བརྙན་ལམ་དུས་ཚོད་འཇལ།"
+
+msgid "No video received"
+msgstr "བརྙན་མ་ཐོབ།"
+
+msgid "{program} is not installed"
+msgstr "{program} སྒྲིག་འཇུག་བྱས་མེད།"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire ལག་བསྟར་ཕྱོགས་ཐོ་མེད།"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire ལ་འབྲེལ་མི་ཐུབ།: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "འཛིན་ཆས་འགོ་མི་ཐུབ།: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "མཐོང་འཇོག་ཆས་ཀྱིས་བརྙན་འཕྲིན་གང་ཡང་མ་འབྲིས།"
+
+msgid "Recorder failed (exit {code})"
+msgstr "འཛིན་ཆས་ནོར། (ཕྱིར་ཐོན། {code})"
 
 msgid "Recording was interrupted"
 msgstr "བརྙན་ངོས་ཕབ་ལེན་བར་ཆད་སོང་།"
@@ -99,86 +138,8 @@ msgstr "བརྙན་ངོས་ཕབ་ལེན་བར་ཆད་སོ
 msgid "Recorder exited before the request finished"
 msgstr "མཐོངས་འཇོག་ཆས་དེ་རེ་བ་མཇུག་མ་འགྲིལ་གོང་ནས་ཕྱིར་འབུད་སོང་།"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "རྒྱ་ཁྱོན་པར་ལེན་ལ་ Layer Shell ཅན་གྱི་ Wayland ཁོར་ཡུག་དགོས།"
-
-msgid "No screen available"
-msgstr "རྒྱུད་པང་གང་ཡང་མེད།"
-
-msgid "Capture failed"
-msgstr "བཟུང་བ་ཕམ་པ།"
-
-msgid "Capture was interrupted"
-msgstr "བཟུང་བ་བར་ཆད་སོང་།"
-
-msgid "Screen recording"
-msgstr "བརྙན་ངོས་ཕབ་ལེན།"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "WebM སྲ་ཆས་སྒྲིག་ཨང་ཆས་མེད་པས་ MP4 རྣམ་པར་ཉར་བཞིན་ཡོད།"
-
-msgid "--delay needs a value"
-msgstr "--delay་ལ་རིན་ཐང་ཞིག་དགོས།"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "འགོར་ཚད་ནོར་བ། {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "འགོར་ཚད་སྐར་ཆ་ {max} ལས་མི་རིང་དགོས"
-
-msgid "--target needs a value"
-msgstr "--targetལ་རིན་ཐང་ཞིག་དགོས།"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--targetལ་--screenshotཡང་ན་--recordདགོས།"
-
-msgid "Start Recording"
-msgstr "མཐོངས་འགོ་ཚུགས།"
-
-msgid "Capture"
-msgstr "བཟུང་བ།"
-
-msgid "Screenshot"
-msgstr "རྒྱ་ཁྱོན་པར་ལེན།"
-
-msgid "Record"
-msgstr "མཐོངས།"
-
-msgid "Drag to select an area"
-msgstr "ཇུས་ཁུལ་འདེམས་པར་སྒྲིལ།"
-
-msgid "Finding windows…"
-msgstr "ཀླད་ཆེན་འཚོལ་བཞིན་ཡོད…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "རྩིས་མེད་གཏོང"
-
-msgid "No windows available"
-msgstr "ཀླད་ཆེན་གང་ཡང་མེད།"
-
-msgid "Bad GetState reply"
-msgstr "GetState ཏཨབ་འབུལ་མི་འགྲིག"
-
-msgid "Screen Capture"
-msgstr "རྒྱ་ཁྱོན་པར་ལེན"
-
-msgid "Take a screenshot or record the screen"
-msgstr "འཆར་ངོས་པར་བླངས་པའམ་འཆར་ངོས་ཕབ་ཐུང་བྱེད།"
-
-msgid "No audio"
-msgstr "སྒྲ་མེད"
-
-msgid "System output"
-msgstr "མ་ལག་གི་ཕྱིར་འདོན"
-
-msgid "Microphone"
-msgstr "སྒྲ་འཛིན་ཆས"
-
-msgid "System output and microphone"
-msgstr "མ་ལག་གི་ཕྱིར་གཏོང་དང་སྒྲ་འཛིན་ཆས"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ཕབ་ལེན་བྱེད་ཆས་ཀྱི་མ་རེ་བའི་ལན། {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -189,7 +150,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -215,8 +177,62 @@ msgstr ""
 "བརྙན་ངོས་པར་དང་ཕབ་ལེན་ནི་ཉེར་སྒྲིག་ནང་བཀོད་པའི་ཡིག་ཁུག་ཏུ་འགྲོ\n"
 "ལས་ཀའི་ཕྲ་རིང་ནས་ཕབ་ལེན་ཚད་འཛིན་བྱོས"
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "རྒྱ་ཁྱོན་པར་ལེན་ལ་ Layer Shell ཅན་གྱི་ Wayland ཁོར་ཡུག་དགོས།"
+
+msgid "No screen available"
+msgstr "རྒྱུད་པང་གང་ཡང་མེད།"
+
+msgid "Capture failed"
+msgstr "བཟུང་བ་ཕམ་པ།"
+
+msgid "Capture was interrupted"
+msgstr "བཟུང་བ་བར་ཆད་སོང་།"
+
+msgid "Screen recording"
+msgstr "བརྙན་ངོས་ཕབ་ལེན།"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "WebM སྲ་ཆས་སྒྲིག་ཨང་ཆས་མེད་པས་ MP4 རྣམ་པར་ཉར་བཞིན་ཡོད།"
+
+msgid "--delay needs a value"
+msgstr "--delay་ལ་རིན་ཐང་ཞིག་དགོས།"
+
+msgid "invalid delay: {value}"
+msgstr "འགོར་ཚད་ནོར་བ། {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "འགོར་ཚད་སྐར་ཆ་ {max} ལས་མི་རིང་དགོས"
+
+msgid "--target needs a value"
+msgstr "--targetལ་རིན་ཐང་ཞིག་དགོས།"
+
+msgid "unknown option: {option}"
+msgstr "མི་ཤེས་པའི་འདེམས་བྱ། {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--targetལ་--screenshotཡང་ན་--recordདགོས།"
+
+msgid "unknown target: {target}"
+msgstr "མི་ཤེས་པའི་དམིགས་ཡུལ། {target}"
+
+msgid "Drag to select an area"
+msgstr "ཇུས་ཁུལ་འདེམས་པར་སྒྲིལ།"
+
+msgid "Start Recording"
+msgstr "མཐོངས་འགོ་ཚུགས།"
+
+msgid "Capture"
+msgstr "བཟུང་བ།"
+
 msgid "Display"
 msgstr "མངོན་འཆར"
+
+msgid "Screenshot"
+msgstr "རྒྱ་ཁྱོན་པར་ལེན།"
+
+msgid "Record"
+msgstr "མཐོངས།"
 
 msgid "Capture options"
 msgstr "བཟུང་བའི་རང་འདེམས"
@@ -229,3 +245,151 @@ msgstr "ཐད་ཀ (སྐར་ཆ)"
 
 msgid "Audio"
 msgstr "སྒྲ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "རྩིས་མེད་གཏོང"
+
+msgid "Finding windows…"
+msgstr "ཀླད་ཆེན་འཚོལ་བཞིན་ཡོད…"
+
+msgid "Window discovery was interrupted"
+msgstr "སྒེའུ་ཁུང་འཚོལ་ཞིབ་མཚམས་ཆད་ཡོད།"
+
+msgid "No windows available"
+msgstr "ཀླད་ཆེན་གང་ཡང་མེད།"
+
+msgid "Bad GetState reply"
+msgstr "GetState ཏཨབ་འབུལ་མི་འགྲིག"
+
+msgid "A screen recording is already running"
+msgstr "བརྙན་ངོས་ཕབ་ལེན་ད་ལྟ་འཁོར་བཞིན་ཡོད།"
+
+msgid "Missing session object"
+msgstr "ནང་འཛུལ་དོན་ཚན་མེད།"
+
+msgid "Missing display connector"
+msgstr "མངོན་འཆར་འབྲེལ་ཆས་ཆད་འདུག"
+
+msgid "Missing stream object"
+msgstr "རྒྱུན་དོན་ཚན་མེད།"
+
+msgid "Capture source disappeared"
+msgstr "པར་ལེན་འབྱུང་ཁུངས་བརླགས་སོང་།"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire་རྒྱུན་ཐོབ་མི་འདུག"
+
+msgid "Missing video pipeline"
+msgstr "བརྙན་གཟུགས་འཛིན་ལམ་ཆད་འདུག"
+
+msgid "Missing video output"
+msgstr "བརྙན་གཟུགས་ཕྱིར་འདྲེན་ཆད་འདུག"
+
+msgid "Missing crop filter"
+msgstr "གཅོད་རྡོགས་ཆད་འདུག"
+
+msgid "Missing video canvas"
+msgstr "བརྙན་གཟུགས་ཀྱི་སྟེང་ངོས་ཆད་འདུག"
+
+msgid "Missing crop input"
+msgstr "གཅོད་ནང་འདྲེན་ཆད་འདུག"
+
+msgid "Untitled window"
+msgstr "ཁ་བྱང་མེད་པའི་སྒེའུ་ཁུང་།"
+
+msgid "The selected window was closed"
+msgstr "བདམས་པའི་སྒེའུ་ཁུང་བསྡམས་ཟིན།"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP་བརྙན་ངོས་པར་ཀོ་ཌ་བྱེད་མ་ཐུབ།"
+
+msgid "Invalid window list"
+msgstr "ནོར་བའི་སྒེའུ་ཁུང་ཐོ་ནང་བཞིན།"
+
+msgid "Capture cancelled"
+msgstr "པར་ལེན་འགོག་པ།"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire ཀླུ་བུ་རྙེད་མི་འདུག"
+
+msgid "Invalid window crop"
+msgstr "ནོར་བའི་སྒེའུ་ཁུང་གཅོད།"
+
+msgid "Frame exceeds capture limit"
+msgstr "ཀླུ་བུས་ལེན་གྱི་མཐའ་མཚམས་ལས་འདས།"
+
+msgid "Invalid window stride"
+msgstr "འདྲ་པའི་ཆ་ཚད་ནོར།"
+
+msgid "Missing capture pipeline"
+msgstr "འཛིན་ལམ་མེད།"
+
+msgid "Missing frame sink"
+msgstr "ཀླུ་བུ་ལེན་ས་མེད།"
+
+msgid "No frame format"
+msgstr "ཀླུ་བུའི་རྣམ་གཞག་མེད།"
+
+msgid "No frame"
+msgstr "ཀླུ་བུ་མེད།"
+
+msgid "Invalid capture region"
+msgstr "འཛིན་ཡུལ་ནོར།"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire ཀླུ་བུ་བཏགས།"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "compositor འདི་ཐོག་སྒེའུ་ཁུང་བཟུང་བ་ཐོབ་མི་འདུག"
+
+msgid "Window capture unavailable"
+msgstr "སྒེའུ་ཁུང་བཟུང་བ་ཐོབ་མི་འདུག"
+
+msgid "Screen capture unavailable"
+msgstr "བརྙན་ངོས་བཟུང་བ་ཐོབ་མི་འདུག"
+
+msgid "The selected screen is unavailable"
+msgstr "བདམས་པའི་བརྙན་ངོས་ཐོབ་མི་འདུག"
+
+msgid "Image capture unavailable"
+msgstr "པར་རིས་བཟུང་བ་ཐོབ་མི་འདུག"
+
+msgid "Shared memory unavailable"
+msgstr "མཉམ་སྤྱོད་དྲན་ཚོར་ཐོབ་མི་འདུག"
+
+msgid "Source exceeds capture size limit"
+msgstr "འབྱུང་ཁུངས་ཀྱིས་པར་ལེན་ཆེ་ཆུང་གི་མཚམས་ལས་རྒལ།"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "འབྱུང་ཁུངས་ཀྱིས་དྲན་འཛིན་ཞན་པའི་སྔོན་ལྟའི་མཚམས་ལས་རྒལ།"
+
+msgid "Unsupported capture format"
+msgstr "མི་རྒྱབ་སྐྱོར་བའི་བཟུང་བའི་རྣམ་པ།"
+
+msgid "Capture stopped"
+msgstr "བཟུང་བ་མཚམས་ཆད།"
+
+msgid "Cannot allocate capture buffer"
+msgstr "པར་ལེན་བུ་ཕེར་གཏན་འབེབས་བྱེད་མ་ཐུབ།"
+
+msgid "Cannot map capture buffer"
+msgstr "པར་ལེན་བུ་ཕེར་གྱི་ས་ཁྲ་འབྲི་བྱེད་མ་ཐུབ།"
+
+msgid "Unsupported capture transform"
+msgstr "མི་རྒྱབ་སྐྱོར་བའི་བཟུང་བའི་བསྒྱུར་བཅོས།"
+
+msgid "Cancelled"
+msgstr "མེད་པར་བཟོས།"
+
+msgid "Capture timed out"
+msgstr "བཟུང་བའི་དུས་ཡུན་རྫོགས་སོང་།"
+
+msgid "Wayland disconnected"
+msgstr "Wayland འབྲེལ་མཐུད་ཆད་སོང"
+
+msgid "Screen Capture"
+msgstr "རྒྱ་ཁྱོན་པར་ལེན"
+
+msgid "Take a screenshot or record the screen"
+msgstr "འཆར་ངོས་པར་བླངས་པའམ་འཆར་ངོས་ཕབ་ཐུང་བྱེད།"

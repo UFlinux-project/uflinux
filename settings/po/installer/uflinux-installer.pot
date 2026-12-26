@@ -964,6 +964,12 @@ msgstr ""
 msgid "Cannot read certificate"
 msgstr ""
 
+msgid "Certificate must be PEM text"
+msgstr ""
+
+msgid "Certificate file is too large"
+msgstr ""
+
 msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
 msgstr ""
 
@@ -1041,6 +1047,12 @@ msgid "Turn Wi-Fi on before scanning"
 msgstr ""
 
 msgid "Connection disappeared"
+msgstr ""
+
+#, rust-format
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
 msgstr ""
 
 msgid "Not a networking operation"
@@ -1407,6 +1419,14 @@ msgstr ""
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr ""
 
+#, rust-format
+msgid "{key} is not a valid value"
+msgstr ""
+
+#, rust-format
+msgid "The configuration is missing {required}"
+msgstr ""
+
 msgid "Not a VPN action"
 msgstr ""
 
@@ -1473,6 +1493,10 @@ msgstr ""
 msgid "Invalid monitor request"
 msgstr ""
 
+#, rust-format
+msgid "Monitor operation failed ({status})"
+msgstr ""
+
 msgid "The monitor returned an invalid brightness range"
 msgstr ""
 
@@ -1482,6 +1506,10 @@ msgid ""
 msgstr ""
 
 msgid "The monitor does not expose a writable control for this feature"
+msgstr ""
+
+#, rust-format
+msgid "The monitor reported {actual} after the write"
 msgstr ""
 
 msgid "Value is outside the supported monitor control range"
@@ -1507,6 +1535,10 @@ msgstr ""
 msgid "The profile contains a feature that cannot be restored"
 msgstr ""
 
+#, rust-format
+msgid "VCP {code} is unavailable"
+msgstr ""
+
 msgid "A driver operation is already running"
 msgstr ""
 
@@ -1520,6 +1552,10 @@ msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr ""
 
 msgid "The NVIDIA kernel is missing"
+msgstr ""
+
+#, rust-format
+msgid "The boot kernel {version} has no matching installed modules"
 msgstr ""
 
 msgid "Invalid mkinitfs configuration path"
@@ -1579,6 +1615,14 @@ msgid "The kernel log could not be read"
 msgstr ""
 
 msgid "The kernel did not report an unlock for this GPU"
+msgstr ""
+
+#, rust-format
+msgid "{executable} rejected the operation"
+msgstr ""
+
+#, rust-format
+msgid "{executable} timed out"
 msgstr ""
 
 msgid "No authorization rule is defined for this operation"
@@ -1695,6 +1739,10 @@ msgid "The power management tool timed out"
 msgstr ""
 
 msgid "The Ryzen SMU driver is unavailable"
+msgstr ""
+
+#, rust-format
+msgid "{name} is not a configured printer"
 msgstr ""
 
 msgid "The CUPS test page is missing from this image"

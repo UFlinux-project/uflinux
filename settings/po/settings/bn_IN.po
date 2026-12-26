@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "টাস্কবার"
 
+msgid "Desktop layout"
+msgstr "ডেস্কটপ লেআউট"
+
 msgid "Search box"
 msgstr "অনুসন্ধান বক্স"
 
@@ -24,11 +27,23 @@ msgstr "অনুসন্ধান আইকন"
 msgid "Hidden"
 msgstr "লুকানো"
 
+msgid "Search"
+msgstr "অনুসন্ধান"
+
+msgid "Overview button"
+msgstr "সারসংক্ষেপ বোতাম"
+
+msgid "Show desktop button"
+msgstr "ডেস্কটপ দেখানো বোতাম"
+
 msgid "Current desktop"
 msgstr "বর্তমান ডেস্কটপ"
 
 msgid "All desktops"
 msgstr "সব ডেস্কটপ"
+
+msgid "Running apps"
+msgstr "চলমান অ্যাপ্লিকেশন"
 
 msgid "Search in Start and the taskbar"
 msgstr "Start এবং টাস্কবারে অনুসন্ধান করুন"
@@ -40,14 +55,37 @@ msgstr ""
 "অনুসন্ধানের জন্য UFlinux Files প্রয়োজন। কন্টেন্ট ম্যাচগুলি শুধুমাত্র সেই ফোল্ডারগুলিতে "
 "সীমাবদ্ধ যেখানে কন্টেন্ট ইনডেক্সিং সক্রিয় আছে।"
 
+msgid "Show search in Start menu"
+msgstr "স্টার্ট মেনুতে অনুসন্ধান দেখান"
+
+msgid "Include files"
+msgstr "ফাইল অন্তর্ভুক্ত করুন"
+
+msgid "Include hidden files"
+msgstr "লুকানো ফাইল অন্তর্ভুক্ত করুন"
+
+msgid "Search file contents"
+msgstr "ফাইলের কন্টেন্ট অনুসন্ধান করুন"
+
 msgid "Virtual desktops"
 msgstr "ভার্চুয়াল ডেস্কটপ"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Super+Ctrl+Shift+Left বা Right ব্যবহার করে উইন্ডোগুলি এক ডেস্কটপ থেকে অন্য "
+"ডেস্কটপে সরান।"
 
 msgid "Dynamic"
 msgstr "ডায়নামিক"
 
 msgid "Single desktop"
 msgstr "একক ডেস্কটপ"
+
+msgid "Desktops"
+msgstr "ডেস্কটপ"
+
+msgid "Open Overview from a hot corner"
+msgstr "সক্রিয় কোণ থেকে সারসংক্ষেপ খুলুন"
 
 msgid "Top left"
 msgstr "উপরের বাম"
@@ -61,8 +99,24 @@ msgstr "নিচের বাম"
 msgid "Bottom right"
 msgstr "নিচের ডান"
 
+msgid "Hot corner"
+msgstr "হট কর্নার"
+
 msgid "Corner delay (ms)"
 msgstr "কর্নার বিলম্ব (মিলিসেকেন্ড)"
+
+msgid "Performance"
+msgstr "পারফরম্যান্স"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"চাপের সময় সক্রিয় অ্যাপটিকে বেশি CPU সময় দেয় এবং সমর্থিত GPU-তে পূর্ণ পর্দার "
+"অ্যাপগুলির জন্য ভিডিও মেমরি রক্ষা করে।"
+
+msgid "Prioritize the active app"
+msgstr "সামনের অ্যাপকে অগ্রাধিকার"
 
 msgid "Motion"
 msgstr "গতি"
@@ -80,8 +134,246 @@ msgstr "চালু"
 msgid "Off"
 msgstr "বন্ধ"
 
+msgid "Reduced motion"
+msgstr "সীমিত গতি"
+
 msgid "Animations"
 msgstr "অ্যানিমেশন"
+
+msgid "Slow"
+msgstr "ধীর"
+
+msgid "Standard"
+msgstr "আদর্শ"
+
+msgid "Fast"
+msgstr "দ্রুত"
+
+msgid "Animation speed"
+msgstr "অ্যানিমেশন গতি"
+
+msgid "Open windows"
+msgstr "উইন্ডো খোলা"
+
+msgid "Close windows"
+msgstr "উইন্ডো বন্ধ"
+
+msgid "Minimize and restore"
+msgstr "সংক্ষিপ্ত ও পুনরুদ্ধার"
+
+msgid "Switch desktops"
+msgstr "ডেস্কটপ পরিবর্তন"
+
+msgid "Overview"
+msgstr "সংক্ষিপ্ত বর্ণনা"
+
+msgid "Move and resize windows"
+msgstr "উইন্ডো সরান ও আকার বদলান"
+
+msgid "Shell popups"
+msgstr "শেল পপ-আপ"
+
+msgid "Show desktop"
+msgstr "ডেস্কটপ দেখান"
+
+msgid "Window snapping"
+msgstr "উইন্ডো স্ন্যাপিং"
+
+msgid "Minimize window"
+msgstr "উইন্ডো মিনিমাইজ করুন"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "ফাইল"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "সেটিং"
+
+msgid "Keyboard shortcuts"
+msgstr "কীবোর্ড শর্টকাট"
+
+msgid "Restore Defaults"
+msgstr "ডিফল্ট ফিরিয়ে আনুন"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Super, Ctrl বা Alt সহ একটি নতুন শর্টকাট চাপুন। বাতিল করতে Esc চাপুন।"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "বাতিল"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "ওই শর্টকাটটি ইতিমধ্যে ব্যবহৃত হচ্ছে। অন্য সংযোগ চেষ্টা করুন।"
+
+msgid "Window rules"
+msgstr "উইন্ডোর নিয়ম"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"অ্যাপ কোথায় খুলবে তা বেছে নিন। প্রতিটি নতুন উইন্ডোতে প্রথম মিলে যাওয়া নিয়মটি প্রয়োগ "
+"হবে।"
+
+msgid "New Rule"
+msgstr "নতুন নিয়ম"
+
+msgid "Remove rule"
+msgstr "নিয়ম সরান"
+
+msgid "Desktop"
+msgstr "ডেস্কটপ"
+
+msgid "Default position"
+msgstr "ডিফল্ট অবস্থান"
+
+msgid "Centered"
+msgstr "কেন্দ্রে"
+
+msgid "Maximized"
+msgstr "সর্বোচ্চ আকারে"
+
+msgid "Full screen"
+msgstr "পূর্ণ পর্দা"
+
+msgid "Always on top"
+msgstr "সবসময় উপরে"
+
+msgid "New Window Rule"
+msgstr "নতুন উইন্ডো নিয়ম"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"অ্যাপ্লিকেশন আইডি বা X11 উইন্ডো ক্লাস লিখুন। যেকোনো শিরোনাম বা প্রদর্শনের সাথে "
+"মেলাতে ঐচ্ছিক ঘরগুলো খালি রাখুন।"
+
+msgid "Application ID"
+msgstr "অ্যাপ্লিকেশন আইডি"
+
+msgid "Title contains"
+msgstr "শিরোনামে রয়েছে"
+
+msgid "Display connector"
+msgstr "প্রদর্শন কানেক্টর"
+
+msgid "Open as"
+msgstr "খোলার অবস্থা"
+
+msgid "0 uses the current desktop"
+msgstr "0 মানে বর্তমান ডেস্কটপই ব্যবহার হবে"
+
+msgid "Add Rule"
+msgstr "নিয়ম যোগ করুন"
+
+msgid "Power saving"
+msgstr "শক্তি সাশ্রয়"
+
+msgid "High performance"
+msgstr "উচ্চ পারফরম্যান্স"
+
+msgid "Graphics cards"
+msgstr "গ্রাফিক্স কার্ড"
+
+msgid "Integrated graphics"
+msgstr "একীভূত গ্রাফিক্স"
+
+msgid "Discrete graphics"
+msgstr "পৃথক গ্রাফিক্স"
+
+msgid "Graphics processor"
+msgstr "গ্রাফিক্স প্রসেসর"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU নির্বাচনের জন্য দুটি বা তার বেশি সামঞ্জস্যপূর্ণ গ্রাফিক্স কার্ড দরকার। বর্তমানে "
+"অ্যাপ্লিকেশনগুলো সিস্টেমের ডিফল্ট ব্যবহার করছে।"
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "কিছু গ্রাফিক্স ড্রাইভার আলাদা করে কার্ড নির্বাচন করতে দেয় না।"
+
+msgid "Application preferences"
+msgstr "অ্যাপ্লিকেশনের পছন্দ"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"পছন্দসই GPU ব্যবহার করতে অ্যাপটি সম্পূর্ণ বন্ধ করে আবার খুলুন। কিছু অ্যাপ নিজেই গ্রাফিক্স "
+"কার্ড বেছে নেয়।"
+
+msgid "Customized"
+msgstr "কাস্টমাইজ করা"
+
+msgid "Search applications"
+msgstr "অ্যাপ্লিকেশন অনুসন্ধান করুন"
+
+msgid "No matching applications"
+msgstr "কোনো মিল থাকা অ্যাপ্লিকেশন নেই"
+
+msgid "Reset to Automatic"
+msgstr "স্বয়ংক্রিয় নির্বাচনে ফিরিয়ে নিন"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (ব্যবহারকারী)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (সিস্টেম)"
+
+msgid "Native"
+msgstr "নেটিভ"
+
+msgid "System default"
+msgstr "সিস্টেমের ডিফল্ট"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU অনুপলব্ধ · স্বয়ংক্রিয় ব্যবহার হচ্ছে"
+
+msgid "Specific GPU"
+msgstr "নির্দিষ্ট GPU"
+
+msgid "Desktop rendering"
+msgstr "ডেস্কটপ রেন্ডারিং"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER এই পছন্দ বাতিল করে। আপনার পছন্দ ব্যবহার করতে এটি "
+"ছাড়াই সাইন ইন করুন।"
+
+msgid "Adaptive (default)"
+msgstr "অভিযোজী (ডিফল্ট)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "সরাসরি"
+
+msgid "Frame scheduler"
+msgstr "ফ্রেম শিডিউলার"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Mutter-এর অন্তর্নির্মিত ফ্রেম টাইমিং ব্যবহার করুন।"
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr "যত দ্রুত সম্ভব রেন্ডারিং শুরু করুন। এটি ইনপুট বিলম্ব বাড়াতে পারে।"
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"প্রতিটি প্রদর্শকের রিফ্রেশ হার অনুযায়ী সময় সামঞ্জস্য করুন এবং বাদ পড়া ফ্রেম "
+"থেকে পুনরুদ্ধার করুন।"
+
+msgid "Applications"
+msgstr "অ্যাপ্লিকেশনগুলি"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA গ্রাফিক্স"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Date & Time"
@@ -89,10 +381,6 @@ msgstr "তিথি এবং সময়"
 
 msgid "Restore system defaults"
 msgstr "সিস্টেমের ডিফল্ট পুনরুদ্ধার করুন"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "বাতিল"
 
 msgid "Apply"
 msgstr "প্রয়োগ করুন"
@@ -115,7 +403,8 @@ msgid "Sign-in background"
 msgstr "লগইন পটভূমি"
 
 msgid "Choose a PNG, JPEG or WebP image up to 32 MiB and 16 megapixels."
-msgstr "সর্বোচ্চ 32 MiB ও 16 মেগাপিক্সেলের একটি PNG, JPEG বা WebP ছবি নির্বাচন করুন।"
+msgstr ""
+"সর্বোচ্চ 32 MiB ও 16 মেগাপিক্সেলের একটি PNG, JPEG বা WebP ছবি নির্বাচন করুন।"
 
 msgid "Save"
 msgstr "সংরক্ষণ করুন"
@@ -123,7 +412,9 @@ msgstr "সংরক্ষণ করুন"
 msgid ""
 "Everyone can see this picture at local and Moonlight sign-in. A copy is "
 "saved on this device."
-msgstr "স্থানীয় ও Moonlight লগইনে সবাই এই ছবি দেখতে পাবেন। এই ডিভাইসে এর একটি অনুলিপি সংরক্ষিত থাকবে।"
+msgstr ""
+"স্থানীয় ও Moonlight লগইনে সবাই এই ছবি দেখতে পাবেন। এই ডিভাইসে এর একটি অনুলিপি "
+"সংরক্ষিত থাকবে।"
 
 msgid "Choose Picture…"
 msgstr "ছবি নির্বাচন করুন…"
@@ -176,6 +467,21 @@ msgstr "পড়ুন"
 msgid "Monitor information"
 msgstr "মনিটর তথ্য"
 
+msgid "Manufacturer"
+msgstr "নির্মাতা"
+
+msgid "Model"
+msgstr "মডেল"
+
+msgid "Serial number"
+msgstr "ক্রমিক সংখ্যা"
+
+msgid "Connector"
+msgstr "কানেক্টর"
+
+msgid "Device"
+msgstr "ডিভাইস"
+
 msgid "MCCS version"
 msgstr "MCCS সংস্করণ"
 
@@ -194,6 +500,9 @@ msgstr "ডেস্কটপ রেজোলিউশন ও রিফ্রে
 
 msgid "Desktop variable refresh rate"
 msgstr "ডেস্কটপ পরিবর্তনশীল রিফ্রেশ হার"
+
+msgid "Unavailable on this connection"
+msgstr "এই সংযোগে উপলব্ধ নয়"
 
 msgid "Desktop HDR status"
 msgstr "ডেস্কটপ HDR অবস্থা"
@@ -246,7 +555,6 @@ msgstr "এই প্রোফাইলটি অন্য একটি মন�
 msgid "Restore monitor profile?"
 msgstr "মনিটরের প্রোফাইল পুনরুদ্ধার করবেন?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "পুনরুদ্ধার বন্ধ হওয়ার আগে {applied}টি নিয়ন্ত্রণ প্রয়োগ করা হয়েছে। {error}"
 
@@ -271,6 +579,36 @@ msgstr "গ্রাফিক্স ড্রাইভার"
 msgid "Install the NVIDIA driver"
 msgstr "NVIDIA ড্রাইভার ইনস্টল করুন"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "সনাক্ত NVIDIA কার্ডগুলোর সাথে কোনো গ্রাফিক্স ড্রাইভার যুক্ত নেই।"
+
+msgid "{driver} is in use."
+msgstr "{driver} ব্যবহৃত হচ্ছে।"
+
+msgid "Driver for the next boot"
+msgstr "পরবর্তী বুটের জন্য ড্রাইভার"
+
+msgid "Apply driver selection"
+msgstr "ড্রাইভার নির্বাচন প্রয়োগ করুন"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ড সমর্থন করে না।"
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER এখনও সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ডের জন্য যোগ্যতা অর্জন করেনি।"
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER সাময়িকভাবে প্যাকেজ রিপোজিটরি থেকে অনুপলব্ধ।"
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr "NVDRIVER পরীক্ষামূলক। স্টক কার্নেল উন্নত বিকল্পে পাওয়া যায়।"
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER সংস্করণ {version}"
+
 msgid "GPU unlock"
 msgstr "GPU আনলক"
 
@@ -288,6 +626,9 @@ msgstr "NVIDIA গ্রাফিক্স কার্ড"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "NVIDIA-র উন্মুক্ত কার্নেল মডিউল সমর্থন করে"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "উত্তরাধিকার NVIDIA গ্রাফিক্স"
 
 msgid "GPU unlock working"
 msgstr "GPU আনলক কাজ করছে"
@@ -307,7 +648,9 @@ msgstr "অপসারণ"
 msgid ""
 "Removing the driver also removes the kernel flavour that carries it, which "
 "is the kernel the computer boots after an install."
-msgstr "ড্রাইভার অপসারণ করলে সেই ড্রাইভার বহনকারী কার্নেল ফ্লেভারও অপসারণ হয়, যা ইনস্টল করার পরে কম্পিউটার বুট করার কার্নেল।"
+msgstr ""
+"ড্রাইভার অপসারণ করলে সেই ড্রাইভার বহনকারী কার্নেল ফ্লেভারও অপসারণ হয়, যা ইনস্টল "
+"করার পরে কম্পিউটার বুট করার কার্নেল।"
 
 msgid "Remove driver and return to the stock kernel"
 msgstr "ড্রাইভার অপসারণ করুন এবং স্টক কার্নেলে ফিরে যান"
@@ -315,75 +658,89 @@ msgstr "ড্রাইভার অপসারণ করুন এবং স�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "এই মেশিনে কোনো NVIDIA গ্রাফিক্স কার্ড শনাক্ত করা যায়নি।"
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
-msgstr "NVIDIA ড্রাইভার{version} ইনস্টল করা আছে, কিন্তু এই কম্পিউটারের জন্য কোনো NVIDIA ড্রাইভার প্রকাশ করা হয়নি।"
+msgstr ""
+"NVIDIA ড্রাইভার{version} ইনস্টল করা আছে, কিন্তু এই কম্পিউটারের জন্য কোনো NVIDIA "
+"ড্রাইভার প্রকাশ করা হয়নি।"
 
 msgid ""
 "An NVIDIA graphics card was detected, but no NVIDIA driver is published for "
 "this computer."
-msgstr "একটি NVIDIA গ্রাফিক্স কার্ড পাওয়া গেছে, কিন্তু এই কম্পিউটারের জন্য কোনো NVIDIA ড্রাইভার প্রকাশ করা হয়নি।"
+msgstr ""
+"একটি NVIDIA গ্রাফিক্স কার্ড পাওয়া গেছে, কিন্তু এই কম্পিউটারের জন্য কোনো NVIDIA "
+"ড্রাইভার প্রকাশ করা হয়নি।"
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
 "nouveau driver.{ids}"
-msgstr "আপনার NVIDIA গ্রাফিক্স কার্ড Turing প্রজন্মের আগেয়ের, তাই ওপেন কার্নেল মডিউলটি একে সমর্থন করে না। UFlinux ওপেন-সোর্স nouveau ড্রাইভারে থাকার পরামর্শ দেয়।{ids}"
+msgstr ""
+"আপনার NVIDIA গ্রাফিক্স কার্ড Turing প্রজন্মের আগেয়ের, তাই ওপেন কার্নেল মডিউলটি একে "
+"সমর্থন করে না। UFlinux ওপেন-সোর্স nouveau ড্রাইভারে থাকার পরামর্শ দেয়।{ids}"
 
 msgid ""
 "The NVIDIA open kernel module supports this graphics card. Installing it "
 "also installs the matching UFlinux kernel and switches the computer to it."
-msgstr "NVIDIA-র উন্মুক্ত কার্নেল মডিউল এই গ্রাফিক্স কার্ডটি সমর্থন করে। এটি ইনস্টল করলে সংশ্লিষ্ট UFlinux কার্নেলও ইনস্টল হবে এবং কম্পিউটারটি সেই কার্নেলে চালু হবে।"
+msgstr ""
+"NVIDIA-র উন্মুক্ত কার্নেল মডিউল এই গ্রাফিক্স কার্ডটি সমর্থন করে। এটি ইনস্টল করলে "
+"সংশ্লিষ্ট UFlinux কার্নেলও ইনস্টল হবে এবং কম্পিউটারটি সেই কার্নেলে চালু হবে।"
 
 msgid "The driver is installed. Restart to finish."
 msgstr "ড্রাইভার ইনস্টল করা আছে। শেষ করতে পুনরায় চালু করুন।"
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count}টি গ্রাফিক্স কার্ডে"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count}টি গ্রাফিক্স কার্ডে"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA ড্রাইভার{version} ব্যবহৃত হচ্ছে{cards}।"
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "ড্রাইভার ইনস্টল করা আছে কিন্তু তার কার্নেল মডিউলগুলো লোড করা হয়নি।"
 
-#, rust-format
 msgid " version {version}"
 msgstr " সংস্করণ {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " যেসব কার্ড nouveau-তে থাকতে হবে: {ids}।"
+
+msgid "PCI ID {device}"
+msgstr "PCI আইডি {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · ডিভাইস আইডি {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
 "published for 64-bit x86 PCs, so this computer stays on the open-source "
 "nouveau driver."
-msgstr "NVIDIA ড্রাইভারের প্রয়োজন শুধুমাত্র NVIDIA হার্ডওয়্যারের জন্য এবং এটি শুধুমাত্র ৬৪-বিট x86 পিসির জন্য প্রকাশিত, তাই এই কম্পিউটারটি ওপেন-সোর্স nouveau ড্রাইভারেই থাকবে।"
+msgstr ""
+"NVIDIA ড্রাইভারের প্রয়োজন শুধুমাত্র NVIDIA হার্ডওয়্যারের জন্য এবং এটি শুধুমাত্র ৬৪-বিট "
+"x86 পিসির জন্য প্রকাশিত, তাই এই কম্পিউটারটি ওপেন-সোর্স nouveau ড্রাইভারেই থাকবে।"
 
 msgid ""
 "The open kernel module cannot drive every card in this machine, so the "
 "driver cannot be installed on it."
-msgstr "উন্মুক্ত কার্নেল মডিউল এই মেশিনের প্রতিটি কার্ড চালাতে পারে না, তাই এখানে ড্রাইভার ইনস্টল করা যাবে না।"
+msgstr ""
+"উন্মুক্ত কার্নেল মডিউল এই মেশিনের প্রতিটি কার্ড চালাতে পারে না, তাই এখানে ড্রাইভার "
+"ইনস্টল করা যাবে না।"
 
 msgid ""
 "The installed driver and the running kernel disagree. Restart the computer "
 "to finish."
-msgstr "ইনস্টল করা ড্রাইভার ও চলমান কার্নেল মেলছে না। শেষ করতে কম্পিউটারটি পুনরায় চালু করুন।"
+msgstr ""
+"ইনস্টল করা ড্রাইভার ও চলমান কার্নেল মেলছে না। শেষ করতে কম্পিউটারটি পুনরায় চালু করুন।"
 
 msgid ""
 "The stock UFlinux kernel stays installed, and the computer goes back to the "
 "open-source nouveau driver the next time it starts."
-msgstr "স্টক UFlinux কার্নেল ইনস্টল করাই থাকবে এবং কম্পিউটারটি পরেরবার চালু হলে ওপেন-সোর্স nouveau ড্রাইভারে ফিরে যাবে।"
+msgstr ""
+"স্টক UFlinux কার্নেল ইনস্টল করাই থাকবে এবং কম্পিউটারটি পরেরবার চালু হলে ওপেন-সোর্স "
+"nouveau ড্রাইভারে ফিরে যাবে।"
 
 msgid "CPU security"
 msgstr "সিপিইউ নিরাপত্তা"
@@ -403,7 +760,9 @@ msgstr "বর্তমান অবস্থা অজানা"
 msgid ""
 "Disabling mitigations can expose sensitive information to untrusted code, "
 "including websites. Performance impact varies by processor and workload."
-msgstr "মিটিগেশন নিষ্ক্রিয় করলে অস্থির কোড, যার মধ্যে ওয়েবসাইটও রয়েছে, সংবেদনশীল তথ্যের কাছে প্রকাশিত হতে পারে। পারফরম্যান্সের প্রভাব প্রসেসর এবং ওয়ার্কলোড অনুযায়ী ভিন্ন হয়।"
+msgstr ""
+"মিটিগেশন নিষ্ক্রিয় করলে অস্থির কোড, যার মধ্যে ওয়েবসাইটও রয়েছে, সংবেদনশীল তথ্যের "
+"কাছে প্রকাশিত হতে পারে। পারফরম্যান্সের প্রভাব প্রসেসর এবং ওয়ার্কলোড অনুযায়ী ভিন্ন হয়।"
 
 msgid "Workarounds for CPU vulnerabilities"
 msgstr "CPU-র দুর্বলতা কাটানোর ব্যবস্থা"
@@ -417,7 +776,11 @@ msgstr "স্টার্টআপ"
 msgid ""
 "The boot menu provides access to recovery, verbose startup and firmware "
 "settings."
-msgstr "বুট মেনু রিকভারি, ভার্বোস স্টার্টআপ এবং ফার্মওয়্যার সেটিংসে প্রবেশাধিকার প্রদান করে।"
+msgstr ""
+"বুট মেনু রিকভারি, ভার্বোস স্টার্টআপ এবং ফার্মওয়্যার সেটিংসে প্রবেশাধিকার প্রদান করে।"
+
+msgid "Show the boot menu"
+msgstr "বুট মেনু দেখান"
 
 msgid "The menu will appear at the next restart."
 msgstr "পরবর্তী রিস্টার্টে মেনুটি দেখা যাবে।"
@@ -428,20 +791,99 @@ msgstr "পরবর্তী রিস্টার্টে মেনুটি 
 msgid "The boot entries could not be read."
 msgstr "বুট এন্ট্রিগুলো পড়া যায়নি।"
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "কনফিগার করা হয়েছে: {state}। {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
-msgstr "কনফিগার করা হয়েছে: {state}। সিস্টেম এখনও {running} ওয়ার্কঅ্যাউন্ডসহ চলছে; পরিবর্তন প্রয়োগ করতে পুনরায় চালু করুন।"
+msgstr ""
+"কনফিগার করা হয়েছে: {state}। সিস্টেম এখনও {running} ওয়ার্কঅ্যাউন্ডসহ চলছে; "
+"পরিবর্তন প্রয়োগ করতে পুনরায় চালু করুন।"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "কনফিগার করা হয়েছে: {state}। সিস্টেম {running} ওয়ার্কঅ্যাউন্ডসহ চলছে।"
+
+msgid "Mouse"
+msgstr "মাউস"
+
+msgid "Touchpad"
+msgstr "টাচপ্যাড"
+
+msgid "Trackpoint"
+msgstr "ট্র্যাকপয়েন্ট"
+
+msgid "Trackball"
+msgstr "ট্র্যাকবল"
+
+msgid "Graphics Tablet"
+msgstr "গ্রাফিক্স ট্যাবলেট"
+
+msgid "No pointing devices connected"
+msgstr "কোনো পয়েন্টিং ডিভাইস সংযুক্ত নেই"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "স্থানীয় পয়েন্টিং ডিভাইসগুলো এই সেশনে অনুপলব্ধ"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "স্টাইলাস ইনপুট কম্পোজিটার নিয়ন্ত্রণ করে।"
+
+msgid "Connected mice"
+msgstr "সংযুক্ত মাউস"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr "এই মাউস ডিফল্ট সেটিংস শেয়ার করে কারণ একে আলাদাভাবে সনাক্ত করা যায় না।"
+
+msgid "Pointer"
+msgstr "পয়েন্টার"
+
+msgid "Scrolling"
+msgstr "স্ক্রলিং"
+
+msgid "Buttons and tapping"
+msgstr "বোতাম এবং ট্যাপিং"
+
+msgid "Buttons"
+msgstr "বোতাম"
+
+msgid "Flat"
+msgstr "সমতল"
+
+msgid "Adaptive"
+msgstr "অ্যাডাপটিভ"
+
+msgid "Device default"
+msgstr "ডিভাইস ডিফল্ট"
+
+msgid "Acceleration profile"
+msgstr "ত্বরণ প্রোফাইল"
+
+msgid "Pointer speed"
+msgstr "পয়েন্টারের গতি"
+
+msgid "Scroll speed"
+msgstr "স্ক্রল গতি"
+
+msgid "Natural scrolling"
+msgstr "প্রাকৃতিক স্ক্রলিং"
+
+msgid "Left-handed buttons"
+msgstr "বামহাতি বোতাম"
+
+msgid "Middle-click emulation"
+msgstr "মাঝের বোতামের অনুকরণ"
+
+msgid "Tap to click"
+msgstr "ক্লিক করতে ট্যাপ করুন"
+
+msgid "Disable while typing"
+msgstr "লেখার সময় নিষ্ক্রিয় করুন"
+
+msgid "Use shared setting"
+msgstr "শেয়ার করা সেটিংস ব্যবহার করুন"
 
 msgid "Internet"
 msgstr "ইন্টারনেট"
@@ -452,6 +894,33 @@ msgstr "ফাইল ও নথি"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "মিডিয়া"
+
+msgid "Web browser"
+msgstr "ওয়েব ব্রাউজার"
+
+msgid "Email"
+msgstr "ইমেইল"
+
+msgid "File manager"
+msgstr "ফাইল ম্যানেজার"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "টেক্সট"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Images"
+msgstr "ছবি"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "সংগীত"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "ভিডিও"
 
 msgid "No application installed"
 msgstr "কোনো অ্যাপ্লিকেশন ইনস্টল করা নেই"
@@ -509,15 +978,17 @@ msgstr "নেটওয়ার্ক ও ফলব্যাক সার্ভ
 msgid "No time server is currently configured."
 msgstr "এই মুহূর্তে কোনো সময় সার্ভার কনফিগার করা নেই।"
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
 "configured fallback list."
 msgstr ""
 "{servers}\n"
-"ConnMan প্রথমে সংযুক্ত নেটওয়ার্ক ঘোষণা করা সার্ভার ব্যবহার করে, তারপরে "
-"নিজের কনফিগার করা ফলব্যাক তালিকা।"
+"ConnMan প্রথমে সংযুক্ত নেটওয়ার্ক ঘোষণা করা সার্ভার ব্যবহার করে, তারপরে নিজের "
+"কনফিগার করা ফলব্যাক তালিকা।"
+
+msgid "Automatic date and time"
+msgstr "স্বয়ংক্রিয় তারিখ ও সময়"
 
 msgid "Time zone"
 msgstr "সময় অঞ্চল"
@@ -537,10 +1008,21 @@ msgstr "ঘড়ির অবস্থা রিফ্রেশ করুন"
 msgid ""
 "Disable automatic time before changing the clock. The selected date and time "
 "use the system timezone. The hardware clock remains in UTC."
-msgstr "ঘড়ি পরিবর্তনের আগে স্বয়ংক্রিয় সময় নিষ্ক্রিয় করুন। নির্বাচিত তারিখ ও সময় সিস্টেমের সময় অঞ্চল ব্যবহার করে। হার্ডওয়্যার ঘড়ি UTC-তে থাকে।"
+msgstr ""
+"ঘড়ি পরিবর্তনের আগে স্বয়ংক্রিয় সময় নিষ্ক্রিয় করুন। নির্বাচিত তারিখ ও সময় সিস্টেমের "
+"সময় অঞ্চল ব্যবহার করে। হার্ডওয়্যার ঘড়ি UTC-তে থাকে।"
 
 msgid "Local time"
 msgstr "স্থানীয় সময়"
+
+msgid "Hour"
+msgstr "ঘণ্টা"
+
+msgid "Minute"
+msgstr "মিনিট"
+
+msgid "Second"
+msgstr "সেকেন্ড"
 
 msgid "Set date and time"
 msgstr "তারিখ ও সময় সেট করুন"
@@ -568,6 +1050,9 @@ msgstr "টাইল"
 
 msgid "Style"
 msgstr "স্টাইল"
+
+msgid "Window previews"
+msgstr "উইন্ডো প্রিভিউ"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "টাস্কবারে এবং Alt+Tab-এ থাম্বনেইল দেখান।"
@@ -654,7 +1139,6 @@ msgstr "কোনো প্রিন্টার কনফিগার করা
 msgid "1 printer is configured"
 msgstr "1টি প্রিন্টার কনফিগার করা হয়েছে"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count}টি প্রিন্টার কনফিগার করা হয়েছে"
 
@@ -664,11 +1148,9 @@ msgstr "কোনো স্ক্যানার শনাক্ত হয়ন
 msgid "1 scanner detected"
 msgstr "1টি স্ক্যানার শনাক্ত হয়েছে"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count}টি স্ক্যানার শনাক্ত হয়েছে"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "মুদ্রণ চালু আছে, {printers}, {scanners}।"
 
@@ -678,7 +1160,9 @@ msgstr "প্রিন্টিং সক্রিয় করুন"
 msgid ""
 "Enabling printing starts discovery. Printer and scanner group access and the "
 "Document Scanner shortcut take effect at the next sign-in."
-msgstr "মুদ্রণ সক্রিয় করলে আবিষ্কার শুরু হবে। প্রিন্টার এবং স্ক্যানার গ্রুপ অ্যাক্সেস এবং ডকুমেন্ট স্ক্যানার শর্টকাট পরবর্তী সাইন-ইনে কার্যকর হবে।"
+msgstr ""
+"মুদ্রণ সক্রিয় করলে আবিষ্কার শুরু হবে। প্রিন্টার এবং স্ক্যানার গ্রুপ অ্যাক্সেস এবং ডকুমেন্ট "
+"স্ক্যানার শর্টকাট পরবর্তী সাইন-ইনে কার্যকর হবে।"
 
 msgid "Start service"
 msgstr "সার্ভিস শুরু করুন"
@@ -705,6 +1189,9 @@ msgstr "· জব গ্রহণ করছে না"
 msgid "Print test page"
 msgstr "টেস্ট পেজ প্রিন্ট করুন"
 
+msgid "UFLinux test page"
+msgstr "UFLinux টেস্ট পেজ"
+
 msgid "Pause"
 msgstr "বিরতি"
 
@@ -718,12 +1205,13 @@ msgstr "ডিফল্ট করুন"
 msgid "Remove"
 msgstr "সরান"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
 "steps as the first time."
-msgstr "{printer} এই কম্পিউটার থেকে সরিয়ে ফেলা হবে, এর জন্য সেট করা কিউ সহ। প্রিন্টারটির কিছু হবে না, এবং একে আবার যোগ করা প্রথমবারের মতোই।"
+msgstr ""
+"{printer} এই কম্পিউটার থেকে সরিয়ে ফেলা হবে, এর জন্য সেট করা কিউ সহ। প্রিন্টারটির "
+"কিছু হবে না, এবং একে আবার যোগ করা প্রথমবারের মতোই।"
 
 msgid "Remove this printer?"
 msgstr "প্রিন্টারটি সরান?"
@@ -773,7 +1261,10 @@ msgid ""
 "Pick a discovered device or type an address such as ipp://192.0.2.10/ipp/"
 "print. Leave the driver empty to use the printer's built-in driverless "
 "support."
-msgstr "একটি আবিষ্কৃত ডিভাইস নির্বাচন করুন অথবা ipp://192.0.2.10/ipp/print এর মতো একটি ঠিকানা লিখুন। প্রিন্টারের বিল্ট-ইন ড্রাইভারলেস সাপোর্ট ব্যবহার করতে ড্রাইভার খালি রাখুন।"
+msgstr ""
+"একটি আবিষ্কৃত ডিভাইস নির্বাচন করুন অথবা ipp://192.0.2.10/ipp/print এর মতো একটি "
+"ঠিকানা লিখুন। প্রিন্টারের বিল্ট-ইন ড্রাইভারলেস সাপোর্ট ব্যবহার করতে ড্রাইভার খালি "
+"রাখুন।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Printer name"
@@ -798,13 +1289,22 @@ msgstr "প্রিন্টারের নাম প্রয়োজন"
 msgid ""
 "Use 1 to 127 letters, digits, dot, underscore or hyphen, starting with a "
 "letter or digit"
-msgstr "1 থেকে 127টি বর্ণ, অঙ্ক, ডট, আন্ডারস্কোর বা হাইফেন ব্যবহার করুন, একটি বর্ণ বা অঙ্ক দিয়ে শুরু করুন"
+msgstr ""
+"1 থেকে 127টি বর্ণ, অঙ্ক, ডট, আন্ডারস্কোর বা হাইফেন ব্যবহার করুন, একটি বর্ণ বা অঙ্ক "
+"দিয়ে শুরু করুন"
 
 msgid "An address is required"
 msgstr "একটি ঠিকানা প্রয়োজন"
 
 msgid "The address cannot contain spaces"
 msgstr "ঠিকানায় ফাঁকা স্থান থাকতে পারবে না"
+
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"ঠিকানাটি ipp://, https://, socket://, lpd://, smb://, dnssd:// বা hp:// "
+"দিয়ে শুরু হতে হবে"
 
 msgid "Desktop sharing"
 msgstr "ডেস্কটপ শেয়ারিং"
@@ -848,11 +1348,12 @@ msgstr "স্ট্যাটাস রিফ্রেশ করুন"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight পেয়ারিং PIN দেয়নি।"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
-msgstr "৬০ সেকেন্ডের মধ্যে {code} ব্যবহার করুন। Moonlight Qt-এ, moonlight pair HOST --pin {code} চালান।"
+msgstr ""
+"৬০ সেকেন্ডের মধ্যে {code} ব্যবহার করুন। Moonlight Qt-এ, moonlight pair HOST --"
+"pin {code} চালান।"
 
 msgid "Ready for Moonlight connections"
 msgstr "Moonlight সংযোগের জন্য প্রস্তুত"
@@ -870,7 +1371,6 @@ msgstr "Moonlight বন্ধ আছে"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight ব্যবহার করতে uflinux-rds-moonlight ইনস্টল করুন।"
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} থেকে জোড়াবদ্ধ করার অনুরোধ"
 
@@ -880,29 +1380,34 @@ msgstr "মুনলাইটে প্রদর্শিত PIN"
 msgid "Enter client PIN"
 msgstr "Enter ক্লায়েন্ট PIN"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "ক্লায়েন্ট {client} বাতিল করুন"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "এই সিস্টেমে রিমোট ডেস্কটপ পরিষেবা ইনস্টল করা নেই।"
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "রিমোট ডেস্কটপ চালু আছে, পোর্ট {port}-এ সংযোগ গ্রহণ করছে।"
 
 msgid "Remote Desktop is off."
 msgstr "রিমোট ডেস্কটপ বন্ধ আছে."
 
+msgid "Share this desktop"
+msgstr "এই ডেস্কটপ শেয়ার করুন"
+
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
 "and at each boot."
-msgstr "অনুমোদিত ব্যবহারকারীরা নেটওয়ার্কের মাধ্যমে সংযোগ করতে পারেন। শেয়ারিং সাথে সাথে এবং প্রতিটি বুটে শুরু হবে।"
+msgstr ""
+"অনুমোদিত ব্যবহারকারীরা নেটওয়ার্কের মাধ্যমে সংযোগ করতে পারেন। শেয়ারিং সাথে সাথে "
+"এবং প্রতিটি বুটে শুরু হবে।"
 
 msgid ""
 "Both ports are reachable from every network this machine is joined to, so a "
 "non-standard port only hides the service."
-msgstr "এই মেশিন যুক্ত নেটওয়ার্কের প্রতিটি নেটওয়ার্ক থেকে উভয় পোর্টই পৌঁছানো যায়, তাই একটি নন-স্ট্যান্ডার্ড পোর্ট শুধুমাত্র সার্ভিসটি লুকিয়ে রাখে।"
+msgstr ""
+"এই মেশিন যুক্ত নেটওয়ার্কের প্রতিটি নেটওয়ার্ক থেকে উভয় পোর্টই পৌঁছানো যায়, তাই একটি "
+"নন-স্ট্যান্ডার্ড পোর্ট শুধুমাত্র সার্ভিসটি লুকিয়ে রাখে।"
 
 msgid "RDP port"
 msgstr "RDP পোর্ট"
@@ -919,7 +1424,9 @@ msgstr "ব্রাউজার ক্লায়েন্ট"
 msgid ""
 "The browser client is reached over HTTPS and never uses H.264, so it always "
 "falls back to QOI or RemoteFX."
-msgstr "ব্রাউজার ক্লায়েন্ট HTTPS-এর মাধ্যমে পৌঁছানো হয় এবং কখনোই H.264 ব্যবহার করে না, তাই এটি সবসময় QOI বা RemoteFX-তে ফলব্যাক করে।"
+msgstr ""
+"ব্রাউজার ক্লায়েন্ট HTTPS-এর মাধ্যমে পৌঁছানো হয় এবং কখনোই H.264 ব্যবহার করে না, তাই "
+"এটি সবসময় QOI বা RemoteFX-তে ফলব্যাক করে।"
 
 msgid "HTTPS for the browser client"
 msgstr "ব্রাউজার ক্লায়েন্টের জন্য HTTPS"
@@ -927,12 +1434,17 @@ msgstr "ব্রাউজার ক্লায়েন্টের জন্�
 msgid ""
 "Turning HTTPS off serves the browser client over plain HTTP, which sends the "
 "password unencrypted."
-msgstr "HTTPS বন্ধ করলে ব্রাউজার ক্লায়েন্ট প্লেইন HTTP-এর মাধ্যমে পরিবেশিত হয়, যা পাসওয়ার্ড অএনক্রিপ্টেড পাঠায়।"
+msgstr ""
+"HTTPS বন্ধ করলে ব্রাউজার ক্লায়েন্ট প্লেইন HTTP-এর মাধ্যমে পরিবেশিত হয়, যা পাসওয়ার্ড "
+"অএনক্রিপ্টেড পাঠায়।"
 
 msgid ""
 "The certificate is what browser clients see when they connect. A self-signed "
 "certificate shows a warning the first time each browser is used."
-msgstr "সার্টিফিকেট হলো সেই তথ্য যা ব্রাউজার ক্লায়েন্ট সংযোগ স্থাপন করার সময় দেখে। একটি স্ব-স্বাক্ষরিত সার্টিফিকেট প্রথমবার প্রতিটি ব্রাউজার ব্যবহার করার সময় একটি সতর্কবার্তা দেখায়।"
+msgstr ""
+"সার্টিফিকেট হলো সেই তথ্য যা ব্রাউজার ক্লায়েন্ট সংযোগ স্থাপন করার সময় দেখে। একটি স্ব-"
+"স্বাক্ষরিত সার্টিফিকেট প্রথমবার প্রতিটি ব্রাউজার ব্যবহার করার সময় একটি সতর্কবার্তা "
+"দেখায়।"
 
 msgid "Certificate"
 msgstr "সার্টিফিকেট"
@@ -952,7 +1464,9 @@ msgstr "ব্যক্তিগত কী নির্বাচন করুন
 msgid ""
 "The service reads the key as its own user, so keep both files outside your "
 "home directory."
-msgstr "সার্ভিসটি কীটি তার নিজের ইউজার হিসেবে পড়ে, তাই উভয় ফাইল আপনার হোম ডিরেক্টরির বাইরে রাখুন।"
+msgstr ""
+"সার্ভিসটি কীটি তার নিজের ইউজার হিসেবে পড়ে, তাই উভয় ফাইল আপনার হোম ডিরেক্টরির "
+"বাইরে রাখুন।"
 
 msgid "Apply certificate"
 msgstr "সার্টিফিকেট প্রয়োগ করুন"
@@ -963,7 +1477,10 @@ msgstr "সার্টিফিকেট ফাইল ও ব্যক্তি
 msgid ""
 "H.264 gives the smoothest picture but only native clients use it. A browser "
 "client never negotiates H.264 and always falls back to QOI or RemoteFX."
-msgstr "H.264 সবচেয়ে মসৃণ ছবি দেয়, কিন্তু শুধুমাত্র নেটিভ ক্লায়েন্টগুলি এটি ব্যবহার করে। ব্রাউজার ক্লায়েন্ট কখনো H.264 নেগোসিয়েট করে না এবং সবসময় QOI বা RemoteFX-তে ফিরে যায়।"
+msgstr ""
+"H.264 সবচেয়ে মসৃণ ছবি দেয়, কিন্তু শুধুমাত্র নেটিভ ক্লায়েন্টগুলি এটি ব্যবহার করে। "
+"ব্রাউজার ক্লায়েন্ট কখনো H.264 নেগোসিয়েট করে না এবং সবসময় QOI বা RemoteFX-তে "
+"ফিরে যায়।"
 
 msgid "Allow H.264"
 msgstr "H.264 অনুমতি দিন"
@@ -974,13 +1491,14 @@ msgstr "RemoteFX অনুমতি দিন"
 msgid "Hardware acceleration"
 msgstr "হার্ডওয়্যার অ্যাক্সিলারেশন"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "হার্ডওয়্যার এনকোডার পাওয়া গেছে: {device}."
 
 msgid ""
 "No hardware encoder found. H.264 uses the software encoder, which costs CPU."
-msgstr "কোনো হার্ডওয়্যার এনকোডার পাওয়া যায়নি। H.264 সফটওয়্যার এনকোডার ব্যবহার করে, যা CPU খরচ করে।"
+msgstr ""
+"কোনো হার্ডওয়্যার এনকোডার পাওয়া যায়নি। H.264 সফটওয়্যার এনকোডার ব্যবহার করে, যা "
+"CPU খরচ করে।"
 
 msgid "Sessions"
 msgstr "সেশন"
@@ -1014,7 +1532,6 @@ msgstr "সেশন শেষ করুন"
 msgid "Native client"
 msgstr "নেটিভ ক্লায়েন্ট"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · সংযুক্ত {since}"
 
@@ -1051,7 +1568,8 @@ msgstr "সংরক্ষণের অবস্থান"
 msgid ""
 "Screenshots and recordings use the same folder. Clear the path to use the "
 "default."
-msgstr "স্ক্রিনশট এবং রেকর্ডিং একই ফোল্ডার ব্যবহার করে। ডিফল্ট ব্যবহার করতে পাথটি খালি করুন।"
+msgstr ""
+"স্ক্রিনশট এবং রেকর্ডিং একই ফোল্ডার ব্যবহার করে। ডিফল্ট ব্যবহার করতে পাথটি খালি করুন।"
 
 msgid "Choose save location"
 msgstr "সংরক্ষণের অবস্থান নির্বাচন করুন"
@@ -1104,10 +1622,10 @@ msgstr "ব্যাকএন্ড"
 msgid "GPU screen recorder"
 msgstr "GPU স্ক্রিন রেকর্ডার"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
-msgstr "{state} — {formats}টি ছবির ফরম্যাট, {codecs}টি কোডেক, {containers}টি কনটেইনার"
+msgstr ""
+"{state} — {formats}টি ছবির ফরম্যাট, {codecs}টি কোডেক, {containers}টি কনটেইনার"
 
 msgid "Available"
 msgstr "উপলব্ধ"
@@ -1125,9 +1643,6 @@ msgstr "রেকর্ডার পরীক্ষা করা হচ্ছে
 msgid "Refresh"
 msgstr "রিফ্রেশ"
 
-msgid "Keyboard shortcuts"
-msgstr "কীবোর্ড শর্টকাট"
-
 msgid "Open the capture tool"
 msgstr "ক্যাপচার টুল খুলুন"
 
@@ -1142,10 +1657,6 @@ msgstr "প্রদর্শন অনুযায়ী টেক্সট স
 
 msgid "Align letters to pixels for small text"
 msgstr "ছোট টেক্সটের জন্য অক্ষরগুলো পিক্সেলের সাথে সারিবদ্ধ করা হয়"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "টেক্সট"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "পরিবর্তন দেখাতে কিছু অ্যাপ্লিকেশন বন্ধ করে আবার খুলতে হতে পারে।"
@@ -1175,8 +1686,286 @@ msgstr "টেক্সট প্রিভিউ"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "দ্রুতগামী খয়েরি শিয়ালটি অলস কুকুরের ওপর দিয়ে লাফ দেয়।"
 
-msgid "Window snapping"
-msgstr "উইন্ডো স্ন্যাপিং"
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "নীল"
+
+msgid "Teal"
+msgstr "নীল-সবুজ"
+
+msgid "Green"
+msgstr "সবুজ"
+
+msgid "Yellow"
+msgstr "হলুদ"
+
+msgid "Orange"
+msgstr "কমলা"
+
+msgid "Red"
+msgstr "লাল"
+
+msgid "Pink"
+msgstr "গোলাপি"
+
+msgid "Purple"
+msgstr "বেগুনি"
+
+msgid "Slate"
+msgstr "ধূসর"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "থিম প্রয়োগ করা হয়েছে। রং পুনরায় লোড করতে অ্যাপ ও ব্রাউজার আবার খুলুন।"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "পূর্বাবস্থায় ফিরিয়ে নিন"
+
+msgid "Accent color"
+msgstr "অ্যাকসেন্ট রং"
+
+msgid "Themes"
+msgstr "থিম"
+
+msgid "Custom themes"
+msgstr "কাস্টম থিম"
+
+msgid "Duplicate"
+msgstr "প্রতিলিপি করুন"
+
+msgid "Edit"
+msgstr "সম্পাদনা করুন"
+
+msgid "Import…"
+msgstr "আমদানি…"
+
+msgid "Export…"
+msgstr "রপ্তানি…"
+
+msgid "Delete"
+msgstr "মুছে ফেলুন"
+
+msgid "Create theme"
+msgstr "থিম তৈরি করুন"
+
+msgid "Copy"
+msgstr "কপি করুন"
+
+msgid "Blur and transparency"
+msgstr "ব্লার ও স্বচ্ছতা"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "উচ্চ কনট্রাস্ট সাময়িকভাবে কাস্টম রং ও ব্লার বন্ধ রাখে।"
+
+msgid "This theme always uses solid backgrounds."
+msgstr "এই থিম সবসময় অস্বচ্ছ পটভূমি ব্যবহার করে।"
+
+msgid "This theme always uses transparency."
+msgstr "এই থিম সবসময় স্বচ্ছতা ব্যবহার করে।"
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "প্যানেল ও সমর্থিত কন্ট্রোলগুলোর পেছনের পটভূমি নরম করে।"
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "হার্ডওয়্যার ব্লার পাওয়া যাওয়া পর্যন্ত ঘন পটভূমি ব্যবহার হবে।"
+
+msgid "Flatpak themes"
+msgstr "Flatpak থিম"
+
+msgid "Restore default theme"
+msgstr "ডিফল্ট থিম ফিরিয়ে আনুন"
+
+msgid "Delete this theme?"
+msgstr "এই থিমটি মুছে ফেলবেন?"
+
+msgid "The desktop will return to the default palette."
+msgstr "ডেস্কটপ ডিফল্ট প্যালেটে ফিরে যাবে।"
+
+msgid "UFlinux themes"
+msgstr "UFlinux থিম"
+
+msgid "Choose a local file."
+msgstr "একটি স্থানীয় ফাইল বেছে নিন।"
+
+msgid "Invalid theme file"
+msgstr "অবৈধ থিম ফাইল"
+
+msgid "Custom theme"
+msgstr "কাস্টম থিম"
+
+msgid "Name"
+msgstr "নাম"
+
+msgid "Follow system"
+msgstr "সিস্টেম অনুসরণ করুন"
+
+msgid "Always on"
+msgstr "সবসময় চালু"
+
+msgid "Always off"
+msgstr "সবসময় বন্ধ"
+
+msgid "Transparency"
+msgstr "স্বচ্ছতা"
+
+msgid "Light"
+msgstr "হালকা"
+
+msgid "Dark"
+msgstr "গাঢ়"
+
+msgid "Window"
+msgstr "উইন্ডো"
+
+msgid "View"
+msgstr "দৃশ্য"
+
+msgid "Sidebar"
+msgstr "সাইডবার"
+
+msgid "Header bar"
+msgstr "হেডার বার"
+
+msgid "Card"
+msgstr "কার্ড"
+
+msgid "Window transparency (%)"
+msgstr "উইন্ডো স্বচ্ছতা (%)"
+
+msgid "Window background"
+msgstr "উইন্ডো পটভূমি"
+
+msgid "Main content"
+msgstr "মূল বিষয়বস্তু"
+
+msgid "Sidebar transparency (%)"
+msgstr "সাইডবার স্বচ্ছতা (%)"
+
+msgid "Header bars"
+msgstr "হেডার বার"
+
+msgid "Cards"
+msgstr "কার্ড"
+
+msgid "Dialogs"
+msgstr "সংবাদাল"
+
+msgid "Buttons and inputs"
+msgstr "বাটন ও ইনপুট"
+
+msgid "Desktop transparency (%)"
+msgstr "ডেস্কটপ স্বচ্ছতা (%)"
+
+msgid "Start menu"
+msgstr "স্টার্ট মেনু"
+
+msgid "Quick settings"
+msgstr "দ্রুত সেটিংস"
+
+msgid "Menus and popovers"
+msgstr "মেনু ও পপওভার"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "সূচনাবার্তা"
+
+msgid "Volume and brightness"
+msgstr "ভলিউম ও উজ্জ্বলতা"
+
+msgid "Overview and snap layouts"
+msgstr "ওভারভিউ ও স্ন্যাপ লেআউট"
+
+msgid "Lock and sign-in cards"
+msgstr "লক ও সাইন-ইন কার্ড"
+
+msgid "Reset transparency levels"
+msgstr "স্বচ্ছতার স্তর রিসেট করুন"
+
+msgid "Save and apply"
+msgstr "সংরক্ষণ ও প্রয়োগ করুন"
+
+msgid "That theme name is already in use."
+msgstr "ওই থিমের নামটি ইতিমধ্যে ব্যবহৃত হচ্ছে।"
+
+msgid "The theme library is full."
+msgstr "থিমের লাইব্রেরি পূর্ণ।"
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Flatpak অ্যাপে থিম প্রয়োগ করুন"
+
+msgid "No Flatpak apps installed."
+msgstr "কোনো Flatpak অ্যাপ ইনস্টল করা নেই।"
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "সম্পূর্ণ GTK 3 স্টাইলিং পেতে দুটি adw-gtk3 Flatpak থিমই ইনস্টল করুন।"
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak অ্যাপের তালিকা দেখানো যায়নি।"
+
+msgid "Sign-in theme"
+msgstr "লগইন থিম"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"সবার জন্য স্থানীয় ও Moonlight লগইনে এটি প্রয়োগ হয়। কাস্টম রংগুলো এই ডিভাইসে কপি "
+"করা হয়।"
+
+msgid "Theme"
+msgstr "থিম"
+
+msgid "Sign-in theme saved"
+msgstr "লগইন থিম সংরক্ষিত হয়েছে"
+
+msgid "Desktop layout applied"
+msgstr "ডেস্কটপ লেআউট প্রয়োগ হয়েছে"
+
+msgid "Bottom"
+msgstr "নিচে"
+
+msgid "Left"
+msgstr "বাম"
+
+msgid "Right"
+msgstr "ডান"
+
+msgid "Top"
+msgstr "ওপরে"
+
+msgid "Dock position"
+msgstr "ডক অবস্থান"
+
+msgid "Taskbar position"
+msgstr "টাস্কবার অবস্থান"
+
+msgid "Automatically hide dock"
+msgstr "ডক স্বয়ংক্রিয়ভাবে লুকান"
+
+msgid "Global menu"
+msgstr "গ্লোবাল মেনু"
+
+msgid "Show supported application menus in the top panel"
+msgstr "ওপরের প্যানেলে সমর্থিত অ্যাপ্লিকেশন মেনু দেখান"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"একটি উইন্ডো টেনে উপরের মাঝখানে নিয়ে গিয়ে একটি টাইলের ওপর ছেড়ে দিন। সর্বোচ্চ "
+"করতে উপরের প্রান্তের অন্য অংশে টানুন।"
+
+msgid "Tiling flyout"
+msgstr "টাইলিং ফ্লাইআউট"
+
+msgid "Show drag indicator"
+msgstr "ড্র্যাগ ইন্ডিকেটর দেখান"
+
+msgid "Placement preview"
+msgstr "প্লেসমেন্ট প্রিভিউ"
+
+msgid "Enable keyboard shortcut"
+msgstr "কীবোর্ড শর্টকাট সক্রিয় করুন"
 
 msgid "Low"
 msgstr "কম"
@@ -1195,15 +1984,15 @@ msgstr "অ্যাক্টিভেশন সংবেদনশীলতা"
 msgid "Window gaps"
 msgstr "উইন্ডো ফাঁক"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "স্ন্যাপ করা উইন্ডোর চারপাশের জায়গা, লজিক্যাল পিক্সেলে"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Layouts"
 msgstr "বিন্যাস"
 
 msgid "New Layout"
 msgstr "নতুন বিন্যাস"
-
-msgid "Restore Defaults"
-msgstr "ডিফল্ট ফিরিয়ে আনুন"
 
 msgid "Restore default layouts and settings?"
 msgstr "ডিফল্ট বিন্যাস ও সেটিংস পুনরুদ্ধার করবেন?"
@@ -1215,7 +2004,9 @@ msgstr "এটি আপনার কাস্টম বিন্যাসগু
 msgid "Restore"
 msgstr "পুনরুদ্ধার করুন"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout} দেখান"
+
 msgid "{layout} options"
 msgstr "{layout} অপশন"
 
@@ -1228,6 +2019,12 @@ msgstr "পরে নিন"
 msgid "Delete layout?"
 msgstr "বিন্যাস মুছে ফেলুন?"
 
+msgid "Tile {number}"
+msgstr "টাইল {number}"
+
+msgid "Divider {number}"
+msgstr "বিভাজক {number}"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Edit Layout"
 msgstr "লেআউট সম্পাদনা করুন"
@@ -1239,17 +2036,15 @@ msgid "Layout name"
 msgstr "বিন্যাসের নাম"
 
 msgid "Select a tile to split it. Drag a divider or adjust its position below."
-msgstr "বিভক্ত করতে একটি টাইল নির্বাচন করুন। একটি বিভাজক টানুন বা নিচে এর অবস্থান সামঞ্জস্য করুন।"
+msgstr ""
+"বিভক্ত করতে একটি টাইল নির্বাচন করুন। একটি বিভাজক টানুন বা নিচে এর অবস্থান সামঞ্জস্য "
+"করুন।"
 
 msgid "Tile or divider"
 msgstr "টাইল বা বিভাজক"
 
 msgid "Divider position in percent"
 msgstr "শতাংশে বিভাজকের অবস্থান"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "পূর্বাবস্থায় ফিরিয়ে নিন"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Merge"
@@ -1285,16 +2080,15 @@ msgstr "লগইন স্ক্রিন"
 msgid ""
 "Applies to local and Moonlight sign-in for everyone. Unlocking still shows "
 "the current user."
-msgstr "সবার জন্য স্থানীয় ও Moonlight লগইনে এটি প্রযোজ্য। আনলক করলেও বর্তমান ব্যবহারকারীই দেখানো হবে।"
+msgstr ""
+"সবার জন্য স্থানীয় ও Moonlight লগইনে এটি প্রযোজ্য। আনলক করলেও বর্তমান ব্যবহারকারীই "
+"দেখানো হবে।"
 
 msgid "Hide user accounts on the sign-in screen"
 msgstr "লগইন স্ক্রিনে ব্যবহারকারীর অ্যাকাউন্ট লুকিয়ে রাখুন"
 
 msgid "Administrator"
 msgstr "ব্যবস্থাপক"
-
-msgid "Standard"
-msgstr "আদর্শ"
 
 msgid "No local profile"
 msgstr "কোনো স্থানীয় প্রোফাইল নেই"
@@ -1331,10 +2125,14 @@ msgstr "অ্যাকাউন্টের ধরন"
 
 msgid ""
 "Administrators can install software, manage users and change system settings."
-msgstr "ব্যবস্থাপকরা সফটওয়্যার ইনস্টল করতে পারেন, ব্যবহারকারীদের পরিচালনা করতে পারেন এবং সিস্টেম সেটিংস পরিবর্তন করতে পারেন।"
+msgstr ""
+"ব্যবস্থাপকরা সফটওয়্যার ইনস্টল করতে পারেন, ব্যবহারকারীদের পরিচালনা করতে পারেন এবং "
+"সিস্টেম সেটিংস পরিবর্তন করতে পারেন।"
 
 msgid "Standard users can use apps and manage their own files and preferences."
-msgstr "আদর্শ ব্যবহারকারীরা অ্যাপ ব্যবহার করতে পারেন এবং নিজের ফাইল ও পছন্দ পরিচালনা করতে পারেন।"
+msgstr ""
+"আদর্শ ব্যবহারকারীরা অ্যাপ ব্যবহার করতে পারেন এবং নিজের ফাইল ও পছন্দ পরিচালনা করতে "
+"পারেন।"
 
 msgid "Reset Password"
 msgstr "পাসওয়ার্ড রিসেট করুন"
@@ -1345,7 +2143,9 @@ msgstr "ব্যবহারকারী সরান…"
 msgid ""
 "Use up to 31 lowercase letters, numbers, underscores or hyphens. Start with "
 "a letter or underscore."
-msgstr "সর্বোচ্চ 31টি ছোট হাতের অক্ষর, সংখ্যা, আন্ডারস্কোর বা হাইফেন ব্যবহার করুন। একটি অক্ষর বা আন্ডারস্কোর দিয়ে শুরু করুন।"
+msgstr ""
+"সর্বোচ্চ 31টি ছোট হাতের অক্ষর, সংখ্যা, আন্ডারস্কোর বা হাইফেন ব্যবহার করুন। একটি অক্ষর "
+"বা আন্ডারস্কোর দিয়ে শুরু করুন।"
 
 msgid "That username is already taken."
 msgstr "এই ব্যবহারকারীর নাম ইতিমধ্যে ব্যবহৃত হয়েছে।"
@@ -1359,7 +2159,9 @@ msgstr "হোম ফোল্ডার মুছে ফেলুন"
 msgid ""
 "Leave off to keep files in /home/.uflinux-removed/ for an administrator to "
 "recover."
-msgstr "অফ রাখুন, যাতে ফাইলগুলো /home/.uflinux-removed/ এ থেকে যায় ও একজন ব্যবস্থাপক তা পুনরুদ্ধার করতে পারেন।"
+msgstr ""
+"অফ রাখুন, যাতে ফাইলগুলো /home/.uflinux-removed/ এ থেকে যায় ও একজন ব্যবস্থাপক তা "
+"পুনরুদ্ধার করতে পারেন।"
 
 msgid "Enter a name of up to 128 characters without commas or colons."
 msgstr "কমা বা কোলন ছাড়া সর্বোচ্চ 128 অক্ষরের একটি নাম লিখুন।"
@@ -1388,7 +2190,6 @@ msgstr "পাসওয়ার্ড দুটি মেলেনি।"
 msgid "The current password is too long."
 msgstr "বর্তমান পাসওয়ার্ড অনেক লম্বা।"
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1400,7 +2201,6 @@ msgstr "ফাইলগুলো স্থায়ীভাবে মুছে 
 msgid "Delete Files"
 msgstr "ফাইল মুছে ফেলুন"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "একজন ব্যবস্থাপক {path} থেকে ফাইলগুলো পুনরুদ্ধার করতে পারবেন।"
 
@@ -1414,7 +2214,8 @@ msgid "User created."
 msgstr "ব্যবহারকারী তৈরি হয়েছে।"
 
 msgid "Account updated. The new role takes effect at the next sign-in."
-msgstr "অ্যাকাউন্ট হালনাগাদ করা হয়েছে। পরবর্তী লগইনের সময় থেকে নতুন ভূমিকা কার্যকর হবে।"
+msgstr ""
+"অ্যাকাউন্ট হালনাগাদ করা হয়েছে। পরবর্তী লগইনের সময় থেকে নতুন ভূমিকা কার্যকর হবে।"
 
 msgid "Account updated."
 msgstr "অ্যাকাউন্ট হালনাগাদ করা হয়েছে।"
@@ -1437,18 +2238,26 @@ msgstr "একটি ভিন্ন অনুসন্ধান চেষ্ট
 msgid "This setting is unavailable on this device."
 msgstr "এই সেটিংসটি এই ডিভাইসে অনুপলব্ধ।"
 
+msgid "Connectivity"
+msgstr "কানেক্টিভিটি"
+
+msgid "Personalization"
+msgstr "ব্যক্তিগতকরণ"
+
+msgid "System"
+msgstr "সিস্টেম"
+
 msgid "Applying…"
 msgstr "প্রয়োগ করুন"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "সেটিং"
 
 msgid "Search settings"
 msgstr "সেটিংস অনুসন্ধান"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "জানালার ফাঁক 0 থেকে 128 পিক্সেলের মধ্যে হতে হবে"
+
+msgid "Incoming"
+msgstr "ইনকামিং"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth পরিষেবা খুঁজতে sdptool প্রয়োজন"
@@ -1507,9 +2316,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "স্ক্রীন"
-
-msgid "Window"
-msgstr "উইন্ডো"
 
 msgid "Area"
 msgstr "এলাকা"
@@ -1645,6 +2451,9 @@ msgstr "এই কম্পিউটার"
 msgid "Recycle Bin"
 msgstr "আবর্জনা"
 
+msgid "Unknown theme or accent"
+msgstr "অজানা থিম বা অ্যাকসেন্ট"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Text Document"
 msgstr "টেক্সট ডকুমেন্ট"
@@ -1703,7 +2512,9 @@ msgstr "নিয়ন্ত্রণ অনুপস্থিত"
 msgid ""
 "Use bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|"
 "set"
-msgstr "bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|set ব্যবহার করুন"
+msgstr ""
+"bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|set "
+"ব্যবহার করুন"
 
 msgid "Choose a power profile"
 msgstr "একটি পাওয়ার প্রোফাইল নির্বাচন করুন"
@@ -1722,7 +2533,11 @@ msgid ""
 "mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
 "status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|"
 "bluetooth status|vpn start|request|system-request < request.json"
-msgstr "ব্যবহার: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|mute|mic-mute|power-profile power-saver/balanced/performance|mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn start|request|system-request < request.json"
+msgstr ""
+"ব্যবহার: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
+"mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
+"status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|"
+"bluetooth status|vpn start|request|system-request < request.json"
 
 msgid "No user D-Bus session is available"
 msgstr "ব্যবহারকারীর D-Bus সেশন অনুপলব্ধ"
@@ -1730,7 +2545,6 @@ msgstr "ব্যবহারকারীর D-Bus সেশন অনুপল�
 msgid "Applications could not be loaded"
 msgstr "অ্যাপ্লিকেশনগুলি লোড করা যায়নি"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "সেটিংস খোলা যায়নি: {error}"
 
@@ -1769,12 +2583,20 @@ msgstr "ফাইলসে দেখান"
 msgid "Move to Trash"
 msgstr "ট্র্যাশে সরান"
 
+msgid "More"
+msgstr "আরও"
+
+msgid "Missing panel name"
+msgstr "প্যানেলের নাম অনুপস্থিত"
+
+msgid "Unknown panel: {panel}"
+msgstr "অজানা প্যানেল: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "ডেস্কটপ বন্ধ হচ্ছে"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "সূচনাবার্তা"
+msgid "UFlinux Desktop"
+msgstr "UFlinux ডেস্কটপ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1800,16 +2622,84 @@ msgstr "সংকুচিত করুন"
 msgid "Mute banners from this app"
 msgstr "এই অ্যাপ্লিকেশন থেকে ব্যানার নীরব করুন"
 
+msgid "On-screen display"
+msgstr "স্ক্রিন প্রদর্শন"
+
+msgid "Built-in display"
+msgstr "এন্টেড স্ক্রিন"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "শব্দ"
+
+msgid "Volume"
+msgstr "ভলিউম"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "উজ্জ্বলতা"
+
 msgid "Search apps and files"
 msgstr "অ্যাপ্লিকেশন এবং ফাইল অনুসন্ধান করুন"
 
 msgid "Search apps"
 msgstr "অ্যাপ অনুসন্ধান"
 
+msgid "Rename folder"
+msgstr "ফোল্ডারের নাম পরিবর্তন করুন"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "পূর্ববর্তী"
+
+msgid "Show applications"
+msgstr "অ্যাপ্লিকেশন দেখান"
+
+msgid "New window"
+msgstr "নতুন উইন্ডো"
+
+msgid "Unpin from taskbar"
+msgstr "টাস্কবার থেকে আনপিন করুন"
+
+msgid "Pin to taskbar"
+msgstr "টাস্কবারে পিন করুন"
+
+msgid "Remove from folder"
+msgstr "ফোল্ডার থেকে সরান"
+
+msgid "Remove folder"
+msgstr "ফোল্ডার সরান"
+
+msgid "Folder"
+msgstr "ফোল্ডার"
+
+msgid "Files and folders"
+msgstr "ফাইল এবং ফোল্ডার"
+
+msgid "Could not open file"
+msgstr "ফাইলটি খোলা যায়নি"
+
+msgid "Searching…"
+msgstr "অনুসন্ধান করা হচ্ছে..."
+
+msgid "No results"
+msgstr "কোনো ফলাফল নেই"
+
+msgid "Close"
+msgstr "বন্ধ করুন"
+
+msgid "The application layout changed on disk"
+msgstr "ডিস্কে অ্যাপ্লিকেশন লেআউট বদলে গেছে"
+
+msgid "Could not save application layout"
+msgstr "অ্যাপ্লিকেশন লেআউট সংরক্ষণ করা যায়নি"
+
+msgid "Application layout writer stopped"
+msgstr "অ্যাপ্লিকেশন লেআউট রাইটার থেমে গেছে"
+
 msgid "Show 1 hidden icon"
 msgstr "1টি লুকানো আইকন দেখান"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count}টি লুকানো আইকন দেখান"
 
@@ -1819,24 +2709,17 @@ msgstr "টাস্কবার লঞ্চার সেভ করা যা�
 msgid "Application unavailable"
 msgstr "অ্যাপ্লিকেশন অনুপলব্ধ"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} খুঁজে পাওয়া যায়নি। আনপিন করতে এর আইকনে ডান-ক্লিক করুন।"
+
+msgid "Could not launch application"
+msgstr "অ্যাপ্লিকেশন চালু করা যায়নি"
 
 msgid "Close window"
 msgstr "উইন্ডো বন্ধ করুন"
 
-msgid "New Window"
-msgstr "নতুন উইন্ডো"
-
 msgid "Activate"
 msgstr "সক্রিয করুন"
-
-msgid "Unpin from taskbar"
-msgstr "টাস্কবার থেকে আনপিন করুন"
-
-msgid "Pin to taskbar"
-msgstr "টাস্কবারে পিন করুন"
 
 msgid "Close all windows"
 msgstr "সব উইন্ডো বন্ধ করুন"
@@ -1850,14 +2733,17 @@ msgstr "শুরু"
 msgid "Search (Super+S)"
 msgstr "অনুসন্ধান (Super+S)"
 
-msgid "Search"
-msgstr "অনুসন্ধান"
-
 msgid "Overview (Super+Tab)"
 msgstr "সংক্ষিপ্ত বর্ণনা (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "ডেস্কটপ দেখাও (Super+D)"
+
+msgid "Activities"
+msgstr "কার্যকলাপ"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux ডক"
 
 msgid "Hidden icons"
 msgstr "লুকানো আইকন"
@@ -1870,7 +2756,6 @@ msgstr "Bluetooth বন্ধ"
 msgid "Bluetooth on"
 msgstr "Bluetooth চালু"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} সংযুক্ত"
 
@@ -1887,14 +2772,26 @@ msgstr "পূর্ববর্তী উইন্ডো"
 msgid "Next window"
 msgstr "পরবর্তী উইন্ডো"
 
-msgid "Stop recording"
-msgstr "রেকর্ডিং থামান"
+msgid "Close {title}"
+msgstr "{title} বন্ধ করুন"
+
+msgid "Preview of {title}"
+msgstr "{title}-এর প্রিভিউ"
 
 msgid "Pause recording"
 msgstr "রেকর্ডিং বিরতি দিন"
 
+msgid "Stop recording"
+msgstr "রেকর্ডিং থামান"
+
+msgid "Resume recording"
+msgstr "রেকর্ডিং পুনরায় শুরু করুন"
+
 msgid "Starting…"
 msgstr "শুরু হচ্ছে…"
+
+msgid "Software encoding"
+msgstr "সফটওয়্যার এনকোডিং"
 
 msgid "Capture worker stopped"
 msgstr "ক্যাপচার ওয়ার্কার বন্ধ হয়েছে"
@@ -1922,6 +2819,12 @@ msgstr "লোড হচ্ছে..."
 msgid "Bluetooth"
 msgstr "ব্লুটুথ"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "পয়েন্টিং ডিভাইস"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "প্রদর্শন"
@@ -1933,9 +2836,6 @@ msgstr "শব্দ"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "পাওয়ার"
-
-msgid "Performance"
-msgstr "পারফরম্যান্স"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Default Applications"
@@ -1950,9 +2850,6 @@ msgstr "ব্যবহারকারী"
 msgid "Appearance"
 msgstr "দৃশ্যমানতা"
 
-msgid "Desktop"
-msgstr "ডেস্কটপ"
-
 msgid "Window Tiling"
 msgstr "উইন্ডো টাইলিং"
 
@@ -1961,9 +2858,6 @@ msgstr "স্ক্রিন ক্যাপচার"
 
 msgid "Remote Desktop"
 msgstr "রিমোট ডেস্কটপ"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA গ্রাফিক্স"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -1999,11 +2893,14 @@ msgstr "সেটিংস পরিষেবা অনুপলব্ধ।"
 msgid ""
 "The settings service could not start. Check the session D-Bus and service "
 "package."
-msgstr "সেটিংস পরিষেবা শুরু করা যায়নি। সেশনের D-Bus এবং পরিষেবা প্যাকেজ পরীক্ষা করুন।"
+msgstr ""
+"সেটিংস পরিষেবা শুরু করা যায়নি। সেশনের D-Bus এবং পরিষেবা প্যাকেজ পরীক্ষা করুন।"
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "ডেস্কটপ অনুমোদন এজেন্ট চালু করা যায়নি: {error}"
+
+msgid "The connection is no longer available"
+msgstr "সংযোগটি আর নেই"
 
 msgid "Loading settings…"
 msgstr "সেটিংস লোড হচ্ছে…"
@@ -2067,6 +2964,48 @@ msgstr "আংশিকভাবে অনুবাদিত · ইংরেজ�
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux যেখানে অনুবাদ উপলব্ধ নয় সেখানে ইংরেজি ব্যবহার করবে"
 
+msgid "Invalid window list"
+msgstr "অবৈধ উইন্ডো তালিকা"
+
+msgid "Capture cancelled"
+msgstr "ক্যাপচার বাতিল হয়েছে"
+
+msgid "Missing session object"
+msgstr "সেশন অবজেক্ট নেই"
+
+msgid "Missing stream object"
+msgstr "স্ট্রিম অবজেক্ট নেই"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire ফ্রেম অনুপলব্ধ"
+
+msgid "Invalid window crop"
+msgstr "অবৈধ উইন্ডো ক্রপ"
+
+msgid "Frame exceeds capture limit"
+msgstr "ফ্রেম ক্যাপচার সীমা অতিক্রম করেছে"
+
+msgid "Invalid window stride"
+msgstr "অবৈধ উইন্ডো স্ট্রাইড"
+
+msgid "Missing capture pipeline"
+msgstr "ক্যাপচার পাইপলাইন নেই"
+
+msgid "Missing frame sink"
+msgstr "ফ্রেম সিঙ্ক নেই"
+
+msgid "No frame format"
+msgstr "কোনো ফ্রেম ফরম্যাট নেই"
+
+msgid "No frame"
+msgstr "কোনো ফ্রেম নেই"
+
+msgid "Invalid capture region"
+msgstr "অবৈধ ক্যাপচার অঞ্চল"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire ফ্রেম কাটা হয়েছে"
+
 msgid "Output"
 msgstr "আউটপুট"
 
@@ -2100,17 +3039,14 @@ msgstr "আউটপুট ভলিউম"
 msgid "Device profiles"
 msgstr "ডিভাইস প্রোফাইল"
 
-msgid "Applications"
-msgstr "অ্যাপ্লিকেশনগুলি"
-
 msgid "Applications using this device will appear here."
 msgstr "এই ডিভাইস ব্যবহারকারী অ্যাপ্লিকেশনগুলো এখানে প্রদর্শিত হবে।"
 
 msgid "Mute application"
 msgstr "অ্যাপ্লিকেশন মিউট করুন"
 
-msgid "Volume"
-msgstr "ভলিউম"
+msgid "Mute"
+msgstr "নীরব"
 
 msgid "Balance (left → right)"
 msgstr "ভারসাম্য (বাম → ডান)"
@@ -2123,10 +3059,6 @@ msgstr "ইনপুট ডিভাইস নির্বাচন করুন
 
 msgid "Choose output device"
 msgstr "আউটপুট ডিভাইস নির্বাচন করুন"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "পূর্ববর্তী"
 
 msgid "(selected)"
 msgstr "(নির্বাচিত)"
@@ -2161,11 +3093,9 @@ msgstr "রেডিও বন্ধ · এয়ারপ্লেন মোড
 msgid "No devices connected"
 msgstr "কোনো ডিভাইস সংযুক্ত নেই"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "সংযুক্ত · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count}টি ডিভাইস সংযুক্ত"
@@ -2180,7 +3110,6 @@ msgstr "প্রাপ্তি থামান"
 msgid "Receive Files"
 msgstr "ফাইল প্রাপ্ত করুন"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}-এর সাথে পেয়ারিং"
 
@@ -2254,12 +3183,8 @@ msgstr "শিরোনাম ও প্রিভিউ"
 msgid "Show"
 msgstr "দেখান"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "ডিভাইস মডিউল · {module}"
-
-msgid "Name"
-msgstr "নাম"
 
 msgid "Rename"
 msgstr "নাম পরিবর্তন করুন"
@@ -2274,12 +3199,12 @@ msgstr "ডিভাইসে আস্থা রাখুন"
 msgid "Forget Device…"
 msgstr "ডিভাইস ভুলে যান…"
 
-msgid "Forget Device?"
-msgstr "ডিভাইস ভুলে যাবেন?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr "এতে পেয়ারিং এবং সংরক্ষিত পছন্দগুলো মুছে যাবে। আপনাকে আবার পেয়ার করতে হবে।"
+
+msgid "Forget Device?"
+msgstr "ডিভাইস ভুলে যাবেন?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Forget Device"
@@ -2288,18 +3213,15 @@ msgstr "ডিভাইসটি ভুলে যান"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth এর মাধ্যমে পাঠান"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count}টি ফাইলের জন্য জোড়াবদ্ধ একটি ডিভাইস বেছে নিন"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "প্রথমে Bluetooth চালু করুন এবং একটি ডিভাইস পেয়ার করুন।"
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · চার্জ হচ্ছে"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2317,9 +3239,6 @@ msgstr "ডিফল্ট সেট করুন"
 
 msgid "Unmute"
 msgstr "নীরবতা সরান"
-
-msgid "Mute"
-msgstr "নীরব"
 
 msgid "Refresh live readings"
 msgstr "লাইভ রিডিং রিফ্রেশ করুন"
@@ -2360,7 +3279,6 @@ msgstr "পেয়ার"
 msgid "Presets"
 msgstr "প্রিসেট"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "সর্বশেষ সংযোগ · {time}"
 
@@ -2404,7 +3322,10 @@ msgid ""
 "Opening activity reads the watch once. Folder sync replaces a JSON file with "
 "the latest readings. Anyone with access to that folder may see them. Turning "
 "sync off leaves exported files in place."
-msgstr "অ্যাক্টিভিটি খোলার সময় ঘড়িটি একবার পড়া হয়। ফোল্ডার সিঙ্ক সর্বশেষ রিডিং দিয়ে একটি JSON ফাইল প্রতিস্থাপন করে। যে ব্যক্তি সেই ফোল্ডারে প্রবেশাধিকার রাখে, তারা সেগুলো দেখতে পারে। সিঙ্ক বন্ধ করলে রপ্তানিকৃত ফাইলগুলো সেখানেই থেকে যায়।"
+msgstr ""
+"অ্যাক্টিভিটি খোলার সময় ঘড়িটি একবার পড়া হয়। ফোল্ডার সিঙ্ক সর্বশেষ রিডিং দিয়ে একটি "
+"JSON ফাইল প্রতিস্থাপন করে। যে ব্যক্তি সেই ফোল্ডারে প্রবেশাধিকার রাখে, তারা সেগুলো "
+"দেখতে পারে। সিঙ্ক বন্ধ করলে রপ্তানিকৃত ফাইলগুলো সেখানেই থেকে যায়।"
 
 msgid "Low battery alert (%)"
 msgstr "কম ব্যাটারি সতর্কতা (%)"
@@ -2457,7 +3378,12 @@ msgstr "কোনো প্রিসেট নেই"
 msgid ""
 "Play audio in an app to list it here. A linked preset applies when playback "
 "opens. The connection preset returns when the last matching stream closes."
-msgstr "এখানে তালিকাভুক্ত করতে একটি অ্যাপে অডিও প্লে করুন। একটি লিঙ্ক করা প্রিসেট প্লেব্যাক খুললে প্রয়োগ হয়। সংযোগ প্রিসেটটি শেষ মিলিত স্ট্রিম বন্ধ হলে ফিরে আসে।"
+msgstr ""
+"এখানে তালিকাভুক্ত করতে একটি অ্যাপে অডিও প্লে করুন। একটি লিঙ্ক করা প্রিসেট প্লেব্যাক "
+"খুললে প্রয়োগ হয়। সংযোগ প্রিসেটটি শেষ মিলিত স্ট্রিম বন্ধ হলে ফিরে আসে।"
+
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr "এই রেজোলিউশন ও রিফ্রেশ হার শুধু একটি রিফ্রেশ মোডের সুযোগ দেয়।"
 
 msgid "Display layout"
 msgstr "প্রদর্শন বিন্যাস"
@@ -2507,6 +3433,23 @@ msgstr "সজ্জা"
 msgid "Variable refresh rate"
 msgstr "ভেরিয়েবল রিফ্রেশ রেট"
 
+msgid "High dynamic range (HDR)"
+msgstr "উচ্চ ডাইনামিক রেঞ্জ (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr "কোনো HDR মোড উপলব্ধ নেই। DisplayPort MST চালু থাকলে SST চেষ্টা করুন।"
+
+msgid "No HDR mode is available on this connection."
+msgstr "এই সংযোগে কোনো HDR মোড উপলব্ধ নেই।"
+
+msgid "6-bit color (SDR only)"
+msgstr "6-বিট রং (শুধু SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr "কিছু প্রদর্শনে বেশি রেজোলিউশন বা রিফ্রেশ রেট চলার জন্য রঙের নির্ভুলতা কমায়।"
+
 msgid "Position"
 msgstr "অবস্থান"
 
@@ -2519,14 +3462,9 @@ msgstr "উল্লম্ব অবস্থান"
 msgid "Apply display settings"
 msgstr "প্রদর্শন সেটিংস প্রয়োগ করুন"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "উজ্জ্বলতা"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "নিয়ন্ত্রণযোগ্য ব্যাকলাইট বা DDC/CI প্রদর্শন সনাক্ত করা যায়নি।"
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2549,7 +3487,9 @@ msgid "Revert"
 msgstr "পূর্বাবস্থায় ফিরুন"
 
 msgid "The new settings stay until they revert on their own in a few seconds."
-msgstr "নতুন সেটিংস কয়েক সেকেন্ড পরে স্বয়ংক্রিয়ভাবে আগের অবস্থায় ফিরে না যাওয়া পর্যন্ত থাকবে."
+msgstr ""
+"নতুন সেটিংস কয়েক সেকেন্ড পরে স্বয়ংক্রিয়ভাবে আগের অবস্থায় ফিরে না যাওয়া পর্যন্ত "
+"থাকবে."
 
 msgid "Bluetooth Settings…"
 msgstr "Bluetooth সেটিংস…"
@@ -2624,7 +3564,9 @@ msgstr "ওয়াইরগার্ড কনফিগারেশন ইম�
 
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
-msgstr "এখনও কোনো ভিপিএন সংযোগ নেই। একটি যোগ করতে একটি ওয়্যারগার্ড ক্লায়েন্ট কনফিগারেশন ইমপোর্ট করুন।"
+msgstr ""
+"এখনও কোনো ভিপিএন সংযোগ নেই। একটি যোগ করতে একটি ওয়্যারগার্ড ক্লায়েন্ট কনফিগারেশন "
+"ইমপোর্ট করুন।"
 
 msgid "VPN connection"
 msgstr "ভিপিএন সংযোগ"
@@ -2639,17 +3581,27 @@ msgstr "সংযোগ বিফল"
 msgid "Disconnected"
 msgstr "বিছিন্ন"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
-msgstr "{profile} তালিকা থেকে সরানো হবে। আপনি যে ফাইলটি ইমপোর্ট করেছেন তা যথাস্থানে থাকবে, তাই আপনি একে আবার যোগ করতে পারবেন।"
+msgstr ""
+"{profile} তালিকা থেকে সরানো হবে। আপনি যে ফাইলটি ইমপোর্ট করেছেন তা যথাস্থানে "
+"থাকবে, তাই আপনি একে আবার যোগ করতে পারবেন।"
 
 msgid "Remove this VPN connection?"
 msgstr "এই VPN সংযোগটি সরান?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "কনফিগারেশনে একটি [Interface] মান নেই"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "কনফিগারেশনে [Peer] মান নেই"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "কনফিগারেশনে [Peer] এন্ডপয়েন্ট নেই"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] এন্ডপয়েন্টে হোস্ট নেই"
 
 msgid "Import WireGuard configuration"
 msgstr "ওয়াইরগার্ড কনফিগারেশন ইমপোর্ট করুন"
@@ -2663,18 +3615,21 @@ msgstr "কনফিগারেশন UTF-8 পাঠ্য হতে হবে
 msgid "The configuration file is too large"
 msgstr "কনফিগারেশন ফাইল অনেক বড়"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
-msgstr "{error}; [Interface] এবং [Peer]সহ একটি WireGuard ক্লায়েন্ট কনফিগারেশন প্রত্যাশিত ছিল"
+msgstr ""
+"{error}; [Interface] এবং [Peer]সহ একটি WireGuard ক্লায়েন্ট কনফিগারেশন প্রত্যাশিত "
+"ছিল"
 
 msgid "Confirm VPN connection"
 msgstr "ভিপিএন সংযোগ নিশ্চিত করুন"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
-msgstr "সংরক্ষণের আগে টানেলটি পর্যালোচনা করুন। ConnMan এটি সংরক্ষণ করে এবং চাহিদা অনুযায়ী সংযোগ স্থাপন করে।"
+msgstr ""
+"সংরক্ষণের আগে টানেলটি পর্যালোচনা করুন। ConnMan এটি সংরক্ষণ করে এবং চাহিদা অনুযায়ী "
+"সংযোগ স্থাপন করে।"
 
 msgid "Endpoint host"
 msgstr "এন্ডপয়েন্ট হোস্ট"
@@ -2718,7 +3673,6 @@ msgstr "কোনো Wi-Fi নেটওয়ার্ক পাওয়া য
 msgid "No wired connections"
 msgstr "কোনো ওয়্যার্ড সংযোগ নেই"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "আরও {count}টি নেটওয়ার্ক তালিকাভুক্ত হয়নি"
@@ -2727,7 +3681,6 @@ msgstr[1] "আরও {count}টি নেটওয়ার্ক তালি�
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi প্রমাণীকরণ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-এ সংযোগ করুন"
 
@@ -2752,12 +3705,14 @@ msgstr "খোলা নেটওয়ার্কের জন্য পাস
 msgid "Connection"
 msgstr "সংযোগ"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
 "DNS: {dns}"
-msgstr "বর্তমান IPv4: {v4}\nবর্তমান IPv6: {v6}\nDNS: {dns}"
+msgstr ""
+"বর্তমান IPv4: {v4}\n"
+"বর্তমান IPv6: {v6}\n"
+"DNS: {dns}"
 
 msgid "Unavailable"
 msgstr "অনুপলব্ধ"
@@ -2801,7 +3756,8 @@ msgstr "অনুসন্ধান ডোমেইন"
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
-msgstr "নেটওয়ার্কের স্বয়ংক্রিয় কনফিগারেশন ব্যবহার করতে ডিএনএস এবং সার্চ ডোমেইন খালি রাখুন।"
+msgstr ""
+"নেটওয়ার্কের স্বয়ংক্রিয় কনফিগারেশন ব্যবহার করতে ডিএনএস এবং সার্চ ডোমেইন খালি রাখুন।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Proxy"
@@ -2825,11 +3781,12 @@ msgstr "অতিরিক্ত রুট…"
 msgid "Forget this connection"
 msgstr "এই সংযোগটি ভুলে যান"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
-msgstr "{network} ভুলে যাওয়া হবে, এর জন্য সংরক্ষিত পাসওয়ার্ডসহ। আবার সংযোগ করতে হলে সেটি পুনরায় দিতে হবে।"
+msgstr ""
+"{network} ভুলে যাওয়া হবে, এর জন্য সংরক্ষিত পাসওয়ার্ডসহ। আবার সংযোগ করতে হলে সেটি "
+"পুনরায় দিতে হবে।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Automatic (DHCP)"
@@ -2864,7 +3821,9 @@ msgstr "অতিরিক্ত রুট"
 msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
-msgstr "রুটগুলি এই সংযোগের জন্য সংরক্ষিত থাকে এবং সংযোগ স্থাপনের সময় পুনরুদ্ধার করা হয়। শুধুমাত্র UFlinux সেটিংস দ্বারা তৈরি রুটগুলি মুছে ফেলা হয়।"
+msgstr ""
+"রুটগুলি এই সংযোগের জন্য সংরক্ষিত থাকে এবং সংযোগ স্থাপনের সময় পুনরুদ্ধার করা হয়। "
+"শুধুমাত্র UFlinux সেটিংস দ্বারা তৈরি রুটগুলি মুছে ফেলা হয়।"
 
 msgid "Reading the routes on this connection…"
 msgstr "এই সংযোগের রুট পড়া হচ্ছে…"
@@ -2899,18 +3858,18 @@ msgstr "মেট্রিক"
 msgid "Remove route"
 msgstr "রুট মুছুন"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} এর মাধ্যমে · মেট্রিক {metric}"
 
 msgid "No active routes for this interface."
 msgstr "এই ইন্টারফেসের জন্য কোনো সক্রিয় রুট নেই।"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
-msgstr "সক্রিয় রুট:\n{routes}"
+msgstr ""
+"সক্রিয় রুট:\n"
+"{routes}"
 
 msgid "Choose file…"
 msgstr "ফাইল নির্বাচন করুন…"
@@ -2921,13 +3880,25 @@ msgstr "সার্টিফিকেট বা প্রাইভেট কী
 msgid "Cannot read certificate"
 msgstr "সার্টিফিকেট পড়া যাচ্ছে না"
 
+msgid "Certificate must be PEM text"
+msgstr "সার্টিফিকেট PEM টেক্সট হতে হবে"
+
+msgid "Certificate file is too large"
+msgstr "সার্টিফিকেটের ফাইল অনেক বড়"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"সার্টিফিকেট/কী ইমপোর্ট করা যায়নি; 128 KiB-এর ছোট PEM ফাইল ব্যবহার করুন"
+
 msgid "Enterprise Wi-Fi"
 msgstr "এন্টারপ্রাইজ Wi-Fi"
 
 msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
-msgstr "সার্ভার যাচাইকরণ আবশ্যক। আপনার নেটওয়ার্ক প্রশাসক থেকে CA সার্টিফিকেট এবং সার্ভার ডোমেইন সংগ্রহ করুন।"
+msgstr ""
+"সার্ভার যাচাইকরণ আবশ্যক। আপনার নেটওয়ার্ক প্রশাসক থেকে CA সার্টিফিকেট এবং সার্ভার "
+"ডোমেইন সংগ্রহ করুন।"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Network name"
@@ -2964,7 +3935,9 @@ msgstr "এন্টারপ্রাইজ প্রোফাইল সংর�
 msgid ""
 "After saving, scan and connect using the connection list. ConnMan will "
 "manage the connection; iwd reads the protected profile."
-msgstr "সংরক্ষণের পরে, সংযোগ তালিকা ব্যবহার করে স্ক্যান এবং সংযোগ করুন। ConnMan সংযোগটি পরিচালনা করবে; iwd সুরক্ষিত প্রোফাইলটি পড়বে।"
+msgstr ""
+"সংরক্ষণের পরে, সংযোগ তালিকা ব্যবহার করে স্ক্যান এবং সংযোগ করুন। ConnMan সংযোগটি "
+"পরিচালনা করবে; iwd সুরক্ষিত প্রোফাইলটি পড়বে।"
 
 msgid "IP addresses"
 msgstr "IP ঠিকানা"
@@ -3018,17 +3991,22 @@ msgstr "এই হার্ডওয়্যারে সাসপেন্ড 
 msgid ""
 "Suspend is unavailable on this hardware. Choose Shut down or Do nothing for "
 "each power source."
-msgstr "এই হার্ডওয়্যারে সাসপেন্ড উপলব্ধ নয়। প্রতিটি পাওয়ার সোর্সের জন্য শাট ডাউন বা কিছুই না করুন নির্বাচন করুন।"
+msgstr ""
+"এই হার্ডওয়্যারে সাসপেন্ড উপলব্ধ নয়। প্রতিটি পাওয়ার সোর্সের জন্য শাট ডাউন বা কিছুই না "
+"করুন নির্বাচন করুন।"
 
 msgid ""
 "Power-button handling is not running or this device has no supported input "
 "event."
-msgstr "পাওয়ার-বাটন হ্যান্ডলিং চলছে না অথবা এই ডিভাইসে কোনো সমর্থিত ইনপুট ইভেন্ট নেই।"
+msgstr ""
+"পাওয়ার-বাটন হ্যান্ডলিং চলছে না অথবা এই ডিভাইসে কোনো সমর্থিত ইনপুট ইভেন্ট নেই।"
 
 msgid ""
 "System sleep and shutdown inhibitors are respected. Changes require "
 "administrator authorization."
-msgstr "সিস্টেম স্লিপ এবং শাটডাউন ইনহিবিটরগুলি সম্মানিত। পরিবর্তনের জন্য প্রশাসকের অনুমোদন প্রয়োজন।"
+msgstr ""
+"সিস্টেম স্লিপ এবং শাটডাউন ইনহিবিটরগুলি সম্মানিত। পরিবর্তনের জন্য প্রশাসকের অনুমোদন "
+"প্রয়োজন।"
 
 msgid "Dim, turn off displays or suspend"
 msgstr "আলো কমান, প্রদর্শন বন্ধ করুন বা স্থগিত করুন"
@@ -3036,7 +4014,16 @@ msgstr "আলো কমান, প্রদর্শন বন্ধ করু�
 msgid ""
 "Minutes until each action. Set zero to disable. The live session skips "
 "automatic suspend."
-msgstr "প্রতিটি অ্যাকশনের জন্য মিনিট। নিষ্ক্রিয় করতে শূন্য সেট করুন। লাইভ সেশন স্বয়ংক্রিয় সাসপেন্ড বাইপাস করে।"
+msgstr ""
+"প্রতিটি অ্যাকশনের জন্য মিনিট। নিষ্ক্রিয় করতে শূন্য সেট করুন। লাইভ সেশন স্বয়ংক্রিয় "
+"সাসপেন্ড বাইপাস করে।"
+
+msgid "Plugged in"
+msgstr "প্লাগ ইন অবস্থায়"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Battery"
+msgstr "ব্যাটারি"
 
 msgid "Dim backlight"
 msgstr "ব্যাকলাইট ম্লান করুন"
@@ -3052,6 +4039,18 @@ msgstr "এই সিস্টেমে সাসপেন্ড উপলব্
 
 msgid "Apply inactivity settings"
 msgstr "অনির্দিষ্টকালীন অবস্থার সেটিংস প্রয়োগ করুন"
+
+msgid "Checking whether this action is available…"
+msgstr "এই কাজটি উপলব্ধ কিনা তা যাচাই করা হচ্ছে…"
+
+msgid "Authorization may be required"
+msgstr "অনুমতি প্রয়োজন হতে পারে"
+
+msgid "This action is unavailable on this system"
+msgstr "এই সিস্টেমে এই কাজটি উপলব্ধ নয়"
+
+msgid "Session manager unavailable"
+msgstr "সেশন ম্যানেজার উপলব্ধ নয়"
 
 msgid "On battery"
 msgstr "ব্যাটারিতে"
@@ -3071,15 +4070,72 @@ msgstr "চার্জ করা হচ্ছে না"
 msgid "Unknown charge"
 msgstr "অজানা চার্জ"
 
+msgid "CPU package {package}"
+msgstr "CPU প্যাকেজ {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} ক্ষমতার সীমা"
+
+msgid "Restore default"
+msgstr "ডিফল্ট ফিরিয়ে আনুন"
+
+msgid "Restore original"
+msgstr "মূল ফিরিয়ে আনুন"
+
+msgid "Power limits"
+msgstr "ক্ষমতার সীমা"
+
+msgid "Checking device power limits…"
+msgstr "ডিভাইস ক্ষমতার সীমা পরীক্ষা হচ্ছে…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "এই সিস্টেমে সামঞ্জস্যযোগ্য ক্ষমতার সীমা পাওয়া যায়নি।"
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr "ফার্মওয়্যার বা পাওয়ার মোড পরিবর্তন এই সীমা রিসেট করতে পারে।"
+
+msgid "Power limit"
+msgstr "ক্ষমতার সীমা"
+
+msgid "Power limit device"
+msgstr "ক্ষমতার সীমা ডিভাইস"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu অ্যাপ্লিকেশন গ্রাফিক্স কার্ড শক্তি সাশ্রয় উচ্চ পারফরম্যান্স একীভূত পৃথক গ্রাফিক্স "
+"prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
-msgstr "ওয়াইফাই ওয়্যারলেস ইন্টারনেট স্ক্যান হিডেন এন্টারপ্রাইজ ডিএনএস প্রক্সি রুটস অ্যাড্রেসিং"
+msgstr ""
+"ওয়াইফাই ওয়্যারলেস ইন্টারনেট স্ক্যান হিডেন এন্টারপ্রাইজ ডিএনএস প্রক্সি রুটস অ্যাড্রেসিং"
 
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "ওয়্যার্ড ল্যান ইন্টারনেট ডিএনএস প্রক্সি আইপি ঠিকানা রুটস"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"ডিভাইস যোগ করুন জোড়া স্কান সংযোগ ডিভাইস হেডফোন ইয়ারবাড রেডিও নয়েজ ক্যান্সেলিং anc"
+
 msgid "send transfer obex sharing"
 msgstr "পাঠান ট্রান্সফার অবেক্স শেয়ারিং"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "হ্যাপটিক্স কম্পন সেন্সর গেমপ্যাড সার্ভার Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"মাউস টাচপ্যাড ট্র্যাকপয়েন্ট ট্র্যাকবল গ্রাফিক্স ট্যাবলেট স্টাইলাস ত্বরণ সমতল অভিযোজী "
+"পয়েন্টার গতি প্রাকৃতিক স্ক্রলিং"
 
 msgid "wireguard import tunnel"
 msgstr "ওয়্যারগার্ড ইমপোর্ট টানেল"
@@ -3101,6 +4157,9 @@ msgstr "রোটেশন ঘোরান"
 
 msgid "vrr adaptive sync"
 msgstr "ভিআরআর অ্যাডাপটিভ সিঙ্ক"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "ব্যাকলাইট ডিডিসি"
@@ -3126,15 +4185,14 @@ msgstr "অ্যাপ্লিকেশন ভলিউম"
 msgid "mixer stream playback"
 msgstr "মিক্সার স্ট্রিম প্লেব্যাক"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Battery"
-msgstr "ব্যাটারি"
-
 msgid "charge energy"
 msgstr "চার্জ শক্তি"
 
 msgid "saver balanced performance profile tlp"
 msgstr "সেভার ব্যালান্সড পারফরম্যান্স প্রোফাইল টিএলপি"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp ক্ষমতার সীমা ওয়াট ওয়াট cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "প্রেস শাটডাউন সাসপেন্ড"
@@ -3150,7 +4208,8 @@ msgstr "সিপিইউ ভালানারেবিলিটি মিট�
 
 msgid ""
 "vulnerabilities speculative spectre meltdown security speed slowdown restart"
-msgstr "ভালানারেবিলিটি স্পেকুলেটিভ স্পেক্ট্র মেল্টডাউন সিকিউরিটি স্পিড স্লোডাউন রিস্টার্ট"
+msgstr ""
+"ভালানারেবিলিটি স্পেকুলেটিভ স্পেক্ট্র মেল্টডাউন সিকিউরিটি স্পিড স্লোডাউন রিস্টার্ট"
 
 msgid "Startup menu"
 msgstr "স্টার্টআপ মেনু"
@@ -3158,20 +4217,11 @@ msgstr "স্টার্টআপ মেনু"
 msgid "boot recovery console firmware"
 msgstr "বুট রিকভারি কনসোল ফার্মওয়্যার"
 
-msgid "Web browser"
-msgstr "ওয়েব ব্রাউজার"
-
 msgid "internet http https"
 msgstr "ইন্টারনেট http https"
 
-msgid "Email"
-msgstr "ইমেইল"
-
 msgid "mail mailto"
 msgstr "ডাক ইমেল mailto"
-
-msgid "File manager"
-msgstr "ফাইল ম্যানেজার"
 
 msgid "files folders directory"
 msgstr "ফাইল ফোল্ডার ডিরেক্টরি"
@@ -3179,28 +4229,14 @@ msgstr "ফাইল ফোল্ডার ডিরেক্টরি"
 msgid "editor documents"
 msgstr "এডিটর ডকুমেন্ট"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "ভিউয়ার ডকুমেন্ট"
-
-msgid "Images"
-msgstr "ছবি"
 
 msgid "photos pictures"
 msgstr "ফটো ছবি"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "সংগীত"
-
 msgid "player audio"
 msgstr "অডিও প্লেয়ার"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "ভিডিও"
 
 msgid "player movies"
 msgstr "মুভি প্লেয়ার"
@@ -3219,9 +4255,6 @@ msgstr "অঞ্চল তারিখ সংখ্যা ফরম্যাট
 
 msgid "keyboard layout variant input"
 msgstr "কীবোর্ড লেআউট ভ্যারিয়েন্ট ইনপুট"
-
-msgid "Automatic date and time"
-msgstr "স্বয়ংক্রিয় তারিখ ও সময়"
 
 msgid "clock sntp synchronization sync"
 msgstr "ঘড়ি sntp সময় সমন্বয় sync"
@@ -3253,6 +4286,21 @@ msgstr "লগইন ওয়ালপেপার ছবি লগইন স�
 msgid "theme dark light color scheme"
 msgstr "থিম ডার্ক লাইট কালার স্কিম"
 
+msgid "colors presets custom palette import export"
+msgstr "রং প্রিসেট কাস্টম প্যালেট আমদানি রপ্তানি"
+
+msgid "highlight swatches"
+msgstr "হাইলাইট সোয়াচ"
+
+msgid "effects translucent glass"
+msgstr "ইফেক্ট অর্ধস্বচ্ছ কাঁচ"
+
+msgid "application colors"
+msgstr "অ্যাপ্লিকেশন রং"
+
+msgid "login greeter colors"
+msgstr "লগইন গ্রিটার রং"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "ফন্ট টেক্সট মসৃণতা হিন্টিং স্বাভাবিক সামঞ্জস্যপূর্ণ তীক্ষ্ণ"
 
@@ -3268,65 +4316,44 @@ msgstr "ছবির ফিট"
 msgid "crop stretch tile"
 msgstr "ক্রপ স্ট্রেচ টাইল"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"টাস্কবার ডক অবস্থান স্বয়ংক্রিয়ভাবে লুকান গ্লোবাল মেনু UFlinux Eleven Gate "
+"GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "অ্যানিমেশন স্ন্যাপিং"
+
 msgid "files apps launcher box icon hidden"
 msgstr "ফাইল অ্যাপ্লিকেশন লঞ্চার বক্স আইকন লুকানো"
-
-msgid "Show search in Start menu"
-msgstr "স্টার্ট মেনুতে অনুসন্ধান দেখান"
 
 msgid "launcher box hide show"
 msgstr "লঞ্চার অনুসন্ধান বাক্স লুকান দেখান"
 
-msgid "Overview button"
-msgstr "সারসংক্ষেপ বোতাম"
-
 msgid "windows spread super tab"
 msgstr "উইন্ডো ছড়িয়ে Super+Tab"
-
-msgid "Show desktop button"
-msgstr "ডেস্কটপ দেখানো বোতাম"
 
 msgid "minimize restore super d"
 msgstr "ন্যূনতম পুনরুদ্ধার Super+D"
 
-msgid "Running apps"
-msgstr "চলমান অ্যাপ্লিকেশন"
-
 msgid "current all taskbar workspaces"
 msgstr "বর্তমান সব টাস্কবার ওয়ার্কস্পেস"
-
-msgid "Include files"
-msgstr "ফাইল অন্তর্ভুক্ত করুন"
 
 msgid "documents folders index"
 msgstr "ডকুমেন্ট ফোল্ডার ইনডেক্স"
 
-msgid "Include hidden files"
-msgstr "লুকানো ফাইল অন্তর্ভুক্ত করুন"
-
 msgid "dotfiles"
 msgstr "ডটফাইল"
-
-msgid "Search file contents"
-msgstr "ফাইলের কন্টেন্ট অনুসন্ধান করুন"
 
 msgid "index full text"
 msgstr "সম্পূর্ণ টেক্সট ইনডেক্স"
 
-msgid "Desktops"
-msgstr "ডেস্কটপ"
-
 msgid "dynamic single virtual workspaces"
 msgstr "ডায়নামিক একক ভার্চুয়াল ওয়ার্কস্পেস"
 
-msgid "Open Overview from a hot corner"
-msgstr "সক্রিয় কোণ থেকে সারসংক্ষেপ খুলুন"
-
 msgid "overview mouse"
 msgstr "সারসংক্ষেপ মাউস"
-
-msgid "Hot corner"
-msgstr "হট কর্নার"
 
 msgid "position top left right bottom"
 msgstr "অবস্থান উপরের বাম ডান নিচের"
@@ -3334,59 +4361,29 @@ msgstr "অবস্থান উপরের বাম ডান নিচে�
 msgid "delay milliseconds"
 msgstr "বিলম্ব মিলিসেকেন্ড"
 
-msgid "Reduced motion"
-msgstr "সীমিত গতি"
-
 msgid "animation accessibility software rendering"
 msgstr "অ্যানিমেশন অ্যাক্সেসিবিলিটি সফটওয়্যার রেন্ডারিং"
-
-msgid "Open windows"
-msgstr "উইন্ডো খোলা"
 
 msgid "animations"
 msgstr "অ্যানিমেশন"
 
-msgid "Close windows"
-msgstr "উইন্ডো বন্ধ"
-
-msgid "Minimize and restore"
-msgstr "সংক্ষিপ্ত ও পুনরুদ্ধার"
-
-msgid "Switch desktops"
-msgstr "ডেস্কটপ পরিবর্তন"
-
 msgid "workspace animation slide"
 msgstr "ওয়ার্কস্পেস অ্যানিমেশন স্লাইড"
-
-msgid "Overview"
-msgstr "সংক্ষিপ্ত বর্ণনা"
 
 msgid "spread windows animation"
 msgstr "উইন্ডো ছড়িয়ে অ্যানিমেশন"
 
-msgid "Shell popups"
-msgstr "শেল পপ-আপ"
-
 msgid "menu animation"
 msgstr "মেনু অ্যানিমেশন"
 
-msgid "Tiling flyout"
-msgstr "টাইলিং ফ্লাইআউট"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "স্ন্যাপ লেআউট উইন্ডো ড্র্যাগ টপ অ্যাসিস্ট্যান্ট"
-
-msgid "Show drag indicator"
-msgstr "ড্র্যাগ ইন্ডিকেটর দেখান"
 
 msgid "window tiling guide"
 msgstr "উইন্ডো টাইলিং গাইড"
 
 msgid "tiling trigger"
 msgstr "টাইলিং ট্রিগার"
-
-msgid "Placement preview"
-msgstr "প্লেসমেন্ট প্রিভিউ"
 
 msgid "snap highlight"
 msgstr "স্ন্যাপ হাইলাইট"
@@ -3452,9 +4449,6 @@ msgstr "অডিও সোর্স"
 msgid "microphone recording"
 msgstr "মাইক্রোফোন রেকর্ডিং"
 
-msgid "Window previews"
-msgstr "উইন্ডো প্রিভিউ"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "টাস্কবার থাম্বনেইল অল্ট ট্যাব"
 
@@ -3488,9 +4482,6 @@ msgstr "gpu স্ক্রিন রেকর্ডার"
 msgid "printscreen keys"
 msgstr "প্রিন্টস্ক্রিন কী"
 
-msgid "Share this desktop"
-msgstr "এই ডেস্কটপ শেয়ার করুন"
-
 msgid "rdp connect server"
 msgstr "rdp সংযোগ সার্ভার"
 
@@ -3499,9 +4490,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "গেমস্ট্রিম পিন পেয়ারিং স্ট্রিমিং"
-
-msgid "Connectivity"
-msgstr "কানেক্টিভিটি"
 
 msgid "rdp port web https"
 msgstr "rdp পোর্ট ওয়েব https"
@@ -3526,6 +4514,13 @@ msgstr "ডকুমেন্ট স্ক্যান SANE"
 
 msgid "printer network share"
 msgstr "প্রিন্টার নেটওয়ার্ক শেয়ার"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu ডেস্কটপ রেন্ডারিং ফ্রেম পেসিং অভিযোজিত mutter তাৎক্ষণিক রিফ্রেশ হার "
+"বিলম্ব"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA ড্রাইভার"
@@ -3593,11 +4588,24 @@ msgstr "ক্যাপচার বাফার ম্যাপ করা য�
 msgid "Unsupported capture transform"
 msgstr "অসমর্থিত ক্যাপচার রূপান্তর"
 
+msgid "Cancelled"
+msgstr "বাতিল"
+
 msgid "Capture timed out"
 msgstr "ক্যাপচারের সময় শেষ"
 
-msgid "Start menu"
-msgstr "স্টার্ট মেনু"
+# Matched against installed GNOME translation catalogs.
+msgid "Wayland disconnected"
+msgstr "Wayland বিচ্ছিন্ন"
+
+msgid "All"
+msgstr "সব"
+
+msgid "Open containing folder"
+msgstr "সম্বলিত ফোল্ডার খুলুন"
+
+msgid "Could not open folder"
+msgstr "ফোল্ডার খোলা যায়নি"
 
 msgid "Favorites"
 msgstr "প্রিয়"
@@ -3623,16 +4631,6 @@ msgstr "অ্যাপ্লিকেশন এবং ফাইল অনুস
 msgid "Try again"
 msgstr "পুনরায় চেষ্টা"
 
-msgid "All"
-msgstr "সব"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "ফাইল"
-
-msgid "Files and folders"
-msgstr "ফাইল এবং ফোল্ডার"
-
 msgid "Applications and files"
 msgstr "অ্যাপ্লিকেশন এবং ফাইল"
 
@@ -3642,14 +4640,8 @@ msgstr "অ্যাপ্লিকেশন ও ফাইল খুঁজুন
 msgid "Search applications…"
 msgstr "অ্যাপ্লিকেশন অনুসন্ধান…"
 
-msgid "New window"
-msgstr "নতুন উইন্ডো"
-
-msgid "Open containing folder"
-msgstr "সম্বলিত ফোল্ডার খুলুন"
-
-msgid "Searching…"
-msgstr "অনুসন্ধান করা হচ্ছে..."
+msgid "Back to favorites"
+msgstr "প্রিয়তমগুলিতে ফিরে যান"
 
 msgid "File search unavailable"
 msgstr "ফাইল অনুসন্ধান উপলব্ধ নয়"
@@ -3667,21 +4659,18 @@ msgstr "অ্যাপ্লিকেশন লোড হচ্ছে…"
 msgid "Search results"
 msgstr "অনুসন্ধানের ফলাফল"
 
-msgid "Back to favorites"
-msgstr "প্রিয়তমগুলিতে ফিরে যান"
-
-msgid "No applications available"
-msgstr "কোনো অ্যাপ্লিকেশন অনুপলব্ধ"
-
 # Matched against installed GNOME translation catalogs.
 msgid "No matching results"
 msgstr "কোনো মিল থাকা ফলাফল নেই"
 
+msgid "No applications available"
+msgstr "কোনো অ্যাপ্লিকেশন অনুপলব্ধ"
+
+msgid "Terminal is not installed"
+msgstr "টার্মিনাল ইনস্টল করা নেই"
+
 msgid "This application is no longer available"
 msgstr "এই অ্যাপ্লিকেশনটি আর উপলব্ধ নয়"
-
-msgid "Could not open file"
-msgstr "ফাইলটি খোলা যায়নি"
 
 msgid "Home"
 msgstr "হোম"
@@ -3699,29 +4688,17 @@ msgstr "ছবি"
 msgid "Videos"
 msgstr "ভিডিও"
 
-msgid "Could not launch application"
-msgstr "অ্যাপ্লিকেশন চালু করা যায়নি"
-
-msgid "Terminal is not installed"
-msgstr "টার্মিনাল ইনস্টল করা নেই"
-
-msgid "Could not open folder"
-msgstr "ফোল্ডার খোলা যায়নি"
-
 msgid "This folder is not configured or does not exist"
 msgstr "এই ফোল্ডারটি কনফিগার করা নেই অথবা বিদ্যমান নয়"
 
-msgid "Checking whether this action is available…"
-msgstr "এই কাজটি উপলব্ধ কিনা তা যাচাই করা হচ্ছে…"
+msgid "Log out?"
+msgstr "লগআউট করবেন?"
 
-msgid "Authorization may be required"
-msgstr "অনুমতি প্রয়োজন হতে পারে"
+msgid "Restart?"
+msgstr "পুনরায় চালু করবেন?"
 
-msgid "This action is unavailable on this system"
-msgstr "এই সিস্টেমে এই কাজটি উপলব্ধ নয়"
-
-msgid "Session manager unavailable"
-msgstr "সেশন ম্যানেজার উপলব্ধ নয়"
+msgid "Shut down?"
+msgstr "বন্ধ করবেন?"
 
 msgid "Action could not be completed"
 msgstr "কাজটি সম্পন্ন করা যায়নি"
@@ -3755,6 +4732,13 @@ msgstr "শক্তির কাজ অনুপলব্ধ"
 
 msgid "Welcome"
 msgstr "স্বাগতম"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"ব্যবহার: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Wi-Fi পাসওয়ার্ড"
@@ -3795,12 +4779,6 @@ msgstr "কোনো সামঞ্জস্যপূর্ণ Samsung বা�
 
 msgid "No recognized device response"
 msgstr "কোনো চিহ্নিত ডিভাইস প্রতিক্রিয়া নেই"
-
-msgid "Left"
-msgstr "বাম"
-
-msgid "Right"
-msgstr "ডান"
 
 msgid "Case"
 msgstr "বাক্স"
@@ -3912,9 +4890,6 @@ msgstr "ব্যক্তিগত আওয়াজ"
 
 msgid "Conversation awareness"
 msgstr "কথোপকথন সচেতনতা"
-
-msgid "Adaptive"
-msgstr "অ্যাডাপটিভ"
 
 msgid "Noise control"
 msgstr "শব্দ নিয়ন্ত্রণ"
@@ -4119,9 +5094,6 @@ msgstr "সাধারণ"
 msgid "Bass Boost"
 msgstr "বেস বাড়ান"
 
-msgid "Flat"
-msgstr "সমতল"
-
 # Matched against installed GNOME translation catalogs.
 msgid "Unknown preset"
 msgstr "অজানা প্রিসেট"
@@ -4143,12 +5115,6 @@ msgstr "সিঙ্ক"
 
 msgid "Watch time"
 msgstr "ঘড়ির সময়"
-
-msgid "Model"
-msgstr "মডেল"
-
-msgid "Manufacturer"
-msgstr "নির্মাতা"
 
 msgid "HID++ request timed out"
 msgstr "HID++ অনুরোধের সময় শেষ"
@@ -4229,27 +5195,14 @@ msgstr "অক্ষের নমুনা"
 msgid "Input features"
 msgstr "ইনপুট বৈশিষ্ট্য"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Blue"
-msgstr "নীল"
-
 msgid "Mint"
 msgstr "পুদিনে"
-
-msgid "Purple"
-msgstr "বেগুনি"
 
 msgid "Amber"
 msgstr "অ্যাম্বার"
 
-msgid "Red"
-msgstr "লাল"
-
 msgid "Release"
 msgstr "ছাড়ুন"
-
-msgid "Light"
-msgstr "হালকা"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Firm"
@@ -4479,10 +5432,6 @@ msgstr "আরেকটি প্রদর্শন পরিবর্তন অ
 msgid "Display event polling failed"
 msgstr "প্রদর্শন ইভেন্ট পোলিং ব্যর্থ"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Wayland disconnected"
-msgstr "Wayland বিচ্ছিন্ন"
-
 msgid "Output manager disappeared"
 msgstr "আউটপুট ম্যানেজার হারিয়ে গেছে"
 
@@ -4607,6 +5556,12 @@ msgstr "নিয়ন্ত্রণযোগ্য ব্যাকলাই�
 msgid "Display confirmation expired or belongs to another window"
 msgstr "প্রদর্শন নিশ্চিতকরণ মেয়াদোত্তীর্ণ বা অন্য উইন্ডোর"
 
+msgid "The selected mouse is no longer available"
+msgstr "নির্বাচিত মাউস আর নেই"
+
+msgid "This setting is unavailable for this device type"
+msgstr "এই সেটিংস এই ডিভাইস প্রকারের জন্য অনুপলব্ধ"
+
 msgid "Invalid capture state"
 msgstr "অবৈধ ক্যাপচার অবস্থা"
 
@@ -4625,10 +5580,15 @@ msgstr "অবৈধ NVIDIA অবস্থা"
 msgid ""
 "External-display brightness is unavailable. An active local session and DDC/"
 "CI support are required."
-msgstr "বাইরের পর্দার উজ্জ্বলতা অনুপলব্ধ। একটি সক্রিয় স্থানীয় অধিবেশন এবং DDC/CI সমর্থন প্রয়োজন।"
+msgstr ""
+"বাইরের পর্দার উজ্জ্বলতা অনুপলব্ধ। একটি সক্রিয় স্থানীয় অধিবেশন এবং DDC/CI সমর্থন "
+"প্রয়োজন।"
 
 msgid "Invalid boot state"
 msgstr "অবৈধ বুট অবস্থা"
+
+msgid "Invalid system response"
+msgstr "সিস্টেমের উত্তর অবৈধ"
 
 msgid "Unknown brightness device"
 msgstr "অজানা উজ্জ্বলতার ডিভাইস"
@@ -4674,6 +5634,9 @@ msgstr "ওয়ালপেপার 16 মেগাপিক্সেল ম�
 
 msgid "Wallpaper worker failed"
 msgstr "ওয়ালপেপার ওয়ার্কার ব্যর্থ"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "এই শর্টকাটটি ইতিমধ্যে ব্যবহৃত হচ্ছে বা অনুপলব্ধ।"
 
 msgid "Enter the PIN shown on the device"
 msgstr "ডিভাইসে দেখানো পিন লিখুন"
@@ -4814,6 +5777,9 @@ msgstr "অবৈধ ডাউনলোড ফোল্ডার"
 msgid "Request expired"
 msgstr "অনুরোধের মেয়াদ শেষ"
 
+msgid "Receiving"
+msgstr "গ্রহণ করা হচ্ছে"
+
 msgid "Pair this device first"
 msgstr "আগে এই ডিভাইসটি যুগলবদ্ধ করুন"
 
@@ -4833,6 +5799,9 @@ msgstr "ডিভাইস স্থানান্তর গ্রহণ কর
 msgid "Bluetooth turned off"
 msgstr "Bluetooth বন্ধ করা হয়েছে"
 
+msgid "Sending"
+msgstr "পাঠানো হচ্ছে"
+
 msgid "Invalid transfer"
 msgstr "অবৈধ স্থানান্তর"
 
@@ -4845,17 +5814,32 @@ msgstr "টেক্সটের আকার 80% থেকে 200%-এর ম�
 msgid "Text settings are unavailable"
 msgstr "টেক্সট সেটিংস অনুপলব্ধ"
 
+msgid "Could not start the haptics service"
+msgstr "হ্যাপটিক্স পরিষেবা চালু করা যায়নি"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "একটি আনলক করা স্থানীয় সেশনে সেটিংস খুলুন"
+
+msgid "No haptic device connected"
+msgstr "কোনো হ্যাপটিক ডিভাইস সংযুক্ত নেই"
+
+msgid "Haptics service busy"
+msgstr "হ্যাপটিক্স পরিষেবা ব্যস্ত"
+
+msgid "Invalid mouse profile identifier"
+msgstr "অবৈধ মাউস প্রোফাইল শনাক্তকারী"
+
+msgid "Invalid power limit state"
+msgstr "অবৈধ ক্ষমতার সীমা অবস্থা"
+
+msgid "Could not read device power limits"
+msgstr "ডিভাইস ক্ষমতার সীমা পড়া যায়নি"
+
 msgid "Invalid Settings reply"
 msgstr "অবৈধ Settings উত্তর"
 
-msgid "Invalid system response"
-msgstr "সিস্টেমের উত্তর অবৈধ"
-
 msgid "Settings service is already running"
 msgstr "সেটিংস পরিষেবা ইতিমধ্যে চলছে"
-
-msgid "The connection is no longer available"
-msgstr "সংযোগটি আর নেই"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Invalid ConnMan properties"
@@ -4876,6 +5860,13 @@ msgstr "স্ক্যান করার আগে Wi-Fi চালু কর�
 msgid "Connection disappeared"
 msgstr "সংযোগ হারিয়ে গেছে"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan {name}-এর জন্য {key} প্রত্যাখ্যান করেছে। আগের ফিল্ডগুলো ইতিমধ্যে "
+"প্রয়োগ হয়েছে; সংযোগটি পরীক্ষা করুন।"
+
 msgid "Not a networking operation"
 msgstr "নেটওয়ার্কিং অপারেশন নয়"
 
@@ -4889,6 +5880,12 @@ msgstr "প্রমাণীকরণ অনুরোধের মেয়া�
 msgid "Invalid desktop preferences"
 msgstr "অবৈধ ডেস্কটপ পছন্দ"
 
+msgid "Invalid window rule"
+msgstr "অবৈধ উইন্ডো নিয়ম"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "অবৈধ বা পুনরাবৃত্ত কীবোর্ড শর্টকাট"
+
 msgid "Missing parent directory"
 msgstr "মূল ফোল্ডার নেই"
 
@@ -4898,58 +5895,75 @@ msgstr "অসমর্থিত ওয়ালপেপারের ছবি"
 msgid "No connected display has a usable mode"
 msgstr "সংযুক্ত কোনো প্রদর্শনে ব্যবহারযোগ্য মোড নেই"
 
+msgid "Limited connectivity"
+msgstr "সীমিত কানেক্টিভিটি"
+
+msgid "Disconnecting…"
+msgstr "সংযোগ বিচ্ছিন্ন হচ্ছে…"
+
 msgid "ConnMan unavailable"
 msgstr "ConnMan অনুপলব্ধ"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "গোপন নেটওয়ার্ক পাওয়া যায়নি। এর নাম, সংকেত এবং রেডিও অবস্থা পরীক্ষা করে আবার স্ক্যান করুন।"
+msgstr ""
+"গোপন নেটওয়ার্ক পাওয়া যায়নি। এর নাম, সংকেত এবং রেডিও অবস্থা পরীক্ষা করে আবার "
+"স্ক্যান করুন।"
 
 msgid "VPN is unavailable"
 msgstr "VPN অনুপলব্ধ"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · সীমিত সংযোগ"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}-এর সাথে সংযুক্ত হচ্ছে"
 
 msgid "Audio unavailable"
 msgstr "অডিও অনুপলব্ধ"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "শব্দ"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ভলিউম {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ব্যাটারি {percent}% · চার্জ হচ্ছে"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ব্যাটারি {percent}% · ডিসচার্জ হচ্ছে"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ব্যাটারি {percent}% · সম্পূর্ণ চার্জ হয়েছে"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ব্যাটারি {percent}% · চার্জ হচ্ছে না"
 
 msgid "Battery level unavailable"
 msgstr "ব্যাটারির মাত্রা অনুপলব্ধ"
+
+msgid "Pointer speed is out of range"
+msgstr "পয়েন্টারের গতি সীমার বাইরে"
+
+msgid "Scroll speed is out of range"
+msgstr "স্ক্রল গতি সীমার বাইরে"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "#RRGGBB ফরম্যাটের রং ব্যবহার করুন।"
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "স্বচ্ছতা ০ থেকে ১০০ শতাংশের মধ্যে হতে হবে।"
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "প্রতিটি পৃষ্ঠে টেক্সটের কনট্রাস্ট অন্তত 4.5:1 হতে হবে।"
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "একটি অনন্য থিমের নাম ও সংস্করণ 1 প্যালেট বেছে নিন।"
+
+msgid "Invalid application selection"
+msgstr "অবৈধ অ্যাপ্লিকেশন নির্বাচন"
 
 msgid "Incomplete split"
 msgstr "অসম্পূর্ণ বিভাজন"
@@ -5098,8 +6112,14 @@ msgstr "অবৈধ প্রদর্শন স্কেল, অভিমু�
 msgid "Choose an advertised display mode"
 msgstr "ঘোষিত একটি প্রদর্শন মোড বাছুন"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "এই কম্পোজিটারে VRR নিয়ন্ত্রণ নেই"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR চালু করার আগে 6-বিট রং বন্ধ করুন"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "চাওয়া রং মোড এই প্রদর্শনে অনুপলব্ধ"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "এই সংযোগে কোনো Adaptive-Sync মোড উপলব্ধ নেই।"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID-তে 1–32 বাইট থাকতে হবে"
@@ -5137,6 +6157,12 @@ msgstr "VPN সংযোগকে সর্বোচ্চ 64 অক্ষরে
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN এন্ডপয়েন্ট একটি বৈধ হোস্ট নাম বা ঠিকানা নয়"
+
+msgid "{key} is not a valid value"
+msgstr "{key} বৈধ মান নয়"
+
+msgid "The configuration is missing {required}"
+msgstr "কনফিগারেশনে {required} নেই"
 
 msgid "Not a VPN action"
 msgstr "VPN ক্রিয়া নয়"
@@ -5180,6 +6206,24 @@ msgstr "ডিভাইস স্থানান্তর গ্রহণ কর
 msgid "The boot partition is missing"
 msgstr "বুট পার্টিশন নেই"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "কলারের মালিকানায় একটি সংযুক্ত হ্যাপটিক্স সকেট প্রত্যাশিত"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "চলমান কার্নেলে UFlinux হ্যাপটিক্স নেই"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "অসামঞ্জস্যপূর্ণ UFlinux হ্যাপটিক্স কার্নেল ইন্টারফেস"
+
+msgid "Invalid controller connection"
+msgstr "অবৈধ কন্ট্রোলার সংযোগ"
+
+msgid "Too many active haptics endpoints"
+msgstr "অনেক বেশি সক্রিয় হ্যাপটিক্স এন্ডপয়েন্ট"
+
+msgid "Cannot start the haptics worker"
+msgstr "হ্যাপটিক্স ওয়ার্কার চালু করা যাচ্ছে না"
+
 msgid "Monitor worker is unavailable"
 msgstr "মনিটর ওয়ার্কার অনুপলব্ধ"
 
@@ -5204,19 +6248,34 @@ msgstr "মনিটরের হার্ডওয়্যার প্রব�
 msgid "Invalid monitor request"
 msgstr "অবৈধ মনিটর অনুরোধ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "মনিটর অপারেশন ব্যর্থ ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "মনিটর অবৈধ উজ্জ্বলতার পরিসর ফিরিয়েছে"
 
 msgid ""
 "The monitor did not return a complete capabilities list. Common controls are "
 "checked directly."
-msgstr "মনিটর সম্পূর্ণ বৈশিষ্ট্যের তালিকা ফেরত দেয়নি। সাধারণ নিয়ন্ত্রণগুলো সরাসরি পরীক্ষা করা হয়।"
+msgstr ""
+"মনিটর সম্পূর্ণ বৈশিষ্ট্যের তালিকা ফেরত দেয়নি। সাধারণ নিয়ন্ত্রণগুলো সরাসরি পরীক্ষা করা "
+"হয়।"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "মনিটর এই বৈশিষ্ট্যের জন্য লেখার মতো নিয়ন্ত্রণ দেয় না"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "লেখার পরে মনিটর {actual} জানিয়েছে"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "মানটি সমর্থিত মনিটর নিয়ন্ত্রণের পরিসরের বাইরে"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST-এ কোনো DDC/CI সাড়া নেই। মনিটরের DDC/CI সেটিং পরীক্ষা করুন "
+"বা সরাসরি সংযোগ চেষ্টা করুন।"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "মনিটর বিছিন্ন হয়েছে বা তার পরিচয় বদলে গেছে"
@@ -5233,11 +6292,17 @@ msgstr "প্রোফাইলে কপি করা মনিটর বৈ�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "প্রোফাইলে এমন বৈশিষ্ট্য আছে যা পুনরুদ্ধার করা যাবে না"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} অনুপলব্ধ"
+
 msgid "A driver operation is already running"
 msgstr "ড্রাইভার অপারেশন ইতিমধ্যে চলছে"
 
 msgid "PC setup is not pending"
 msgstr "PC সেটআপ বাকি নেই"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "গ্রাফিক্স ড্রাইভার বুট কার্নেল সংস্করণ পড়া যায়নি"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64-এ NVIDIA initramfs প্রস্তুত করতে root প্রয়োজন"
@@ -5245,11 +6310,17 @@ msgstr "x86_64-এ NVIDIA initramfs প্রস্তুত করতে root �
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA কার্নেল নেই"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "বুট কার্নেল {version}-এর জন্য উপযুক্ত ইনস্টল করা মডিউল নেই"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs কনফিগারেশনের পথ অবৈধ"
 
 msgid "Invalid initramfs path"
 msgstr "initramfs-এর পথ অবৈধ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "গ্রাফিক্স ড্রাইভার initramfs অনুপস্থিত"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA বুট এন্ট্রি স্থানান্তর করতে root প্রয়োজন"
@@ -5269,6 +6340,21 @@ msgstr "বুট মেনু জেনারেটর কোনো এন্�
 msgid "The package database is unreadable"
 msgstr "প্যাকেজ ডেটাবেস অপঠনীয়"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "গ্রাফিক্স ড্রাইভার অদলবদল একটি ইনস্টল করা x86_64 সিস্টেম প্রয়োজন"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ড সমর্থন করে না"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER এখনও সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ডের জন্য যোগ্যতা অর্জন করেনি"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "নির্বাচিত গ্রাফিক্স ড্রাইভার সাময়িকভাবে প্যাকেজ রিপোজিটরিতে নেই"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard বুট এন্ট্রি খুঁজে পাওয়া যায়নি"
 
@@ -5286,6 +6372,12 @@ msgstr "বুট এন্ট্রিগুলো পড়া যায়ন
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "কার্নেল এই GPU-র আনলক জানায়নি"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} অপারেশন প্রত্যাখ্যান করেছে"
+
+msgid "{executable} timed out"
+msgstr "{executable}-এর সময় শেষ"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "এই কাজের জন্য কোনো অনুমোদন নিয়ম নির্ধারিত নেই"
@@ -5314,7 +6406,9 @@ msgstr "কার্নেল ঘড়ির পরিবর্তন প্র
 msgid ""
 "Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
 "an open network"
-msgstr "1–32 বাইটের SSID ও 8–63 অক্ষরের পাসফ্রেজ ব্যবহার করুন, বা খোলা নেটওয়ার্কে পাসফ্রেজ নয়"
+msgstr ""
+"1–32 বাইটের SSID ও 8–63 অক্ষরের পাসফ্রেজ ব্যবহার করুন, বা খোলা নেটওয়ার্কে পাসফ্রেজ "
+"নয়"
 
 msgid "Unknown operation"
 msgstr "অজানা অপারেশন"
@@ -5363,6 +6457,42 @@ msgstr "সিস্টেমের পাওয়ার ইনহিবিট�
 
 msgid "A running application is blocking this power action"
 msgstr "এটি চলমান অ্যাপ্লিকেশন এই পাওয়ার ক্রিয়াটি আটকে রেখেছে"
+
+msgid "The driver refused the power limit"
+msgstr "ড্রাইভার ক্ষমতার সীমা প্রত্যাখ্যান করেছে"
+
+msgid "Could not read back the power limit"
+msgstr "ক্ষমতার সীমা আবার পড়া যায়নি"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "হার্ডওয়্যার অনুরোধ করা ক্ষমতার সীমা রাখে না"
+
+msgid "Power limits are busy"
+msgstr "ক্ষমতার সীমা ব্যস্ত"
+
+msgid "This power limit is no longer available"
+msgstr "এই ক্ষমতার সীমা আর নেই"
+
+msgid "There is no original power limit to restore"
+msgstr "ফিরিয়ে আনতে কোনো মূল ক্ষমতার সীমা নেই"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "অনুরোধ করা ক্ষমতার সীমা সামঞ্জস্যযোগ্য সীমার বাইরে"
+
+msgid "Could not save the original power limit"
+msgstr "মূল ক্ষমতার সীমা সংরক্ষণ করা যায়নি"
+
+msgid "The power management tool failed"
+msgstr "পাওয়ার ব্যবস্থাপনা টুল ব্যর্থ হয়েছে"
+
+msgid "The power management tool timed out"
+msgstr "পাওয়ার ব্যবস্থাপনা টুলের সময় শেষ"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU ড্রাইভার অনুপলব্ধ"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} কনফিগার করা মুদ্রণযন্ত্র নয়"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "এই ছবিতে CUPS পরীক্ষার পাতা নেই"
@@ -5437,18 +6567,22 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "এই অ্যাকাউন্ট পরিবর্তন হয়েছে। আবার খুলে নতুন করে চেষ্টা করুন।"
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "অ্যাকাউন্ট হালনাগাদ করা যায়নি। ব্যবহারকারীর তালিকা পরীক্ষা করে আবার চেষ্টা করুন।"
+msgstr ""
+"অ্যাকাউন্ট হালনাগাদ করা যায়নি। ব্যবহারকারীর তালিকা পরীক্ষা করে আবার চেষ্টা করুন।"
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "হোম ফোল্ডার নিরাপদে সরানো যাচ্ছে না। একজন ব্যবস্থাপককে বলুন এটি পরীক্ষা করতে।"
+msgstr ""
+"হোম ফোল্ডার নিরাপদে সরানো যাচ্ছে না। একজন ব্যবস্থাপককে বলুন এটি পরীক্ষা করতে।"
 
 msgid "Another account change is in progress."
 msgstr "অন্য অ্যাকাউন্ট পরিবর্তন চলছে।"
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "আপনার পাসওয়ার্ড পরিবর্তন করা যায়নি। আপনার বর্তমান পাসওয়ার্ড পরীক্ষা করে আবার চেষ্টা করুন।"
+msgstr ""
+"আপনার পাসওয়ার্ড পরিবর্তন করা যায়নি। আপনার বর্তমান পাসওয়ার্ড পরীক্ষা করে আবার "
+"চেষ্টা করুন।"
 
 msgid "The new password was rejected."
 msgstr "নতুন পাসওয়ার্ড গ্রহণ করা হয়নি।"
@@ -5458,13 +6592,16 @@ msgstr "এই ব্যবহারকারীর নাম বা হোম �
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "আপনি নিজের অ্যাকাউন্ট সরাতে পারবেন না বা নিজের ব্যবস্থাপকের অধিকার ত্যাগ করতে পারবেন না।"
+msgstr ""
+"আপনি নিজের অ্যাকাউন্ট সরাতে পারবেন না বা নিজের ব্যবস্থাপকের অধিকার ত্যাগ করতে "
+"পারবেন না।"
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "অন্তত একজন ব্যবস্থাপক রাখুন যাঁরা লগইন করতে পারবেন।"
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "ব্যবহারকারী সরানো হয়েছে, কিন্তু কিছু ফাইল /home/.uflinux-removed/ এ রয়ে গেছে।"
+msgstr ""
+"ব্যবহারকারী সরানো হয়েছে, কিন্তু কিছু ফাইল /home/.uflinux-removed/ এ রয়ে গেছে।"
 
 msgid "Manage UFlinux network, displays, sound and preferences"
 msgstr "UFlinux নেটওয়ার্ক, প্রদর্শন, শব্দ এবং পছন্দসমূহ পরিচালনা করুন"
@@ -5482,6 +6619,12 @@ msgstr "সিস্টেম পাওয়ার প্রোফাইল ন
 msgid "Authorization is required to change the power profile"
 msgstr "পাওয়ার প্রোফাইল পরিবর্তন করতে অনুমতি প্রয়োজন"
 
+msgid "Change device power limits"
+msgstr "ডিভাইস ক্ষমতার সীমা পরিবর্তন করুন"
+
+msgid "Authorization is required to change device power limits"
+msgstr "ক্ষমতার সীমা পরিবর্তনে অনুমোদন প্রয়োজন"
+
 msgid "Configure physical power-button behavior"
 msgstr "ভৌত পাওয়ার-বাটনের আচরণ কনফিগার করুন"
 
@@ -5493,6 +6636,12 @@ msgstr "স্থানীয় ব্যবহারকারীর অ্য�
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr "স্থানীয় ব্যবহারকারীর অ্যাকাউন্ট পরিচালনা করতে ব্যবস্থাপকের অনুমোদন প্রয়োজন"
+
+msgid "Change the sign-in theme"
+msgstr "লগইন থিম পরিবর্তন করুন"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "লগইন থিম পরিবর্তন করতে ব্যবস্থাপকের অনুমোদন প্রয়োজন"
 
 msgid "Change the sign-in background"
 msgstr "লগইন পটভূমি পরিবর্তন করুন"
@@ -5537,6 +6686,9 @@ msgstr "মুদ্রণ এবং স্ক্যানিং সক্রি
 msgid "Authentication is required to change printing settings"
 msgstr "মুদ্রণ সেটিংস পরিবর্তন করতে প্রমাণীকরণ প্রয়োজন"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "একটি NVIDIA GPU-র জন্য গ্রাফিক্স ড্রাইভার নির্বাচন করুন"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "গ্রাফিক্স ড্রাইভার পরিবর্তনের জন্য প্রমাণীকরণ প্রয়োজন"
 
@@ -5552,633 +6704,6 @@ msgstr "Bluetooth চালু বা বন্ধ করুন"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth এর পাওয়ার পরিবর্তনের জন্য অনুমোদন প্রয়োজন"
 
-msgid "On-screen display"
-msgstr "স্ক্রিন প্রদর্শন"
-
-msgid "Built-in display"
-msgstr "এন্টেড স্ক্রিন"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "ডিভাইস যোগ করুন জোড়া স্কান সংযোগ ডিভাইস হেডফোন ইয়ারবাড রেডিও নয়েজ ক্যান্সেলিং anc"
-
-msgid "Driver for the next boot"
-msgstr "পরবর্তী বুটের জন্য ড্রাইভার"
-
-msgid "Apply driver selection"
-msgstr "ড্রাইভার নির্বাচন প্রয়োগ করুন"
-
-msgid "{driver} is in use."
-msgstr "{driver} ব্যবহৃত হচ্ছে।"
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "সনাক্ত NVIDIA কার্ডগুলোর সাথে কোনো গ্রাফিক্স ড্রাইভার যুক্ত নেই।"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ড সমর্থন করে না।"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER এখনও সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ডের জন্য যোগ্যতা অর্জন করেনি।"
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER সাময়িকভাবে প্যাকেজ রিপোজিটরি থেকে অনুপলব্ধ।"
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER পরীক্ষামূলক। স্টক কার্নেল উন্নত বিকল্পে পাওয়া যায়।"
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER সংস্করণ {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "উত্তরাধিকার NVIDIA গ্রাফিক্স"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "একটি NVIDIA GPU-র জন্য গ্রাফিক্স ড্রাইভার নির্বাচন করুন"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "নির্বাচিত গ্রাফিক্স ড্রাইভার সাময়িকভাবে প্যাকেজ রিপোজিটরিতে নেই"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "গ্রাফিক্স ড্রাইভার অদলবদল একটি ইনস্টল করা x86_64 সিস্টেম প্রয়োজন"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ড সমর্থন করে না"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER এখনও সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ডের জন্য যোগ্যতা অর্জন করেনি"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "গ্রাফিক্স ড্রাইভার বুট কার্নেল সংস্করণ পড়া যায়নি"
-
-msgid "Missing graphics driver initramfs"
-msgstr "গ্রাফিক্স ড্রাইভার initramfs অনুপস্থিত"
-
-msgid "Mouse"
-msgstr "মাউস"
-
-msgid "Touchpad"
-msgstr "টাচপ্যাড"
-
-msgid "Trackpoint"
-msgstr "ট্র্যাকপয়েন্ট"
-
-msgid "Trackball"
-msgstr "ট্র্যাকবল"
-
-msgid "Graphics Tablet"
-msgstr "গ্রাফিক্স ট্যাবলেট"
-
-msgid "No pointing devices connected"
-msgstr "কোনো পয়েন্টিং ডিভাইস সংযুক্ত নেই"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "স্থানীয় পয়েন্টিং ডিভাইসগুলো এই সেশনে অনুপলব্ধ"
-
-msgid "Pointer"
-msgstr "পয়েন্টার"
-
-msgid "Device default"
-msgstr "ডিভাইস ডিফল্ট"
-
-msgid "Acceleration profile"
-msgstr "ত্বরণ প্রোফাইল"
-
-msgid "Pointer speed"
-msgstr "পয়েন্টারের গতি"
-
-msgid "Scrolling"
-msgstr "স্ক্রলিং"
-
-msgid "Scroll speed"
-msgstr "স্ক্রল গতি"
-
-msgid "Natural scrolling"
-msgstr "প্রাকৃতিক স্ক্রলিং"
-
-msgid "Buttons and tapping"
-msgstr "বোতাম এবং ট্যাপিং"
-
-msgid "Left-handed buttons"
-msgstr "বামহাতি বোতাম"
-
-msgid "Middle-click emulation"
-msgstr "মাঝের বোতামের অনুকরণ"
-
-msgid "Tap to click"
-msgstr "ক্লিক করতে ট্যাপ করুন"
-
-msgid "Disable while typing"
-msgstr "লেখার সময় নিষ্ক্রিয় করুন"
-
-msgid "This setting is unavailable for this device type"
-msgstr "এই সেটিংস এই ডিভাইস প্রকারের জন্য অনুপলব্ধ"
-
-msgid "Pointer speed is out of range"
-msgstr "পয়েন্টারের গতি সীমার বাইরে"
-
-msgid "Scroll speed is out of range"
-msgstr "স্ক্রল গতি সীমার বাইরে"
-
-msgid "Pointing Devices"
-msgstr "পয়েন্টিং ডিভাইস"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "মাউস টাচপ্যাড ট্র্যাকপয়েন্ট ট্র্যাকবল গ্রাফিক্স ট্যাবলেট স্টাইলাস ত্বরণ সমতল অভিযোজী পয়েন্টার গতি প্রাকৃতিক স্ক্রলিং"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU প্যাকেজ {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} ক্ষমতার সীমা"
-
-msgid "Restore default"
-msgstr "ডিফল্ট ফিরিয়ে আনুন"
-
-msgid "Restore original"
-msgstr "মূল ফিরিয়ে আনুন"
-
-msgid "Could not read device power limits"
-msgstr "ডিভাইস ক্ষমতার সীমা পড়া যায়নি"
-
-msgid "Power limits"
-msgstr "ক্ষমতার সীমা"
-
-msgid "Checking device power limits…"
-msgstr "ডিভাইস ক্ষমতার সীমা পরীক্ষা হচ্ছে…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "এই সিস্টেমে সামঞ্জস্যযোগ্য ক্ষমতার সীমা পাওয়া যায়নি।"
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "ফার্মওয়্যার বা পাওয়ার মোড পরিবর্তন এই সীমা রিসেট করতে পারে।"
-
-msgid "Power limit"
-msgstr "ক্ষমতার সীমা"
-
-msgid "Power limit device"
-msgstr "ক্ষমতার সীমা ডিভাইস"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp ক্ষমতার সীমা ওয়াট ওয়াট cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "অবৈধ ক্ষমতার সীমা অবস্থা"
-
-msgid "The driver refused the power limit"
-msgstr "ড্রাইভার ক্ষমতার সীমা প্রত্যাখ্যান করেছে"
-
-msgid "Could not read back the power limit"
-msgstr "ক্ষমতার সীমা আবার পড়া যায়নি"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "হার্ডওয়্যার অনুরোধ করা ক্ষমতার সীমা রাখে না"
-
-msgid "Power limits are busy"
-msgstr "ক্ষমতার সীমা ব্যস্ত"
-
-msgid "This power limit is no longer available"
-msgstr "এই ক্ষমতার সীমা আর নেই"
-
-msgid "There is no original power limit to restore"
-msgstr "ফিরিয়ে আনতে কোনো মূল ক্ষমতার সীমা নেই"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "অনুরোধ করা ক্ষমতার সীমা সামঞ্জস্যযোগ্য সীমার বাইরে"
-
-msgid "Could not save the original power limit"
-msgstr "মূল ক্ষমতার সীমা সংরক্ষণ করা যায়নি"
-
-msgid "The power management tool failed"
-msgstr "পাওয়ার ব্যবস্থাপনা টুল ব্যর্থ হয়েছে"
-
-msgid "The power management tool timed out"
-msgstr "পাওয়ার ব্যবস্থাপনা টুলের সময় শেষ"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU ড্রাইভার অনুপলব্ধ"
-
-msgid "Change device power limits"
-msgstr "ডিভাইস ক্ষমতার সীমা পরিবর্তন করুন"
-
-msgid "Authorization is required to change device power limits"
-msgstr "ক্ষমতার সীমা পরিবর্তনে অনুমোদন প্রয়োজন"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "এই মাউস ডিফল্ট সেটিংস শেয়ার করে কারণ একে আলাদাভাবে সনাক্ত করা যায় না।"
-
-msgid "The selected mouse is no longer available"
-msgstr "নির্বাচিত মাউস আর নেই"
-
-msgid "Invalid mouse profile identifier"
-msgstr "অবৈধ মাউস প্রোফাইল শনাক্তকারী"
-
-msgid "Buttons"
-msgstr "বোতাম"
-
-msgid "Use shared setting"
-msgstr "শেয়ার করা সেটিংস ব্যবহার করুন"
-
-msgid "Connected mice"
-msgstr "সংযুক্ত মাউস"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Super+Ctrl+Shift+Left বা Right ব্যবহার করে উইন্ডোগুলি এক ডেস্কটপ থেকে অন্য ডেস্কটপে সরান।"
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "চাপের সময় সক্রিয় অ্যাপটিকে বেশি CPU সময় দেয় এবং সমর্থিত GPU-তে পূর্ণ পর্দার অ্যাপগুলির জন্য ভিডিও মেমরি রক্ষা করে।"
-
-msgid "Slow"
-msgstr "ধীর"
-
-msgid "Fast"
-msgstr "দ্রুত"
-
-msgid "Show desktop"
-msgstr "ডেস্কটপ দেখান"
-
-msgid "Minimize window"
-msgstr "উইন্ডো মিনিমাইজ করুন"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Super, Ctrl বা Alt সহ একটি নতুন শর্টকাট চাপুন। বাতিল করতে Esc চাপুন।"
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "ওই শর্টকাটটি ইতিমধ্যে ব্যবহৃত হচ্ছে। অন্য সংযোগ চেষ্টা করুন।"
-
-msgid "Window rules"
-msgstr "উইন্ডোর নিয়ম"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "অ্যাপ কোথায় খুলবে তা বেছে নিন। প্রতিটি নতুন উইন্ডোতে প্রথম মিলে যাওয়া নিয়মটি প্রয়োগ হবে।"
-
-msgid "New Rule"
-msgstr "নতুন নিয়ম"
-
-msgid "Remove rule"
-msgstr "নিয়ম সরান"
-
-msgid "Default position"
-msgstr "ডিফল্ট অবস্থান"
-
-msgid "Centered"
-msgstr "কেন্দ্রে"
-
-msgid "Maximized"
-msgstr "সর্বোচ্চ আকারে"
-
-msgid "Full screen"
-msgstr "পূর্ণ পর্দা"
-
-msgid "Always on top"
-msgstr "সবসময় উপরে"
-
-msgid "New Window Rule"
-msgstr "নতুন উইন্ডো নিয়ম"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "অ্যাপ্লিকেশন আইডি বা X11 উইন্ডো ক্লাস লিখুন। যেকোনো শিরোনাম বা প্রদর্শনের সাথে মেলাতে ঐচ্ছিক ঘরগুলো খালি রাখুন।"
-
-msgid "Application ID"
-msgstr "অ্যাপ্লিকেশন আইডি"
-
-msgid "Title contains"
-msgstr "শিরোনামে রয়েছে"
-
-msgid "Display connector"
-msgstr "প্রদর্শন কানেক্টর"
-
-msgid "Open as"
-msgstr "খোলার অবস্থা"
-
-msgid "0 uses the current desktop"
-msgstr "0 মানে বর্তমান ডেস্কটপই ব্যবহার হবে"
-
-msgid "Add Rule"
-msgstr "নিয়ম যোগ করুন"
-
-msgid "Power saving"
-msgstr "শক্তি সাশ্রয়"
-
-msgid "High performance"
-msgstr "উচ্চ পারফরম্যান্স"
-
-msgid "Graphics cards"
-msgstr "গ্রাফিক্স কার্ড"
-
-msgid "Integrated graphics"
-msgstr "একীভূত গ্রাফিক্স"
-
-msgid "Discrete graphics"
-msgstr "পৃথক গ্রাফিক্স"
-
-msgid "Graphics processor"
-msgstr "গ্রাফিক্স প্রসেসর"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU নির্বাচনের জন্য দুটি বা তার বেশি সামঞ্জস্যপূর্ণ গ্রাফিক্স কার্ড দরকার। বর্তমানে অ্যাপ্লিকেশনগুলো সিস্টেমের ডিফল্ট ব্যবহার করছে।"
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "কিছু গ্রাফিক্স ড্রাইভার আলাদা করে কার্ড নির্বাচন করতে দেয় না।"
-
-msgid "Application preferences"
-msgstr "অ্যাপ্লিকেশনের পছন্দ"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "পছন্দসই GPU ব্যবহার করতে অ্যাপটি সম্পূর্ণ বন্ধ করে আবার খুলুন। কিছু অ্যাপ নিজেই গ্রাফিক্স কার্ড বেছে নেয়।"
-
-msgid "Customized"
-msgstr "কাস্টমাইজ করা"
-
-msgid "Search applications"
-msgstr "অ্যাপ্লিকেশন অনুসন্ধান করুন"
-
-msgid "No matching applications"
-msgstr "কোনো মিল থাকা অ্যাপ্লিকেশন নেই"
-
-msgid "Reset to Automatic"
-msgstr "স্বয়ংক্রিয় নির্বাচনে ফিরিয়ে নিন"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (ব্যবহারকারী)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (সিস্টেম)"
-
-msgid "Native"
-msgstr "নেটিভ"
-
-msgid "System default"
-msgstr "সিস্টেমের ডিফল্ট"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU অনুপলব্ধ · স্বয়ংক্রিয় ব্যবহার হচ্ছে"
-
-msgid "Specific GPU"
-msgstr "নির্দিষ্ট GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "স্টাইলাস ইনপুট কম্পোজিটার নিয়ন্ত্রণ করে।"
-
-msgid "UFLinux test page"
-msgstr "UFLinux টেস্ট পেজ"
-
-msgid "Teal"
-msgstr "নীল-সবুজ"
-
-msgid "Green"
-msgstr "সবুজ"
-
-msgid "Yellow"
-msgstr "হলুদ"
-
-msgid "Orange"
-msgstr "কমলা"
-
-msgid "Pink"
-msgstr "গোলাপি"
-
-msgid "Slate"
-msgstr "ধূসর"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "থিম প্রয়োগ করা হয়েছে। রং পুনরায় লোড করতে অ্যাপ ও ব্রাউজার আবার খুলুন।"
-
-msgid "Accent color"
-msgstr "অ্যাকসেন্ট রং"
-
-msgid "Themes"
-msgstr "থিম"
-
-msgid "Custom themes"
-msgstr "কাস্টম থিম"
-
-msgid "Duplicate"
-msgstr "প্রতিলিপি করুন"
-
-msgid "Edit"
-msgstr "সম্পাদনা করুন"
-
-msgid "Import…"
-msgstr "আমদানি…"
-
-msgid "Export…"
-msgstr "রপ্তানি…"
-
-msgid "Delete"
-msgstr "মুছে ফেলুন"
-
-msgid "Create theme"
-msgstr "থিম তৈরি করুন"
-
-msgid "Copy"
-msgstr "কপি করুন"
-
-msgid "Blur and transparency"
-msgstr "ব্লার ও স্বচ্ছতা"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "উচ্চ কনট্রাস্ট সাময়িকভাবে কাস্টম রং ও ব্লার বন্ধ রাখে।"
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "প্যানেল ও সমর্থিত কন্ট্রোলগুলোর পেছনের পটভূমি নরম করে।"
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "হার্ডওয়্যার ব্লার পাওয়া যাওয়া পর্যন্ত ঘন পটভূমি ব্যবহার হবে।"
-
-msgid "Flatpak themes"
-msgstr "Flatpak থিম"
-
-msgid "Restore default theme"
-msgstr "ডিফল্ট থিম ফিরিয়ে আনুন"
-
-msgid "Delete this theme?"
-msgstr "এই থিমটি মুছে ফেলবেন?"
-
-msgid "The desktop will return to the default palette."
-msgstr "ডেস্কটপ ডিফল্ট প্যালেটে ফিরে যাবে।"
-
-msgid "UFlinux themes"
-msgstr "UFlinux থিম"
-
-msgid "Choose a local file."
-msgstr "একটি স্থানীয় ফাইল বেছে নিন।"
-
-msgid "Invalid theme file"
-msgstr "অবৈধ থিম ফাইল"
-
-msgid "Custom theme"
-msgstr "কাস্টম থিম"
-
-msgid "Dark"
-msgstr "গাঢ়"
-
-msgid "View"
-msgstr "দৃশ্য"
-
-msgid "Sidebar"
-msgstr "সাইডবার"
-
-msgid "Header bar"
-msgstr "হেডার বার"
-
-msgid "Card"
-msgstr "কার্ড"
-
-msgid "Save and apply"
-msgstr "সংরক্ষণ ও প্রয়োগ করুন"
-
-msgid "That theme name is already in use."
-msgstr "ওই থিমের নামটি ইতিমধ্যে ব্যবহৃত হচ্ছে।"
-
-msgid "The theme library is full."
-msgstr "থিমের লাইব্রেরি পূর্ণ।"
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Flatpak অ্যাপে থিম প্রয়োগ করুন"
-
-msgid "No Flatpak apps installed."
-msgstr "কোনো Flatpak অ্যাপ ইনস্টল করা নেই।"
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "সম্পূর্ণ GTK 3 স্টাইলিং পেতে দুটি adw-gtk3 Flatpak থিমই ইনস্টল করুন।"
-
-msgid "Could not list Flatpak apps."
-msgstr "Flatpak অ্যাপের তালিকা দেখানো যায়নি।"
-
-msgid "Sign-in theme"
-msgstr "লগইন থিম"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "সবার জন্য স্থানীয় ও Moonlight লগইনে এটি প্রয়োগ হয়। কাস্টম রংগুলো এই ডিভাইসে কপি করা হয়।"
-
-msgid "Theme"
-msgstr "থিম"
-
-msgid "Sign-in theme saved"
-msgstr "লগইন থিম সংরক্ষিত হয়েছে"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "একটি উইন্ডো টেনে উপরের মাঝখানে নিয়ে গিয়ে একটি টাইলের ওপর ছেড়ে দিন। সর্বোচ্চ করতে উপরের প্রান্তের অন্য অংশে টানুন।"
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "স্ন্যাপ করা উইন্ডোর চারপাশের জায়গা, লজিক্যাল পিক্সেলে"
-
-msgid "Resume recording"
-msgstr "রেকর্ডিং পুনরায় শুরু করুন"
-
-msgid "Software encoding"
-msgstr "সফটওয়্যার এনকোডিং"
-
-msgid "High dynamic range (HDR)"
-msgstr "উচ্চ ডাইনামিক রেঞ্জ (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6-বিট রং (শুধু SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "কিছু প্রদর্শনে বেশি রেজোলিউশন বা রিফ্রেশ রেট চলার জন্য রঙের নির্ভুলতা কমায়।"
-
-msgid "Plugged in"
-msgstr "প্লাগ ইন অবস্থায়"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu অ্যাপ্লিকেশন গ্রাফিক্স কার্ড শক্তি সাশ্রয় উচ্চ পারফরম্যান্স একীভূত পৃথক গ্রাফিক্স prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "হ্যাপটিক্স কম্পন সেন্সর গেমপ্যাড সার্ভার Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "রং প্রিসেট কাস্টম প্যালেট আমদানি রপ্তানি"
-
-msgid "highlight swatches"
-msgstr "হাইলাইট সোয়াচ"
-
-msgid "effects translucent glass"
-msgstr "ইফেক্ট অর্ধস্বচ্ছ কাঁচ"
-
-msgid "application colors"
-msgstr "অ্যাপ্লিকেশন রং"
-
-msgid "login greeter colors"
-msgstr "লগইন গ্রিটার রং"
-
-msgid "This display supports SDR output only"
-msgstr "এই প্রদর্শন শুধু SDR আউটপুট সমর্থন করে"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "এই শর্টকাটটি ইতিমধ্যে ব্যবহৃত হচ্ছে বা অনুপলব্ধ।"
-
-msgid "Could not start the haptics service"
-msgstr "হ্যাপটিক্স পরিষেবা চালু করা যায়নি"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "একটি আনলক করা স্থানীয় সেশনে সেটিংস খুলুন"
-
-msgid "No haptic device connected"
-msgstr "কোনো হ্যাপটিক ডিভাইস সংযুক্ত নেই"
-
-msgid "Haptics service busy"
-msgstr "হ্যাপটিক্স পরিষেবা ব্যস্ত"
-
-msgid "Invalid window rule"
-msgstr "অবৈধ উইন্ডো নিয়ম"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "অবৈধ বা পুনরাবৃত্ত কীবোর্ড শর্টকাট"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "#RRGGBB ফরম্যাটের রং ব্যবহার করুন।"
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "প্রতিটি পৃষ্ঠে টেক্সটের কনট্রাস্ট অন্তত 4.5:1 হতে হবে।"
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "একটি অনন্য থিমের নাম ও সংস্করণ 1 প্যালেট বেছে নিন।"
-
-msgid "Unknown theme or accent"
-msgstr "অজানা থিম বা অ্যাকসেন্ট"
-
-msgid "Invalid application selection"
-msgstr "অবৈধ অ্যাপ্লিকেশন নির্বাচন"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR চালু করার আগে 6-বিট রং বন্ধ করুন"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "চাওয়া রং মোড এই প্রদর্শনে অনুপলব্ধ"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "কলারের মালিকানায় একটি সংযুক্ত হ্যাপটিক্স সকেট প্রত্যাশিত"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "চলমান কার্নেলে UFlinux হ্যাপটিক্স নেই"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "অসামঞ্জস্যপূর্ণ UFlinux হ্যাপটিক্স কার্নেল ইন্টারফেস"
-
-msgid "Invalid controller connection"
-msgstr "অবৈধ কন্ট্রোলার সংযোগ"
-
-msgid "Too many active haptics endpoints"
-msgstr "অনেক বেশি সক্রিয় হ্যাপটিক্স এন্ডপয়েন্ট"
-
-msgid "Cannot start the haptics worker"
-msgstr "হ্যাপটিক্স ওয়ার্কার চালু করা যাচ্ছে না"
-
-msgid "Change the sign-in theme"
-msgstr "লগইন থিম পরিবর্তন করুন"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "লগইন থিম পরিবর্তন করতে ব্যবস্থাপকের অনুমোদন প্রয়োজন"
-
 msgid "Use a virtual haptic controller"
 msgstr "ভার্চুয়াল হ্যাপটিক কন্ট্রোলার ব্যবহার করুন"
 
@@ -6188,14 +6713,45 @@ msgstr "ভার্চুয়াল হ্যাপটিক কন্ট্�
 msgid "UFlinux Settings"
 msgstr "UFlinux সেটিংস"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "পুরো মেশিনের জন্য একটি উইন্ডো: নেটওয়ার্ক ও ভিপিএন, প্রদর্শন ও তাদের রিফ্রেশ রেট, অডিও ডিভাইস ও ব্লুটুথ হার্ডওয়্যার, পাওয়ার প্রোফাইল ও বুট এন্ট্রি, মুদ্রণ, রিমোট ডেস্কটপ এবং ডেস্কটপ নিজেও।"
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"পুরো মেশিনের জন্য একটি উইন্ডো: নেটওয়ার্ক ও ভিপিএন, প্রদর্শন ও তাদের রিফ্রেশ রেট, "
+"অডিও ডিভাইস ও ব্লুটুথ হার্ডওয়্যার, পাওয়ার প্রোফাইল ও বুট এন্ট্রি, মুদ্রণ, রিমোট ডেস্কটপ "
+"এবং ডেস্কটপ নিজেও।"
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "UFlinux সেটিংস পরিষেবা প্রতিটি পরিবর্তন হওয়ার সঙ্গে সঙ্গেই প্রয়োগ করে, তাই স্ক্রিনে দেখা যায় মেশিন এখন যা করছে, রিস্টার্টের পর যা করবে তা নয়। ইনস্টলেশনের সময়ও একই উইন্ডো চলে, যেখানে ইনস্টল করা মেশিনের পক্ষে অপ্রয়োজনীয় প্রশ্নগুলোই শুধু করা হয়।"
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"UFlinux সেটিংস পরিষেবা প্রতিটি পরিবর্তন হওয়ার সঙ্গে সঙ্গেই প্রয়োগ করে, তাই স্ক্রিনে "
+"দেখা যায় মেশিন এখন যা করছে, রিস্টার্টের পর যা করবে তা নয়। ইনস্টলেশনের সময়ও একই "
+"উইন্ডো চলে, যেখানে ইনস্টল করা মেশিনের পক্ষে অপ্রয়োজনীয় প্রশ্নগুলোই শুধু করা হয়।"
 
 msgid "Audio"
 msgstr "অডিও"
 
 msgid "First release shipped with UFlinux."
 msgstr "UFlinux-এর সাথে প্রকাশিত প্রথম সংস্করণ।"
+
+msgid "Screen not locked"
+msgstr "স্ক্রিন লক করা হয়নি"
+
+msgid "Log out to end this remote session."
+msgstr "এই রিমোট সেশন শেষ করতে লগআউট করুন।"
+
+msgid "The lock could not be acquired."
+msgstr "লক পাওয়া যায়নি।"
+
+#~ msgid "New Window"
+#~ msgstr "নতুন উইন্ডো"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "এই কম্পোজিটারে VRR নিয়ন্ত্রণ নেই"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "এই প্রদর্শন শুধু SDR আউটপুট সমর্থন করে"

@@ -25,6 +25,9 @@ msgstr "Gofyniad gosodwr yn rhy fawr"
 msgid "Another UFlinux installation is already running"
 msgstr "Mae gosodiad UFlinux arall eisoes yn rhedeg"
 
+msgid "Drive is in use"
+msgstr "Mae'r gyriant yn cael ei ddefnyddio"
+
 msgid "Unsupported drive"
 msgstr "Gyriant heb ei gefnogi"
 
@@ -34,9 +37,6 @@ msgstr "Mae'r gyriant ar gyfer darllen yn unig"
 msgid "Drive contains mounted filesystems or live media"
 msgstr ""
 "Mae'r gyriant yn cynnwys systemau ffeiliau wedi'u gosod neu gyfryngau byw"
-
-msgid "Drive is in use"
-msgstr "Mae'r gyriant yn cael ei ddefnyddio"
 
 msgid "Could not verify drive availability"
 msgstr "Ni lwyddwyd i wirio argaeledd y gyriant"
@@ -94,6 +94,9 @@ msgstr "Gosod pecynnau system a'r llwythwr cychwyn"
 
 msgid "Finishing installation"
 msgstr "Gorffen y gosodiad"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Methu dadosod system ffeiliau'r gosodiad"
 
 msgid "Installation complete"
 msgstr "Gosodiad wedi'i gwblhau"
@@ -179,8 +182,8 @@ msgstr "PReP ranedig (8 MiB) a system ffeiliau cychwyn (1 GiB)"
 msgid "New partitions"
 msgstr "Raniadau newydd"
 
-msgid "remaining space"
-msgstr "gof sy'n weddill"
+msgid "LVM thin pool (remaining space)"
+msgstr "Cronfa denau LVM (lle sy'n weddill)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Gof rhydd amcangyfrifedig ar ôl gosod a swappio"
@@ -198,15 +201,17 @@ msgstr "Cynllun bysellfwrdd"
 msgid "Account"
 msgstr "Cyfrif"
 
+msgid "Personalize your desktop"
+msgstr "Personoliwch eich penbwrdd"
+
+msgid "Light"
+msgstr "Golau"
+
+msgid "Dark"
+msgstr "Tywyll"
+
 msgid "None"
 msgstr "Dim"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"Bydd UFLinux yn lawrlwytho'r gyrrwr NVIDIA. Ailgychwyn ar ôl gosod i'w "
-"ddefnyddio. Mae'r kernel stock ar gael yn y ddewislen cychwyn."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -305,6 +310,44 @@ msgstr "Meddalwedd a hepgorwyd"
 msgid "Could not install optional software"
 msgstr "Ni lwyddwyd i osod meddalwedd ddewisol"
 
+msgid "Photography & Design"
+msgstr "Ffotograffiaeth a dyluniad"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft a VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Cynllunio a chyhoeddi"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft a PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Fideo, animeiddiad a sain"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft a LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ac OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D a gweithgynhyrchu"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft a MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft a Blender"
+
+msgid "Office and Productivity"
+msgstr "Swyddfa a chynhyrchiant"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft a NoteCraft"
+
 msgid "Development"
 msgstr "Datblygu"
 
@@ -389,6 +432,15 @@ msgstr "Cyfrinair"
 msgid "Repeat password"
 msgstr "Ailadrodd cyfrinair"
 
+msgid "Desktop layout"
+msgstr "Cynllun penbwrdd"
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "Color mode"
+msgstr "Modd lliw"
+
 msgid "No"
 msgstr "Na"
 
@@ -455,6 +507,15 @@ msgstr "↑↓ Symud · ←→ Newid · Enter/Bwcl Actifadu"
 msgid "English installer · selected language will be installed"
 msgstr "Gosodwr Saesneg · bydd y iaith a ddewiswyd yn cael ei gosod"
 
+msgid "The live session is required"
+msgstr "Mae angen sesiwn fyw"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "Mae angen terfynell ryngweithiol ar uflinux-installer-tui"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Defnydd: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Chwilio"
@@ -489,6 +550,9 @@ msgstr "Cysylltu â rhwydwaith"
 msgid "Network"
 msgstr "Rhwydwaith"
 
+msgid "Steps"
+msgstr "Camau"
+
 msgid "Try UFlinux"
 msgstr "Rhowch gynnig ar UFlinux"
 
@@ -498,11 +562,14 @@ msgstr "Archwiliwch y desg weithio fyw heb osod UFlinux."
 msgid "Installation details"
 msgstr "Manylion gosod"
 
-msgid "Steps"
-msgstr "Camau"
-
 msgid "Return to installer"
 msgstr "Dychwelwch i'r gosodwr"
+
+msgid "Use defaults"
+msgstr "Defnyddio'r rhagosodiadau"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Modd tywyll gyda chynllun a thema UFlinux"
 
 msgid "Power"
 msgstr "Pŵer"
@@ -625,7 +692,6 @@ msgstr "Wedi'i ddatgysylltu"
 msgid "Remove"
 msgstr "Tynnu"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -638,6 +704,15 @@ msgstr "Tynnu'r cysylltiad VPN hwn?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Mae gwerth [Interface] ar goll o'r cyfluniad"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Mae gwerth [Peer] ar goll o'r cyfluniad"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Nid oes [Peer] Endpoint yn y ffurfweddiad"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Nid oes gwesteiwr gan y [Peer] Endpoint"
 
 msgid "Open"
 msgstr "Agor"
@@ -654,7 +729,6 @@ msgstr "Rhaid i'r cyfluniad fod yn destun UTF-8"
 msgid "The configuration file is too large"
 msgstr "Mae'r ffeil gyflunio yn rhy fawr"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -717,7 +791,6 @@ msgstr "Ni chanfuwyd unrhyw Wi-Fi rhwydweithiau"
 msgid "No wired connections"
 msgstr "Dim cysylltiadau gwifrog"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rhwydwaith arall heb ei restru"
@@ -730,7 +803,6 @@ msgstr[5] "{count} o rwydweithiau eraill heb eu restru"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi dilysu"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Cysylltu â {network}"
 
@@ -753,7 +825,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Cysylltiad"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -831,7 +902,6 @@ msgstr "Llwybrau ychwanegol…"
 msgid "Forget this connection"
 msgstr "Anghofio'r cysylltiad hwn"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -907,14 +977,12 @@ msgstr "Metrig"
 msgid "Remove route"
 msgstr "Tynnu llwybr"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} trwy {gateway} · metrig {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nid oes llwybrau gweithredol ar gyfer yr rhyngwyneb hwn."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -930,6 +998,17 @@ msgstr "Mewnforio tystysgrif neu allwedd breifat"
 
 msgid "Cannot read certificate"
 msgstr "Methu darllen y dystysgrif"
+
+msgid "Certificate must be PEM text"
+msgstr "Rhaid i'r dystysgrif fod yn destun PEM"
+
+msgid "Certificate file is too large"
+msgstr "Mae'r ffeil tystysgrif yn rhy fawr"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Methu mewnforio'r dystysgrif/allwedd; defnyddiwch ffeil PEM sy'n llai na 128 "
+"KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Menter Wi-Fi"
@@ -1013,6 +1092,13 @@ msgstr "Trowch Wi-Fi ymlaen cyn sganio"
 msgid "Connection disappeared"
 msgstr "Methiant cysylltiad"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Gwrthododd ConnMan {key} ar gyfer {name}. Efallai bod meysydd cynharach "
+"eisoes wedi'u cymhwyso; adolygwch y cysylltiad."
+
 msgid "Not a networking operation"
 msgstr "Nid gweithred rhwydwaith"
 
@@ -1025,6 +1111,12 @@ msgstr "Mae dilysu yn ofynnol"
 msgid "Invalid desktop preferences"
 msgstr "Dewisiadau pen bwrdd annilys"
 
+msgid "Invalid window rule"
+msgstr "Rheol ffenestr annilys"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Byrddiad bysellfwrdd annilys neu ddyblyg"
+
 msgid "Missing parent directory"
 msgstr "Ffolder rhieni ar goll"
 
@@ -1036,6 +1128,9 @@ msgstr "Nid oes gan unrhyw arddangosiad wedi'i gysylltu fodd defnyddiadwy"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Rhaid i fylchau rhwng ffenestri fod rhwng 0 a 128 o bicselau"
+
+msgid "Incoming"
+msgstr "Gollyngiadau"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Mae chwilio am wasanaethau Bluetooth yn gofyn am sdptool"
@@ -1103,6 +1198,15 @@ msgstr "Dewiswch menu neu hidden ar gyfer boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Mae cyfluniad y gychwyn yn brysur"
 
+msgid "Limited connectivity"
+msgstr "Cysylltedd cyfyngedig"
+
+msgid "Disconnecting…"
+msgstr "Yn datgysylltu…"
+
+msgid "Unknown"
+msgstr "Anhysbys"
+
 msgid "ConnMan unavailable"
 msgstr "Nid yw Wolf ar gael"
 
@@ -1116,15 +1220,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Nid yw sain ar gael"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · cysylltedd cyfyngedig"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Yn cysylltu â {name}"
 
@@ -1134,31 +1235,35 @@ msgstr "Sain ddim ar gael"
 msgid "Sound muted"
 msgstr "Sain"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Cyfaint {volume}%"
 
 msgid "External power"
 msgstr "Pŵer allanol"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batri {percent}% · yn gwefru"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batri {percent}% · yn rhyddhau gwefr"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batri {percent}% · wedi'i wefrnu'n llawn"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batri {percent}% · ddim yn gwefru"
 
 msgid "Battery level unavailable"
 msgstr "Lefel y batri ddim ar gael"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Nid yw'r gosodiad hwn ar gael ar gyfer y math hwn o ddyfais"
+
+msgid "Pointer speed is out of range"
+msgstr "Mae cyflymder y pwyntydd allan o'r ystod"
+
+msgid "Scroll speed is out of range"
+msgstr "Mae cyflymder sgrolio allan o'r ystod"
 
 msgid "Incomplete split"
 msgstr "Rhaniad anghyflawn"
@@ -1307,8 +1412,14 @@ msgstr "Graddfa, cyfeiriadedd neu safle sgrin annilys"
 msgid "Choose an advertised display mode"
 msgstr "Dewiswch fodd sgrin a hysbysebwyd"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Nid yw rheolaeth VRR ar gael ar y cyfansoddwr hwn"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Diffoddwch liw 6-bit cyn galluogi HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Nid yw'r modd lliw a geisir ar gael ar yr arddangosydd hwn"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Nid oes moddau Adaptive-Sync ar gael ar y cysylltiad hwn."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Rhaid i SSID gynnwys 1–32 o beis"
@@ -1345,6 +1456,12 @@ msgstr "Rhowch enw o hyd at 64 nod ar gysylltiad VPN"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Nid yw pen y VPN yn enw gwesteiwr na chyfeiriad dilys"
+
+msgid "{key} is not a valid value"
+msgstr "Nid yw {key} yn werth dilys"
+
+msgid "The configuration is missing {required}"
+msgstr "Mae {required} ar goll o'r cyfluniad"
 
 msgid "Not a VPN action"
 msgstr "Nid weithred VPN"
@@ -1413,6 +1530,9 @@ msgstr "Mae mynediad caledwedd monitrodd yn gofyn am root"
 msgid "Invalid monitor request"
 msgstr "Modd annilys"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Methodd gweithrediad y monitor ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Dychwelodd y monitrodd ystod disgleirdeb annilys"
 
@@ -1427,8 +1547,18 @@ msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
 "Nid yw'r monitrodd yn agor rheolydd ysgrifennadwy ar gyfer y nodwedd hon"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Adroddodd y monitor {actual} ar ôl ysgrifennu"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Mae'r gwerth y tu hwnt i ystod rheoli monitrodd a gefnogir"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Dim ymateb DDC/CI dros DisplayPort MST. Gwiriwch osodiad DDC/CI y monitor "
+"neu rhowch gynnig ar gysylltiad uniongyrchol."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Datgysylltwyd y monitrodd neu newidiodd ei hunaniaeth"
@@ -1445,11 +1575,17 @@ msgstr "Mae'r proffil yn cynnwys nodwedd monitrodd ddyblyg"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Mae'r proffil yn cynnwys nodwedd na ellir ei hadfer"
 
+msgid "VCP {code} is unavailable"
+msgstr "Nid yw VCP {code} ar gael"
+
 msgid "A driver operation is already running"
 msgstr "Mae gwasanaeth Gosodiadau eisoes yn rhedeg"
 
 msgid "PC setup is not pending"
 msgstr "Nid yw sefydlu'r cyfrifiadur yn aros"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Methwyd darllen fersiwn cnewyllyn lansio'r gyrrydd graffeg"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Mae paratoi initramfs NVIDIA yn gofyn am root ar x86_64"
@@ -1457,11 +1593,18 @@ msgstr "Mae paratoi initramfs NVIDIA yn gofyn am root ar x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Cnewyllyn NVIDIA ar goll"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Nid oes modiwlau gosodedig cyfatebol gan y cnewyllyn cychwyn {version}"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Gwasanaeth neu lwybr eitem annilys"
 
 msgid "Invalid initramfs path"
 msgstr "Gwasanaeth neu lwybr eitem annilys"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Initramfs y gyrrydd graffeg ar goll"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Mae symud cofnodion gychwyn NVIDIA yn gofyn am root"
@@ -1481,6 +1624,21 @@ msgstr "Ni chynhyrchodd cynhyrchiadur y ddewislen gychwyn unrhyw gofnodion"
 msgid "The package database is unreadable"
 msgstr "Mae’r cronfa ddata pecynnau yn anlldadadwy"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Mae newid gyrryddion graffeg angomydd system x86_64 wedi'i gosod"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "Nid yw NVIDIA yn cefnogi pob card graffeg NVIDIA a ganfuwyd"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"Heb ei gymhwyso NVDRIVER ar gyfer pob card graffeg NVIDIA a ganfuwyd eto"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Mae'r gyrrydd graffeb a ddewiswyd ar gael dros dro o'r storfa pecynnu"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Methwyd canfod cofnod gychwyn NVIDIA Standard"
 
@@ -1498,6 +1656,12 @@ msgstr "Methodd darllen y mynediadau cychwyn."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Ni adroddodd y cnewyllyn am ddatgloi ar gyfer y GPU hwn"
+
+msgid "{executable} rejected the operation"
+msgstr "Gwrthododd {executable} y weithred"
+
+msgid "{executable} timed out"
+msgstr "Daeth amser {executable} i ben"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nid oes rheol awdurdodi wedi’i diffinio ar gyfer y gweithred hon"
@@ -1585,6 +1749,42 @@ msgstr "Methu archwilio rhwystryddion pwer y system"
 
 msgid "A running application is blocking this power action"
 msgstr "Mae rhaglen yn rhedeg yn blocio'r weithred pwer hon"
+
+msgid "The driver refused the power limit"
+msgstr "Gwrthododd y gyrrydd y terfyn pŵer"
+
+msgid "Could not read back the power limit"
+msgstr "Methwyd ail-ddarllen y terfyn pŵer"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Nid yw'r caledwedd wedi cadw'r terfyn pŵer a ofynnwyd"
+
+msgid "Power limits are busy"
+msgstr "Mae terfynau pŵer yn brysur"
+
+msgid "This power limit is no longer available"
+msgstr "Nid yw'r terfyn pŵer hwn ar gael mwyach"
+
+msgid "There is no original power limit to restore"
+msgstr "Does dim terfyn pŵer gwreiddiol i’w adfer"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Mae’r terfyn pŵer a ofynnwyd y tu allan i’r ystod addasadwy"
+
+msgid "Could not save the original power limit"
+msgstr "Methwyd cadw'r terfyn pŵer gwreiddiol"
+
+msgid "The power management tool failed"
+msgstr "Methodd y offeryn rheoli pŵer"
+
+msgid "The power management tool timed out"
+msgstr "Arhosodd yr offeryn rheoli pŵer"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Nid yw'r gyrrydd Ryzen SMU ar gael"
+
+msgid "{name} is not a configured printer"
+msgstr "Nid yw {name} yn argraffydd wedi'i ffurfweddu"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Mae tudalen prawf CUPS ar goll o'r ddelwedd hon"
@@ -1704,110 +1904,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Gosodwch UFlinux ar y cyfrifiadur hwn"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Nid yw'r gosodiad hwn ar gael ar gyfer y math hwn o ddyfais"
+msgid "A PAM/elogind login session is required"
+msgstr "Mae angen sesiwn mewngofnodi PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Mae cyflymder y pwyntydd allan o'r ystod"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Daeth y gosodwr byw i ben yn annisgwyl. Yn cychwyn y penbwrdd."
 
-msgid "Scroll speed is out of range"
-msgstr "Mae cyflymder sgrolio allan o'r ystod"
+#~ msgid "remaining space"
+#~ msgstr "gof sy'n weddill"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Methwyd darllen fersiwn cnewyllyn lansio'r gyrrydd graffeg"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "Bydd UFLinux yn lawrlwytho'r gyrrwr NVIDIA. Ailgychwyn ar ôl gosod i'w "
+#~ "ddefnyddio. Mae'r kernel stock ar gael yn y ddewislen cychwyn."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Initramfs y gyrrydd graffeg ar goll"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Mae newid gyrryddion graffeg angomydd system x86_64 wedi'i gosod"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "Nid yw NVIDIA yn cefnogi pob card graffeg NVIDIA a ganfuwyd"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "Heb ei gymhwyso NVDRIVER ar gyfer pob card graffeg NVIDIA a ganfuwyd eto"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Mae'r gyrrydd graffeb a ddewiswyd ar gael dros dro o'r storfa pecynnu"
-
-msgid "The driver refused the power limit"
-msgstr "Gwrthododd y gyrrydd y terfyn pŵer"
-
-msgid "Could not read back the power limit"
-msgstr "Methwyd ail-ddarllen y terfyn pŵer"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Nid yw'r caledwedd wedi cadw'r terfyn pŵer a ofynnwyd"
-
-msgid "Power limits are busy"
-msgstr "Mae terfynau pŵer yn brysur"
-
-msgid "This power limit is no longer available"
-msgstr "Nid yw'r terfyn pŵer hwn ar gael mwyach"
-
-msgid "There is no original power limit to restore"
-msgstr "Does dim terfyn pŵer gwreiddiol i’w adfer"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Mae’r terfyn pŵer a ofynnwyd y tu allan i’r ystod addasadwy"
-
-msgid "Could not save the original power limit"
-msgstr "Methwyd cadw'r terfyn pŵer gwreiddiol"
-
-msgid "The power management tool failed"
-msgstr "Methodd y offeryn rheoli pŵer"
-
-msgid "The power management tool timed out"
-msgstr "Arhosodd yr offeryn rheoli pŵer"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Nid yw'r gyrrydd Ryzen SMU ar gael"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ac OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft a Blender"
-
-msgid "Photography & Design"
-msgstr "Ffotograffiaeth a dyluniad"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft a VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Cynllunio a chyhoeddi"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft a PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Fideo, animeiddiad a sain"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft a LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D a gweithgynhyrchu"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft a MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Swyddfa a chynhyrchiant"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft a NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Rheol ffenestr annilys"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Byrddiad bysellfwrdd annilys neu ddyblyg"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Diffoddwch liw 6-bit cyn galluogi HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Nid yw'r modd lliw a geisir ar gael ar yr arddangosydd hwn"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Nid yw rheolaeth VRR ar gael ar y cyfansoddwr hwn"

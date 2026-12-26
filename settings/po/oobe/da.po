@@ -67,8 +67,30 @@ msgstr "Tastaturlayout"
 msgid "Account"
 msgstr "Konto"
 
+msgid "Personalize your desktop"
+msgstr "Tilpas dit skrivebord"
+
+msgid "Light"
+msgstr "Lys"
+
+msgid "Dark"
+msgstr "Mørk"
+
 msgid "None"
 msgstr "Ingen"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux vil downloade NVIDIA-drivers. Genstart efter opsætning for at bruge"
+"den. Standardkernen forbliver tilgængelig i boot-menuen."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Offline. Installer NVIDIA-driveren senere i Indstillinger."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA grafik opdaget"
 
 msgid "Invalid user name"
 msgstr "Ugyldigt brugernavn"
@@ -139,6 +161,44 @@ msgstr "Udeladt software"
 
 msgid "Could not install optional software"
 msgstr "Kunne ikke installere valgfri software"
+
+msgid "Photography & Design"
+msgstr "Fotografering og design"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft og VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Layout og publicering"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft og PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animation og lyd"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft og LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft og OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD og fremstilling"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft og MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft og Blender"
+
+msgid "Office and Productivity"
+msgstr "Kontor og produktivitet"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft og NoteCraft"
 
 msgid "Development"
 msgstr "Udvikling"
@@ -227,6 +287,15 @@ msgstr "Adgangskode"
 msgid "Repeat password"
 msgstr "Gentag adgangskode"
 
+msgid "Desktop layout"
+msgstr "Skrivebordslayout"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Farvetilstand"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Tilbage"
@@ -266,6 +335,12 @@ msgid ""
 msgstr ""
 "Opsætningen fortsætter på engelsk. Dit skrivebord vil bruge det valgte sprog."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui kræver en interaktiv terminal"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Brug: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Søg"
 
@@ -283,6 +358,12 @@ msgstr "Tastaturlayout utilgængeligt"
 
 msgid "Sign in with your new account to continue."
 msgstr "Log ind med din nye konto for at fortsætte."
+
+msgid "Use defaults"
+msgstr "Brug standarder"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Mørk tilstand med UFlinux-layout og -tema"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Opsætning"
@@ -429,7 +510,6 @@ msgstr "Afbrudt"
 msgid "Remove"
 msgstr "Fjern"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -442,6 +522,15 @@ msgstr "Fjern denne VPN-forbindelse?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigurationen mangler en [Interface]-værdi"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigurationen mangler en [Peer]-værdi"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurationen har intet [Peer]-endepunkt"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer]-endepunktet har ingen vært"
 
 msgid "Open"
 msgstr "Åbn"
@@ -458,7 +547,6 @@ msgstr "Konfigurationen skal være UTF-8-tekst"
 msgid "The configuration file is too large"
 msgstr "Konfigurationsfilen er for stor"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -523,7 +611,6 @@ msgstr "Ingen Wi-Fi-netværk fundet"
 msgid "No wired connections"
 msgstr "Ingen kablede forbindelser"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Yderligere {count} netværk vises ikke"
@@ -532,7 +619,6 @@ msgstr[1] "Yderligere {count} netværk vises ikke"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentificering"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Forbind til {network}"
 
@@ -555,7 +641,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Forbindelse"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -632,7 +717,6 @@ msgstr "Yderligere ruter…"
 msgid "Forget this connection"
 msgstr "Glem denne forbindelse"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -707,14 +791,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Fjern rute"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ingen aktive ruter for denne grænseflade."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -730,6 +812,16 @@ msgstr "Importér certifikat eller privat nøgle"
 
 msgid "Cannot read certificate"
 msgstr "Certifikatet kan ikke læses"
+
+msgid "Certificate must be PEM text"
+msgstr "Certifikatet skal være PEM-tekst"
+
+msgid "Certificate file is too large"
+msgstr "Certifikatfilen er for stor"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Certifikat/nøgle kan ikke importeres; brug en PEM-fil på under 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Virksomheds-Wi-Fi"
@@ -784,38 +876,27 @@ msgstr "Genoptag opsætningen med det oprindelige brugernavn"
 msgid "Choose a user name that is not already in use"
 msgstr "Vælg et brugernavn, der ikke allerede er i brug"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft og OBS Studio"
+msgid "Limited connectivity"
+msgstr "Begrænset tilslutning"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft og Blender"
+msgid "Disconnecting…"
+msgstr "Frakobler…"
 
-msgid "Photography & Design"
-msgstr "Fotografering og design"
+msgid "Unknown"
+msgstr "Ukendt"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft og VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan er ikke tilgængelig"
 
-msgid "Layout and Publishing"
-msgstr "Layout og publicering"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Skjult netværk blev ikke fundet. Kontroller dets navn, signal og"
+"radiotilstand, og søg igen."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft og PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN er ikke tilgængelig"
 
-msgid "Video, Animation and Audio"
-msgstr "Video, animation og lyd"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft og LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD og fremstilling"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft og MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Kontor og produktivitet"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft og NoteCraft"
+msgid "Not a networking operation"
+msgstr "Ikke en netværkshandling"

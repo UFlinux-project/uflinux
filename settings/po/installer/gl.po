@@ -24,6 +24,9 @@ msgstr "Solicitude do instalador demasiado grande"
 msgid "Another UFlinux installation is already running"
 msgstr "Outra instalación de UFlinux xa está en curso"
 
+msgid "Drive is in use"
+msgstr "A unidade está en uso"
+
 msgid "Unsupported drive"
 msgstr "Unidade non admitida"
 
@@ -32,9 +35,6 @@ msgstr "A unidade é de só lectura"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "A unidade contén sistemas de ficheiros montados ou medios en vivo"
-
-msgid "Drive is in use"
-msgstr "A unidade está en uso"
 
 msgid "Could not verify drive availability"
 msgstr "Non se puido verificar a dispoñibilidade da unidade"
@@ -92,6 +92,9 @@ msgstr "Instalando paquetes do sistema e cargador de arranque"
 
 msgid "Finishing installation"
 msgstr "Rematando a instalación"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Non se puido desmontar un sistema de ficheiros de instalación"
 
 msgid "Installation complete"
 msgstr "Instalación completada"
@@ -181,8 +184,8 @@ msgstr "Partición PReP (8 MiB) e sistema de ficheiros de arranque (1 GiB)"
 msgid "New partitions"
 msgstr "Novas particións"
 
-msgid "remaining space"
-msgstr "espazo restante"
+msgid "LVM thin pool (remaining space)"
+msgstr "Pool thin de LVM (espazo restante)"
 
 msgid "Estimated free space after installation and swap"
 msgstr ""
@@ -201,15 +204,17 @@ msgstr "Dispoñimento do teclado"
 msgid "Account"
 msgstr "Conta"
 
+msgid "Personalize your desktop"
+msgstr "Personalizar o escritorio"
+
+msgid "Light"
+msgstr "Claro"
+
+msgid "Dark"
+msgstr "Escuro"
+
 msgid "None"
 msgstr "Ningunha"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux descargará o controlador NVIDIA. Reinicia despois da configuración "
-"para usalo. O kernel estándar segue dispoñible no menú de arranque."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -308,6 +313,44 @@ msgstr "Software omitido"
 msgid "Could not install optional software"
 msgstr "Non foi posible instalar o software opcional"
 
+msgid "Photography & Design"
+msgstr "Fotografía & Deseño"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft e VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Maquetación e Publicación"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft e PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Vídeo, Animación e Audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft e LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft e OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D e Fabricación"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft e MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft e Blender"
+
+msgid "Office and Productivity"
+msgstr "Oficina e Produtividade"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft e NoteCraft"
+
 msgid "Development"
 msgstr "Desenvolvemento"
 
@@ -394,6 +437,15 @@ msgstr "Contrasinal"
 msgid "Repeat password"
 msgstr "Repetir contrasinal"
 
+msgid "Desktop layout"
+msgstr "Disposición do escritorio"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Modo de cor"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Non"
@@ -463,6 +515,15 @@ msgstr "↑↓ Mover · ←→ Cambiar · Enter/Espazo Activar"
 msgid "English installer · selected language will be installed"
 msgstr "Instalador en inglés · instalarase o idioma seleccionado"
 
+msgid "The live session is required"
+msgstr "Requirese a sesión en vivo"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui precisa un terminal interactivo"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Uso: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Buscar"
 
@@ -494,6 +555,9 @@ msgstr "Conectar a unha rede"
 msgid "Network"
 msgstr "Rede"
 
+msgid "Steps"
+msgstr "Pasos"
+
 msgid "Try UFlinux"
 msgstr "Probar UFlinux"
 
@@ -503,11 +567,14 @@ msgstr "Explorar o escritorio en vivo sen instalar UFlinux."
 msgid "Installation details"
 msgstr "Detalles da instalación"
 
-msgid "Steps"
-msgstr "Pasos"
-
 msgid "Return to installer"
 msgstr "Volver ao instalador"
+
+msgid "Use defaults"
+msgstr "Usar valores predeterminados"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Modo escuro coa disposición e o tema de UFlinux"
 
 msgid "Power"
 msgstr "Energía"
@@ -631,7 +698,6 @@ msgstr "Desconectado"
 msgid "Remove"
 msgstr "Eliminar"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -644,6 +710,15 @@ msgstr "Retirar esta conexión VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Á configuración fáltalle un valor [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Falta un valor [Peer] na configuración"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "A configuración non ten punto final [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "O punto final [Peer] non ten servidor"
 
 msgid "Open"
 msgstr "Abrir"
@@ -660,7 +735,6 @@ msgstr "A configuración debe ser texto UTF-8"
 msgid "The configuration file is too large"
 msgstr "O ficheiro de configuración é demasiado grande"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -724,7 +798,6 @@ msgstr "Non se atoparon redes Wi-Fi"
 msgid "No wired connections"
 msgstr "Non hai conexións por cable"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rede máis non se lista"
@@ -733,7 +806,6 @@ msgstr[1] "{count} redes máis non se listan"
 msgid "Wi-Fi authentication"
 msgstr "Autenticación Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Conectar a {network}"
 
@@ -756,7 +828,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Conexión"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -833,7 +904,6 @@ msgstr "Rutas adicionais…"
 msgid "Forget this connection"
 msgstr "Esquecer esta conexión"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -908,14 +978,12 @@ msgstr "Métrica"
 msgid "Remove route"
 msgstr "Eliminar ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} a través de {gateway} · métrica {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Non hai rutas activas para esta interface."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -931,6 +999,17 @@ msgstr "Importar certificado ou chave privada"
 
 msgid "Cannot read certificate"
 msgstr "Non se pode ler o certificado"
+
+msgid "Certificate must be PEM text"
+msgstr "O certificado debe ser texto PEM"
+
+msgid "Certificate file is too large"
+msgstr "O ficheiro do certificado é demasiado grande"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Non se pode importar o certificado ou a clave; use un ficheiro PEM de menos "
+"de 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Empresa Wi-Fi"
@@ -1014,6 +1093,13 @@ msgstr "Active Wi-Fi antes de buscar"
 msgid "Connection disappeared"
 msgstr "A conexión fallou"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan rebotou {key} para {name}. É posible que os campos anteriores xa se "
+"aplicasen; revise a conexión."
+
 msgid "Not a networking operation"
 msgstr "Non é unha operación de rede"
 
@@ -1026,6 +1112,12 @@ msgstr "Requírese autenticación"
 msgid "Invalid desktop preferences"
 msgstr "Preferencias do escritorio non válidas"
 
+msgid "Invalid window rule"
+msgstr "Regra de xanela non válida"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Atallo de teclado non válido ou duplicado"
+
 msgid "Missing parent directory"
 msgstr "Falta o cartafol pai"
 
@@ -1037,6 +1129,9 @@ msgstr "Ningunha pantalla conectada ten un modo utilizábel"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Os ocos entre xanelas deben estar entre 0 e 128 píxeles"
+
+msgid "Incoming"
+msgstr "Entrante"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "A busca de servizos Bluetooth precisa sdptool"
@@ -1104,6 +1199,15 @@ msgstr "Escolla boot_menu menu ou hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "A configuración de arranque está ocupada"
 
+msgid "Limited connectivity"
+msgstr "Conectividade limitada"
+
+msgid "Disconnecting…"
+msgstr "Desconectando…"
+
+msgid "Unknown"
+msgstr "Descoñecido"
+
 msgid "ConnMan unavailable"
 msgstr "O Wolf non está dispoñible"
 
@@ -1117,15 +1221,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "O audio non está dispoñible"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · conectividade limitada"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Conectando con {name}"
 
@@ -1135,31 +1236,35 @@ msgstr "Audio non dispoñible"
 msgid "Sound muted"
 msgstr "Son"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume} %"
 
 msgid "External power"
 msgstr "Corrente externa"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batería {percent} % · cargando"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batería {percent} % · descargando"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batería {percent} % · completamente cargada"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batería {percent} % · non se carga"
 
 msgid "Battery level unavailable"
 msgstr "Nivel da batería non dispoñible"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Esta opción non está dispoñible para este tipo de dispositivo"
+
+msgid "Pointer speed is out of range"
+msgstr "A velocidade do punteiro está fóra de rango"
+
+msgid "Scroll speed is out of range"
+msgstr "A velocidade de desprazamento está fóra de rango"
 
 msgid "Incomplete split"
 msgstr "División incompleta"
@@ -1308,8 +1413,14 @@ msgstr "Escala, orientación ou posición da pantalla non válidas"
 msgid "Choose an advertised display mode"
 msgstr "Escolla un modo de pantalla anunciado"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "O control VRR non está dispoñible neste compositor"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Desactive a cor de 6 bits antes de activar o HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "O modo de cor solicitado non está dispoñible nesta pantalla"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Non hai modos Adaptive-Sync dispoñibles nesta conexión."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "O SSID debe conter 1–32 bytes"
@@ -1347,6 +1458,12 @@ msgstr "Dea á conexión VPN un nome de até 64 caracteres"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "O extremo do VPN non é un nome de host ou un enderezo válido"
+
+msgid "{key} is not a valid value"
+msgstr "{key} non é un valor válido"
+
+msgid "The configuration is missing {required}"
+msgstr "Falta {required} na configuración"
 
 msgid "Not a VPN action"
 msgstr "Non é unha acción de VPN"
@@ -1415,6 +1532,9 @@ msgstr "O acceso ao hardware do monitor precisa root"
 msgid "Invalid monitor request"
 msgstr "Modo non válido"
 
+msgid "Monitor operation failed ({status})"
+msgstr "A operación do monitor fallou ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "O monitor devolveu un rango de brillo non válido"
 
@@ -1428,8 +1548,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "O monitor non ofrece un control editable para esta función"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "O monitor informou de {actual} despois da escritura"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "O valor está fóra do rango de control do monitor admitido"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Non hai resposta DDC/CI a través de DisplayPort MST. Comprobe a "
+"configuración de DDC/CI do monitor ou probe unha conexión directa."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "O monitor desconectouse ou cambiou a súa identidade"
@@ -1446,11 +1576,18 @@ msgstr "O perfil contén unha función do monitor duplicada"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "O perfil contén unha función que non se pode restaurar"
 
+msgid "VCP {code} is unavailable"
+msgstr "O VCP {code} non está dispoñible"
+
 msgid "A driver operation is already running"
 msgstr "O servizo de axustes xa está en execución"
 
 msgid "PC setup is not pending"
 msgstr "A configuración do PC non está pendente"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"Non se puido ler a versión do kernel de arranque do controlador gráfico"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Preparar o initramfs de NVIDIA precisa root en x86_64"
@@ -1458,11 +1595,18 @@ msgstr "Preparar o initramfs de NVIDIA precisa root en x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Falta o kernel de NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"O kernel de arranque {version} non ten módulos instalados coincidentes"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Servizo ou ruta do elemento non válido"
 
 msgid "Invalid initramfs path"
 msgstr "Servizo ou ruta do elemento non válido"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Falta o initramfs do controlador gráfico"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "A migración das entradas de arranque de NVIDIA precisa root"
@@ -1481,6 +1625,24 @@ msgstr "O xerador do menú de arranque non xerou ningunha entrada"
 
 msgid "The package database is unreadable"
 msgstr "A base de datos de paquetes é ilexible"
+
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Cambiar de controlador gráfico require un sistema x86_64 instalado"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA non admite todas as tarxetas gráficas NVIDIA detectadas"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER aínda non está cualificado para todas as tarxetas gráficas NVIDIA "
+"detectadas"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"O controlador gráfico seleccionado non está dispoñible temporalmente no "
+"repositorio de paquetes"
 
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Non se puido atopar a entrada de arranque NVIDIA Standard"
@@ -1501,6 +1663,12 @@ msgstr "Non se puideron ler as entradas de arranque."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "O núcleo non informou de ningún desbloqueo para esta GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} rexeitou a operación"
+
+msgid "{executable} timed out"
+msgstr "{executable} esgotou o tempo de espera"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Non hai definida ningunha regra de autorización para esta operación"
@@ -1588,6 +1756,42 @@ msgstr "Non se poden inspeccionar os inhibidores de enerxía do sistema"
 
 msgid "A running application is blocking this power action"
 msgstr "Unha aplicación en execución bloquea esta acción de enerxía"
+
+msgid "The driver refused the power limit"
+msgstr "O controlador rexeitou o límite de potencia"
+
+msgid "Could not read back the power limit"
+msgstr "Non se puido volver ler o límite de potencia"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "O hardware non mantivo o límite de potencia solicitado"
+
+msgid "Power limits are busy"
+msgstr "Os límites de potencia están ocupados"
+
+msgid "This power limit is no longer available"
+msgstr "Este límite de potencia xa non está dispoñible"
+
+msgid "There is no original power limit to restore"
+msgstr "Non hai un límite de potencia orixinal que restaurar"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "O límite de potencia solicitado está fóra do rango axustable"
+
+msgid "Could not save the original power limit"
+msgstr "Non se puido gardar o límite de potencia orixinal"
+
+msgid "The power management tool failed"
+msgstr "A ferramenta de xestión de enerxía fallou"
+
+msgid "The power management tool timed out"
+msgstr "A ferramenta de xestión de enerxía esgotou o tempo"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "O controlador Ryzen SMU non está dispoñible"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} non é unha impresora configurada"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Falta a páxina de proba de CUPS nesta imaxe"
@@ -1707,110 +1911,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Instalar UFlinux neste ordenador"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Esta opción non está dispoñible para este tipo de dispositivo"
+msgid "A PAM/elogind login session is required"
+msgstr "Se require unha sesión de acceso PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "A velocidade do punteiro está fóra de rango"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"O instalador en vivo terminou de maneira inesperada. Iniciando o escritorio."
 
-msgid "Scroll speed is out of range"
-msgstr "A velocidade de desprazamento está fóra de rango"
+#~ msgid "remaining space"
+#~ msgstr "espazo restante"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Non se puido ler a versión do kernel de arranque do controlador gráfico"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux descargará o controlador NVIDIA. Reinicia despois da "
+#~ "configuración para usalo. O kernel estándar segue dispoñible no menú de "
+#~ "arranque."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Falta o initramfs do controlador gráfico"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Cambiar de controlador gráfico require un sistema x86_64 instalado"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA non admite todas as tarxetas gráficas NVIDIA detectadas"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER aínda non está cualificado para todas as tarxetas gráficas NVIDIA detectadas"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "O controlador gráfico seleccionado non está dispoñible temporalmente no repositorio de paquetes"
-
-msgid "The driver refused the power limit"
-msgstr "O controlador rexeitou o límite de potencia"
-
-msgid "Could not read back the power limit"
-msgstr "Non se puido volver ler o límite de potencia"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "O hardware non mantivo o límite de potencia solicitado"
-
-msgid "Power limits are busy"
-msgstr "Os límites de potencia están ocupados"
-
-msgid "This power limit is no longer available"
-msgstr "Este límite de potencia xa non está dispoñible"
-
-msgid "There is no original power limit to restore"
-msgstr "Non hai un límite de potencia orixinal que restaurar"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "O límite de potencia solicitado está fóra do rango axustable"
-
-msgid "Could not save the original power limit"
-msgstr "Non se puido gardar o límite de potencia orixinal"
-
-msgid "The power management tool failed"
-msgstr "A ferramenta de xestión de enerxía fallou"
-
-msgid "The power management tool timed out"
-msgstr "A ferramenta de xestión de enerxía esgotou o tempo"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "O controlador Ryzen SMU non está dispoñible"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft e OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft e Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografía & Deseño"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft e VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Maquetación e Publicación"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft e PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Vídeo, Animación e Audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft e LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D e Fabricación"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft e MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Oficina e Produtividade"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft e NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Regra de xanela non válida"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Atallo de teclado non válido ou duplicado"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Desactive a cor de 6 bits antes de activar o HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "O modo de cor solicitado non está dispoñible nesta pantalla"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "O control VRR non está dispoñible neste compositor"

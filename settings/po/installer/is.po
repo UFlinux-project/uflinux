@@ -24,6 +24,9 @@ msgstr "Uppsetningarbeiðni of stór"
 msgid "Another UFlinux installation is already running"
 msgstr "Önnur UFlinux-uppsetning er þegar í gangi"
 
+msgid "Drive is in use"
+msgstr "Drif er í notkun"
+
 msgid "Unsupported drive"
 msgstr "Óstuðaður drif"
 
@@ -32,9 +35,6 @@ msgstr "Drif er aðeins til lesna"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Á drifinu eru tengd skráarkerfi eða keyrslumiðill"
-
-msgid "Drive is in use"
-msgstr "Drif er í notkun"
 
 msgid "Could not verify drive availability"
 msgstr "Ekki tókst að staðfesta að drifið væri tiltækt"
@@ -98,6 +98,9 @@ msgstr "Set upp kerfispakka og ræsihleðsluforrit"
 
 msgid "Finishing installation"
 msgstr "Loki við uppsetningu"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Ekki tókst að fjarlægja skráakerfi úr uppsetningunni"
 
 msgid "Installation complete"
 msgstr "Uppsetning lokið"
@@ -183,8 +186,8 @@ msgstr "PReP-sneið (8 MiB) og ræsiskráarkerfi (1 GiB)"
 msgid "New partitions"
 msgstr "Nýjar deilingar"
 
-msgid "remaining space"
-msgstr "einingar eftir"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM-þunnsafn (rými sem eftir er)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Áætlað laust pláss eftir uppsetningu og úthlutun víxlminnis"
@@ -202,15 +205,17 @@ msgstr "Lyklaborðsuppsetning"
 msgid "Account"
 msgstr "Aðgangur"
 
+msgid "Personalize your desktop"
+msgstr "Sérsníddu skjáborðið þitt"
+
+msgid "Light"
+msgstr "Ljóst"
+
+msgid "Dark"
+msgstr "Dökkt"
+
 msgid "None"
 msgstr "Ekkert"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux mun hlaða niður NVIDIA stýriforritinu. Endurræstu eftir uppsetningu "
-"til að nota það. Staðalkjarninn helst tiltækur í ræsi valmyndinni."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -307,6 +312,44 @@ msgstr "Hugbúnaður sem var sleppt"
 msgid "Could not install optional software"
 msgstr "Gat ekki sett valfrjálsan hugbúnað upp"
 
+msgid "Photography & Design"
+msgstr "Ljósmyndun & Hönnun"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft og VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Uppsetning og útgáfa"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft og PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Myndband, hreyfimyndir og hljóð"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft og LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft og OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD og smíði"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft og MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft og Blender"
+
+msgid "Office and Productivity"
+msgstr "Skrifstofa og skilvirkni"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft og NoteCraft"
+
 msgid "Development"
 msgstr "Þróun"
 
@@ -393,6 +436,15 @@ msgstr "Lykilorð"
 msgid "Repeat password"
 msgstr "Endurtaka lykilorð"
 
+msgid "Desktop layout"
+msgstr "Sjáborðsraðan"
+
+msgid "Theme"
+msgstr "Þema"
+
+msgid "Color mode"
+msgstr "Lithamur"
+
 msgid "No"
 msgstr "Nei"
 
@@ -463,6 +515,15 @@ msgstr "↑↓ Færa · ←→ Breyta · Enter/bilslá Virkja"
 msgid "English installer · selected language will be installed"
 msgstr "Uppsetningarforrit á ensku · valið tungumál verður sett upp"
 
+msgid "The live session is required"
+msgstr "Lifandi seta er nauðsynleg"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui krefst gagnvirks skjáhermis"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Notkun: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Leita"
@@ -497,6 +558,9 @@ msgstr "Tengjast neti"
 msgid "Network"
 msgstr "Netkerfi"
 
+msgid "Steps"
+msgstr "Skref"
+
 msgid "Try UFlinux"
 msgstr "Prófa UFlinux"
 
@@ -506,11 +570,14 @@ msgstr "Kannaðu skjáborðið í prufukerfinu án þess að setja UFlinux upp."
 msgid "Installation details"
 msgstr "Upplýsingar um uppsetningu"
 
-msgid "Steps"
-msgstr "Skref"
-
 msgid "Return to installer"
 msgstr "Aftur í uppsetningarforritið"
+
+msgid "Use defaults"
+msgstr "Nota sjálfgefið"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Dökkur hamur með UFlinux-raðan og þema"
 
 msgid "Power"
 msgstr "Aflstjórnun"
@@ -635,7 +702,6 @@ msgstr "Aftengd"
 msgid "Remove"
 msgstr "Fjarlægja"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -648,6 +714,15 @@ msgstr "Fjarlægja þessa VPN-tengingu?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Í stillingunum vantar [Interface]-gildi"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Uppsetningin vantar [Peer]-gildi"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Uppsetningin er án [Peer]-endapunkts"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer]-endapunkturinn er án hýsils"
 
 msgid "Open"
 msgstr "Opna"
@@ -664,7 +739,6 @@ msgstr "Stillingarnar verða að vera UTF-8-texti"
 msgid "The configuration file is too large"
 msgstr "Stillingaskráin er of stór"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -727,7 +801,6 @@ msgstr "Engin Wi-Fi netkerfi fundust"
 msgid "No wired connections"
 msgstr "Engar vírðar tengingar"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} netkerfi í viðbót er ekki á listanum"
@@ -736,7 +809,6 @@ msgstr[1] "{count} netkerfi í viðbót eru ekki á listanum"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi auðkenning"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Tengjast {network}"
 
@@ -758,7 +830,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Tenging"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -835,7 +906,6 @@ msgstr "Aukalegar leiðir…"
 msgid "Forget this connection"
 msgstr "Gleyma þessari tengingu"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -911,14 +981,12 @@ msgstr "Mælikvarði"
 msgid "Remove route"
 msgstr "Fjarlægja leið"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} um {gateway} · mælikvarði {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Engar virkar leiðir fyrir þetta netgögn."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -934,6 +1002,17 @@ msgstr "Flytja inn vottorð eða einkalykil"
 
 msgid "Cannot read certificate"
 msgstr "Næ ekki að lesa vottorð"
+
+msgid "Certificate must be PEM text"
+msgstr "Vottorðið verður að vera PEM-texti"
+
+msgid "Certificate file is too large"
+msgstr "Vottorðaskráin er of stór"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Ekki er hægt að flytja inn vottorð/lykil; notaðu PEM-skrá sem er minni en "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Fyrirtæki Wi-Fi"
@@ -1015,6 +1094,13 @@ msgstr "Kveiktu á Wi-Fi áður en skannað er"
 msgid "Connection disappeared"
 msgstr "Tenging mistókst"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan hafnaði {key} fyrir {name}. Hugsanlegt er að fyrri reitir hafi þegar "
+"verið teknir upp; athugaðu tenginguna."
+
 msgid "Not a networking operation"
 msgstr "Ekki netkerfisaðgerð"
 
@@ -1027,6 +1113,12 @@ msgstr "Auðkenningar krafist"
 msgid "Invalid desktop preferences"
 msgstr "Ógildar skjáborðsstillingar"
 
+msgid "Invalid window rule"
+msgstr "Ógild gluggaregla"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Ógildur eða endurtekinn flýtilykill"
+
 msgid "Missing parent directory"
 msgstr "Yfirmappa vantar"
 
@@ -1038,6 +1130,9 @@ msgstr "Ekkert tengt skjá hefur nothæfan skjáham"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Bil milli glugga verða að vera milli 0 og 128 myndpunkta"
+
+msgid "Incoming"
+msgstr "Innandi"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Leit að Bluetooth-þjónum krefst sdptool"
@@ -1105,6 +1200,15 @@ msgstr "Veldu menu eða hidden fyrir boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Ræsingarstilling er uppteken"
 
+msgid "Limited connectivity"
+msgstr "Takmörkuð tenging"
+
+msgid "Disconnecting…"
+msgstr "Aftengist…"
+
+msgid "Unknown"
+msgstr "Óþekkt"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ekki í boði"
 
@@ -1118,15 +1222,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Hljóð er ekki tiltækt"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · takmörkuð tenging"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Tengist við {name}"
 
@@ -1136,31 +1237,35 @@ msgstr "Hljóð ekki tiltækt"
 msgid "Sound muted"
 msgstr "Hljóð"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hljóðstyrkur {volume}%"
 
 msgid "External power"
 msgstr "Ytri orka"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Rafhlaða {percent}% · hleðst"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Rafhlaða {percent}% · tæmist"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Rafhlaða {percent}% · fullhlaðin"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Rafhlaða {percent}% · hleðst ekki"
 
 msgid "Battery level unavailable"
 msgstr "Rafhlaðastig ekki tiltækt"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Þessi stilling er ekki í boði fyrir þessa tækgerð"
+
+msgid "Pointer speed is out of range"
+msgstr "Hraði vísirs er utan sviðs"
+
+msgid "Scroll speed is out of range"
+msgstr "Skrunhraði er utan sviðs"
 
 msgid "Incomplete split"
 msgstr "Ófullkláruð skipting"
@@ -1309,8 +1414,14 @@ msgstr "Ógild skölun, stefna eða staðsetning skjás"
 msgid "Choose an advertised display mode"
 msgstr "Veldu kynntan skjáham"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR-stýring er ekki í boði í þessum myndblöndun"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Slökktu á 6 bita lit áður en HDR er virkjað"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Umbeðinn litahamur er ekki í boði á þessum skjá"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Engir Adaptive-Sync-hamir eru tiltækir á þessari tengingu."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID verður að innihalda 1–32 bayti"
@@ -1347,6 +1458,12 @@ msgstr "Gefðu VPN-tengingu nafn með allt að 64 stöfum"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN-endapunktur er ekki gilt hýsilnafn eða netfang"
+
+msgid "{key} is not a valid value"
+msgstr "{key} er ekki gilt gildi"
+
+msgid "The configuration is missing {required}"
+msgstr "Uppsetningin vantar {required}"
 
 msgid "Not a VPN action"
 msgstr "Ekki VPN-aðgerð"
@@ -1414,6 +1531,9 @@ msgstr "Aðgangur að vélbúnaði skjás krefst root"
 msgid "Invalid monitor request"
 msgstr "Ógild stilling"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Aðgerð á skjá mistókst ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Skjárinn skilaði ógildu bili birtustigs"
 
@@ -1427,8 +1547,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Skjárinn býður ekki upp á skrifanlega stýringu fyrir þennan eiginleika"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Skjárinn tilkynnti {actual} eftir skriftuna"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Gildi er utan studds bils skjástýringar"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Ekkert DDC/CI-svar yfir DisplayPort MST. Athugaðu DDC/CI-stillingu skjásins "
+"eða prófaðu beina tengingu."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Skjárinn var aftengdur eða auðkenni hans breyttist"
@@ -1445,11 +1575,17 @@ msgstr "Sniðið inniheldur tvítekin skjáeiginleika"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Sniðið inniheldur eiginleika sem ekki er hægt að endurheimta"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} er ekki tiltækt"
+
 msgid "A driver operation is already running"
 msgstr "Stillingaþjónustan er nú þegar í gangi"
 
 msgid "PC setup is not pending"
 msgstr "Uppsetning tölvunnar er ekki í bið"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Gat ekki lesið útgáfu ræsikjarna grafíkdrifs"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Undirbúningur NVIDIA-initramfs krefst root á x86_64"
@@ -1457,11 +1593,17 @@ msgstr "Undirbúningur NVIDIA-initramfs krefst root á x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA-kjarni vantar"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Ræsikjarninn {version} er með engar samsvarandi uppsettar einingar"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Ógild þjónusta eða slóð atriðis"
 
 msgid "Invalid initramfs path"
 msgstr "Ógild þjónusta eða slóð atriðis"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Vantar initramfs grafíkdrifs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Færsla NVIDIA-ræsingarfæra krefst root"
@@ -1481,6 +1623,20 @@ msgstr "Framleiðandi ræsivalmyndar gaf engar færðir"
 msgid "The package database is unreadable"
 msgstr "Pakkagrunnurinn er ólesanlegur"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Skipti á grafíkdrifum krefst uppsetts x86_64 kerfis"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA styður ekki öll fundin NVIDIA grafík kort"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER er ekki ennþá falið fyrir öll fundin NVIDIA grafík kort"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Vali grafíkdrif er tímabundið ekki tiltækt frá pakka safninum"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-ræsingarfærð fannst ekki"
 
@@ -1498,6 +1654,12 @@ msgstr "Ekki tókst að lesa ræsifærslurnar."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kjarninn tilkynnti ekki aflásingu fyrir þetta GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} hafnaði aðgerðinni"
+
+msgid "{executable} timed out"
+msgstr "Tímamörk {executable} runnu út"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Engin heimildaregla er skilgreind fyrir þessa aðgerð"
@@ -1583,6 +1745,42 @@ msgstr "Ekki er hægt að skoða aflhindranir kerfisins"
 
 msgid "A running application is blocking this power action"
 msgstr "Keyrandi forrit kemur í veg fyrir þessa aflaðgerð"
+
+msgid "The driver refused the power limit"
+msgstr "Drifið neitaði aflmörkunum"
+
+msgid "Could not read back the power limit"
+msgstr "Gat ekki lesið afli mörkin aftur"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Vélinni varð ekki við beiðni um aflmörk"
+
+msgid "Power limits are busy"
+msgstr "Afli mörk eru upptekin"
+
+msgid "This power limit is no longer available"
+msgstr "Þessi aflmörk eru ekki lengur í boði"
+
+msgid "There is no original power limit to restore"
+msgstr "Engin upprunaleg aflmörk til að endurheimta"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Beiðni um aflmörk er utan stillanlegs sviðs"
+
+msgid "Could not save the original power limit"
+msgstr "Gat ekki vistað upprunalegu aflmörkin"
+
+msgid "The power management tool failed"
+msgstr "Aflstýringartólið mistókst"
+
+msgid "The power management tool timed out"
+msgstr "Tími rann á aflstýringartólinu"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU-drifinn er ekki í boði"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} er ekki stilltur prentari"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Prófunarsíða CUPS vantar í þessa mynd"
@@ -1700,110 +1898,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Setja UFlinux inn á þessari tölvu"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Þessi stilling er ekki í boði fyrir þessa tækgerð"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind-innskráningarseta er nauðsynleg"
 
-msgid "Pointer speed is out of range"
-msgstr "Hraði vísirs er utan sviðs"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Lifandi uppsetningarforrit hætti óvænt. Ræsir skjáborðið."
 
-msgid "Scroll speed is out of range"
-msgstr "Skrunhraði er utan sviðs"
+#~ msgid "remaining space"
+#~ msgstr "einingar eftir"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Gat ekki lesið útgáfu ræsikjarna grafíkdrifs"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux mun hlaða niður NVIDIA stýriforritinu. Endurræstu eftir "
+#~ "uppsetningu til að nota það. Staðalkjarninn helst tiltækur í ræsi "
+#~ "valmyndinni."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Vantar initramfs grafíkdrifs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Skipti á grafíkdrifum krefst uppsetts x86_64 kerfis"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA styður ekki öll fundin NVIDIA grafík kort"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER er ekki ennþá falið fyrir öll fundin NVIDIA grafík kort"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Vali grafíkdrif er tímabundið ekki tiltækt frá pakka safninum"
-
-msgid "The driver refused the power limit"
-msgstr "Drifið neitaði aflmörkunum"
-
-msgid "Could not read back the power limit"
-msgstr "Gat ekki lesið afli mörkin aftur"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Vélinni varð ekki við beiðni um aflmörk"
-
-msgid "Power limits are busy"
-msgstr "Afli mörk eru upptekin"
-
-msgid "This power limit is no longer available"
-msgstr "Þessi aflmörk eru ekki lengur í boði"
-
-msgid "There is no original power limit to restore"
-msgstr "Engin upprunaleg aflmörk til að endurheimta"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Beiðni um aflmörk er utan stillanlegs sviðs"
-
-msgid "Could not save the original power limit"
-msgstr "Gat ekki vistað upprunalegu aflmörkin"
-
-msgid "The power management tool failed"
-msgstr "Aflstýringartólið mistókst"
-
-msgid "The power management tool timed out"
-msgstr "Tími rann á aflstýringartólinu"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU-drifinn er ekki í boði"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft og OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft og Blender"
-
-msgid "Photography & Design"
-msgstr "Ljósmyndun & Hönnun"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft og VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Uppsetning og útgáfa"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft og PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Myndband, hreyfimyndir og hljóð"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft og LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD og smíði"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft og MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Skrifstofa og skilvirkni"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft og NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Ógild gluggaregla"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Ógildur eða endurtekinn flýtilykill"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Slökktu á 6 bita lit áður en HDR er virkjað"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Umbeðinn litahamur er ekki í boði á þessum skjá"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR-stýring er ekki í boði í þessum myndblöndun"

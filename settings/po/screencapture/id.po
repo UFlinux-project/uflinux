@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Celah jendela harus antara 0 dan 128 piksel"
 
+msgid "Incoming"
+msgstr "Masuk"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Pencarian layanan Bluetooth membutuhkan sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Jendela"
 msgid "Area"
 msgstr "Area"
 
+msgid "No audio"
+msgstr "Tanpa audio"
+
+msgid "System output"
+msgstr "Keluaran sistem"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Keluaran sistem dan mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Pilih power-saver, balanced, atau performance"
 
@@ -91,14 +106,79 @@ msgstr "Pilih menu atau hidden untuk boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Konfigurasi boot sedang sibuk"
 
+msgid "Missing video bus"
+msgstr "Bus video hilang"
+
+msgid "Video pipeline timed out"
+msgstr "Waktu pipeline video habis"
+
+msgid "No video received"
+msgstr "Tidak ada video diterima"
+
+msgid "{program} is not installed"
+msgstr "{program} tidak terpasang"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Direktori runtime PipeWire hilang"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Tidak dapat terhubung ke PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Tidak dapat memulai perekam: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Perekam tidak menulis video apa pun"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Perekam gagal (keluar {code})"
 
 msgid "Recording was interrupted"
 msgstr "Perekaman terganggu"
 
 msgid "Recorder exited before the request finished"
 msgstr "Perekam keluar sebelum permintaan selesai"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Balasan perekam tak terduga: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - tangkapan layar dan perekaman layar\n"
+"\n"
+"Penggunaan:\n"
+"  uflinux-screencapture [options]                Tampilkan pilihan "
+"tangkapan\n"
+"  uflinux-screencapture --screenshot [options]   Ambil tangkapan layar\n"
+"  uflinux-screencapture --record [options]       Mulai perekaman\n"
+"\n"
+"Opsi:\n"
+"  --target screen|window|area   Pilih target tangkapan (baku: dari "
+"pengaturan)\n"
+"  --delay SECONDS               Tambahan jeda sebelum menangkap (maks 30)\n"
+"  --stop                        Hentikan perekaman yang aktif\n"
+"  --silent                      Jangan tampilkan notifikasi saat gagal\n"
+"  -h, --help                    Tampilkan bantuan ini\n"
+"\n"
+"Tangkapan layar dan perekaman memakai folder yang diatur di Pengaturan.\n"
+"Kendalikan perekaman dari bar tugas."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Penangkapan layar memerlukan sesi Wayland dengan layer shell"
@@ -124,19 +204,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay membutuhkan nilai"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "penundaan tidak valid: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "penundaan maksimal {max} detik"
 
 msgid "--target needs a value"
 msgstr "--target membutuhkan nilai"
 
+msgid "unknown option: {option}"
+msgstr "opsi tak dikenal: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target membutuhkan --screenshot atau --record"
+
+msgid "unknown target: {target}"
+msgstr "target tak dikenal: {target}"
+
+msgid "Drag to select an area"
+msgstr "Seret untuk memilih area"
 
 msgid "Start Recording"
 msgstr "Mulai Merekam"
@@ -145,84 +232,15 @@ msgstr "Mulai Merekam"
 msgid "Capture"
 msgstr "Tangkap"
 
+msgid "Display"
+msgstr "Layar"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Cuplikan layar"
 
 msgid "Record"
 msgstr "Rekam"
-
-msgid "Drag to select an area"
-msgstr "Seret untuk memilih area"
-
-msgid "Finding windows…"
-msgstr "Mencari jendela…"
-
-msgid "Cancel"
-msgstr "Batal"
-
-msgid "No windows available"
-msgstr "Tidak ada jendela yang tersedia"
-
-msgid "Bad GetState reply"
-msgstr "Balasan GetState buruk"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Cuplikan Layar"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Ambil cuplikan layar atau rekam layar"
-
-msgid "No audio"
-msgstr "Tanpa audio"
-
-msgid "System output"
-msgstr "Keluaran sistem"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Keluaran sistem dan mikrofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - tangkapan layar dan perekaman layar\n"
-"\n"
-"Penggunaan:\n"
-"  uflinux-screencapture [options]                Tampilkan pilihan tangkapan\n"
-"  uflinux-screencapture --screenshot [options]   Ambil tangkapan layar\n"
-"  uflinux-screencapture --record [options]       Mulai perekaman\n"
-"\n"
-"Opsi:\n"
-"  --target screen|window|area   Pilih target tangkapan (baku: dari pengaturan)\n"
-"  --delay SECONDS               Tambahan jeda sebelum menangkap (maks 30)\n"
-"  --stop                        Hentikan perekaman yang aktif\n"
-"  --silent                      Jangan tampilkan notifikasi saat gagal\n"
-"  -h, --help                    Tampilkan bantuan ini\n"
-"\n"
-"Tangkapan layar dan perekaman memakai folder yang diatur di Pengaturan.\n"
-"Kendalikan perekaman dari bar tugas."
-
-msgid "Display"
-msgstr "Layar"
 
 msgid "Capture options"
 msgstr "Opsi tangkapan"
@@ -235,3 +253,151 @@ msgstr "Jeda (detik)"
 
 msgid "Audio"
 msgstr "Audio"
+
+msgid "Cancel"
+msgstr "Batal"
+
+msgid "Finding windows…"
+msgstr "Mencari jendela…"
+
+msgid "Window discovery was interrupted"
+msgstr "Penemuan jendela terganggu"
+
+msgid "No windows available"
+msgstr "Tidak ada jendela yang tersedia"
+
+msgid "Bad GetState reply"
+msgstr "Balasan GetState buruk"
+
+msgid "A screen recording is already running"
+msgstr "Perekaman layar sudah berjalan"
+
+msgid "Missing session object"
+msgstr "Objek sesi tidak ada"
+
+msgid "Missing display connector"
+msgstr "Konektor tampilan tidak ada"
+
+msgid "Missing stream object"
+msgstr "Objek aliran tidak ada"
+
+msgid "Capture source disappeared"
+msgstr "Sumber tangkapan hilang"
+
+msgid "PipeWire stream unavailable"
+msgstr "Aliran PipeWire tidak tersedia"
+
+msgid "Missing video pipeline"
+msgstr "Pipeline video tidak ada"
+
+msgid "Missing video output"
+msgstr "Keluaran video tidak ada"
+
+msgid "Missing crop filter"
+msgstr "Penyaring pangkas tidak ada"
+
+msgid "Missing video canvas"
+msgstr "Kanvas video tidak ada"
+
+msgid "Missing crop input"
+msgstr "Input pangkas tidak ada"
+
+msgid "Untitled window"
+msgstr "Jendela tanpa judul"
+
+msgid "The selected window was closed"
+msgstr "Jendela yang dipilih telah ditutup"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Tidak dapat mengodekan tangkapan layar WebP"
+
+msgid "Invalid window list"
+msgstr "Daftar jendela tidak valid"
+
+msgid "Capture cancelled"
+msgstr "Tangkapan dibatalkan"
+
+msgid "PipeWire frame unavailable"
+msgstr "Bingkai PipeWire tidak tersedia"
+
+msgid "Invalid window crop"
+msgstr "Potongan jendela tidak valid"
+
+msgid "Frame exceeds capture limit"
+msgstr "Bingkai melebihi batas tangkapan"
+
+msgid "Invalid window stride"
+msgstr "Langkah jendela tidak valid"
+
+msgid "Missing capture pipeline"
+msgstr "Pipeline tangkapan hilang"
+
+msgid "Missing frame sink"
+msgstr "Sink bingkai hilang"
+
+msgid "No frame format"
+msgstr "Tidak ada format bingkai"
+
+msgid "No frame"
+msgstr "Tidak ada bingkai"
+
+msgid "Invalid capture region"
+msgstr "Wilayah tangkapan tidak valid"
+
+msgid "Truncated PipeWire frame"
+msgstr "Bingkai PipeWire terpotong"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Penangkapan jendela tidak tersedia pada kompositor ini"
+
+msgid "Window capture unavailable"
+msgstr "Penangkapan jendela tidak tersedia"
+
+msgid "Screen capture unavailable"
+msgstr "Penangkapan layar tidak tersedia"
+
+msgid "The selected screen is unavailable"
+msgstr "Layar yang dipilih tidak tersedia"
+
+msgid "Image capture unavailable"
+msgstr "Penangkapan gambar tidak tersedia"
+
+msgid "Shared memory unavailable"
+msgstr "Memori bersama tidak tersedia"
+
+msgid "Source exceeds capture size limit"
+msgstr "Sumber melebihi batas ukuran tangkapan"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Sumber melebihi batas pratinjau memori rendah"
+
+msgid "Unsupported capture format"
+msgstr "Format tangkapan tidak didukung"
+
+msgid "Capture stopped"
+msgstr "Penangkapan dihentikan"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Tidak dapat mengalokasikan buffer tangkapan"
+
+msgid "Cannot map capture buffer"
+msgstr "Tidak dapat memetakan buffer tangkapan"
+
+msgid "Unsupported capture transform"
+msgstr "Transformasi tangkapan tidak didukung"
+
+msgid "Cancelled"
+msgstr "Dibatalkan"
+
+msgid "Capture timed out"
+msgstr "Waktu penangkapan habis"
+
+msgid "Wayland disconnected"
+msgstr "Wayland terputus"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Cuplikan Layar"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Ambil cuplikan layar atau rekam layar"

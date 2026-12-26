@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Պատուահանը միջածըերը պետqը եը 0ը եվը 128ը պիկսելը միջըածը լինըել"
 
+msgid "Incoming"
+msgstr "Մուտքային"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth ծառայությունների որոնումը պահանջում է sdptool"
 
@@ -69,6 +72,18 @@ msgstr "Դուռ"
 msgid "Area"
 msgstr "Տարածք"
 
+msgid "No audio"
+msgstr "Ձայն չկա"
+
+msgid "System output"
+msgstr "Համակարգի ելք"
+
+msgid "Microphone"
+msgstr "Խոսափող"
+
+msgid "System output and microphone"
+msgstr "Համակարգի ելք և խոսափող"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Յնտրավ power-saver, balanced կամ performance"
 
@@ -90,14 +105,81 @@ msgstr "Յնտրավ boot_menu-ի համար մենու կամ հիդդեն"
 msgid "Boot configuration has not been read yet"
 msgstr "Բերտմանի կոնfիգուրածիանը զբաղված ե"
 
+msgid "Missing video bus"
+msgstr "Վիդեո գիցը բրակայւմ է"
+
+msgid "Video pipeline timed out"
+msgstr "Վիդեո խազանաչվի ժամկետը լրացել է"
+
+msgid "No video received"
+msgstr "Վիդեոը չի ընցվաց"
+
+msgid "{program} is not installed"
+msgstr "{program} տեղադրված չէ"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire գորցակարգի տղտապանակը բրակայւմ է"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Չհաջողվում է միածնել PipeWire-ին: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Չհաջողվում է մարնել ձայնագրումի գորիծը: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Գրառաիչը տեսանյութ չգրեց"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Ձայնագրումի գորիծը դաչողվեց ({code} ելքով)"
 
 msgid "Recording was interrupted"
 msgstr "Նկարահանումը ընդհատվեց"
 
 msgid "Recorder exited before the request finished"
 msgstr "Նկարահանողը դուրս եկավ, քանի որ հարցումը դեռ չէր ավարտվել"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Անսպասելի պատասխան եկրանագրիճից: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - էկրանի պատկեր և էկրանի ձայնագրություն\n"
+"\n"
+"Օգտագործում՝\n"
+"  uflinux-screencapture [options]                Ցուցադրել նկարահանման "
+"ընտրիչը\n"
+"  uflinux-screencapture --screenshot [options]   Նկարահանել էկրանը\n"
+"  uflinux-screencapture --record [options]       Սկսել ձայնագրությունը\n"
+"\n"
+"Ընտրանքներ՝\n"
+"  --target screen|window|area   Ընտրել նկարահանման թիրախը (լռելյայն՝ "
+"Կարգավորումներից)\n"
+"  --delay SECONDS               Լրացուցիչ ուշացում նկարահանումից առաջ "
+"(առավելագույնը՝ 30)\n"
+"  --stop                        Դադարեցնել ընթացիկ ձայնագրությունը\n"
+"  --silent                      Ձախողման մասին ծանուցում չցուցադրել\n"
+"  -h, --help                    Ցուցադրել այս օգնությունը\n"
+"\n"
+"Էկրանի պատկերներն ու ձայնագրություններն օգտագործում են Կարգավորումներում "
+"նշված պանակը։\n"
+"Ձայնագրությունը կառավարեք առաջադրանքների տողից։"
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Էկրանի գրավման համար անհրաժեշտ է շերտային թաղանթով Wayland նիստ"
@@ -120,19 +202,26 @@ msgstr "Պահպանում MP4-ում, քանի որ WebM ապարատային �
 msgid "--delay needs a value"
 msgstr "--delay-ը պահանջում է արժեք"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "անվավեր ուշացում՝ {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "ուշացումը պետք է լինի առավելագույնը {max} վայրկյան"
 
 msgid "--target needs a value"
 msgstr "--target-ը պահանջում է արժեք"
 
+msgid "unknown option: {option}"
+msgstr "անհայտ ընտրանք: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target-ը պահանջում է --screenshot կամ --record"
+
+msgid "unknown target: {target}"
+msgstr "անհայտ տիրախ: {target}"
+
+msgid "Drag to select an area"
+msgstr "Քաշեք՝ տարածք ընտրելու համար"
 
 msgid "Start Recording"
 msgstr "Սկսել նկարահանումը"
@@ -140,82 +229,14 @@ msgstr "Սկսել նկարահանումը"
 msgid "Capture"
 msgstr "Գրավել"
 
+msgid "Display"
+msgstr "Էկրան"
+
 msgid "Screenshot"
 msgstr "Էկրանի նկարահանում"
 
 msgid "Record"
 msgstr "Նկարահանել"
-
-msgid "Drag to select an area"
-msgstr "Քաշեք՝ տարածք ընտրելու համար"
-
-msgid "Finding windows…"
-msgstr "Դուռերի որոնում…"
-
-msgid "Cancel"
-msgstr "Չեղարկել"
-
-msgid "No windows available"
-msgstr "Դուռեր չեն հասանելի"
-
-msgid "Bad GetState reply"
-msgstr "GetState պատասխանի սխալ"
-
-msgid "Screen Capture"
-msgstr "Էկրանի գրավում"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Կատարել էկրանի նկարահանում կամ նկարահանել էկրանը"
-
-msgid "No audio"
-msgstr "Ձայն չկա"
-
-msgid "System output"
-msgstr "Համակարգի ելք"
-
-msgid "Microphone"
-msgstr "Խոսափող"
-
-msgid "System output and microphone"
-msgstr "Համակարգի ելք և խոսափող"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - էկրանի պատկեր և էկրանի ձայնագրություն\n"
-"\n"
-"Օգտագործում՝\n"
-"  uflinux-screencapture [options]                Ցուցադրել նկարահանման ընտրիչը\n"
-"  uflinux-screencapture --screenshot [options]   Նկարահանել էկրանը\n"
-"  uflinux-screencapture --record [options]       Սկսել ձայնագրությունը\n"
-"\n"
-"Ընտրանքներ՝\n"
-"  --target screen|window|area   Ընտրել նկարահանման թիրախը (լռելյայն՝ Կարգավորումներից)\n"
-"  --delay SECONDS               Լրացուցիչ ուշացում նկարահանումից առաջ (առավելագույնը՝ 30)\n"
-"  --stop                        Դադարեցնել ընթացիկ ձայնագրությունը\n"
-"  --silent                      Ձախողման մասին ծանուցում չցուցադրել\n"
-"  -h, --help                    Ցուցադրել այս օգնությունը\n"
-"\n"
-"Էկրանի պատկերներն ու ձայնագրություններն օգտագործում են Կարգավորումներում նշված պանակը։\n"
-"Ձայնագրությունը կառավարեք առաջադրանքների տողից։"
-
-msgid "Display"
-msgstr "Էկրան"
 
 msgid "Capture options"
 msgstr "Նկարահանման ընտրանքներ"
@@ -228,3 +249,150 @@ msgstr "Ուշացում (վայրկյաններ)"
 
 msgid "Audio"
 msgstr "Ձայն"
+
+msgid "Cancel"
+msgstr "Չեղարկել"
+
+msgid "Finding windows…"
+msgstr "Դուռերի որոնում…"
+
+msgid "Window discovery was interrupted"
+msgstr "Պատուհանների հայտնաբերումը կանգնեցվել է"
+
+msgid "No windows available"
+msgstr "Դուռեր չեն հասանելի"
+
+msgid "Bad GetState reply"
+msgstr "GetState պատասխանի սխալ"
+
+msgid "A screen recording is already running"
+msgstr "Էկրանի ձայնագրումը արդեն գործնում է"
+
+msgid "Missing session object"
+msgstr "Բացակայում է նիստի օբյեկտը"
+
+msgid "Missing display connector"
+msgstr "Էկրանի միակցիչը բրակայւմ է"
+
+msgid "Missing stream object"
+msgstr "Բացակայում է հոսքի օբյեկտը"
+
+msgid "Capture source disappeared"
+msgstr "Գրման աղբյուրը անհետածավ"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire հոսքը անհասանելի է"
+
+msgid "Missing video pipeline"
+msgstr "Վիդեվի խազանաչը բրակայւմ է"
+
+msgid "Missing video output"
+msgstr "Վիդեվի ելքը բրակայւմ է"
+
+msgid "Missing crop filter"
+msgstr "Կտրվածք զտիճը բրակայւմ է"
+
+msgid "Missing video canvas"
+msgstr "Վիդեվի կանվասը բրակայւմ է"
+
+msgid "Missing crop input"
+msgstr "Կտրվածք մուտքը բրակայւմ է"
+
+msgid "Untitled window"
+msgstr "Անունյալի պատուհան"
+
+msgid "The selected window was closed"
+msgstr "Ընտրված պատուհանը փակված է"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Չհաջողվեց կոդդրել WebP սքրինշոթ"
+
+msgid "Invalid window list"
+msgstr "Պատուահաների անվավեր ցանկը"
+
+msgid "Capture cancelled"
+msgstr "Գրավումը չեղարկվեց"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire կադրը անհասանելի է"
+
+msgid "Invalid window crop"
+msgstr "Պատուհանի անվավեր կտրվածքը"
+
+msgid "Frame exceeds capture limit"
+msgstr "Կադրը գերազանցում է ղման սահմանաչափը"
+
+msgid "Invalid window stride"
+msgstr "Պատուհանի քայլ անվավեր է"
+
+msgid "Missing capture pipeline"
+msgstr "Գրման խազանաչուը բրակայւմ է"
+
+msgid "Missing frame sink"
+msgstr "Կադրի միավելը բրակայւմ է"
+
+msgid "No frame format"
+msgstr "Կադրերի ֆորմատը չկա"
+
+msgid "No frame"
+msgstr "Կադր չկա"
+
+msgid "Invalid capture region"
+msgstr "Գրման տարացքը անվավեր է"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire կադրը մրզված է"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Պատուհանի գրավումը այս կոմպոզիտորում անհասանելի է"
+
+msgid "Window capture unavailable"
+msgstr "Պատուհանի գրավումը անհասանելի է"
+
+msgid "Screen capture unavailable"
+msgstr "Էկրանի գրավումը անհասանելի է"
+
+msgid "The selected screen is unavailable"
+msgstr "Ընտրված եկրանը անհասանելի է"
+
+msgid "Image capture unavailable"
+msgstr "Պատկերի գրավումը անհասանելի է"
+
+msgid "Shared memory unavailable"
+msgstr "Կողմագործակ հիշվածությունը անհասանելի է"
+
+msgid "Source exceeds capture size limit"
+msgstr "Աղբյուրը գերշնում ե ղրման սահմանաճապը"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Աղբյուրը գերշնում ե կամ մեմորիի նախանդիծման սահմանաճապը"
+
+msgid "Unsupported capture format"
+msgstr "Գրման ձևաչափը չէ առաճունվում"
+
+msgid "Capture stopped"
+msgstr "Նկարահանումը կանգնեց"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Ղրման բուֆֆերը վորակումը հնարճավը ճե։"
+
+msgid "Cannot map capture buffer"
+msgstr "Ղրման բուֆֆերը մապավըումը հնարճավը ճե։"
+
+msgid "Unsupported capture transform"
+msgstr "Գրման թարբերումը չէ առաճունվում"
+
+msgid "Cancelled"
+msgstr "Չեղյալ է համառվել"
+
+msgid "Capture timed out"
+msgstr "Գրման ժամկետը լրացել է"
+
+msgid "Wayland disconnected"
+msgstr "Wayland կապն ընդհատվել է"
+
+msgid "Screen Capture"
+msgstr "Էկրանի գրավում"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Կատարել էկրանի նկարահանում կամ նկարահանել էկրանը"

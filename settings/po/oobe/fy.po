@@ -66,8 +66,30 @@ msgstr "Toetsenbûd-opstelling"
 msgid "Account"
 msgstr "Akkoant"
 
+msgid "Personalize your desktop"
+msgstr "Meitsje jo buroblêd persoanlik"
+
+msgid "Light"
+msgstr "Ljocht"
+
+msgid "Dark"
+msgstr "Tsjuster"
+
 msgid "None"
 msgstr "Gjin"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux sil de NVIDIA-driver downloade. Start opnij nei ynstelling om it te"
+"brûken. De standert kernel bliwt beskikber yn it opstartmenu."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Offline. Ynstallearje de NVIDIA driver letter yn Ynstellingen."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA grafyk detektearre"
 
 msgid "Invalid user name"
 msgstr "Unjildige brûkersnamme"
@@ -136,6 +158,44 @@ msgstr "Oersletten software"
 
 msgid "Could not install optional software"
 msgstr "Koene de opsjonele software net ynstallearje"
+
+msgid "Photography & Design"
+msgstr "Fotografy & Untwerp"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft en VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Yndieling en publisearjen"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft en PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Fideo, animaasje en audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft en LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft en OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D-CAD en fabrikaazje"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft en MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft en Blender"
+
+msgid "Office and Productivity"
+msgstr "Kantoar en produktiviteit"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft en NoteCraft"
 
 msgid "Development"
 msgstr "Útwikkeling"
@@ -224,6 +284,15 @@ msgstr "Wachtwurd"
 msgid "Repeat password"
 msgstr "Wachtwurd werhelje"
 
+msgid "Desktop layout"
+msgstr "Buroblêdyndieling"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Kleurmodus"
+
 msgid "Back"
 msgstr "Werom"
 
@@ -262,6 +331,12 @@ msgid ""
 msgstr ""
 "De ynstalling giet troch yn it Ingelsk. Jo wurkblêd sil de keazen taal brûke."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui fereasket in ynteraktyf terminal"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Gebrûk: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Sykje"
@@ -280,6 +355,12 @@ msgstr "Toetsenbordsûnderlinge net beskikber"
 
 msgid "Sign in with your new account to continue."
 msgstr "Melde jo oan mei jo nije account om troch te gean."
+
+msgid "Use defaults"
+msgstr "Standert brûke"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tsjustere modus mei UFlinux-yndieling en tema"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Ynstalling"
@@ -422,7 +503,6 @@ msgstr "Net ferbûn"
 msgid "Remove"
 msgstr "Fuortsmite"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -435,6 +515,15 @@ msgstr "Dizze VPN-ferbining fuortsmite?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Der ûntbrekt in [Interface]-wearde yn de konfiguraasje"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "De konfiguraasje mist in [Peer]-wearde"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "De konfiguraasje hat gjin [Peer]-einpunt"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "It [Peer]-einpunt hat gjin host"
 
 msgid "Open"
 msgstr "Iepenje"
@@ -451,7 +540,6 @@ msgstr "De konfiguraasje moat UTF-8-tekst wêze"
 msgid "The configuration file is too large"
 msgstr "It konfiguraasjebestân is te grut"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -516,7 +604,6 @@ msgstr "Gjin Wi-Fi netwurken fûn"
 msgid "No wired connections"
 msgstr "Gjin bedraade ferbiningen"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Noch {count} netwurk is net werjûn"
@@ -525,7 +612,6 @@ msgstr[1] "Noch {count} netwurken binne net werjûn"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ferifikaasje"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Ferbine mei {network}"
 
@@ -548,7 +634,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Ferbining"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -626,7 +711,6 @@ msgstr "Bykomende routes…"
 msgid "Forget this connection"
 msgstr "Dizze ferbining fergette"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -701,14 +785,12 @@ msgstr "Metriek"
 msgid "Remove route"
 msgstr "Route fuortsmite"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} fia {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Gjin aktive routes foar dizze ynterface."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -724,6 +806,17 @@ msgstr "Sertifikaat of privee sleutel ymportearje"
 
 msgid "Cannot read certificate"
 msgstr "Sertifikaat kin net lêzen wurde"
+
+msgid "Certificate must be PEM text"
+msgstr "It sertifikaat moat PEM-tekst wêze"
+
+msgid "Certificate file is too large"
+msgstr "It sertifikaatbestân is te grut"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Kin sertifikaat/sleutel net ymportearje; brûk in PEM-bestân lytser as 128 "
+"KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Bedriuws-Wi-Fi"
@@ -778,38 +871,27 @@ msgstr "Set de ynstelling wer troch mei de oarspronklike brûkersnamme"
 msgid "Choose a user name that is not already in use"
 msgstr "Kies in brûkersnamme dy't noch net brûkt wurdt"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft en OBS Studio"
+msgid "Limited connectivity"
+msgstr "Beheinde ferbining"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft en Blender"
+msgid "Disconnecting…"
+msgstr "Ferbining wurdt ferbrutsen…"
 
-msgid "Photography & Design"
-msgstr "Fotografy & Untwerp"
+msgid "Unknown"
+msgstr "Ûnbekend"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft en VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan net beskikber"
 
-msgid "Layout and Publishing"
-msgstr "Yndieling en publisearjen"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Ferburgen netwur net fûn. Kontrolearje de namme, it signaal en de radiostân"
+"en sykje dan opnij."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft en PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN is net beskikber"
 
-msgid "Video, Animation and Audio"
-msgstr "Fideo, animaasje en audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft en LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D-CAD en fabrikaazje"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft en MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Kantoar en produktiviteit"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft en NoteCraft"
+msgid "Not a networking operation"
+msgstr "Gjin netwurkoperaasje"

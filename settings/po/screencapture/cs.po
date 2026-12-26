@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Mezery mezi okny musí být v rozmezí 0 až 128 pixelů"
 
+msgid "Incoming"
+msgstr "Příchozí"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Vyhledání služby Bluetooth vyžaduje sdptool"
 
@@ -69,6 +72,18 @@ msgstr "Okno"
 msgid "Area"
 msgstr "Oblast"
 
+msgid "No audio"
+msgstr "Bez zvuku"
+
+msgid "System output"
+msgstr "Zvuk systému"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Zvuk systému a mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Zvolte úsporný, vyvážený nebo výkon"
 
@@ -90,8 +105,32 @@ msgstr "Zvolte u boot_menu hodnotu menu nebo hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Konfigurace zavádění je zaneprázdněna"
 
+msgid "Missing video bus"
+msgstr "Chybí video sběrnice"
+
+msgid "Video pipeline timed out"
+msgstr "Časový limit video kanálu vypršel"
+
+msgid "No video received"
+msgstr "Neobdrženo žádné video"
+
+msgid "{program} is not installed"
+msgstr "{program} není nainstalován"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Chybí běhový adresář PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nelze se připojit k PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nelze spustit záznamník: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Nahrávač nezapsal žádné video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Záznamník selhal (kód {code})"
 
 msgid "Recording was interrupted"
 msgstr "Nahrávání bylo přerušeno"
@@ -99,85 +138,8 @@ msgstr "Nahrávání bylo přerušeno"
 msgid "Recorder exited before the request finished"
 msgstr "Nahrávání se ukončilo před dokončením požadavku"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "Snímání obrazovky vyžaduje relaci Wayland s layer shell"
-
-msgid "No screen available"
-msgstr "Není dostupná žádná obrazovka"
-
-msgid "Capture failed"
-msgstr "Snímání se nezdařilo"
-
-msgid "Capture was interrupted"
-msgstr "Snímání bylo přerušeno"
-
-msgid "Screen recording"
-msgstr "Záznam obrazovky"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Ukládá se jako MP4, protože není dostupný žádný hardwarový kodér WebM."
-
-msgid "--delay needs a value"
-msgstr "Volba --delay vyžaduje hodnotu"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "neplatná prodleva: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "prodleva musí být nejvýše {max} sekund"
-
-msgid "--target needs a value"
-msgstr "Volba --target vyžaduje hodnotu"
-
-msgid "--target needs --screenshot or --record"
-msgstr "Volba --target vyžaduje --screenshot nebo --record"
-
-msgid "Start Recording"
-msgstr "Spustit nahrávání"
-
-msgid "Capture"
-msgstr "Zachytit"
-
-msgid "Screenshot"
-msgstr "Snímek obrazovky"
-
-msgid "Record"
-msgstr "Nahrávat"
-
-msgid "Drag to select an area"
-msgstr "Tažením vyberte oblast"
-
-msgid "Finding windows…"
-msgstr "Hledají se okna…"
-
-msgid "Cancel"
-msgstr "Zrušit"
-
-msgid "No windows available"
-msgstr "Žádná dostupná okna"
-
-msgid "Bad GetState reply"
-msgstr "Neplatná odpověď GetState"
-
-msgid "Screen Capture"
-msgstr "Snímání obrazovky"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Pořídit snímek obrazovky nebo nahrát video"
-
-msgid "No audio"
-msgstr "Bez zvuku"
-
-msgid "System output"
-msgstr "Zvuk systému"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Zvuk systému a mikrofon"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Neočekávaná odpověď záznamníku: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -206,8 +168,7 @@ msgstr ""
 "  uflinux-screencapture --record [volby]       Zahájit nahrávání\n"
 "\n"
 "Volby:\n"
-"  --target screen|window|area   Vyberte cíl snímání (výchozí dle "
-"nastavení)\n"
+"  --target screen|window|area   Vyberte cíl snímání (výchozí dle nastavení)\n"
 "  --delay SECONDS               Prodleva v sekundách (nejvýše 30)\n"
 "  --stop                        Zastavit probíhající nahrávání\n"
 "  --silent                      Nezobrazovat oznámení při chybě\n"
@@ -216,8 +177,62 @@ msgstr ""
 "Snímky i nahrávky se ukládají do složky zvolené v Nastavení.\n"
 "Nahrávání lze ovládat z hlavního panelu."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "Snímání obrazovky vyžaduje relaci Wayland s layer shell"
+
+msgid "No screen available"
+msgstr "Není dostupná žádná obrazovka"
+
+msgid "Capture failed"
+msgstr "Snímání se nezdařilo"
+
+msgid "Capture was interrupted"
+msgstr "Snímání bylo přerušeno"
+
+msgid "Screen recording"
+msgstr "Záznam obrazovky"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Ukládá se jako MP4, protože není dostupný žádný hardwarový kodér WebM."
+
+msgid "--delay needs a value"
+msgstr "Volba --delay vyžaduje hodnotu"
+
+msgid "invalid delay: {value}"
+msgstr "neplatná prodleva: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "prodleva musí být nejvýše {max} sekund"
+
+msgid "--target needs a value"
+msgstr "Volba --target vyžaduje hodnotu"
+
+msgid "unknown option: {option}"
+msgstr "neznámá volba: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "Volba --target vyžaduje --screenshot nebo --record"
+
+msgid "unknown target: {target}"
+msgstr "neznámý cíl: {target}"
+
+msgid "Drag to select an area"
+msgstr "Tažením vyberte oblast"
+
+msgid "Start Recording"
+msgstr "Spustit nahrávání"
+
+msgid "Capture"
+msgstr "Zachytit"
+
 msgid "Display"
 msgstr "Displej"
+
+msgid "Screenshot"
+msgstr "Snímek obrazovky"
+
+msgid "Record"
+msgstr "Nahrávat"
 
 msgid "Capture options"
 msgstr "Možnosti snímání"
@@ -230,3 +245,150 @@ msgstr "Prodleva (sekundy)"
 
 msgid "Audio"
 msgstr "Zvuk"
+
+msgid "Cancel"
+msgstr "Zrušit"
+
+msgid "Finding windows…"
+msgstr "Hledají se okna…"
+
+msgid "Window discovery was interrupted"
+msgstr "Hledání oken bylo přerušeno"
+
+msgid "No windows available"
+msgstr "Žádná dostupná okna"
+
+msgid "Bad GetState reply"
+msgstr "Neplatná odpověď GetState"
+
+msgid "A screen recording is already running"
+msgstr "Záznam obrazovky už běží"
+
+msgid "Missing session object"
+msgstr "Chybí objekt relace"
+
+msgid "Missing display connector"
+msgstr "Chybí konektor displeje"
+
+msgid "Missing stream object"
+msgstr "Chybí objekt proudu"
+
+msgid "Capture source disappeared"
+msgstr "Zdroj záznamu zmizel"
+
+msgid "PipeWire stream unavailable"
+msgstr "Proud PipeWire není dostupný"
+
+msgid "Missing video pipeline"
+msgstr "Chybí video kanál"
+
+msgid "Missing video output"
+msgstr "Chybí video výstup"
+
+msgid "Missing crop filter"
+msgstr "Chybí filtr ořezu"
+
+msgid "Missing video canvas"
+msgstr "Chybí video plátno"
+
+msgid "Missing crop input"
+msgstr "Chybí vstup ořezu"
+
+msgid "Untitled window"
+msgstr "Okno bez názvu"
+
+msgid "The selected window was closed"
+msgstr "Zvolené okno bylo zavřeno"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Snímek obrazovky nelze zakódovat do WebP"
+
+msgid "Invalid window list"
+msgstr "Neplatný seznam oken"
+
+msgid "Capture cancelled"
+msgstr "Snímek zrušen"
+
+msgid "PipeWire frame unavailable"
+msgstr "Snímek PipeWire není dostupný"
+
+msgid "Invalid window crop"
+msgstr "Neplatný výřez okna"
+
+msgid "Frame exceeds capture limit"
+msgstr "Snímek překračuje limit snímání"
+
+msgid "Invalid window stride"
+msgstr "Neplatná šířka řádku okna"
+
+msgid "Missing capture pipeline"
+msgstr "Chybí zachytávací kanál"
+
+msgid "Missing frame sink"
+msgstr "Chybí cíl snímků"
+
+msgid "No frame format"
+msgstr "Žádný formát snímků"
+
+msgid "No frame"
+msgstr "Žádný snímek"
+
+msgid "Invalid capture region"
+msgstr "Neplatná oblast záznamu"
+
+msgid "Truncated PipeWire frame"
+msgstr "Snímek PipeWire byl zkrácen"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Zachytávání oken není na tomto kompozitoru dostupné"
+
+msgid "Window capture unavailable"
+msgstr "Zachytávání oken není dostupné"
+
+msgid "Screen capture unavailable"
+msgstr "Zachytávání obrazovky není dostupné"
+
+msgid "The selected screen is unavailable"
+msgstr "Zvolená obrazovka není dostupná"
+
+msgid "Image capture unavailable"
+msgstr "Zachytávání obrázků není dostupné"
+
+msgid "Shared memory unavailable"
+msgstr "Sdílená paměť není dostupná"
+
+msgid "Source exceeds capture size limit"
+msgstr "Zdroj překračuje limit velikosti zachytávání"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Zdroj překračuje limit náhledu při nízké paměti"
+
+msgid "Unsupported capture format"
+msgstr "Nepodporovaný formát zachytávání"
+
+msgid "Capture stopped"
+msgstr "Snímání zastaveno"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Buffer zachytávání nelze alokovat"
+
+msgid "Cannot map capture buffer"
+msgstr "Buffer zachytávání nelze namapovat"
+
+msgid "Unsupported capture transform"
+msgstr "Nepodporovaná transformace zachytávání"
+
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+msgid "Capture timed out"
+msgstr "Zachytávání vypršelo"
+
+msgid "Wayland disconnected"
+msgstr "Wayland odpojen"
+
+msgid "Screen Capture"
+msgstr "Snímání obrazovky"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Pořídit snímek obrazovky nebo nahrát video"

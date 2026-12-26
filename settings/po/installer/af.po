@@ -24,6 +24,9 @@ msgstr "Installer-aanvraag te groot"
 msgid "Another UFlinux installation is already running"
 msgstr "'n Ander UFlinux installasie is reeds aan die loop"
 
+msgid "Drive is in use"
+msgstr "Skyf is in gebruik"
+
 msgid "Unsupported drive"
 msgstr "Ondersteunde skyf"
 
@@ -32,9 +35,6 @@ msgstr "Skyf is slegs-lees"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Skyf bevat gemonteerde lêerstelsels of lewende media"
-
-msgid "Drive is in use"
-msgstr "Skyf is in gebruik"
 
 msgid "Could not verify drive availability"
 msgstr "Kon nie skyf beskikbaarheid verifieer nie"
@@ -92,6 +92,9 @@ msgstr "Installeer stelselpakkette en opstaplaai"
 
 msgid "Finishing installation"
 msgstr "Voltooi installasie"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "'n Installasielêerstelsel kon nie ontkoppel word nie"
 
 msgid "Installation complete"
 msgstr "Installasie voltooi"
@@ -176,8 +179,8 @@ msgstr "PReP partisie (8 MiB) en opstartbestandstelsel (1 GiB)"
 msgid "New partitions"
 msgstr "Nuwe partisië"
 
-msgid "remaining space"
-msgstr "oorblywende spasie"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM-dunypool (oorblywende ruimte)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Geskatte beskikbare spasie na installasie en swap"
@@ -195,15 +198,17 @@ msgstr "Sleutelbordopstelling"
 msgid "Account"
 msgstr "Rekening"
 
+msgid "Personalize your desktop"
+msgstr "Maak jou lessenaar jou eie"
+
+msgid "Light"
+msgstr "Lig"
+
+msgid "Dark"
+msgstr "Donker"
+
 msgid "None"
 msgstr "Geen"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux sal die NVIDIA-stuurprogram aflaai. Herbegin na opstelling om dit te "
-"gebruik. Die standaardkern bly beskikbaar in die opstartspyskaart."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -302,6 +307,44 @@ msgstr "Sageware wat oorgeslaan is"
 msgid "Could not install optional software"
 msgstr "Kon nie opsionele sagteware installeer nie"
 
+msgid "Photography & Design"
+msgstr "Fotografie en Ontwerp"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft en VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Uitleg en Publikasie"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft en PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, Animasie en Klank"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft en LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft en OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD en Vervaardiging"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft en MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft en Blender"
+
+msgid "Office and Productivity"
+msgstr "Kantoor en Produktiwiteit"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft en NoteCraft"
+
 msgid "Development"
 msgstr "Ontwikkeling"
 
@@ -388,6 +431,15 @@ msgstr "Wagwoord"
 msgid "Repeat password"
 msgstr "Herhaal wagwoord"
 
+msgid "Desktop layout"
+msgstr "Werkskermlayout"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Kleurmodus"
+
 msgid "No"
 msgstr "Nee"
 
@@ -458,6 +510,15 @@ msgstr "↑↓ Verskuif · ←→ Verander · Enter/Spasieblyf Aktiveer"
 msgid "English installer · selected language will be installed"
 msgstr "Engelse installeerder · gekose taal sal geïnstalleer word"
 
+msgid "The live session is required"
+msgstr "Die lewendige sessie word vereis"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui vereis 'n interaktiewe terminal"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Gebruik: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Soek"
@@ -491,6 +552,9 @@ msgstr "Koppel aan 'n netwerk"
 msgid "Network"
 msgstr "Netwerk"
 
+msgid "Steps"
+msgstr "Stappe"
+
 msgid "Try UFlinux"
 msgstr "Probeer UFlinux"
 
@@ -500,11 +564,14 @@ msgstr "Verken die lewendige bureaublad sonder om UFlinux te installeer."
 msgid "Installation details"
 msgstr "Installasiebesonderhede"
 
-msgid "Steps"
-msgstr "Stappe"
-
 msgid "Return to installer"
 msgstr "Terug na die installeerder"
+
+msgid "Use defaults"
+msgstr "Gebruik verstek"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Donker modus met die UFlinux-uitleg en tema"
 
 msgid "Power"
 msgstr "Krag"
@@ -628,7 +695,6 @@ msgstr "Ontkoppel"
 msgid "Remove"
 msgstr "Verwyder"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -641,6 +707,15 @@ msgstr "Verwyder hierdie VPN-verbinding?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Die konfigurasie kort 'n [Interface]-waarde"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Die konfigurasie mis 'n [Peer]-waarde"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Die konfigurasie het geen [Peer]-eindpunt nie"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Die [Peer]-eindpunt het geen gasheer nie"
 
 msgid "Open"
 msgstr "Maak oop"
@@ -657,7 +732,6 @@ msgstr "Die konfigurasie moet UTF-8-teks wees"
 msgid "The configuration file is too large"
 msgstr "Die konfigurasielêer is te groot"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,7 +795,6 @@ msgstr "Geen Wi-Fi-netwerke gevind nie"
 msgid "No wired connections"
 msgstr "Geen bedrade verbindings nie"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Nog {count} netwerk word nie gelys nie"
@@ -730,7 +803,6 @@ msgstr[1] "Nog {count} netwerke word nie gelys nie"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-outentikering"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Koppel aan {network}"
 
@@ -753,7 +825,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Koppeling"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -831,7 +902,6 @@ msgstr "Bykomende roetes…"
 msgid "Forget this connection"
 msgstr "Verget hierdie verbinding"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -908,14 +978,12 @@ msgstr "Metriek"
 msgid "Remove route"
 msgstr "Verwyder roete"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metriek {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Geen aktiewe roetes vir hierdie koppelvlak nie."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -931,6 +999,17 @@ msgstr "Importeer sertifikaat of privésleutel"
 
 msgid "Cannot read certificate"
 msgstr "Sertifikaat kan nie gelees word nie"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikaat moet PEM-teks wees"
+
+msgid "Certificate file is too large"
+msgstr "Sertifikaatlêer is te groot"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Kan nie sertifikaat/sleutel invoer nie; gebruik 'n PEM-lêer kleiner as 128 "
+"KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Onderneming Wi-Fi"
@@ -1014,6 +1093,13 @@ msgstr "Skakel Wi-Fi aan voordat jy soek"
 msgid "Connection disappeared"
 msgstr "Koppeling het misluk"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan het {key} vir {name} verwerp. Vroeëre velde is dalk reeds toegepas; "
+"gaan die verbinding na."
+
 msgid "Not a networking operation"
 msgstr "Nie 'n netwerk-bewerking nie"
 
@@ -1026,6 +1112,12 @@ msgstr "Outentikasie vereis"
 msgid "Invalid desktop preferences"
 msgstr "Ongeldige lessenaar-voorkeure"
 
+msgid "Invalid window rule"
+msgstr "Ongeldige vensterreël"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Ongeldige of dubbele sleutelbordkorte"
+
 msgid "Missing parent directory"
 msgstr "Ouer-lêergids ontbreek"
 
@@ -1037,6 +1129,9 @@ msgstr "Geen gekoppelde skerm het 'n bruikbare modus nie"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Venstergapings moet tussen 0 en 128 pixels wees"
+
+msgid "Incoming"
+msgstr "Inkomend"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth-diensopsoeking vereis sdptool"
@@ -1104,6 +1199,15 @@ msgstr "Kies boot_menu menu of hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Booi-configurasie is besig"
 
+msgid "Limited connectivity"
+msgstr "Beperkte konnektiwiteit"
+
+msgid "Disconnecting…"
+msgstr "Ontkoppel tans…"
+
+msgid "Unknown"
+msgstr "Onbekend"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf is nie beskikbaar nie"
 
@@ -1117,15 +1221,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Oudio is nie beskikbaar nie"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · beperkte konektiwiteit"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Verbind met {name}"
 
@@ -1135,31 +1236,35 @@ msgstr "Oudio nie beskikbaar nie"
 msgid "Sound muted"
 msgstr "Klank"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume}%"
 
 msgid "External power"
 msgstr "Eksterne krag"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Battery {percent}% · laai"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Battery {percent}% · ontlaad"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Battery {percent}% · volledig gelaai"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Battery {percent}% · laai nie"
 
 msgid "Battery level unavailable"
 msgstr "Batteryvlak nie beskikbaar nie"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Hierdie instelling is onbeskikbaar vir hierdie toestiptype"
+
+msgid "Pointer speed is out of range"
+msgstr "Wysersnelheid is buite reeks"
+
+msgid "Scroll speed is out of range"
+msgstr "Roolsnelheid is buite reeks"
 
 msgid "Incomplete split"
 msgstr "Onvoltooide verdeling"
@@ -1309,8 +1414,14 @@ msgstr "Ongeldige skermskaal, oriëntasie of posisie"
 msgid "Choose an advertised display mode"
 msgstr "Kies 'n aangebiede skermmodus"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR-kontrole is nie op hierdie kompositeur beskikbaar nie"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Skakel 6-bits kleur uit voordat HDR aangeskakel word"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Die versoekte kleurmodus is nie op hierdie skerm beskikbaar nie"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Geen Adaptive-Sync-modusse is op hierdie verbinding beskikbaar nie"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID moet 1–32 grepe bevat"
@@ -1347,6 +1458,12 @@ msgstr "Gee die VPN-verbinding 'n naam van tot 64 karakters"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Die VPN-eindpunt is nie 'n geldige hostnaam of adres nie"
+
+msgid "{key} is not a valid value"
+msgstr "{key} is nie 'n geldige waarde nie"
+
+msgid "The configuration is missing {required}"
+msgstr "Die konfigurasie mis {required}"
 
 msgid "Not a VPN action"
 msgstr "Nie 'n VPN-aksie nie"
@@ -1416,6 +1533,9 @@ msgstr "Monitorhardetoegang vereis root"
 msgid "Invalid monitor request"
 msgstr "Ongeldige modus"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitorbewerking het misluk ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Die monitor het 'n ongeldige helderheidsbereik teruggegee"
 
@@ -1429,8 +1549,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Die monitor bied nie 'n skryfbare kontrole vir hierdie funksie nie"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Die monitor het {actual} na die skryf gerapporteer"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Waarde is buite die ondersteunde monitor-kontrolebereik"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Geen DDC/CI-antwoord oor DisplayPort MST nie. Gaan die monitor se "
+"DDC/CI-instelling na of probeer 'n direkte verbinding."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Die monitor is ontkoppel of sy identiteit het verander"
@@ -1447,11 +1577,17 @@ msgstr "Die profiel bevat 'n duplikaat-monitorfunksie"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Die profiel bevat 'n funksie wat nie herstel kan word nie"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} is nie beskikbaar nie"
+
 msgid "A driver operation is already running"
 msgstr "Instellingsdiens loop reeds"
 
 msgid "PC setup is not pending"
 msgstr "PC-opstelling is nie hangend nie"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Kon nie die grafiese bestuurder-nooiingheelweë-weergawe lees nie"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Die voorbereiding van die NVIDIA initramfs vereis root op x86_64"
@@ -1459,11 +1595,18 @@ msgstr "Die voorbereiding van die NVIDIA initramfs vereis root op x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Die NVIDIA-kernel ontbreek"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Die nooikern {version} het geen ooreenstemmende geïnstalleerde modules nie"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Ongeldige itemdiens of -pad"
 
 msgid "Invalid initramfs path"
 msgstr "Ongeldige itemdiens of -pad"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Ontbrekende grafiese bestuurder-initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Die migrasie van NVIDIA-booi-inskrywings vereis root"
@@ -1483,6 +1626,23 @@ msgstr "Die booispyskaart-generator het geen inskrywings gelewer nie"
 msgid "The package database is unreadable"
 msgstr "Die pakketdatabasis is onleesbaar"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Grafiese bestuurder-ruil vereis 'n geïnstalleerde x86_64-stelsel"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ondersteun nie elke opgespeurde NVIDIA-grafiekkaart nie"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER is nog nie gekwalifiseer vir elke opgespeurde NVIDIA-grafiekkaart "
+"nie"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Die gekose grafiese bestuurder is tydelik onbeskikbaar vanaf die pakketrepo"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Die NVIDIA Standard-booi-inskrywing kon nie gevind word nie"
 
@@ -1500,6 +1660,12 @@ msgstr "Die nooi-items kon nie gelees word nie."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Die kernel het nie ’n ontsluiting vir hierdie GPU aangemeld nie"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} het die bewerking geweier"
+
+msgid "{executable} timed out"
+msgstr "Die tyd het verbygegaan vir {executable}"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Geen outorisasiereël is vir hierdie bewerking gedefinieer"
@@ -1587,6 +1753,42 @@ msgstr "Kan nie die stelsel se kraginhibitors ondersoek nie"
 
 msgid "A running application is blocking this power action"
 msgstr "'n Lopende program blokkeer hierdie kragaksie"
+
+msgid "The driver refused the power limit"
+msgstr "Die bestuurder het die kraglimiet geweier"
+
+msgid "Could not read back the power limit"
+msgstr "Kon nie die kraglimiet teruglees nie"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Die hardeware het die versoekte kraglimiet nie gehou nie"
+
+msgid "Power limits are busy"
+msgstr "Kraglimiete is besig"
+
+msgid "This power limit is no longer available"
+msgstr "Hierdie kraglimiet is nie meer beskikbaar nie"
+
+msgid "There is no original power limit to restore"
+msgstr "Daar is geen oorspronklike kraglimiet om te herstel nie"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Die versoekte kraglimiet is buite die verstelbare reeks"
+
+msgid "Could not save the original power limit"
+msgstr "Kon nie die oorspronklike kraglimiet stoor nie"
+
+msgid "The power management tool failed"
+msgstr "Die kragbestuursprogram het misluk"
+
+msgid "The power management tool timed out"
+msgstr "Die kragbestuursprogram het verstryk"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Die Ryzen SMU-bestuurder is onbeskikbaar"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} is nie 'n opgestelde drukker nie"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Die CUPS-toetsbladsy ontbreek in hierdie beeld"
@@ -1705,110 +1907,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Installeer UFlinux op hierdie rekenaar"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Hierdie instelling is onbeskikbaar vir hierdie toestiptype"
+msgid "A PAM/elogind login session is required"
+msgstr "'n PAM/elogind-aanmeldsessie word vereis"
 
-msgid "Pointer speed is out of range"
-msgstr "Wysersnelheid is buite reeks"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Die lewendige installateur het onverwags beendet. Die lessenaar word begin."
 
-msgid "Scroll speed is out of range"
-msgstr "Roolsnelheid is buite reeks"
+#~ msgid "remaining space"
+#~ msgstr "oorblywende spasie"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Kon nie die grafiese bestuurder-nooiingheelweë-weergawe lees nie"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux sal die NVIDIA-stuurprogram aflaai. Herbegin na opstelling om dit "
+#~ "te gebruik. Die standaardkern bly beskikbaar in die opstartspyskaart."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Ontbrekende grafiese bestuurder-initramfs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafiese bestuurder-ruil vereis 'n geïnstalleerde x86_64-stelsel"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ondersteun nie elke opgespeurde NVIDIA-grafiekkaart nie"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER is nog nie gekwalifiseer vir elke opgespeurde NVIDIA-grafiekkaart nie"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Die gekose grafiese bestuurder is tydelik onbeskikbaar vanaf die pakketrepo"
-
-msgid "The driver refused the power limit"
-msgstr "Die bestuurder het die kraglimiet geweier"
-
-msgid "Could not read back the power limit"
-msgstr "Kon nie die kraglimiet teruglees nie"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Die hardeware het die versoekte kraglimiet nie gehou nie"
-
-msgid "Power limits are busy"
-msgstr "Kraglimiete is besig"
-
-msgid "This power limit is no longer available"
-msgstr "Hierdie kraglimiet is nie meer beskikbaar nie"
-
-msgid "There is no original power limit to restore"
-msgstr "Daar is geen oorspronklike kraglimiet om te herstel nie"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Die versoekte kraglimiet is buite die verstelbare reeks"
-
-msgid "Could not save the original power limit"
-msgstr "Kon nie die oorspronklike kraglimiet stoor nie"
-
-msgid "The power management tool failed"
-msgstr "Die kragbestuursprogram het misluk"
-
-msgid "The power management tool timed out"
-msgstr "Die kragbestuursprogram het verstryk"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Die Ryzen SMU-bestuurder is onbeskikbaar"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft en OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft en Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografie en Ontwerp"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft en VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Uitleg en Publikasie"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft en PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, Animasie en Klank"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft en LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD en Vervaardiging"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft en MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Kantoor en Produktiwiteit"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft en NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Ongeldige vensterreël"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Ongeldige of dubbele sleutelbordkorte"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Skakel 6-bits kleur uit voordat HDR aangeskakel word"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Die versoekte kleurmodus is nie op hierdie skerm beskikbaar nie"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR-kontrole is nie op hierdie kompositeur beskikbaar nie"

@@ -24,6 +24,9 @@ msgstr "Požiadavka inštalátora je príliš veľká"
 msgid "Another UFlinux installation is already running"
 msgstr "Už prebieha iná inštalácia UFlinux"
 
+msgid "Drive is in use"
+msgstr "Disk je v používaní"
+
 msgid "Unsupported drive"
 msgstr "Nepodporovaný disk"
 
@@ -32,9 +35,6 @@ msgstr "Disk je len na čítanie"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Disk obsahuje pripojené súborové systémy alebo live médium"
-
-msgid "Drive is in use"
-msgstr "Disk je v používaní"
 
 msgid "Could not verify drive availability"
 msgstr "Nepodarilo sa overiť dostupnosť disku"
@@ -92,6 +92,9 @@ msgstr "Inštalácia systémových balíkov a startovacieho programu"
 
 msgid "Finishing installation"
 msgstr "Dokončovanie inštalácie"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Nepodarilo sa odpojiť súborový systém inštalácie"
 
 msgid "Installation complete"
 msgstr "Inštalácia dokončená"
@@ -178,8 +181,8 @@ msgstr "Odiel PReP (8 MiB) a boot súborový systém (1 GiB)"
 msgid "New partitions"
 msgstr "Nové oddiely"
 
-msgid "remaining space"
-msgstr "zostávajúci voľný priestor"
+msgid "LVM thin pool (remaining space)"
+msgstr "Tenký fond LVM (zostávajúce miesto)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Odhad voľného priestoru po inštalácii a swap"
@@ -197,15 +200,17 @@ msgstr "Rozloženie klávesnice"
 msgid "Account"
 msgstr "Účet"
 
+msgid "Personalize your desktop"
+msgstr "Prispôsobte svoju plochu"
+
+msgid "Light"
+msgstr "Svetlý"
+
+msgid "Dark"
+msgstr "Tmavý"
+
 msgid "None"
 msgstr "Žiadne"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux stiahne ovládač NVIDIA. Po nastavení reštartujte systém, aby ste ho "
-"mohli použiť. Predvolené jadro zostane dostupné v bootovacom menu."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -302,6 +307,44 @@ msgstr "Preskočený softvér"
 msgid "Could not install optional software"
 msgstr "Nepodarilo sa nainštalovať voliteľný softvér"
 
+msgid "Photography & Design"
+msgstr "Fotografia & dizajn"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft a VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "DTP a publikovanie"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft a PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animácie a zvuk"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft a LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft a OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD a výroba"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft a MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft a Blender"
+
+msgid "Office and Productivity"
+msgstr "Kancelária a produktivita"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft a NoteCraft"
+
 msgid "Development"
 msgstr "Vývoj"
 
@@ -387,6 +430,15 @@ msgstr "Heslo"
 msgid "Repeat password"
 msgstr "Zopakovať heslo"
 
+msgid "Desktop layout"
+msgstr "Rozloženie plochy"
+
+msgid "Theme"
+msgstr "Motív"
+
+msgid "Color mode"
+msgstr "Režim farieb"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Nie"
@@ -456,6 +508,15 @@ msgstr "↑↓ Presunúť · ←→ Zmeniť · Enter/Medzerník Aktivovať"
 msgid "English installer · selected language will be installed"
 msgstr "Inštalátor v angličtine · vybraný jazyk bude nainštalovaný"
 
+msgid "The live session is required"
+msgstr "Vyžaduje sa relácia live"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui vyžaduje interaktívny terminál"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Použitie: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Hľadať"
 
@@ -487,6 +548,9 @@ msgstr "Pripojiť sa k sieti"
 msgid "Network"
 msgstr "Sieť"
 
+msgid "Steps"
+msgstr "Kroky"
+
 msgid "Try UFlinux"
 msgstr "Vyskúšať UFlinux"
 
@@ -496,11 +560,14 @@ msgstr "Preskúmajte živú plochu bez inštalácie UFlinux."
 msgid "Installation details"
 msgstr "Podrobnosti inštalácie"
 
-msgid "Steps"
-msgstr "Kroky"
-
 msgid "Return to installer"
 msgstr "Späť do inštalátora"
+
+msgid "Use defaults"
+msgstr "Použiť predvolené"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tmavý režim s rozložením plochy a motívom UFlinux"
 
 msgid "Power"
 msgstr "Napájanie"
@@ -624,7 +691,6 @@ msgstr "Odpojené"
 msgid "Remove"
 msgstr "Odstrániť"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -637,6 +703,15 @@ msgstr "Odstrániť toto pripojenie VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "V konfigurácii chýba hodnota [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "V konfigurácii chýba hodnota [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurácia neobsahuje [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint nemá hostiteľa"
 
 msgid "Open"
 msgstr "Otvoriť"
@@ -653,7 +728,6 @@ msgstr "Konfigurácia musí byť text v kódovaní UTF-8"
 msgid "The configuration file is too large"
 msgstr "Konfiguračný súbor je príliš veľký"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -717,7 +791,6 @@ msgstr "Nenašli sa žiadne siete Wi-Fi"
 msgid "No wired connections"
 msgstr "Žiadne káblové pripojenia"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ešte {count} sieť nie je v zozname"
@@ -727,7 +800,6 @@ msgstr[2] "Ešte {count} sietí nie je v zozname"
 msgid "Wi-Fi authentication"
 msgstr "Autentifikácia Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Pripojiť sa k {network}"
 
@@ -749,7 +821,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Pripojenie"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -826,7 +897,6 @@ msgstr "Ďalšie trasy…"
 msgid "Forget this connection"
 msgstr "Zabudnúť toto pripojenie"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -901,14 +971,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Odstrániť trasu"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} cez {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Pre toto rozhranie neexistujú žiadne aktívne trasy."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -924,6 +992,16 @@ msgstr "Importovať certifikát alebo súkromný kľúč"
 
 msgid "Cannot read certificate"
 msgstr "Certifikát sa nepodarilo prečítať"
+
+msgid "Certificate must be PEM text"
+msgstr "Certifikát musí byť text PEM"
+
+msgid "Certificate file is too large"
+msgstr "Súbor s certifikátom je príliš veľký"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Certifikát/kľúč nie je možné importovať; použite súbor PEM menší ako 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Podnikové Wi-Fi"
@@ -1007,6 +1085,13 @@ msgstr "Pred skenovaním zapnite Wi-Fi"
 msgid "Connection disappeared"
 msgstr "Pripojenie zlyhalo"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan zamietol {key} pre {name}. Skôr zadané polia už mohli byť použité; "
+"skontrolujte pripojenie."
+
 msgid "Not a networking operation"
 msgstr "Nie je to sieťová operácia"
 
@@ -1019,6 +1104,12 @@ msgstr "Autentifikácia je vyžadovaná"
 msgid "Invalid desktop preferences"
 msgstr "Neplatné predvoľby pracovnej plochy"
 
+msgid "Invalid window rule"
+msgstr "Neplatné pravidlo okna"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Neplatná alebo duplicitná klávesová skratka"
+
 msgid "Missing parent directory"
 msgstr "Chýba nadradený adresár"
 
@@ -1030,6 +1121,9 @@ msgstr "Žiadny pripojený displej nemá použiteľný režim"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Medzery medzi oknami musia byť od 0 do 128 pixelov"
+
+msgid "Incoming"
+msgstr "Pristupujúce"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Vyhľadávanie služieb Bluetooth vyžaduje sdptool"
@@ -1097,6 +1191,15 @@ msgstr "Vyberte boot_menu menu alebo hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Konfigurácia zavádzania je zaneprázdnená"
 
+msgid "Limited connectivity"
+msgstr "Obmedzené pripojenie"
+
+msgid "Disconnecting…"
+msgstr "Odpájanie…"
+
+msgid "Unknown"
+msgstr "Neznámy"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nie je dostupný"
 
@@ -1110,15 +1213,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Zvuk nie je dostupný"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · obmedzené pripojenie"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Pripája sa k {name}"
 
@@ -1128,31 +1228,35 @@ msgstr "Zvuk nie je dostupný"
 msgid "Sound muted"
 msgstr "Zvuk"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hlasitosť {volume}%"
 
 msgid "External power"
 msgstr "Externé napájanie"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batéria {percent}% · nabíja sa"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batéria {percent}% · vybíja sa"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batéria {percent}% · úplne nabitá"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batéria {percent}% · nenabíja sa"
 
 msgid "Battery level unavailable"
 msgstr "Úroveň batérie nie je dostupná"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Toto nastavenie nie je pre tento typ zariadenia dostupné"
+
+msgid "Pointer speed is out of range"
+msgstr "Rýchlosť ukazovateľa je mimo rozsahu"
+
+msgid "Scroll speed is out of range"
+msgstr "Rýchlosť posúvania je mimo rozsahu"
 
 msgid "Incomplete split"
 msgstr "Neúplné rozdelenie"
@@ -1301,8 +1405,14 @@ msgstr "Neplatná mierka, orientácia alebo umiestnenie displeja"
 msgid "Choose an advertised display mode"
 msgstr "Vyberte inzerovaný režim displeja"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Ovládanie VRR nie je na tomto kompozitore dostupné"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Pred povolením HDR vypnite 6-bitovú farbu"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Požadovaný farebný režim nie je na tomto displeji dostupný"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Na tomto pripojení nie sú dostupné režimy Adaptive-Sync."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID musí obsahovať 1–32 bajtov"
@@ -1339,6 +1449,12 @@ msgstr "Dajte VPN pripojeniu názov do 64 znakov"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Koncový bod VPN nie je platný názov hostiteľa ani adresa"
+
+msgid "{key} is not a valid value"
+msgstr "{key} nie je platná hodnota"
+
+msgid "The configuration is missing {required}"
+msgstr "V konfigurácii chýba {required}"
 
 msgid "Not a VPN action"
 msgstr "Nie je to akcia VPN"
@@ -1406,6 +1522,9 @@ msgstr "Prístup k hardvéru monitora vyžaduje root"
 msgid "Invalid monitor request"
 msgstr "Neplatný režim"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Operácia monitora zlyhala ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor vrátil neplatný rozsah jasu"
 
@@ -1419,8 +1538,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor pre túto funkciu neposkytuje zapisovateľné ovládanie"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitor po zápise oznámil {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Hodnota je mimo podporovaného rozsahu ovládania monitora"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Monitor neodpovedá na DDC/CI cez DisplayPort MST. Skontrolujte nastavenie "
+"DDC/CI monitora alebo skúste priame pripojenie."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitor bol odpojený alebo sa zmenila jeho identita"
@@ -1437,11 +1566,17 @@ msgstr "Profil obsahuje duplicitnú funkciu monitora"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profil obsahuje funkciu, ktorú nemožno obnoviť"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} nie je dostupný"
+
 msgid "A driver operation is already running"
 msgstr "Služba Nastavenia už beží"
 
 msgid "PC setup is not pending"
 msgstr "Nastavenie PC nečaká"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nie je možné prečítať verziu zavádzacieho jadra grafického ovládača"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Príprava NVIDIA initramfs vyžaduje root na x86_64"
@@ -1449,11 +1584,17 @@ msgstr "Príprava NVIDIA initramfs vyžaduje root na x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Chýba jadro NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Zavádzacie jadro {version} nemá nainštalované zodpovedajúce moduly"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Neplatná služba alebo cesta položky"
 
 msgid "Invalid initramfs path"
 msgstr "Neplatná služba alebo cesta položky"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Chýba initramfs grafického ovládača"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Prevod zavádzacích položiek NVIDIA vyžaduje root"
@@ -1473,6 +1614,20 @@ msgstr "Generátor zavádzacej ponuky nevytvoril žiadne položky"
 msgid "The package database is unreadable"
 msgstr "Databáza balíkov je nečitateľná"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Prepnávanie grafických ovládačov vyžaduje nainštalovaný systém x86_64"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "Ovládač NVIDIA nepodporuje všetky zistené grafické karty NVIDIA"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER zatiaľ nebol overený pre všetky zistené grafické karty NVIDIA"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Vybraný grafický ovládač je dočasne nedostupný v repozitári balíčkov"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Zavádzacia položka NVIDIA Standard sa nenašla"
 
@@ -1490,6 +1645,12 @@ msgstr "Záznamy zavádzania sa nepodarilo načítať."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Jadro nenahlásilo odomknutie pre tento GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} zamietol operáciu"
+
+msgid "{executable} timed out"
+msgstr "Časový limit {executable} vypršal"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Pre túto operáciu nie je definované pravidlo autorizácie"
@@ -1577,6 +1738,42 @@ msgstr "Nepodarilo sa skontrolovať inhibítory napájania systému"
 
 msgid "A running application is blocking this power action"
 msgstr "Spustená aplikácia blokuje túto akciu napájania"
+
+msgid "The driver refused the power limit"
+msgstr "Ovládač odmietol limit príkonu"
+
+msgid "Could not read back the power limit"
+msgstr "Nie je možné spätne prečítať limit príkonu"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Hardvér neudržal požadovaný limit príkonu"
+
+msgid "Power limits are busy"
+msgstr "Limity príkonu sú zaneprázdnené"
+
+msgid "This power limit is no longer available"
+msgstr "Tento limit príkonu už nie je dostupný"
+
+msgid "There is no original power limit to restore"
+msgstr "Neexistuje pôvodný limit príkonu na obnovenie"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Požadovaný limit príkonu je mimo nastaviteľného rozsahu"
+
+msgid "Could not save the original power limit"
+msgstr "Nie je možné uložiť pôvodný limit príkonu"
+
+msgid "The power management tool failed"
+msgstr "Nástroj správy príkonu zlyhal"
+
+msgid "The power management tool timed out"
+msgstr "Vypršal časový limit nástroja správy príkonu"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ovládač Ryzen SMU nie je dostupný"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} nie je nastavená tlačiareň"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Testovacia stránka CUPS chýba v tomto obraze"
@@ -1694,110 +1891,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Nainštalovať UFlinux na tento počítač"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Toto nastavenie nie je pre tento typ zariadenia dostupné"
+msgid "A PAM/elogind login session is required"
+msgstr "Vyžaduje sa prihlasovacia relácia PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Rýchlosť ukazovateľa je mimo rozsahu"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Inštalátor neočekávane ukončil činnosť. Spúšťa sa plocha."
 
-msgid "Scroll speed is out of range"
-msgstr "Rýchlosť posúvania je mimo rozsahu"
+#~ msgid "remaining space"
+#~ msgstr "zostávajúci voľný priestor"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nie je možné prečítať verziu zavádzacieho jadra grafického ovládača"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux stiahne ovládač NVIDIA. Po nastavení reštartujte systém, aby ste "
+#~ "ho mohli použiť. Predvolené jadro zostane dostupné v bootovacom menu."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Chýba initramfs grafického ovládača"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Prepnávanie grafických ovládačov vyžaduje nainštalovaný systém x86_64"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "Ovládač NVIDIA nepodporuje všetky zistené grafické karty NVIDIA"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER zatiaľ nebol overený pre všetky zistené grafické karty NVIDIA"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Vybraný grafický ovládač je dočasne nedostupný v repozitári balíčkov"
-
-msgid "The driver refused the power limit"
-msgstr "Ovládač odmietol limit príkonu"
-
-msgid "Could not read back the power limit"
-msgstr "Nie je možné spätne prečítať limit príkonu"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Hardvér neudržal požadovaný limit príkonu"
-
-msgid "Power limits are busy"
-msgstr "Limity príkonu sú zaneprázdnené"
-
-msgid "This power limit is no longer available"
-msgstr "Tento limit príkonu už nie je dostupný"
-
-msgid "There is no original power limit to restore"
-msgstr "Neexistuje pôvodný limit príkonu na obnovenie"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Požadovaný limit príkonu je mimo nastaviteľného rozsahu"
-
-msgid "Could not save the original power limit"
-msgstr "Nie je možné uložiť pôvodný limit príkonu"
-
-msgid "The power management tool failed"
-msgstr "Nástroj správy príkonu zlyhal"
-
-msgid "The power management tool timed out"
-msgstr "Vypršal časový limit nástroja správy príkonu"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ovládač Ryzen SMU nie je dostupný"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft a OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft a Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografia & dizajn"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft a VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "DTP a publikovanie"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft a PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, animácie a zvuk"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft a LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD a výroba"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft a MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Kancelária a produktivita"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft a NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Neplatné pravidlo okna"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Neplatná alebo duplicitná klávesová skratka"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Pred povolením HDR vypnite 6-bitovú farbu"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Požadovaný farebný režim nie je na tomto displeji dostupný"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Ovládanie VRR nie je na tomto kompozitore dostupné"

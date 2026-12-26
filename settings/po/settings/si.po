@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "කාර්ය තීරුව"
 
+msgid "Desktop layout"
+msgstr "වැඩතල වින්‍යාසය"
+
 msgid "Search box"
 msgstr "සෙවුම් පෙට්ටිය"
 
@@ -24,11 +27,23 @@ msgstr "සෙවුම් අයිකනය"
 msgid "Hidden"
 msgstr "සඟවා ඇත"
 
+msgid "Search"
+msgstr "සොයන්න"
+
+msgid "Overview button"
+msgstr "දළ දැක්ම බොත්තම"
+
+msgid "Show desktop button"
+msgstr "මූලික තිරය පෙන්වන්න බොත්තම"
+
 msgid "Current desktop"
 msgstr "වත්මන් මූලික තිරය"
 
 msgid "All desktops"
 msgstr "සියලු මූලික තිර"
+
+msgid "Running apps"
+msgstr "ධාවනය වන යෙදුම්"
 
 msgid "Search in Start and the taskbar"
 msgstr "ආරම්භකයේ සහ කාර්ය තීරුවේ සොයන්න"
@@ -40,14 +55,35 @@ msgstr ""
 "සෙවුමට UFlinux ගොනු අවශ්‍ය වේ. අන්තර්ගතය ගැලපීම් අන්තර්ගත දර්ශක සක්‍රීය කර ඇති මාලිමාවලට සීමා "
 "වේ."
 
+msgid "Show search in Start menu"
+msgstr "ආරම්භක මෙනුවේ සෙවුම පෙන්වන්න"
+
+msgid "Include files"
+msgstr "ගොනු ඇතුළත් කරන්න"
+
+msgid "Include hidden files"
+msgstr "සඟවා ඇති ගොනු ඇතුළත් කරන්න"
+
+msgid "Search file contents"
+msgstr "ගොනු අන්තර්ගතය සොයන්න"
+
 msgid "Virtual desktops"
 msgstr "අතුරු මූලික තිර"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Super+Ctrl+Shift+Left හෝ Right භාවිතා කර වින්ඩෝ මූලික තිර අතර ගෙන යන්න."
 
 msgid "Dynamic"
 msgstr "ගතික"
 
 msgid "Single desktop"
 msgstr "තනි මූලික තිරය"
+
+msgid "Desktops"
+msgstr "මූලික තිර"
+
+msgid "Open Overview from a hot corner"
+msgstr "සක්‍රිය මුල්ලකින් දළ දැක්ම අරින්න"
 
 msgid "Top left"
 msgstr "ඉහළ වම්"
@@ -61,8 +97,24 @@ msgstr "පහළ වම්"
 msgid "Bottom right"
 msgstr "පහළ දකුණ"
 
+msgid "Hot corner"
+msgstr "උණුසුම් කෝණය"
+
 msgid "Corner delay (ms)"
 msgstr "කෝණ ප්‍රමාදය (ms)"
+
+msgid "Performance"
+msgstr "කාර්යසාධනය"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"බරයක් පවතින විට ක්‍රියාත්මක යෙදුමට වැඩි CPU කාලයක් ලබා දෙයි, සහ සහාය දක්වන GPU වල තිරපුරා "
+"යෙදුම් සඳහා වීඩියෝ මතකය ආරක්ෂා කරයි."
+
+msgid "Prioritize the active app"
+msgstr "ක්‍රියාකාරී යෙදුමට ප්‍රමුඛතාව"
 
 msgid "Motion"
 msgstr "චලනය"
@@ -79,17 +131,248 @@ msgstr "මත"
 msgid "Off"
 msgstr "අඟවා ඇත"
 
+msgid "Reduced motion"
+msgstr "සංකෝචිත චලනය"
+
 msgid "Animations"
 msgstr "ඇනිමේෂන්"
+
+msgid "Slow"
+msgstr "සෙමින්"
+
+msgid "Standard"
+msgstr "සම්මත"
+
+msgid "Fast"
+msgstr "වේගයෙන්"
+
+msgid "Animation speed"
+msgstr "සජීවන වේගය"
+
+msgid "Open windows"
+msgstr "වින්ඩෝ විවෘත කරන්න"
+
+msgid "Close windows"
+msgstr "වින්ඩෝ වසන්න"
+
+msgid "Minimize and restore"
+msgstr "අවම කරන්න සහ ප්‍රතිස්ථාපනය කරන්න"
+
+msgid "Switch desktops"
+msgstr "ඩෙස්ක්ටොප් මාරු කරන්න"
+
+msgid "Overview"
+msgstr "දළ දැක්ම"
+
+msgid "Move and resize windows"
+msgstr "කවුළු ගෙනයන්න සහ ප්‍රමාණය වෙනස් කරන්න"
+
+msgid "Shell popups"
+msgstr "ෂෙල් පොප්අප්"
+
+msgid "Show desktop"
+msgstr "මූලික තිරය පෙන්වන්න"
+
+msgid "Window snapping"
+msgstr "වින්ඩෝ ස්නැපිං"
+
+msgid "Minimize window"
+msgstr "වින්ඩෝව අවම කරන්න"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "ගොනු"
+
+msgid "Settings"
+msgstr "සැකසුම්"
+
+msgid "Keyboard shortcuts"
+msgstr "යතුරුපුවරු කෙටිමාර්ග"
+
+msgid "Restore Defaults"
+msgstr "පෙරනිමි සකසන්න"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "Super, Ctrl හෝ Alt සමඟ නව කෙටිමඟක් ඔබන්න. අවලංගු කිරීමට Esc ඔබන්න."
+
+msgid "Cancel"
+msgstr "අවලංගු කරන්න"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "එම කෙටිමඟ දැනටමත් භාවිතයේ ඇත. වෙනත් සංයෝජනයක් අත්හදා බලන්න."
+
+msgid "Window rules"
+msgstr "වින්ඩෝ නීති"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr "යෙදුම් විවෘත වන ස්ථානය තෝරන්න. සෑම නව වින්ඩෝවකටම ගැළපෙන පළමු නීතිය යොදනු ලැබේ."
+
+msgid "New Rule"
+msgstr "නව නීතියක්"
+
+msgid "Remove rule"
+msgstr "නීතිය ඉවත් කරන්න"
+
+msgid "Desktop"
+msgstr "මූලික තිරය"
+
+msgid "Default position"
+msgstr "පෙරනිමි ස්ථානය"
+
+msgid "Centered"
+msgstr "මැද"
+
+msgid "Maximized"
+msgstr "උපරිම"
+
+msgid "Full screen"
+msgstr "තිරපුරා"
+
+msgid "Always on top"
+msgstr "සැමවිටම ඉහළින්"
+
+msgid "New Window Rule"
+msgstr "නව වින්ඩෝ නීතිය"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"යෙදුම් හැඳුනුම්පත හෝ X11 වින්ඩෝ පන්තිය ඇතුළත් කරන්න. ඕනෑම මාතෘකාවකට හෝ ප්‍රදර්ශනයකට ගැළපීමට "
+"ආවේණික ක්ෂේත්‍ර හිස්ව තබන්න."
+
+msgid "Application ID"
+msgstr "යෙදුම් හැඳුනුම්පත"
+
+msgid "Title contains"
+msgstr "මාතෘකාවේ අඩංගු"
+
+msgid "Display connector"
+msgstr "ප්‍රදර්ශන සම්බන්ධකය"
+
+msgid "Open as"
+msgstr "විවෘත කරන ආකාරය"
+
+msgid "0 uses the current desktop"
+msgstr "0 යනු වත්මන් මූලික තිරයයි"
+
+msgid "Add Rule"
+msgstr "නීතිය එක් කරන්න"
+
+msgid "Power saving"
+msgstr "බල සංචිතය"
+
+msgid "High performance"
+msgstr "ඉහළ කාර්යසාධනය"
+
+msgid "Graphics cards"
+msgstr "ග්‍රැෆික්ස් කාඩ්පත්"
+
+msgid "Integrated graphics"
+msgstr "අභ්‍යන්තර ග්‍රැෆික්ස්"
+
+msgid "Discrete graphics"
+msgstr "වෙන් ග්‍රැෆික්ස්"
+
+msgid "Graphics processor"
+msgstr "ග්‍රැෆික්ස් සම්ස්කාරකය"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU තේරීමට අනුකූල ග්‍රැෆික්ස් කාඩ්පත් දෙකක් හෝ වැඩි ගණනක් අවශ්‍ය වේ. දැනට යෙදුම් පද්ධතියේ "
+"පෙරනිමිය භාවිතා කරයි."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "සමහර ග්‍රැෆික්ස් ධාවකවලට තනි කාඩ්පතක් තෝරා ගත නොහැක."
+
+msgid "Application preferences"
+msgstr "යෙදුම් මනාප"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"එහි ප්‍රියතම GPU භාවිතා කිරීමට යෙදුම සම්පූර්ණයෙන් වසා නැවත විවෘත කරන්න. සමහර යෙදුම් තම "
+"ග්‍රැෆික්ස් කාඩ්පත තමන්ම තෝරා ගනී."
+
+msgid "Customized"
+msgstr "අභිරුචිකරණය කළ"
+
+msgid "Search applications"
+msgstr "යෙදුම් සොයන්න"
+
+msgid "No matching applications"
+msgstr "ගැළපෙන යෙදුම් නැත"
+
+msgid "Reset to Automatic"
+msgstr "ස්වයංක්‍රීය වෙත යළි සකසන්න"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (පරිශීලක)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (පද්ධති)"
+
+msgid "Native"
+msgstr "ස්වදේශික"
+
+msgid "System default"
+msgstr "පද්ධතියේ පෙරනිමිය"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU ලබා ගත නොහැක · ස්වයංක්‍රීය භාවිතා කරයි"
+
+msgid "Specific GPU"
+msgstr "නිශ්චිත GPU"
+
+msgid "Desktop rendering"
+msgstr "වැඩතල ඉදිරිපත් කිරීම"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER මෙම මනාපය අවලංගු කරයි. ඔබ තෝරාගත් දේ භාවිතයට එක "
+"නොමැතිව පිවිසෙන්න."
+
+msgid "Adaptive (default)"
+msgstr "අනුවර්තී (පෙරනිමිය)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "වහාම"
+
+msgid "Frame scheduler"
+msgstr "රාමු කාලසටහන්කරු"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Mutter හි අන්තර්ගත රාමු කාල නිර්ණය භාවිත කරන්න."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"හැකි තරම් ඉක්මනින් රෙන්ඩර් කිරීම අරඹන්න. එමගින් ආදාන ප්‍රමාදය වැඩි විය හැක."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"සෑම උපකරණයකම නැවුම් කිරීමේ වේගයට කාලය සකසා මග හැරුණු රාමු වලින් ගොඩවෙන්න."
+
+msgid "Applications"
+msgstr "යෙදුම්"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA ග්‍රැෆික්ස්"
 
 msgid "Date & Time"
 msgstr "දිනය සහ වේලාව"
 
 msgid "Restore system defaults"
 msgstr "පද්ධති පෙරනිමි සකසන්න"
-
-msgid "Cancel"
-msgstr "අවලංගු කරන්න"
 
 msgid "Apply"
 msgstr "යෙදීම"
@@ -174,6 +457,21 @@ msgstr "කියවන්න"
 msgid "Monitor information"
 msgstr "මොනිටර තොරතුරු"
 
+msgid "Manufacturer"
+msgstr "නිෂ්පාදකයා"
+
+msgid "Model"
+msgstr "ආකෘතිය"
+
+msgid "Serial number"
+msgstr "අනුක්‍රමික අංකය"
+
+msgid "Connector"
+msgstr "සම්බන්ධකය"
+
+msgid "Device"
+msgstr "උපාංගය"
+
 msgid "MCCS version"
 msgstr "MCCS අනුවාදය"
 
@@ -191,6 +489,9 @@ msgstr "වැඩතල විභේදනය සහ නැවුම් කි�
 
 msgid "Desktop variable refresh rate"
 msgstr "වැඩතල විචල්‍ය නැවුම් සීඝ්‍රතාව"
+
+msgid "Unavailable on this connection"
+msgstr "මෙම සම්බන්ධතාවයේ නොමැත"
 
 msgid "Desktop HDR status"
 msgstr "වැඩතල HDR තත්ත්වය"
@@ -243,7 +544,6 @@ msgstr "මෙම පැතිකඩ වෙනත් මොනිටරයකට
 msgid "Restore monitor profile?"
 msgstr "මොනිටර පැතිකඩ ප්‍රතිස්ථාපනය කරන්නද?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "ප්‍රතිස්ථාපනය නතර වීමට පෙර පාලන {applied}ක් යෙදුවා. {error}"
 
@@ -268,6 +568,35 @@ msgstr "ග්‍රැෆික්ස් ඩ්‍රයිවර්"
 msgid "Install the NVIDIA driver"
 msgstr "NVIDIA ඩ්‍රයිවර් ස්ථාපනය කරන්න"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr " හඳුනාගත් NVIDIA කාඩ්පත් වලට කිසිදු ග්‍රැෆික්ස් රියදුරෙක් බැඳ නැත."
+
+msgid "{driver} is in use."
+msgstr "{driver} භාවිතයේ ය."
+
+msgid "Driver for the next boot"
+msgstr "ඊළඟ බූට් එක සඳහා රියදුරු"
+
+msgid "Apply driver selection"
+msgstr "රියදුරු තේරීම යොදන්න"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක්ම සහාය දක්වන්නේ නැත."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr "NVDRIVER හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක් සඳහාම තවම සුදුසුකම් ලබා නැත."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER පැකේජ ගබඩාවෙන් තාවකාලිකව ලබාගත නොහැක."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr "NVDRIVER පරීක්ෂණාත්මකයි. සම්මත කර්නලය උසස් තේරීම් වල ලබා ගත හැක."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER අනුවාදය {version}"
+
 msgid "GPU unlock"
 msgstr "GPU අගුළු විවෘත කිරීම"
 
@@ -285,6 +614,9 @@ msgstr "NVIDIA ග්‍රැෆික්ස් කාඩ්පත"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "NVIDIA විවෘත කර්නල මොඩියුලයට සහාය දක්වයි"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "පරම්පරා NVIDIA ග්‍රැෆික්ස්"
 
 msgid "GPU unlock working"
 msgstr "GPU අගුළු විවෘත කිරීම වැඩ කරයි"
@@ -314,7 +646,6 @@ msgstr "ඩ්‍රයිවරය ඉවත් කර ස්ටොක් ක�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "මෙම යන්ත්‍රයේ NVIDIA ග්‍රැෆික්ස් කාඩ්පතක් හඳුනාගෙන නැත."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -329,7 +660,6 @@ msgstr ""
 "NVIDIA ග්‍රැෆික්ස් කාඩ්පතක් හඳුනාගත් නමුත්, මෙම පරිගණකය සඳහා NVIDIA ඩ්‍රයිවරයක් ප්‍රකාශයට පත් "
 "කර නැත."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -348,28 +678,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ඩ්‍රයිවරය ස්ථාපනය කර ඇත. අවසන් කිරීමට නැවත ආරම්භ කරන්න."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " ග්‍රැෆික් කාඩ්පත් {count}ක"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " ග්‍රැෆික් කාඩ්පත් {count}ක"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA ධාවකය{version} භාවිතයේ ඇත{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "ඩ්‍රයිවරය ස්ථාපනය කර ඇතත් එහි කර්නල මොඩියුල පූරණය වී නැත."
 
-#, rust-format
 msgid " version {version}"
 msgstr " අනුවාදය {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau මතම තිබිය යුතු කාඩ්පත්: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI හැඳුනුම්පත {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · උපාංග හැඳුනුම්පත {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -436,6 +767,9 @@ msgid ""
 "settings."
 msgstr "බූට් මෙනුව ප්‍රතිසාධනය, විස්තරාත්මක ආරම්භය සහ ෆර්ම්වෙයර් සැකසුම් වෙත ප්‍රවේශය සපයයි."
 
+msgid "Show the boot menu"
+msgstr "බූට් මෙනුව පෙන්වන්න"
+
 msgid "The menu will appear at the next restart."
 msgstr "ඊළඟ නැවත ආරම්භකදී මෙනුව දිස්වේ."
 
@@ -445,11 +779,9 @@ msgstr "ඊළඟ නැවත ආරම්භකදී මෙනුව මඟ �
 msgid "The boot entries could not be read."
 msgstr "ආරම්භක ඇතුළත් කිරීම් කියවිය නොහැකි විය."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "වින්‍යාස කළා: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -457,10 +789,89 @@ msgstr ""
 "වින්‍යාස කළා: {state}. පද්ධතිය තවමත් {running} තාවකාලික විසඳුම් සමඟ ක්‍රියාත්මකයි; වෙනස "
 "යෙදීමට නැවත ආරම්භ කරන්න."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "වින්‍යාස කළා: {state}. පද්ධතිය {running} තාවකාලික විසඳුම් සමඟ ක්‍රියාත්මකයි."
+
+msgid "Mouse"
+msgstr "මූසිකය"
+
+msgid "Touchpad"
+msgstr "ස්පර්ශ පැඩ්"
+
+msgid "Trackpoint"
+msgstr "ට්‍රැක්පොයින්ට්"
+
+msgid "Trackball"
+msgstr "ට්‍රැක්බෝල්"
+
+msgid "Graphics Tablet"
+msgstr "ග්‍රැෆික්ස් ටැබ්ලට්"
+
+msgid "No pointing devices connected"
+msgstr "සම්බන්ධ වී ඇති පෙන්වීමේ උපාංග නොමැත"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "මෙම සැසියේදී ස්ථානීය පෙන්වීමේ උපාංග ලබා ගත නොහැක"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "පෑන ආදානය කළමනාකරණය කරන්නේ සංයෝජකයයි."
+
+msgid "Connected mice"
+msgstr "සම්බන්ධිත මූසික"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr "මෙම මූසිකය වෙන්ව හඳුනාගත නොහැකි නිසා පෙරනිමි සැකසුම් බෙදා ගනී."
+
+msgid "Pointer"
+msgstr "දර්ශකය"
+
+msgid "Scrolling"
+msgstr "අනුචලනය"
+
+msgid "Buttons and tapping"
+msgstr "බොත්තම් සහ ස්පර්ශ"
+
+msgid "Buttons"
+msgstr "බොත්තම්"
+
+msgid "Flat"
+msgstr "සමතල"
+
+msgid "Adaptive"
+msgstr "අන"
+
+msgid "Device default"
+msgstr "උපාංග පෙරනිමිය"
+
+msgid "Acceleration profile"
+msgstr "ත්වරණ පැතිකඩ"
+
+msgid "Pointer speed"
+msgstr "දර්ශකයේ වේගය"
+
+msgid "Scroll speed"
+msgstr "අනුචලන වේගය"
+
+msgid "Natural scrolling"
+msgstr "ස්වාභාවික අනුචලනය"
+
+msgid "Left-handed buttons"
+msgstr "වම අතින් භාවිතා කරන්නන්ගේ බොත්තම්"
+
+msgid "Middle-click emulation"
+msgstr "මැද-ක්ලික් අනුකරණය"
+
+msgid "Tap to click"
+msgstr "ක්ලික් කිරීමට ස්පර්ශ කරන්න"
+
+msgid "Disable while typing"
+msgstr "අකුරු ලිවීමේදී අක්‍රිය කරන්න"
+
+msgid "Use shared setting"
+msgstr "බෙදාගත් සැකසුම භාවිතා කරන්න"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -471,6 +882,34 @@ msgstr "ගොනු සහ ලේඛන"
 
 msgid "Media"
 msgstr "මීඩියා"
+
+msgid "Web browser"
+msgstr "වෙබ් බ්‍රවුසරය"
+
+msgid "Email"
+msgstr "ඊමේල්"
+
+msgid "File manager"
+msgstr "ගොනු කළමනාකරු"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "පෙළ"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "පිළිඹිබු"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "සංගීත"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "ද්‍රෘශ්‍ය"
 
 msgid "No application installed"
 msgstr "යෙදුමක් ස්ථාපනය කර නැත"
@@ -527,7 +966,6 @@ msgstr "ජාල සහ ආදේශ සේවාදායකයන්"
 msgid "No time server is currently configured."
 msgstr "දැනට වේලා සේවාදායකයක් වින්‍යාස කර නැත."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -536,6 +974,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan පළමුව සම්බන්ධිත ජාලය දැනුම් දෙන සේවාදායක භාවිත කරයි, ඉන්පසු වින්‍යාස කළ විකල්ප "
 "ලැයිස්තුව භාවිත කරයි."
+
+msgid "Automatic date and time"
+msgstr "ස්වයංක්‍රීය දිනය සහ වේලාව"
 
 msgid "Time zone"
 msgstr "වේලා කලාපය"
@@ -561,6 +1002,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "ප්‍රාදේශීය වේලාව"
+
+msgid "Hour"
+msgstr "පැය"
+
+msgid "Minute"
+msgstr "විනාඩිය"
+
+msgid "Second"
+msgstr "තත්පර"
 
 msgid "Set date and time"
 msgstr "දිනය සහ වේලාව සකසන්න"
@@ -588,6 +1038,9 @@ msgstr "ටයිල්"
 
 msgid "Style"
 msgstr "රටාව"
+
+msgid "Window previews"
+msgstr "වින්ඩෝ පූර්ව දර්ශන"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "කාර්ය පැනලයේ සහ Alt+Tab හි කුඩා ඡායාරූප පෙන්වන්න."
@@ -670,7 +1123,6 @@ msgstr "මුද්‍රණ යන්ත්‍ර වින්‍යාස ක
 msgid "1 printer is configured"
 msgstr "මුද්‍රණ යන්ත්‍ර 1 ක් වින්‍යාස කර ඇත"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "මුද්‍රණ යන්ත්‍ර {count} ක් වින්‍යාස කර ඇත"
 
@@ -680,11 +1132,9 @@ msgstr "ස්කෑනර හඳුනාගෙන නැත"
 msgid "1 scanner detected"
 msgstr "ස්කෑනර 1 ක් හඳුනාගෙන ඇත"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "ස්කෑනර {count} ක් හඳුනාගෙන ඇත"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "මුද්‍රණය ක්‍රියාත්මකයි, {printers}, {scanners}."
 
@@ -722,6 +1172,9 @@ msgstr " · කාර්යයන් පිළිගන්නේ නැත"
 msgid "Print test page"
 msgstr "පරීක්ෂණ පිටුව මුද්‍රණය කරන්න"
 
+msgid "UFLinux test page"
+msgstr "UFLinux පරීක්ෂණ පිටුව"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "විරාමය"
@@ -736,7 +1189,6 @@ msgstr "පෙරනිමි කරන්න"
 msgid "Remove"
 msgstr "ඉවත් කරන්න"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -826,6 +1278,13 @@ msgstr "ලිපිනයක් අවශ්‍යයි"
 msgid "The address cannot contain spaces"
 msgstr "ලිපිනයේ හිස්තැන් තිබිය නොහැක"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"ලිපිනය ipp://, https://, socket://, lpd://, smb://, dnssd:// හෝ hp: සමඟ "
+"ආරම්භ විය යුතුය"
+
 msgid "Desktop sharing"
 msgstr "ඩෙස්ක්ටොප් බෙදාගැනීම"
 
@@ -868,7 +1327,6 @@ msgstr "තත්ත්වය නැවත යාවත්කාලීන කර
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight ජෝඩු කිරීමේ PIN ලබා දුන්නේ නැත."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -891,7 +1349,6 @@ msgstr "Moonlight ක්‍රියාවිරහිතයි"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight භාවිතය සඳහා uflinux-rds-moonlight ස්ථාපනය කරන්න."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} වෙතින් යුගලන ඉල්ලීමක්"
 
@@ -901,19 +1358,20 @@ msgstr "මුන්ලයිට් හි දැක්වෙන PIN"
 msgid "Enter client PIN"
 msgstr "පාරිභෝගික PIN ඇතුළත් කරන්න"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "සේවාලාභී {client} අවලංගු කරන්න"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "මෙම පද්ධතියේ රිමෝට් ඩෙස්ක්ටොප් සේවාව ස්ථාපනය කර නොමැත."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "දුරස්ථ ඩෙස්ක්ටොප් ක්‍රියාත්මකයි, {port} පෝට් එකෙන් සම්බන්ධතා පිළිගනී."
 
 msgid "Remote Desktop is off."
 msgstr "දුරස්ථ ඩෙස්ක්ටොප් ක්‍රියාවිරහිතයි."
+
+msgid "Share this desktop"
+msgstr "මෙම ඩෙස්ක්ටොප් බෙදාගන්න"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1010,7 +1468,6 @@ msgstr "RemoteFX ට ඉඩ දෙන්න"
 msgid "Hardware acceleration"
 msgstr "හාඩ්වෙයර් වේගවත්කිරීම"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "දෘඪාංග කෝඩෙක් හඳුනාගන්නා ලදී: {device}."
 
@@ -1050,7 +1507,6 @@ msgstr "සැසිය අවසන් කරන්න"
 msgid "Native client"
 msgstr "ස්ථානීය පාරිභෝගිකයා"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · සම්බන්ධව {since}"
 
@@ -1136,7 +1592,6 @@ msgstr "බැකෙන්ඩ්"
 msgid "GPU screen recorder"
 msgstr "GPU තිර පටිගතකරු"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — රූප ආකෘති {formats}ක්, කෝඩෙක් {codecs}ක්, කන්ටේනර් {containers}ක්"
@@ -1158,9 +1613,6 @@ msgstr "පටිගතකරු පරීක්ෂා වෙමින්…"
 msgid "Refresh"
 msgstr "නැවුම් කරන්න"
 
-msgid "Keyboard shortcuts"
-msgstr "යතුරුපුවරු කෙටිමාර්ග"
-
 msgid "Open the capture tool"
 msgstr "තිර ග්‍රහණ මෙවලම විවෘත කරන්න"
 
@@ -1175,10 +1627,6 @@ msgstr "තිරයට ගැලපෙන පරිදි පෙළ ස්ව�
 
 msgid "Align letters to pixels for small text"
 msgstr "කුඩා පෙළට අකුරු පික්සල වලට පෙළගස්වයි"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "පෙළ"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "වෙනස්කම් පෙන්වීමට සමහර යෙදුම් නැවත විවෘත කළ යුතු විය හැක."
@@ -1209,8 +1657,285 @@ msgstr "පෙළ පෙරදසුන"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "වේගවත් දුඹුරු නරිය කම්මැලි බල්ලාගේ මුදුනින් පනියි."
 
-msgid "Window snapping"
-msgstr "වින්ඩෝ ස්නැපිං"
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "නිල්"
+
+msgid "Teal"
+msgstr "නිල්-කොළ"
+
+msgid "Green"
+msgstr "කොළ"
+
+msgid "Yellow"
+msgstr "කහ"
+
+msgid "Orange"
+msgstr "තැඹිලි"
+
+msgid "Red"
+msgstr "රතු"
+
+msgid "Pink"
+msgstr "රෝස"
+
+msgid "Purple"
+msgstr "දම්"
+
+msgid "Slate"
+msgstr "බොරුදම්"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "තේමාව යොදන ලදී. වර්ණ යාවත්කාලීන කිරීමට යෙදුම් සහ ගවේෂකය නැවත විවෘත කරන්න."
+
+msgid "Undo"
+msgstr "අවලංගු කරන්න"
+
+msgid "Accent color"
+msgstr "අවධාරණ වර්ණය"
+
+msgid "Themes"
+msgstr "තේමා"
+
+msgid "Custom themes"
+msgstr "අභිරුචි තේමා"
+
+msgid "Duplicate"
+msgstr "අනුපිටපතක් සාදන්න"
+
+msgid "Edit"
+msgstr "සංස්කරණය"
+
+msgid "Import…"
+msgstr "ආයෝජනය කරන්න…"
+
+msgid "Export…"
+msgstr "අපනයනය කරන්න…"
+
+msgid "Delete"
+msgstr "මකන්න"
+
+msgid "Create theme"
+msgstr "තේමාවක් නිර්මාණය කරන්න"
+
+msgid "Copy"
+msgstr "පිටපත් කරන්න"
+
+msgid "Blur and transparency"
+msgstr "බොඳ පෙනුම සහ විනිවිදභාවය"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "ඉහළ වෙනස තාවකාලිකව අභිරුචි වර්ණ සහ බොඳ පෙනුම අක්‍රීය කරයි."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "මෙම තේමාව සැම විටම ඝන පසුබිම් භාවිතා කරයි."
+
+msgid "This theme always uses transparency."
+msgstr "මෙම තේමාව සැම විටම විනිවිදභාවය භාවිතා කරයි."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "පුවරු සහ සහාය දක්වන පාලක පසුපස ඇති පසුබිම මෘදු කරයි."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "දෘඪාංග බොඳ කිරීම ලබාගත හැකි වන තුරු ඒකවර්ණ පසුබිම් භාවිතා වේ."
+
+msgid "Flatpak themes"
+msgstr "Flatpak තේමා"
+
+msgid "Restore default theme"
+msgstr "පෙරනිමි තේමාව ප්‍රතිස්ථාපනය කරන්න"
+
+msgid "Delete this theme?"
+msgstr "මෙම තේමාව මකන්නද?"
+
+msgid "The desktop will return to the default palette."
+msgstr "මූලික තිරය නැවත පෙරනිමි වර්ණ පරාසයට යනු ඇත."
+
+msgid "UFlinux themes"
+msgstr "UFlinux තේමා"
+
+msgid "Choose a local file."
+msgstr "දේශීය ගොනුවක් තෝරන්න."
+
+msgid "Invalid theme file"
+msgstr "වලංගු නොවන තේමා ගොනුවකි"
+
+msgid "Custom theme"
+msgstr "අභිරුචි තේමාව"
+
+msgid "Name"
+msgstr "නාමය"
+
+msgid "Follow system"
+msgstr "පද්ධතිය අනුගමනය කරන්න"
+
+msgid "Always on"
+msgstr "සැම විටම සක්‍රීය"
+
+msgid "Always off"
+msgstr "සැම විටම අක්‍රීය"
+
+msgid "Transparency"
+msgstr "විනිවිදභාවය"
+
+msgid "Light"
+msgstr "එළිය"
+
+msgid "Dark"
+msgstr "අඳුරු"
+
+msgid "Window"
+msgstr "වින්ඩෝ"
+
+msgid "View"
+msgstr "දසුන"
+
+msgid "Sidebar"
+msgstr "පැති තීරුව"
+
+msgid "Header bar"
+msgstr "ශීර්ෂ පටිය"
+
+msgid "Card"
+msgstr "කාඩ්පත"
+
+msgid "Window transparency (%)"
+msgstr "වින්ඩෝ විනිවිදභාවය (%)"
+
+msgid "Window background"
+msgstr "වින්ඩෝ පසුබිම"
+
+msgid "Main content"
+msgstr "ප්‍රධාන අන්තර්ගතය"
+
+msgid "Sidebar transparency (%)"
+msgstr "පැති තීරුවේ විනිවිදභාවය (%)"
+
+msgid "Header bars"
+msgstr "ශීර්ෂ තීරු"
+
+msgid "Cards"
+msgstr "කාඩ්පත්"
+
+msgid "Dialogs"
+msgstr "සංවාද"
+
+msgid "Buttons and inputs"
+msgstr "බොත්තම් සහ ආදාන"
+
+msgid "Desktop transparency (%)"
+msgstr "වැඩතල විනිවිදභාවය (%)"
+
+msgid "Start menu"
+msgstr "ආරම්භක මෙනුව"
+
+msgid "Quick settings"
+msgstr "ඉක්මන් සැකසුම්"
+
+msgid "Menus and popovers"
+msgstr "මෙනු සහ පොප්ඕවර්"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "දැණුම් දීම්"
+
+msgid "Volume and brightness"
+msgstr "හඬ පරිමාව සහ දීප්තිය"
+
+msgid "Overview and snap layouts"
+msgstr "දළ දැක්ම සහ ස්නැප් වින්‍යාස"
+
+msgid "Lock and sign-in cards"
+msgstr "අගුළු සහ පිවිසුම් කාඩ්පත්"
+
+msgid "Reset transparency levels"
+msgstr "විනිවිදභාව මට්ටම් යළි සකසන්න"
+
+msgid "Save and apply"
+msgstr "සුරකින්න සහ යොදන්න"
+
+msgid "That theme name is already in use."
+msgstr "එම තේමා නාමය දැනටමත් භාවිතයේ ඇත."
+
+msgid "The theme library is full."
+msgstr "තේමා පුස්තකාලය පිරී ඇත."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Flatpak යෙදුම් වලට තේමා යොදන්න"
+
+msgid "No Flatpak apps installed."
+msgstr "Flatpak යෙදුම් ස්ථාපනය වී නැත."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "සම්පූර්ණ GTK 3 ශෛලියක් සඳහා adw-gtk3 Flatpak තේමා දෙකම ස්ථාපනය කරන්න."
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak යෙදුම් ලැයිස්තුගත කළ නොහැකි විය."
+
+msgid "Sign-in theme"
+msgstr "පිවිසුම් තේමාව"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"සැමයාගේම ස්ථානීය සහ Moonlight පිවිසුම් වලට මෙය අදාළ වේ. අභිරුචි වර්ණ මෙම උපාංගයට පිටපත් "
+"කෙරේ."
+
+msgid "Theme"
+msgstr "තේමාව"
+
+msgid "Sign-in theme saved"
+msgstr "පිවිසුම් තේමාව සුරැකිණි"
+
+msgid "Desktop layout applied"
+msgstr "වැඩතල වින්‍යාසය යොදන ලදී"
+
+msgid "Bottom"
+msgstr "පහළ"
+
+msgid "Left"
+msgstr "වම"
+
+msgid "Right"
+msgstr "දකුණ"
+
+msgid "Top"
+msgstr "ඉහළ"
+
+msgid "Dock position"
+msgstr "ඩොක් පිහිටීම"
+
+msgid "Taskbar position"
+msgstr "කාර්ය තීරු පිහිටීම"
+
+msgid "Automatically hide dock"
+msgstr "ඩොක් ස්වයංක්‍රීයව සඟවන්න"
+
+msgid "Global menu"
+msgstr "ගෝලීය මෙනුව"
+
+msgid "Show supported application menus in the top panel"
+msgstr "සහාය දක්වන යෙදුම් මෙනු ඉහළ පැනලයේ පෙන්වන්න"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"වින්ඩෝවක් ඉහළ මැදට ඇදගෙන ගොස් එය කොටුවක් මත හැරහරින්න. උපරිම කිරීමට ඉහළ දාරයේ වෙනත් "
+"කොටසකට ඇදගෙන යන්න."
+
+msgid "Tiling flyout"
+msgstr "ටයිලිං ෆ්ලයිඅවුට්"
+
+msgid "Show drag indicator"
+msgstr "ඇදීමේ දර්ශකය පෙන්වන්න"
+
+msgid "Placement preview"
+msgstr "පිහිටුවීමේ පූර්ව දර්ශනය"
+
+msgid "Enable keyboard shortcut"
+msgstr "යතුරු පුවරු කෙටි යොමුව සක්‍රිය කරන්න"
 
 msgid "Low"
 msgstr "අඩු"
@@ -1229,14 +1954,14 @@ msgstr "සක්‍රීයකරණ සංවේදීතාව"
 msgid "Window gaps"
 msgstr "ජනේල පරතර"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "ඇලවූ වින්ඩෝ වටා ඇති ඉව, තාර්කික පික්සල වලින්"
+
 msgid "Layouts"
 msgstr "වින්‍යාස"
 
 msgid "New Layout"
 msgstr "නව වින්‍යාසය"
-
-msgid "Restore Defaults"
-msgstr "පෙරනිමි සකසන්න"
 
 msgid "Restore default layouts and settings?"
 msgstr "පෙරනිමි වින්‍යාස සහ සැකසුම් ප්‍රතිසාධනය කරන්නද?"
@@ -1248,7 +1973,9 @@ msgstr "මෙය ඔබේ අභිරුචි පිරිසැලසුම
 msgid "Restore"
 msgstr "ප්‍රතිසාධනය"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout} පෙන්වන්න"
+
 msgid "{layout} options"
 msgstr "{layout} විකල්ප"
 
@@ -1260,6 +1987,12 @@ msgstr "පසුරට ගෙන යන්න"
 
 msgid "Delete layout?"
 msgstr "වින්‍යාසය මකන්නද?"
+
+msgid "Tile {number}"
+msgstr "ටයිල් {number}"
+
+msgid "Divider {number}"
+msgstr "බෙදනය {number}"
 
 msgid "Edit Layout"
 msgstr "පිරිසැලසුම සංස්කරණය"
@@ -1278,9 +2011,6 @@ msgstr "ටයිල් හෝ බෙදනය"
 
 msgid "Divider position in percent"
 msgstr "බෙදන ලද කොටසේ ස්ථානය ප්‍රතිශතයෙන්"
-
-msgid "Undo"
-msgstr "අවලංගු කරන්න"
 
 msgid "Merge"
 msgstr "ඒකාබද්ධ කරන්න"
@@ -1325,9 +2055,6 @@ msgstr "පිවිසුම් තිරයේ පරිශීලක ගිණ
 
 msgid "Administrator"
 msgstr "පරිපාලක"
-
-msgid "Standard"
-msgstr "සම්මත"
 
 msgid "No local profile"
 msgstr "ස්ථානීය පැතිකඩක් නැත"
@@ -1427,7 +2154,6 @@ msgstr "මුරපද එකිනෙක ගැළපෙන්නේ නැත
 msgid "The current password is too long."
 msgstr "වත්මන් මුරපදය ඉතා දිගුය."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1439,7 +2165,6 @@ msgstr "මෙම ගොනු ස්ථිරව මකන්නද?"
 msgid "Delete Files"
 msgstr "ගොනු මකන්න"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "මෙම ගොනු {path} සිට පරිපාලකයෙකුට ගොඩනැගිය හැක."
 
@@ -1476,17 +2201,26 @@ msgstr "වෙනත් සෙවුමක් උත්සාහ කරන්න
 msgid "This setting is unavailable on this device."
 msgstr "මෙම සැකසුම මෙම උපාංගයේ ලබා ගත නොහැක."
 
+msgid "Connectivity"
+msgstr "සම්බන්ධතාව"
+
+msgid "Personalization"
+msgstr "පුද්ගලීකරණය"
+
+msgid "System"
+msgstr "පද්දති"
+
 msgid "Applying…"
 msgstr "යෙදීම"
-
-msgid "Settings"
-msgstr "සැකසුම්"
 
 msgid "Search settings"
 msgstr "සෙවුම් සැකසීම්"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "කවුළු අවකාශ 0 සිට 128 පික්සල් දක්වා විය යුතුය"
+
+msgid "Incoming"
+msgstr "පැමිණෙන"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth සේවා සෙවීම sdptool අවශ්‍ය වේ"
@@ -1545,9 +2279,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "තිරය"
-
-msgid "Window"
-msgstr "වින්ඩෝ"
 
 msgid "Area"
 msgstr "ප්‍රදේශය"
@@ -1682,6 +2413,9 @@ msgstr "මෙම පරිගණකය"
 msgid "Recycle Bin"
 msgstr "කුණු කූඩය"
 
+msgid "Unknown theme or accent"
+msgstr "නොදන්නා තේමාවක් හෝ අවධාරණ වර්ණයකි"
+
 msgid "Text Document"
 msgstr "පෙළ ලේඛනය"
 
@@ -1769,7 +2503,6 @@ msgstr "පරිශීලක D-Bus සැසියක් ලබා ගත න�
 msgid "Applications could not be loaded"
 msgstr "යෙදුම් පැටවිය නොහැකි විය"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "සැකසුම් විවෘත කළ නොහැකි විය: {error}"
 
@@ -1806,12 +2539,20 @@ msgstr "ගොනු වල පෙන්වන්න"
 msgid "Move to Trash"
 msgstr "ඉවතලන්න"
 
+msgid "More"
+msgstr "තවත්"
+
+msgid "Missing panel name"
+msgstr "පැනල් නම නැත"
+
+msgid "Unknown panel: {panel}"
+msgstr "නොදන්නා පැනලය: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "මූලික තිරය වසා දමමින්"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "දැණුම් දීම්"
+msgid "UFlinux Desktop"
+msgstr "UFlinux වැඩතලය"
 
 msgid "Do Not Disturb"
 msgstr "බාධා නොකරන්න"
@@ -1834,16 +2575,82 @@ msgstr "හකුළන්න"
 msgid "Mute banners from this app"
 msgstr "මෙම යෙදුමෙන් බැනර් නිහඬ කරන්න"
 
+msgid "On-screen display"
+msgstr "තිර ප්‍රදර්ශනය"
+
+msgid "Built-in display"
+msgstr "අභ්‍යන්තර උපකරණ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "ශබ්දය"
+
+msgid "Volume"
+msgstr "හඬ පරිමාව"
+
+msgid "Brightness"
+msgstr "දීප්තිය"
+
 msgid "Search apps and files"
 msgstr "යෙදුම් සහ ගොනු සොයන්න"
 
 msgid "Search apps"
 msgstr "යෙදුම් සොයන්න"
 
+msgid "Rename folder"
+msgstr "ෆෝල්ඩරය නැවත නම් කරන්න"
+
+msgid "Back"
+msgstr "පසුපසට"
+
+msgid "Show applications"
+msgstr "යෙදුම් පෙන්වන්න"
+
+msgid "New window"
+msgstr "නව වින්ඩෝ"
+
+msgid "Unpin from taskbar"
+msgstr "කාර්ය පුවරුවෙන් අවිනිශ්චිත කරන්න"
+
+msgid "Pin to taskbar"
+msgstr "කාර්ය පුවරුවට පිහිටුවන්න"
+
+msgid "Remove from folder"
+msgstr "ෆෝල්ඩරයෙන් ඉවත් කරන්න"
+
+msgid "Remove folder"
+msgstr "ෆෝල්ඩරය ඉවත් කරන්න"
+
+msgid "Folder"
+msgstr "ෆෝල්ඩරය"
+
+msgid "Files and folders"
+msgstr "ගොනු සහ ෆෝල්ඩර"
+
+msgid "Could not open file"
+msgstr "ගොනුව විවෘත කළ නොහැකි විය"
+
+msgid "Searching…"
+msgstr "සොයමින්…"
+
+msgid "No results"
+msgstr "ප්‍රතිඵල නැත"
+
+msgid "Close"
+msgstr "වසන්න"
+
+msgid "The application layout changed on disk"
+msgstr "තැටියේ යෙදුම් වින්‍යාසය වෙනස් වී ඇත"
+
+msgid "Could not save application layout"
+msgstr "යෙදුම් වින්‍යාසය සුරැකීමට නොහැකි විය"
+
+msgid "Application layout writer stopped"
+msgstr "යෙදුම් වින්‍යාසය ලියන වැඩසටහන නතර විය"
+
 msgid "Show 1 hidden icon"
 msgstr "සඟවා ඇති අයිකනයක් පෙන්වන්න"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "සඟවා ඇති අයිකන {count} පෙන්වන්න"
 
@@ -1853,24 +2660,17 @@ msgstr "කාර්ය තීරුවේ ආරම්භක සුරකින
 msgid "Application unavailable"
 msgstr "යෙදුම ලබා ගත නොහැක"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} සොයාගත නොහැකි විය. එය අමුණා ඉවත් කිරීමට එහි නිරූපකය මත දකුණු-ක්ලික් කරන්න."
+
+msgid "Could not launch application"
+msgstr "යෙදුම ආරම්භ කළ නොහැක"
 
 msgid "Close window"
 msgstr "වින්ඩෝව වසන්න"
 
-msgid "New Window"
-msgstr "නව කවුළුව"
-
 msgid "Activate"
 msgstr "ක්‍රියාත්මක කරන්න"
-
-msgid "Unpin from taskbar"
-msgstr "කාර්ය පුවරුවෙන් අවිනිශ්චිත කරන්න"
-
-msgid "Pin to taskbar"
-msgstr "කාර්ය පුවරුවට පිහිටුවන්න"
 
 msgid "Close all windows"
 msgstr "සියලුම වින්ඩෝව වසන්න"
@@ -1884,14 +2684,17 @@ msgstr "ආරම්භ කරන්න"
 msgid "Search (Super+S)"
 msgstr "සොයන්න (Super+S)"
 
-msgid "Search"
-msgstr "සොයන්න"
-
 msgid "Overview (Super+Tab)"
 msgstr "දළ දැක්ම (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "ඩෙස්ක්ටොප් පෙන්වන්න (Super+D)"
+
+msgid "Activities"
+msgstr "ක්‍රියාකාරකම්"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux ඩොක්"
 
 msgid "Hidden icons"
 msgstr "සඟවා ඇති අයිකන"
@@ -1904,7 +2707,6 @@ msgstr "Bluetooth අක්‍රියයි"
 msgid "Bluetooth on"
 msgstr "Bluetooth සක්‍රීයයි"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count}ක් සම්බන්ධයි"
 
@@ -1921,14 +2723,26 @@ msgstr "පෙර කවුළුව"
 msgid "Next window"
 msgstr "ඊළඟ කවුළුව"
 
-msgid "Stop recording"
-msgstr "පටිගත කිරීම නතර කරන්න"
+msgid "Close {title}"
+msgstr "{title} වසන්න"
+
+msgid "Preview of {title}"
+msgstr "{title} හි පෙරදසුන"
 
 msgid "Pause recording"
 msgstr "පටිගත කිරීම විරාම"
 
+msgid "Stop recording"
+msgstr "පටිගත කිරීම නතර කරන්න"
+
+msgid "Resume recording"
+msgstr "පටිගත කිරීම දිගටම කරන්න"
+
 msgid "Starting…"
 msgstr "ආරම්භ වෙමින්…"
+
+msgid "Software encoding"
+msgstr "මෘදුකාංග එන්කෝඩිං"
 
 msgid "Capture worker stopped"
 msgstr "කැප්චර් කාරකය නතර විය"
@@ -1955,6 +2769,12 @@ msgstr "පැටවීම…"
 msgid "Bluetooth"
 msgstr "බ්ලුටූත්"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "පෙන්වීමේ උපාංග"
+
 msgid "Displays"
 msgstr "ප්‍රදර්ශන"
 
@@ -1964,9 +2784,6 @@ msgstr "ශබ්දය"
 
 msgid "Power"
 msgstr "බලය"
-
-msgid "Performance"
-msgstr "කාර්යසාධනය"
 
 msgid "Default Applications"
 msgstr "පෙරනිමි යෙදුම්"
@@ -1980,9 +2797,6 @@ msgstr "පරිශීලකයින්"
 msgid "Appearance"
 msgstr "පෙනුම"
 
-msgid "Desktop"
-msgstr "මූලික තිරය"
-
 msgid "Window Tiling"
 msgstr "වින්ඩෝ ටයිලිං"
 
@@ -1991,9 +2805,6 @@ msgstr "තිර ග්‍රහණය"
 
 msgid "Remote Desktop"
 msgstr "රිමෝට් ඩෙස්ක්ටොප්"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA ග්‍රැෆික්ස්"
 
 msgid "About"
 msgstr "පිළිබඳ"
@@ -2031,9 +2842,11 @@ msgid ""
 msgstr ""
 "සැකසුම් සේවාවට ආරම්භ කළ නොහැකි විය. සැසියේ D-Bus සහ සේවාවේ පැකේජය පරීක්ෂා කරන්න."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "ඩෙස්ක්ටොප් අවසර නියෝජිතය ආරම්භ කළ නොහැකි විය: {error}"
+
+msgid "The connection is no longer available"
+msgstr "සම්බන්ධතාව තවදුරටත් නොමැත"
 
 msgid "Loading settings…"
 msgstr "සැකසුම් පැටවීම…"
@@ -2095,6 +2908,48 @@ msgstr "අර්ධ වශයෙන් පරිවර්තනය කර ඇ�
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux පරිවර්තන ලබාගත නොහැකි විට ඉං"
 
+msgid "Invalid window list"
+msgstr "පඵිනි මුවලිනනකපඵිනි ලනිනකසඊ"
+
+msgid "Capture cancelled"
+msgstr "තිර රූපය අවලංගු කරන ලදී"
+
+msgid "Missing session object"
+msgstr "සැසි වස්තුව නැත"
+
+msgid "Missing stream object"
+msgstr "ප්‍රවාහ වස්තුව නැත"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire රාමුව ලබා ගත නොහැක"
+
+msgid "Invalid window crop"
+msgstr "කවුළු කැපුම අවලංගුය"
+
+msgid "Frame exceeds capture limit"
+msgstr "රාමුව ග්‍රහණ සීමාව ඉක්මවයි"
+
+msgid "Invalid window stride"
+msgstr "වින්ඩෝ පියවර වැරදියි"
+
+msgid "Missing capture pipeline"
+msgstr "අල්ලන නාලිකාව නැත"
+
+msgid "Missing frame sink"
+msgstr "රාමු ලබන්නා නැත"
+
+msgid "No frame format"
+msgstr "රාමු ආකෘතියක් නැත"
+
+msgid "No frame"
+msgstr "රාමුවක් නැත"
+
+msgid "Invalid capture region"
+msgstr "අල්ලන ප්‍රදේශය වැරදියි"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire රාමුව කපා දමන ලදී"
+
 msgid "Output"
 msgstr "ප්‍රතිදානය"
 
@@ -2128,17 +2983,14 @@ msgstr "ප්‍රතිදාන ශබ්ද මට්ටම"
 msgid "Device profiles"
 msgstr "උපාංග ප්‍රොෆයිල්"
 
-msgid "Applications"
-msgstr "යෙදුම්"
-
 msgid "Applications using this device will appear here."
 msgstr "මෙම උපාංගය භාවිතා කරන යෙදුම් මෙහි දිස්වනු ඇත."
 
 msgid "Mute application"
 msgstr "යෙදුම නිහඬ කරන්න"
 
-msgid "Volume"
-msgstr "හඬ පරිමාව"
+msgid "Mute"
+msgstr "නිහඬ"
 
 msgid "Balance (left → right)"
 msgstr "සමතුලිතතාව (වම → දකුණ)"
@@ -2151,9 +3003,6 @@ msgstr "ආදාන උපාංගය තෝරන්න"
 
 msgid "Choose output device"
 msgstr "ප්‍රතිදාන උපාංගය තෝරන්න"
-
-msgid "Back"
-msgstr "පසුපසට"
 
 msgid "(selected)"
 msgstr "(තෝරාගත්)"
@@ -2188,11 +3037,9 @@ msgstr "රේඩියෝ ක්‍රියා විරහිත · ගුව
 msgid "No devices connected"
 msgstr "සම්බන්ධ වූ උපාංග නැත"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "සම්බන්ධ · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} සම්බන්ධිත උපාංග"
@@ -2207,7 +3054,6 @@ msgstr "ලැබීම නතර කරන්න"
 msgid "Receive Files"
 msgstr "ගොනු ලබා ගන්න"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device} සමඟ යුගල කිරීම"
 
@@ -2281,12 +3127,8 @@ msgstr "මාතෘකාව සහ පෙරදසුන"
 msgid "Show"
 msgstr "පෙන්වන්න"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "උපාංග මොඩියුල · {module}"
-
-msgid "Name"
-msgstr "නාමය"
 
 msgid "Rename"
 msgstr "නම වෙනස් කරන්න"
@@ -2300,12 +3142,12 @@ msgstr "උපාංගයට විශ්වාසය දෙන්න"
 msgid "Forget Device…"
 msgstr "උපාංගය අමතක කරන්න…"
 
-msgid "Forget Device?"
-msgstr "උපාංගය අමතක කරන්නද?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr "මෙය යුගලනය සහ සුරකින ලද මනාපයන් ඉවත් කරයි. ඔබට නැවත යුගලනය කිරීමට සිදු වේ."
+
+msgid "Forget Device?"
+msgstr "උපාංගය අමතක කරන්නද?"
 
 msgid "Forget Device"
 msgstr "උපාංගය අමතක කරන්න"
@@ -2313,18 +3155,15 @@ msgstr "උපාංගය අමතක කරන්න"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth හරහා යැවීම"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "ගොනු {count} සඳහා යුගල වූ උපාංගය තෝරන්න"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bluetooth ක්‍රියාත්මක කර පළමුව උපාංගයක් යුගලනය කරන්න."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · චාජ් වෙමින්"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2342,9 +3181,6 @@ msgstr "පෙරනිමිය සකසන්න"
 
 msgid "Unmute"
 msgstr "නිහඬභාවය ඉවත් කරන්න"
-
-msgid "Mute"
-msgstr "නිහඬ"
 
 msgid "Refresh live readings"
 msgstr "සැබෑ කාලීන කියවීම් නැවත ලබා ගන්න"
@@ -2385,7 +3221,6 @@ msgstr "යුගලය"
 msgid "Presets"
 msgstr "පෙරනිමි"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "අවසන් සම්බන්ධතාව · {time}"
 
@@ -2489,6 +3324,10 @@ msgstr ""
 "මෙහි ලැයිස්තුගත කිරීමට යෙදුමක තුළ ශ්‍රව්‍යය වාදනය කරන්න. වාදනය විවෘත වන විට සම්බන්ධිත පූර්ව-"
 "සැකසුමක් යෙදේ. අවසාන ගැළපෙන ස්ට්‍රීමය වසා දැමෙන විට සම්බන්ධතා පූර්ව-සැකසුම ආපසු ලැබේ."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"මෙම විභේදනය සහ නැවුම් කිරීමේ අනුපාතය එක් නැවුම් ප්‍රකාරයකට පමණක් ඉඩ දෙයි."
+
 msgid "Display layout"
 msgstr "ප්‍රදර්ශන වින්‍යාසය"
 
@@ -2535,6 +3374,25 @@ msgstr "දිශානතිය"
 msgid "Variable refresh rate"
 msgstr "විචල්‍ය නැවත නිර්ම"
 
+msgid "High dynamic range (HDR)"
+msgstr "ඉහළ ගතික පරාසය (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"HDR ප්‍රකාරයක් නොමැත. DisplayPort MST සක්‍රීය කර ඇත්නම්, SST උත්සාහ කරන්න."
+
+msgid "No HDR mode is available on this connection."
+msgstr "මෙම සම්බන්ධතාවයේ HDR ප්‍රකාරයක් නොමැත."
+
+msgid "6-bit color (SDR only)"
+msgstr "බිට් 6 වර්ණ (SDR පමණි)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"සමහර ප්‍රදර්ශනවල වැඩි විභේදනයන් හෝ නැවුම් කිරීමේ සීඝ්‍රතා අනුමැතියට වර්ණ නිරවද්‍යතාව අඩු කරයි."
+
 msgid "Position"
 msgstr "ස්ථානය"
 
@@ -2547,13 +3405,9 @@ msgstr "සිරස් පිහිටීම"
 msgid "Apply display settings"
 msgstr "ප්‍රදධ්න සැකසුම් යෙදීම"
 
-msgid "Brightness"
-msgstr "දීප්තිය"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "පාලනය කළ හැකි පසු-ආලෝකයක් හෝ DDC/CI තිරයක් හමු නොවීය."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2662,7 +3516,6 @@ msgstr "සම්බන්ධතාව අසාර්ථක විය"
 msgid "Disconnected"
 msgstr "විසන්ධිත"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2676,6 +3529,15 @@ msgstr "මෙම VPN සම්බන්ධතාව ඉවත් කරන්�
 msgid "The configuration is missing a [Interface] value"
 msgstr "වින්‍යාසයේ [Interface] අගයක් නැත"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "වින්‍යාසයේ [Peer] අගයක් නොමැත"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "වින්‍යාසයේ [Peer] Endpoint නොමැත"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint හි සත්කාරකයක් නැත"
+
 msgid "Import WireGuard configuration"
 msgstr "WireGuard වින්‍යාසය ආයෝජනය කරන්න"
 
@@ -2688,7 +3550,6 @@ msgstr "වින්‍යාසය UTF-8 පෙළක් විය යුතු
 msgid "The configuration file is too large"
 msgstr "වින්‍යාස ගොනුව විශාල වැඩියි"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2744,7 +3605,6 @@ msgstr "Wi-Fi ජාල සොයා නොගන්නා ලදී"
 msgid "No wired connections"
 msgstr "වයර් සම්බන්ධතා"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "තවත් ජාල {count}ක් ලැයිස්තුවේ නැත"
@@ -2753,7 +3613,6 @@ msgstr[1] "තවත් ජාල {count}ක් ලැයිස්තුවේ �
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi සත්‍යාපනය"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} වෙත සම්බන්ධ වන්න"
 
@@ -2777,7 +3636,6 @@ msgstr "විවෘත ජාලයක් සඳහා මුරපදය ත�
 msgid "Connection"
 msgstr "සම්බන්ධතාව"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2853,7 +3711,6 @@ msgstr "අමතර මාර්ග…"
 msgid "Forget this connection"
 msgstr "මෙම සම්බන්ධතාවය මතක නොතබන්න"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2929,14 +3786,12 @@ msgstr "මෙට්‍රික්"
 msgid "Remove route"
 msgstr "මාර්ගය ඉවත් කිරීම"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} හරහා · මිනුම් {metric}"
 
 msgid "No active routes for this interface."
 msgstr "මෙම අතුරුමුහුණත සඳහා සක්‍රීය මාර්ග නොමැත."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2952,6 +3807,15 @@ msgstr "සහතිකය හෝ පෞද්ගලික යතුර ආය�
 
 msgid "Cannot read certificate"
 msgstr "සහතිකය කියවිය නොහැක"
+
+msgid "Certificate must be PEM text"
+msgstr "සහතිකය PEM පෙළක් විය යුතුය"
+
+msgid "Certificate file is too large"
+msgstr "සහතික ගොනුව විශාල වැඩියි"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "සහතිකය/යතුර ආයාත කළ නොහැක; 128 KiB ට වඩා කුඩා PEM ගොනුවක් භාවිත කරන්න"
 
 msgid "Enterprise Wi-Fi"
 msgstr "ව්‍යාපාරය Wi-Fi"
@@ -3077,6 +3941,13 @@ msgstr ""
 "සෑම ක්‍රියාවක් සඳහා මිනිත්තු. අක්‍රීය කිරීමට ශුන්‍යය සකසන්න. සජීවී සැසිය ස්වයංක්‍රීය අවසන් කිරීම අතරමඟින් "
 "යයි."
 
+msgid "Plugged in"
+msgstr "බලය සම්බන්ධයි"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Battery"
+msgstr "බැටරිය"
+
 msgid "Dim backlight"
 msgstr "පසුබිත්ති ආලෝකය අඳුරු කරන්න"
 
@@ -3091,6 +3962,18 @@ msgstr "මෙම පද්ධතියේ ස්ථිරවශයෙන් ව
 
 msgid "Apply inactivity settings"
 msgstr "ක්‍රියාකාරීත්වය නොමැති"
+
+msgid "Checking whether this action is available…"
+msgstr "මෙම ක්‍රියාව ල"
+
+msgid "Authorization may be required"
+msgstr "අවසරයක් අවශ්‍ය විය හැක"
+
+msgid "This action is unavailable on this system"
+msgstr "මෙම ක්‍රියාව මෙම පද්ධතියේ ලබා ගත නොහැක"
+
+msgid "Session manager unavailable"
+msgstr "සෙෂන් කළමනාකරු ලබා ගත නොහැක"
 
 msgid "On battery"
 msgstr "බැටරි මත"
@@ -3110,6 +3993,45 @@ msgstr "ආරෝපණය නොකිරීම"
 msgid "Unknown charge"
 msgstr "නොදන්නා ආරෝපණය"
 
+msgid "CPU package {package}"
+msgstr "CPU පැකේජය {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} බල සීමාව"
+
+msgid "Restore default"
+msgstr "පෙරනිමිය ප්‍රතිස්ථාපනය"
+
+msgid "Restore original"
+msgstr "මුල් අගය ප්‍රතිස්ථාපනය"
+
+msgid "Power limits"
+msgstr "බල සීමාවන්"
+
+msgid "Checking device power limits…"
+msgstr "උපාංග බල සීමාවන් පරීක්ෂා වේ…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "මෙම පද්ධතියේ සකස් කළ හැකි බල සීමාවන් හමු නොවීය."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr "ෆර්ම්වෙයාර් හෝ බල ප්‍රකාර වෙනසකින් මෙම සීමාවන් නැවත සකසාිය හැක."
+
+msgid "Power limit"
+msgstr "බල සීමාව"
+
+msgid "Power limit device"
+msgstr "බල සීමා උපාංගය"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu යෙදුම් ග්‍රැෆික්ස් කාඩ්පත බල සංචිතය ඉහළ කාර්යසාධනය අභ්‍යන්තර වෙන් ග්‍රැෆික්ස් prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr "wifi වයිර්ලස් ඉන්ටර්නෙට් ස්කෑන් සඟවා ඇති එන්ටර්ප්‍රයිස් dns proxy routes addressing"
@@ -3117,8 +4039,25 @@ msgstr "wifi වයිර්ලස් ඉන්ටර්නෙට් ස්ක�
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "wired lan ඉන්ටර්නෙට් dns proxy ip address routes"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"උපාංගය එක් කරන්න යුගලනය පිරික්සන්න සම්බන්ධ කරන්න උපාංග හිසකන්ඩු කර්ණාභරණ රේඩියෝ ශබ්ඳ ඉවත් කිරීම "
+"anc"
+
 msgid "send transfer obex sharing"
 msgstr "යැවීම සම්ප්‍රේෂණය obex බෙදාග"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "හප්ටික් කම්පන සංවේදක ක්‍රීඩා පාලක සේවාදායකය Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"මූසිකය ස්පර්ශ පැඩ් trackpoint trackball ග්‍රැෆික්ස් ටැබ්ලට් ශෛලිය ත්වරණය තැපැල් ගැලපෙන "
+"දර්ශකය වේගය ස්වාභාවික අනුචලනය"
 
 msgid "wireguard import tunnel"
 msgstr "වයර්ගාඩ් ආයෝජන ටුනල්"
@@ -3140,6 +4079,9 @@ msgstr "කැරකීම rotate"
 
 msgid "vrr adaptive sync"
 msgstr "වීආර්ආර් අනුවර්තන සින්ක්"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "පසුබිත්ති ආලෝකය DDC"
@@ -3165,15 +4107,14 @@ msgstr "යෙදුම් ශබ්ද මට්ටම"
 msgid "mixer stream playback"
 msgstr "මික්සර් ස්ට්‍රීම්"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Battery"
-msgstr "බැටරිය"
-
 msgid "charge energy"
 msgstr "චාජ් ශක්තිය"
 
 msgid "saver balanced performance profile tlp"
 msgstr "සේවර් සමතුලිත කාර්යසාධන ප්‍රොෆයිල් tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp බල සීමාව වොට් වොට් cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "ඔබන්න වසා දැමීම සස්පෙන්ඩ්"
@@ -3197,20 +4138,11 @@ msgstr "ආරම්භක මෙනුව"
 msgid "boot recovery console firmware"
 msgstr "බූට් ප්‍රතිසාධන කන්සෝල් ෆර්ම්වෙයර්"
 
-msgid "Web browser"
-msgstr "වෙබ් බ්‍රවුසරය"
-
 msgid "internet http https"
 msgstr "ඉන්ටර්නෙට් http https"
 
-msgid "Email"
-msgstr "ඊමේල්"
-
 msgid "mail mailto"
 msgstr "තැපෑල mailto"
-
-msgid "File manager"
-msgstr "ගොනු කළමනාකරු"
 
 msgid "files folders directory"
 msgstr "ගොනු ෆෝල්ඩර ඩයරෙක්ටරි"
@@ -3218,29 +4150,14 @@ msgstr "ගොනු ෆෝල්ඩර ඩයරෙක්ටරි"
 msgid "editor documents"
 msgstr "සංස්කරකය ලේඛන"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "දෘශ්‍යකරු ලේඛන"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "පිළිඹිබු"
 
 msgid "photos pictures"
 msgstr "ඡායාරූප රූප"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "සංගීත"
-
 msgid "player audio"
 msgstr "ප්ලේයර් ශ්‍රව්‍ය"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "ද්‍රෘශ්‍ය"
 
 msgid "player movies"
 msgstr "ප්ලේයර් චිත්‍රපට"
@@ -3259,9 +4176,6 @@ msgstr "කලාපය දිනය අංක ස්"
 
 msgid "keyboard layout variant input"
 msgstr "කීපෝඩ් වින්‍යාස විකල්ප ආදානය"
-
-msgid "Automatic date and time"
-msgstr "ස්වයංක්‍රීය දිනය සහ වේලාව"
 
 msgid "clock sntp synchronization sync"
 msgstr "ගුප්තයාචාරය sntp සමමුහුර්තකරණය sync"
@@ -3293,6 +4207,21 @@ msgstr "පිවිසුම බිත්ති පසුබිම් රූප
 msgid "theme dark light color scheme"
 msgstr "තේමාව අඳුරු ආලෝකය වර්ණ සැලැස්ම"
 
+msgid "colors presets custom palette import export"
+msgstr "වර්ණ පෙරසැකසුම් අභිරුචි වර්ණපරාසය ආයෝජනය අපනයනය"
+
+msgid "highlight swatches"
+msgstr "අවධාරණය නියැදි"
+
+msgid "effects translucent glass"
+msgstr "බලපෑම් අර්ධවිනිවිද වීදුරු"
+
+msgid "application colors"
+msgstr "යෙදුම් වර්ණ"
+
+msgid "login greeter colors"
+msgstr "පිවිසුම පිළිගැනීම වර්ණ"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "අකුරු පෙළ මෘදුකරණය හින්ටිං ස්වාභාවික සමතුලිත තියුණු"
 
@@ -3308,65 +4237,44 @@ msgstr "රූපය ගැළපීම"
 msgid "crop stretch tile"
 msgstr "ක්‍රොප් විස්තාරණ ටයිල්"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"කාර්ය තීරුව ඩොක් පිහිටුම ස්වයංක්‍රීය සඟවන්න ගෝලීය මෙනුව UFlinux Eleven Gate "
+"GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "ඇනිමේෂන් ස්නැපිං"
+
 msgid "files apps launcher box icon hidden"
 msgstr "ගොනු යෙදුම් ධාවක පෙට්ටිය අයිකනය සඟවා ඇත"
-
-msgid "Show search in Start menu"
-msgstr "ආරම්භක මෙනුවේ සෙවුම පෙන්වන්න"
 
 msgid "launcher box hide show"
 msgstr "දියත්කාරකය සෙවුම් කොටුව සඟවන්න පෙන්වන්න"
 
-msgid "Overview button"
-msgstr "දළ දැක්ම බොත්තම"
-
 msgid "windows spread super tab"
 msgstr "කවුළු පැතිරීම super tab"
-
-msgid "Show desktop button"
-msgstr "මූලික තිරය පෙන්වන්න බොත්තම"
 
 msgid "minimize restore super d"
 msgstr "අවම කරන්න ප්‍රතිස්ථාපනය කරන්න super d"
 
-msgid "Running apps"
-msgstr "ධාවනය වන යෙදුම්"
-
 msgid "current all taskbar workspaces"
 msgstr "වත්මන් සියලු කාර්ය තීරුව වැඩකරන ඉඩකඩ"
-
-msgid "Include files"
-msgstr "ගොනු ඇතුළත් කරන්න"
 
 msgid "documents folders index"
 msgstr "ලේඛන මාලිමා දර්ශකය"
 
-msgid "Include hidden files"
-msgstr "සඟවා ඇති ගොනු ඇතුළත් කරන්න"
-
 msgid "dotfiles"
 msgstr "අංක ගොනු"
-
-msgid "Search file contents"
-msgstr "ගොනු අන්තර්ගතය සොයන්න"
 
 msgid "index full text"
 msgstr "සම්පූර්ණ පාඨ දර්ශකය"
 
-msgid "Desktops"
-msgstr "මූලික තිර"
-
 msgid "dynamic single virtual workspaces"
 msgstr "ගතික තනි අතුරු වැඩකරන ඉඩකඩ"
 
-msgid "Open Overview from a hot corner"
-msgstr "සක්‍රිය මුල්ලකින් දළ දැක්ම අරින්න"
-
 msgid "overview mouse"
 msgstr "දළ දැක්ම මූසිකය"
-
-msgid "Hot corner"
-msgstr "උණුසුම් කෝණය"
 
 msgid "position top left right bottom"
 msgstr "ස්ථානය ඉහළ වම් දකුණ පහළ"
@@ -3374,59 +4282,29 @@ msgstr "ස්ථානය ඉහළ වම් දකුණ පහළ"
 msgid "delay milliseconds"
 msgstr "ප්‍රමාදය මිලිතත්පර"
 
-msgid "Reduced motion"
-msgstr "සංකෝචිත චලනය"
-
 msgid "animation accessibility software rendering"
 msgstr "ඇනිමේෂන් ප්‍රවේශ්‍යතා මෘදුකාංග චිත්‍රණය"
-
-msgid "Open windows"
-msgstr "වින්ඩෝ විවෘත කරන්න"
 
 msgid "animations"
 msgstr "ඇනිමේෂන්"
 
-msgid "Close windows"
-msgstr "වින්ඩෝ වසන්න"
-
-msgid "Minimize and restore"
-msgstr "අවම කරන්න සහ ප්‍රතිස්ථාපනය කරන්න"
-
-msgid "Switch desktops"
-msgstr "ඩෙස්ක්ටොප් මාරු කරන්න"
-
 msgid "workspace animation slide"
 msgstr "කාර්යාලය ඇනිමේෂන් ස්ලයිඩ්"
-
-msgid "Overview"
-msgstr "දළ දැක්ම"
 
 msgid "spread windows animation"
 msgstr "වින්ඩෝ පැතිරීමේ ඇනිමේෂන්"
 
-msgid "Shell popups"
-msgstr "ෂෙල් පොප්අප්"
-
 msgid "menu animation"
 msgstr "මෙනු ඇනිමේෂන්"
 
-msgid "Tiling flyout"
-msgstr "ටයිලිං ෆ්ලයිඅවුට්"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "ස්නැප් ලේයාරුඩ් වින්ඩෝව් ඇදගන්න ඉහළ සහායක"
-
-msgid "Show drag indicator"
-msgstr "ඇදීමේ දර්ශකය පෙන්වන්න"
 
 msgid "window tiling guide"
 msgstr "වින්ඩෝව් ටයිලිං මාර්ගෝපදේශය"
 
 msgid "tiling trigger"
 msgstr "ටයිලිං ට්‍රිගර්"
-
-msgid "Placement preview"
-msgstr "පිහිටුවීමේ පූර්ව දර්ශනය"
 
 msgid "snap highlight"
 msgstr "ස්නැප් අවධාරණය"
@@ -3491,9 +4369,6 @@ msgstr "ශ්‍රව්‍ය මූලාශ්‍රය"
 msgid "microphone recording"
 msgstr "මයික්‍රොෆෝන් පටිගත කිරීම"
 
-msgid "Window previews"
-msgstr "වින්ඩෝ පූර්ව දර්ශන"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "ටැස්ක්බාර් කුඩා රූප ඇල්ට් ටැබ්"
 
@@ -3527,9 +4402,6 @@ msgstr "GPU තිර පටිගත කරන්නා"
 msgid "printscreen keys"
 msgstr "PrintScreen යතුරු"
 
-msgid "Share this desktop"
-msgstr "මෙම ඩෙස්ක්ටොප් බෙදාගන්න"
-
 msgid "rdp connect server"
 msgstr "RDP සම්බන්ධ වන්න සර්වරය"
 
@@ -3538,9 +4410,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "ක්‍රීඩා ස්ට්‍රීම් PIN යුගලනය ස්ට්‍රීමිං"
-
-msgid "Connectivity"
-msgstr "සම්බන්ධතාව"
 
 msgid "rdp port web https"
 msgstr "RDP පෝට් වෙබ් https"
@@ -3565,6 +4434,13 @@ msgstr "ලේඛනය ස්කෑන් කරන්න, සැන්"
 
 msgid "printer network share"
 msgstr "මුද්‍රණ යන්ත්‍ර ජාල බෙදාගැනීම"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu වැඩතල රෙන්ඩරිං රාමු වේගසම්යෝජනය අනුගත mutter ක්ෂණික නැවුම් අනුපාතය "
+"ප්‍රමාදය"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA ඩ්‍රයිවර්"
@@ -3632,11 +4508,23 @@ msgstr "ග්‍රහණ බෆරය සිතියම්ගත කළ න�
 msgid "Unsupported capture transform"
 msgstr "නොසහෝලිත ග්‍රහණ පරිවර්තනය"
 
+msgid "Cancelled"
+msgstr "අවලංගු කරන ලදී"
+
 msgid "Capture timed out"
 msgstr "ග්‍රහණය කාලය ඉක්මවා ගියේය"
 
-msgid "Start menu"
-msgstr "ආරම්භක මෙනුව"
+msgid "Wayland disconnected"
+msgstr "Wayland සම්බන්ධතාව විසන්ධි විය"
+
+msgid "All"
+msgstr "සියල්ල"
+
+msgid "Open containing folder"
+msgstr "අඩංගු ෆෝල්ඩරය විවෘත කරන්න"
+
+msgid "Could not open folder"
+msgstr "ෆෝල්ඩරය විවෘත කළ නොහැක"
 
 msgid "Favorites"
 msgstr "ප්‍රියතම"
@@ -3662,16 +4550,6 @@ msgstr "යෙදුම් සහ ගොනු සොයන්න"
 msgid "Try again"
 msgstr "නැවත උත්සාහ කරන්න"
 
-msgid "All"
-msgstr "සියල්ල"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "ගොනු"
-
-msgid "Files and folders"
-msgstr "ගොනු සහ ෆෝල්ඩර"
-
 msgid "Applications and files"
 msgstr "යෙදුම් සහ ගොනු"
 
@@ -3681,14 +4559,8 @@ msgstr "යෙදුම් සහ ගොනු සොයන්න…"
 msgid "Search applications…"
 msgstr "යෙදුම් සොයන්න…"
 
-msgid "New window"
-msgstr "නව වින්ඩෝ"
-
-msgid "Open containing folder"
-msgstr "අඩංගු ෆෝල්ඩරය විවෘත කරන්න"
-
-msgid "Searching…"
-msgstr "සොයමින්…"
+msgid "Back to favorites"
+msgstr "ප්‍රියතම වෙත ආපසු"
 
 msgid "File search unavailable"
 msgstr "ග"
@@ -3705,20 +4577,17 @@ msgstr "යෙදුම් පැටවීම…"
 msgid "Search results"
 msgstr "සෙවුම් ප්‍රතිඵල"
 
-msgid "Back to favorites"
-msgstr "ප්‍රියතම වෙත ආපසු"
+msgid "No matching results"
+msgstr "ගැළපෙන ප්‍රතිඵල නැත"
 
 msgid "No applications available"
 msgstr "ලබා ගත හැකි යෙදුම් නැත"
 
-msgid "No matching results"
-msgstr "ගැළපෙන ප්‍රතිඵල නැත"
+msgid "Terminal is not installed"
+msgstr "ටර්මිනලය ස්ථාපිත නොවේ"
 
 msgid "This application is no longer available"
 msgstr "මෙම යෙදුම තවදුරටත් ලබාගත හැකි නොවේ"
-
-msgid "Could not open file"
-msgstr "ගොනුව විවෘත කළ නොහැකි විය"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Home"
@@ -3737,29 +4606,17 @@ msgstr "රූප"
 msgid "Videos"
 msgstr "වීඩියෝ"
 
-msgid "Could not launch application"
-msgstr "යෙදුම ආරම්භ කළ නොහැක"
-
-msgid "Terminal is not installed"
-msgstr "ටර්මිනලය ස්ථාපිත නොවේ"
-
-msgid "Could not open folder"
-msgstr "ෆෝල්ඩරය විවෘත කළ නොහැක"
-
 msgid "This folder is not configured or does not exist"
 msgstr "මෙම ෆෝල්ඩරය වින්‍යාස කර නොමැත හෝ පවතින්නේ නැත"
 
-msgid "Checking whether this action is available…"
-msgstr "මෙම ක්‍රියාව ල"
+msgid "Log out?"
+msgstr "ඉවත් වන්නද?"
 
-msgid "Authorization may be required"
-msgstr "අවසරයක් අවශ්‍ය විය හැක"
+msgid "Restart?"
+msgstr "යළි අරඹන්නද?"
 
-msgid "This action is unavailable on this system"
-msgstr "මෙම ක්‍රියාව මෙම පද්ධතියේ ලබා ගත නොහැක"
-
-msgid "Session manager unavailable"
-msgstr "සෙෂන් කළමනාකරු ලබා ගත නොහැක"
+msgid "Shut down?"
+msgstr "වසා දමන්නද?"
 
 msgid "Action could not be completed"
 msgstr "ක්‍රියාව අවසන් කළ නොහැකි විය"
@@ -3794,6 +4651,13 @@ msgstr "බල ක්‍රියාවක් ලබා ගත නොහැක"
 
 msgid "Welcome"
 msgstr "සාදරයෙන් පිළිගනිමු"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"භාවිතය: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Wi-Fi මුරපදය"
@@ -3833,12 +4697,6 @@ msgstr "ගැළපෙන Samsung පණිවිඩයක් නැත"
 
 msgid "No recognized device response"
 msgstr "හඳුනාගත් උපාංග ප්‍රතිචාරයක් නැත"
-
-msgid "Left"
-msgstr "වම"
-
-msgid "Right"
-msgstr "දකුණ"
 
 msgid "Case"
 msgstr "කේස්"
@@ -3944,9 +4802,6 @@ msgstr "පුද්ගලික හඬ පරිමාව"
 
 msgid "Conversation awareness"
 msgstr "කථාබස් දැනුවත්භාවය"
-
-msgid "Adaptive"
-msgstr "අන"
 
 msgid "Noise control"
 msgstr "ශබ්ද පාලනය"
@@ -4146,9 +5001,6 @@ msgstr "ප්‍රධාන"
 msgid "Bass Boost"
 msgstr "බේස් වැඩි කිරීම"
 
-msgid "Flat"
-msgstr "සමතල"
-
 msgid "Unknown preset"
 msgstr "නොදන්නා පෙරසැකසුම"
 
@@ -4169,12 +5021,6 @@ msgstr "සමමුහුර්ත කරන්න"
 
 msgid "Watch time"
 msgstr "ඔරලෝසු කාලය"
-
-msgid "Model"
-msgstr "ආකෘතිය"
-
-msgid "Manufacturer"
-msgstr "නිෂ්පාදකයා"
 
 msgid "HID++ request timed out"
 msgstr "HID++ ඉල්ලීමේ කාලය ඉකුත් විය"
@@ -4255,27 +5101,14 @@ msgstr "අක්ෂ නියැදිය"
 msgid "Input features"
 msgstr "නිවේශ විශේෂාංග"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Blue"
-msgstr "නිල්"
-
 msgid "Mint"
 msgstr "පුදිං"
-
-msgid "Purple"
-msgstr "දම්"
 
 msgid "Amber"
 msgstr "ඇම්බර්"
 
-msgid "Red"
-msgstr "රතු"
-
 msgid "Release"
 msgstr "හරින්න"
-
-msgid "Light"
-msgstr "එළිය"
 
 msgid "Firm"
 msgstr "දෘඪ"
@@ -4503,9 +5336,6 @@ msgstr "තවත් තිර වෙනසක් පොරොත්තුවේ
 msgid "Display event polling failed"
 msgstr "තිර සිදුවීම් පරීක්ෂාව අසාර්ථක විය"
 
-msgid "Wayland disconnected"
-msgstr "Wayland සම්බන්ධතාව විසන්ධි විය"
-
 msgid "Output manager disappeared"
 msgstr "ප්‍රතිදාන කළමනාකරු අතුරුදහන් විය"
 
@@ -4629,6 +5459,12 @@ msgstr "පාලනය කළ හැකි දීප්ති උපාංග�
 msgid "Display confirmation expired or belongs to another window"
 msgstr "තිර තහවුරු කිරීමේ කාලය ඉකුත් වී හෝ එය වෙනත් කවුළුවට අයත්ය"
 
+msgid "The selected mouse is no longer available"
+msgstr "තෝරාගත් මූසිකය දැන් ලබා ගත නොහැක"
+
+msgid "This setting is unavailable for this device type"
+msgstr "මෙම සැකසුම මෙම උපාංග වර්ගය සඳහා ලබා ගත නොහැක"
+
 msgid "Invalid capture state"
 msgstr "ග්‍රහණ තත්ත්වය වලංගු නොවේ"
 
@@ -4651,6 +5487,9 @@ msgstr "බාහිර තිරයේ දීප්තිය ලබා ගත �
 
 msgid "Invalid boot state"
 msgstr "බූට් තත්ත්වය වලංගු නොවේ"
+
+msgid "Invalid system response"
+msgstr "පද්ධති ප්‍රතිචාරය වලංගු නොවේ"
 
 msgid "Unknown brightness device"
 msgstr "නොදන්නා දීප්ති උපාංගය"
@@ -4696,6 +5535,9 @@ msgstr "බිතුපත මෙගාපික්සල් 16ක මතක ස
 
 msgid "Wallpaper worker failed"
 msgstr "බිතුපත් කාරකය අසාර්ථක විය"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "මෙම කෙටිමඟ දැනටමත් භාවිතයේ ඇත හෝ ලබා ගත නොහැක."
 
 msgid "Enter the PIN shown on the device"
 msgstr "උපාංගයේ පෙන්වන PIN අතුල්ලන්න"
@@ -4833,6 +5675,9 @@ msgstr "බාගැනීම් ෆෝල්ඩරය වලංගු නොව
 msgid "Request expired"
 msgstr "ඉල්ලීමේ කාලය ඉකුත් විය"
 
+msgid "Receiving"
+msgstr "ලබා ගනිමින්"
+
 msgid "Pair this device first"
 msgstr "පළමුව මෙම උපාංගය යුගලනය කරන්න"
 
@@ -4851,6 +5696,9 @@ msgstr "උපාංගය මාරුව පිළිගත්තේ නැත
 msgid "Bluetooth turned off"
 msgstr "Bluetooth අක්‍රිය විය"
 
+msgid "Sending"
+msgstr "යවමින්"
+
 msgid "Invalid transfer"
 msgstr "මාරුව වලංගු නොවේ"
 
@@ -4863,17 +5711,32 @@ msgstr "පෙළ ප්‍රමාණය 80% සිට 200% දක්වා �
 msgid "Text settings are unavailable"
 msgstr "පෙළ සැකසුම් ලබා ගත නොහැක"
 
+msgid "Could not start the haptics service"
+msgstr "හප්ටික් සේවාව ආරම්භ කළ නොහැකි විය"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "අගුළු ඇරි දේශීය සැසියක සැකසුම් විවෘත කරන්න"
+
+msgid "No haptic device connected"
+msgstr "හප්ටික් උපාංගයක් සම්බන්ධ වී නැත"
+
+msgid "Haptics service busy"
+msgstr "හප්ටික් සේවාව කාර්යබහුලයි"
+
+msgid "Invalid mouse profile identifier"
+msgstr "වලංගු නොවන මූසික පැතිකඩ හැඳුනුම්කරුව"
+
+msgid "Invalid power limit state"
+msgstr "වලංගු නොවන බල සීමා තත්ත්වය"
+
+msgid "Could not read device power limits"
+msgstr "උපාංග බල සීමාවන් කියවීමට නොහැකි විය"
+
 msgid "Invalid Settings reply"
 msgstr "Settings වලංගු නොවන ප්‍රතිචාරය"
 
-msgid "Invalid system response"
-msgstr "පද්ධති ප්‍රතිචාරය වලංගු නොවේ"
-
 msgid "Settings service is already running"
 msgstr "සැකසුම් සේවාව දැනටමත් ධාවනය වේ"
-
-msgid "The connection is no longer available"
-msgstr "සම්බන්ධතාව තවදුරටත් නොමැත"
 
 msgid "Invalid ConnMan properties"
 msgstr "ConnMan ගුණාංග වලංගු නොවේ"
@@ -4893,6 +5756,13 @@ msgstr "ස්කෑන් කිරීමට පෙර Wi-Fi ක්‍රිය
 msgid "Connection disappeared"
 msgstr "සම්බන්ධතාව අතුරුදහන් විය"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"{name} සඳහා {key} ConnMan විසින් ප්‍රතික්ෂේප කරන ලදී. පෙර ක්ෂේත්‍ර දැනටමත් "
+"යෙදී තිබිය හැක; සම්බන්ධතාව පරීක්ෂා කරන්න."
+
 msgid "Not a networking operation"
 msgstr "මෙය ජාල මෙහෙයුමක් නොවේ"
 
@@ -4905,6 +5775,12 @@ msgstr "සත්‍යාපන ඉල්ලීමේ කාලය ඉකුත
 msgid "Invalid desktop preferences"
 msgstr "වැරදි ඩෙස්ක්ටොප් මනාප"
 
+msgid "Invalid window rule"
+msgstr "වලංගු නොවන වින්ඩෝ නීතියකි"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "වලංගු නොවන හෝ දහරිත යතුරුපුවරු කෙටිමඟකි"
+
 msgid "Missing parent directory"
 msgstr "මව් ෆෝල්ඩරය නොමැත"
 
@@ -4913,6 +5789,12 @@ msgstr "සහාය නොදක්වන බිත්ති පසුබිම
 
 msgid "No connected display has a usable mode"
 msgstr "සම්බන්ධිත තිරවලින් එකකටවත් භාවිතා කළ හැකි ප්‍රකාරයක් නැත"
+
+msgid "Limited connectivity"
+msgstr "සීමිත සම්බන්ධතාව"
+
+msgid "Disconnecting…"
+msgstr "විසන්ධි වෙමින්…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan ලබාගත නොහැක"
@@ -4927,47 +5809,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN ලබාගත නොහැක"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · සීමිත සම්බන්ධතාව"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} වෙත සම්බන්ධ වෙමින්"
 
 msgid "Audio unavailable"
 msgstr "ශ්‍රව්‍ය නොමැත"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "ශබ්දය"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "හඬ පරිමාව {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "බැටරිය {percent}% · ආරෝපණය වෙමින්"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "බැටරිය {percent}% · විසර්ජනය වෙමින්"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "බැටරිය {percent}% · සම්පූර්ණයෙන් ආරෝපිතයි"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "බැටරිය {percent}% · ආරෝපණය නොවේ"
 
 msgid "Battery level unavailable"
 msgstr "බැටරි මට්ටම නොමැත"
+
+msgid "Pointer speed is out of range"
+msgstr "දර්ශක වේගය පරාසයෙන් පිටතයි"
+
+msgid "Scroll speed is out of range"
+msgstr "අනුචලන වේගය පරාසයෙන් පිටතයි"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "#RRGGBB ආකෘතියේ වර්ණයක් භාවිතා කරන්න."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "විනිවිදභාවය සියයට 0 සහ 100 අතර විය යුතුය."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "සෑම පෘෂ්ඨයකම පෙළට අවම වශයෙන් 4.5:1 වෙනසක් අවශ්‍ය වේ."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "අද්විතීය තේමා නාමයක් සහ 1 අනුවාදයේ වර්ණ පරාසයක් තෝරන්න."
+
+msgid "Invalid application selection"
+msgstr "වලංගු නොවන යෙදුම් තේරීමකි"
 
 msgid "Incomplete split"
 msgstr "අසම්පූර්ණ බෙදීම"
@@ -5113,8 +6004,14 @@ msgstr "වැරදි තිර පරිමාණය, දිශාව හෝ 
 msgid "Choose an advertised display mode"
 msgstr "නිවේදනය කෙරෙන තිර ප්‍රකාරය තෝරන්න"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "මෙම සංයෝජකයේ VRR පාලනය නොමැත"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR සක්‍රීය කිරීමට පෙර බිට් 6 වර්ණ අක්‍රීය කරන්න"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "ඉල්ලූ වර්ණ ප්‍රකාරය මෙම ප්‍රදර්ශනයේ ලබා ගත නොහැක"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "මෙම සම්බන්ධතාවයේ Adaptive-Sync ප්‍රකාර නොමැත."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID හි බයිට් 1–32ක් තිබිය යුතුය"
@@ -5151,6 +6048,12 @@ msgstr "VPN සම්බන්ධතාවට අක්ෂර 64ක් දක්
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN අග ලක්ෂ්‍යය වලංගු සත්කාරක නාමයක් හෝ ලිපිනයක් නොවේ"
+
+msgid "{key} is not a valid value"
+msgstr "{key} වලංගු අගයක් නොවේ"
+
+msgid "The configuration is missing {required}"
+msgstr "වින්‍යාසයේ {required} නොමැත"
 
 msgid "Not a VPN action"
 msgstr "මෙය VPN ක්‍රියාවක් නොවේ"
@@ -5194,6 +6097,24 @@ msgstr "උපාංගය මාරුව පිළිගත්තේ නැත
 msgid "The boot partition is missing"
 msgstr "බූට් කොටස නැත"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "ඇමතුම්කරුට අයත් සම්බන්ධිත හප්ටික් සොකට්ටුවක් අපේක්ෂා කරන ලදී"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "දැනට ක්‍රියාත්මක කර්නලය UFlinux හප්ටික්ස් සඳහා සහාය නොදක්වයි"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "UFlinux හප්ටික්ස් සඳහා නොගැළපෙන කර්නල් අතුරුමුහුණත"
+
+msgid "Invalid controller connection"
+msgstr "වලංගු නොවන පාලක සම්බන්ධතාවයකි"
+
+msgid "Too many active haptics endpoints"
+msgstr "ක්‍රියාකාරී හප්ටික් අන්ත ලක්ෂ්‍ය වැඩියි"
+
+msgid "Cannot start the haptics worker"
+msgstr "හප්ටික් ක්‍රියාවලිය ආරම්භ කළ නොහැක"
+
 msgid "Monitor worker is unavailable"
 msgstr "නිරීක්ෂක කාරකය ලබාගත නොහැක"
 
@@ -5218,6 +6139,9 @@ msgstr "නිරීක්ෂක දෘඩාංග ප්‍රවේශයට 
 msgid "Invalid monitor request"
 msgstr "නිරීක්ෂක ඉල්ලීම වලංගු නොවේ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "මොනිටර මෙහෙයුම අසාර්ථක විය ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "නිරීක්ෂකය වැරදි දීප්ති පරාසයක් ලබා දුන්නේය"
 
@@ -5229,8 +6153,18 @@ msgstr "තිරය සම්පූර්ණ හැකියා ලැයිස
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "නිරීක්ෂකය මෙම අංගය සඳහා ලිවිය හැකි පාලකයක් හෙළි නොකරයි"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "ලිවීමෙන් පසු මොනිටරය {actual} වාර්තා කළේය"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "අගය සහාය දෙන නිරීක්ෂක පාලන පරාසයෙන් පිටතය"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST හරහා DDC/CI ප්‍රතිචාරයක් නැත. මොනිටරයේ DDC/CI සැකසුම පරීක්ෂා "
+"කරන්න හෝ සෘජු සම්බන්ධතාවයක් උත්සාහ කරන්න."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "නිරීක්ෂකය විසන්ධි විය හෝ එහි හැඳුනුම වෙනස් විය"
@@ -5247,11 +6181,17 @@ msgstr "පැතිකඩේ දහරිත නිරීක්ෂක අංග
 msgid "The profile contains a feature that cannot be restored"
 msgstr "පැතිකඩේ ප්‍රතිස්ථාපනය කළ නොහැකි අංගයක් ඇත"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ලබාගත නොහැක"
+
 msgid "A driver operation is already running"
 msgstr "රියකරු මෙහෙයුමක් දැනටමත් ක්‍රියාත්මක ය"
 
 msgid "PC setup is not pending"
 msgstr "පරිගණක සකස් කිරීම පොරොත්තුවෙන් නැත"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "ග්‍රැෆික්ස් රියදුරු බූට් කර්නල අනුවාදය කියවීමට නොහැකි විය"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 හි NVIDIA initramfs සූදානම් කිරීමට root අවශ්‍යයි"
@@ -5259,11 +6199,17 @@ msgstr "x86_64 හි NVIDIA initramfs සූදානම් කිරීමට 
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA න්‍යෂ්ටිය නැත"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "බූට් කර්නලය {version} ට ගැළපෙන ස්ථාපිත මොඩියුල නොමැත"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs සැකසුම් පථය වලංගු නොවේ"
 
 msgid "Invalid initramfs path"
 msgstr "initramfs පථය වලංගු නොවේ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "ග්‍රැෆික්ස් රියදුරු initramfs අස්ථානගත වී ඇත"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA බූට් ප්‍රවේශ ගෙනයාමට root අවශ්‍යයි"
@@ -5283,6 +6229,20 @@ msgstr "බූට් මෙනු උත්පාදකය ප්‍රවේශ
 msgid "The package database is unreadable"
 msgstr "පැකේජ දත්ත සමුදාය කියවිය නොහැක"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "ග්‍රැෆික්ස් රියදුරු සැලසුම් කිරීමට ස්ථාපිත x86_64 පද්ධතියක් අවශ්‍යයි"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක්ම සහාය දක්වන්නේ නැත"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක් සඳහාම තවම සුදුසුකම් ලබා නැත"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "තෝරාගත් ග්‍රැෆික්ස් රියදුරු පැකේජ ගබඩාවෙන් තාවකාලිකව ලබාගත නොහැක"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard බූට් ප්‍රවේශය හමු නොවීය"
 
@@ -5300,6 +6260,12 @@ msgstr "ආරම්භක ඇතුළත් කිරීම් කියවි
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "මෙම GPU සඳහා කර්නලය අගුළුහැරීමක් වාර්තා කළේ නැත"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} මෙහෙයුම ප්‍රතික්ෂේප කළේය"
+
+msgid "{executable} timed out"
+msgstr "{executable} කල් ඉකුත් විය"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "මෙම මෙහෙයුම සඳහා බලය නියමයක් නිර්වචනය කර නැත"
@@ -5379,6 +6345,42 @@ msgstr "පද්ධති බල අවහිරකරුවන් පරීක
 
 msgid "A running application is blocking this power action"
 msgstr "ධාවනය වන යොදවම මෙම බල ක්‍රියාව අවහිර කරයි"
+
+msgid "The driver refused the power limit"
+msgstr "රියදුරු බල සීමාව ප්‍රතික්ෂේප කළා"
+
+msgid "Could not read back the power limit"
+msgstr "බල සීමාව නැවත කියවීමට නොහැකි විය"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr " hardware ඉල්ලූ බල සීමාව රඳවා නොගත්තේය"
+
+msgid "Power limits are busy"
+msgstr "බල සීමා ව්‍යස්තයි"
+
+msgid "This power limit is no longer available"
+msgstr "මෙම බල සීමාව දැන් ලබා ගත නොහැක"
+
+msgid "There is no original power limit to restore"
+msgstr "ප්‍රතිස්ථාපනයට මුල් බල සීමාවක් නොමැත"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "ඉල්ලූ බල සීමාව සකස් කළ හැකි පරාසයෙන් පිටතය"
+
+msgid "Could not save the original power limit"
+msgstr "මුල් බල සීමාව සුරැකීමට නොහැකි විය"
+
+msgid "The power management tool failed"
+msgstr "බල කළමනාකරණ මෙවලම අසාර්ථකයි"
+
+msgid "The power management tool timed out"
+msgstr "බල කළමනාකරණ මෙවලම කාලය අවසන්"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU රියදුරු ලබා ගත නොහැක"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} වින්‍යාස කළ මුද්‍රණ යන්ත්‍රයක් නොවේ"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "මෙම රූපයේ CUPS පරීක්ෂණ පිටුව නැත"
@@ -5498,6 +6500,12 @@ msgstr "පද්ධති බල ප්‍රොෆයිලය තෝරන්
 msgid "Authorization is required to change the power profile"
 msgstr "බල ප්‍රොෆයිලය වෙනස් කිරීමට අනුමත කිරීම අවශ්‍ය වේ"
 
+msgid "Change device power limits"
+msgstr "උපාංග බල සීමාවන් වෙනස් කරන්න"
+
+msgid "Authorization is required to change device power limits"
+msgstr "බල සීමාවන් වෙනස් කිරීමට බලය පැවරීම අවශ්‍යයි"
+
 msgid "Configure physical power-button behavior"
 msgstr "භෞතික බල බොත්තමේ හැසිරීම වින්‍යාස කරන්න"
 
@@ -5509,6 +6517,12 @@ msgstr "ස්ථානීය පරිශීලක ගිණුම් කළම
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr "ස්ථානීය පරිශීලක ගිණුම් කළමනාකරණය කිරීමට පරිපාලක අනුමැතිය අවශ්‍යයි"
+
+msgid "Change the sign-in theme"
+msgstr "පිවිසුම් තේමාව වෙනස් කරන්න"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "පිවිසුම් තේමාව වෙනස් කිරීමට පරිපාලක අනුමැතිය අවශ්‍යයි"
 
 msgid "Change the sign-in background"
 msgstr "පිවිසුම් පසුබිම වෙනස් කරන්න"
@@ -5553,6 +6567,9 @@ msgstr "මුද්‍රණය සහ ස්කෑන් කිරීම ස�
 msgid "Authentication is required to change printing settings"
 msgstr "මුද්‍රණ සැකසුම් වෙනස් කිරීමට තහවුරු කිරීම අවශ්‍"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "NVIDIA GPU සඳහා ග්‍රැෆික්ස් රියදුරු තෝරන්න"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "ග්‍රැෆික්ස් ධාවකය වෙනස් කිරීමට තහවුරු කිරීම අවශ්‍ය වේ"
 
@@ -5568,633 +6585,6 @@ msgstr "Bluetooth සක්‍රීය හෝ අක්‍රීය කරන�
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth බලය වෙනස් කිරීමට අවසරය අවශ්‍ය වේ"
 
-msgid "On-screen display"
-msgstr "තිර ප්‍රදර්ශනය"
-
-msgid "Built-in display"
-msgstr "අභ්‍යන්තර උපකරණ"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "උපාංගය එක් කරන්න යුගලනය පිරික්සන්න සම්බන්ධ කරන්න උපාංග හිසකන්ඩු කර්ණාභරණ රේඩියෝ ශබ්ඳ ඉවත් කිරීම anc"
-
-msgid "Driver for the next boot"
-msgstr "ඊළඟ බූට් එක සඳහා රියදුරු"
-
-msgid "Apply driver selection"
-msgstr "රියදුරු තේරීම යොදන්න"
-
-msgid "{driver} is in use."
-msgstr "{driver} භාවිතයේ ය."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr " හඳුනාගත් NVIDIA කාඩ්පත් වලට කිසිදු ග්‍රැෆික්ස් රියදුරෙක් බැඳ නැත."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක්ම සහාය දක්වන්නේ නැත."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක් සඳහාම තවම සුදුසුකම් ලබා නැත."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER පැකේජ ගබඩාවෙන් තාවකාලිකව ලබාගත නොහැක."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER පරීක්ෂණාත්මකයි. සම්මත කර්නලය උසස් තේරීම් වල ලබා ගත හැක."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER අනුවාදය {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "පරම්පරා NVIDIA ග්‍රැෆික්ස්"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "NVIDIA GPU සඳහා ග්‍රැෆික්ස් රියදුරු තෝරන්න"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "තෝරාගත් ග්‍රැෆික්ස් රියදුරු පැකේජ ගබඩාවෙන් තාවකාලිකව ලබාගත නොහැක"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "ග්‍රැෆික්ස් රියදුරු සැලසුම් කිරීමට ස්ථාපිත x86_64 පද්ධතියක් අවශ්‍යයි"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක්ම සහාය දක්වන්නේ නැත"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක් සඳහාම තවම සුදුසුකම් ලබා නැත"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "ග්‍රැෆික්ස් රියදුරු බූට් කර්නල අනුවාදය කියවීමට නොහැකි විය"
-
-msgid "Missing graphics driver initramfs"
-msgstr "ග්‍රැෆික්ස් රියදුරු initramfs අස්ථානගත වී ඇත"
-
-msgid "Mouse"
-msgstr "මූසිකය"
-
-msgid "Touchpad"
-msgstr "ස්පර්ශ පැඩ්"
-
-msgid "Trackpoint"
-msgstr "ට්‍රැක්පොයින්ට්"
-
-msgid "Trackball"
-msgstr "ට්‍රැක්බෝල්"
-
-msgid "Graphics Tablet"
-msgstr "ග්‍රැෆික්ස් ටැබ්ලට්"
-
-msgid "No pointing devices connected"
-msgstr "සම්බන්ධ වී ඇති පෙන්වීමේ උපාංග නොමැත"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "මෙම සැසියේදී ස්ථානීය පෙන්වීමේ උපාංග ලබා ගත නොහැක"
-
-msgid "Pointer"
-msgstr "දර්ශකය"
-
-msgid "Device default"
-msgstr "උපාංග පෙරනිමිය"
-
-msgid "Acceleration profile"
-msgstr "ත්වරණ පැතිකඩ"
-
-msgid "Pointer speed"
-msgstr "දර්ශකයේ වේගය"
-
-msgid "Scrolling"
-msgstr "අනුචලනය"
-
-msgid "Scroll speed"
-msgstr "අනුචලන වේගය"
-
-msgid "Natural scrolling"
-msgstr "ස්වාභාවික අනුචලනය"
-
-msgid "Buttons and tapping"
-msgstr "බොත්තම් සහ ස්පර්ශ"
-
-msgid "Left-handed buttons"
-msgstr "වම අතින් භාවිතා කරන්නන්ගේ බොත්තම්"
-
-msgid "Middle-click emulation"
-msgstr "මැද-ක්ලික් අනුකරණය"
-
-msgid "Tap to click"
-msgstr "ක්ලික් කිරීමට ස්පර්ශ කරන්න"
-
-msgid "Disable while typing"
-msgstr "අකුරු ලිවීමේදී අක්‍රිය කරන්න"
-
-msgid "This setting is unavailable for this device type"
-msgstr "මෙම සැකසුම මෙම උපාංග වර්ගය සඳහා ලබා ගත නොහැක"
-
-msgid "Pointer speed is out of range"
-msgstr "දර්ශක වේගය පරාසයෙන් පිටතයි"
-
-msgid "Scroll speed is out of range"
-msgstr "අනුචලන වේගය පරාසයෙන් පිටතයි"
-
-msgid "Pointing Devices"
-msgstr "පෙන්වීමේ උපාංග"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "මූසිකය ස්පර්ශ පැඩ් trackpoint trackball ග්‍රැෆික්ස් ටැබ්ලට් ශෛලිය ත්වරණය තැපැල් ගැලපෙන දර්ශකය වේගය ස්වාභාවික අනුචලනය"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU පැකේජය {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} බල සීමාව"
-
-msgid "Restore default"
-msgstr "පෙරනිමිය ප්‍රතිස්ථාපනය"
-
-msgid "Restore original"
-msgstr "මුල් අගය ප්‍රතිස්ථාපනය"
-
-msgid "Could not read device power limits"
-msgstr "උපාංග බල සීමාවන් කියවීමට නොහැකි විය"
-
-msgid "Power limits"
-msgstr "බල සීමාවන්"
-
-msgid "Checking device power limits…"
-msgstr "උපාංග බල සීමාවන් පරීක්ෂා වේ…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "මෙම පද්ධතියේ සකස් කළ හැකි බල සීමාවන් හමු නොවීය."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "ෆර්ම්වෙයාර් හෝ බල ප්‍රකාර වෙනසකින් මෙම සීමාවන් නැවත සකසාිය හැක."
-
-msgid "Power limit"
-msgstr "බල සීමාව"
-
-msgid "Power limit device"
-msgstr "බල සීමා උපාංගය"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp බල සීමාව වොට් වොට් cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "වලංගු නොවන බල සීමා තත්ත්වය"
-
-msgid "The driver refused the power limit"
-msgstr "රියදුරු බල සීමාව ප්‍රතික්ෂේප කළා"
-
-msgid "Could not read back the power limit"
-msgstr "බල සීමාව නැවත කියවීමට නොහැකි විය"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr " hardware ඉල්ලූ බල සීමාව රඳවා නොගත්තේය"
-
-msgid "Power limits are busy"
-msgstr "බල සීමා ව්‍යස්තයි"
-
-msgid "This power limit is no longer available"
-msgstr "මෙම බල සීමාව දැන් ලබා ගත නොහැක"
-
-msgid "There is no original power limit to restore"
-msgstr "ප්‍රතිස්ථාපනයට මුල් බල සීමාවක් නොමැත"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "ඉල්ලූ බල සීමාව සකස් කළ හැකි පරාසයෙන් පිටතය"
-
-msgid "Could not save the original power limit"
-msgstr "මුල් බල සීමාව සුරැකීමට නොහැකි විය"
-
-msgid "The power management tool failed"
-msgstr "බල කළමනාකරණ මෙවලම අසාර්ථකයි"
-
-msgid "The power management tool timed out"
-msgstr "බල කළමනාකරණ මෙවලම කාලය අවසන්"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU රියදුරු ලබා ගත නොහැක"
-
-msgid "Change device power limits"
-msgstr "උපාංග බල සීමාවන් වෙනස් කරන්න"
-
-msgid "Authorization is required to change device power limits"
-msgstr "බල සීමාවන් වෙනස් කිරීමට බලය පැවරීම අවශ්‍යයි"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "මෙම මූසිකය වෙන්ව හඳුනාගත නොහැකි නිසා පෙරනිමි සැකසුම් බෙදා ගනී."
-
-msgid "The selected mouse is no longer available"
-msgstr "තෝරාගත් මූසිකය දැන් ලබා ගත නොහැක"
-
-msgid "Invalid mouse profile identifier"
-msgstr "වලංගු නොවන මූසික පැතිකඩ හැඳුනුම්කරුව"
-
-msgid "Buttons"
-msgstr "බොත්තම්"
-
-msgid "Use shared setting"
-msgstr "බෙදාගත් සැකසුම භාවිතා කරන්න"
-
-msgid "Connected mice"
-msgstr "සම්බන්ධිත මූසික"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Super+Ctrl+Shift+Left හෝ Right භාවිතා කර වින්ඩෝ මූලික තිර අතර ගෙන යන්න."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "බරයක් පවතින විට ක්‍රියාත්මක යෙදුමට වැඩි CPU කාලයක් ලබා දෙයි, සහ සහාය දක්වන GPU වල තිරපුරා යෙදුම් සඳහා වීඩියෝ මතකය ආරක්ෂා කරයි."
-
-msgid "Slow"
-msgstr "සෙමින්"
-
-msgid "Fast"
-msgstr "වේගයෙන්"
-
-msgid "Show desktop"
-msgstr "මූලික තිරය පෙන්වන්න"
-
-msgid "Minimize window"
-msgstr "වින්ඩෝව අවම කරන්න"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Super, Ctrl හෝ Alt සමඟ නව කෙටිමඟක් ඔබන්න. අවලංගු කිරීමට Esc ඔබන්න."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "එම කෙටිමඟ දැනටමත් භාවිතයේ ඇත. වෙනත් සංයෝජනයක් අත්හදා බලන්න."
-
-msgid "Window rules"
-msgstr "වින්ඩෝ නීති"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "යෙදුම් විවෘත වන ස්ථානය තෝරන්න. සෑම නව වින්ඩෝවකටම ගැළපෙන පළමු නීතිය යොදනු ලැබේ."
-
-msgid "New Rule"
-msgstr "නව නීතියක්"
-
-msgid "Remove rule"
-msgstr "නීතිය ඉවත් කරන්න"
-
-msgid "Default position"
-msgstr "පෙරනිමි ස්ථානය"
-
-msgid "Centered"
-msgstr "මැද"
-
-msgid "Maximized"
-msgstr "උපරිම"
-
-msgid "Full screen"
-msgstr "තිරපුරා"
-
-msgid "Always on top"
-msgstr "සැමවිටම ඉහළින්"
-
-msgid "New Window Rule"
-msgstr "නව වින්ඩෝ නීතිය"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "යෙදුම් හැඳුනුම්පත හෝ X11 වින්ඩෝ පන්තිය ඇතුළත් කරන්න. ඕනෑම මාතෘකාවකට හෝ ප්‍රදර්ශනයකට ගැළපීමට ආවේණික ක්ෂේත්‍ර හිස්ව තබන්න."
-
-msgid "Application ID"
-msgstr "යෙදුම් හැඳුනුම්පත"
-
-msgid "Title contains"
-msgstr "මාතෘකාවේ අඩංගු"
-
-msgid "Display connector"
-msgstr "ප්‍රදර්ශන සම්බන්ධකය"
-
-msgid "Open as"
-msgstr "විවෘත කරන ආකාරය"
-
-msgid "0 uses the current desktop"
-msgstr "0 යනු වත්මන් මූලික තිරයයි"
-
-msgid "Add Rule"
-msgstr "නීතිය එක් කරන්න"
-
-msgid "Power saving"
-msgstr "බල සංචිතය"
-
-msgid "High performance"
-msgstr "ඉහළ කාර්යසාධනය"
-
-msgid "Graphics cards"
-msgstr "ග්‍රැෆික්ස් කාඩ්පත්"
-
-msgid "Integrated graphics"
-msgstr "අභ්‍යන්තර ග්‍රැෆික්ස්"
-
-msgid "Discrete graphics"
-msgstr "වෙන් ග්‍රැෆික්ස්"
-
-msgid "Graphics processor"
-msgstr "ග්‍රැෆික්ස් සම්ස්කාරකය"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU තේරීමට අනුකූල ග්‍රැෆික්ස් කාඩ්පත් දෙකක් හෝ වැඩි ගණනක් අවශ්‍ය වේ. දැනට යෙදුම් පද්ධතියේ පෙරනිමිය භාවිතා කරයි."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "සමහර ග්‍රැෆික්ස් ධාවකවලට තනි කාඩ්පතක් තෝරා ගත නොහැක."
-
-msgid "Application preferences"
-msgstr "යෙදුම් මනාප"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "එහි ප්‍රියතම GPU භාවිතා කිරීමට යෙදුම සම්පූර්ණයෙන් වසා නැවත විවෘත කරන්න. සමහර යෙදුම් තම ග්‍රැෆික්ස් කාඩ්පත තමන්ම තෝරා ගනී."
-
-msgid "Customized"
-msgstr "අභිරුචිකරණය කළ"
-
-msgid "Search applications"
-msgstr "යෙදුම් සොයන්න"
-
-msgid "No matching applications"
-msgstr "ගැළපෙන යෙදුම් නැත"
-
-msgid "Reset to Automatic"
-msgstr "ස්වයංක්‍රීය වෙත යළි සකසන්න"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (පරිශීලක)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (පද්ධති)"
-
-msgid "Native"
-msgstr "ස්වදේශික"
-
-msgid "System default"
-msgstr "පද්ධතියේ පෙරනිමිය"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU ලබා ගත නොහැක · ස්වයංක්‍රීය භාවිතා කරයි"
-
-msgid "Specific GPU"
-msgstr "නිශ්චිත GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "පෑන ආදානය කළමනාකරණය කරන්නේ සංයෝජකයයි."
-
-msgid "UFLinux test page"
-msgstr "UFLinux පරීක්ෂණ පිටුව"
-
-msgid "Teal"
-msgstr "නිල්-කොළ"
-
-msgid "Green"
-msgstr "කොළ"
-
-msgid "Yellow"
-msgstr "කහ"
-
-msgid "Orange"
-msgstr "තැඹිලි"
-
-msgid "Pink"
-msgstr "රෝස"
-
-msgid "Slate"
-msgstr "බොරුදම්"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "තේමාව යොදන ලදී. වර්ණ යාවත්කාලීන කිරීමට යෙදුම් සහ ගවේෂකය නැවත විවෘත කරන්න."
-
-msgid "Accent color"
-msgstr "අවධාරණ වර්ණය"
-
-msgid "Themes"
-msgstr "තේමා"
-
-msgid "Custom themes"
-msgstr "අභිරුචි තේමා"
-
-msgid "Duplicate"
-msgstr "අනුපිටපතක් සාදන්න"
-
-msgid "Edit"
-msgstr "සංස්කරණය"
-
-msgid "Import…"
-msgstr "ආයෝජනය කරන්න…"
-
-msgid "Export…"
-msgstr "අපනයනය කරන්න…"
-
-msgid "Delete"
-msgstr "මකන්න"
-
-msgid "Create theme"
-msgstr "තේමාවක් නිර්මාණය කරන්න"
-
-msgid "Copy"
-msgstr "පිටපත් කරන්න"
-
-msgid "Blur and transparency"
-msgstr "බොඳ පෙනුම සහ විනිවිදභාවය"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "ඉහළ වෙනස තාවකාලිකව අභිරුචි වර්ණ සහ බොඳ පෙනුම අක්‍රීය කරයි."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "පුවරු සහ සහාය දක්වන පාලක පසුපස ඇති පසුබිම මෘදු කරයි."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "දෘඪාංග බොඳ කිරීම ලබාගත හැකි වන තුරු ඒකවර්ණ පසුබිම් භාවිතා වේ."
-
-msgid "Flatpak themes"
-msgstr "Flatpak තේමා"
-
-msgid "Restore default theme"
-msgstr "පෙරනිමි තේමාව ප්‍රතිස්ථාපනය කරන්න"
-
-msgid "Delete this theme?"
-msgstr "මෙම තේමාව මකන්නද?"
-
-msgid "The desktop will return to the default palette."
-msgstr "මූලික තිරය නැවත පෙරනිමි වර්ණ පරාසයට යනු ඇත."
-
-msgid "UFlinux themes"
-msgstr "UFlinux තේමා"
-
-msgid "Choose a local file."
-msgstr "දේශීය ගොනුවක් තෝරන්න."
-
-msgid "Invalid theme file"
-msgstr "වලංගු නොවන තේමා ගොනුවකි"
-
-msgid "Custom theme"
-msgstr "අභිරුචි තේමාව"
-
-msgid "Dark"
-msgstr "අඳුරු"
-
-msgid "View"
-msgstr "දසුන"
-
-msgid "Sidebar"
-msgstr "පැති තීරුව"
-
-msgid "Header bar"
-msgstr "ශීර්ෂ පටිය"
-
-msgid "Card"
-msgstr "කාඩ්පත"
-
-msgid "Save and apply"
-msgstr "සුරකින්න සහ යොදන්න"
-
-msgid "That theme name is already in use."
-msgstr "එම තේමා නාමය දැනටමත් භාවිතයේ ඇත."
-
-msgid "The theme library is full."
-msgstr "තේමා පුස්තකාලය පිරී ඇත."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Flatpak යෙදුම් වලට තේමා යොදන්න"
-
-msgid "No Flatpak apps installed."
-msgstr "Flatpak යෙදුම් ස්ථාපනය වී නැත."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "සම්පූර්ණ GTK 3 ශෛලියක් සඳහා adw-gtk3 Flatpak තේමා දෙකම ස්ථාපනය කරන්න."
-
-msgid "Could not list Flatpak apps."
-msgstr "Flatpak යෙදුම් ලැයිස්තුගත කළ නොහැකි විය."
-
-msgid "Sign-in theme"
-msgstr "පිවිසුම් තේමාව"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "සැමයාගේම ස්ථානීය සහ Moonlight පිවිසුම් වලට මෙය අදාළ වේ. අභිරුචි වර්ණ මෙම උපාංගයට පිටපත් කෙරේ."
-
-msgid "Theme"
-msgstr "තේමාව"
-
-msgid "Sign-in theme saved"
-msgstr "පිවිසුම් තේමාව සුරැකිණි"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "වින්ඩෝවක් ඉහළ මැදට ඇදගෙන ගොස් එය කොටුවක් මත හැරහරින්න. උපරිම කිරීමට ඉහළ දාරයේ වෙනත් කොටසකට ඇදගෙන යන්න."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "ඇලවූ වින්ඩෝ වටා ඇති ඉව, තාර්කික පික්සල වලින්"
-
-msgid "Resume recording"
-msgstr "පටිගත කිරීම දිගටම කරන්න"
-
-msgid "Software encoding"
-msgstr "මෘදුකාංග එන්කෝඩිං"
-
-msgid "High dynamic range (HDR)"
-msgstr "ඉහළ ගතික පරාසය (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "බිට් 6 වර්ණ (SDR පමණි)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "සමහර ප්‍රදර්ශනවල වැඩි විභේදනයන් හෝ නැවුම් කිරීමේ සීඝ්‍රතා අනුමැතියට වර්ණ නිරවද්‍යතාව අඩු කරයි."
-
-msgid "Plugged in"
-msgstr "බලය සම්බන්ධයි"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu යෙදුම් ග්‍රැෆික්ස් කාඩ්පත බල සංචිතය ඉහළ කාර්යසාධනය අභ්‍යන්තර වෙන් ග්‍රැෆික්ස් prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "හප්ටික් කම්පන සංවේදක ක්‍රීඩා පාලක සේවාදායකය Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "වර්ණ පෙරසැකසුම් අභිරුචි වර්ණපරාසය ආයෝජනය අපනයනය"
-
-msgid "highlight swatches"
-msgstr "අවධාරණය නියැදි"
-
-msgid "effects translucent glass"
-msgstr "බලපෑම් අර්ධවිනිවිද වීදුරු"
-
-msgid "application colors"
-msgstr "යෙදුම් වර්ණ"
-
-msgid "login greeter colors"
-msgstr "පිවිසුම පිළිගැනීම වර්ණ"
-
-msgid "This display supports SDR output only"
-msgstr "මෙම ප්‍රදර්ශනය SDR ප්‍රතිදානයට පමණක් සහාය දක්වයි"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "මෙම කෙටිමඟ දැනටමත් භාවිතයේ ඇත හෝ ලබා ගත නොහැක."
-
-msgid "Could not start the haptics service"
-msgstr "හප්ටික් සේවාව ආරම්භ කළ නොහැකි විය"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "අගුළු ඇරි දේශීය සැසියක සැකසුම් විවෘත කරන්න"
-
-msgid "No haptic device connected"
-msgstr "හප්ටික් උපාංගයක් සම්බන්ධ වී නැත"
-
-msgid "Haptics service busy"
-msgstr "හප්ටික් සේවාව කාර්යබහුලයි"
-
-msgid "Invalid window rule"
-msgstr "වලංගු නොවන වින්ඩෝ නීතියකි"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "වලංගු නොවන හෝ දහරිත යතුරුපුවරු කෙටිමඟකි"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "#RRGGBB ආකෘතියේ වර්ණයක් භාවිතා කරන්න."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "සෑම පෘෂ්ඨයකම පෙළට අවම වශයෙන් 4.5:1 වෙනසක් අවශ්‍ය වේ."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "අද්විතීය තේමා නාමයක් සහ 1 අනුවාදයේ වර්ණ පරාසයක් තෝරන්න."
-
-msgid "Unknown theme or accent"
-msgstr "නොදන්නා තේමාවක් හෝ අවධාරණ වර්ණයකි"
-
-msgid "Invalid application selection"
-msgstr "වලංගු නොවන යෙදුම් තේරීමකි"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR සක්‍රීය කිරීමට පෙර බිට් 6 වර්ණ අක්‍රීය කරන්න"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "ඉල්ලූ වර්ණ ප්‍රකාරය මෙම ප්‍රදර්ශනයේ ලබා ගත නොහැක"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "ඇමතුම්කරුට අයත් සම්බන්ධිත හප්ටික් සොකට්ටුවක් අපේක්ෂා කරන ලදී"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "දැනට ක්‍රියාත්මක කර්නලය UFlinux හප්ටික්ස් සඳහා සහාය නොදක්වයි"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "UFlinux හප්ටික්ස් සඳහා නොගැළපෙන කර්නල් අතුරුමුහුණත"
-
-msgid "Invalid controller connection"
-msgstr "වලංගු නොවන පාලක සම්බන්ධතාවයකි"
-
-msgid "Too many active haptics endpoints"
-msgstr "ක්‍රියාකාරී හප්ටික් අන්ත ලක්ෂ්‍ය වැඩියි"
-
-msgid "Cannot start the haptics worker"
-msgstr "හප්ටික් ක්‍රියාවලිය ආරම්භ කළ නොහැක"
-
-msgid "Change the sign-in theme"
-msgstr "පිවිසුම් තේමාව වෙනස් කරන්න"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "පිවිසුම් තේමාව වෙනස් කිරීමට පරිපාලක අනුමැතිය අවශ්‍යයි"
-
 msgid "Use a virtual haptic controller"
 msgstr "අතථ්‍ය හප්ටික් පාලකයක් භාවිතා කරන්න"
 
@@ -6204,14 +6594,45 @@ msgstr "අතථ්‍ය හප්ටික් පාලකයක් නිර
 msgid "UFlinux Settings"
 msgstr "UFlinux සැකසුම්"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "පරිගණකය සඳහා එක් කවුළුවක්: ජාල සහ VPN, ප්‍රදර්ශන සහ ඒවායේ නැවුම් කිරීමේ සීඝ්‍රතා, ශ්‍රව්‍ය උපාංග සහ Bluetooth දෘඪාංග, බල ප්‍රොෆයිල් සහ බූට් ඇතුළත් කිරීම්, මුද්‍රණය, දුරස්ථ මූලික තිරය සහ මූලික තිරයම."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"පරිගණකය සඳහා එක් කවුළුවක්: ජාල සහ VPN, ප්‍රදර්ශන සහ ඒවායේ නැවුම් කිරීමේ සීඝ්‍රතා, ශ්‍රව්‍ය "
+"උපාංග සහ Bluetooth දෘඪාංග, බල ප්‍රොෆයිල් සහ බූට් ඇතුළත් කිරීම්, මුද්‍රණය, දුරස්ථ මූලික තිරය සහ "
+"මූලික තිරයම."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "සෑම වෙනසක්ම සිදු කළ වහාම UFlinux සැකසුම් සේවාව යොදයි, එබැවින් තිරය පෙන්වන්නේ පරිගණකය දැන් කරන දේය, නැවත ආරම්භ කිරීමෙන් පසු කරන දේ නොවේ. එම කවුළුවම ස්ථාපනය අතරතුර ද ධාවනය වන අතර, එහිදී ස්ථාපිත පරිගණකයක අසන්න අවශ්‍ය නැති ප්‍රශ්න පමණක් අසයි."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"සෑම වෙනසක්ම සිදු කළ වහාම UFlinux සැකසුම් සේවාව යොදයි, එබැවින් තිරය පෙන්වන්නේ පරිගණකය දැන් "
+"කරන දේය, නැවත ආරම්භ කිරීමෙන් පසු කරන දේ නොවේ. එම කවුළුවම ස්ථාපනය අතරතුර ද ධාවනය වන "
+"අතර, එහිදී ස්ථාපිත පරිගණකයක අසන්න අවශ්‍ය නැති ප්‍රශ්න පමණක් අසයි."
 
 msgid "Audio"
 msgstr "ශ්‍රව්‍ය"
 
 msgid "First release shipped with UFlinux."
 msgstr "UFlinux සමඟ නිකුත් කළ පළමු අනුවාදය."
+
+msgid "Screen not locked"
+msgstr "තිරය අගුළු දමා නැත"
+
+msgid "Log out to end this remote session."
+msgstr "මෙම දුරස්ථ සැසිය අවසන් කිරීමට ඉවත් වන්න."
+
+msgid "The lock could not be acquired."
+msgstr "අගුල ලබාගත නොහැකි විය."
+
+#~ msgid "New Window"
+#~ msgstr "නව කවුළුව"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "මෙම සංයෝජකයේ VRR පාලනය නොමැත"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "මෙම ප්‍රදර්ශනය SDR ප්‍රතිදානයට පමණක් සහාය දක්වයි"

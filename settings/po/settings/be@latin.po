@@ -10,10 +10,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Taskbar"
 msgstr "Panel zadań"
+
+msgid "Desktop layout"
+msgstr "Kampanoŭka pracoŭnaha stala"
 
 msgid "Search box"
 msgstr "Pola pošuku"
@@ -24,11 +28,23 @@ msgstr "Ikona pošuku"
 msgid "Hidden"
 msgstr "Schavany"
 
+msgid "Search"
+msgstr "Pošuk"
+
+msgid "Overview button"
+msgstr "Knopka Aŭgladu"
+
+msgid "Show desktop button"
+msgstr "Knopka pakazu desktopa"
+
 msgid "Current desktop"
 msgstr "Biežy desktop"
 
 msgid "All desktops"
 msgstr "Usie desktopy"
+
+msgid "Running apps"
+msgstr "Zapuščanyja prahramy"
 
 msgid "Search in Start and the taskbar"
 msgstr "Pošuk u Mieniu zapusku i paneli zadań"
@@ -40,14 +56,37 @@ msgstr ""
 "Pošuk vytražvać UFlinux Fajły. Zbovnyja adpaviedzi abmežanyja tólki dla "
 "pastaŭk z uključenym indeksavanniam zmiesta."
 
+msgid "Show search in Start menu"
+msgstr "Pakazvać pošuk u mienu zapusku"
+
+msgid "Include files"
+msgstr "Uključyć fajły"
+
+msgid "Include hidden files"
+msgstr "Uključyć schavanyja fajły"
+
+msgid "Search file contents"
+msgstr "Pošuk zmiesta fajłaŭ"
+
 msgid "Virtual desktops"
 msgstr "Virtualnyja desktopy"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Pierasoŭvajcie akno pamiž pracoŭnymi stalami praz Super+Ctrl+Shift+Left abo "
+"Right."
 
 msgid "Dynamic"
 msgstr "Dynamyčny"
 
 msgid "Single desktop"
 msgstr "Adzin desktop"
+
+msgid "Desktops"
+msgstr "Desktopy"
+
+msgid "Open Overview from a hot corner"
+msgstr "Adkryć Aŭglad z vuhła"
 
 msgid "Top left"
 msgstr "Vierch-liŭ"
@@ -61,8 +100,24 @@ msgstr "Niž-liŭ"
 msgid "Bottom right"
 msgstr "Niž-prav"
 
+msgid "Hot corner"
+msgstr "Vuhła"
+
 msgid "Corner delay (ms)"
 msgstr "Zaŭtraŭka vuhła (ms)"
+
+msgid "Performance"
+msgstr "Pradukcyjnasć"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Davajcie aktyŭnaj prahramie bolʼš času CP pad nahruzkaj i abaraniajcie "
+"videapamiacʼ dlia poŭnaekrannych prahram na padtrymlivanych GPU."
+
+msgid "Prioritize the active app"
+msgstr "Pieravaha aktyŭnaj prahramie"
 
 msgid "Motion"
 msgstr "Ruch"
@@ -82,8 +137,250 @@ msgstr "Uklučana"
 msgid "Off"
 msgstr "Vyklučana"
 
+msgid "Reduced motion"
+msgstr "Zmienašany ruch"
+
 msgid "Animations"
 msgstr "Animacyi"
+
+msgid "Slow"
+msgstr "Pavolʼna"
+
+msgid "Standard"
+msgstr "Standartnaje"
+
+msgid "Fast"
+msgstr "Chutka"
+
+msgid "Animation speed"
+msgstr "Chutkasc animacyi"
+
+msgid "Open windows"
+msgstr "Adkryć akna"
+
+msgid "Close windows"
+msgstr "Začynić akna"
+
+msgid "Minimize and restore"
+msgstr "Zmianišyć i adnavić"
+
+msgid "Switch desktops"
+msgstr "Pieramknuć nastolnyja sistemy"
+
+msgid "Overview"
+msgstr "Ahlad"
+
+msgid "Move and resize windows"
+msgstr "Pjeramjaščennje i zmjanjennje pamjeru akon"
+
+msgid "Shell popups"
+msgstr "Vyplyvajučyja akna shella"
+
+msgid "Show desktop"
+msgstr "Pakazacʼ pracoŭny stol"
+
+msgid "Window snapping"
+msgstr "Prymacavannie akon"
+
+msgid "Minimize window"
+msgstr "Zharnucʼ akno"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Fajły"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "Nałady"
+
+msgid "Keyboard shortcuts"
+msgstr "Haračyja kłavišy"
+
+msgid "Restore Defaults"
+msgstr "Adnavić standartnyja"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Nacisnicie novaje spalučennie z Super, Ctrl abo Alt. Nacisnicie Esc, kab "
+"skasavacʼ."
+
+msgid "Cancel"
+msgstr "Skasavać"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Hetaje spalučennie ŭžo vykarystoŭvajecca. Pasprabujcie inšaje."
+
+msgid "Window rules"
+msgstr "Pravily akonaŭ"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Vybierycie, dzie adkryvajucca prahramy. Da kožnaha novaha akna ŭžyvajecca "
+"pieršaje adpaviednaje pravila."
+
+msgid "New Rule"
+msgstr "Novaje pravila"
+
+msgid "Remove rule"
+msgstr "Vydalicʼ pravila"
+
+msgid "Desktop"
+msgstr "Stoł"
+
+msgid "Default position"
+msgstr "Pradvyznačanaja pazicyja"
+
+msgid "Centered"
+msgstr "Pa centry"
+
+msgid "Maximized"
+msgstr "Razhornuta"
+
+msgid "Full screen"
+msgstr "Poŭny ekran"
+
+msgid "Always on top"
+msgstr "Zaŭsiody naviersie"
+
+msgid "New Window Rule"
+msgstr "Novaje pravila akna"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Uviadzicie identyfikatar prahramy abo klas akna X11. Pakinʼcie "
+"nieabaviazkovyja pali pustymi, kab padychodzila da łiuboj nazvy abo "
+"dysplieja."
+
+msgid "Application ID"
+msgstr "Identyfikatar prahramy"
+
+msgid "Title contains"
+msgstr "Nazva zmiaščaje"
+
+msgid "Display connector"
+msgstr "Raz'jom dysplieja"
+
+msgid "Open as"
+msgstr "Adkrycʼ jak"
+
+msgid "0 uses the current desktop"
+msgstr "0 vykarystoŭvaje biahučy pracoŭny stol"
+
+msgid "Add Rule"
+msgstr "Dadacʼ pravila"
+
+msgid "Power saving"
+msgstr "Enierhazbieražennie"
+
+msgid "High performance"
+msgstr "Vysokaja pradukcyjnasci"
+
+msgid "Graphics cards"
+msgstr "Hrafičnyja karty"
+
+msgid "Integrated graphics"
+msgstr "Intehravanaja hrafika"
+
+msgid "Discrete graphics"
+msgstr "Dyskretnaja hrafika"
+
+msgid "Graphics processor"
+msgstr "Hrafičny pracesar"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"Vybar GPU patrabuje dzvie abo bolʼš sumiaščalʼnych hrafičnych kart. Prahramy "
+"ciapier vykarystoŭvajucʼ pradvyznačany varyjant sistemy."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Niekatoryja drajviery hrafiki nie padtrymlivajucʼ vybar asobnaj karty."
+
+msgid "Application preferences"
+msgstr "Pieravahi prahram"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Kab prahrama vykarystoŭvala pieravažnuju GPU, calkam zakryjecie i znoŭ "
+"adkryjcie jaje. Niekatoryja prahramy vybirajucʼ ulasnuju hrafičnuju kartu."
+
+msgid "Customized"
+msgstr "Ulasny"
+
+msgid "Search applications"
+msgstr "Pošuk prahram"
+
+msgid "No matching applications"
+msgstr "Niama adpaviednych prahram"
+
+msgid "Reset to Automatic"
+msgstr "Skinucʼ na Aŭtamatyčna"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (karystalʼnik)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (sistema)"
+
+msgid "Native"
+msgstr "Natyŭny"
+
+msgid "System default"
+msgstr "Sistemnaje pradvyznačennie"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU niedastupnaja · Vykarystoŭvajecca Aŭtamatyčna"
+
+msgid "Specific GPU"
+msgstr "Kankretnaja GPU"
+
+msgid "Desktop rendering"
+msgstr "Adljustrannje pracounaha stała"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER peravyznachaje hetu peravahu. Uvajdzicie bez jaho, "
+"kab vykarystoŭvać vaš vybar."
+
+msgid "Adaptive (default)"
+msgstr "Adaptyŭny (pradvyznachana)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Nieadkladna"
+
+msgid "Frame scheduler"
+msgstr "Planiroŭščyk kadraŭ"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Vykarystoŭvajte ubudavanaje sinkhranizavańnie kadraŭ Mutter."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Pachynajcie adljustravańnie jak mahma raniej. Heta moža pavialičyć zatrymku "
+"ŭvodu."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Padbjarycie čas pad častatu abnaŭleńnia kožnaha dyspleja i adnaŭlajciesia "
+"paśla prapuščanych kadraŭ."
+
+msgid "Applications"
+msgstr "Prahramy"
+
+msgid "NVIDIA Graphics"
+msgstr "Hrafika NVIDIA"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Date & Time"
@@ -91,9 +388,6 @@ msgstr "Data i čas"
 
 msgid "Restore system defaults"
 msgstr "Adnavić sistemnyja značenni pa zmaŭčanni"
-
-msgid "Cancel"
-msgstr "Skasavać"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -147,8 +441,7 @@ msgid "Monitor controls"
 msgstr "Kontroli monitora"
 
 msgid "No monitor reports its capabilities to the display service."
-msgstr ""
-"Nivodny manitor nie paviedamlaje pra svaje mahčymasci słužbu dyspleja."
+msgstr "Nivodny manitor nie paviedamlaje pra svaje mahčymasci słužbu dyspleja."
 
 msgid "The display service has not answered, so no monitor is listed."
 msgstr ""
@@ -184,6 +477,21 @@ msgstr "Čytańnie"
 msgid "Monitor information"
 msgstr "Infa ab monitorze"
 
+msgid "Manufacturer"
+msgstr "Vytvorca"
+
+msgid "Model"
+msgstr "Madel"
+
+msgid "Serial number"
+msgstr "Sieryjny numar"
+
+msgid "Connector"
+msgstr "Razjom"
+
+msgid "Device"
+msgstr "Pryłada"
+
 msgid "MCCS version"
 msgstr "Viersija MCCS"
 
@@ -201,6 +509,9 @@ msgstr "Razrozniennie i častata abnaŭlennia pracoŭnaha stała"
 
 msgid "Desktop variable refresh rate"
 msgstr "Pieramiennaja častata abnaŭlennia pracoŭnaha stała"
+
+msgid "Unavailable on this connection"
+msgstr "Nedastupna ŭ hetym złučeńni"
 
 msgid "Desktop HDR status"
 msgstr "Stan HDR pracoŭnaha stała"
@@ -253,11 +564,9 @@ msgstr "Hety profil pryznačany dla inšaha manitora"
 msgid "Restore monitor profile?"
 msgstr "Adnavić profil manitora?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
-"Pierad spynienniem adnaŭlennia ŭžyta {applied} elemientaŭ kiravannia. "
-"{error}"
+"Pierad spynienniem adnaŭlennia ŭžyta {applied} elemientaŭ kiravannia. {error}"
 
 msgid "Read the current value"
 msgstr "Čytać biahučaje značennie"
@@ -280,6 +589,39 @@ msgstr "Drajvier hrafiki"
 msgid "Install the NVIDIA driver"
 msgstr "Ustalavać drajvier NVIDIA"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "Da vyjaŭlienych kart NVIDIA nie pryviazany nivodny drajvier hrafiki."
+
+msgid "{driver} is in use."
+msgstr "Vykarystoŭvajecca {driver}."
+
+msgid "Driver for the next boot"
+msgstr "Drajvier dlia nastupnaj zahruzki"
+
+msgid "Apply driver selection"
+msgstr "Užycʼ vybar drajviera"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA padtrymlivaje nie ŭsie vyjaŭlienyja karty hrafiki NVIDIA."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER pakulʼ nie siertyfikavany dlia ŭsich vyjaŭlienych hrafičnych kart "
+"NVIDIA."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER časova niedastupny ŭ repazitary pakietaŭ."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER z'jaŭliajecca ekspierymientalʼnym. Standartnaje jadro dastupnaje ŭ "
+"dadatkovych opcyjach."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER viersija {version}"
+
 msgid "GPU unlock"
 msgstr "Razblakavacca GPU"
 
@@ -299,6 +641,9 @@ msgstr "Hrafičnaja kartka NVIDIA"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "Padtrymlivaje adkryty modul jadra NVIDIA"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Spadčynnaje hrafika NVIDIA"
 
 msgid "GPU unlock working"
 msgstr "Razbłakavannie GPU pracuje"
@@ -328,7 +673,6 @@ msgstr "Vydalić drajvier i viarnucca da standartnaha jadra"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Na hetym kampjutary nie ŭdałosia vyjavić hrafičnuju kartku NVIDIA."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -343,10 +687,9 @@ msgstr ""
 "Vyjaŭlena hrafičnaja kartka NVIDIA, ale dla hetaha kampjutara drajvier "
 "NVIDIA nie vypuskajecca."
 
-#, rust-format
 msgid ""
-"Your NVIDIA graphics card predates the Turing generation, so the open kernel"
-" module does not support it. UFlinux recommends staying on the open-source "
+"Your NVIDIA graphics card predates the Turing generation, so the open kernel "
+"module does not support it. UFlinux recommends staying on the open-source "
 "nouveau driver.{ids}"
 msgstr ""
 "Vaša videakarta NVIDIA starejšaja za pakalennie Turing, tamu adkryty modul "
@@ -364,37 +707,38 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Drajvier ustalavany. Pierazapuscicie, kab zaviaršyć."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " na {count} videakarcie"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " na {count} videakartach"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Drajvier NVIDIA{version} vykarystoŭvajecca{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Drajvier ustalavany, ale jaho moduli jadra nie zahružany."
 
-#, rust-format
 msgid " version {version}"
 msgstr " viersija {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Karty, jakija pavinny zastacca na nouveau: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "Identyifikator PCI {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · identyfikator pryłady {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
 "published for 64-bit x86 PCs, so this computer stays on the open-source "
 "nouveau driver."
 msgstr ""
-"Drajvier NVIDIA patrebny tolki dla abstalavannia NVIDIA i vypuskajecca tolki"
-" dla 64-bitavych PK x86, tamu hety kampjutar zastajecca na drajviery nouveau"
-" z adkrytym zychodnym kodam."
+"Drajvier NVIDIA patrebny tolki dla abstalavannia NVIDIA i vypuskajecca tolki "
+"dla 64-bitavych PK x86, tamu hety kampjutar zastajecca na drajviery nouveau "
+"z adkrytym zychodnym kodam."
 
 msgid ""
 "The open kernel module cannot drive every card in this machine, so the "
@@ -456,6 +800,9 @@ msgstr ""
 "Mieniu zahruzki daje dostup da režymu adnaŭlennia, detalizacyi zapusku i "
 "naład prahramnaha zabiespiačennia aparatury."
 
+msgid "Show the boot menu"
+msgstr "Pakazvać mieniu zahruzki"
+
 msgid "The menu will appear at the next restart."
 msgstr "Mieniu zjavicca pry nastupnym pierazapusku."
 
@@ -465,11 +812,9 @@ msgstr "Pry nastupnym pierazapusku mieniu budzie prapuščana."
 msgid "The boot entries could not be read."
 msgstr "Nie ŭdałosia pračytać zapisy zahruzki."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Naładžana: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -477,10 +822,91 @@ msgstr ""
 "Naładžana: {state}. Sistema ŭsio jašče pracuje z abychodnymi srodkami "
 "{running}; pierazapuscicie, kab užyć zmianiennie."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Naładžana: {state}. Sistema pracuje z abychodnymi srodkami {running}."
+
+msgid "Mouse"
+msgstr "Myš"
+
+msgid "Touchpad"
+msgstr "Sensarnaja paneli"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "Hrafičny planšet"
+
+msgid "No pointing devices connected"
+msgstr "Niama padlučanych ukazalʼnych prylad"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "Lakalʼnyja ukazalʼnyja prylady niedastupnyja ŭ hetaj siesii"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Uvod ad pera apracoŭvaje kampazitar."
+
+msgid "Connected mice"
+msgstr "Padlučanyja myšy"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"Hetaja myš vykarystoŭvaje ahulʼnyja pradvyznačanyja nalady, bo jaje nielʼha "
+"adroznicʼ asobna."
+
+msgid "Pointer"
+msgstr "Kursor"
+
+msgid "Scrolling"
+msgstr "Prakrutka"
+
+msgid "Buttons and tapping"
+msgstr "Knopki i daličennie"
+
+msgid "Buttons"
+msgstr "Knopki"
+
+msgid "Flat"
+msgstr "Roŭna"
+
+msgid "Adaptive"
+msgstr "Adaptyŭnaje"
+
+msgid "Device default"
+msgstr "Pradvyznačennie prylady"
+
+msgid "Acceleration profile"
+msgstr "Profilʼ paskarennia"
+
+msgid "Pointer speed"
+msgstr "Chutkascʼ kursora"
+
+msgid "Scroll speed"
+msgstr "Chutkascʼ prakrutki"
+
+msgid "Natural scrolling"
+msgstr "Naturalʼnaja prakrutka"
+
+msgid "Left-handed buttons"
+msgstr "Knopki dlia łievaš"
+
+msgid "Middle-click emulation"
+msgstr "Emuliacyja siaredniaj knopki"
+
+msgid "Tap to click"
+msgstr "Daknicie, kab pstryknuci"
+
+msgid "Disable while typing"
+msgstr "Vykliučycʼ padčas naboru"
+
+msgid "Use shared setting"
+msgstr "Vykarystacʼ ahulʼnuju naladu"
 
 msgid "Internet"
 msgstr "Internet"
@@ -491,6 +917,34 @@ msgstr "Fajły i dakumienty"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "Nośbit"
+
+msgid "Web browser"
+msgstr "Braŭzier"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Email"
+msgstr "Elektronnaja pošta"
+
+msgid "File manager"
+msgstr "Prahladčyk fajłaŭ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Tekst"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Images"
+msgstr "Vyjavy"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Muzyka"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Videa"
 
 msgid "No application installed"
 msgstr "Niadzielnaja prahrama nie ŭstanavlena"
@@ -547,13 +1001,17 @@ msgstr "Sietkavyja i reziervovyja sierviery"
 msgid "No time server is currently configured."
 msgstr "Siervier času zaraz nie naładžany."
 
-#, rust-format
 msgid ""
 "{servers}\n"
-"ConnMan uses servers announced by the connected network first, then its configured fallback list."
+"ConnMan uses servers announced by the connected network first, then its "
+"configured fallback list."
 msgstr ""
 "{servers}\n"
-"ConnMan spačatku vykarystoŭvaje sierviery, abvieščanyja padłučanaj sietkaj, zatym svoj naładžany zapasny spis."
+"ConnMan spačatku vykarystoŭvaje sierviery, abvieščanyja padłučanaj sietkaj, "
+"zatym svoj naładžany zapasny spis."
+
+msgid "Automatic date and time"
+msgstr "Aŭtamatyčnaja data i čas"
 
 msgid "Time zone"
 msgstr "Časavy pojas"
@@ -571,15 +1029,24 @@ msgid "Refresh clock status"
 msgstr "Abnavić stan hadziny"
 
 msgid ""
-"Disable automatic time before changing the clock. The selected date and time"
-" use the system timezone. The hardware clock remains in UTC."
+"Disable automatic time before changing the clock. The selected date and time "
+"use the system timezone. The hardware clock remains in UTC."
 msgstr ""
 "Adklučycie aŭtamatyčnaje časavoje sinchranizacyju pierad zmienaj hadziny. "
-"Abranaja data i čas vykarystoŭvajuć časovy pojas sistemy. Aparatnaja hadzina"
-" zastajecca ŭ UTC."
+"Abranaja data i čas vykarystoŭvajuć časovy pojas sistemy. Aparatnaja hadzina "
+"zastajecca ŭ UTC."
 
 msgid "Local time"
 msgstr "Miescovy čas"
+
+msgid "Hour"
+msgstr "Gadzina"
+
+msgid "Minute"
+msgstr "Chvilina"
+
+msgid "Second"
+msgstr "Sekunda"
 
 msgid "Set date and time"
 msgstr "Ustalavać datu i čas"
@@ -608,6 +1075,9 @@ msgstr "Mazaika"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "Styl"
+
+msgid "Window previews"
+msgstr "Prahlady akon"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Pakazvać minijaciury na paneli zadač i ŭ Alt+Tab."
@@ -693,7 +1163,6 @@ msgstr "niama nakiravanych drukarak"
 msgid "1 printer is configured"
 msgstr "Nakiravana 1 drukarka"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "Nakiravana {count} drukarak"
 
@@ -703,11 +1172,9 @@ msgstr "niama vyjaŭlenych skanieraŭ"
 msgid "1 scanner detected"
 msgstr "Vyjaŭleny 1 skaner"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "Vyjaŭlena {count} skanieraŭ"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Druk uklučany, {printers}, {scanners}."
 
@@ -715,8 +1182,8 @@ msgid "Enable printing"
 msgstr "Uklučyć druk"
 
 msgid ""
-"Enabling printing starts discovery. Printer and scanner group access and the"
-" Document Scanner shortcut take effect at the next sign-in."
+"Enabling printing starts discovery. Printer and scanner group access and the "
+"Document Scanner shortcut take effect at the next sign-in."
 msgstr ""
 "Uklučennie druku zapuskaje pošuk. Dazvoł na dostup da hrup pryntaraŭ i "
 "skanieraŭ i karotki šlach da skaniera dakumientaŭ buduć dziejničać pasla "
@@ -747,6 +1214,9 @@ msgstr " · nie prymaje zadanni"
 msgid "Print test page"
 msgstr "Nadrukavać testavuju staronku"
 
+msgid "UFLinux test page"
+msgstr "Testavaja staronka UFLinux"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Prypynić"
@@ -761,15 +1231,14 @@ msgstr "Zrabić pa zmaŭčanni"
 msgid "Remove"
 msgstr "Vydalić"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
 "steps as the first time."
 msgstr ""
 "{printer} budzie vydaleny z hetaha kamputara razam z čarhoju, nastrojenaj "
-"dla jaho. Sam pryntar nie zakranuty, i dadać jaho znoŭ — tyja ž kroki, što i"
-" pieršy raz."
+"dla jaho. Sam pryntar nie zakranuty, i dadać jaho znoŭ — tyja ž kroki, što i "
+"pieršy raz."
 
 msgid "Remove this printer?"
 msgstr "Vydalić hety pryntar?"
@@ -814,12 +1283,12 @@ msgid "Add printer"
 msgstr "Dadać pryntar"
 
 msgid ""
-"Pick a discovered device or type an address such as "
-"ipp://192.0.2.10/ipp/print. Leave the driver empty to use the printer's "
-"built-in driverless support."
+"Pick a discovered device or type an address such as ipp://192.0.2.10/ipp/"
+"print. Leave the driver empty to use the printer's built-in driverless "
+"support."
 msgstr ""
-"Abiarycie vyjaŭlenuju pryładu abo ŭviadzicie adras, naprykład, "
-"ipp://192.0.2.10/ipp/print. Pakińcie drajvier pustym, kab vykarystoŭvać "
+"Abiarycie vyjaŭlenuju pryładu abo ŭviadzicie adras, naprykład, ipp://"
+"192.0.2.10/ipp/print. Pakińcie drajvier pustym, kab vykarystoŭvać "
 "ubudavanuju padtrymku pryntara biez drajviera."
 
 # Matched against installed GNOME translation catalogs.
@@ -854,6 +1323,13 @@ msgstr "Patrabujecca adras"
 
 msgid "The address cannot contain spaces"
 msgstr "Adras nie moža ŭtrymlivać prabieły"
+
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Adras pavinen pačynacca z ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// abo hp:"
 
 msgid "Desktop sharing"
 msgstr "Abmien nastolnaj sistemaj"
@@ -898,10 +1374,9 @@ msgstr "Abnavić stan"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight nie viarnuŭ PIN-kod dla spałučeńnia."
 
-#, rust-format
 msgid ""
-"Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin"
-" {code}."
+"Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
+"{code}."
 msgstr ""
 "Vykarystoŭvajcie {code} na praciahu 60 siekund. U Moonlight Qt vykanajcie "
 "moonlight pair HOST --pin {code}."
@@ -921,7 +1396,6 @@ msgstr "Moonlight vyklučany"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Ustalavacie uflinux-rds-moonlight, kab karystacca Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Zapyt na spałučennie ad {client}"
 
@@ -931,14 +1405,12 @@ msgstr "PIN-kod, pakazany ŭ Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN klijenta Enter"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Adklikać dostup klijenta {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Słužba addalenaha pracoŭnaha stała nie ŭstalavana na hetaj sistemie."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Addaleny pracoŭny stoł uklučany, jon prymaje złučenni na porcie {port}."
@@ -946,6 +1418,9 @@ msgstr ""
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "Addaleny pracoŭny stoł vyklučany."
+
+msgid "Share this desktop"
+msgstr "Abahulniennie hetaha pracoŭnaha stanka"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -984,15 +1459,15 @@ msgid "HTTPS for the browser client"
 msgstr "HTTPS dla klijenta braŭziera"
 
 msgid ""
-"Turning HTTPS off serves the browser client over plain HTTP, which sends the"
-" password unencrypted."
+"Turning HTTPS off serves the browser client over plain HTTP, which sends the "
+"password unencrypted."
 msgstr ""
 "Vyklučennie HTTPS aznačaje, što braŭzierny klijent budzie dastupny praz "
 "zvyčajny HTTP, jaki pieradaje parol biez šyfravannia."
 
 msgid ""
-"The certificate is what browser clients see when they connect. A self-signed"
-" certificate shows a warning the first time each browser is used."
+"The certificate is what browser clients see when they connect. A self-signed "
+"certificate shows a warning the first time each browser is used."
 msgstr ""
 "Siertyfikat — heta toje, što bačać braŭziernyja klijenty pry padklučenni. "
 "Samapadpisany siertyfikat pakazvaje papiaredžannie pry pieršym vykarystanni "
@@ -1043,7 +1518,6 @@ msgstr "Dazvolić RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Aparatnaje paskarennie"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Vyjaŭleny aparatny kadziroŭščyk: {device}."
 
@@ -1087,7 +1561,6 @@ msgstr "Zaviaršyć siesiju"
 msgid "Native client"
 msgstr "Natyŭny klijent"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · padklučana {since}"
 
@@ -1126,8 +1599,8 @@ msgid ""
 "Screenshots and recordings use the same folder. Clear the path to use the "
 "default."
 msgstr ""
-"Skrynšoty i zapisy vykarystoŭvajuć adnu i tuju ž papku. Ačyscicie šlach, kab"
-" vykarystać standartny."
+"Skrynšoty i zapisy vykarystoŭvajuć adnu i tuju ž papku. Ačyscicie šlach, kab "
+"vykarystać standartny."
 
 msgid "Choose save location"
 msgstr "Vybrać miesca zachavannia"
@@ -1179,7 +1652,6 @@ msgstr "Bekend"
 msgid "GPU screen recorder"
 msgstr "Zapis ekrana na GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1202,9 +1674,6 @@ msgstr "Pravierka zapisvalnika…"
 msgid "Refresh"
 msgstr "Abnavić"
 
-msgid "Keyboard shortcuts"
-msgstr "Haračyja kłavišy"
-
 msgid "Open the capture tool"
 msgstr "Adkryć pryładu zachopu"
 
@@ -1219,10 +1688,6 @@ msgstr "Aŭtamatyčna padładžvać tekst da ekrana"
 
 msgid "Align letters to pixels for small text"
 msgstr "Vyravnoŭvać litary pa pikselach dla drobnaha tekstu"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Tekst"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "Kab ubačyć źmieny, niekatoryja prahramy treba adkryć znoŭ."
@@ -1252,8 +1717,287 @@ msgstr "Papiaredni prahlad tekstu"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Zješ jašče hetych mjakkich francuzskich bułak dy vypi harbaty."
 
-msgid "Window snapping"
-msgstr "Prymacavannie akon"
+msgid "Blue"
+msgstr "Sini"
+
+msgid "Teal"
+msgstr "Biruzovy"
+
+msgid "Green"
+msgstr "Zialiony"
+
+msgid "Yellow"
+msgstr "Žoŭty"
+
+msgid "Orange"
+msgstr "Aranžavy"
+
+msgid "Red"
+msgstr "Čyrvony"
+
+msgid "Pink"
+msgstr "Ružovy"
+
+msgid "Purple"
+msgstr "Fijałietavy"
+
+msgid "Slate"
+msgstr "Slaniec"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "Tema ŭžyta. Kab abnavicʼ koliery, adkryjcie prahramy i braŭzier znoŭ."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Adrabić"
+
+msgid "Accent color"
+msgstr "Akcentny kolier"
+
+msgid "Themes"
+msgstr "Temy"
+
+msgid "Custom themes"
+msgstr "Ulasnyja temy"
+
+msgid "Duplicate"
+msgstr "Dubliavaci"
+
+msgid "Edit"
+msgstr "Redahavaci"
+
+msgid "Import…"
+msgstr "Impartavacʼ…"
+
+msgid "Export…"
+msgstr "Ekspartavacʼ…"
+
+msgid "Delete"
+msgstr "Vydalici"
+
+msgid "Create theme"
+msgstr "Stvarycʼ temu"
+
+msgid "Copy"
+msgstr "Skapijavaci"
+
+msgid "Blur and transparency"
+msgstr "Razmyccio i prazrystasci"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Vysoki kantrast časova adkliučaje ŭlasnyja koliery i razmyccio."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Hetaja tema zaŭsiody vykarystoŭvaje sutcelny fon."
+
+msgid "This theme always uses transparency."
+msgstr "Hetaja tema zaŭsiody vykarystoŭvaje prazrystaść."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Pomiekčvaje fon za paneliami i padtrymlivajemymi eliemientami."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr ""
+"Sucelʼny fon vykarystoŭvajecca, pakulʼ aparatnaje razmyccio niedastupnaje."
+
+msgid "Flatpak themes"
+msgstr "Temy Flatpak"
+
+msgid "Restore default theme"
+msgstr "Adnavicʼ pradvyznačanuju temu"
+
+msgid "Delete this theme?"
+msgstr "Vydalicʼ hetuju temu?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Pracoŭny stol vierniecca da pradvyznačanaj kaliarovaj schiemy."
+
+msgid "UFlinux themes"
+msgstr "Temy UFlinux"
+
+msgid "Choose a local file."
+msgstr "Vybierycie lakalʼny fajl."
+
+msgid "Invalid theme file"
+msgstr "Niapravilʼny fajl temy"
+
+msgid "Custom theme"
+msgstr "Ulasnaja tema"
+
+msgid "Name"
+msgstr "Nazva"
+
+msgid "Follow system"
+msgstr "Sledavać sistemie"
+
+msgid "Always on"
+msgstr "Zaŭsiody ŭklučana"
+
+msgid "Always off"
+msgstr "Zaŭsiody vyklučana"
+
+msgid "Transparency"
+msgstr "Prazrystaść"
+
+msgid "Light"
+msgstr "Svietłaja"
+
+msgid "Dark"
+msgstr "Ciomnaja"
+
+msgid "Window"
+msgstr "Akno"
+
+msgid "View"
+msgstr "Prahliad"
+
+msgid "Sidebar"
+msgstr "Bakavaja paneli"
+
+msgid "Header bar"
+msgstr "Vierchniaja paneli"
+
+msgid "Card"
+msgstr "Kartka"
+
+msgid "Window transparency (%)"
+msgstr "Prazrystaść akna (%)"
+
+msgid "Window background"
+msgstr "Fon akna"
+
+msgid "Main content"
+msgstr "Asnoŭny zmieściva"
+
+msgid "Sidebar transparency (%)"
+msgstr "Prazrystaść bakavoj paneli (%)"
+
+msgid "Header bars"
+msgstr "Zahaloŭnyja paneli"
+
+msgid "Cards"
+msgstr "Kartki"
+
+msgid "Dialogs"
+msgstr "Dyjalohavyja akny"
+
+msgid "Buttons and inputs"
+msgstr "Knopki i pali ŭvodu"
+
+msgid "Desktop transparency (%)"
+msgstr "Prazrystasc pracoŭnaha stala (%)"
+
+msgid "Start menu"
+msgstr "Mieniu zapusku"
+
+msgid "Quick settings"
+msgstr "Chutkija nałady"
+
+msgid "Menus and popovers"
+msgstr "Mjenju i ŭsplyvalnyja paneli"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "Apaviaščenni"
+
+msgid "Volume and brightness"
+msgstr "Hučnasc i jarkasc"
+
+msgid "Overview and snap layouts"
+msgstr "Ahljad i varyjanty prylipannja"
+
+msgid "Lock and sign-in cards"
+msgstr "Blakavannje i kartki ŭvachodu"
+
+msgid "Reset transparency levels"
+msgstr "Skinuc uzroŭni prazrystasci"
+
+msgid "Save and apply"
+msgstr "Zachavacʼ i ŭžyci"
+
+msgid "That theme name is already in use."
+msgstr "Hetaje imia temy ŭžo vykarystoŭvajecca."
+
+msgid "The theme library is full."
+msgstr "Biblijateka tem zapoŭniena."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Užyvacʼ temy da prahram Flatpak"
+
+msgid "No Flatpak apps installed."
+msgstr "Prahramy Flatpak nie ŭstaliavany."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr ""
+"Kab poŭnasciu aformicʼ GTK 3, ustaliajcie abiedzvie temy Flatpak adw-gtk3."
+
+msgid "Could not list Flatpak apps."
+msgstr "Nie ŭdalosia atrymacʼ spis prahram Flatpak."
+
+msgid "Sign-in theme"
+msgstr "Tema ŭvachodu"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Užyvajecca pry lakalʼnym uvachodzie i praz Moonlight dlia ŭsich. Ulasnyja "
+"koliery kapirujucca na hetuju pryladu."
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Sign-in theme saved"
+msgstr "Tema ŭvachodu zachavana"
+
+msgid "Desktop layout applied"
+msgstr "Kampanoŭka pracoŭnaha stala prymjenjena"
+
+msgid "Bottom"
+msgstr "Znizu"
+
+msgid "Left"
+msgstr "Łievy"
+
+msgid "Right"
+msgstr "Pravy"
+
+msgid "Top"
+msgstr "Zvjerchu"
+
+msgid "Dock position"
+msgstr "Razmjaščennje doka"
+
+msgid "Taskbar position"
+msgstr "Razmjaščennje paneli zadač"
+
+msgid "Automatically hide dock"
+msgstr "Aŭtamatyčna chavac dok"
+
+msgid "Global menu"
+msgstr "Hlabalnaje mjenju"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Pakazvac padtrymlivajemyja mjenju prahram u vjerchnjaj paneli"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Pieraciahnicie akno ŭviersie pa centry i adpuscicie na plitku. Kab "
+"razharnucʼ akno, pieraciahnicie na inšuju častku vierchniaha kraju."
+
+msgid "Tiling flyout"
+msgstr "Tełavannie vypłyvajučaha akna"
+
+msgid "Show drag indicator"
+msgstr "Pakazać indykatar pieraciahvannia"
+
+msgid "Placement preview"
+msgstr "Papiaredni prahlad razmiaščennia"
+
+msgid "Enable keyboard shortcut"
+msgstr "Uključyć spalučeńnie klavys"
 
 msgid "Low"
 msgstr "Nizkaja"
@@ -1271,14 +2015,14 @@ msgstr "Čułasć aktyvacyi"
 msgid "Window gaps"
 msgstr "Pramiežki pamiž aknami"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Adliehlascʼ vakol prymacavanych akonaŭ, u lahičnych piksieliach"
+
 msgid "Layouts"
 msgstr "Razmiaščenni"
 
 msgid "New Layout"
 msgstr "Novaje razmiaščennie"
-
-msgid "Restore Defaults"
-msgstr "Adnavić standartnyja"
 
 msgid "Restore default layouts and settings?"
 msgstr "Adnavić pradvyznačanyja razmiaščenni i nałady?"
@@ -1290,7 +2034,9 @@ msgstr "Heta vydalić vašy ŭłasnyja razmiaščenni."
 msgid "Restore"
 msgstr "Adnavić"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "Pakazaci {layout}"
+
 msgid "{layout} options"
 msgstr "Paramietry {layout}"
 
@@ -1303,6 +2049,12 @@ msgstr "Pierasunuć pazniej"
 msgid "Delete layout?"
 msgstr "Vydalić razmiaščennie?"
 
+msgid "Tile {number}"
+msgstr "Plitka {number}"
+
+msgid "Divider {number}"
+msgstr "Padzjaljalnik {number}"
+
 msgid "Edit Layout"
 msgstr "Zmianić raskładku"
 
@@ -1312,8 +2064,7 @@ msgstr "Ułasnaje razmiaščennie"
 msgid "Layout name"
 msgstr "Nazva razmiaščennia"
 
-msgid ""
-"Select a tile to split it. Drag a divider or adjust its position below."
+msgid "Select a tile to split it. Drag a divider or adjust its position below."
 msgstr ""
 "Vybierycie plitku, kab padzialić jaje. Pieraciahnicie padzialalnik abo "
 "adrehulujcie jaho pazicyju nižej."
@@ -1323,10 +2074,6 @@ msgstr "Plitka abo padzialalnik"
 
 msgid "Divider position in percent"
 msgstr "Pazicyja padzialalnika ŭ pracentach"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Adrabić"
 
 msgid "Merge"
 msgstr "Abjadnać"
@@ -1371,9 +2118,6 @@ msgstr "Schavać rachunki karystalnikaŭ na ekranie ŭchodu"
 msgid "Administrator"
 msgstr "Administrator"
 
-msgid "Standard"
-msgstr "Standartnaje"
-
 msgid "No local profile"
 msgstr "Niama łakalnaha profila"
 
@@ -1410,14 +2154,12 @@ msgid "Account type"
 msgstr "Typ rachunaku"
 
 msgid ""
-"Administrators can install software, manage users and change system "
-"settings."
+"Administrators can install software, manage users and change system settings."
 msgstr ""
 "Administratorzy mohuć ustaloŭvać prahramy, kiravać karystalnikami i mianiać "
 "sistiemnyja nałady."
 
-msgid ""
-"Standard users can use apps and manage their own files and preferences."
+msgid "Standard users can use apps and manage their own files and preferences."
 msgstr ""
 "Standartnyja karystalniki mohuć karystacca aplikacyjami i kiravać ułasnymi "
 "fajłami i paramietrami."
@@ -1480,7 +2222,6 @@ msgstr "Paroli nie supadajuć."
 msgid "The current password is too long."
 msgstr "Biahučy parol nadta doŭžy."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1494,7 +2235,6 @@ msgstr "Vydalić hetyja fajły nazauždy?"
 msgid "Delete Files"
 msgstr "Vydalić fajły"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Administrator moža adnavić fajły z {path}."
 
@@ -1532,13 +2272,18 @@ msgstr "Pasprabujcie inšy pošuk."
 msgid "This setting is unavailable on this device."
 msgstr "Hetaja nałada niedastupnaja na hetaj pryładzie."
 
+msgid "Connectivity"
+msgstr "Złučanasć"
+
+msgid "Personalization"
+msgstr "Pjersanalizacyja"
+
+msgid "System"
+msgstr "Sistema"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "Užyć"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "Nałady"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1546,6 +2291,9 @@ msgstr "Pošuk naład"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Adlehłasci pamiž aknami pavinny być ad 0 da 128 piksielaŭ"
+
+msgid "Incoming"
+msgstr "Uvahodnyja"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Dłia pošuku słužbaŭ Bluetooth patrabujecca sdptool"
@@ -1604,9 +2352,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Ekran"
-
-msgid "Window"
-msgstr "Akno"
 
 msgid "Area"
 msgstr "Vobłasć"
@@ -1741,6 +2486,9 @@ msgstr "Hety kampjutar"
 msgid "Recycle Bin"
 msgstr "Śmietnica"
 
+msgid "Unknown theme or accent"
+msgstr "Nieviadomaja tema abo akcent"
+
 msgid "Text Document"
 msgstr "Tekstavy dakumient"
 
@@ -1793,11 +2541,11 @@ msgid "Missing control"
 msgstr "Adsutničaje kiravannie"
 
 msgid ""
-"Use bluetooth "
-"status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|set"
+"Use bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|"
+"set"
 msgstr ""
-"Vykarystoŭvać bluetooth "
-"status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|set"
+"Vykarystoŭvać bluetooth status|on|off|scan|stop|pair|connect|disconnect|"
+"forget|refresh|set"
 
 msgid "Choose a power profile"
 msgstr "Vybierycie profil enierhazabiespiačennia"
@@ -1812,17 +2560,15 @@ msgid "Invalid typed request"
 msgstr "Niapraviłny ŭviedzieny zapyt"
 
 msgid ""
-"Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness "
-"DELTA|mute|mic-mute|power-profile power-"
-"saver/balanced/performance|mitigations status/on/off|boot-menu "
-"status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn "
-"start|request|system-request < request.json"
+"Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
+"mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
+"status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|"
+"bluetooth status|vpn start|request|system-request < request.json"
 msgstr ""
 "Vykarystannie: uflinux-settingsctl status|renderer|volume DELTA|brightness "
-"DELTA|mute|mic-mute|power-profile power-"
-"saver/balanced/performance|mitigations status/on/off|boot-menu "
-"status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn "
-"start|request|system-request < request.json"
+"DELTA|mute|mic-mute|power-profile power-saver/balanced/performance|"
+"mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/"
+"off|scan|bluetooth status|vpn start|request|system-request < request.json"
 
 msgid "No user D-Bus session is available"
 msgstr "Sieans D-Bus karystalnika niedastupny"
@@ -1830,7 +2576,6 @@ msgstr "Sieans D-Bus karystalnika niedastupny"
 msgid "Applications could not be loaded"
 msgstr "Nie ŭdałosia zahruzić prahramy"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nie ŭdałosia adkryć Paramietry: {error}"
 
@@ -1872,12 +2617,20 @@ msgstr "Pakazać praz «Fajły»"
 msgid "Move to Trash"
 msgstr "Pieranieści u smietnik"
 
+msgid "More"
+msgstr "Jašče"
+
+msgid "Missing panel name"
+msgstr "Adsutničaje nazva paneli"
+
+msgid "Unknown panel: {panel}"
+msgstr "Njevjadomaja panel: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Pracoŭny stoł zaviaršaje pracu"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "Apaviaščenni"
+msgid "UFlinux Desktop"
+msgstr "Pracoŭnaje asjaroddzje Uflinux"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1901,16 +2654,84 @@ msgstr "Zhornuć"
 msgid "Mute banners from this app"
 msgstr "Adklučyć baniery z hetaj prahramy"
 
+msgid "On-screen display"
+msgstr "Ekrannaje adliustravannie"
+
+msgid "Built-in display"
+msgstr "Ubudavany ekran"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Huk"
+
+msgid "Volume"
+msgstr "Hučnasć"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Jarkasć"
+
 msgid "Search apps and files"
 msgstr "Pošuk prahram i fajłaŭ"
 
 msgid "Search apps"
 msgstr "Pošuk prahram"
 
+msgid "Rename folder"
+msgstr "Pjerajmjenavac papku"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "Nazad"
+
+msgid "Show applications"
+msgstr "Pakazac prahramy"
+
+msgid "New window"
+msgstr "Novaja akno"
+
+msgid "Unpin from taskbar"
+msgstr "Atrymać z paneli zadań"
+
+msgid "Pin to taskbar"
+msgstr "Prykrypić da paneli zadań"
+
+msgid "Remove from folder"
+msgstr "Vydalic z papki"
+
+msgid "Remove folder"
+msgstr "Vydalic papku"
+
+msgid "Folder"
+msgstr "Papka"
+
+msgid "Files and folders"
+msgstr "Fajły i papki"
+
+msgid "Could not open file"
+msgstr "Nie ŭdałosia adkryć fajł"
+
+msgid "Searching…"
+msgstr "Pošuk…"
+
+msgid "No results"
+msgstr "Vynikaŭ nie znojdziena"
+
+msgid "Close"
+msgstr "Zakryć"
+
+msgid "The application layout changed on disk"
+msgstr "Kampanoŭka prahram zmjanilasja na dysku"
+
+msgid "Could not save application layout"
+msgstr "Nje ŭdalosja zachavac kampanoŭku prahram"
+
+msgid "Application layout writer stopped"
+msgstr "Praces zapisu kampanoŭki prahram spynjeny"
+
 msgid "Show 1 hidden icon"
 msgstr "Pakazać 1 schavany značok"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Pakazać {count} schavanych značkoŭ"
 
@@ -1920,26 +2741,19 @@ msgstr "Nie ŭdałosia zachavać zapuskaličy paneli zadań"
 msgid "Application unavailable"
 msgstr "Prahrama niedastupnaja"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Nie ŭdałosia znajsci {id}. Pstryknicie značok pravaj knopkaj, kab adčapić "
 "jaho."
 
+msgid "Could not launch application"
+msgstr "Nie ŭdałosia zapuscić prahramu"
+
 msgid "Close window"
 msgstr "Zakryć akno"
 
-msgid "New Window"
-msgstr "Novaje akno"
-
 msgid "Activate"
 msgstr "Aktyvavać"
-
-msgid "Unpin from taskbar"
-msgstr "Atrymać z paneli zadań"
-
-msgid "Pin to taskbar"
-msgstr "Prykrypić da paneli zadań"
 
 msgid "Close all windows"
 msgstr "Zakryć usie akny"
@@ -1953,14 +2767,17 @@ msgstr "Pačać"
 msgid "Search (Super+S)"
 msgstr "Pošuk (Super+S)"
 
-msgid "Search"
-msgstr "Pošuk"
-
 msgid "Overview (Super+Tab)"
 msgstr "Ahlad (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Pakazvać nastolnaju sistemu (Super+D)"
+
+msgid "Activities"
+msgstr "Dzjejnasc"
+
+msgid "UFlinux Dock"
+msgstr "Dok Uflinux"
 
 msgid "Hidden icons"
 msgstr "Schavanyja znački"
@@ -1971,7 +2788,6 @@ msgstr "Bluetooth vyklučany"
 msgid "Bluetooth on"
 msgstr "Bluetooth uklučany"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} padklučana"
 
@@ -1988,14 +2804,26 @@ msgstr "Papiaredniaje akno"
 msgid "Next window"
 msgstr "Nastupnaje akno"
 
-msgid "Stop recording"
-msgstr "Spynić zapis"
+msgid "Close {title}"
+msgstr "Zakryc {title}"
+
+msgid "Preview of {title}"
+msgstr "Papjaredni prahljad {title}"
 
 msgid "Pause recording"
 msgstr "Prypynić zapis"
 
+msgid "Stop recording"
+msgstr "Spynić zapis"
+
+msgid "Resume recording"
+msgstr "Uznavicʼ zapis"
+
 msgid "Starting…"
 msgstr "Paczatok…"
+
+msgid "Software encoding"
+msgstr "Prahramnaje kadziravannie"
 
 msgid "Capture worker stopped"
 msgstr "Praces zachopu spynieny"
@@ -2022,6 +2850,12 @@ msgstr "Zahruzka…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Ukazalʼnyja prylady"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "Dyspłei"
@@ -2033,9 +2867,6 @@ msgstr "Huk"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "Siłkavannie"
-
-msgid "Performance"
-msgstr "Pradukcyjnasć"
 
 msgid "Default Applications"
 msgstr "Prahramy pa zmaŭčanni"
@@ -2050,9 +2881,6 @@ msgstr "Karystalniki"
 msgid "Appearance"
 msgstr "Vyhlad"
 
-msgid "Desktop"
-msgstr "Stoł"
-
 msgid "Window Tiling"
 msgstr "Razmiaščennie aknaŭ"
 
@@ -2062,9 +2890,6 @@ msgstr "Zachop ekrana"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "Addaleny pracoŭny stoł"
-
-msgid "NVIDIA Graphics"
-msgstr "Hrafika NVIDIA"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -2104,11 +2929,13 @@ msgid ""
 msgstr ""
 "Słužbu naład nie ŭdałosia zapuscić. Praviercie D-Bus siesii i pakiet słužby."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr ""
 "Nie ŭdałosia zapuscić ahienta ŭparadkavannia dostupu pracoŭnaha stała: "
 "{error}"
+
+msgid "The connection is no longer available"
+msgstr "Złučennie bolš niedastupnaje"
 
 msgid "Loading settings…"
 msgstr "Zahruzka naładaŭ…"
@@ -2173,6 +3000,48 @@ msgid "UFlinux will use English where translations are unavailable"
 msgstr ""
 "UFlinux budzie vykarystoŭvać anhlijskuju movu, kali pierakłady niedastupnyja"
 
+msgid "Invalid window list"
+msgstr "Nypraviĺny spis akon"
+
+msgid "Capture cancelled"
+msgstr "Zahop admianiena"
+
+msgid "Missing session object"
+msgstr "Niama ab'ekta sieansa"
+
+msgid "Missing stream object"
+msgstr "Niama ab'ekta patoku"
+
+msgid "PipeWire frame unavailable"
+msgstr "Kadr PipeWire niadstupny"
+
+msgid "Invalid window crop"
+msgstr "Nypraviĺny zrez akna"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadr peravyšaje limit zahopu"
+
+msgid "Invalid window stride"
+msgstr "Niapravilny krok akna"
+
+msgid "Missing capture pipeline"
+msgstr "Adsutničaje kanal zachopu"
+
+msgid "Missing frame sink"
+msgstr "Adsutničaje pryjemnik kadraŭ"
+
+msgid "No frame format"
+msgstr "Niama farmatu kadra"
+
+msgid "No frame"
+msgstr "Niama kadra"
+
+msgid "Invalid capture region"
+msgstr "Niapravilnaje zachoplenaje area"
+
+msgid "Truncated PipeWire frame"
+msgstr "Kadr PipeWire abrazany"
+
 msgid "Output"
 msgstr "Vychad"
 
@@ -2206,17 +3075,14 @@ msgstr "Hučnasć vychadu"
 msgid "Device profiles"
 msgstr "Profili pryład"
 
-msgid "Applications"
-msgstr "Prahramy"
-
 msgid "Applications using this device will appear here."
 msgstr "Prahramy, jakija vykarystoŭvajuć hetuju pryładu, buduć pakazany tut."
 
 msgid "Mute application"
 msgstr "Vyklučyć huk prahramy"
 
-msgid "Volume"
-msgstr "Hučnasć"
+msgid "Mute"
+msgstr "Vyklučyć huk"
 
 msgid "Balance (left → right)"
 msgstr "Bałans (leva → prava)"
@@ -2229,10 +3095,6 @@ msgstr "Abiarycie pryładu ŭvachodu"
 
 msgid "Choose output device"
 msgstr "Abiarycie pryładu vyvadu"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "Nazad"
 
 msgid "(selected)"
 msgstr "(abrana)"
@@ -2267,11 +3129,9 @@ msgstr "Radyjo vyklučana · praviercie režym pavietranaha sudna"
 msgid "No devices connected"
 msgstr "Niama padłučanych pryład"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Padłučana · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Padłučana pryłada {count}"
@@ -2287,7 +3147,6 @@ msgstr "Spynić pryjom"
 msgid "Receive Files"
 msgstr "Pryniać fajły"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Sparvannie z {device}"
 
@@ -2344,8 +3203,8 @@ msgid ""
 "to turn forwarding off. Notifications are paused while locked or in Do Not "
 "Disturb."
 msgstr ""
-"Enter ID prahram na pracoŭnym stale dla pieradačy, praz kosku. Pakińcie pole"
-" pustym, kab vyklučyć pieradaču. Apaviaščenni prypyniajucca padčas "
+"Enter ID prahram na pracoŭnym stale dla pieradačy, praz kosku. Pakińcie pole "
+"pustym, kab vyklučyć pieradaču. Apaviaščenni prypyniajucca padčas "
 "błakavannia abo ŭ režymie «Nie turbavać»."
 
 msgid "Apps"
@@ -2363,12 +3222,8 @@ msgstr "Zahałoŭak i papiaredni prahlad"
 msgid "Show"
 msgstr "Pakazać"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul pryłady · {module}"
-
-msgid "Name"
-msgstr "Nazva"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Rename"
@@ -2384,14 +3239,14 @@ msgstr "Daviarać pryładzie"
 msgid "Forget Device…"
 msgstr "Zabłytać pryładu…"
 
-msgid "Forget Device?"
-msgstr "Zabyć pryładu?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Heta vydalić sparvannie i zachavanyja paramietry. Vam pryjdziecca sparvać "
 "pryładu znoŭ."
+
+msgid "Forget Device?"
+msgstr "Zabyć pryładu?"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Forget Device"
@@ -2400,18 +3255,15 @@ msgstr "Zabyć pryładu"
 msgid "Send via Bluetooth"
 msgstr "Adpravić praz Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Vybierycie spałučanuju pryładu dla fajłaŭ: {count}"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Spačatku ŭklučycie Bluetooth i sparvajcie pryładu."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · zaradžajecca"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2429,9 +3281,6 @@ msgstr "Ustalavać pa zmaŭčanni"
 
 msgid "Unmute"
 msgstr "Uklučyć huk"
-
-msgid "Mute"
-msgstr "Vyklučyć huk"
 
 msgid "Refresh live readings"
 msgstr "Abnavić aktualnyja pakazanni"
@@ -2472,7 +3321,6 @@ msgstr "Sparvać"
 msgid "Presets"
 msgstr "Nałady"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Apošniaje złučennie · {time}"
 
@@ -2513,9 +3361,9 @@ msgid "Sync readings"
 msgstr "Sinchranizavać pakazanni"
 
 msgid ""
-"Opening activity reads the watch once. Folder sync replaces a JSON file with"
-" the latest readings. Anyone with access to that folder may see them. "
-"Turning sync off leaves exported files in place."
+"Opening activity reads the watch once. Folder sync replaces a JSON file with "
+"the latest readings. Anyone with access to that folder may see them. Turning "
+"sync off leaves exported files in place."
 msgstr ""
 "Adkryccio aktyŭnasci čytaje hadzinnik adzin raz. Sinchranizacyja papki "
 "zamianiaje fajł JSON apošnimi pakazanniami. Luby, chto maje dostup da hetaj "
@@ -2575,8 +3423,13 @@ msgid ""
 "opens. The connection preset returns when the last matching stream closes."
 msgstr ""
 "Prajhrajcie aŭdyja ŭ prahramie, kab ja zjaviłasia tut. Suviazanaja nałada "
-"ŭžyvajecca pry adkrycci prajhravannia. Nałada padklučennia viartajecca, kali"
-" zakryvajecca apošni adpaviedny patok."
+"ŭžyvajecca pry adkrycci prajhravannia. Nałada padklučennia viartajecca, kali "
+"zakryvajecca apošni adpaviedny patok."
+
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Hetyja razdzjaljalnaja zdolnasc i častata abnaŭljennja dazvaljajuc tolki "
+"adzinrežym abnaŭljennja."
 
 msgid "Display layout"
 msgstr "Razmiaščennie dyspleja"
@@ -2625,6 +3478,26 @@ msgstr "Aryjentacyja"
 msgid "Variable refresh rate"
 msgstr "Zmiennaja častata abnaŭlennia"
 
+msgid "High dynamic range (HDR)"
+msgstr "Šyroki dynamičny dyjapazon (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"Režym Hdr njedastupny. Kali ŭključany Displayport Mst, pasprabujcje Sst."
+
+msgid "No HDR mode is available on this connection."
+msgstr "U hetym padključenni njedastupny režym Hdr."
+
+msgid "6-bit color (SDR only)"
+msgstr "6-bitny kolier (tolʼki SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Zmianšaje dakladnascʼ kolieru, kab dazvolicʼ bolʼšy dazvol abo častatu "
+"abnaŭliennia na niekatorych dyspliejach."
+
 msgid "Position"
 msgstr "Pazicyja"
 
@@ -2637,19 +3510,24 @@ msgstr "Viertykalnaje stanovišča"
 msgid "Apply display settings"
 msgstr "Užyć nałady dyspleja"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Jarkasć"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Dysplej z kiravanym padsviatlenniem abo DDC/CI nie znojdzieny."
 
-#, rust-format
-msgid "The previous configuration returns automatically in {count} second if you do not confirm."
-msgid_plural "The previous configuration returns automatically in {count} seconds if you do not confirm."
-msgstr[0] "Papiaredniaja kanfihuracyja vierniecca aŭtamatyčna praz {count} siekundu, kali vy nie pacvierdzicie."
-msgstr[1] "Papiaredniaja kanfihuracyja vierniecca aŭtamatyčna praz {count} siekundy, kali vy nie pacvierdzicie."
-msgstr[2] "Papiaredniaja kanfihuracyja vierniecca aŭtamatyčna praz {count} sekund, kali vy nie pacvierdzicie."
+msgid ""
+"The previous configuration returns automatically in {count} second if you do "
+"not confirm."
+msgid_plural ""
+"The previous configuration returns automatically in {count} seconds if you "
+"do not confirm."
+msgstr[0] ""
+"Papiaredniaja kanfihuracyja vierniecca aŭtamatyčna praz {count} siekundu, "
+"kali vy nie pacvierdzicie."
+msgstr[1] ""
+"Papiaredniaja kanfihuracyja vierniecca aŭtamatyčna praz {count} siekundy, "
+"kali vy nie pacvierdzicie."
+msgstr[2] ""
+"Papiaredniaja kanfihuracyja vierniecca aŭtamatyčna praz {count} sekund, kali "
+"vy nie pacvierdzicie."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keep these display settings?"
@@ -2755,10 +3633,9 @@ msgstr "Nie ŭdałosia złučycca"
 msgid "Disconnected"
 msgstr "Adkłiučana"
 
-#, rust-format
 msgid ""
-"{profile} will be removed from the list. The file you imported is left where"
-" it is, so you can add it back."
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
 msgstr ""
 "{profile} budzie vydaleny sa spisu. Impartavany vami fajł zastajecca na "
 "miescy, tamu jaho možna dadać znoŭ."
@@ -2768,6 +3645,15 @@ msgstr "Vydalić hetaje złučennie VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "U kanfihuracyi adsutničaje značennie [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "U kanfihuracyi adsutničaje značennje [peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "U kanfihuracyi njama [peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "U [peer] Endpoint njama vuzla"
 
 msgid "Import WireGuard configuration"
 msgstr "Impartavać kanfihuracyju WireGuard"
@@ -2781,7 +3667,6 @@ msgstr "Kanfihuracyja pavinna być tekstam UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fajł kanfihuracyi zanadta vialiki"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2839,7 +3724,6 @@ msgstr "Sietki Wi-Fi nie znojdzieny"
 msgid "No wired connections"
 msgstr "Niemaje pravadnych złučenniaŭ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Jašče {count} sietka nie pakazana ŭ spisie"
@@ -2849,7 +3733,6 @@ msgstr[2] "Jašče {count} sietak nie pakazana ŭ spisie"
 msgid "Wi-Fi authentication"
 msgstr "Aŭtentyfikacyja Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Padklučycca da {network}"
 
@@ -2874,7 +3757,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Złučennie"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2952,7 +3834,6 @@ msgstr "Dadatkovyja maršruty…"
 msgid "Forget this connection"
 msgstr "Zabić hetaje padklučennie"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3031,14 +3912,12 @@ msgstr "Metryka"
 msgid "Remove route"
 msgstr "Vydalić maršrut"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} praz {gateway} · mietryka {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Niemaje aktyŭnych maršrutaŭ dla hetaha interfiejsu."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3055,12 +3934,23 @@ msgstr "Impartavać siertyfikat abo pryvatny kluč"
 msgid "Cannot read certificate"
 msgstr "Nie ŭdajecca pračytać siertyfikat"
 
+msgid "Certificate must be PEM text"
+msgstr "Sjertyfikat pavinjen byc tekstam Pem"
+
+msgid "Certificate file is too large"
+msgstr "Fajl sjertyfikata zanadta vjaliki"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nje ŭdalosja impartavac sjertyfikat/ključ; vykarystoŭvajcje fajl Pem "
+"pamjerammjenš za 128 Kib"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Karparatyŭnaja sietka Wi-Fi"
 
 msgid ""
-"Server verification is required. Obtain the CA certificate and server domain"
-" from your network administrator."
+"Server verification is required. Obtain the CA certificate and server domain "
+"from your network administrator."
 msgstr ""
 "Patrabujecca pravierka sierviera. Atrymajcie siertyfikat CA i damien "
 "sierviera ŭ administratara sietki."
@@ -3151,8 +4041,8 @@ msgid ""
 "Suspend is unavailable on this hardware. Power-button handling is also "
 "unavailable."
 msgstr ""
-"Spiačannie niedastupnaje na hetym aparatnym zabiespiačenni. Apracoŭka knopki"
-" sił taksama niedastupnaja."
+"Spiačannie niedastupnaje na hetym aparatnym zabiespiačenni. Apracoŭka knopki "
+"sił taksama niedastupnaja."
 
 msgid ""
 "Suspend is unavailable on this hardware. Choose Shut down or Do nothing for "
@@ -3165,8 +4055,8 @@ msgid ""
 "Power-button handling is not running or this device has no supported input "
 "event."
 msgstr ""
-"Apracoŭka knopki sił nie pracuje abo ŭ hetaha pryłady niama padtrymlivajemaj"
-" padziei ŭvodu."
+"Apracoŭka knopki sił nie pracuje abo ŭ hetaha pryłady niama padtrymlivajemaj "
+"padziei ŭvodu."
 
 msgid ""
 "System sleep and shutdown inhibitors are respected. Changes require "
@@ -3185,6 +4075,13 @@ msgstr ""
 "Minuty da kahoždziej dzejsin. Ustaŭci zero kab adklučyć. Žyva seans "
 "prystrajvać aŭtamatyčnaje prystajka."
 
+msgid "Plugged in"
+msgstr "Padkliučana da sietki"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Battery"
+msgstr "Batareja"
+
 msgid "Dim backlight"
 msgstr "Ciamniennie padsvietki"
 
@@ -3199,6 +4096,18 @@ msgstr "Spiačannie niedastupnaje na hetaj sistemie."
 
 msgid "Apply inactivity settings"
 msgstr "Užyć paramietry nieaktyŭnasci"
+
+msgid "Checking whether this action is available…"
+msgstr "Pravierka dastupnasci hetaha dziejannia…"
+
+msgid "Authorization may be required"
+msgstr "Mahčyma, patrabujecca aŭtaryzacyja"
+
+msgid "This action is unavailable on this system"
+msgstr "Hetaje dziejannie niedastupna na hetaj sistemie"
+
+msgid "Session manager unavailable"
+msgstr "Kiraŭnik sieansaŭ niedastupny"
 
 msgid "On battery"
 msgstr "Ad batarei"
@@ -3218,6 +4127,47 @@ msgstr "Nie zaradžajecca"
 msgid "Unknown charge"
 msgstr "Nieviadomy zarad"
 
+msgid "CPU package {package}"
+msgstr "Pakiet pracesara {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "Abmiežavannie mahutnasci {device}"
+
+msgid "Restore default"
+msgstr "Adnavińĉcʼ pradvyznačennie"
+
+msgid "Restore original"
+msgstr "Adnavicʼ aryhinnaje"
+
+msgid "Power limits"
+msgstr "Abmiežavanni mahutnasci"
+
+msgid "Checking device power limits…"
+msgstr "Pravierka abmiežavanniaŭ mahutnasci prylady…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "U hetaj sistemie nielʼha zmianicʼ abmiežavanni mahutnasci."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"Mikraprahrama abo zmiena režymu mahutnasci moža skinucʼ hetyja abmiežavanni."
+
+msgid "Power limit"
+msgstr "Abmiežavannie mahutnasci"
+
+msgid "Power limit device"
+msgstr "Prylada abmiežavannia mahutnasci"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu prahramy hrafika karta enierhija aščadžennie vysokaja pradukcyjnascʼ "
+"intehravanaja dyskretnaja hrafika prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3227,8 +4177,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "pravadnaja sietka lan internet dns proksi ip adras maršruty"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"dadacʼ prylada spalučennie pošuk padlučennie prylady navušniki ŭklady radyjo "
+"padaŭliennie šumu anc"
+
 msgid "send transfer obex sharing"
 msgstr "adpraŭka pieradača obex abahulvannie"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptyka vibracyja sensary hiejmpad siervier Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"myš sensarnaja panelʼ trackpoint trackball hrafika planšet pieram "
+"paskarennie ploskaje adaptyŭnaje kursor chutkascʼ naturalʼnaja prakrutka"
 
 msgid "wireguard import tunnel"
 msgstr "Impartavać tunel WireGuard"
@@ -3250,6 +4217,9 @@ msgstr "pavarot"
 
 msgid "vrr adaptive sync"
 msgstr "VRR adaptyŭnaja sinchranizacyja"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "padsviatlennie DDC"
@@ -3275,15 +4245,14 @@ msgstr "Hučnasć prahramy"
 msgid "mixer stream playback"
 msgstr "mikšer patok prajhravannie"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Battery"
-msgstr "Batareja"
-
 msgid "charge energy"
 msgstr "zaradka enierhija"
 
 msgid "saver balanced performance profile tlp"
 msgstr "ekanomija zbałansavanaje pradukcyjnasć profil tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp abmiežavannie mahutnasci vat vaty cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "nacisk vyklučennie spiačannie"
@@ -3310,21 +4279,11 @@ msgstr "Mieniu zapusku"
 msgid "boot recovery console firmware"
 msgstr "zahruzka adnaŭlennie kansol prahramnaje zabiespiačennie"
 
-msgid "Web browser"
-msgstr "Braŭzier"
-
 msgid "internet http https"
 msgstr "internet http https"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Email"
-msgstr "Elektronnaja pošta"
-
 msgid "mail mailto"
 msgstr "elektronnaja pošta mailto"
-
-msgid "File manager"
-msgstr "Prahladčyk fajłaŭ"
 
 msgid "files folders directory"
 msgstr "fajły tečki katałoh"
@@ -3332,28 +4291,14 @@ msgstr "fajły tečki katałoh"
 msgid "editor documents"
 msgstr "redaktar dakumienty"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "prahladalnik dakumienty"
-
-msgid "Images"
-msgstr "Vyjavy"
 
 msgid "photos pictures"
 msgstr "fota vyjavy"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Muzyka"
-
 msgid "player audio"
 msgstr "prajhravalnik aŭdyja"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Videa"
 
 msgid "player movies"
 msgstr "prajhravalnik filmy videa"
@@ -3372,9 +4317,6 @@ msgstr "rehijon data farmat likaŭ valuta"
 
 msgid "keyboard layout variant input"
 msgstr "kłavijatura raskładka varyjant uvod"
-
-msgid "Automatic date and time"
-msgstr "Aŭtamatyčnaja data i čas"
 
 msgid "clock sntp synchronization sync"
 msgstr "hadzinnik sntp sinchranizacyja"
@@ -3396,19 +4338,33 @@ msgstr "redahavać profil parol zmiena imia"
 
 msgid "manage add remove user accounts administrator standard role"
 msgstr ""
-"kiravańnie dadać vydalić karystalnik rachunki administrator standartnaje "
-"rola"
+"kiravańnie dadać vydalić karystalnik rachunki administrator standartnaje rola"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
 msgstr ""
-"ŭchod konfidencyjnaść schavać rachunki imia karystalnika ekran blakiravańnia"
-" Moonlight"
+"ŭchod konfidencyjnaść schavać rachunki imia karystalnika ekran blakiravańnia "
+"Moonlight"
 
 msgid "login wallpapers pictures greeter"
 msgstr "ŭchod fonavaja karcinka vyjavy ekran ŭchodu"
 
 msgid "theme dark light color scheme"
 msgstr "tema ciomnaja svietłaja koleravaja schiema"
+
+msgid "colors presets custom palette import export"
+msgstr "koliery pradnalady ŭlasnaja schiema impartavannie ekspartavannie"
+
+msgid "highlight swatches"
+msgstr "akcent uzory"
+
+msgid "effects translucent glass"
+msgstr "efiekty paŭprazrystaje šklo"
+
+msgid "application colors"
+msgstr "prahrama koliery"
+
+msgid "login greeter colors"
+msgstr "uvachod pryvitannie koliery"
 
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "šryft tekst zhladžvannie chintynh naturnalny zbałansavany reški"
@@ -3425,65 +4381,44 @@ msgstr "Układannie vyjavy"
 msgid "crop stretch tile"
 msgstr "abrezać rasciahnuć zamascić"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"panel zadač dok razmjaščennje aŭtaschavannje hlabalnaje mjenju Uflinux "
+"Elevengate Gnome Ubuntu"
+
+msgid "animation snapping"
+msgstr "animacyja pryvjazka"
+
 msgid "files apps launcher box icon hidden"
 msgstr "fajły prahramy zapusk pola ikona schavany"
-
-msgid "Show search in Start menu"
-msgstr "Pakazvać pošuk u mienu zapusku"
 
 msgid "launcher box hide show"
 msgstr "prahrama zapusku pole pošuku schavać pakazać"
 
-msgid "Overview button"
-msgstr "Knopka Aŭgladu"
-
 msgid "windows spread super tab"
 msgstr "akno roznaščeńnie super tab"
-
-msgid "Show desktop button"
-msgstr "Knopka pakazu desktopa"
 
 msgid "minimize restore super d"
 msgstr "minimizavać adnavić super d"
 
-msgid "Running apps"
-msgstr "Zapuščanyja prahramy"
-
 msgid "current all taskbar workspaces"
 msgstr "biežy usie panel zadań rabočyja prastory"
-
-msgid "Include files"
-msgstr "Uključyć fajły"
 
 msgid "documents folders index"
 msgstr "dačynnyja pastaŭki indeks"
 
-msgid "Include hidden files"
-msgstr "Uključyć schavanyja fajły"
-
 msgid "dotfiles"
 msgstr "fajły z punktam"
-
-msgid "Search file contents"
-msgstr "Pošuk zmiesta fajłaŭ"
 
 msgid "index full text"
 msgstr "indeksavańnie ŭsiaho tekstu"
 
-msgid "Desktops"
-msgstr "Desktopy"
-
 msgid "dynamic single virtual workspaces"
 msgstr "dynamyčny adzin virtualny rabočy prastory"
 
-msgid "Open Overview from a hot corner"
-msgstr "Adkryć Aŭglad z vuhła"
-
 msgid "overview mouse"
 msgstr "aŭglad myška"
-
-msgid "Hot corner"
-msgstr "Vuhła"
 
 msgid "position top left right bottom"
 msgstr "pałažeńnie vierch liŭ prav niž"
@@ -3491,59 +4426,29 @@ msgstr "pałažeńnie vierch liŭ prav niž"
 msgid "delay milliseconds"
 msgstr "zaŭtraŭka milisekundy"
 
-msgid "Reduced motion"
-msgstr "Zmienašany ruch"
-
 msgid "animation accessibility software rendering"
 msgstr "animacyi dostupnaść prahramnae renderavannie"
-
-msgid "Open windows"
-msgstr "Adkryć akna"
 
 msgid "animations"
 msgstr "animacyi"
 
-msgid "Close windows"
-msgstr "Začynić akna"
-
-msgid "Minimize and restore"
-msgstr "Zmianišyć i adnavić"
-
-msgid "Switch desktops"
-msgstr "Pieramknuć nastolnyja sistemy"
-
 msgid "workspace animation slide"
 msgstr "animacyja slajdu rabočaha prastoru"
-
-msgid "Overview"
-msgstr "Ahlad"
 
 msgid "spread windows animation"
 msgstr "animacyja raspraszvańnia aknaŭ"
 
-msgid "Shell popups"
-msgstr "Vyplyvajučyja akna shella"
-
 msgid "menu animation"
 msgstr "animacyja mieniu"
 
-msgid "Tiling flyout"
-msgstr "Tełavannie vypłyvajučaha akna"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "pryviazka voknaŭ makiety pieraciahvannie ŭvierch pamočnik"
-
-msgid "Show drag indicator"
-msgstr "Pakazać indykatar pieraciahvannia"
 
 msgid "window tiling guide"
 msgstr "nakiravalnyja mazaičnaha razmiaščennia voknaŭ"
 
 msgid "tiling trigger"
 msgstr "spracoŭvannie mazaičnaha razmiaščennia"
-
-msgid "Placement preview"
-msgstr "Papiaredni prahlad razmiaščennia"
 
 msgid "snap highlight"
 msgstr "padsviatlennie pryviazki"
@@ -3608,9 +4513,6 @@ msgstr "Krynica huku"
 msgid "microphone recording"
 msgstr "zapis z mikrafona"
 
-msgid "Window previews"
-msgstr "Prahlady akon"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "minijaciury na paneli zadanniaŭ, pieraklučennie Alt+Tab"
 
@@ -3644,9 +4546,6 @@ msgstr "zapis ekrana z GPU"
 msgid "printscreen keys"
 msgstr "printscreen kłavišy"
 
-msgid "Share this desktop"
-msgstr "Abahulniennie hetaha pracoŭnaha stanka"
-
 msgid "rdp connect server"
 msgstr "padklučennie RDP, siervier"
 
@@ -3655,9 +4554,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin spałučennie translacyja"
-
-msgid "Connectivity"
-msgstr "Złučanasć"
 
 msgid "rdp port web https"
 msgstr "rdp port veb https"
@@ -3682,6 +4578,13 @@ msgstr "skaniravannie dakumienta, SANE"
 
 msgid "printer network share"
 msgstr "sietkavy pryntar, abahulniennie"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu adljustravannje pracoŭnaha stala paddača kadraŭ adaptyŭny mutter "
+"imhnjennyčastata abnaŭljennja zatrymka"
 
 msgid "NVIDIA driver"
 msgstr "drajvier NVIDIA"
@@ -3751,11 +4654,23 @@ msgstr "Nie ŭdałosia adlustravać bufier zachopu"
 msgid "Unsupported capture transform"
 msgstr "Niepadtrymlivajemaje pieraŭtvarennie zachopu"
 
+msgid "Cancelled"
+msgstr "Skasavany"
+
 msgid "Capture timed out"
 msgstr "Čas zachopu skončyŭsia"
 
-msgid "Start menu"
-msgstr "Mieniu zapusku"
+msgid "Wayland disconnected"
+msgstr "Wayland adklučany"
+
+msgid "All"
+msgstr "Usie"
+
+msgid "Open containing folder"
+msgstr "Adkryć utrymlivałnuju tečku"
+
+msgid "Could not open folder"
+msgstr "Nie ŭdałosia adkryć papku"
 
 msgid "Favorites"
 msgstr "Abranaje"
@@ -3781,16 +4696,6 @@ msgstr "Pošuk prahram i fajłaŭ"
 msgid "Try again"
 msgstr "Paspabavać znoŭ"
 
-msgid "All"
-msgstr "Usie"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Fajły"
-
-msgid "Files and folders"
-msgstr "Fajły i papki"
-
 msgid "Applications and files"
 msgstr "Prahramy i fajły"
 
@@ -3800,14 +4705,8 @@ msgstr "Pošuk prahram i fajłaŭ…"
 msgid "Search applications…"
 msgstr "Pošuk prahram…"
 
-msgid "New window"
-msgstr "Novaja akno"
-
-msgid "Open containing folder"
-msgstr "Adkryć utrymlivałnuju tečku"
-
-msgid "Searching…"
-msgstr "Pošuk…"
+msgid "Back to favorites"
+msgstr "Nazad da abranaha"
 
 msgid "File search unavailable"
 msgstr "Pošuk fajłaŭ niedastupny"
@@ -3825,20 +4724,17 @@ msgstr "Zahruzka prahram…"
 msgid "Search results"
 msgstr "Vyniki pošuku"
 
-msgid "Back to favorites"
-msgstr "Nazad da abranaha"
+msgid "No matching results"
+msgstr "Niama adpaviednych vynikaŭ"
 
 msgid "No applications available"
 msgstr "Niama dastupnych prahram"
 
-msgid "No matching results"
-msgstr "Niama adpaviednych vynikaŭ"
+msgid "Terminal is not installed"
+msgstr "Terminał nie ŭstalavany"
 
 msgid "This application is no longer available"
 msgstr "Hetaja prahrama bolš nie dastupnaja"
-
-msgid "Could not open file"
-msgstr "Nie ŭdałosia adkryć fajł"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Home"
@@ -3857,29 +4753,17 @@ msgstr "Fota"
 msgid "Videos"
 msgstr "Videa"
 
-msgid "Could not launch application"
-msgstr "Nie ŭdałosia zapuscić prahramu"
-
-msgid "Terminal is not installed"
-msgstr "Terminał nie ŭstalavany"
-
-msgid "Could not open folder"
-msgstr "Nie ŭdałosia adkryć papku"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Hetaja papka nie nastrojena abo nie isnuje"
 
-msgid "Checking whether this action is available…"
-msgstr "Pravierka dastupnasci hetaha dziejannia…"
+msgid "Log out?"
+msgstr "Zavjaršyc sjeans?"
 
-msgid "Authorization may be required"
-msgstr "Mahčyma, patrabujecca aŭtaryzacyja"
+msgid "Restart?"
+msgstr "Pjerazapuscic?"
 
-msgid "This action is unavailable on this system"
-msgstr "Hetaje dziejannie niedastupna na hetaj sistemie"
-
-msgid "Session manager unavailable"
-msgstr "Kiraŭnik sieansaŭ niedastupny"
+msgid "Shut down?"
+msgstr "Vyključyc?"
 
 msgid "Action could not be completed"
 msgstr "Nie ŭdałosia vykanać dziejannie"
@@ -3913,6 +4797,13 @@ msgstr "Diejańnie siłkavannia niedastupnaje"
 
 msgid "Welcome"
 msgstr "Vitajem"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Vykarystannje: uflinux-lockscreen --greeter | --moonlight | --lock "
+"|--preview [--private]"
 
 msgid "Wi-Fi password"
 msgstr "Parol Wi-Fi"
@@ -3953,12 +4844,6 @@ msgstr "Niama adpaviednaha paviedamlennia Samsung"
 
 msgid "No recognized device response"
 msgstr "Niama raspaznanaha adkazu pryłady"
-
-msgid "Left"
-msgstr "Łievy"
-
-msgid "Right"
-msgstr "Pravy"
 
 msgid "Case"
 msgstr "Futłiar"
@@ -4066,9 +4951,6 @@ msgstr "Indyviduałnaja hučnasc"
 
 msgid "Conversation awareness"
 msgstr "Uvaha da razmovy"
-
-msgid "Adaptive"
-msgstr "Adaptyŭnaje"
 
 msgid "Noise control"
 msgstr "Kiravannie šumam"
@@ -4271,9 +5153,6 @@ msgstr "Zvyčajna"
 msgid "Bass Boost"
 msgstr "Paviełičennie basoŭ"
 
-msgid "Flat"
-msgstr "Roŭna"
-
 msgid "Unknown preset"
 msgstr "Nieviadomy presiet"
 
@@ -4294,12 +5173,6 @@ msgstr "Sinchranizavac"
 
 msgid "Watch time"
 msgstr "Čas na hadzinniku"
-
-msgid "Model"
-msgstr "Madel"
-
-msgid "Manufacturer"
-msgstr "Vytvorca"
 
 msgid "HID++ request timed out"
 msgstr "Čas zapytu HID++ skončyŭsia"
@@ -4380,26 +5253,14 @@ msgstr "Vybarka vosi"
 msgid "Input features"
 msgstr "Mahčymasci ŭvodu"
 
-msgid "Blue"
-msgstr "Sini"
-
 msgid "Mint"
 msgstr "Miatny"
-
-msgid "Purple"
-msgstr "Fijałietavy"
 
 msgid "Amber"
 msgstr "Burštynavy"
 
-msgid "Red"
-msgstr "Čyrvony"
-
 msgid "Release"
 msgstr "Asłabic"
-
-msgid "Light"
-msgstr "Svietłaja"
 
 msgid "Firm"
 msgstr "Mocna"
@@ -4628,9 +5489,6 @@ msgstr "Jašče adna zmiena ekrana čakaje"
 msgid "Display event polling failed"
 msgstr "Nie ŭdałosia apytać padziei ekrana"
 
-msgid "Wayland disconnected"
-msgstr "Wayland adklučany"
-
 msgid "Output manager disappeared"
 msgstr "Kiraŭnik vychadami znik"
 
@@ -4754,6 +5612,12 @@ msgstr "Niama pryłady z kiravalnaj jarkasciu"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Pacvierdžannie ekrana sastareła abo adnosicca da inšaha akna"
 
+msgid "The selected mouse is no longer available"
+msgstr "Vybranaja myš užo niedastupnaja"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Hetaja nalada niedastupnaja dlia hetaha typu prylad"
+
 msgid "Invalid capture state"
 msgstr "Niapravilny stan zachopu"
 
@@ -4770,14 +5634,17 @@ msgid "Invalid NVIDIA state"
 msgstr "Niapravilny stan NVIDIA"
 
 msgid ""
-"External-display brightness is unavailable. An active local session and "
-"DDC/CI support are required."
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
 msgstr ""
 "JArkasc zniešniaha ekrana niedastupnaja. Patrabujecca aktyŭnaja łakałnaja "
 "siesija i padtrymka DDC/CI."
 
 msgid "Invalid boot state"
 msgstr "Niapravilny stan zahruzki"
+
+msgid "Invalid system response"
+msgstr "Niapravilny adkaz systemy"
 
 msgid "Unknown brightness device"
 msgstr "Nieviadomaja pryłada kiravannia jarkasciu"
@@ -4823,6 +5690,9 @@ msgstr "Špalery pieravyšajuć limit pamiaci ŭ 16 miehapiksielaŭ"
 
 msgid "Wallpaper worker failed"
 msgstr "Pamyłka pracesu špaler"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Hetaje spalučennie ŭžo vykarystoŭvajecca abo niedastupnaje."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Uviadzicie PIN-kod, pakazany na pryładzie"
@@ -4960,6 +5830,9 @@ msgstr "Niapravilny kataloh «Zapampanni»"
 msgid "Request expired"
 msgstr "Termin zapytu skončyŭsia"
 
+msgid "Receiving"
+msgstr "Pryjom"
+
 msgid "Pair this device first"
 msgstr "Spačatku sparvajcie hetuju pryładu"
 
@@ -4978,6 +5851,9 @@ msgstr "Pryłada nie pryniała pieradaču"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth byŭ vyklučany"
 
+msgid "Sending"
+msgstr "Adpraŭka"
+
 msgid "Invalid transfer"
 msgstr "Niasapraŭdnaja pieradača"
 
@@ -4990,17 +5866,32 @@ msgstr "Pamier tekstu pavinien być ad 80% da 200%"
 msgid "Text settings are unavailable"
 msgstr "Nałady tekstu niedastupnyja"
 
+msgid "Could not start the haptics service"
+msgstr "Nie ŭdalosia zapuscicʼ službu haptyki"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Adkryjcie nalady ŭ razblakavanaj lakalʼnaj siesii"
+
+msgid "No haptic device connected"
+msgstr "Haptyčnaja prylada nie padkliučana"
+
+msgid "Haptics service busy"
+msgstr "Služba haptyki zaniataja"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Niapravilʼny identyfikatar profiliu myšy"
+
+msgid "Invalid power limit state"
+msgstr "Niapravilʼny stan abmiežavannia mahutnasci"
+
+msgid "Could not read device power limits"
+msgstr "Nie ŭdalosia pračytacʼ abmiežavanni mahutnasci prylady"
+
 msgid "Invalid Settings reply"
 msgstr "Niapraviłny adkaz Settings"
 
-msgid "Invalid system response"
-msgstr "Niapravilny adkaz systemy"
-
 msgid "Settings service is already running"
 msgstr "Słužba naład užo pracuje"
-
-msgid "The connection is no longer available"
-msgstr "Złučennie bolš niedastupnaje"
 
 msgid "Invalid ConnMan properties"
 msgstr "Niapravilnyja ŭłaścivaści ConnMan"
@@ -5023,6 +5914,13 @@ msgstr "Uklučycie Wi-Fi pierad skanavanniem"
 msgid "Connection disappeared"
 msgstr "Złučennie znikła"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Connman adchiliŭ {key} dlja {name}. Papjarednija polja ŭžo mahli byc "
+"užytyja;pravjercje padključennje."
+
 msgid "Not a networking operation"
 msgstr "Nie sietkavaja apieracyja"
 
@@ -5036,6 +5934,12 @@ msgstr "Termin zapytu na pravierku sapraŭdnasci skončyŭsia"
 msgid "Invalid desktop preferences"
 msgstr "Niapravilnyja nałady pracoŭnaha stała"
 
+msgid "Invalid window rule"
+msgstr "Niapravilʼnaje pravila akna"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Niapravilʼnaje abo paŭtornaje spalučennie klaviš"
+
 msgid "Missing parent directory"
 msgstr "Adsutničaje baćkauski kataloh"
 
@@ -5045,12 +5949,18 @@ msgstr "Hety vidarys špaler nie padtrymlivajecca"
 msgid "No connected display has a usable mode"
 msgstr "Nivodny padłučany dysplej nie maje prydatnaha režyma"
 
+msgid "Limited connectivity"
+msgstr "Abmježavanaje padključennje"
+
+msgid "Disconnecting…"
+msgstr "Adključennje…"
+
 msgid "ConnMan unavailable"
 msgstr "ConnMan niedastupny"
 
 msgid ""
-"Hidden network not found. Verify its name, signal and radio state, then scan"
-" again."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
 msgstr ""
 "Schavanaja sietka nie znajdziena. Praviercie jaje nazvu, sinyal i stan "
 "radyjo, zatym skanujcie znoŭ."
@@ -5058,47 +5968,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN niedastupny"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · abmiežavanaje złučennie"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Złučennie z {name}"
 
 msgid "Audio unavailable"
 msgstr "Aŭdyja niedastupnaje"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Huk"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hučnasc {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batareja {percent}% · zaradžajecca"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batareja {percent}% · razradžajecca"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batareja {percent}% · poŭna zaradžana"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batareja {percent}% · nie zaradžajecca"
 
 msgid "Battery level unavailable"
 msgstr "Uzrovien zaradu batarei niedastupny"
+
+msgid "Pointer speed is out of range"
+msgstr "Chutkascʼ kursora pa-za dyjapazonam"
+
+msgid "Scroll speed is out of range"
+msgstr "Chutkascʼ prakrutki pa-za dyjapazonam"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Vykarystoŭvajcie kolier u farmacie #RRGGBB."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Prazrystasc pavinna byc ad 0 da 100 pracentaŭ."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Tekstu patrebny kantrast nie mienš za 4.5:1 na kožnaj pavierchni."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Vybierycie niepaŭtornaje imia temy i kaliarovuju schiemu viersii 1."
+
+msgid "Invalid application selection"
+msgstr "Niapravilʼny vybar prahramy"
 
 msgid "Incomplete split"
 msgstr "Niepoŭny padzieł"
@@ -5247,8 +6166,14 @@ msgstr "Niapravilny maštab, aryjentacyja abo stanovišča dyspleja"
 msgid "Choose an advertised display mode"
 msgstr "Vybierycie prapanavany režym dyspleja"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Kiravannie VRR niedastupna ŭ hetaha kampazitara"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Adkliučycie 6-bitny kolier pierad ukliučenniem HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Zapytany režym kolieru niedastupny na hetym dyspliei"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "U hetym padključenni njedastupnyja režymy Adaptive-sync."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID pavinien zmiaščać 1–32 bajty"
@@ -5287,6 +6212,12 @@ msgstr "Dajcie złučenniu VPN nazvu da 64 simvałaŭ"
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Kancavy punkt VPN — nie sapraŭdnaje imia chosta abo adras"
 
+msgid "{key} is not a valid value"
+msgstr "{key} — njasapraŭdnaje značennje"
+
+msgid "The configuration is missing {required}"
+msgstr "U kanfihuracyi adsutničaje {required}"
+
 msgid "Not a VPN action"
 msgstr "Nie dziejannie VPN"
 
@@ -5294,8 +6225,7 @@ msgid "Boot configuration is busy"
 msgstr "Kanfihuracyja zahruzki zaniataja"
 
 msgid "The boot partition could not be found, or it is mounted read-only"
-msgstr ""
-"Razdzieł zahruzki nie znojdzieny abo ion mantavany tołki dłia čytannia"
+msgstr "Razdzieł zahruzki nie znojdzieny abo ion mantavany tołki dłia čytannia"
 
 msgid "The boot entries disagree about the mitigation setting"
 msgstr "Zapisy zahruzki nie zhadžajucca adnosna paramietra zmiakčennia"
@@ -5332,6 +6262,25 @@ msgstr "Pryłada nie pryniała pieradaču"
 msgid "The boot partition is missing"
 msgstr "Razdzieł zahruzki adsutničaje"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr ""
+"Čakaŭsia padkliučany haptyčny sokiet, jaki naliežycʼ tamu, chto vyklikaŭ"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Jadro, jakoje pracuje, nie zabiaspiečvaje haptyku UFlinux"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Niesumiaščalʼny interfiejs jadra haptyki UFlinux"
+
+msgid "Invalid controller connection"
+msgstr "Niapravilʼnaje zlučennie kantroliera"
+
+msgid "Too many active haptics endpoints"
+msgstr "Zanadta šmat aktyŭnych kančatkovych punktaŭ haptyki"
+
+msgid "Cannot start the haptics worker"
+msgstr "Niemahčyma zapuscicʼ praces haptyki"
+
 msgid "Monitor worker is unavailable"
 msgstr "Praces manitora niedastupny"
 
@@ -5356,12 +6305,15 @@ msgstr "Dostup da aparatnaha zabiespiačennia manitora patrabuje root"
 msgid "Invalid monitor request"
 msgstr "Niapravilny zapyt manitora"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Nje ŭdalosja vykanac apjeracyju z manitoram ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Manitor viarnuŭ niapravilny dyjapazon jarkasci"
 
 msgid ""
-"The monitor did not return a complete capabilities list. Common controls are"
-" checked directly."
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
 msgstr ""
 "Manitor nie viarnuŭ poŭny spis mahčymasciej. Ahułnyja ełiemienty kiravannia "
 "praviarajucca napramuju."
@@ -5369,8 +6321,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Manitor nie daje zapisvalnaha kiravannia dla hetaj funkcyi"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Manitor pavjedamiŭ {actual} paslja zapisu"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Značennie pa-za padtrymlivajemym dyjapazonam kiravannia manitora"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Njama adkazu Ddc/ci praz Displayport Mst. Pravjercje naladu Ddc/ci manitora "
+"abopasprabujcje pramaje padključennje."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitor adklučyŭsia abo źmianiŭsia jahony identyfikator"
@@ -5387,11 +6349,17 @@ msgstr "Profil zmiaščaje dubl funkcyi manitora"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profil zmiaščaje funkcyju, jakuju nielha adnavić"
 
+msgid "VCP {code} is unavailable"
+msgstr "Vcp {code} njedastupny"
+
 msgid "A driver operation is already running"
 msgstr "Apieracyja drejvera ŭžo vykonvajecca"
 
 msgid "PC setup is not pending"
 msgstr "Nałada PK nie čakaje vykanannia"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nie ŭdalosia pračytacʼ viersiju zahruzačnaha jadra drajviera hrafiki"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Padrychtoŭka initramfs NVIDIA patrabuje root na x86_64"
@@ -5399,11 +6367,18 @@ msgstr "Padrychtoŭka initramfs NVIDIA patrabuje root na x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Adsutničaje jadro NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Dlja zahruzačnaha jadra {version} njama adpavjednych ustaljavanych moduljaŭ"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Niapravilny šlach kanfihuracyi mkinitfs"
 
 msgid "Invalid initramfs path"
 msgstr "Niapravilny šlach initramfs"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Nie chapaje initramfs drajviera hrafiki"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Pieranos zapisaŭ zahruzki NVIDIA patrabuje root"
@@ -5423,6 +6398,23 @@ msgstr "Hienieratar mieniu zahruzki nie stvaryŭ zapisaŭ"
 msgid "The package database is unreadable"
 msgstr "Baza danych pakietaŭ nie čytajecca"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Pierakliučennie drajvieraŭ hrafiki patrabuje ŭstaliavanuju sistemu x86_64"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA padtrymlivaje nie ŭsie vyjaŭlienyja karty hrafiki NVIDIA"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER pakulʼ nie siertyfikavany dlia ŭsich vyjaŭlienych hrafičnych kart "
+"NVIDIA"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Vybrany drajvier hrafiki časova niedastupny ŭ repazitary pakietaŭ"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nie ŭdałosia znajsci zapis zahruzki NVIDIA Standard"
 
@@ -5440,6 +6432,12 @@ msgstr "Nie ŭdałosia pračytać zapisy zahruzki."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "JAdro nie paviedamiła ab razbłakiroŭcy hetaha GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} adchiliŭ apjeracyju"
+
+msgid "{executable} timed out"
+msgstr "Čas čakannja {executable} zakončyŭsja"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Dla hetaj apieracyi nie vyznačana praviła aŭtaryzacyi"
@@ -5469,8 +6467,8 @@ msgid ""
 "Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
 "an open network"
 msgstr ""
-"Vykarystoŭvajcie SSID daŭžynioj 1–32 bajty i parolnuju frazu z 8–63 simvałaŭ"
-" abo biez frazy dla adkrytaj sietki"
+"Vykarystoŭvajcie SSID daŭžynioj 1–32 bajty i parolnuju frazu z 8–63 simvałaŭ "
+"abo biez frazy dla adkrytaj sietki"
 
 msgid "Unknown operation"
 msgstr "Nieviadomaja apieracyja"
@@ -5521,6 +6519,43 @@ msgstr "Nie ŭdajecca ahladzieć sistemnyja inhibitary siłkavannia"
 
 msgid "A running application is blocking this power action"
 msgstr "Zapuščanaje prykładannie błakuje heta dziejannie siłkavannia"
+
+msgid "The driver refused the power limit"
+msgstr "Drajvier admoviŭ abmiežavannie mahutnasci"
+
+msgid "Could not read back the power limit"
+msgstr "Nie ŭdalosia paŭtorna pračytacʼ abmiežavannie mahutnasci"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Abstaliavannie nie zachavala zapatrabavanaje abmiežavannie"
+
+msgid "Power limits are busy"
+msgstr "Abmiežavanni mahutnasci zaniatyja"
+
+msgid "This power limit is no longer available"
+msgstr "Hetaje abmiežavannie mahutnasci ŭžo niedastupnaje"
+
+msgid "There is no original power limit to restore"
+msgstr "Niama aryhinnaha abmiežavannia mahutnasci dlia adnaŭliennia"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr ""
+"Zapatrabavanaje abmiežavannie mahutnasci pa-za rehuliavalʼnym dyjapazonam"
+
+msgid "Could not save the original power limit"
+msgstr "Nie ŭdalosia zachavacʼ aryhinnaje abmiežavannie mahutnasci"
+
+msgid "The power management tool failed"
+msgstr "Srodak kiravannia mahutnasci nie spracavaŭ"
+
+msgid "The power management tool timed out"
+msgstr "Srodak kiravannia mahutnasci pieravysiŭ čas"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Drajvier Ryzen SMU niedastupny"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} nje z'jaŭljajecca naladžanym pryntaram"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "U hetym vobrazy adsutničaje testavaja staronka CUPS"
@@ -5633,8 +6668,7 @@ msgstr ""
 msgid "Keep at least one administrator who can sign in."
 msgstr "Pakinicie choć adnaho administratora, jaki moža ŭjści."
 
-msgid ""
-"The user was removed, but some files remain in /home/.uflinux-removed/."
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
 msgstr ""
 "Karystalnik vydaleny, ale niekatoryja fajły zastajucca ŭ /home/.uflinux-"
 "removed/."
@@ -5656,6 +6690,12 @@ msgstr "Vybar profilu sistemnaj enierhii"
 msgid "Authorization is required to change the power profile"
 msgstr "Dla zmieny profilu enierhii patrabujecca aŭtaryzacyja"
 
+msgid "Change device power limits"
+msgstr "Zmianicʼ abmiežavanni mahutnasci prylady"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Patrabujecca aŭtaryzacyja dlia zmianiennia abmiežavanniaŭ mahutnasci"
+
 msgid "Configure physical power-button behavior"
 msgstr "Nastrojka pavodzin fizičnaj knopki sił"
 
@@ -5667,8 +6707,15 @@ msgstr "Kiravańnie łakalnymi rachunkami karystalnikaŭ"
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
-"Patrabujecca zaćviardžeńnie administratora, kab kiravać łakalnymi rachunkami"
-" karystalnikaŭ"
+"Patrabujecca zaćviardžeńnie administratora, kab kiravać łakalnymi rachunkami "
+"karystalnikaŭ"
+
+msgid "Change the sign-in theme"
+msgstr "Zmianicʼ temu ŭvachodu"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr ""
+"Dlia zmianiennia temy ŭvachodu patrabujecca zacviardžennie administratara"
 
 msgid "Change the sign-in background"
 msgstr "Zmianić fon ekranu ŭchodu"
@@ -5687,8 +6734,8 @@ msgstr ""
 msgid ""
 "Change how the system boots: CPU vulnerability mitigations and the boot menu"
 msgstr ""
-"Zmianić sposab zahruzki sistemy: srodki abarony ad urazlivasciej CP i mieniu"
-" zahruzki"
+"Zmianić sposab zahruzki sistemy: srodki abarony ad urazlivasciej CP i mieniu "
+"zahruzki"
 
 msgid "Authentication is required to change how the system boots"
 msgstr "Dla zmieny sposabu zahruzki sistemy patrabujecca aŭtentyfikacyja"
@@ -5720,6 +6767,9 @@ msgstr "Uklučyć drukavannie i skanavannie, kiravać pryntarami"
 msgid "Authentication is required to change printing settings"
 msgstr "Dla zmieny paramietraŭ drukavannia patrabujecca aŭtentyfikacyja"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "Vybierycie drajvier hrafiki dlia GPU NVIDIA"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "Dla zmieny drajviera hrafiki patrabujecca aŭtentyfikacyja"
 
@@ -5736,711 +6786,12 @@ msgstr "Uklučyć abo vyklučyć Bluetooth"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Dla zmieny stanu chartavannia Bluetooth patrabujecca aŭtaryzacyja"
 
-msgid "On-screen display"
-msgstr "Ekrannaje adliustravannie"
-
-msgid "Built-in display"
-msgstr "Ubudavany ekran"
-
-msgid ""
-"add device pair scan connect devices headphones earbuds radio noise "
-"cancelling anc"
-msgstr ""
-"dadacʼ prylada spalučennie pošuk padlučennie prylady navušniki ŭklady radyjo"
-" padaŭliennie šumu anc"
-
-msgid "Driver for the next boot"
-msgstr "Drajvier dlia nastupnaj zahruzki"
-
-msgid "Apply driver selection"
-msgstr "Užycʼ vybar drajviera"
-
-msgid "{driver} is in use."
-msgstr "Vykarystoŭvajecca {driver}."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Da vyjaŭlienych kart NVIDIA nie pryviazany nivodny drajvier hrafiki."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA padtrymlivaje nie ŭsie vyjaŭlienyja karty hrafiki NVIDIA."
-
-msgid ""
-"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr ""
-"NVDRIVER pakulʼ nie siertyfikavany dlia ŭsich vyjaŭlienych hrafičnych kart "
-"NVIDIA."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER časova niedastupny ŭ repazitary pakietaŭ."
-
-msgid ""
-"NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr ""
-"NVDRIVER z'jaŭliajecca ekspierymientalʼnym. Standartnaje jadro dastupnaje ŭ "
-"dadatkovych opcyjach."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER viersija {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Spadčynnaje hrafika NVIDIA"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "Vybierycie drajvier hrafiki dlia GPU NVIDIA"
-
-msgid ""
-"The selected graphics driver is temporarily unavailable from the package "
-"repository"
-msgstr "Vybrany drajvier hrafiki časova niedastupny ŭ repazitary pakietaŭ"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr ""
-"Pierakliučennie drajvieraŭ hrafiki patrabuje ŭstaliavanuju sistemu x86_64"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA padtrymlivaje nie ŭsie vyjaŭlienyja karty hrafiki NVIDIA"
-
-msgid ""
-"NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr ""
-"NVDRIVER pakulʼ nie siertyfikavany dlia ŭsich vyjaŭlienych hrafičnych kart "
-"NVIDIA"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nie ŭdalosia pračytacʼ viersiju zahruzačnaha jadra drajviera hrafiki"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Nie chapaje initramfs drajviera hrafiki"
-
-msgid "Mouse"
-msgstr "Myš"
-
-msgid "Touchpad"
-msgstr "Sensarnaja paneli"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "Hrafičny planšet"
-
-msgid "No pointing devices connected"
-msgstr "Niama padlučanych ukazalʼnych prylad"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Lakalʼnyja ukazalʼnyja prylady niedastupnyja ŭ hetaj siesii"
-
-msgid "Pointer"
-msgstr "Kursor"
-
-msgid "Device default"
-msgstr "Pradvyznačennie prylady"
-
-msgid "Acceleration profile"
-msgstr "Profilʼ paskarennia"
-
-msgid "Pointer speed"
-msgstr "Chutkascʼ kursora"
-
-msgid "Scrolling"
-msgstr "Prakrutka"
-
-msgid "Scroll speed"
-msgstr "Chutkascʼ prakrutki"
-
-msgid "Natural scrolling"
-msgstr "Naturalʼnaja prakrutka"
-
-msgid "Buttons and tapping"
-msgstr "Knopki i daličennie"
-
-msgid "Left-handed buttons"
-msgstr "Knopki dlia łievaš"
-
-msgid "Middle-click emulation"
-msgstr "Emuliacyja siaredniaj knopki"
-
-msgid "Tap to click"
-msgstr "Daknicie, kab pstryknuci"
-
-msgid "Disable while typing"
-msgstr "Vykliučycʼ padčas naboru"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Hetaja nalada niedastupnaja dlia hetaha typu prylad"
-
-msgid "Pointer speed is out of range"
-msgstr "Chutkascʼ kursora pa-za dyjapazonam"
-
-msgid "Scroll speed is out of range"
-msgstr "Chutkascʼ prakrutki pa-za dyjapazonam"
-
-msgid "Pointing Devices"
-msgstr "Ukazalʼnyja prylady"
-
-msgid ""
-"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat"
-" adaptive pointer speed natural scrolling"
-msgstr ""
-"myš sensarnaja panelʼ trackpoint trackball hrafika planšet pieram "
-"paskarennie ploskaje adaptyŭnaje kursor chutkascʼ naturalʼnaja prakrutka"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "Pakiet pracesara {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "Abmiežavannie mahutnasci {device}"
-
-msgid "Restore default"
-msgstr "Adnavińĉcʼ pradvyznačennie"
-
-msgid "Restore original"
-msgstr "Adnavicʼ aryhinnaje"
-
-msgid "Could not read device power limits"
-msgstr "Nie ŭdalosia pračytacʼ abmiežavanni mahutnasci prylady"
-
-msgid "Power limits"
-msgstr "Abmiežavanni mahutnasci"
-
-msgid "Checking device power limits…"
-msgstr "Pravierka abmiežavanniaŭ mahutnasci prylady…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "U hetaj sistemie nielʼha zmianicʼ abmiežavanni mahutnasci."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr ""
-"Mikraprahrama abo zmiena režymu mahutnasci moža skinucʼ hetyja abmiežavanni."
-
-msgid "Power limit"
-msgstr "Abmiežavannie mahutnasci"
-
-msgid "Power limit device"
-msgstr "Prylada abmiežavannia mahutnasci"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp abmiežavannie mahutnasci vat vaty cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "Niapravilʼny stan abmiežavannia mahutnasci"
-
-msgid "The driver refused the power limit"
-msgstr "Drajvier admoviŭ abmiežavannie mahutnasci"
-
-msgid "Could not read back the power limit"
-msgstr "Nie ŭdalosia paŭtorna pračytacʼ abmiežavannie mahutnasci"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Abstaliavannie nie zachavala zapatrabavanaje abmiežavannie"
-
-msgid "Power limits are busy"
-msgstr "Abmiežavanni mahutnasci zaniatyja"
-
-msgid "This power limit is no longer available"
-msgstr "Hetaje abmiežavannie mahutnasci ŭžo niedastupnaje"
-
-msgid "There is no original power limit to restore"
-msgstr "Niama aryhinnaha abmiežavannia mahutnasci dlia adnaŭliennia"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr ""
-"Zapatrabavanaje abmiežavannie mahutnasci pa-za rehuliavalʼnym dyjapazonam"
-
-msgid "Could not save the original power limit"
-msgstr "Nie ŭdalosia zachavacʼ aryhinnaje abmiežavannie mahutnasci"
-
-msgid "The power management tool failed"
-msgstr "Srodak kiravannia mahutnasci nie spracavaŭ"
-
-msgid "The power management tool timed out"
-msgstr "Srodak kiravannia mahutnasci pieravysiŭ čas"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Drajvier Ryzen SMU niedastupny"
-
-msgid "Change device power limits"
-msgstr "Zmianicʼ abmiežavanni mahutnasci prylady"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Patrabujecca aŭtaryzacyja dlia zmianiennia abmiežavanniaŭ mahutnasci"
-
-msgid ""
-"This mouse shares the default settings because it cannot be identified "
-"separately."
-msgstr ""
-"Hetaja myš vykarystoŭvaje ahulʼnyja pradvyznačanyja nalady, bo jaje nielʼha "
-"adroznicʼ asobna."
-
-msgid "The selected mouse is no longer available"
-msgstr "Vybranaja myš užo niedastupnaja"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Niapravilʼny identyfikatar profiliu myšy"
-
-msgid "Buttons"
-msgstr "Knopki"
-
-msgid "Use shared setting"
-msgstr "Vykarystacʼ ahulʼnuju naladu"
-
-msgid "Connected mice"
-msgstr "Padlučanyja myšy"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"Pierasoŭvajcie akno pamiž pracoŭnymi stalami praz Super+Ctrl+Shift+Left abo "
-"Right."
-
-msgid ""
-"Give the active app more CPU time under load and protect video memory for "
-"full-screen apps on supported GPUs."
-msgstr ""
-"Davajcie aktyŭnaj prahramie bolʼš času CP pad nahruzkaj i abaraniajcie "
-"videapamiacʼ dlia poŭnaekrannych prahram na padtrymlivanych GPU."
-
-msgid "Slow"
-msgstr "Pavolʼna"
-
-msgid "Fast"
-msgstr "Chutka"
-
-msgid "Show desktop"
-msgstr "Pakazacʼ pracoŭny stol"
-
-msgid "Minimize window"
-msgstr "Zharnucʼ akno"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr ""
-"Nacisnicie novaje spalučennie z Super, Ctrl abo Alt. Nacisnicie Esc, kab "
-"skasavacʼ."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Hetaje spalučennie ŭžo vykarystoŭvajecca. Pasprabujcie inšaje."
-
-msgid "Window rules"
-msgstr "Pravily akonaŭ"
-
-msgid ""
-"Choose where apps open. The first matching rule applies to each new window."
-msgstr ""
-"Vybierycie, dzie adkryvajucca prahramy. Da kožnaha novaha akna ŭžyvajecca "
-"pieršaje adpaviednaje pravila."
-
-msgid "New Rule"
-msgstr "Novaje pravila"
-
-msgid "Remove rule"
-msgstr "Vydalicʼ pravila"
-
-msgid "Default position"
-msgstr "Pradvyznačanaja pazicyja"
-
-msgid "Centered"
-msgstr "Pa centry"
-
-msgid "Maximized"
-msgstr "Razhornuta"
-
-msgid "Full screen"
-msgstr "Poŭny ekran"
-
-msgid "Always on top"
-msgstr "Zaŭsiody naviersie"
-
-msgid "New Window Rule"
-msgstr "Novaje pravila akna"
-
-msgid ""
-"Enter the application ID or X11 window class. Leave optional fields blank to"
-" match any title or display."
-msgstr ""
-"Uviadzicie identyfikatar prahramy abo klas akna X11. Pakinʼcie "
-"nieabaviazkovyja pali pustymi, kab padychodzila da łiuboj nazvy abo "
-"dysplieja."
-
-msgid "Application ID"
-msgstr "Identyfikatar prahramy"
-
-msgid "Title contains"
-msgstr "Nazva zmiaščaje"
-
-msgid "Display connector"
-msgstr "Raz'jom dysplieja"
-
-msgid "Open as"
-msgstr "Adkrycʼ jak"
-
-msgid "0 uses the current desktop"
-msgstr "0 vykarystoŭvaje biahučy pracoŭny stol"
-
-msgid "Add Rule"
-msgstr "Dadacʼ pravila"
-
-msgid "Power saving"
-msgstr "Enierhazbieražennie"
-
-msgid "High performance"
-msgstr "Vysokaja pradukcyjnasci"
-
-msgid "Graphics cards"
-msgstr "Hrafičnyja karty"
-
-msgid "Integrated graphics"
-msgstr "Intehravanaja hrafika"
-
-msgid "Discrete graphics"
-msgstr "Dyskretnaja hrafika"
-
-msgid "Graphics processor"
-msgstr "Hrafičny pracesar"
-
-msgid ""
-"GPU selection requires two or more compatible graphics cards. Applications "
-"currently use the system default."
-msgstr ""
-"Vybar GPU patrabuje dzvie abo bolʼš sumiaščalʼnych hrafičnych kart. Prahramy"
-" ciapier vykarystoŭvajucʼ pradvyznačany varyjant sistemy."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr ""
-"Niekatoryja drajviery hrafiki nie padtrymlivajucʼ vybar asobnaj karty."
-
-msgid "Application preferences"
-msgstr "Pieravahi prahram"
-
-msgid ""
-"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
-"their own graphics card."
-msgstr ""
-"Kab prahrama vykarystoŭvala pieravažnuju GPU, calkam zakryjecie i znoŭ "
-"adkryjcie jaje. Niekatoryja prahramy vybirajucʼ ulasnuju hrafičnuju kartu."
-
-msgid "Customized"
-msgstr "Ulasny"
-
-msgid "Search applications"
-msgstr "Pošuk prahram"
-
-msgid "No matching applications"
-msgstr "Niama adpaviednych prahram"
-
-msgid "Reset to Automatic"
-msgstr "Skinucʼ na Aŭtamatyčna"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (karystalʼnik)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (sistema)"
-
-msgid "Native"
-msgstr "Natyŭny"
-
-msgid "System default"
-msgstr "Sistemnaje pradvyznačennie"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU niedastupnaja · Vykarystoŭvajecca Aŭtamatyčna"
-
-msgid "Specific GPU"
-msgstr "Kankretnaja GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Uvod ad pera apracoŭvaje kampazitar."
-
-msgid "UFLinux test page"
-msgstr "Testavaja staronka UFLinux"
-
-msgid "Teal"
-msgstr "Biruzovy"
-
-msgid "Green"
-msgstr "Zialiony"
-
-msgid "Yellow"
-msgstr "Žoŭty"
-
-msgid "Orange"
-msgstr "Aranžavy"
-
-msgid "Pink"
-msgstr "Ružovy"
-
-msgid "Slate"
-msgstr "Slaniec"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Tema ŭžyta. Kab abnavicʼ koliery, adkryjcie prahramy i braŭzier znoŭ."
-
-msgid "Accent color"
-msgstr "Akcentny kolier"
-
-msgid "Themes"
-msgstr "Temy"
-
-msgid "Custom themes"
-msgstr "Ulasnyja temy"
-
-msgid "Duplicate"
-msgstr "Dubliavaci"
-
-msgid "Edit"
-msgstr "Redahavaci"
-
-msgid "Import…"
-msgstr "Impartavacʼ…"
-
-msgid "Export…"
-msgstr "Ekspartavacʼ…"
-
-msgid "Delete"
-msgstr "Vydalici"
-
-msgid "Create theme"
-msgstr "Stvarycʼ temu"
-
-msgid "Copy"
-msgstr "Skapijavaci"
-
-msgid "Blur and transparency"
-msgstr "Razmyccio i prazrystasci"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Vysoki kantrast časova adkliučaje ŭlasnyja koliery i razmyccio."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Pomiekčvaje fon za paneliami i padtrymlivajemymi eliemientami."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr ""
-"Sucelʼny fon vykarystoŭvajecca, pakulʼ aparatnaje razmyccio niedastupnaje."
-
-msgid "Flatpak themes"
-msgstr "Temy Flatpak"
-
-msgid "Restore default theme"
-msgstr "Adnavicʼ pradvyznačanuju temu"
-
-msgid "Delete this theme?"
-msgstr "Vydalicʼ hetuju temu?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Pracoŭny stol vierniecca da pradvyznačanaj kaliarovaj schiemy."
-
-msgid "UFlinux themes"
-msgstr "Temy UFlinux"
-
-msgid "Choose a local file."
-msgstr "Vybierycie lakalʼny fajl."
-
-msgid "Invalid theme file"
-msgstr "Niapravilʼny fajl temy"
-
-msgid "Custom theme"
-msgstr "Ulasnaja tema"
-
-msgid "Dark"
-msgstr "Ciomnaja"
-
-msgid "View"
-msgstr "Prahliad"
-
-msgid "Sidebar"
-msgstr "Bakavaja paneli"
-
-msgid "Header bar"
-msgstr "Vierchniaja paneli"
-
-msgid "Card"
-msgstr "Kartka"
-
-msgid "Save and apply"
-msgstr "Zachavacʼ i ŭžyci"
-
-msgid "That theme name is already in use."
-msgstr "Hetaje imia temy ŭžo vykarystoŭvajecca."
-
-msgid "The theme library is full."
-msgstr "Biblijateka tem zapoŭniena."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Užyvacʼ temy da prahram Flatpak"
-
-msgid "No Flatpak apps installed."
-msgstr "Prahramy Flatpak nie ŭstaliavany."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr ""
-"Kab poŭnasciu aformicʼ GTK 3, ustaliajcie abiedzvie temy Flatpak adw-gtk3."
-
-msgid "Could not list Flatpak apps."
-msgstr "Nie ŭdalosia atrymacʼ spis prahram Flatpak."
-
-msgid "Sign-in theme"
-msgstr "Tema ŭvachodu"
-
-msgid ""
-"Applies to local and Moonlight sign-in for everyone. Custom colors are "
-"copied to this device."
-msgstr ""
-"Užyvajecca pry lakalʼnym uvachodzie i praz Moonlight dlia ŭsich. Ulasnyja "
-"koliery kapirujucca na hetuju pryladu."
-
-msgid "Theme"
-msgstr "Tema"
-
-msgid "Sign-in theme saved"
-msgstr "Tema ŭvachodu zachavana"
-
-msgid ""
-"Drag a window to the top center and release it over a tile. Drag to another "
-"part of the top edge to maximize."
-msgstr ""
-"Pieraciahnicie akno ŭviersie pa centry i adpuscicie na plitku. Kab "
-"razharnucʼ akno, pieraciahnicie na inšuju častku vierchniaha kraju."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Adliehlascʼ vakol prymacavanych akonaŭ, u lahičnych piksieliach"
-
-msgid "Resume recording"
-msgstr "Uznavicʼ zapis"
-
-msgid "Software encoding"
-msgstr "Prahramnaje kadziravannie"
-
-msgid "High dynamic range (HDR)"
-msgstr "Šyroki dynamičny dyjapazon (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6-bitny kolier (tolʼki SDR)"
-
-msgid ""
-"Reduce color precision to allow higher resolutions or refresh rates on some "
-"displays."
-msgstr ""
-"Zmianšaje dakladnascʼ kolieru, kab dazvolicʼ bolʼšy dazvol abo častatu "
-"abnaŭliennia na niekatorych dyspliejach."
-
-msgid "Plugged in"
-msgstr "Padkliučana da sietki"
-
-msgid ""
-"gpu applications graphics card power saving high performance integrated "
-"discrete graphics prime offload"
-msgstr ""
-"gpu prahramy hrafika karta enierhija aščadžennie vysokaja pradukcyjnascʼ "
-"intehravanaja dyskretnaja hrafika prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "haptyka vibracyja sensary hiejmpad siervier Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "koliery pradnalady ŭlasnaja schiema impartavannie ekspartavannie"
-
-msgid "highlight swatches"
-msgstr "akcent uzory"
-
-msgid "effects translucent glass"
-msgstr "efiekty paŭprazrystaje šklo"
-
-msgid "application colors"
-msgstr "prahrama koliery"
-
-msgid "login greeter colors"
-msgstr "uvachod pryvitannie koliery"
-
-msgid "This display supports SDR output only"
-msgstr "Hety dyspliej padtrymlivaje tolʼki vychad SDR"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Hetaje spalučennie ŭžo vykarystoŭvajecca abo niedastupnaje."
-
-msgid "Could not start the haptics service"
-msgstr "Nie ŭdalosia zapuscicʼ službu haptyki"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Adkryjcie nalady ŭ razblakavanaj lakalʼnaj siesii"
-
-msgid "No haptic device connected"
-msgstr "Haptyčnaja prylada nie padkliučana"
-
-msgid "Haptics service busy"
-msgstr "Služba haptyki zaniataja"
-
-msgid "Invalid window rule"
-msgstr "Niapravilʼnaje pravila akna"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Niapravilʼnaje abo paŭtornaje spalučennie klaviš"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "Vykarystoŭvajcie kolier u farmacie #RRGGBB."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Tekstu patrebny kantrast nie mienš za 4.5:1 na kožnaj pavierchni."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Vybierycie niepaŭtornaje imia temy i kaliarovuju schiemu viersii 1."
-
-msgid "Unknown theme or accent"
-msgstr "Nieviadomaja tema abo akcent"
-
-msgid "Invalid application selection"
-msgstr "Niapravilʼny vybar prahramy"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Adkliučycie 6-bitny kolier pierad ukliučenniem HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Zapytany režym kolieru niedastupny na hetym dyspliei"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr ""
-"Čakaŭsia padkliučany haptyčny sokiet, jaki naliežycʼ tamu, chto vyklikaŭ"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Jadro, jakoje pracuje, nie zabiaspiečvaje haptyku UFlinux"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Niesumiaščalʼny interfiejs jadra haptyki UFlinux"
-
-msgid "Invalid controller connection"
-msgstr "Niapravilʼnaje zlučennie kantroliera"
-
-msgid "Too many active haptics endpoints"
-msgstr "Zanadta šmat aktyŭnych kančatkovych punktaŭ haptyki"
-
-msgid "Cannot start the haptics worker"
-msgstr "Niemahčyma zapuscicʼ praces haptyki"
-
-msgid "Change the sign-in theme"
-msgstr "Zmianicʼ temu ŭvachodu"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr ""
-"Dlia zmianiennia temy ŭvachodu patrabujecca zacviardžennie administratara"
-
 msgid "Use a virtual haptic controller"
 msgstr "Vykarystoŭvacʼ virtualʼny haptyčny kantrolier"
 
 msgid "Authorization is required to create a virtual haptic controller"
 msgstr ""
-"Dlia stvarennia virtualʼnaha haptyčnaha kantroliera patrabujecca "
-"aŭtaryzacyja"
+"Dlia stvarennia virtualʼnaha haptyčnaha kantroliera patrabujecca aŭtaryzacyja"
 
 msgid "UFlinux Settings"
 msgstr "Nalady UFlinux"
@@ -6457,13 +6808,13 @@ msgstr ""
 
 msgid ""
 "Every change is applied by the UFlinux settings service as it is made, so "
-"the screen shows what the machine now does rather than what it will do after"
-" a restart. The same window runs during installation, where it asks only the"
-" questions an installed machine does not need to ask."
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
 msgstr ""
 "Kožnuju zmienu adrazu pry jaje vykananni ŭžyvaje služba nalad UFlinux, tamu "
-"ekran pakazvaje toje, što mašyna robicʼ zaraz, a nie toje, što budzie paslia"
-" pierazapusku. Hetaje ž akno pracuje padčas ustalioŭki, dzie zadaje tolʼki "
+"ekran pakazvaje toje, što mašyna robicʼ zaraz, a nie toje, što budzie paslia "
+"pierazapusku. Hetaje ž akno pracuje padčas ustalioŭki, dzie zadaje tolʼki "
 "tyja pytanni, jakija ŭstaliavanaj mašynie zadavacʼ nie treba."
 
 msgid "Audio"
@@ -6471,3 +6822,21 @@ msgstr "Aŭdyja"
 
 msgid "First release shipped with UFlinux."
 msgstr "Pieršy vypusk, apublikavany razam z UFlinux."
+
+msgid "Screen not locked"
+msgstr "Ekran nje zablakiravany"
+
+msgid "Log out to end this remote session."
+msgstr "Vyjdzicje, kab zavjaršyc hety addaljeny sjeans."
+
+msgid "The lock could not be acquired."
+msgstr "Nje ŭdalosja atrymac blakiroŭku."
+
+#~ msgid "New Window"
+#~ msgstr "Novaje akno"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Kiravannie VRR niedastupna ŭ hetaha kampazitara"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Hety dyspliej padtrymlivaje tolʼki vychad SDR"

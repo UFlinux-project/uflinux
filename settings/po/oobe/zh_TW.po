@@ -66,8 +66,28 @@ msgstr "鍵盤配置"
 msgid "Account"
 msgstr "帳號"
 
+msgid "Personalize your desktop"
+msgstr "個人化您的桌面"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "Dark"
+msgstr "深色"
+
 msgid "None"
 msgstr "無"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr "UFLinux 將下載 NVIDIA 驅動程式。設定完成後重新啟動以使用它。預設核心仍可在開機選單中使用。"
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "離線。稍後在設定中安裝 NVIDIA 驅動程式。"
+
+msgid "NVIDIA graphics detected"
+msgstr "已偵測到 NVIDIA 顯示卡"
 
 msgid "Invalid user name"
 msgstr "無效的使用者名稱"
@@ -133,6 +153,44 @@ msgstr "已略過的軟體"
 
 msgid "Could not install optional software"
 msgstr "無法安裝選用軟體"
+
+msgid "Photography & Design"
+msgstr "攝影與設計"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft、LightCraft 和 VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "排版與出版"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft、FigCraft 和 PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "影片、動畫與音訊"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft 和 LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft 和 OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD 與製造"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft 和 MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft 和 Blender"
+
+msgid "Office and Productivity"
+msgstr "辦公與生產力"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft、GridCraft、DeckCraft 和 NoteCraft"
 
 msgid "Development"
 msgstr "開發"
@@ -218,6 +276,15 @@ msgstr "密碼"
 msgid "Repeat password"
 msgstr "再次輸入密碼"
 
+msgid "Desktop layout"
+msgstr "桌面版面"
+
+msgid "Theme"
+msgstr "主題"
+
+msgid "Color mode"
+msgstr "色彩模式"
+
 msgid "Back"
 msgstr "返回"
 
@@ -255,6 +322,12 @@ msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
 msgstr "設定程序將繼續使用英文。桌面會使用您選擇的語言。"
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui 需要互動式終端機"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "用法：uflinux-installer-tui"
+
 msgid "Search"
 msgstr "搜尋"
 
@@ -272,6 +345,12 @@ msgstr "此鍵盤配置無法使用"
 
 msgid "Sign in with your new account to continue."
 msgstr "請使用您的新帳號登入以繼續。"
+
+msgid "Use defaults"
+msgstr "使用預設值"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "採用 UFlinux 版面與主題的深色模式"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux 設定"
@@ -412,7 +491,6 @@ msgstr "已中斷連線"
 msgid "Remove"
 msgstr "移除"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -424,6 +502,15 @@ msgstr "移除這個 VPN 連線?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "設定缺少 [Interface] 值"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "設定中缺少 [Peer] 值"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "設定中沒有 [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint 沒有主機"
 
 msgid "Open"
 msgstr "開啟"
@@ -440,7 +527,6 @@ msgstr "設定必須是 UTF-8 文字"
 msgid "The configuration file is too large"
 msgstr "設定檔太大"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -501,7 +587,6 @@ msgstr "未找到 Wi-Fi 網路"
 msgid "No wired connections"
 msgstr "沒有有線連線"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "另有 {count} 個網路未列入清單"
@@ -509,7 +594,6 @@ msgstr[0] "另有 {count} 個網路未列入清單"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身分驗證"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "連線到 {network}"
 
@@ -530,7 +614,6 @@ msgstr "若是開放網路，請將密碼欄位留空。網路名稱必須完全
 msgid "Connection"
 msgstr "連線"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -605,7 +688,6 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘記此連線"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -677,14 +759,12 @@ msgstr "躍點數"
 msgid "Remove route"
 msgstr "移除路由"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} 經由 {gateway} · 度量 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "此介面沒有活動路由。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -700,6 +780,15 @@ msgstr "匯入憑證或私鑰"
 
 msgid "Cannot read certificate"
 msgstr "無法讀取憑證"
+
+msgid "Certificate must be PEM text"
+msgstr "憑證必須是 PEM 文字"
+
+msgid "Certificate file is too large"
+msgstr "憑證檔案太大"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "無法匯入憑證/金鑰；請使用小於 128 KiB 的 PEM 檔案"
 
 msgid "Enterprise Wi-Fi"
 msgstr "企業 Wi-Fi"
@@ -752,38 +841,25 @@ msgstr "使用一開始選用的使用者名稱繼續設定"
 msgid "Choose a user name that is not already in use"
 msgstr "請選擇尚未被使用的使用者名稱"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft 和 OBS Studio"
+msgid "Limited connectivity"
+msgstr "連線受限"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft 和 Blender"
+msgid "Disconnecting…"
+msgstr "正在斷開連接…"
 
-msgid "Photography & Design"
-msgstr "攝影與設計"
+msgid "Unknown"
+msgstr "未知"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft、LightCraft 和 VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan 無法使用"
 
-msgid "Layout and Publishing"
-msgstr "排版與出版"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr "找不到隱藏網路。請確認其名稱、訊號與無線電狀態，然後重新掃描。"
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft、FigCraft 和 PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN 無法使用"
 
-msgid "Video, Animation and Audio"
-msgstr "影片、動畫與音訊"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft 和 LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD 與製造"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft 和 MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "辦公與生產力"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft、GridCraft、DeckCraft 和 NoteCraft"
+msgid "Not a networking operation"
+msgstr "這不是網路作業"

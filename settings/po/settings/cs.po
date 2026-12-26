@@ -16,7 +16,7 @@ msgid "Taskbar"
 msgstr "Hlavní panel"
 
 msgid "Desktop layout"
-msgstr "Rozložení plochy"
+msgstr "Rozvržení plochy"
 
 msgid "Search box"
 msgstr "Vyhledávací pole"
@@ -27,11 +27,23 @@ msgstr "Ikona vyhledávání"
 msgid "Hidden"
 msgstr "Skryté"
 
+msgid "Search"
+msgstr "Vyhledávání"
+
+msgid "Overview button"
+msgstr "Tlačítko přehledu"
+
+msgid "Show desktop button"
+msgstr "Tlačítko pro zobrazení plochy"
+
 msgid "Current desktop"
 msgstr "Aktuální plocha"
 
 msgid "All desktops"
 msgstr "Všechny plochy"
+
+msgid "Running apps"
+msgstr "Spuštěné aplikace"
 
 msgid "Search in Start and the taskbar"
 msgstr "Vyhledávání v nabídce Start a na hlavním panelu"
@@ -42,6 +54,18 @@ msgid ""
 msgstr ""
 "Hledání vyžaduje Soubory UFLinux. Výsledky z obsahu jsou omezeny na složky s "
 "povoleným indexováním obsahu."
+
+msgid "Show search in Start menu"
+msgstr "Zobrazovat vyhledávání v nabídce Start"
+
+msgid "Include files"
+msgstr "Zahrnout soubory"
+
+msgid "Include hidden files"
+msgstr "Zahrnout skryté soubory"
+
+msgid "Search file contents"
+msgstr "Prohledávat obsah souborů"
 
 msgid "Virtual desktops"
 msgstr "Virtuální plochy"
@@ -57,6 +81,12 @@ msgstr "Dynamické"
 msgid "Single desktop"
 msgstr "Jedna plocha"
 
+msgid "Desktops"
+msgstr "Plochy"
+
+msgid "Open Overview from a hot corner"
+msgstr "Otevírat přehled v aktivním rohu"
+
 msgid "Top left"
 msgstr "Vlevo nahoře"
 
@@ -68,6 +98,9 @@ msgstr "Vlevo dole"
 
 msgid "Bottom right"
 msgstr "Vpravo dole"
+
+msgid "Hot corner"
+msgstr "Aktivní roh"
 
 msgid "Corner delay (ms)"
 msgstr "Prodleva v rohu (ms)"
@@ -81,6 +114,9 @@ msgid ""
 msgstr ""
 "Při zátěži přidělit aktivní aplikaci více času procesoru a na podporovaných "
 "grafických kartách chránit videopaměť aplikací v režimu celé obrazovky."
+
+msgid "Prioritize the active app"
+msgstr "Upřednostňovat aktivní aplikaci"
 
 msgid "Motion"
 msgstr "Pohyb"
@@ -97,6 +133,9 @@ msgstr "Zapnuto"
 msgid "Off"
 msgstr "Vypnuto"
 
+msgid "Reduced motion"
+msgstr "Omezit pohyb"
+
 msgid "Animations"
 msgstr "Animace"
 
@@ -109,8 +148,29 @@ msgstr "Standardní"
 msgid "Fast"
 msgstr "Rychlé"
 
+msgid "Animation speed"
+msgstr "Rychlost animací"
+
+msgid "Open windows"
+msgstr "Otevírání oken"
+
+msgid "Close windows"
+msgstr "Zavírání oken"
+
+msgid "Minimize and restore"
+msgstr "Minimalizace a obnovení"
+
+msgid "Switch desktops"
+msgstr "Přepínání ploch"
+
 msgid "Overview"
 msgstr "Přehled"
+
+msgid "Move and resize windows"
+msgstr "Přesouvání a změna velikosti oken"
+
+msgid "Shell popups"
+msgstr "Vyskakovací nabídky"
 
 msgid "Show desktop"
 msgstr "Zobrazit plochu"
@@ -273,6 +333,46 @@ msgstr "GPU není k dispozici · Automatický výběr"
 msgid "Specific GPU"
 msgstr "Konkrétní GPU"
 
+msgid "Desktop rendering"
+msgstr "Vykreslování plochy"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER přepisuje tuto předvolbu. Abyste použili svou volbu, "
+"přihlaste se bez něj."
+
+msgid "Adaptive (default)"
+msgstr "Přizpůsobivé (výchozí)"
+
+msgid "Mutter"
+msgstr "\\tMutter"
+
+msgid "Immediate"
+msgstr "Okamžité"
+
+msgid "Frame scheduler"
+msgstr "Plánovač snímků"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Použijte vestavěné časování snímků Muttery."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr "Začněte vykreslovat co nejdříve. Může to zvýšit latenci vstupu."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Přizpůsobte časování obnovovací frekvenci každého displeje a zotavte se z "
+"vynechaných snímků."
+
+msgid "Applications"
+msgstr "Aplikace"
+
+msgid "NVIDIA Graphics"
+msgstr "Grafika NVIDIA"
+
 msgid "Date & Time"
 msgstr "Datum a čas"
 
@@ -361,6 +461,21 @@ msgstr "Načíst"
 msgid "Monitor information"
 msgstr "Informace o monitoru"
 
+msgid "Manufacturer"
+msgstr "Výrobce"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Serial number"
+msgstr "Sériové číslo"
+
+msgid "Connector"
+msgstr "Konektor"
+
+msgid "Device"
+msgstr "Zařízení"
+
 msgid "MCCS version"
 msgstr "Verze MCCS"
 
@@ -378,6 +493,9 @@ msgstr "Rozlišení a obnovovací frekvence plochy"
 
 msgid "Desktop variable refresh rate"
 msgstr "Proměnlivá obnovovací frekvence plochy"
+
+msgid "Unavailable on this connection"
+msgstr "Není dostupné na tomto připojení"
 
 msgid "Desktop HDR status"
 msgstr "Stav HDR plochy"
@@ -430,7 +548,6 @@ msgstr "Tento profil patří jinému monitoru"
 msgid "Restore monitor profile?"
 msgstr "Obnovit profil monitoru?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Obnova se zastavila po použití {applied} ovládání. {error}"
 
@@ -458,7 +575,6 @@ msgstr "Nainstalovat ovladač NVIDIA"
 msgid "No graphics driver is bound to the detected NVIDIA cards."
 msgstr "Ke zjištěným kartám NVIDIA není připojen žádný ovladač grafiky."
 
-#, rust-format
 msgid "{driver} is in use."
 msgstr "Používá se ovladač {driver}."
 
@@ -485,7 +601,6 @@ msgstr ""
 "NVDRIVER je experimentální. Standardní jádro je dostupné v pokročilých "
 "možnostech."
 
-#, rust-format
 msgid "NVDRIVER version {version}"
 msgstr "NVDRIVER verze {version}"
 
@@ -538,7 +653,6 @@ msgstr "Odebrat ovladač a vrátit se k původnímu jádru"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "V tomto počítači nebyla zjištěna žádná grafická karta NVIDIA."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -553,7 +667,6 @@ msgstr ""
 "Byl zjištěn grafický čip NVIDIA, ale pro tento počítač není publikován žádný "
 "ovladač NVIDIA."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -573,28 +686,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Ovladač je nainstalován. Restartujte pro dokončení."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " na {count} grafické kartě"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " na {count} grafických kartách"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Ovladač NVIDIA{version} se používá{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Ovladač je nainstalován, ale jeho kernel moduly nejsou zavedeny."
 
-#, rust-format
 msgid " version {version}"
 msgstr " verze {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Karty, které musí zůstat u ovladače nouveau: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "Identifikátor PCI {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · identifikátor zařízení {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -663,6 +777,9 @@ msgstr ""
 "Nabídka při startu slouží pro obnovu, detailní výpis při spouštění a "
 "nastavení firmwaru."
 
+msgid "Show the boot menu"
+msgstr "Zobrazit boot menu"
+
 msgid "The menu will appear at the next restart."
 msgstr "Nabídka se zobrazí při příštím restartu."
 
@@ -672,11 +789,9 @@ msgstr "Příští restart nabídku přeskočí."
 msgid "The boot entries could not be read."
 msgstr "Záznamy spouštěcí nabídky nelze načíst."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Nastaveno: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -684,7 +799,6 @@ msgstr ""
 "Nastaveno: {state}. Systém stále běží s obejitími {running}; změnu projevíte "
 "restartem."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Nastaveno: {state}. Systém běží s ochranou {running}."
@@ -780,6 +894,30 @@ msgstr "Soubory a dokumenty"
 msgid "Media"
 msgstr "Multimédia"
 
+msgid "Web browser"
+msgstr "Webový prohlížeč"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "File manager"
+msgstr "Správce souborů"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Images"
+msgstr "Obrázky"
+
+msgid "Music"
+msgstr "Hudba"
+
+msgid "Video"
+msgstr "Video"
+
 msgid "No application installed"
 msgstr "Není nainstalována žádná aplikace"
 
@@ -834,7 +972,6 @@ msgstr "Síťové a záložní servery"
 msgid "No time server is currently configured."
 msgstr "Není nastaven žádný časový server."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -843,6 +980,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan nejprve použije servery oznámené připojenou sítí, pak svůj nastavený "
 "záložní seznam."
+
+msgid "Automatic date and time"
+msgstr "Automatické datum a čas"
 
 msgid "Time zone"
 msgstr "Časové pásmo"
@@ -868,6 +1008,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "Místní čas"
+
+msgid "Hour"
+msgstr "Hodina"
+
+msgid "Minute"
+msgstr "Minuta"
+
+msgid "Second"
+msgstr "Sekunda"
 
 msgid "Set date and time"
 msgstr "Nastavit datum a čas"
@@ -895,6 +1044,9 @@ msgstr "Dlaždice"
 
 msgid "Style"
 msgstr "Styl"
+
+msgid "Window previews"
+msgstr "Náhledy oken"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Zobrazovat náhledy na hlavním panelu a při přepínání pomocí Alt+Tab."
@@ -975,7 +1127,6 @@ msgstr "Nejsou nakonfigurovány žádné tiskárny"
 msgid "1 printer is configured"
 msgstr "Je nakonfigurována 1 tiskárna"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "Počet nakonfigurovaných tiskáren: {count}"
 
@@ -985,11 +1136,9 @@ msgstr "Nebyly rozpoznány žádné skenery"
 msgid "1 scanner detected"
 msgstr "Byl rozpoznán 1 skener"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "Počet rozpoznaných skenerů: {count}"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Tisk je zapnutý, {printers}, {scanners}."
 
@@ -1042,7 +1191,6 @@ msgstr "Nastavit jako výchozí"
 msgid "Remove"
 msgstr "Odebrat"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -1134,6 +1282,13 @@ msgstr "Zadejte adresu"
 msgid "The address cannot contain spaces"
 msgstr "Adresa nesmí obsahovat mezery"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Adresa musí začínat na ipp://, https://, socket://, lpd://, smb://, dnssd:// "
+"nebo hp:"
+
 msgid "Desktop sharing"
 msgstr "Sdílení plochy"
 
@@ -1176,7 +1331,6 @@ msgstr "Obnovit stav"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight nevrátil párovací PIN."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -1199,7 +1353,6 @@ msgstr "Moonlight je vypnutý"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Pro použití Moonlight nainstalujte uflinux-rds-moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Žádost o párování od {client}"
 
@@ -1209,19 +1362,20 @@ msgstr "PIN zobrazený v aplikaci Moonlight"
 msgid "Enter client PIN"
 msgstr "Zadejte PIN klienta"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Odebrat klienta {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Služba Vzdálená plocha není na tomto systému nainstalována."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Vzdálená plocha je zapnutá a přijímá připojení na portu {port}."
 
 msgid "Remote Desktop is off."
 msgstr "Vzdálená plocha je vypnutá."
+
+msgid "Share this desktop"
+msgstr "Sdílet tuto plochu"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1317,7 +1471,6 @@ msgstr "Povolit RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hardwarová akcelerace"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Zjištěn hardwarový kodér: {device}."
 
@@ -1357,7 +1510,6 @@ msgstr "Ukončit relaci"
 msgid "Native client"
 msgstr "Nativní klient"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · připojeno {since}"
 
@@ -1442,7 +1594,6 @@ msgstr "Nahrávací program"
 msgid "GPU screen recorder"
 msgstr "Záznam obrazovky přes GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1479,9 +1630,6 @@ msgstr "Automaticky přizpůsobit text displeji"
 
 msgid "Align letters to pixels for small text"
 msgstr "Zarovnat písmena drobného textu na pixely"
-
-msgid "Text"
-msgstr "Text"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr ""
@@ -1582,7 +1730,7 @@ msgid "High contrast temporarily disables custom colors and blur."
 msgstr "Vysoký kontrast dočasně vypíná vlastní barvy a rozostření."
 
 msgid "This theme always uses solid backgrounds."
-msgstr "Tento motiv vždy používá neprůhledná pozadí."
+msgstr "Tento motiv vždy používá plné pozadí."
 
 msgid "This theme always uses transparency."
 msgstr "Tento motiv vždy používá průhlednost."
@@ -1655,7 +1803,7 @@ msgid "Card"
 msgstr "Karta"
 
 msgid "Window transparency (%)"
-msgstr "Průhlednost oken (%)"
+msgstr "Průhlednost okna (%)"
 
 msgid "Window background"
 msgstr "Pozadí okna"
@@ -1667,16 +1815,16 @@ msgid "Sidebar transparency (%)"
 msgstr "Průhlednost postranního panelu (%)"
 
 msgid "Header bars"
-msgstr "Záhlaví"
+msgstr "Záhlaví oken"
 
 msgid "Cards"
-msgstr "Karty"
+msgstr "Cards"
 
 msgid "Dialogs"
-msgstr "Dialogová okna"
+msgstr "Dialogy"
 
 msgid "Buttons and inputs"
-msgstr "Tlačítka a vstupní pole"
+msgstr "Tlačítka a pole"
 
 msgid "Desktop transparency (%)"
 msgstr "Průhlednost plochy (%)"
@@ -1684,14 +1832,11 @@ msgstr "Průhlednost plochy (%)"
 msgid "Start menu"
 msgstr "Nabídka Start"
 
-msgid "Search"
-msgstr "Vyhledávání"
-
 msgid "Quick settings"
 msgstr "Rychlé nastavení"
 
 msgid "Menus and popovers"
-msgstr "Nabídky a překryvná okna"
+msgstr "Nabídky a vyskakovací okna"
 
 msgid "Notifications"
 msgstr "Oznámení"
@@ -1700,13 +1845,13 @@ msgid "Volume and brightness"
 msgstr "Hlasitost a jas"
 
 msgid "Overview and snap layouts"
-msgstr "Přehled a rozložení oken"
+msgstr "Přehled a rozvržení přichycení"
 
 msgid "Lock and sign-in cards"
-msgstr "Karty zamykací a přihlašovací obrazovky"
+msgstr "Zámek a karty přihlášení"
 
 msgid "Reset transparency levels"
-msgstr "Obnovit úrovně průhlednosti"
+msgstr "Obnovit výchozí průhlednost"
 
 msgid "Save and apply"
 msgstr "Uložit a použít"
@@ -1719,9 +1864,6 @@ msgstr "Knihovna motivů je plná."
 
 msgid "Apply themes to Flatpak apps"
 msgstr "Použít motivy v aplikacích Flatpak"
-
-msgid "Applications"
-msgstr "Aplikace"
 
 msgid "No Flatpak apps installed."
 msgstr "Nejsou nainstalovány žádné aplikace Flatpak."
@@ -1751,10 +1893,10 @@ msgid "Sign-in theme saved"
 msgstr "Motiv přihlašovací obrazovky uložen"
 
 msgid "Desktop layout applied"
-msgstr "Rozložení plochy bylo použito"
+msgstr "Rozvržení plochy použito"
 
 msgid "Bottom"
-msgstr "Dole"
+msgstr "Dolů"
 
 msgid "Left"
 msgstr "Vlevo"
@@ -1763,16 +1905,22 @@ msgid "Right"
 msgstr "Vpravo"
 
 msgid "Top"
-msgstr "Nahoře"
+msgstr "Nahoru"
 
 msgid "Dock position"
-msgstr "Poloha doku"
+msgstr "pozice doky"
 
 msgid "Taskbar position"
-msgstr "Poloha hlavního panelu"
+msgstr "pozice hlavního panelu"
 
 msgid "Automatically hide dock"
-msgstr "Automaticky skrývat dok"
+msgstr "automaticky skrývat dok"
+
+msgid "Global menu"
+msgstr "Globální nabídka"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Zobrazovat nabídky podporovaných aplikací na horním panelu"
 
 msgid ""
 "Drag a window to the top center and release it over a tile. Drag to another "
@@ -1780,6 +1928,18 @@ msgid ""
 msgstr ""
 "Přetáhněte okno doprostřed horního okraje a pusťte ho nad dlaždicí. "
 "Přetažením do jiné části horního okraje okno maximalizujete."
+
+msgid "Tiling flyout"
+msgstr "Nabídka dlaždic"
+
+msgid "Show drag indicator"
+msgstr "Zobrazovat ukazatel přetažení"
+
+msgid "Placement preview"
+msgstr "Náhled umístění"
+
+msgid "Enable keyboard shortcut"
+msgstr "Povolit klávesovou zkratku"
 
 msgid "Low"
 msgstr "Nízká"
@@ -1814,7 +1974,9 @@ msgstr "Tím se odstraní vaše vlastní rozvržení."
 msgid "Restore"
 msgstr "Obnovit"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "Zobrazit {layout}"
+
 msgid "{layout} options"
 msgstr "Volby rozložení {layout}"
 
@@ -1826,6 +1988,12 @@ msgstr "Posunout později"
 
 msgid "Delete layout?"
 msgstr "Smazat rozvržení?"
+
+msgid "Tile {number}"
+msgstr "\\t{number}. dlaždice"
+
+msgid "Divider {number}"
+msgstr "\\t{number}. oddělovač"
 
 msgid "Edit Layout"
 msgstr "Upravit rozložení"
@@ -1990,7 +2158,6 @@ msgstr "Hesla se neshodují."
 msgid "The current password is too long."
 msgstr "Současné heslo je příliš dlouhé."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -2004,7 +2171,6 @@ msgstr "Trvale smazat tyto soubory?"
 msgid "Delete Files"
 msgstr "Smazat soubory"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Správce může soubory obnovit z umístění {path}."
 
@@ -2041,6 +2207,9 @@ msgstr "Zkuste hledat jiný výraz."
 msgid "This setting is unavailable on this device."
 msgstr "Toto nastavení není na tomto zařízení dostupné."
 
+msgid "Connectivity"
+msgstr "Připojení"
+
 msgid "Personalization"
 msgstr "Přizpůsobení"
 
@@ -2055,6 +2224,9 @@ msgstr "Hledat v nastavení"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Mezery mezi okny musí být v rozmezí 0 až 128 pixelů"
+
+msgid "Incoming"
+msgstr "Příchozí"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Vyhledání služby Bluetooth vyžaduje sdptool"
@@ -2332,7 +2504,6 @@ msgstr "Uživatelská relace D-Bus není dostupná"
 msgid "Applications could not be loaded"
 msgstr "Aplikace se nepodařilo načíst"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nastavení nelze otevřít: {error}"
 
@@ -2371,8 +2542,20 @@ msgstr "Zobrazit v Souborech"
 msgid "Move to Trash"
 msgstr "Přesunout do koše"
 
+msgid "More"
+msgstr "Více"
+
+msgid "Missing panel name"
+msgstr "\\tChybí název panelu"
+
+msgid "Unknown panel: {panel}"
+msgstr "\\tNeznámý panel: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Prostředí se vypíná"
+
+msgid "UFlinux Desktop"
+msgstr "Pracovní prostředí UFlinux"
 
 msgid "Do Not Disturb"
 msgstr "Nerušit"
@@ -2413,8 +2596,26 @@ msgstr "Jas"
 msgid "Search apps and files"
 msgstr "Hledat aplikace a soubory"
 
+msgid "Search apps"
+msgstr "Hledat aplikace"
+
 msgid "Rename folder"
 msgstr "Přejmenovat složku"
+
+msgid "Back"
+msgstr "Zpět"
+
+msgid "Show applications"
+msgstr "Zobrazit aplikace"
+
+msgid "New window"
+msgstr "Nové okno"
+
+msgid "Unpin from taskbar"
+msgstr "Odepnout z hlavního panelu"
+
+msgid "Pin to taskbar"
+msgstr "Připnout na hlavní panel"
 
 msgid "Remove from folder"
 msgstr "Odebrat ze složky"
@@ -2425,22 +2626,33 @@ msgstr "Zrušit složku"
 msgid "Folder"
 msgstr "Složka"
 
+msgid "Files and folders"
+msgstr "Soubory a složky"
+
+msgid "Could not open file"
+msgstr "Soubor nelze otevřít"
+
+msgid "Searching…"
+msgstr "Vyhledávání…"
+
 msgid "No results"
 msgstr "Žádné výsledky"
 
 msgid "Close"
 msgstr "Zavřít"
 
-msgid "Show applications"
-msgstr "Zobrazit aplikace"
+msgid "The application layout changed on disk"
+msgstr "Rozložení aplikací se na disku změnilo"
 
-msgid "Search apps"
-msgstr "Hledat aplikace"
+msgid "Could not save application layout"
+msgstr "Rozložení aplikací se nepodařilo uložit"
+
+msgid "Application layout writer stopped"
+msgstr "\\tUkládání rozložení aplikací se zastavilo"
 
 msgid "Show 1 hidden icon"
 msgstr "Zobrazit 1 skrytou ikonu"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Zobrazit skryté ikony ({count})"
 
@@ -2450,24 +2662,17 @@ msgstr "Spouštěče na hlavním panelu se nepodařilo uložit"
 msgid "Application unavailable"
 msgstr "Aplikace není dostupná"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "Aplikaci {id} nelze najít. Ikonu odepnete kliknutím pravým tlačítkem."
+
+msgid "Could not launch application"
+msgstr "Aplikaci nelze spustit"
 
 msgid "Close window"
 msgstr "Zavřít okno"
 
-msgid "Could not save application layout"
-msgstr "Rozložení aplikací se nepodařilo uložit"
-
 msgid "Activate"
 msgstr "Aktivovat"
-
-msgid "Unpin from taskbar"
-msgstr "Odepnout z hlavního panelu"
-
-msgid "Pin to taskbar"
-msgstr "Připnout na hlavní panel"
 
 msgid "Close all windows"
 msgstr "Zavřít všechna okna"
@@ -2488,7 +2693,10 @@ msgid "Show desktop (Super+D)"
 msgstr "Zobrazit plochu (Super+D)"
 
 msgid "Activities"
-msgstr "Činnosti"
+msgstr "Aktivity"
+
+msgid "UFlinux Dock"
+msgstr "Dok UFlinux"
 
 msgid "Hidden icons"
 msgstr "Skryté ikony"
@@ -2499,7 +2707,6 @@ msgstr "Bluetooth vypnuto"
 msgid "Bluetooth on"
 msgstr "Bluetooth zapnuto"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} připojeno"
 
@@ -2514,6 +2721,12 @@ msgstr "Předchozí okno"
 
 msgid "Next window"
 msgstr "Další okno"
+
+msgid "Close {title}"
+msgstr "\\tZavřít {title}"
+
+msgid "Preview of {title}"
+msgstr "\\tNáhled {title}"
 
 msgid "Pause recording"
 msgstr "Pozastavit nahrávání"
@@ -2590,9 +2803,6 @@ msgstr "Snímání obrazovky"
 msgid "Remote Desktop"
 msgstr "Vzdálená plocha"
 
-msgid "NVIDIA Graphics"
-msgstr "Grafika NVIDIA"
-
 msgid "About"
 msgstr "O systému"
 
@@ -2630,9 +2840,11 @@ msgstr ""
 "Službu nastavení se nepodařilo spustit. Zkontrolujte D-Bus relace a balíček "
 "služby."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Agenta autorizace prostředí nelze spustit: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Připojení již není dostupné"
 
 msgid "Loading settings…"
 msgstr "Načítá se nastavení…"
@@ -2694,6 +2906,48 @@ msgstr "Částečný překlad · zbytek v angličtině"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "Pokud překlad chybí, UFlinux použije angličtinu"
 
+msgid "Invalid window list"
+msgstr "Neplatný seznam oken"
+
+msgid "Capture cancelled"
+msgstr "Snímek zrušen"
+
+msgid "Missing session object"
+msgstr "Chybí objekt relace"
+
+msgid "Missing stream object"
+msgstr "Chybí objekt proudu"
+
+msgid "PipeWire frame unavailable"
+msgstr "Snímek PipeWire není dostupný"
+
+msgid "Invalid window crop"
+msgstr "Neplatný výřez okna"
+
+msgid "Frame exceeds capture limit"
+msgstr "Snímek překračuje limit snímání"
+
+msgid "Invalid window stride"
+msgstr "Neplatná šířka řádku okna"
+
+msgid "Missing capture pipeline"
+msgstr "Chybí zachytávací kanál"
+
+msgid "Missing frame sink"
+msgstr "Chybí cíl snímků"
+
+msgid "No frame format"
+msgstr "Žádný formát snímků"
+
+msgid "No frame"
+msgstr "Žádný snímek"
+
+msgid "Invalid capture region"
+msgstr "Neplatná oblast záznamu"
+
+msgid "Truncated PipeWire frame"
+msgstr "Snímek PipeWire byl zkrácen"
+
 msgid "Output"
 msgstr "Výstup"
 
@@ -2732,6 +2986,9 @@ msgstr "Zde se zobrazí aplikace používající toto zařízení."
 
 msgid "Mute application"
 msgstr "Ztlumit aplikaci"
+
+msgid "Mute"
+msgstr "Ztlumit"
 
 msgid "Balance (left → right)"
 msgstr "Vyvážení (vlevo → vpravo)"
@@ -2778,11 +3035,9 @@ msgstr "Rádio je vypnuté · zkontrolujte režim letadlo"
 msgid "No devices connected"
 msgstr "Žádné připojené zařízení"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Připojeno · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Připojeno {count} zařízení"
@@ -2798,7 +3053,6 @@ msgstr "Ukončit příjem"
 msgid "Receive Files"
 msgstr "Přijímat soubory"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Párování se zařízením {device}"
 
@@ -2872,7 +3126,6 @@ msgstr "Titulek a náhled"
 msgid "Show"
 msgstr "Zobrazit"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Modul zařízení · {module}"
 
@@ -2903,18 +3156,15 @@ msgstr "Zapomenout zařízení"
 msgid "Send via Bluetooth"
 msgstr "Odeslat přes Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Vyberte spárované zařízení pro {count} soubor(ů)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Nejprve zapněte Bluetooth a spárujte zařízení."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · nabíjí se"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2932,9 +3182,6 @@ msgstr "Nastavit jako výchozí"
 
 msgid "Unmute"
 msgstr "Zrušit ztlumení"
-
-msgid "Mute"
-msgstr "Ztlumit"
 
 msgid "Refresh live readings"
 msgstr "Aktualizovat údaje"
@@ -2975,7 +3222,6 @@ msgstr "Spárovat"
 msgid "Presets"
 msgstr "Předvolby"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Naposledy připojeno · {time}"
 
@@ -3080,6 +3326,11 @@ msgstr ""
 "použije při spuštění přehrávání. Předvolba spojení se vrátí, když se zavře "
 "poslední odpovídající proud."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Při tomto rozlišení a obnovovací frekvenci je k dispozici pouze jeden režim "
+"obnovování."
+
 msgid "Display layout"
 msgstr "Rozložení monitorů"
 
@@ -3128,6 +3379,14 @@ msgstr "Proměnlivá obnovovací frekvence"
 msgid "High dynamic range (HDR)"
 msgstr "Vysoký dynamický rozsah (HDR)"
 
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"Režim HDR není k dispozici. Pokud je zapnutý režim DisplayPort MST, zkuste "
+"SST."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Pro toto připojení není k dispozici režim HDR."
+
 msgid "6-bit color (SDR only)"
 msgstr "6bitové barvy (pouze SDR)"
 
@@ -3153,7 +3412,6 @@ msgstr "Použít nastavení monitorů"
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nebyl zjištěn monitor s říditelným podsvícením ani DDC/CI."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -3181,9 +3439,6 @@ msgstr "Vrátit změny"
 
 msgid "The new settings stay until they revert on their own in a few seconds."
 msgstr "Nová nastavení zůstanou, dokud se za několik sekund sama nevrátí."
-
-msgid "Back"
-msgstr "Zpět"
 
 msgid "Bluetooth Settings…"
 msgstr "Nastavení Bluetooth…"
@@ -3272,7 +3527,6 @@ msgstr "Připojení selhalo"
 msgid "Disconnected"
 msgstr "Odpojeno"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -3286,6 +3540,15 @@ msgstr "Odebrat toto připojení VPN?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "V konfiguraci chybí hodnota [Interface]"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "\\tV nastavení chybí hodnota [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "\\tNastavení neobsahuje [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "\\tPoložka [Peer] Endpoint neobsahuje hostitele"
+
 msgid "Import WireGuard configuration"
 msgstr "Importovat konfiguraci WireGuard"
 
@@ -3298,7 +3561,6 @@ msgstr "Konfigurace musí být text v kódování UTF-8"
 msgid "The configuration file is too large"
 msgstr "Soubor s konfigurací je příliš velký"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -3356,7 +3618,6 @@ msgstr "Nebyly nalezeny žádné sítě Wi-Fi"
 msgid "No wired connections"
 msgstr "Žádná kabelová připojení"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Není uvedena {count} další síť"
@@ -3366,7 +3627,6 @@ msgstr[2] "Není uvedeno {count} dalších sítí"
 msgid "Wi-Fi authentication"
 msgstr "Ověření Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Připojit k síti {network}"
 
@@ -3390,7 +3650,6 @@ msgstr "U otevřené sítě ponechte heslo prázdné. Zadejte přesný název s�
 msgid "Connection"
 msgstr "Připojení"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -3467,7 +3726,6 @@ msgstr "Další trasy…"
 msgid "Forget this connection"
 msgstr "Zapomenout toto připojení"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3542,14 +3800,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Odebrat trasu"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} přes {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Pro toto rozhraní nejsou žádné aktivní trasy."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3565,6 +3821,16 @@ msgstr "Importovat certifikát nebo soukromý klíč"
 
 msgid "Cannot read certificate"
 msgstr "Certifikát nelze přečíst"
+
+msgid "Certificate must be PEM text"
+msgstr "\\tCertifikát musí být text PEM"
+
+msgid "Certificate file is too large"
+msgstr "\\tSoubor certifikátu je příliš velký"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"\\tCertifikát/klíč nelze importovat; použijte soubor PEM menší než 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Podniková Wi-Fi"
@@ -3712,6 +3978,18 @@ msgstr "Tento systém nepodporuje uspání."
 msgid "Apply inactivity settings"
 msgstr "Použít nastavení nečinnosti"
 
+msgid "Checking whether this action is available…"
+msgstr "Ověřuje se dostupnost akce…"
+
+msgid "Authorization may be required"
+msgstr "Může být vyžadováno ověření"
+
+msgid "This action is unavailable on this system"
+msgstr "Tato akce není v tomto systému dostupná"
+
+msgid "Session manager unavailable"
+msgstr "Správce relací není dostupný"
+
 msgid "On battery"
 msgstr "Napájení z baterie"
 
@@ -3730,15 +4008,12 @@ msgstr "Nenabíjí se"
 msgid "Unknown charge"
 msgstr "Neznámá úroveň nabití"
 
-#, rust-format
 msgid "CPU package {package}"
 msgstr "Pouzdro procesoru {package}"
 
-#, rust-format
 msgid "{value} W"
 msgstr "{value} W"
 
-#, rust-format
 msgid "{device} power limit"
 msgstr "Limit příkonu zařízení {device}"
 
@@ -3819,26 +4094,11 @@ msgstr "přiblížení dpi velikost"
 msgid "rotation rotate"
 msgstr "otočení otočit"
 
-msgid "No Adaptive-Sync modes are available on this connection."
-msgstr "Pro toto připojení nejsou k dispozici žádné režimy Adaptive-Sync."
-
-msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
-msgstr "Režim HDR není k dispozici. Pokud je zapnutý režim DisplayPort MST, zkuste SST."
-
-msgid "No HDR mode is available on this connection."
-msgstr "Pro toto připojení není k dispozici režim HDR."
-
-msgid "Unavailable on this connection"
-msgstr "Pro toto připojení není k dispozici"
-
-msgid "This resolution and refresh rate allow only one refresh mode."
-msgstr "Při tomto rozlišení a obnovovací frekvenci je k dispozici pouze jeden režim obnovování."
+msgid "vrr adaptive sync"
+msgstr "vrr adaptivní synchronizace"
 
 msgid "hdr10"
 msgstr "hdr10"
-
-msgid "vrr adaptive sync"
-msgstr "vrr adaptivní synchronizace"
 
 msgid "backlight ddc"
 msgstr "podsvícení ddc"
@@ -3897,20 +4157,11 @@ msgstr "Spouštěcí nabídka"
 msgid "boot recovery console firmware"
 msgstr "start obnova konzole firmware"
 
-msgid "Web browser"
-msgstr "Webový prohlížeč"
-
 msgid "internet http https"
 msgstr "internet http https"
 
-msgid "Email"
-msgstr "E-mail"
-
 msgid "mail mailto"
 msgstr "pošta mailto"
-
-msgid "File manager"
-msgstr "Správce souborů"
 
 msgid "files folders directory"
 msgstr "soubory složky adresář"
@@ -3918,26 +4169,14 @@ msgstr "soubory složky adresář"
 msgid "editor documents"
 msgstr "editor dokumenty"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "prohlížeč dokumenty"
-
-msgid "Images"
-msgstr "Obrázky"
 
 msgid "photos pictures"
 msgstr "fotografie obrázky"
 
-msgid "Music"
-msgstr "Hudba"
-
 msgid "player audio"
 msgstr "přehrávač zvuk"
-
-msgid "Video"
-msgstr "Video"
 
 msgid "player movies"
 msgstr "přehrávač filmy"
@@ -3956,9 +4195,6 @@ msgstr "oblast region datum čísla formát měna"
 
 msgid "keyboard layout variant input"
 msgstr "klávesnice rozložení varianta vstup"
-
-msgid "Automatic date and time"
-msgstr "Automatické datum a čas"
 
 msgid "clock sntp synchronization sync"
 msgstr "hodiny sntp synchronizace"
@@ -4021,11 +4257,11 @@ msgstr "Přizpůsobení obrázku"
 msgid "crop stretch tile"
 msgstr "oříznout roztáhnout dlaždice"
 
-msgid "taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
-msgstr "hlavní panel dok poloha automaticky skrýt globální nabídka UFlinux Eleven Gate GNOME Ubuntu"
-
-msgid "Move and resize windows"
-msgstr "Přesouvání oken a změna velikosti"
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"hlavní panel dok poloha automaticky skrýt globální nabídka UFlinux Eleven "
+"Gate GNOME Ubuntu"
 
 msgid "animation snapping"
 msgstr "animace přichytávání"
@@ -4033,62 +4269,32 @@ msgstr "animace přichytávání"
 msgid "files apps launcher box icon hidden"
 msgstr "soubory aplikace spouštěč pole ikona skryté"
 
-msgid "Show search in Start menu"
-msgstr "Zobrazovat vyhledávání v nabídce Start"
-
 msgid "launcher box hide show"
 msgstr "spouštěč vyhledávací pole skrýt zobrazit"
-
-msgid "Overview button"
-msgstr "Tlačítko přehledu"
 
 msgid "windows spread super tab"
 msgstr "okna rozložení super tab"
 
-msgid "Show desktop button"
-msgstr "Tlačítko pro zobrazení plochy"
-
 msgid "minimize restore super d"
 msgstr "minimalizovat obnovit super d"
-
-msgid "Running apps"
-msgstr "Spuštěné aplikace"
 
 msgid "current all taskbar workspaces"
 msgstr "aktuální všechny hlavní panel plochy"
 
-msgid "Include files"
-msgstr "Zahrnout soubory"
-
 msgid "documents folders index"
 msgstr "dokumenty složky index"
-
-msgid "Include hidden files"
-msgstr "Zahrnout skryté soubory"
 
 msgid "dotfiles"
 msgstr "soubory s tečkou"
 
-msgid "Search file contents"
-msgstr "Prohledávat obsah souborů"
-
 msgid "index full text"
 msgstr "index celý text"
-
-msgid "Desktops"
-msgstr "Plochy"
 
 msgid "dynamic single virtual workspaces"
 msgstr "dynamické jedna virtuální plochy"
 
-msgid "Open Overview from a hot corner"
-msgstr "Otevírat přehled v aktivním rohu"
-
 msgid "overview mouse"
 msgstr "přehled myš"
-
-msgid "Hot corner"
-msgstr "Aktivní roh"
 
 msgid "position top left right bottom"
 msgstr "poloha nahoře vlevo vpravo dole"
@@ -4096,26 +4302,11 @@ msgstr "poloha nahoře vlevo vpravo dole"
 msgid "delay milliseconds"
 msgstr "prodleva milisekundy"
 
-msgid "Reduced motion"
-msgstr "Omezit pohyb"
-
 msgid "animation accessibility software rendering"
 msgstr "animace přístupnost softwarové vykreslování"
 
-msgid "Open windows"
-msgstr "Otevírání oken"
-
 msgid "animations"
 msgstr "animace"
-
-msgid "Close windows"
-msgstr "Zavírání oken"
-
-msgid "Minimize and restore"
-msgstr "Minimalizace a obnovení"
-
-msgid "Switch desktops"
-msgstr "Přepínání ploch"
 
 msgid "workspace animation slide"
 msgstr "plocha animace posun"
@@ -4123,29 +4314,17 @@ msgstr "plocha animace posun"
 msgid "spread windows animation"
 msgstr "rozložení oken animace"
 
-msgid "Shell popups"
-msgstr "Vyskakovací nabídky"
-
 msgid "menu animation"
 msgstr "nabídka animace"
 
-msgid "Tiling flyout"
-msgstr "Nabídka dlaždic"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "přichytit rozložení okna přetáhnout nahoru pomocník"
-
-msgid "Show drag indicator"
-msgstr "Zobrazovat ukazatel přetažení"
 
 msgid "window tiling guide"
 msgstr "okno dlaždice vodítko"
 
 msgid "tiling trigger"
 msgstr "aktivace dlaždic"
-
-msgid "Placement preview"
-msgstr "Náhled umístění"
 
 msgid "snap highlight"
 msgstr "přichytit zvýraznit"
@@ -4210,9 +4389,6 @@ msgstr "Zdroj zvuku"
 msgid "microphone recording"
 msgstr "mikrofon nahrávání"
 
-msgid "Window previews"
-msgstr "Náhledy oken"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "hlavní panel náhledy alt tab"
 
@@ -4246,9 +4422,6 @@ msgstr "gpu screen recorder"
 msgid "printscreen keys"
 msgstr "printscreen klávesy"
 
-msgid "Share this desktop"
-msgstr "Sdílet tuto plochu"
-
 msgid "rdp connect server"
 msgstr "rdp připojit server"
 
@@ -4257,9 +4430,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin párování streamování"
-
-msgid "Connectivity"
-msgstr "Připojení"
 
 msgid "rdp port web https"
 msgstr "rdp port web https"
@@ -4284,6 +4454,13 @@ msgstr "skenovat dokument sane"
 
 msgid "printer network share"
 msgstr "tiskárna síť sdílet"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"\\tgpu plocha vykreslování plynulost adaptivní mutter okamžité obnovovací "
+"frekvence latence"
 
 msgid "NVIDIA driver"
 msgstr "Ovladač NVIDIA"
@@ -4351,17 +4528,23 @@ msgstr "Buffer zachytávání nelze namapovat"
 msgid "Unsupported capture transform"
 msgstr "Nepodporovaná transformace zachytávání"
 
+msgid "Cancelled"
+msgstr "Zrušeno"
+
 msgid "Capture timed out"
 msgstr "Zachytávání vypršelo"
+
+msgid "Wayland disconnected"
+msgstr "Wayland odpojen"
 
 msgid "All"
 msgstr "Vše"
 
-msgid "New window"
-msgstr "Nové okno"
-
 msgid "Open containing folder"
 msgstr "Otevřít nadřazenou složku"
+
+msgid "Could not open folder"
+msgstr "Složku nelze otevřít"
 
 msgid "Favorites"
 msgstr "Oblíbené"
@@ -4387,9 +4570,6 @@ msgstr "Hledat aplikace a soubory"
 msgid "Try again"
 msgstr "Zkusit znovu"
 
-msgid "Files and folders"
-msgstr "Soubory a složky"
-
 msgid "Applications and files"
 msgstr "Aplikace a soubory"
 
@@ -4401,9 +4581,6 @@ msgstr "Hledat aplikace…"
 
 msgid "Back to favorites"
 msgstr "Zpět na oblíbené"
-
-msgid "Searching…"
-msgstr "Vyhledávání…"
 
 msgid "File search unavailable"
 msgstr "Vyhledávání souborů není dostupné"
@@ -4426,11 +4603,11 @@ msgstr "Žádné odpovídající výsledky"
 msgid "No applications available"
 msgstr "Nejsou dostupné žádné aplikace"
 
+msgid "Terminal is not installed"
+msgstr "Terminál není nainstalován"
+
 msgid "This application is no longer available"
 msgstr "Tato aplikace již není dostupná"
-
-msgid "Could not open file"
-msgstr "Soubor nelze otevřít"
 
 msgid "Home"
 msgstr "Domů"
@@ -4447,29 +4624,17 @@ msgstr "Obrázky"
 msgid "Videos"
 msgstr "Videa"
 
-msgid "Could not launch application"
-msgstr "Aplikaci nelze spustit"
-
-msgid "Terminal is not installed"
-msgstr "Terminál není nainstalován"
-
-msgid "Could not open folder"
-msgstr "Složku nelze otevřít"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Tato složka není nastavena nebo neexistuje"
 
-msgid "Checking whether this action is available…"
-msgstr "Ověřuje se dostupnost akce…"
+msgid "Log out?"
+msgstr "Odhlásit se?"
 
-msgid "Authorization may be required"
-msgstr "Může být vyžadováno ověření"
+msgid "Restart?"
+msgstr "Restartovat?"
 
-msgid "This action is unavailable on this system"
-msgstr "Tato akce není v tomto systému dostupná"
-
-msgid "Session manager unavailable"
-msgstr "Správce relací není dostupný"
+msgid "Shut down?"
+msgstr "Vypnout?"
 
 msgid "Action could not be completed"
 msgstr "Akci se nepodařilo dokončit"
@@ -4503,6 +4668,13 @@ msgstr "Akce napájení není dostupná"
 
 msgid "Welcome"
 msgstr "Vítejte"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"\\tPoužití: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Heslo k Wi-Fi"
@@ -4867,12 +5039,6 @@ msgstr "Synchronizovat"
 msgid "Watch time"
 msgstr "Čas hodinek"
 
-msgid "Model"
-msgstr "Model"
-
-msgid "Manufacturer"
-msgstr "Výrobce"
-
 msgid "HID++ request timed out"
 msgstr "Časový limit požadavku HID++ vypršel"
 
@@ -5184,9 +5350,6 @@ msgstr "Čeká další změna displeje"
 
 msgid "Display event polling failed"
 msgstr "Dotazování na události displeje selhalo"
-
-msgid "Wayland disconnected"
-msgstr "Wayland odpojen"
 
 msgid "Output manager disappeared"
 msgstr "Správce výstupu zmizel"
@@ -5528,6 +5691,9 @@ msgstr "Neplatná složka Stažené"
 msgid "Request expired"
 msgstr "Platnost požadavku vypršela"
 
+msgid "Receiving"
+msgstr "\\tPřijímá se"
+
 msgid "Pair this device first"
 msgstr "Nejprve toto zařízení spárujte"
 
@@ -5545,6 +5711,9 @@ msgstr "Zařízení nepřijalo přenos"
 
 msgid "Bluetooth turned off"
 msgstr "Bluetooth byl vypnut"
+
+msgid "Sending"
+msgstr "\\tOdesílá se"
 
 msgid "Invalid transfer"
 msgstr "Neplatný přenos"
@@ -5585,9 +5754,6 @@ msgstr "Neplatná odpověď Nastavení"
 msgid "Settings service is already running"
 msgstr "Služba Nastavení již běží"
 
-msgid "The connection is no longer available"
-msgstr "Připojení již není dostupné"
-
 msgid "Invalid ConnMan properties"
 msgstr "Neplatné vlastnosti ConnMan"
 
@@ -5607,6 +5773,13 @@ msgstr "Před vyhledáním sítí zapněte Wi-Fi"
 
 msgid "Connection disappeared"
 msgstr "Připojení zmizelo"
+
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"\\tConnMan odmítl {key} pro {name}. Dřívější položky už mohly být použity; "
+"zkontrolujte připojení."
 
 msgid "Not a networking operation"
 msgstr "Nejedná se o síťovou operaci"
@@ -5635,6 +5808,12 @@ msgstr "Nepodporovaný obrázek tapety"
 msgid "No connected display has a usable mode"
 msgstr "Žádný připojený displej nemá použitelný režim"
 
+msgid "Limited connectivity"
+msgstr "Omezené připojení"
+
+msgid "Disconnecting…"
+msgstr "\\tOdpojování…"
+
 msgid "ConnMan unavailable"
 msgstr "ConnMan nedostupný"
 
@@ -5648,38 +5827,30 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN není dostupná"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · omezené připojení"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Připojování k {name}"
 
 msgid "Audio unavailable"
 msgstr "Zvuk není dostupný"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hlasitost {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterie {percent}% · nabíjí se"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterie {percent}% · vybíjí se"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterie {percent}% · plně nabitá"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterie {percent}% · nenabíjí se"
 
@@ -5857,6 +6028,9 @@ msgstr "Před zapnutím HDR vypněte 6bitové barvy"
 msgid "The requested color mode is unavailable on this display"
 msgstr "Požadovaný barevný režim není na tomto displeji dostupný"
 
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Pro toto připojení nejsou k dispozici žádné režimy Adaptive-Sync."
+
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID musí obsahovat 1–32 bajtů"
 
@@ -5892,6 +6066,12 @@ msgstr "Dejte VPN připojení název dlouhý nejvýše 64 znaků"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Koncový bod VPN není platný název hostitele ani adresa"
+
+msgid "{key} is not a valid value"
+msgstr "\\t{key} není platná hodnota"
+
+msgid "The configuration is missing {required}"
+msgstr "\\tV nastavení chybí {required}"
 
 msgid "Not a VPN action"
 msgstr "Nejedná se o akci VPN"
@@ -5977,6 +6157,9 @@ msgstr "Přístup k hardwaru monitoru vyžaduje root"
 msgid "Invalid monitor request"
 msgstr "Neplatný požadavek monitoru"
 
+msgid "Monitor operation failed ({status})"
+msgstr "\\tOperace monitoru selhala ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor vrátil neplatný rozsah jasu"
 
@@ -5990,12 +6173,15 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor pro tuto funkci nenabízí zapisovatelné nastavení"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "\\tMonitor po zápisu nahlásil {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Hodnota je mimo podporovaný rozsah ovládání monitoru"
 
 msgid ""
-"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting or "
-"try a direct connection."
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
 msgstr ""
 "Monitor přes DisplayPort MST neodpovídá na požadavky DDC/CI. Zkontrolujte "
 "nastavení DDC/CI na monitoru nebo zkuste přímé připojení."
@@ -6015,6 +6201,9 @@ msgstr "Profil obsahuje duplicitní funkci monitoru"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profil obsahuje funkci, kterou nelze obnovit"
 
+msgid "VCP {code} is unavailable"
+msgstr "\\tVCP {code} není dostupné"
+
 msgid "A driver operation is already running"
 msgstr "Operace ovladače již probíhá"
 
@@ -6029,6 +6218,9 @@ msgstr "Příprava initramfs NVIDIA vyžaduje root na x86_64"
 
 msgid "The NVIDIA kernel is missing"
 msgstr "Chybí kernel NVIDIA"
+
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "\\tZaváděcí jádro {version} nemá nainstalované odpovídající moduly"
 
 msgid "Invalid mkinitfs configuration path"
 msgstr "Neplatná cesta ke konfiguraci mkinitfs"
@@ -6088,6 +6280,12 @@ msgstr "Záznamy spouštěcí nabídky nelze načíst."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kernel nenahlásil odemčení této GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "\\t{executable} odmítl operaci"
+
+msgid "{executable} timed out"
+msgstr "\\t{executable} vypršel časový limit"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Pro tuto operaci není definováno pravidlo autorizace"
@@ -6200,6 +6398,9 @@ msgstr "Vypršel časový limit nástroje pro správu příkonu"
 
 msgid "The Ryzen SMU driver is unavailable"
 msgstr "Ovladač Ryzen SMU není dostupný"
+
+msgid "{name} is not a configured printer"
+msgstr "\\t{name} není nastavená tiskárna"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Testovací stránka CUPS v tomto obrazu chybí"
@@ -6451,14 +6652,11 @@ msgstr "Zvuk"
 msgid "First release shipped with UFlinux."
 msgstr "První vydání, které vyšlo spolu s UFlinux."
 
-msgid "Global menu"
-msgstr "Globální nabídka"
+msgid "Screen not locked"
+msgstr "\\tObrazovka není uzamčena"
 
-msgid "Show supported application menus in the top panel"
-msgstr "Zobrazovat nabídky podporovaných aplikací na horním panelu"
+msgid "Log out to end this remote session."
+msgstr "\\tPro ukončení této vzdálené relace se odhlaste."
 
-msgid "More"
-msgstr "Další"
-
-msgid "The application layout changed on disk"
-msgstr "Rozložení aplikací se na disku změnilo"
+msgid "The lock could not be acquired."
+msgstr "\\tZámek se nepodařilo získat."

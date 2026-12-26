@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Az ablakhézagoknak 0 és 128 képpont között kell lenniük"
 
+msgid "Incoming"
+msgstr "Befelé"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "A Bluetooth-szolgáltatások keresése az sdptool eszközt igényli"
 
@@ -70,6 +73,18 @@ msgstr "Ablak"
 msgid "Area"
 msgstr "Terület"
 
+msgid "No audio"
+msgstr "Nincs hang"
+
+msgid "System output"
+msgstr "Rendszerkimenet"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Rendszerkimenet és mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Válasszon power-saver, balanced vagy performance értéket"
 
@@ -91,14 +106,80 @@ msgstr "Válasszon menu vagy hidden értéket a boot_menu-hoz"
 msgid "Boot configuration has not been read yet"
 msgstr "A rendszerindítási konfiguráció foglalt"
 
+msgid "Missing video bus"
+msgstr "Hiányzó videó busz"
+
+msgid "Video pipeline timed out"
+msgstr "Videó folyamat időtúllépés"
+
+msgid "No video received"
+msgstr "Nincs fogadott videó"
+
+msgid "{program} is not installed"
+msgstr "A(z) {program} nincs telepítve"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Hiányzik a PipeWire futásidekönyvtár"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nem lehet csatlakozni a PipeWire-höz: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nem indítható a rögzítő: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "A rögzítő nem írt videófájlt"
+
+msgid "Recorder failed (exit {code})"
+msgstr "A rögzítő hibásan fejeződött be (kilépés {code})"
 
 msgid "Recording was interrupted"
 msgstr "A felvétel megszakadt"
 
 msgid "Recorder exited before the request finished"
 msgstr "A rögzítő kilépett, mielőtt a kérés befejeződött volna"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Váratlan válasz a rögzítőtől: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - képernyőkép és képernyőfelvétel\n"
+"\n"
+"Használat:\n"
+"  uflinux-screencapture [options]                Rögzítésválasztó "
+"megjelenítése\n"
+"  uflinux-screencapture --screenshot [options]   Képernyőkép készítése\n"
+"  uflinux-screencapture --record [options]       Felvétel indítása\n"
+"\n"
+"Opciók:\n"
+"  --target screen|window|area   Rögzítési cél kiválasztása (alapértelmezés: "
+"a Beállításokból)\n"
+"  --delay SECONDS               További késleltetés a rögzítés előtt "
+"(legfeljebb 30)\n"
+"  --stop                        Aktív felvétel leállítása\n"
+"  --silent                      Hiba esetén ne jelenítsen meg értesítést\n"
+"  -h, --help                    Súgó megjelenítése\n"
+"\n"
+"A képernyőképek és felvételek a Beállításokban megadott mappát használják.\n"
+"A felvétel a feladatsorról vezérelhető."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr ""
@@ -123,19 +204,26 @@ msgstr "MP4 formátumban mentés, mert nincs elérhető WebM hardveres kódoló.
 msgid "--delay needs a value"
 msgstr "--delay érték megadása szükséges"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "érvénytelen késleltetés: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "a késleltetés legfeljebb {max} másodperc lehet"
 
 msgid "--target needs a value"
 msgstr "--target érték megadása szükséges"
 
+msgid "unknown option: {option}"
+msgstr "ismeretlen kapcsoló: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target --screenshot vagy --record megadása szükséges"
+
+msgid "unknown target: {target}"
+msgstr "ismeretlen cél: {target}"
+
+msgid "Drag to select an area"
+msgstr "Húzza a terület kijelöléséhez"
 
 msgid "Start Recording"
 msgstr "Rögzítés indítása"
@@ -144,84 +232,15 @@ msgstr "Rögzítés indítása"
 msgid "Capture"
 msgstr "Rögzítés"
 
+msgid "Display"
+msgstr "Kijelző"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Képernyőkép"
 
 msgid "Record"
 msgstr "Rögzítés"
-
-msgid "Drag to select an area"
-msgstr "Húzza a terület kijelöléséhez"
-
-msgid "Finding windows…"
-msgstr "Ablakok keresése…"
-
-msgid "Cancel"
-msgstr "Mégse"
-
-msgid "No windows available"
-msgstr "Nincsenek elérhető ablakok"
-
-msgid "Bad GetState reply"
-msgstr "Hibás GetState válasz"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Képernyőrögzítés"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Képernyőkép készítése vagy a képernyő rögzítése"
-
-msgid "No audio"
-msgstr "Nincs hang"
-
-msgid "System output"
-msgstr "Rendszerkimenet"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Rendszerkimenet és mikrofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - képernyőkép és képernyőfelvétel\n"
-"\n"
-"Használat:\n"
-"  uflinux-screencapture [options]                Rögzítésválasztó megjelenítése\n"
-"  uflinux-screencapture --screenshot [options]   Képernyőkép készítése\n"
-"  uflinux-screencapture --record [options]       Felvétel indítása\n"
-"\n"
-"Opciók:\n"
-"  --target screen|window|area   Rögzítési cél kiválasztása (alapértelmezés: a Beállításokból)\n"
-"  --delay SECONDS               További késleltetés a rögzítés előtt (legfeljebb 30)\n"
-"  --stop                        Aktív felvétel leállítása\n"
-"  --silent                      Hiba esetén ne jelenítsen meg értesítést\n"
-"  -h, --help                    Súgó megjelenítése\n"
-"\n"
-"A képernyőképek és felvételek a Beállításokban megadott mappát használják.\n"
-"A felvétel a feladatsorról vezérelhető."
-
-msgid "Display"
-msgstr "Kijelző"
 
 msgid "Capture options"
 msgstr "Rögzítési beállítások"
@@ -234,3 +253,151 @@ msgstr "Késleltetés (másodperc)"
 
 msgid "Audio"
 msgstr "Hang"
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "Finding windows…"
+msgstr "Ablakok keresése…"
+
+msgid "Window discovery was interrupted"
+msgstr "Az ablakfelderítés megszakadt"
+
+msgid "No windows available"
+msgstr "Nincsenek elérhető ablakok"
+
+msgid "Bad GetState reply"
+msgstr "Hibás GetState válasz"
+
+msgid "A screen recording is already running"
+msgstr "Már folyamatban van a képernyőfelvétel"
+
+msgid "Missing session object"
+msgstr "Munkamenet-objektum hiányzik"
+
+msgid "Missing display connector"
+msgstr "Hiányzik a kijelző csatlakozója"
+
+msgid "Missing stream object"
+msgstr "Folyam-objektum hiányzik"
+
+msgid "Capture source disappeared"
+msgstr "A rögzítési forrás eltűnt"
+
+msgid "PipeWire stream unavailable"
+msgstr "A PipeWire-adatfolyam nem érhető el"
+
+msgid "Missing video pipeline"
+msgstr "Hiányzik a videó-folyamatlánc"
+
+msgid "Missing video output"
+msgstr "Hiányzik a videokimenet"
+
+msgid "Missing crop filter"
+msgstr "Hiányzik a vágószűrő"
+
+msgid "Missing video canvas"
+msgstr "Hiányzik a videóvászon"
+
+msgid "Missing crop input"
+msgstr "Hiányzik a vágási bemenet"
+
+msgid "Untitled window"
+msgstr "Névtelen ablak"
+
+msgid "The selected window was closed"
+msgstr "A kiválasztott ablakot bezárták"
+
+msgid "Could not encode WebP screenshot"
+msgstr "A WebP-képernyőkép nem kódolható"
+
+msgid "Invalid window list"
+msgstr "Érvénytelen ablaklista"
+
+msgid "Capture cancelled"
+msgstr "Képernyőkép készítése megszakítva"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-képkocka nem érhető el"
+
+msgid "Invalid window crop"
+msgstr "Érvénytelen ablak kivágás"
+
+msgid "Frame exceeds capture limit"
+msgstr "A képkocka meghaladja a rögzítési korlátot"
+
+msgid "Invalid window stride"
+msgstr "Érvénytelen ablaklépés"
+
+msgid "Missing capture pipeline"
+msgstr "Kimentési folyamat hiányzik"
+
+msgid "Missing frame sink"
+msgstr "Képkocka-cél hiányzik"
+
+msgid "No frame format"
+msgstr "Nincs képkocka-formátum"
+
+msgid "No frame"
+msgstr "Nincs képkocka"
+
+msgid "Invalid capture region"
+msgstr "Érvénytelen rögzítési tartomány"
+
+msgid "Truncated PipeWire frame"
+msgstr "A PipeWire képkocka csonka"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Az ablakrögzítés nem érhető el ezen a kompozitoron"
+
+msgid "Window capture unavailable"
+msgstr "Az ablakrögzítés nem érhető el"
+
+msgid "Screen capture unavailable"
+msgstr "A képernyőrögzítés nem érhető el"
+
+msgid "The selected screen is unavailable"
+msgstr "A kiválasztott kijelző nem érhető el"
+
+msgid "Image capture unavailable"
+msgstr "A képrögzítés nem érhető el"
+
+msgid "Shared memory unavailable"
+msgstr "A megosztott memória nem érhető el"
+
+msgid "Source exceeds capture size limit"
+msgstr "A forrás meghaladja a rögzítés mérethatárát"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "A forrás meghaladja a kis memóriájú előnézet határértékét"
+
+msgid "Unsupported capture format"
+msgstr "Nem támogatott rögzítési formátum"
+
+msgid "Capture stopped"
+msgstr "A rögzítés leállt"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Nem sikerült rögzítési puffert foglalni"
+
+msgid "Cannot map capture buffer"
+msgstr "Nem sikerült a rögzítési puffert leképezni"
+
+msgid "Unsupported capture transform"
+msgstr "Nem támogatott rögzítési transzformáció"
+
+msgid "Cancelled"
+msgstr "Megszakítva"
+
+msgid "Capture timed out"
+msgstr "A rögzítés túllépte az időkorlátot"
+
+msgid "Wayland disconnected"
+msgstr "A Wayland-kapcsolat megszakadt"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Képernyőrögzítés"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Képernyőkép készítése vagy a képernyő rögzítése"

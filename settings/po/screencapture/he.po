@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "רווחי החלונות חייבים להיות בין 0 ל־128 פיקסלים"
 
+msgid "Incoming"
+msgstr "נכנס"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "חיפוש שירותי Bluetooth דורש את sdptool"
 
@@ -70,6 +73,18 @@ msgstr "חלון"
 msgid "Area"
 msgstr "אזור"
 
+msgid "No audio"
+msgstr "אין שמע"
+
+msgid "System output"
+msgstr "פלט המערכת"
+
+msgid "Microphone"
+msgstr "מיקרופון"
+
+msgid "System output and microphone"
+msgstr "פלט המערכת ומיקרופון"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "יש לבחור חיסכון בחשמל, מאוזן או ביצועים"
 
@@ -91,8 +106,32 @@ msgstr "יש לבחור ב־boot_menu את menu או hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "הגדרות האתחול תפוסות"
 
+msgid "Missing video bus"
+msgstr "אוטובוס הווידאו חסר"
+
+msgid "Video pipeline timed out"
+msgstr "תם הזמן הקצוב לצנרת הווידאו"
+
+msgid "No video received"
+msgstr "לא התקבל וידאו"
+
+msgid "{program} is not installed"
+msgstr "{program} אינו מותקן"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "ספריית ההרצה של PipeWire חסרה"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "לא ניתן להתחבר ל-PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "לא ניתן להפעיל את המקליט: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "המקליט לא כתב שום וידאו"
+
+msgid "Recorder failed (exit {code})"
+msgstr "המקליט נכשל (יציאה {code})"
 
 msgid "Recording was interrupted"
 msgstr "ההקלטה נקטעה"
@@ -100,89 +139,8 @@ msgstr "ההקלטה נקטעה"
 msgid "Recorder exited before the request finished"
 msgstr "מקליט יצא לפני שהבקשה הושלמה"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "לכידת מסך דורשת ישיבת Wayland עם מעטפת שכבה"
-
-msgid "No screen available"
-msgstr "אין מסך זמין"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture failed"
-msgstr "הלכידה נכשלה"
-
-msgid "Capture was interrupted"
-msgstr "הלכידה נקטעה"
-
-msgid "Screen recording"
-msgstr "הקלטת מסך"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "שומר כ-MP4 כי אין מקודד חומרה זמין ל-WebM."
-
-msgid "--delay needs a value"
-msgstr "--delay דורש ערך"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "השהיה לא תקינה: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "ההשהיה חייבת להיות לכל היותר {max} שניות"
-
-msgid "--target needs a value"
-msgstr "--target דורש ערך"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target דורש --screenshot או --record"
-
-msgid "Start Recording"
-msgstr "התחלת הקלטה"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture"
-msgstr "לכידה"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screenshot"
-msgstr "צילום המסך"
-
-msgid "Record"
-msgstr "הקלטה"
-
-msgid "Drag to select an area"
-msgstr "גרור לבחירת אזור"
-
-msgid "Finding windows…"
-msgstr "מאתר חלונות…"
-
-msgid "Cancel"
-msgstr "ביטול"
-
-msgid "No windows available"
-msgstr "אין חלונות זמינים"
-
-msgid "Bad GetState reply"
-msgstr "תשובה לא תקינה מ־GetState"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "צילום המסך"
-
-msgid "Take a screenshot or record the screen"
-msgstr "צילום מסך או הקלטת המסך"
-
-msgid "No audio"
-msgstr "אין שמע"
-
-msgid "System output"
-msgstr "פלט המערכת"
-
-msgid "Microphone"
-msgstr "מיקרופון"
-
-msgid "System output and microphone"
-msgstr "פלט המערכת ומיקרופון"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "תשובה בלתי צפויה מהמקליט: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -193,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -219,8 +178,65 @@ msgstr ""
 "צילומי מסך והקלטות משתמשים בתיקייה שבהגדרות.\n"
 "ניתן לשלוט בהקלטה משורת המשימות."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "לכידת מסך דורשת ישיבת Wayland עם מעטפת שכבה"
+
+msgid "No screen available"
+msgstr "אין מסך זמין"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture failed"
+msgstr "הלכידה נכשלה"
+
+msgid "Capture was interrupted"
+msgstr "הלכידה נקטעה"
+
+msgid "Screen recording"
+msgstr "הקלטת מסך"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "שומר כ-MP4 כי אין מקודד חומרה זמין ל-WebM."
+
+msgid "--delay needs a value"
+msgstr "--delay דורש ערך"
+
+msgid "invalid delay: {value}"
+msgstr "השהיה לא תקינה: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "ההשהיה חייבת להיות לכל היותר {max} שניות"
+
+msgid "--target needs a value"
+msgstr "--target דורש ערך"
+
+msgid "unknown option: {option}"
+msgstr "אפשרות לא מוכרת: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target דורש --screenshot או --record"
+
+msgid "unknown target: {target}"
+msgstr "יעד לא מוכר: {target}"
+
+msgid "Drag to select an area"
+msgstr "גרור לבחירת אזור"
+
+msgid "Start Recording"
+msgstr "התחלת הקלטה"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture"
+msgstr "לכידה"
+
 msgid "Display"
 msgstr "צג"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screenshot"
+msgstr "צילום המסך"
+
+msgid "Record"
+msgstr "הקלטה"
 
 msgid "Capture options"
 msgstr "אפשרויות לכידה"
@@ -233,3 +249,151 @@ msgstr "השהיה (שניות)"
 
 msgid "Audio"
 msgstr "שמע"
+
+msgid "Cancel"
+msgstr "ביטול"
+
+msgid "Finding windows…"
+msgstr "מאתר חלונות…"
+
+msgid "Window discovery was interrupted"
+msgstr "גילוי החלונות נקטע"
+
+msgid "No windows available"
+msgstr "אין חלונות זמינים"
+
+msgid "Bad GetState reply"
+msgstr "תשובה לא תקינה מ־GetState"
+
+msgid "A screen recording is already running"
+msgstr "הקלטת מסך כבר פועלת"
+
+msgid "Missing session object"
+msgstr "חסר עצם של ישיבה"
+
+msgid "Missing display connector"
+msgstr "מחבר התצוגה חסר"
+
+msgid "Missing stream object"
+msgstr "חסר עצם של זרם"
+
+msgid "Capture source disappeared"
+msgstr "מקור הלכידה נעלם"
+
+msgid "PipeWire stream unavailable"
+msgstr "זרם PipeWire אינו זמין"
+
+msgid "Missing video pipeline"
+msgstr "צנרת הווידאו חסרה"
+
+msgid "Missing video output"
+msgstr "פלט הווידאו חסר"
+
+msgid "Missing crop filter"
+msgstr "מסנן החיתוך חסר"
+
+msgid "Missing video canvas"
+msgstr "משטח הווידאו חסר"
+
+msgid "Missing crop input"
+msgstr "קלט החיתוך חסר"
+
+msgid "Untitled window"
+msgstr "חלון ללא כותרת"
+
+msgid "The selected window was closed"
+msgstr "החלון הנבחר נסגר"
+
+msgid "Could not encode WebP screenshot"
+msgstr "לא ניתן לקודד את צילום המסך כ־WebP"
+
+msgid "Invalid window list"
+msgstr "רשימת חלונות לא חוקית"
+
+msgid "Capture cancelled"
+msgstr "לכידה בוטלה"
+
+msgid "PipeWire frame unavailable"
+msgstr "פריים של PipeWire אינו זמין"
+
+msgid "Invalid window crop"
+msgstr "חיתוך חלון לא חוקי"
+
+msgid "Frame exceeds capture limit"
+msgstr "הפריים חורג ממגבלת הלכידה"
+
+msgid "Invalid window stride"
+msgstr "צעד החלון שגוי"
+
+msgid "Missing capture pipeline"
+msgstr "צנרת הלכידה חסרה"
+
+msgid "Missing frame sink"
+msgstr "יעד הפריימים חסר"
+
+msgid "No frame format"
+msgstr "אין פורמט פריימים"
+
+msgid "No frame"
+msgstr "אין פריים"
+
+msgid "Invalid capture region"
+msgstr "אזור הלכידה שגוי"
+
+msgid "Truncated PipeWire frame"
+msgstr "פריים של PipeWire נקטע"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "לכידת חלון אינה זמינה במרכיב ההרכבה הזה"
+
+msgid "Window capture unavailable"
+msgstr "לכידת חלון אינה זמינה"
+
+msgid "Screen capture unavailable"
+msgstr "לכידת המסך אינה זמינה"
+
+msgid "The selected screen is unavailable"
+msgstr "המסך הנבחר אינו זמין"
+
+msgid "Image capture unavailable"
+msgstr "לכידת תמונה אינה זמינה"
+
+msgid "Shared memory unavailable"
+msgstr "זיכרון משותף אינו זמין"
+
+msgid "Source exceeds capture size limit"
+msgstr "המקור חורג ממגבלת גודל הלכידה"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "המקור חורג ממגבלת התצוגה המקדימה בזיכרון מועט"
+
+msgid "Unsupported capture format"
+msgstr "פורמט לכידה אינו נתמך"
+
+msgid "Capture stopped"
+msgstr "הלכידה נעצרה"
+
+msgid "Cannot allocate capture buffer"
+msgstr "לא ניתן להקצות חוצץ לכידה"
+
+msgid "Cannot map capture buffer"
+msgstr "לא ניתן למפות את חוצץ הלכידה"
+
+msgid "Unsupported capture transform"
+msgstr "המרת לכידה אינה נתמכת"
+
+msgid "Cancelled"
+msgstr "בוטל"
+
+msgid "Capture timed out"
+msgstr "פג הזמן שהוקצב ללכידה"
+
+msgid "Wayland disconnected"
+msgstr "החיבור ל־Wayland נותק"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "צילום המסך"
+
+msgid "Take a screenshot or record the screen"
+msgstr "צילום מסך או הקלטת המסך"

@@ -16,6 +16,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Ang mga puwang ng bintana ay dapat nasa pagitan ng 0 at 128 pixel"
 
+msgid "Incoming"
+msgstr "Papasok"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Kailangan ng sdptool sa paghanap ng serbisyo ng Bluetooth"
 
@@ -70,6 +73,18 @@ msgstr "Bintana"
 msgid "Area"
 msgstr "Bahagi ng screen"
 
+msgid "No audio"
+msgstr "Walang audio"
+
+msgid "System output"
+msgstr "Output ng system"
+
+msgid "Microphone"
+msgstr "Mikropono"
+
+msgid "System output and microphone"
+msgstr "System output at microphone"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Pumili ng power-saver, balanse o performance"
 
@@ -91,14 +106,80 @@ msgstr "Pumili ng boot_menu menu o hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Abala ang configuration ng boot"
 
+msgid "Missing video bus"
+msgstr "Walang video bus"
+
+msgid "Video pipeline timed out"
+msgstr "Tapos na ang timeout ng video pipeline"
+
+msgid "No video received"
+msgstr "Walang natanggap na video"
+
+msgid "{program} is not installed"
+msgstr "Hindi naka-install ang {program}"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Walang PipeWire runtime directory"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Hindi makakonekta sa PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Hindi masimulan ang recorder: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Walang nasulat na video ang tagarekord"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Nabigo ang recorder (exit {code})"
 
 msgid "Recording was interrupted"
 msgstr "Naantulan ang pagrekord"
 
 msgid "Recorder exited before the request finished"
 msgstr "Nagsara ang tagarekord bago natapos ang kahilingan"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Hindi inaasahang sagot ng recorder: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - screenshot at pagrekord ng screen\n"
+"\n"
+"Paggamit:\n"
+"  uflinux-screencapture [options]                Ipakita ang pagpili ng "
+"pagkuha\n"
+"  uflinux-screencapture --screenshot [options]   Kumunin ng screenshot\n"
+"  uflinux-screencapture --record [options]       Magsimula ng pagrekord\n"
+"\n"
+"Mga pagpipilian:\n"
+"  --target screen|window|area   Pumili ng target ng pagkuha (default: mula "
+"sa Mga Setting)\n"
+"  --delay SECONDS               Karagdagang pagkaantala bago kunin (max 30)\n"
+"  --stop                        Ihinto ang aktibong pagrekord\n"
+"  --silent                      Huwag magpakita ng abiso kapag nabigo\n"
+"  -h, --help                    Ipakita ang tulong na ito\n"
+"\n"
+"Gumagamit ang mga screenshot at recording ng folder na nakatakda sa Mga "
+"Setting.\n"
+"Kontrolin ang pagrekord mula sa taskbar."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Kailangan ng Wayland session na may layer shell para kumuha ng screen"
@@ -121,19 +202,26 @@ msgstr "Inisave bilang MP4 dahil walang available na WebM hardware encoder."
 msgid "--delay needs a value"
 msgstr "Kailangan ng --delay ng halaga"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "di-wastong delay: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "dapat hindi hihigit sa {max} segundo ang delay"
 
 msgid "--target needs a value"
 msgstr "Kailangan ng --target ng halaga"
 
+msgid "unknown option: {option}"
+msgstr "hindi alam na opsyon: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "Kailangan ng --target ng --screenshot o --record"
+
+msgid "unknown target: {target}"
+msgstr "hindi alam na target: {target}"
+
+msgid "Drag to select an area"
+msgstr "I-drag para pumili ng bahagi ng screen"
 
 msgid "Start Recording"
 msgstr "Simulan ang Pagrekord"
@@ -141,83 +229,14 @@ msgstr "Simulan ang Pagrekord"
 msgid "Capture"
 msgstr "Kunin"
 
+msgid "Display"
+msgstr "Display"
+
 msgid "Screenshot"
 msgstr "Kuhang larawan ng screen"
 
 msgid "Record"
 msgstr "Irekord"
-
-msgid "Drag to select an area"
-msgstr "I-drag para pumili ng bahagi ng screen"
-
-msgid "Finding windows…"
-msgstr "Naghahanap ng mga bintana…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Kanselahin"
-
-msgid "No windows available"
-msgstr "Walang available na bintana"
-
-msgid "Bad GetState reply"
-msgstr "Maling sagot ng GetState"
-
-msgid "Screen Capture"
-msgstr "Pagkuha ng screen"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Kumuha ng screenshot o irekord ang screen"
-
-msgid "No audio"
-msgstr "Walang audio"
-
-msgid "System output"
-msgstr "Output ng system"
-
-msgid "Microphone"
-msgstr "Mikropono"
-
-msgid "System output and microphone"
-msgstr "System output at microphone"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - screenshot at pagrekord ng screen\n"
-"\n"
-"Paggamit:\n"
-"  uflinux-screencapture [options]                Ipakita ang pagpili ng pagkuha\n"
-"  uflinux-screencapture --screenshot [options]   Kumunin ng screenshot\n"
-"  uflinux-screencapture --record [options]       Magsimula ng pagrekord\n"
-"\n"
-"Mga pagpipilian:\n"
-"  --target screen|window|area   Pumili ng target ng pagkuha (default: mula sa Mga Setting)\n"
-"  --delay SECONDS               Karagdagang pagkaantala bago kunin (max 30)\n"
-"  --stop                        Ihinto ang aktibong pagrekord\n"
-"  --silent                      Huwag magpakita ng abiso kapag nabigo\n"
-"  -h, --help                    Ipakita ang tulong na ito\n"
-"\n"
-"Gumagamit ang mga screenshot at recording ng folder na nakatakda sa Mga Setting.\n"
-"Kontrolin ang pagrekord mula sa taskbar."
-
-msgid "Display"
-msgstr "Display"
 
 msgid "Capture options"
 msgstr "Mga opsyon ng pagkuha"
@@ -230,3 +249,151 @@ msgstr "Pagkaantala (segundo)"
 
 msgid "Audio"
 msgstr "Audio"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Kanselahin"
+
+msgid "Finding windows…"
+msgstr "Naghahanap ng mga bintana…"
+
+msgid "Window discovery was interrupted"
+msgstr "Naantulan ang pagtuklas ng mga window"
+
+msgid "No windows available"
+msgstr "Walang available na bintana"
+
+msgid "Bad GetState reply"
+msgstr "Maling sagot ng GetState"
+
+msgid "A screen recording is already running"
+msgstr "May tumatakbong pagrekord ng screen"
+
+msgid "Missing session object"
+msgstr "Kulang ang session object"
+
+msgid "Missing display connector"
+msgstr "Kulang ang connector ng display"
+
+msgid "Missing stream object"
+msgstr "Kulang ang stream object"
+
+msgid "Capture source disappeared"
+msgstr "Nawala ang capture source"
+
+msgid "PipeWire stream unavailable"
+msgstr "Hindi available ang PipeWire stream"
+
+msgid "Missing video pipeline"
+msgstr "Kulang ang video pipeline"
+
+msgid "Missing video output"
+msgstr "Kulang ang video output"
+
+msgid "Missing crop filter"
+msgstr "Kulang ang crop filter"
+
+msgid "Missing video canvas"
+msgstr "Kulang ang video canvas"
+
+msgid "Missing crop input"
+msgstr "Kulang ang crop input"
+
+msgid "Untitled window"
+msgstr "Walang pamagat na window"
+
+msgid "The selected window was closed"
+msgstr "Nasara ang napiling window"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Hindi ma-encode ang WebP screenshot"
+
+msgid "Invalid window list"
+msgstr "Di-wastong listahan ng bintana"
+
+msgid "Capture cancelled"
+msgstr "Kinansela ang kuha"
+
+msgid "PipeWire frame unavailable"
+msgstr "Walang frame ng PipeWire"
+
+msgid "Invalid window crop"
+msgstr "Di-wastong pagputol ng bintana"
+
+msgid "Frame exceeds capture limit"
+msgstr "Lumampas ang frame sa limito ng kuha"
+
+msgid "Invalid window stride"
+msgstr "Imbalidong window stride"
+
+msgid "Missing capture pipeline"
+msgstr "Kulang ang capture pipeline"
+
+msgid "Missing frame sink"
+msgstr "Walang frame sink"
+
+msgid "No frame format"
+msgstr "Walang frame format"
+
+msgid "No frame"
+msgstr "Walang frame"
+
+msgid "Invalid capture region"
+msgstr "Imbalidong capture region"
+
+msgid "Truncated PipeWire frame"
+msgstr "Hinupot na PipeWire frame"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Hindi available ang pagkuha ng window sa compositor na ito"
+
+msgid "Window capture unavailable"
+msgstr "Hindi available ang pagkuha ng window"
+
+msgid "Screen capture unavailable"
+msgstr "Hindi available ang pagkuha ng screen"
+
+msgid "The selected screen is unavailable"
+msgstr "Hindi available ang napiling screen"
+
+msgid "Image capture unavailable"
+msgstr "Hindi available ang pagkuha ng larawan"
+
+msgid "Shared memory unavailable"
+msgstr "Hindi available ang nakabahaging memory"
+
+msgid "Source exceeds capture size limit"
+msgstr "Lampas sa limit ng sukat ng capture ang source"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Lampas sa limit ng preview sa mababang memorya ang source"
+
+msgid "Unsupported capture format"
+msgstr "Hindi suportadong format ng capture"
+
+msgid "Capture stopped"
+msgstr "Huminto ang pagkuha"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Hindi makalaan ng capture buffer"
+
+msgid "Cannot map capture buffer"
+msgstr "Hindi ma-map ang capture buffer"
+
+msgid "Unsupported capture transform"
+msgstr "Hindi suportadong transform ng capture"
+
+msgid "Cancelled"
+msgstr "Kinansela"
+
+msgid "Capture timed out"
+msgstr "Nag-time out ang pagkuha"
+
+msgid "Wayland disconnected"
+msgstr "Nadiskonekta ang Wayland"
+
+msgid "Screen Capture"
+msgstr "Pagkuha ng screen"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Kumuha ng screenshot o irekord ang screen"

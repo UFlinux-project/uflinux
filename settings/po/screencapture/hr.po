@@ -16,6 +16,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Razmaci između prozora moraju biti između 0 i 128 piksela"
 
+msgid "Incoming"
+msgstr "Dolazne"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Pretraga Bluetooth usluga zahtijeva sdptool"
 
@@ -71,6 +74,18 @@ msgstr "Prozor"
 msgid "Area"
 msgstr "Područje"
 
+msgid "No audio"
+msgstr "Bez zvuka"
+
+msgid "System output"
+msgstr "Izlaz sustava"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Izlaz sustava i mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Odaberite power-saver, balanced ili performance"
 
@@ -92,8 +107,32 @@ msgstr "Odaberite menu ili hidden za boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Konfiguracija pokretanja je zauzeta"
 
+msgid "Missing video bus"
+msgstr "Nedostaje video sabirnica"
+
+msgid "Video pipeline timed out"
+msgstr "Vrijeme video cijeva je isteklo"
+
+msgid "No video received"
+msgstr "Nema primljenog videa"
+
+msgid "{program} is not installed"
+msgstr "{program} nije instaliran"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Nedostaje PipeWire radni direktorij"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nije moguće povezivanje s PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nije moguće pokrenuti snimatelj: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Snimač nije zapisao nijednu videosnimku"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Snimatelj nije uspio (izlaz {code})"
 
 msgid "Recording was interrupted"
 msgstr "Snimanje je prekinuto"
@@ -101,85 +140,8 @@ msgstr "Snimanje je prekinuto"
 msgid "Recorder exited before the request finished"
 msgstr "Snimač je izašao prije nego što je zahtjev dovršen"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "Snimanje zaslona zahtijeva Wayland sesiju sa layer shell-om"
-
-msgid "No screen available"
-msgstr "Nema dostupnih zaslona"
-
-msgid "Capture failed"
-msgstr "Snimanje zaslona nije uspjelo"
-
-msgid "Capture was interrupted"
-msgstr "Snimanje zaslona je prekinuto"
-
-msgid "Screen recording"
-msgstr "Snimanje zaslona"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Spremanje kao MP4 jer nema dostupan hardverski enkoder za WebM."
-
-msgid "--delay needs a value"
-msgstr "--delay zahtijeva vrijednost"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "nevaljano kašnjenje: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "kašnjenje mora biti najviše {max} sekundi"
-
-msgid "--target needs a value"
-msgstr "--target zahtijeva vrijednost"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target zahtijeva --screenshot ili --record"
-
-msgid "Start Recording"
-msgstr "Pokreni snimanje"
-
-msgid "Capture"
-msgstr "Snimi"
-
-msgid "Screenshot"
-msgstr "Snimka zaslona"
-
-msgid "Record"
-msgstr "Snimaj"
-
-msgid "Drag to select an area"
-msgstr "Povucite za odabir područja"
-
-msgid "Finding windows…"
-msgstr "Pronalaženje prozora…"
-
-msgid "Cancel"
-msgstr "Odustani"
-
-msgid "No windows available"
-msgstr "Nema dostupnih prozora"
-
-msgid "Bad GetState reply"
-msgstr "Loš odgovor GetState"
-
-msgid "Screen Capture"
-msgstr "Snimanje zaslona"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Napravite snimku zaslona ili snimite zaslon"
-
-msgid "No audio"
-msgstr "Bez zvuka"
-
-msgid "System output"
-msgstr "Izlaz sustava"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Izlaz sustava i mikrofon"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Neočekivani odgovor snimatelja: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -190,7 +152,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -216,8 +179,62 @@ msgstr ""
 "Snimke zaslona i zapisi koriste mapu postavljenu u Postavkama.\n"
 "Upravljaj snimanjem s trake zadataka."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "Snimanje zaslona zahtijeva Wayland sesiju sa layer shell-om"
+
+msgid "No screen available"
+msgstr "Nema dostupnih zaslona"
+
+msgid "Capture failed"
+msgstr "Snimanje zaslona nije uspjelo"
+
+msgid "Capture was interrupted"
+msgstr "Snimanje zaslona je prekinuto"
+
+msgid "Screen recording"
+msgstr "Snimanje zaslona"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Spremanje kao MP4 jer nema dostupan hardverski enkoder za WebM."
+
+msgid "--delay needs a value"
+msgstr "--delay zahtijeva vrijednost"
+
+msgid "invalid delay: {value}"
+msgstr "nevaljano kašnjenje: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "kašnjenje mora biti najviše {max} sekundi"
+
+msgid "--target needs a value"
+msgstr "--target zahtijeva vrijednost"
+
+msgid "unknown option: {option}"
+msgstr "nepoznata mogućnost: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target zahtijeva --screenshot ili --record"
+
+msgid "unknown target: {target}"
+msgstr "nepoznato odredište: {target}"
+
+msgid "Drag to select an area"
+msgstr "Povucite za odabir područja"
+
+msgid "Start Recording"
+msgstr "Pokreni snimanje"
+
+msgid "Capture"
+msgstr "Snimi"
+
 msgid "Display"
 msgstr "Zaslon"
+
+msgid "Screenshot"
+msgstr "Snimka zaslona"
+
+msgid "Record"
+msgstr "Snimaj"
 
 msgid "Capture options"
 msgstr "Mogućnosti snimanja"
@@ -230,3 +247,150 @@ msgstr "Odgoda (sekundi)"
 
 msgid "Audio"
 msgstr "Zvuk"
+
+msgid "Cancel"
+msgstr "Odustani"
+
+msgid "Finding windows…"
+msgstr "Pronalaženje prozora…"
+
+msgid "Window discovery was interrupted"
+msgstr "Otkrivanje prozora je prekinuto"
+
+msgid "No windows available"
+msgstr "Nema dostupnih prozora"
+
+msgid "Bad GetState reply"
+msgstr "Loš odgovor GetState"
+
+msgid "A screen recording is already running"
+msgstr "Snimanje zaslona je već pokrenuto"
+
+msgid "Missing session object"
+msgstr "Nedostaje objekt sesije"
+
+msgid "Missing display connector"
+msgstr "Nedostaje konektor zaslona"
+
+msgid "Missing stream object"
+msgstr "Nedostaje objekt struje"
+
+msgid "Capture source disappeared"
+msgstr "Izvor snimanja je nestao"
+
+msgid "PipeWire stream unavailable"
+msgstr "Tok sustava PipeWire nije dostupan"
+
+msgid "Missing video pipeline"
+msgstr "Nedostaje video cijev"
+
+msgid "Missing video output"
+msgstr "Nedostaje video izlaz"
+
+msgid "Missing crop filter"
+msgstr "Nedostaje filtar za obrezivanje"
+
+msgid "Missing video canvas"
+msgstr "Nedostaje video platno"
+
+msgid "Missing crop input"
+msgstr "Nedostaje ulaz za obrezivanje"
+
+msgid "Untitled window"
+msgstr "Prozor bez naslova"
+
+msgid "The selected window was closed"
+msgstr "Odabrani prozor je zatvoren"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Nije moguće kodirati snimku zaslona WebP"
+
+msgid "Invalid window list"
+msgstr "Nevažeći popis prozora"
+
+msgid "Capture cancelled"
+msgstr "Hvatanje ekrana otkazano"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire kadar nedostupan"
+
+msgid "Invalid window crop"
+msgstr "Nevažeći odrezak prozora"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadar prekoračuje ograničenje hvatanja"
+
+msgid "Invalid window stride"
+msgstr "Nevaljan korak prozora"
+
+msgid "Missing capture pipeline"
+msgstr "Nedostaje cijev hvatanja"
+
+msgid "Missing frame sink"
+msgstr "Nedostaje prijamnik kadrova"
+
+msgid "No frame format"
+msgstr "Nema formata kadrova"
+
+msgid "No frame"
+msgstr "Nema kadra"
+
+msgid "Invalid capture region"
+msgstr "Nevaljana regija hvatanja"
+
+msgid "Truncated PipeWire frame"
+msgstr "Odsječeni PipeWire kadar"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Snimanje prozora nije dostupno na ovom kompozitoru"
+
+msgid "Window capture unavailable"
+msgstr "Snimanje prozora nije dostupno"
+
+msgid "Screen capture unavailable"
+msgstr "Snimanje zaslona nije dostupno"
+
+msgid "The selected screen is unavailable"
+msgstr "Odabrani zaslon nije dostupan"
+
+msgid "Image capture unavailable"
+msgstr "Snimanje slika nije dostupno"
+
+msgid "Shared memory unavailable"
+msgstr "Dijeljena memorija nije dostupna"
+
+msgid "Source exceeds capture size limit"
+msgstr "Izvor prelazi ograničenje veličine snimanja"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Izvor prelazi ograničenje pretpregleda pri maloj količini memorije"
+
+msgid "Unsupported capture format"
+msgstr "Nepodržani format snimanja"
+
+msgid "Capture stopped"
+msgstr "Snimanje zaslona je zaustavljeno"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Nije moguće dodijeliti međuspremnik snimanja"
+
+msgid "Cannot map capture buffer"
+msgstr "Nije moguće preslikati međuspremnik snimanja"
+
+msgid "Unsupported capture transform"
+msgstr "Nepodržana transformacija snimanja"
+
+msgid "Cancelled"
+msgstr "Obrišeno"
+
+msgid "Capture timed out"
+msgstr "Isteklo je vrijeme snimanja"
+
+msgid "Wayland disconnected"
+msgstr "Wayland je prekinuo vezu"
+
+msgid "Screen Capture"
+msgstr "Snimanje zaslona"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Napravite snimku zaslona ili snimite zaslon"

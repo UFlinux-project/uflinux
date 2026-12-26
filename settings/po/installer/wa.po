@@ -24,6 +24,9 @@ msgstr "Demånde do staler trop grande"
 msgid "Another UFlinux installation is already running"
 msgstr "Ote instalåcion UFlinux est ddja e mwaissone"
 
+msgid "Drive is in use"
+msgstr "Diske est eployî"
+
 msgid "Unsupported drive"
 msgstr "Diske nén soporté"
 
@@ -32,9 +35,6 @@ msgstr "Diske est so l' eplaeçmint d' lecture"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Diske contént des sistemes di fitchîs montés u des medyes vives"
-
-msgid "Drive is in use"
-msgstr "Diske est eployî"
 
 msgid "Could not verify drive availability"
 msgstr "N' a nén pô a verificî l' disponibléité do diske"
@@ -92,6 +92,9 @@ msgstr "Instalåcion des pakeyes do sisteme et do chargeu di demaråje"
 
 msgid "Finishing installation"
 msgstr "Finaedje del instalåcion"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Dji n' a savou dismonter li sistinme di fitchî d' astalaedje"
 
 msgid "Installation complete"
 msgstr "Instalåcion fwaite"
@@ -179,8 +182,8 @@ msgstr "Partition PReP (8 MiB) et sisteme di fitchîs di demaråje (1 GiB)"
 msgid "New partitions"
 msgstr "Noveles partitions"
 
-msgid "remaining space"
-msgstr "plaece k' dmeure"
+msgid "LVM thin pool (remaining space)"
+msgstr "Pool fin LVM (plaece ki dmeure)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Plaece libe estimêye après l' instalåcion et l' swap"
@@ -197,15 +200,17 @@ msgstr "Disposicion di clavié"
 msgid "Account"
 msgstr "Conte"
 
+msgid "Personalize your desktop"
+msgstr "Adjinçnez vosse sicribanne"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Foncé"
+
 msgid "None"
 msgstr "Nén"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux va tchårder li controlleur NVIDIA. Redemareye après l'instalåcion po "
-"l'uzer. Li noyå d'origine demeuré disponibe dins li menu di demaradje."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -305,6 +310,44 @@ msgstr "Loguziyel passé"
 msgid "Could not install optional software"
 msgstr "N' a nén stî possibe d' installer l' loguziyel opcionel"
 
+msgid "Photography & Design"
+msgstr "Fotografeye et dissign"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft et VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Adjinçnaedje et eplaidaedje"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft et PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Vidéo, animåcion et ådiyo"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft et LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft et OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D et fabricaedje"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft et MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft et Blender"
+
+msgid "Office and Productivity"
+msgstr "Bureau et prodûtivité"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft et NoteCraft"
+
 msgid "Development"
 msgstr "Dizinaedje"
 
@@ -389,6 +432,15 @@ msgstr "Mot di passe"
 msgid "Repeat password"
 msgstr "Ritner l' mot di passe"
 
+msgid "Desktop layout"
+msgstr "Adjinçnaedje do sicribanne"
+
+msgid "Theme"
+msgstr "Tîme"
+
+msgid "Color mode"
+msgstr "Mode di coleur"
+
 msgid "No"
 msgstr "Nén"
 
@@ -455,6 +507,15 @@ msgstr "↑↓ Mouwer · ←→ Candjî · Enter/Espaece Activer"
 msgid "English installer · selected language will be installed"
 msgstr "Instalåteu e l' inglès · l' lingaedje tchoezi polé esse instalé"
 
+msgid "The live session is required"
+msgstr "On fåt ene session live"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui a dandjî on terminå interactiv"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Uzåje : uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Trovêye"
 
@@ -487,6 +548,9 @@ msgstr "Conektîz a ene rwaete"
 msgid "Network"
 msgstr "Rwaete"
 
+msgid "Steps"
+msgstr "Pas"
+
 msgid "Try UFlinux"
 msgstr "Essayî UFlinux"
 
@@ -496,11 +560,14 @@ msgstr "Eplôre li scrian d' scrian vîve sins installer UFlinux."
 msgid "Installation details"
 msgstr "Detays del instalåcion"
 
-msgid "Steps"
-msgstr "Pas"
-
 msgid "Return to installer"
 msgstr "Rtornî a l' indjinåjhe"
+
+msgid "Use defaults"
+msgstr "Eployî les prémetowes"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Mode foncé avou l' adjinçnaedje eyet li tîme UFlinux"
 
 msgid "Power"
 msgstr "Cwès"
@@ -623,7 +690,6 @@ msgstr "Disconecté"
 msgid "Remove"
 msgstr "Oister"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -636,6 +702,15 @@ msgstr "Oster ciste raloyaedje VPN ci?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "I manke ene valixhance [Interface] el apontiaedje"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "I manke ene valixhance [Peer] e l' apontiaedje"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "I n' a pont d' [Peer] Endpoint el apontiaedje"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Li [Peer] Endpoint n' a pont d' lodjeu"
 
 msgid "Open"
 msgstr "Louvir"
@@ -652,7 +727,6 @@ msgstr "L' apontiaedje doet esse do tecse UTF-8"
 msgid "The configuration file is too large"
 msgstr "Li fitchî d' apontiaedje est trop gros"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -716,7 +790,6 @@ msgstr "Nén Wi-Fi rwaes trovéyes"
 msgid "No wired connections"
 msgstr "Nén cnoxhons filés"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} raiwe di pus n' est metowe e lwès"
@@ -725,7 +798,6 @@ msgstr[1] "{count} raiwes di pus ni sont metowes e lwès"
 msgid "Wi-Fi authentication"
 msgstr "Ototicaedje Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Cnoxhî a {network}"
 
@@ -748,7 +820,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Coneccion"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -825,7 +896,6 @@ msgstr "Otes voyes…"
 msgid "Forget this connection"
 msgstr "Oublyî ciste cnoxhon la"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -900,14 +970,12 @@ msgstr "Metrike"
 msgid "Remove route"
 msgstr "Oister ene voye"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrike {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nén rotès actives po ciste interfaece."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -923,6 +991,17 @@ msgstr "Importe on certifîcaed u on tchåve privêye"
 
 msgid "Cannot read certificate"
 msgstr "On n' pout nén lire l' certificat"
+
+msgid "Certificate must be PEM text"
+msgstr "Li certificat doet esse do tecse PEM"
+
+msgid "Certificate file is too large"
+msgstr "Li fitchî do certificat est trop grand"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Dji n' pout nén impôrter l' certificat/clé ; eployîz on fitchî PEM di moens "
+"di 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Eterprize Wi-Fi"
@@ -1005,6 +1084,13 @@ msgstr "Alomez Wi-Fi dvant d' scanner"
 msgid "Connection disappeared"
 msgstr "Li cnoxhon a ratxhî"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan a rfuzé {key} po {name}. Les tchamps di dvant ont motoit stî metous "
+"e ouve ; verifyîz l' raloyaedje."
+
 msgid "Not a networking operation"
 msgstr "Nén ene operåcion do rjet"
 
@@ -1017,6 +1103,12 @@ msgstr "Ototicaedje oblidjå"
 msgid "Invalid desktop preferences"
 msgstr "Preferneces do burô nén valides"
 
+msgid "Invalid window rule"
+msgstr "Rîle di fénêtre nén valåbe"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Racourci do clavié nén valåbe ou e dobe"
+
 msgid "Missing parent directory"
 msgstr "Ridant parint k' est nén la"
 
@@ -1028,6 +1120,9 @@ msgstr "Nou pont d' waitroûle raloyî avou on modê utilisåve"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Les espåces inte les fnestres divèt esse inte 0 ey 128 pixels"
+
+msgid "Incoming"
+msgstr "Advinant"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Cweraedje des siervices Bluetooth a dandjî di sdptool"
@@ -1095,6 +1190,15 @@ msgstr "Tchoezixhoz po boot_menu: menu ou hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Li configuråcion d' amorcnaedje est ocupeye"
 
+msgid "Limited connectivity"
+msgstr "Coneccion limetêye"
+
+msgid "Disconnecting…"
+msgstr "Disconexhaedje…"
+
+msgid "Unknown"
+msgstr "Nén cnoxhou"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nén disponibe"
 
@@ -1108,15 +1212,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "L' audio n' est nén disponibe"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · conectivité limetêye"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Dji me li a {name}"
 
@@ -1126,31 +1227,35 @@ msgstr "Ådjo nén disponibe"
 msgid "Sound muted"
 msgstr "Son"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
 msgid "External power"
 msgstr "Foircêye e-sternêye"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batarêye {percent}% · e tchedje"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batarêye {percent}% · e discarge"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batarêye {percent}% · padrî plinne"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batarêye {percent}% · ni si tchedje nén"
 
 msgid "Battery level unavailable"
 msgstr "Nivieu del bateye nén disponibe"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ci paramete la n' est nén disponibe po ci sôre d' airdjî"
+
+msgid "Pointer speed is out of range"
+msgstr "Li vitesse do poenstoe est foû do candjmint"
+
+msgid "Scroll speed is out of range"
+msgstr "Li vitesse do rolaedje est foû do candjmint"
 
 msgid "Incomplete split"
 msgstr "Pårtixhaedje nén acavé"
@@ -1299,8 +1404,14 @@ msgstr "Echêye, ôreytaedje u plaece d' ecran nén valide"
 msgid "Choose an advertised display mode"
 msgstr "Tchoezixhoz on mod d' ecran anoncî"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Li comande VRR n' est nén possibe so cist compôzeu ci"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Distindoz l' coleur 6 bits divant d' aloumer HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Li môde di coleur dimandé n' est nén disponibe so ç' waitroûle ci"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Gn-a pont d' môdes Adaptive-Sync disponibes po cisse raloyaedje ci."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Li SSID doet conter di 1 a 32 octets"
@@ -1337,6 +1448,12 @@ msgstr "Doznez al connexion VPN on no d' a pô 64 caracteres"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Li coron do VPN n' est nén on no d' host u ene adresse valide"
+
+msgid "{key} is not a valid value"
+msgstr "{key} n' est nén ene valixhance valide"
+
+msgid "The configuration is missing {required}"
+msgstr "I manke {required} e l' apontiaedje"
 
 msgid "Not a VPN action"
 msgstr "Nén ene accion VPN"
@@ -1409,6 +1526,9 @@ msgstr "Po-z aveur accès å matereul d' ecran, i fåt root"
 msgid "Invalid monitor request"
 msgstr "Modê nén valåbe"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Li fonccion do moniteu a fwait berwete ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "L' ecran a rindou on spåce di clarté nén valide"
 
@@ -1422,8 +1542,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "L' ecran ni presente nou comande sicrijhåve po ciste fonccionålité ci"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Li moniteu a rapoirté {actual} après l' sicrîjadje"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Li valeu est foû do spåce di comande d' ecran suporté"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Pont d' respondance DDC/CI pa DisplayPort MST. Verifyîz l' apontiaedje "
+"DDC/CI do moniteu ou sayîz ene raloyaedje direk."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Li moniteu si disracoirda ou s' idintité a candjî"
@@ -1440,11 +1570,17 @@ msgstr "Li profil a ene fonccionålité d' ecran e dobe"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Li profil a ene fonccionålité ki n' pout esse remize"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} n' est nén disponibe"
+
 msgid "A driver operation is already running"
 msgstr "Li servu des parametres est ddja en alaedje"
 
 msgid "PC setup is not pending"
 msgstr "L' atelê do PC n' est nén e ratinte"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nén poleu lire li modêye do noyau d' relaunch do pilote grafike"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Po pareyî l' initramfs NVIDIA so x86_64, i fåt root"
@@ -1452,11 +1588,19 @@ msgstr "Po pareyî l' initramfs NVIDIA so x86_64, i fåt root"
 msgid "The NVIDIA kernel is missing"
 msgstr "Li noyau NVIDIA manke"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Li kernel d' enondaedje {version} n' a pont d' modules astalés ki "
+"corespondèt"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Siervice u tchmin di l' élémint nén valåbe"
 
 msgid "Invalid initramfs path"
 msgstr "Siervice u tchmin di l' élémint nén valåbe"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Manque l' initramfs do pilote grafike"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Po rtouwer les intrêyes d' amorcnaedje NVIDIA, i fåt root"
@@ -1477,6 +1621,23 @@ msgstr "L' ahiveu do minou d' amorcnaedje n' a fwait noune intrêye"
 msgid "The package database is unreadable"
 msgstr "La båze di dnêyes des pakets est nén lijhbe"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Candjî des pilotes grafikes dimande on sistinme x86_64 aplacî"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA n' siwaite nén totes les cartes grafikes NVIDIA trovees"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER n' a nén stî califî po totes les cartes grafikes NVIDIA trovees"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Li pilote grafike tchoezi n' est nén diponible po tot shule di l' erîlêve "
+"des waibes"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "L' intrêye d' amorcnaedje NVIDIA Standard ni pout esse trovêye"
 
@@ -1496,6 +1657,12 @@ msgstr "Les intrées di demaraedje ni polént esse lûtes."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Li kernel n' a nén signalé do disblocaedje po ciste GPU la"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} a rfuzé l' operåcion"
+
+msgid "{executable} timed out"
+msgstr "{executable} a-stî foû di tins"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Pon di rulesse d' otorijåcion definowe po ciste operåcion"
@@ -1583,6 +1750,42 @@ msgstr "N' a nén stî possibe d' examiner les inhibiteurs di corant do sisteme"
 
 msgid "A running application is blocking this power action"
 msgstr "Ene aplicåcion e ndalaedje espesse ciste accion d' corant"
+
+msgid "The driver refused the power limit"
+msgstr "Li pilote a rfuse li lijhaedje di foice"
+
+msgid "Could not read back the power limit"
+msgstr "Nén poleu riclamer li lijhaedje di foice"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "L' ustoe n' a nén wårdé li lijhaedje di foice dimandé"
+
+msgid "Power limits are busy"
+msgstr "Les lijhaedjes di foice sont ocuperes"
+
+msgid "This power limit is no longer available"
+msgstr "Ci lijhaedje di foice n' est pus disponibe"
+
+msgid "There is no original power limit to restore"
+msgstr "I n' a pont d' limite di foice d' origine a ristaurî"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Li lijhaedje di foice dimandé est foû do candjmint ajuståve"
+
+msgid "Could not save the original power limit"
+msgstr "Dji n' a seu wårder li liminaire di foice d' origine"
+
+msgid "The power management tool failed"
+msgstr "L' ustoe di gestion d' foice a stî an defaute"
+
+msgid "The power management tool timed out"
+msgstr "L' ustoe di gestion di foice a stî foû do tins"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Li pilote Ryzen SMU n' est nén disponibe"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} n' est nén ene imprimante apontieye"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Li pådje diessa do CUPS manque di ciste imådje ci"
@@ -1703,110 +1906,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Indjiner UFlinux so ç' tins d' ordinåteu"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ci paramete la n' est nén disponibe po ci sôre d' airdjî"
+msgid "A PAM/elogind login session is required"
+msgstr "On fåt ene session di connexion PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Li vitesse do poenstoe est foû do candjmint"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"L' astaleu live a cwité sins ratinde. Li sicribanne est-stå metou en "
+"alaedje."
 
-msgid "Scroll speed is out of range"
-msgstr "Li vitesse do rolaedje est foû do candjmint"
+#~ msgid "remaining space"
+#~ msgstr "plaece k' dmeure"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nén poleu lire li modêye do noyau d' relaunch do pilote grafike"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux va tchårder li controlleur NVIDIA. Redemareye après l'instalåcion "
+#~ "po l'uzer. Li noyå d'origine demeuré disponibe dins li menu di demaradje."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Manque l' initramfs do pilote grafike"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Candjî des pilotes grafikes dimande on sistinme x86_64 aplacî"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA n' siwaite nén totes les cartes grafikes NVIDIA trovees"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER n' a nén stî califî po totes les cartes grafikes NVIDIA trovees"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Li pilote grafike tchoezi n' est nén diponible po tot shule di l' erîlêve des waibes"
-
-msgid "The driver refused the power limit"
-msgstr "Li pilote a rfuse li lijhaedje di foice"
-
-msgid "Could not read back the power limit"
-msgstr "Nén poleu riclamer li lijhaedje di foice"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "L' ustoe n' a nén wårdé li lijhaedje di foice dimandé"
-
-msgid "Power limits are busy"
-msgstr "Les lijhaedjes di foice sont ocuperes"
-
-msgid "This power limit is no longer available"
-msgstr "Ci lijhaedje di foice n' est pus disponibe"
-
-msgid "There is no original power limit to restore"
-msgstr "I n' a pont d' limite di foice d' origine a ristaurî"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Li lijhaedje di foice dimandé est foû do candjmint ajuståve"
-
-msgid "Could not save the original power limit"
-msgstr "Dji n' a seu wårder li liminaire di foice d' origine"
-
-msgid "The power management tool failed"
-msgstr "L' ustoe di gestion d' foice a stî an defaute"
-
-msgid "The power management tool timed out"
-msgstr "L' ustoe di gestion di foice a stî foû do tins"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Li pilote Ryzen SMU n' est nén disponibe"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft et OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft et Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografeye et dissign"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft et VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Adjinçnaedje et eplaidaedje"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft et PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Vidéo, animåcion et ådiyo"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft et LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D et fabricaedje"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft et MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Bureau et prodûtivité"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft et NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Rîle di fénêtre nén valåbe"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Racourci do clavié nén valåbe ou e dobe"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Distindoz l' coleur 6 bits divant d' aloumer HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Li môde di coleur dimandé n' est nén disponibe so ç' waitroûle ci"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Li comande VRR n' est nén possibe so cist compôzeu ci"

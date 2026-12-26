@@ -24,6 +24,9 @@ msgstr "Yêu cầu cài đặt quá lớn"
 msgid "Another UFlinux installation is already running"
 msgstr "Một cài đặt UFlinux khác đang chạy"
 
+msgid "Drive is in use"
+msgstr "Ổ đĩa đang được sử dụng"
+
 msgid "Unsupported drive"
 msgstr "Ổ đĩa không được hỗ trợ"
 
@@ -32,9 +35,6 @@ msgstr "Ổ đĩa chỉ đọc"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Ổ đĩa chứa các hệ thống tệp đã gắn hoặc phương tiện trực tiếp"
-
-msgid "Drive is in use"
-msgstr "Ổ đĩa đang được sử dụng"
 
 msgid "Could not verify drive availability"
 msgstr "Không thể xác minh khả năng sử dụng của ổ đĩa"
@@ -92,6 +92,9 @@ msgstr "Đang cài đặt gói hệ thống và trình tải khởi động"
 
 msgid "Finishing installation"
 msgstr "Đang hoàn tất cài đặt"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Không thể ngắt gắn kết một hệ thống tệp cài đặt"
 
 msgid "Installation complete"
 msgstr "Cài đặt hoàn tất"
@@ -178,8 +181,8 @@ msgstr "Phân vùng PReP (8 MiB) và hệ thống tệp khởi động (1 GiB)"
 msgid "New partitions"
 msgstr "Các phân vùng mới"
 
-msgid "remaining space"
-msgstr "dung lượng còn lại"
+msgid "LVM thin pool (remaining space)"
+msgstr "Pool mỏng LVM (dung lượng còn lại)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Dung lượng trống ước tính sau khi cài đặt và bộ nhớ đệm"
@@ -197,15 +200,17 @@ msgstr "Bố cục bàn phím"
 msgid "Account"
 msgstr "Tài khoản"
 
+msgid "Personalize your desktop"
+msgstr "Cá nhân hóa màn hình nền của bạn"
+
+msgid "Light"
+msgstr "Sáng"
+
+msgid "Dark"
+msgstr "Tối"
+
 msgid "None"
 msgstr "Không có"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux sẽ tải xuống trình điều khiển NVIDIA. Khởi động lại sau khi thiết "
-"lập để sử dụng. Kernel mặc định vẫn khả dụng trong menu khởi động."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -304,6 +309,44 @@ msgstr "Phần mềm đã bỏ qua"
 msgid "Could not install optional software"
 msgstr "Không thể cài đặt phần mềm tùy chọn"
 
+msgid "Photography & Design"
+msgstr "Nhiếp ảnh & Thiết kế"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft và VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Trình bày và xuất bản"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft và PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, hoạt hình và âm thanh"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft và LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft và OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D và chế tạo"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft và MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft và Blender"
+
+msgid "Office and Productivity"
+msgstr "Văn phòng và năng suất"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft và NoteCraft"
+
 msgid "Development"
 msgstr "Phát triển"
 
@@ -389,6 +432,15 @@ msgstr "Mật khẩu"
 msgid "Repeat password"
 msgstr "Nhập lại mật khẩu"
 
+msgid "Desktop layout"
+msgstr "Bố trí màn hình nền"
+
+msgid "Theme"
+msgstr "Giao diện"
+
+msgid "Color mode"
+msgstr "Chế độ màu"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Không"
@@ -458,6 +510,15 @@ msgstr "↑↓ Di chuyển · ←→ Thay đổi · Enter/Space Kích hoạt"
 msgid "English installer · selected language will be installed"
 msgstr "Trình cài đặt tiếng Anh · ngôn ngữ được chọn sẽ được cài đặt"
 
+msgid "The live session is required"
+msgstr "Cần có phiên trực tiếp"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui cần terminal tương tác"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Cách dùng: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Tìm kiếm"
 
@@ -489,6 +550,9 @@ msgstr "Kết nối với mạng"
 msgid "Network"
 msgstr "Mạng"
 
+msgid "Steps"
+msgstr "Các bước"
+
 msgid "Try UFlinux"
 msgstr "Thử UFlinux"
 
@@ -498,11 +562,14 @@ msgstr "Khám phá bàn làm việc trực tiếp mà không cần cài đặt U
 msgid "Installation details"
 msgstr "Chi tiết cài đặt"
 
-msgid "Steps"
-msgstr "Các bước"
-
 msgid "Return to installer"
 msgstr "Quay lại trình cài đặt"
+
+msgid "Use defaults"
+msgstr "Dùng mặc định"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Chế độ tối với bố cục và giao diện UFlinux"
 
 msgid "Power"
 msgstr "Nguồn điện"
@@ -626,7 +693,6 @@ msgstr "Đã ngắt kết nối"
 msgid "Remove"
 msgstr "Xóa"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -639,6 +705,15 @@ msgstr "Gỡ kết nối VPN này?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Cấu hình thiếu giá trị [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Cấu hình thiếu giá trị [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Cấu hình không có điểm cuối [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Điểm cuối [Peer] không có máy chủ"
 
 msgid "Open"
 msgstr "Mở"
@@ -655,7 +730,6 @@ msgstr "Cấu hình phải là văn bản UTF-8"
 msgid "The configuration file is too large"
 msgstr "Tệp cấu hình quá lớn"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -716,7 +790,6 @@ msgstr "Không tìm thấy mạng Wi-Fi nào"
 msgid "No wired connections"
 msgstr "Không có kết nối có dây"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Còn {count} mạng khác không được liệt kê"
@@ -724,7 +797,6 @@ msgstr[0] "Còn {count} mạng khác không được liệt kê"
 msgid "Wi-Fi authentication"
 msgstr "Xác thực Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Kết nối đến {network}"
 
@@ -745,7 +817,6 @@ msgstr "Để trống mật khẩu cho mạng mở. Tên mạng chính xác là 
 msgid "Connection"
 msgstr "Kết nối"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -821,7 +892,6 @@ msgstr "Tuyến đường bổ sung…"
 msgid "Forget this connection"
 msgstr "Quên kết nối này"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -896,14 +966,12 @@ msgstr "Metric"
 msgid "Remove route"
 msgstr "Xóa tuyến đường"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} qua {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Không có tuyến đường hoạt động nào cho giao diện này."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -919,6 +987,15 @@ msgstr "Nhập chứng chỉ hoặc khóa riêng tư"
 
 msgid "Cannot read certificate"
 msgstr "Không đọc được chứng nhận"
+
+msgid "Certificate must be PEM text"
+msgstr "Chứng chỉ phải là văn bản PEM"
+
+msgid "Certificate file is too large"
+msgstr "Tệp chứng chỉ quá lớn"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "Không nhập được chứng chỉ/khóa; hãy dùng tệp PEM nhỏ hơn 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi doanh nghiệp"
@@ -1001,6 +1078,13 @@ msgstr "Hãy bật Wi-Fi trước khi quét"
 msgid "Connection disappeared"
 msgstr "Kết nối gặp lỗi"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan đã từ chối {key} của {name}. Các trường trước đó có thể đã được áp "
+"dụng; hãy xem lại kết nối."
+
 msgid "Not a networking operation"
 msgstr "Không phải thao tác mạng"
 
@@ -1013,6 +1097,12 @@ msgstr "Cần xác thực"
 msgid "Invalid desktop preferences"
 msgstr "Tùy chọn máy tính để bàn không hợp lệ"
 
+msgid "Invalid window rule"
+msgstr "Quy tắc cửa sổ không hợp lệ"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Phím tắt không hợp lệ hoặc bị trùng"
+
 msgid "Missing parent directory"
 msgstr "Thiếu thư mục cha"
 
@@ -1024,6 +1114,9 @@ msgstr "Không màn hình nào được kết nối có chế độ khả dụng
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Kênh giữa các cửa sổ phải từ 0 đến 128 pixel"
+
+msgid "Incoming"
+msgstr "Đang đến"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Việc tìm dịch vụ Bluetooth cần có sdptool"
@@ -1091,6 +1184,15 @@ msgstr "Hãy chọn boot_menu là menu hoặc hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Cấu hình khởi động đang bận"
 
+msgid "Limited connectivity"
+msgstr "Kết nối hạn chế"
+
+msgid "Disconnecting…"
+msgstr "Đang ngắt kết nối…"
+
+msgid "Unknown"
+msgstr "Không xác định"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf không khả dụng"
 
@@ -1104,15 +1206,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Âm thanh không khả dụng"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · kết nối bị giới hạn"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Đang kết nối với {name}"
 
@@ -1122,31 +1221,35 @@ msgstr "Âm thanh không khả dụng"
 msgid "Sound muted"
 msgstr "Âm thanh"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Âm lượng {volume}%"
 
 msgid "External power"
 msgstr "Nguồn điện bên ngoài"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pin {percent}% · đang sạc"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pin {percent}% · đang xả"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pin {percent}% · đã sạc đầy"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pin {percent}% · không sạc"
 
 msgid "Battery level unavailable"
 msgstr "Không có mức pin"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Thiết lập này không khả dụng với loại thiết bị này"
+
+msgid "Pointer speed is out of range"
+msgstr "Tốc độ con trỏ ngoài khoảng cho phép"
+
+msgid "Scroll speed is out of range"
+msgstr "Tốc độ cuộn ngoài khoảng cho phép"
 
 msgid "Incomplete split"
 msgstr "Phần chia chưa đầy đủ"
@@ -1295,8 +1398,14 @@ msgstr "Tỷ lệ, hướng hoặc vị trí màn hình không hợp lệ"
 msgid "Choose an advertised display mode"
 msgstr "Hãy chọn một chế độ màn hình được công bố"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Điều khiển VRR không khả dụng trên trình trộn này"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Tắt màu 6-bit trước khi bật HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Chế độ màu được yêu cầu không khả dụng trên màn hình này"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Không có chế độ Adaptive-Sync trên kết nối này."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID phải chứa 1–32 byte"
@@ -1333,6 +1442,12 @@ msgstr "Hãy đặt cho kết nối VPN tên không quá 64 ký tự"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Điểm cuối VPN không phải tên máy hoặc địa chỉ hợp lệ"
+
+msgid "{key} is not a valid value"
+msgstr "{key} không phải giá trị hợp lệ"
+
+msgid "The configuration is missing {required}"
+msgstr "Cấu hình thiếu {required}"
 
 msgid "Not a VPN action"
 msgstr "Không phải hành động VPN"
@@ -1400,6 +1515,9 @@ msgstr "Truy cập phần cứng màn hình cần quyền root"
 msgid "Invalid monitor request"
 msgstr "Chế độ không hợp lệ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Thao tác màn hình thất bại ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Màn hình trả về dải độ sáng không hợp lệ"
 
@@ -1413,8 +1531,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Màn hình không cung cấp điều khiển có thể ghi cho tính năng này"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Màn hình báo {actual} sau khi ghi"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Giá trị nằm ngoài dải điều khiển màn hình được hỗ trợ"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Không có phản hồi DDC/CI qua DisplayPort MST. Hãy kiểm tra cài đặt DDC/CI "
+"của màn hình hoặc thử kết nối trực tiếp."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Màn hình đã ngắt kết nối hoặc định danh thay đổi"
@@ -1431,11 +1559,17 @@ msgstr "Hồ sơ chứa một tính năng màn hình trùng lặp"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Hồ sơ chứa một tính năng không thể khôi phục"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} không khả dụng"
+
 msgid "A driver operation is already running"
 msgstr "Dịch vụ Cài đặt đang chạy sẵn"
 
 msgid "PC setup is not pending"
 msgstr "Không còn thiết lập PC nào đang chờ"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Không đọc được phiên bản kernel khởi động của trình điều khiển đồ họa"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Việc chuẩn bị initramfs NVIDIA trên x86_64 cần quyền root"
@@ -1443,11 +1577,17 @@ msgstr "Việc chuẩn bị initramfs NVIDIA trên x86_64 cần quyền root"
 msgid "The NVIDIA kernel is missing"
 msgstr "Thiếu hạt nhân NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Nhân khởi động {version} không có mô-đun đã cài đặt tương ứng"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Dịch vụ hoặc đường dẫn của mục không hợp lệ"
 
 msgid "Invalid initramfs path"
 msgstr "Dịch vụ hoặc đường dẫn của mục không hợp lệ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Thiếu initramfs của trình điều khiển đồ họa"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Việc di chuyển các mục khởi động NVIDIA cần quyền root"
@@ -1467,6 +1607,20 @@ msgstr "Bộ sinh menu khởi động không tạo ra mục nào"
 msgid "The package database is unreadable"
 msgstr "Cơ sở dữ liệu gói không đọc được"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Việc chuyển trình điều khiển đồ họa yêu cầu hệ thống x86_64 đã cài đặt"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA không hỗ trợ mọi card đồ họa NVIDIA đã phát hiện"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER chưa được chứng nhận cho mọi card đồ họa NVIDIA đã phát hiện"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Trình điều khiển đồ họa đã chọn tạm thời không có trong kho gói"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Không tìm thấy mục khởi động NVIDIA Standard"
 
@@ -1484,6 +1638,12 @@ msgstr "Không đọc được các mục khởi động."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Nhân không báo cáo việc mở khóa cho GPU này"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} đã từ chối thao tác"
+
+msgid "{executable} timed out"
+msgstr "{executable} đã hết thời gian chờ"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Chưa có quy tắc ủy quyền nào được định nghĩa cho thao tác này"
@@ -1570,6 +1730,42 @@ msgstr "Không thể kiểm tra các chất ức chế năng lượng của hệ
 
 msgid "A running application is blocking this power action"
 msgstr "Một ứng dụng đang chạy đang chặn hành động năng lượng này"
+
+msgid "The driver refused the power limit"
+msgstr "Trình điều khiển từ chối giới hạn công suất"
+
+msgid "Could not read back the power limit"
+msgstr "Không đọc lại được giới hạn công suất"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Phần cứng không giữ được giới hạn công suất yêu cầu"
+
+msgid "Power limits are busy"
+msgstr "Giới hạn công suất đang bận"
+
+msgid "This power limit is no longer available"
+msgstr "Giới hạn công suất này không còn khả dụng"
+
+msgid "There is no original power limit to restore"
+msgstr "Không có giới hạn công suất gốc để khôi phục"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Giới hạn công suất yêu cầu ngoài khoảng điều chỉnh"
+
+msgid "Could not save the original power limit"
+msgstr "Không lưu được giới hạn công suất gốc"
+
+msgid "The power management tool failed"
+msgstr "Công cụ quản lý nguồn đã lỗi"
+
+msgid "The power management tool timed out"
+msgstr "Hết thời gian chờ công cụ quản lý nguồn"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Trình điều khiển Ryzen SMU không khả dụng"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} không phải máy in đã cấu hình"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Trang thử của CUPS không có trong ảnh này"
@@ -1686,110 +1882,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Cài đặt UFlinux trên máy tính này"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Thiết lập này không khả dụng với loại thiết bị này"
+msgid "A PAM/elogind login session is required"
+msgstr "Cần có phiên đăng nhập PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Tốc độ con trỏ ngoài khoảng cho phép"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Trình cài đặt trực tiếp đã thoát bất ngờ. Đang khởi động màn hình nền."
 
-msgid "Scroll speed is out of range"
-msgstr "Tốc độ cuộn ngoài khoảng cho phép"
+#~ msgid "remaining space"
+#~ msgstr "dung lượng còn lại"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Không đọc được phiên bản kernel khởi động của trình điều khiển đồ họa"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux sẽ tải xuống trình điều khiển NVIDIA. Khởi động lại sau khi thiết "
+#~ "lập để sử dụng. Kernel mặc định vẫn khả dụng trong menu khởi động."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Thiếu initramfs của trình điều khiển đồ họa"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Việc chuyển trình điều khiển đồ họa yêu cầu hệ thống x86_64 đã cài đặt"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA không hỗ trợ mọi card đồ họa NVIDIA đã phát hiện"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER chưa được chứng nhận cho mọi card đồ họa NVIDIA đã phát hiện"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Trình điều khiển đồ họa đã chọn tạm thời không có trong kho gói"
-
-msgid "The driver refused the power limit"
-msgstr "Trình điều khiển từ chối giới hạn công suất"
-
-msgid "Could not read back the power limit"
-msgstr "Không đọc lại được giới hạn công suất"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Phần cứng không giữ được giới hạn công suất yêu cầu"
-
-msgid "Power limits are busy"
-msgstr "Giới hạn công suất đang bận"
-
-msgid "This power limit is no longer available"
-msgstr "Giới hạn công suất này không còn khả dụng"
-
-msgid "There is no original power limit to restore"
-msgstr "Không có giới hạn công suất gốc để khôi phục"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Giới hạn công suất yêu cầu ngoài khoảng điều chỉnh"
-
-msgid "Could not save the original power limit"
-msgstr "Không lưu được giới hạn công suất gốc"
-
-msgid "The power management tool failed"
-msgstr "Công cụ quản lý nguồn đã lỗi"
-
-msgid "The power management tool timed out"
-msgstr "Hết thời gian chờ công cụ quản lý nguồn"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Trình điều khiển Ryzen SMU không khả dụng"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft và OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft và Blender"
-
-msgid "Photography & Design"
-msgstr "Nhiếp ảnh & Thiết kế"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft và VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Trình bày và xuất bản"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft và PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, hoạt hình và âm thanh"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft và LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D và chế tạo"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft và MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Văn phòng và năng suất"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft và NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Quy tắc cửa sổ không hợp lệ"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Phím tắt không hợp lệ hoặc bị trùng"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Tắt màu 6-bit trước khi bật HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Chế độ màu được yêu cầu không khả dụng trên màn hình này"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Điều khiển VRR không khả dụng trên trình trộn này"

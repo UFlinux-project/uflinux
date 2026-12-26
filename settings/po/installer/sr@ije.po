@@ -25,6 +25,9 @@ msgstr "Захтев инсталатера је прелијепо"
 msgid "Another UFlinux installation is already running"
 msgstr "Друга UFlinux инсталација је већ у току"
 
+msgid "Drive is in use"
+msgstr "Диск је у употреби"
+
 msgid "Unsupported drive"
 msgstr "Неподржани диск"
 
@@ -33,9 +36,6 @@ msgstr "Диск је само за читање"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Диск садржи прикачене системске датотеке или медије за рад"
-
-msgid "Drive is in use"
-msgstr "Диск је у употреби"
 
 msgid "Could not verify drive availability"
 msgstr "Није могуће проверити доступност диска"
@@ -93,6 +93,9 @@ msgstr "Инсталирање системских пакета и покрет
 
 msgid "Finishing installation"
 msgstr "Завршетак инсталације"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Није могуће откачити систем датотека инсталације"
 
 msgid "Installation complete"
 msgstr "Инсталација је завршена"
@@ -160,7 +163,9 @@ msgid "Erase disk and install UFlinux"
 msgstr "Обриши диск и инсталирај UFlinux"
 
 msgid "System and home share available space on separate XFS thin volumes."
-msgstr "Систем и домаћи директоријум деле доступан простор на посебним XFS танким волумима."
+msgstr ""
+"Систем и домаћи директоријум деле доступан простор на посебним XFS танким "
+"волумима."
 
 msgid "Boot layout"
 msgstr "Распоред подизања"
@@ -169,7 +174,8 @@ msgid "EFI system partition (1 GiB)"
 msgstr "Системска партиција EFI (1 GiB)"
 
 msgid "BIOS boot partition (1 MiB) and boot filesystem (1 GiB)"
-msgstr "Партиција за подизање BIOS (1 MiB) и систем датотека за подизање (1 GiB)"
+msgstr ""
+"Партиција за подизање BIOS (1 MiB) и систем датотека за подизање (1 GiB)"
 
 msgid "PReP partition (8 MiB) and boot filesystem (1 GiB)"
 msgstr "Партиција PReP (8 MiB) и систем датотека за подизање (1 GiB)"
@@ -177,8 +183,8 @@ msgstr "Партиција PReP (8 MiB) и систем датотека за п
 msgid "New partitions"
 msgstr "Новe партиције"
 
-msgid "remaining space"
-msgstr "преостали простор"
+msgid "LVM thin pool (remaining space)"
+msgstr "Танак пул LVM (преостали простор)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Процењен слободан простор након инсталације и разменске меморије"
@@ -196,18 +202,24 @@ msgstr "Распоред тастатуре"
 msgid "Account"
 msgstr "Налог"
 
+msgid "Personalize your desktop"
+msgstr "Прилагодите радну површину"
+
+msgid "Light"
+msgstr "Светло"
+
+msgid "Dark"
+msgstr "Тамно"
+
 msgid "None"
 msgstr "Без"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr "UFLinux ће преузети NVIDIA драјвер. Рестартујте након подешавања да бисте га користили. Стандардно језгро остаје доступно у менију за подизање."
-
-msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
-msgstr "UFlinux ће по основи преузети NVIDIA драјвер и подићи његов кернел. Стандардни кернел остаје доступан у менију за подизање."
+msgstr ""
+"UFlinux ће по основи преузети NVIDIA драјвер и подићи његов кернел. "
+"Стандардни кернел остаје доступан у менију за подизање."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "Без мреже. Инсталирај NVIDIA драјвер касније у Подешавањима."
@@ -242,7 +254,9 @@ msgstr "Сачувана мрежна подешавања и акредитив
 msgid ""
 "Could not transfer saved network settings. Set up your connection in "
 "Settings."
-msgstr "Није могуће пренети сачувана мрежна подешавања. Поставите своју везу у Подешавањима."
+msgstr ""
+"Није могуће пренети сачувана мрежна подешавања. Поставите своју везу у "
+"Подешавањима."
 
 msgid "OEM installation"
 msgstr "OEM инсталација"
@@ -250,7 +264,9 @@ msgstr "OEM инсталација"
 msgid ""
 "Install UFlinux now. The owner will set up their account, language and apps "
 "on first boot."
-msgstr "Инсталирај UFlinux сада. Власник ће подесити свој налог, језик и апликације при првом покретању."
+msgstr ""
+"Инсталирај UFlinux сада. Власник ће подесити свој налог, језик и апликације "
+"при првом покретању."
 
 msgid "Shut Down"
 msgstr "Искључи"
@@ -264,12 +280,16 @@ msgstr "Повезивање није успело. Покушај поново.
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
-msgstr "UFlinux се инсталира са овог медија. Софтверски пакети и NVIDIA драјвери захтевају приступ интернету."
+msgstr ""
+"UFlinux се инсталира са овог медија. Софтверски пакети и NVIDIA драјвери "
+"захтевају приступ интернету."
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
-msgstr "Нема интернет везе. Повежи се да би преузео опциони софтвер или настави без мреже."
+msgstr ""
+"Нема интернет везе. Повежи се да би преузео опциони софтвер или настави без "
+"мреже."
 
 msgid "Check again"
 msgstr "Провери поново"
@@ -288,6 +308,44 @@ msgstr "Прескочен софтвер"
 
 msgid "Could not install optional software"
 msgstr "Није могуће инсталирати опциони софтвер"
+
+msgid "Photography & Design"
+msgstr "Фотографија и дизајн"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft и VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Слагање и издавање"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft и PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Видео, анимација и звук"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft и LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft и OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD и израда"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft и MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft и Blender"
+
+msgid "Office and Productivity"
+msgstr "Канцеларија и продуктивност"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft и NoteCraft"
 
 msgid "Development"
 msgstr "Развој"
@@ -375,6 +433,15 @@ msgstr "Лозинка"
 msgid "Repeat password"
 msgstr "Понављање лозинке"
 
+msgid "Desktop layout"
+msgstr "Распоред радне површине"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Color mode"
+msgstr "Режим боје"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Не"
@@ -444,6 +511,15 @@ msgstr "↑↓ Померај · ←→ Промени · Enter/Размак А�
 msgid "English installer · selected language will be installed"
 msgstr "Инсталер на енглеском · изабрани језик ће бити инсталиран"
 
+msgid "The live session is required"
+msgstr "Потребна је сесија уживо"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui захтева интерактивни терминал"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Коришћење: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "_Претрага"
 
@@ -475,6 +551,9 @@ msgstr "Повези се на мрежу"
 msgid "Network"
 msgstr "Мрежа"
 
+msgid "Steps"
+msgstr "Кораци"
+
 msgid "Try UFlinux"
 msgstr "Пробај UFlinux"
 
@@ -484,11 +563,14 @@ msgstr "Истражи радну површ уживо без инсталир�
 msgid "Installation details"
 msgstr "Детаљи инсталације"
 
-msgid "Steps"
-msgstr "Кораци"
-
 msgid "Return to installer"
 msgstr "Назад на програм за инсталацију"
+
+msgid "Use defaults"
+msgstr "Користи подразумевано"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Тамни режим са распоредом и темом UFlinux"
 
 msgid "Power"
 msgstr "Напајање"
@@ -594,7 +676,9 @@ msgstr "Увези WireGuard конфигурацију…"
 
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
-msgstr "Још нема VPN повезивања. Увезите WireGuard клијентску конфигурацију да бисте додали једно."
+msgstr ""
+"Још нема VPN повезивања. Увезите WireGuard клијентску конфигурацију да бисте "
+"додали једно."
 
 msgid "VPN connection"
 msgstr "VPN повезивање"
@@ -611,17 +695,27 @@ msgstr "Искључено"
 msgid "Remove"
 msgstr "Уклони"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
-msgstr "{profile} ће бити уклоњен са листе. Увезена датотека остаје на свом месту, па можете поново да је додате."
+msgstr ""
+"{profile} ће бити уклоњен са листе. Увезена датотека остаје на свом месту, "
+"па можете поново да је додате."
 
 msgid "Remove this VPN connection?"
 msgstr "Уклонити ову VPN везу?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "У конфигурацији недостаје вредност [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "У конфигурацији недостаје вредност [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Конфигурација нема [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Ставка [Peer] Endpoint нема домаћина"
 
 msgid "Open"
 msgstr "Отвори"
@@ -638,11 +732,12 @@ msgstr "Конфигурација мора бити UTF-8 текст"
 msgid "The configuration file is too large"
 msgstr "Датотека конфигурације је превелика"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
-msgstr "{error}; очекивана је WireGuard клијентска конфигурација са [Interface] и [Peer]"
+msgstr ""
+"{error}; очекивана је WireGuard клијентска конфигурација са [Interface] и "
+"[Peer]"
 
 msgid "Confirm VPN connection"
 msgstr "Потврда VPN повезивања"
@@ -699,7 +794,6 @@ msgstr "Нема Wi-Fi мрежа"
 msgid "No wired connections"
 msgstr "Нема кабловских повезивања"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Још {count} мрежа није на листи"
@@ -709,7 +803,6 @@ msgstr[2] "Још {count} мрежа није на листи"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификација"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Повези се на {network}"
 
@@ -725,17 +818,20 @@ msgstr "Назив мреже (SSID)"
 msgid ""
 "Leave the password empty for an open network. The exact network name is "
 "required."
-msgstr "Оставите лозинку празну за отворену мрежу. Потребно је тачно име мреже."
+msgstr ""
+"Оставите лозинку празну за отворену мрежу. Потребно је тачно име мреже."
 
 msgid "Connection"
 msgstr "Веза"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
 "DNS: {dns}"
-msgstr "Тренутни IPv4: {v4}\nТренутни IPv6: {v6}\nDNS: {dns}"
+msgstr ""
+"Тренутни IPv4: {v4}\n"
+"Тренутни IPv6: {v6}\n"
+"DNS: {dns}"
 
 msgid "Unavailable"
 msgstr "Недоступно"
@@ -779,7 +875,9 @@ msgstr "Домени претраге"
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
-msgstr "Оставите DNS и домене за претрагу празним да бисте користили аутоматску конфигурацију мреже."
+msgstr ""
+"Оставите DNS и домене за претрагу празним да бисте користили аутоматску "
+"конфигурацију мреже."
 
 msgid "Proxy"
 msgstr "Посредник"
@@ -802,11 +900,12 @@ msgstr "Додатне руте…"
 msgid "Forget this connection"
 msgstr "Зaborави ову везу"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
-msgstr "{network} ће бити заборављен, заједно с лозинком сачуваном за њега. Мораћете поново да је унесете да бисте се повезали."
+msgstr ""
+"{network} ће бити заборављен, заједно с лозинком сачуваном за њега. Мораћете "
+"поново да је унесете да бисте се повезали."
 
 msgid "Automatic (DHCP)"
 msgstr "Аутоматски (DHCP)"
@@ -838,7 +937,9 @@ msgstr "Додатне руте"
 msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
-msgstr "Руте се чувају за ову везу и враћају када се повезе. Уклањају се само руте које је направио UFlinux Подешавања."
+msgstr ""
+"Руте се чувају за ову везу и враћају када се повезе. Уклањају се само руте "
+"које је направио UFlinux Подешавања."
 
 msgid "Reading the routes on this connection…"
 msgstr "Читање рути ове везе…"
@@ -873,18 +974,18 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Уклони руту"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} преко {gateway} · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Нема активних рута за ово сучеље."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
-msgstr "Активне руте:\n{routes}"
+msgstr ""
+"Активне руте:\n"
+"{routes}"
 
 msgid "Choose file…"
 msgstr "Изабери датотеку…"
@@ -895,13 +996,25 @@ msgstr "Увези сертификат или приватни кључ"
 msgid "Cannot read certificate"
 msgstr "Сертификат се не може прочитати"
 
+msgid "Certificate must be PEM text"
+msgstr "Сертификат мора бити PEM текст"
+
+msgid "Certificate file is too large"
+msgstr "Датотека сертификата је превише велика"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Није могуће увести сертификат/кључ; користите PEM датотеку мању од 128 KiB"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Привредни Wi-Fi"
 
 msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
-msgstr "Потребна је верификација сервера. Добијте CA сертификат и домен сервера од администратора мреже."
+msgstr ""
+"Потребна је верификација сервера. Добијте CA сертификат и домен сервера од "
+"администратора мреже."
 
 msgid "Network name"
 msgstr "Назив мреже"
@@ -936,7 +1049,9 @@ msgstr "Сачувај привредни профил"
 msgid ""
 "After saving, scan and connect using the connection list. ConnMan will "
 "manage the connection; iwd reads the protected profile."
-msgstr "После чувања, скенирајте и повезујте се користећи листу веза. ConnMan ће управљати везом; iwd чита заштићени профил."
+msgstr ""
+"После чувања, скенирајте и повезујте се користећи листу веза. ConnMan ће "
+"управљати везом; iwd чита заштићени профил."
 
 msgid "Invalid Settings reply"
 msgstr "Неважећи одговор подешавања"
@@ -963,13 +1078,22 @@ msgid "Invalid ConnMan connection list"
 msgstr "Неважећи списак VPN веза"
 
 msgid "No Wi-Fi device is available. Check the hardware switch or firmware."
-msgstr "Није доступан ниједан бежични уређај. Проверите хардверски прекидач или фирмвер."
+msgstr ""
+"Није доступан ниједан бежични уређај. Проверите хардверски прекидач или "
+"фирмвер."
 
 msgid "Turn Wi-Fi on before scanning"
 msgstr "Укључите Wi-Fi пре скенирања"
 
 msgid "Connection disappeared"
 msgstr "Повезивање није успело"
+
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan је одбио {key} за {name}. Ранија поља су можда већ примењена; "
+"проверите везу."
 
 msgid "Not a networking operation"
 msgstr "Ово није мрежна операција"
@@ -983,6 +1107,12 @@ msgstr "Потребно је потврђивање идентитета"
 msgid "Invalid desktop preferences"
 msgstr "Неважеће поставке радне површине"
 
+msgid "Invalid window rule"
+msgstr "Неважеће правило прозора"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Неважећа или удвостручена пречица на тастатури"
+
 msgid "Missing parent directory"
 msgstr "Недостаје матична фасцикла"
 
@@ -994,6 +1124,9 @@ msgstr "Ниједан повезани екран нема употребљив
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Размаци између прозора морају бити од 0 до 128 пиксела"
+
+msgid "Incoming"
+msgstr "Долазни"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Претрага Bluetooth услуга захтева sdptool"
@@ -1061,26 +1194,34 @@ msgstr "Изаберите boot_menu menu или hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Подешавање подизања је заузето"
 
+msgid "Limited connectivity"
+msgstr "Ограничена повезаност"
+
+msgid "Disconnecting…"
+msgstr "Прекидање везе…"
+
+msgid "Unknown"
+msgstr "Непознато"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf је недоступан"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "Скривена мрежа није пронађена. Проверите њено име, сигнал и стање радија, па поново скенирајте."
+msgstr ""
+"Скривена мрежа није пронађена. Проверите њено име, сигнал и стање радија, па "
+"поново скенирајте."
 
 msgid "VPN is unavailable"
 msgstr "Звук није доступан"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ограничена повезаност"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Повезујем се са {name}"
 
@@ -1090,31 +1231,35 @@ msgstr "Звук није доступан"
 msgid "Sound muted"
 msgstr "Звук"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Јачина звука {volume}%"
 
 msgid "External power"
 msgstr "Спољашње напајање"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батерија {percent}% · пуни се"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батерија {percent}% · празни се"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батерија {percent}% · потпуно напуњена"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батерија {percent}% · не пуни се"
 
 msgid "Battery level unavailable"
 msgstr "Ниво батерије није доступан"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ово подешавање није доступно за овај тип уређаја"
+
+msgid "Pointer speed is out of range"
+msgstr "Брзина курсора је ван опсега"
+
+msgid "Scroll speed is out of range"
+msgstr "Брзина клизања је ван опсега"
 
 msgid "Incomplete split"
 msgstr "Непотпуно дељење"
@@ -1263,8 +1408,14 @@ msgstr "Неважећа размера, оријентација или пол�
 msgid "Choose an advertised display mode"
 msgstr "Изаберите оглашавани режим екрана"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR контрола није доступна на овом састављачу"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Искључите 6-битну боју пре укључивања HDR-а"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Затражени режим боје није доступан на овом екрану"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Режими Adaptive-Sync нису доступни на овој вези."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID мора садржати 1–32 бајта"
@@ -1302,6 +1453,12 @@ msgstr "Дајте VPN вези назив од највише 64 знака"
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN одредиште није важећи назив домаћина или адреса"
 
+msgid "{key} is not a valid value"
+msgstr "{key} није важећа вредност"
+
+msgid "The configuration is missing {required}"
+msgstr "У конфигурацији недостаје {required}"
+
 msgid "Not a VPN action"
 msgstr "Ово није радња VPN-а"
 
@@ -1324,7 +1481,8 @@ msgid "The boot entries disagree about the boot menu"
 msgstr "Ставке подизања се не слажу око менија за подизање"
 
 msgid "The boot entries were written before the menu could be hidden"
-msgstr "Ставке за покретање су записане пре него што је мени могао бити сакривен"
+msgstr ""
+"Ставке за покретање су записане пре него што је мени могао бити сакривен"
 
 msgid "The boot entries do not record a boot menu setting"
 msgstr "Ставке подизања не бележе подешавање менија за подизање"
@@ -1368,19 +1526,34 @@ msgstr "Приступ хардверу монитора захтева root"
 msgid "Invalid monitor request"
 msgstr "Неважећи режим"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Радња са монитором није успела ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор је вратио неважећи опсег осветљења"
 
 msgid ""
 "The monitor did not return a complete capabilities list. Common controls are "
 "checked directly."
-msgstr "Монитор није вратио потпун списак могућности. Уобичајене контроле се проверавају директно."
+msgstr ""
+"Монитор није вратио потпун списак могућности. Уобичајене контроле се "
+"проверавају директно."
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор не открива уписиву контролу за ову могућност"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Монитор је пријавио {actual} после уписивања"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Вредност је ван подржаног опсега контроле монитора"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Монитор не одговара преко DDC/CI-а на DisplayPort MST. Проверите подешавање "
+"DDC/CI на монитору или покушајте директну везу."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Монитор је искључен или му је идентитет промењен"
@@ -1397,11 +1570,18 @@ msgstr "Профил садржи умножену могућност монит
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профил садржи могућност која се не може вратити"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} није доступан"
+
 msgid "A driver operation is already running"
 msgstr "Служба подешавања је већ покренута"
 
 msgid "PC setup is not pending"
 msgstr "Подешавање рачунара није на чекању"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"Није могуће прочитати верзију boot кернела графичког управљачког програма"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Припрема NVIDIA initramfs захтева root на x86_64"
@@ -1409,11 +1589,17 @@ msgstr "Припрема NVIDIA initramfs захтева root на x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Недостаје NVIDIA кернел"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Кернел за подизање {version} нема одговарајуће инсталиране модуле"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Неважећа услуга или путања ставке"
 
 msgid "Invalid initramfs path"
 msgstr "Неважећа услуга или путања ставке"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Недостаје initramfs графичког управљачког програма"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Пресељење ставки за подизање NVIDIA захтева root"
@@ -1433,6 +1619,24 @@ msgstr "Генератор менија за подизање није напр�
 msgid "The package database is unreadable"
 msgstr "База пакета је нечитљива"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Промена графичких управљачких програма захтева инсталирани x86_64 систем"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA не подржава сваку откривену NVIDIA графичку картицу"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER још није квалификован за сваку откривену NVIDIA графичку картицу"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Изабрани графички управљачки програм је привремено недоступан у спремишту "
+"пакета"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Ставка за подизање NVIDIA Standard није пронађена"
 
@@ -1450,6 +1654,12 @@ msgstr "Уноси за покретање нису могли да се про�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Језгро није пријавило откључавање за овај GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} је одбио радњу"
+
+msgid "{executable} timed out"
+msgstr "Истекло је време чекања на {executable}"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Није дефинисано правило овлашћења за ову операцију"
@@ -1484,7 +1694,9 @@ msgstr "Кернел је одбио промену сата"
 msgid ""
 "Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
 "an open network"
-msgstr "Користите SSID од 1–32 бајта и лозинку од 8–63 знакова, или без лозинке за отворену мрежу"
+msgstr ""
+"Користите SSID од 1–32 бајта и лозинку од 8–63 знакова, или без лозинке за "
+"отворену мрежу"
 
 msgid "Unknown operation"
 msgstr "Непозната операција"
@@ -1523,7 +1735,8 @@ msgid "TLP did not report the requested power profile"
 msgstr "TLP није пријавио тражени профил напајања"
 
 msgid "Suspend is unavailable on this system; choose Shut down or Do nothing"
-msgstr "Суспензија није доступна на овом систему; изаберите Искључи или Ништа не ради"
+msgstr ""
+"Суспензија није доступна на овом систему; изаберите Искључи или Ништа не ради"
 
 msgid "Suspend is unavailable on this system"
 msgstr "Суспензија није доступна на овом систему"
@@ -1533,6 +1746,42 @@ msgstr "Није могуће прегледати инхибиторе напа
 
 msgid "A running application is blocking this power action"
 msgstr "Покренут програм блокира ову радњу напајања"
+
+msgid "The driver refused the power limit"
+msgstr "Управљачки програм је одбио границу снаге"
+
+msgid "Could not read back the power limit"
+msgstr "Није могуће поново прочитати границу снаге"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Хардвер није задржао тражену границу снаге"
+
+msgid "Power limits are busy"
+msgstr "Границе снаге су заузете"
+
+msgid "This power limit is no longer available"
+msgstr "Ова граница снаге више није доступна"
+
+msgid "There is no original power limit to restore"
+msgstr "Нема оригиналне границе снаге за враћање"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Тражена граница снаге је ван подесивног опсега"
+
+msgid "Could not save the original power limit"
+msgstr "Није могуће сачувати оригиналну границу снаге"
+
+msgid "The power management tool failed"
+msgstr "Алат за управљање снагом није успео"
+
+msgid "The power management tool timed out"
+msgstr "Алату за управљање снаге истекло је време"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU управљачки програм није доступан"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} није подешен штампач"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Пробна страница CUPS-а недостаје у овој слици"
@@ -1544,7 +1793,8 @@ msgid "A printer name must start with a letter or a digit"
 msgstr "Назив штампача мора почети словом или цифром"
 
 msgid "Use only letters, digits, dot, underscore or hyphen in a printer name"
-msgstr "У називу штампача користите само слова, цифре, тачку, доњу црту или цртицу"
+msgstr ""
+"У називу штампача користите само слова, цифре, тачку, доњу црту или цртицу"
 
 msgid "The device address is not usable"
 msgstr "Адреса уређаја се не може користити"
@@ -1607,18 +1857,23 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "Овај налог је промењен. Поново га отвори и покушај поново."
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "Нисам могао да ажурирам налог. Провери списак корисника и покушај поново."
+msgstr ""
+"Нисам могао да ажурирам налог. Провери списак корисника и покушај поново."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "Лична фасцикла не може безбедно да се премести. Тражи од администратора да је провери."
+msgstr ""
+"Лична фасцикла не може безбедно да се премести. Тражи од администратора да "
+"је провери."
 
 msgid "Another account change is in progress."
 msgstr "Још једна измена налога је у току."
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "Нисам могао да променим твоју лозинку. Провери тренутну лозинку и покушај поново."
+msgstr ""
+"Нисам могао да променим твоју лозинку. Провери тренутну лозинку и покушај "
+"поново."
 
 msgid "The new password was rejected."
 msgstr "Нова лозинка је одбијена."
@@ -1628,121 +1883,36 @@ msgstr "То корисничко име или лична фасцикла ве
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "Не можеш уклонити сопствени налог нити се одрећи администраторских права."
+msgstr ""
+"Не можеш уклонити сопствени налог нити се одрећи администраторских права."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Задржи бар једног администратора који може да се пријави."
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "Корисник је уклоњен, али неке датотеке остају у /home/.uflinux-removed/."
+msgstr ""
+"Корисник је уклоњен, али неке датотеке остају у /home/.uflinux-removed/."
 
 msgid "Install UFlinux on this computer"
 msgstr "Инсталирај UFlinux на овом рачунару"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ово подешавање није доступно за овај тип уређаја"
+msgid "A PAM/elogind login session is required"
+msgstr "Потребна је сесија пријаве PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Брзина курсора је ван опсега"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Програм за инсталирање уживо неочекивано је завршио рад. Покреће се радна "
+"површина."
 
-msgid "Scroll speed is out of range"
-msgstr "Брзина клизања је ван опсега"
+#~ msgid "remaining space"
+#~ msgstr "преостали простор"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Није могуће прочитати верзију boot кернела графичког управљачког програма"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux ће преузети NVIDIA драјвер. Рестартујте након подешавања да бисте "
+#~ "га користили. Стандардно језгро остаје доступно у менију за подизање."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Недостаје initramfs графичког управљачког програма"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Промена графичких управљачких програма захтева инсталирани x86_64 систем"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA не подржава сваку откривену NVIDIA графичку картицу"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER још није квалификован за сваку откривену NVIDIA графичку картицу"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Изабрани графички управљачки програм је привремено недоступан у спремишту пакета"
-
-msgid "The driver refused the power limit"
-msgstr "Управљачки програм је одбио границу снаге"
-
-msgid "Could not read back the power limit"
-msgstr "Није могуће поново прочитати границу снаге"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Хардвер није задржао тражену границу снаге"
-
-msgid "Power limits are busy"
-msgstr "Границе снаге су заузете"
-
-msgid "This power limit is no longer available"
-msgstr "Ова граница снаге више није доступна"
-
-msgid "There is no original power limit to restore"
-msgstr "Нема оригиналне границе снаге за враћање"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Тражена граница снаге је ван подесивног опсега"
-
-msgid "Could not save the original power limit"
-msgstr "Није могуће сачувати оригиналну границу снаге"
-
-msgid "The power management tool failed"
-msgstr "Алат за управљање снагом није успео"
-
-msgid "The power management tool timed out"
-msgstr "Алату за управљање снаге истекло је време"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU управљачки програм није доступан"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft и OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft и Blender"
-
-msgid "Photography & Design"
-msgstr "Фотографија и дизајн"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft и VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Слагање и издавање"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft и PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Видео, анимација и звук"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft и LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD и израда"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft и MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Канцеларија и продуктивност"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft и NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Неважеће правило прозора"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Неважећа или удвостручена пречица на тастатури"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Искључите 6-битну боју пре укључивања HDR-а"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Затражени режим боје није доступан на овом екрану"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR контрола није доступна на овом састављачу"

@@ -24,6 +24,9 @@ msgstr "ინსტალატორის მოთხოვნა ძალ�
 msgid "Another UFlinux installation is already running"
 msgstr "UFlinux-ის დაყენება უკვე მიმდინარეობს"
 
+msgid "Drive is in use"
+msgstr "დისკო გამოყენებაშია"
+
 msgid "Unsupported drive"
 msgstr "უჭერადი დისკო"
 
@@ -32,9 +35,6 @@ msgstr "დისკო მხოლოდ წაკითხვის რეჟ
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "დისკო შეიცავს მიერთებულ ფაილურ სისტემებს ან ცოცხალ მედიას"
-
-msgid "Drive is in use"
-msgstr "დისკო გამოყენებაშია"
 
 msgid "Could not verify drive availability"
 msgstr "დისკოს ხელმისაწვდომობის შემოწმება ვერ მოხერხდა"
@@ -93,6 +93,9 @@ msgstr "სისტემური პაკეტებისა და ჩა
 
 msgid "Finishing installation"
 msgstr "დაყენების დასრულება"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "ინსტალაციის ფაილური სისტემის მოთხრა ვერ მოხერხდა"
 
 msgid "Installation complete"
 msgstr "დაყენება დასრულდა"
@@ -178,8 +181,8 @@ msgstr "PReP პარტიცია (8 MiB) და boot ფაილური 
 msgid "New partitions"
 msgstr "ახალი პარტიციები"
 
-msgid "remaining space"
-msgstr "დარჩენილი სივრცე"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM-ის თხელი აუზი (დარჩენილი სივრცე)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "დაახლოებით თავისუფალი სივრცე დაყენებისა და swap-ის შემდეგ"
@@ -196,15 +199,17 @@ msgstr "კლავიატურის განლაგება"
 msgid "Account"
 msgstr "ანგარიში"
 
+msgid "Personalize your desktop"
+msgstr "მოარგეთ თქვენი სამუშაო მაგიდა"
+
+msgid "Light"
+msgstr "ღია"
+
+msgid "Dark"
+msgstr "მუქი"
+
 msgid "None"
 msgstr "არცერთი"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux ჩამოიტვირთავს NVIDIA დრაივერს. გადატვირთეთ დაყენების შემდეგ მისი "
-"გამოყენებისთვის. სტანდარტული ბირთვი რჩება ხელმისაწვდომი ჩატვირთვის მენიუში."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -303,6 +308,44 @@ msgstr "გამოტოვებული პროგრამები"
 msgid "Could not install optional software"
 msgstr "არასავალდებულო პროგრამების დაყენება ვერ მოხერხდა"
 
+msgid "Photography & Design"
+msgstr "ფოტოგრაფია და დიზაინი"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft და VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "განლაგება და გამომცემლობა"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft და PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ვიდეო, ანიმაცია და აუდიო"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft და LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft და OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD და წარმოება"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft და MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft და Blender"
+
+msgid "Office and Productivity"
+msgstr "ოფისი და პროდუქტიულობა"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft და NoteCraft"
+
 msgid "Development"
 msgstr "შემუშავება"
 
@@ -388,6 +431,15 @@ msgstr "პაროლი"
 msgid "Repeat password"
 msgstr "პაროლის გამეორება"
 
+msgid "Desktop layout"
+msgstr "სამუშაო მაგიდის განლაგება"
+
+msgid "Theme"
+msgstr "თემა"
+
+msgid "Color mode"
+msgstr "ფერის რეჟიმი"
+
 msgid "No"
 msgstr "არა"
 
@@ -455,6 +507,15 @@ msgstr "↑↓ გადაადგილება · ←→ ცვლილე
 msgid "English installer · selected language will be installed"
 msgstr "ინგლისური დაყენების პროგრამა · არჩეული ენა დაიყენება"
 
+msgid "The live session is required"
+msgstr "საჭიროა ცოცხალი სესია"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui-ს სჭირდება ინტერაქტიული ტერმინალი"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "გამოყენება: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "ძიება"
 
@@ -487,6 +548,9 @@ msgstr "შეერთება ქსელში"
 msgid "Network"
 msgstr "ქსელი"
 
+msgid "Steps"
+msgstr "ნაბიჯები"
+
 msgid "Try UFlinux"
 msgstr "UFlinux-ის სინჯვა"
 
@@ -496,11 +560,14 @@ msgstr "დაათვალიერეთ ცოცხალი სამუ�
 msgid "Installation details"
 msgstr "დაყენების დეტალები"
 
-msgid "Steps"
-msgstr "ნაბიჯები"
-
 msgid "Return to installer"
 msgstr "ინსტალატორში დაბრუნება"
+
+msgid "Use defaults"
+msgstr "ნაგულისხმევების გამოყენება"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "მუქი რეჟიმი UFlinux-ის განლაგებითა და თემით"
 
 msgid "Power"
 msgstr "კვება"
@@ -623,7 +690,6 @@ msgstr "გათიშულია"
 msgid "Remove"
 msgstr "წაშლა"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -636,6 +702,15 @@ msgstr "წაიშალოს ეს VPN კავშირი?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "კონფიგურაციაში აკლია [Interface] მნიშვნელობა"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "კონფიგურაციაში [Peer]-ის მნიშვნელობა აკლია"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "კონფიგურაციაში [Peer] საბოლოო წერტილი არ არის"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] საბოლოო წერტილს მასპინძელი არ აქვს"
 
 msgid "Open"
 msgstr "გახსნა"
@@ -652,7 +727,6 @@ msgstr "კონფიგურაცია უნდა იყოს UTF-8 ტ
 msgid "The configuration file is too large"
 msgstr "კონფიგურაციის ფაილი ზედმეტად დიდია"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -717,7 +791,6 @@ msgstr "Wi-Fi ქსელი ვერ მოიძებნა"
 msgid "No wired connections"
 msgstr "კაბელური კავშირები არ არის"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} ქსელი კიდევ სიაში არ ჩანს"
@@ -726,7 +799,6 @@ msgstr[1] "{count} ქსელი კიდევ სიაში არ ჩა
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ავთენტიფიკაცია"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "მიერთება {network}-თან"
 
@@ -749,7 +821,6 @@ msgstr ""
 msgid "Connection"
 msgstr "კავშირი"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -826,7 +897,6 @@ msgstr "დამატებითი მარშრუტები…"
 msgid "Forget this connection"
 msgstr "ამ კავშირის დასახსოვრად"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -901,14 +971,12 @@ msgstr "მეტრიკა"
 msgid "Remove route"
 msgstr "მარშრუტის წაშლა"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} მარშრუტით {gateway} · მეტრიკა {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ამ ინტერფეისისთვის აქტიური მარშრუტები არ არის."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -924,6 +992,17 @@ msgstr "სერტიფიკატის ან პირადი გას
 
 msgid "Cannot read certificate"
 msgstr "სერტიფიკატის წაკითხვა ვერ ხერხდება"
+
+msgid "Certificate must be PEM text"
+msgstr "სერტიფიკატი PEM ტექსტი უნდა იყოს"
+
+msgid "Certificate file is too large"
+msgstr "სერტიფიკატის ფაილი ძალიან დიდია"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"სერტიფიკატის/გასაღების იმპორტი შეუძლებელია; გამოიყენეთ 128 KiB-ზე ნაკლები "
+"PEM ფაილი"
 
 msgid "Enterprise Wi-Fi"
 msgstr "კორპორატიული Wi-Fi"
@@ -1007,6 +1086,13 @@ msgstr "სკანირებამდე ჩართეთ Wi-Fi"
 msgid "Connection disappeared"
 msgstr "შეერთების შეცდომა"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan-მა უარყო {key} კავშირზე {name}. შესაძლოა, ზოგიერთი ველი უკვე "
+"გადატანილი იყოს; გადახედეთ კავშირს."
+
 msgid "Not a networking operation"
 msgstr "ეს არ არის ქსელის ოპერაცია"
 
@@ -1019,6 +1105,12 @@ msgstr "საჭროა ავთენტიკაცია"
 msgid "Invalid desktop preferences"
 msgstr "არასწორი სამუშაო მაგიდის პარამეტრები"
 
+msgid "Invalid window rule"
+msgstr "ფანჯრის არასწორი წესი"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "კლავიატურის არასწორი ან გამეორებული სწრაფი კომბინაცია"
+
 msgid "Missing parent directory"
 msgstr "მშობელი საქაღალდე აკლია"
 
@@ -1030,6 +1122,9 @@ msgstr "მიერთებულ ეკრანს არ აქვს გ�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ფანჯრებს შორის სიგანე 0-სა და 128 პიქსელს შორის უნდა იყოს"
+
+msgid "Incoming"
+msgstr "შემომავალი"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth სერვისების ძიებას სჭირდება sdptool"
@@ -1097,6 +1192,15 @@ msgstr "აირჩიეთ boot_menu-სთვის menu ან hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "ჩატვირთვის კონფიგურაცია დაკავებულია"
 
+msgid "Limited connectivity"
+msgstr "შეზღუდული კავშირი"
+
+msgid "Disconnecting…"
+msgstr "კავშირის გაწყვეტა…"
+
+msgid "Unknown"
+msgstr "უცნობი"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf მიუწვდომელია"
 
@@ -1110,15 +1214,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "აუდიო მიუწვდომელია"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · შეზღუდული კავშირი"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "მიერთება {name}"
 
@@ -1128,31 +1229,35 @@ msgstr "ხმა მიუწვდომელია"
 msgid "Sound muted"
 msgstr "ხმა"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ხმის სიძლიერე {volume}%"
 
 msgid "External power"
 msgstr "გარე კვება"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ბატარეა {percent}% · იტენება"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ბატარეა {percent}% · იცლება"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ბატარეა {percent}% · სრულად დამუხტულია"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ბატარეა {percent}% · არ იტენება"
 
 msgid "Battery level unavailable"
 msgstr "ბატარეის დონე მიუწვდომელია"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ეს პარამეტრი ამ ტიპის მოწყობილობისთვის ხელმისაწვდომი არ არის"
+
+msgid "Pointer speed is out of range"
+msgstr "კურსორის სიჩქარე ზღვარს გარეთაა"
+
+msgid "Scroll speed is out of range"
+msgstr "გახვევის სიჩქარე ზღვარს გარეთაა"
 
 msgid "Incomplete split"
 msgstr "გაყოფა არასრულია"
@@ -1301,8 +1406,14 @@ msgstr "არასწორი ეკრანის მასშტაბი,
 msgid "Choose an advertised display mode"
 msgstr "აირჩიეთ ეკრანის გამოცხადებული რეჟიმი"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR-მართვა ამ კომპოზიტორზე ხელმისაწვდომი არ არის"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR-ის ჩართვამდე გამორთეთ 6-ბიტიანი ფერი"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "მოთხოვნილი ფერის რეჟიმი ამ ეკრანზე მიუწვდომელია"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "ამ კავშირზე Adaptive-Sync-ის რეჟიმები ხელმისაწვდომი არ არის."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID უნდა შეიცავდეს 1–32 ბაიტს"
@@ -1339,6 +1450,12 @@ msgstr "VPN კავშირის სახელი 64 სიმბოლო
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN-ს ბოლო წერტილი არ არის სწორი ჰოსტის სახელი ან მისამართი"
+
+msgid "{key} is not a valid value"
+msgstr "{key} არ არის სწორი მნიშვნელობა"
+
+msgid "The configuration is missing {required}"
+msgstr "კონფიგურაციას {required} აკლია"
 
 msgid "Not a VPN action"
 msgstr "ეს არ არის VPN-მოქმედება"
@@ -1407,6 +1524,9 @@ msgstr "მონიტორის ჰარდვეილზე წვდო�
 msgid "Invalid monitor request"
 msgstr "რეჟიმი არასწორია"
 
+msgid "Monitor operation failed ({status})"
+msgstr "მონიტორის ოპერაცია ჩავარდა ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "მონიტორმა არასწორი სიკაშკავის დიაპაზონი დააბრუნა"
 
@@ -1420,8 +1540,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "მონიტორი ამ ფუნქციისთვის ჩასაწერ მართულს არ ავლენს"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "მონიტორმა ჩაწერის შემდეგ {actual} დააფიქსირა"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "მნიშვნელობა მონიტორის მართვის მხარდაჭერილ დიაპაზონს სცდება"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST-ით DDC/CI-ს პასუხი არ მოსულა. შეამოწმეთ მონიტორის DDC/CI-ის "
+"პარამეტრი ან სცადეთ პირდაპირი კავშირი."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "მონიტორი გამოკავშირდა ან მისი იდენტობა შეიცვალა"
@@ -1438,11 +1568,17 @@ msgstr "პროფილი მონიტორის გამეორე�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "პროფილი შეიცავს ფუნქციას, რომლის აღდგენაც შეუძლებელია"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} მიუწვდომელია"
+
 msgid "A driver operation is already running"
 msgstr "პარამეტრების სერვისი უკვე გაშვებულია"
 
 msgid "PC setup is not pending"
 msgstr "კომპიუტერის მორიგება არ არის მოსალოდნელი"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "გრაფიკის დრაივერის ჩატვირთვის ბირთვის ვერსიის წაკითხვა ვერ მოხერხდა"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs-ის მომზადებას x86_64-ზე root სჭირდება"
@@ -1450,11 +1586,17 @@ msgstr "NVIDIA initramfs-ის მომზადებას x86_64-ზე roo
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA-ს ბირთვი აკლია"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "ჩატვირთვის კერნელს {version} დაყენებული შესაბამისი მოდულები არ აქვს"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "ელემენტის სერვისი ან გზა არასწორია"
 
 msgid "Invalid initramfs path"
 msgstr "ელემენტის სერვისი ან გზა არასწორია"
+
+msgid "Missing graphics driver initramfs"
+msgstr "აკლია გრაფიკის დრაივერის initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA-ს ჩატვირთვის ჩანაწერების გადანაცვლებას root სჭირდება"
@@ -1474,6 +1616,22 @@ msgstr "ჩატვირთვის მენიუს გენერატ�
 msgid "The package database is unreadable"
 msgstr "პაკეტების ბაზა წაუკითხავია"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "გრაფიკის დრაივერების გადართვას დაყენებული x86_64 სისტემა სჭირდება"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA მხარს არ უჭერს ნაპოვნი ყველა NVIDIA გრაფიკის ბარათს"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER ჯერ არ დადასტურებულა ნაპოვნი ყველა NVIDIA გრაფიკის ბარათისთვის"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"არჩეული გრაფიკის დრაივერი დროებით ხელმისაწვდომი არაა პაკეტების რეპოზიტორიიდან"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-ის ჩატვირთვის ჩანაწერი ვერ მოიძებნა"
 
@@ -1492,6 +1650,12 @@ msgstr "ტვირთვის ჩანაწერების წაკი�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ბირთვმა ამ GPU-ს განბლოკვის შესახებ არ გააზიარა"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable}-მა უარყო ოპერაცია"
+
+msgid "{executable} timed out"
+msgstr "{executable}-ს დრო ამოეწურა"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ამ ოპერაციისთვის ავტორიზაციის წესი არ არის განსაზღვრული"
@@ -1579,6 +1743,42 @@ msgstr "სისტემის კვების დამბლოკვე�
 
 msgid "A running application is blocking this power action"
 msgstr "გაშვებული აპლიკაცია ამ კვების მოქმედებას ბლოკავს"
+
+msgid "The driver refused the power limit"
+msgstr "დრაივერმა უარი თქვა კვების ლიმიტზე"
+
+msgid "Could not read back the power limit"
+msgstr "კვების ლიმიტის ხელახლა წაკითხვა ვერ მოხერხდა"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "აპარატურამ ვერ შეინარჩუნა მოთხოვნილი კვების ლიმიტი"
+
+msgid "Power limits are busy"
+msgstr "კვების ლიმიტები დაკავებულია"
+
+msgid "This power limit is no longer available"
+msgstr "კვების ლიმიტი აღარ არის ხელმისაწვდომი"
+
+msgid "There is no original power limit to restore"
+msgstr "აღდგენადი ორიგინალური კვების ლიმიტი არ არის"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "მოთხოვნილი კვების ლიმიტი რეგულირებადი ზღვარს გარეთაა"
+
+msgid "Could not save the original power limit"
+msgstr "ორიგინალური კვების ლიმიტის შენახვა ვერ მოხერხდა"
+
+msgid "The power management tool failed"
+msgstr "კვების მართვის ინსტრუმენტი ჩავარდა"
+
+msgid "The power management tool timed out"
+msgstr "კვების მართვის ინსტრუმენტის დრო ამოიწურა"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU-ს დრაივერი ხელმისაწვდომი არ არის"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} არ არის მორგებული პრინტერი"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "ამ იმიჯიდან CUPS-ის სატესტო გვერდი აკლია"
@@ -1695,110 +1895,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux-ის დაყენება ამ კომპიუტერზე"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ეს პარამეტრი ამ ტიპის მოწყობილობისთვის ხელმისაწვდომი არ არის"
+msgid "A PAM/elogind login session is required"
+msgstr "საჭიროა PAM/elogind-ის შესვლის სესია"
 
-msgid "Pointer speed is out of range"
-msgstr "კურსორის სიჩქარე ზღვარს გარეთაა"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"ცოცხალი დამაინსტალირებელი მოულოდნელად დაიხურა. სამუშაო მაგიდა იტვირთება."
 
-msgid "Scroll speed is out of range"
-msgstr "გახვევის სიჩქარე ზღვარს გარეთაა"
+#~ msgid "remaining space"
+#~ msgstr "დარჩენილი სივრცე"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "გრაფიკის დრაივერის ჩატვირთვის ბირთვის ვერსიის წაკითხვა ვერ მოხერხდა"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux ჩამოიტვირთავს NVIDIA დრაივერს. გადატვირთეთ დაყენების შემდეგ მისი "
+#~ "გამოყენებისთვის. სტანდარტული ბირთვი რჩება ხელმისაწვდომი ჩატვირთვის "
+#~ "მენიუში."
 
-msgid "Missing graphics driver initramfs"
-msgstr "აკლია გრაფიკის დრაივერის initramfs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "გრაფიკის დრაივერების გადართვას დაყენებული x86_64 სისტემა სჭირდება"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA მხარს არ უჭერს ნაპოვნი ყველა NVIDIA გრაფიკის ბარათს"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ჯერ არ დადასტურებულა ნაპოვნი ყველა NVIDIA გრაფიკის ბარათისთვის"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "არჩეული გრაფიკის დრაივერი დროებით ხელმისაწვდომი არაა პაკეტების რეპოზიტორიიდან"
-
-msgid "The driver refused the power limit"
-msgstr "დრაივერმა უარი თქვა კვების ლიმიტზე"
-
-msgid "Could not read back the power limit"
-msgstr "კვების ლიმიტის ხელახლა წაკითხვა ვერ მოხერხდა"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "აპარატურამ ვერ შეინარჩუნა მოთხოვნილი კვების ლიმიტი"
-
-msgid "Power limits are busy"
-msgstr "კვების ლიმიტები დაკავებულია"
-
-msgid "This power limit is no longer available"
-msgstr "კვების ლიმიტი აღარ არის ხელმისაწვდომი"
-
-msgid "There is no original power limit to restore"
-msgstr "აღდგენადი ორიგინალური კვების ლიმიტი არ არის"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "მოთხოვნილი კვების ლიმიტი რეგულირებადი ზღვარს გარეთაა"
-
-msgid "Could not save the original power limit"
-msgstr "ორიგინალური კვების ლიმიტის შენახვა ვერ მოხერხდა"
-
-msgid "The power management tool failed"
-msgstr "კვების მართვის ინსტრუმენტი ჩავარდა"
-
-msgid "The power management tool timed out"
-msgstr "კვების მართვის ინსტრუმენტის დრო ამოიწურა"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU-ს დრაივერი ხელმისაწვდომი არ არის"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft და OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft და Blender"
-
-msgid "Photography & Design"
-msgstr "ფოტოგრაფია და დიზაინი"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft და VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "განლაგება და გამომცემლობა"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft და PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "ვიდეო, ანიმაცია და აუდიო"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft და LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD და წარმოება"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft და MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ოფისი და პროდუქტიულობა"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft და NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "ფანჯრის არასწორი წესი"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "კლავიატურის არასწორი ან გამეორებული სწრაფი კომბინაცია"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR-ის ჩართვამდე გამორთეთ 6-ბიტიანი ფერი"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "მოთხოვნილი ფერის რეჟიმი ამ ეკრანზე მიუწვდომელია"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR-მართვა ამ კომპოზიტორზე ხელმისაწვდომი არ არის"

@@ -24,6 +24,9 @@ msgstr "Даъвати насбкунанда хеле калон аст"
 msgid "Another UFlinux installation is already running"
 msgstr "Насби дигари UFlinux аллакай дар ҳоли иҷро аст"
 
+msgid "Drive is in use"
+msgstr "Диск дар ҳоли истифода аст"
+
 msgid "Unsupported drive"
 msgstr "Диски дастгирӣ нашуда"
 
@@ -34,9 +37,6 @@ msgid "Drive contains mounted filesystems or live media"
 msgstr ""
 "Диск системаҳои файлиро, ки пайваст шудаанд, ё воситаҳои фаъолро дар бар "
 "мегирад"
-
-msgid "Drive is in use"
-msgstr "Диск дар ҳоли истифода аст"
 
 msgid "Could not verify drive availability"
 msgstr "Имконияти санҷиши дастрасии диск вуҷуд надорад"
@@ -94,6 +94,9 @@ msgstr "Насби бастаҳои система ва бутбаргар"
 
 msgid "Finishing installation"
 msgstr "Пурра кардани насб"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Системаи файлии насб ҷудо нашуд"
 
 msgid "Installation complete"
 msgstr "Насб пурра шуд"
@@ -180,8 +183,8 @@ msgstr "Қисми PReP (8 MiB) ва файлбарори оғоз (1 GiB)"
 msgid "New partitions"
 msgstr "Қисмҳои нав"
 
-msgid "remaining space"
-msgstr "фазои боқимонда"
+msgid "LVM thin pool (remaining space)"
+msgstr "Ҳавзаи тунуки LVM (фазои боқимонда)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Фазои озоди тахминӣ пас аз насб ва савоп"
@@ -198,15 +201,17 @@ msgstr "Чиниши клавиатура"
 msgid "Account"
 msgstr "Ҳисоб"
 
+msgid "Personalize your desktop"
+msgstr "Мизи кориашро шахсӣ кунед"
+
+msgid "Light"
+msgstr "Равшан"
+
+msgid "Dark"
+msgstr "Торик"
+
 msgid "None"
 msgstr "Ҳеҷ чиз"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux драйвери NVIDIA-ро зеркашӣ мекунад. Барои истифодаи он пас аз насб "
-"бозоғозӣ кунед. Ядрои аслӣ дар менюи пӯшидан дастрас мемонад."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -305,6 +310,44 @@ msgstr "Нармафзори гузаронидашуда"
 msgid "Could not install optional software"
 msgstr "Насби нармафзори иловагӣ имконнопазир буд"
 
+msgid "Photography & Design"
+msgstr "Аксбардорӣ ва тарроҳӣ"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ва VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Тарҳбандӣ ва нашр"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ва PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Видео, аниматсия ва аудио"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ва LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ва OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD ва истеҳсолот"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ва MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ва Blender"
+
+msgid "Office and Productivity"
+msgstr "Идоракорӣ ва маҳсулнокӣ"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ва NoteCraft"
+
 msgid "Development"
 msgstr "Таҳия"
 
@@ -390,6 +433,15 @@ msgstr "Ниҳонвожа"
 msgid "Repeat password"
 msgstr "Такрори ниҳонвожа"
 
+msgid "Desktop layout"
+msgstr "Тарҳи мизи корӣ"
+
+msgid "Theme"
+msgstr "Мавзӯъ"
+
+msgid "Color mode"
+msgstr "Реҷаи ранг"
+
 msgid "No"
 msgstr "Не"
 
@@ -460,6 +512,15 @@ msgstr "↑↓ Ҳаракат · ←→ Тағйир додан · Enter/Фос�
 msgid "English installer · selected language will be installed"
 msgstr "Насбкунандаи англисӣ · забони интихобшуда насб карда мешавад"
 
+msgid "The live session is required"
+msgstr "Сессияи зинда лозим аст"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui терминали интерактивиро талаб мекунад"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Истифода: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Ҷустуҷӯ"
@@ -494,6 +555,9 @@ msgstr "Ба шабака пайваст шудан"
 msgid "Network"
 msgstr "Шабака"
 
+msgid "Steps"
+msgstr "Қадамҳо"
+
 msgid "Try UFlinux"
 msgstr "UFlinux-ро санҷидан"
 
@@ -503,11 +567,14 @@ msgstr "Мизи кории зиндаро бе насб кардани UFlinux 
 msgid "Installation details"
 msgstr "Муфассалоти насб"
 
-msgid "Steps"
-msgstr "Қадамҳо"
-
 msgid "Return to installer"
 msgstr "Бозгашт ба барномаи насб"
+
+msgid "Use defaults"
+msgstr "Қимматҳои пешфарзро истифода баред"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Ҳолати торик бо тарҳу мавзӯи UFlinux"
 
 msgid "Power"
 msgstr "Қувва"
@@ -633,7 +700,6 @@ msgstr "Пароканда"
 msgid "Remove"
 msgstr "Тоза кардан"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -646,6 +712,15 @@ msgstr "Ин пайвастагии VPN тоза карда шавад?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Дар танзимот қимати [Interface] намерасад"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Дар танзимот як қиммати [Peer] мавҷуд нест"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Дар танзимот [Peer] Endpoint нест"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Дар қиммати [Peer] Endpoint сервер нест"
 
 msgid "Open"
 msgstr "Кушодан"
@@ -662,7 +737,6 @@ msgstr "Танзимот бояд матни UTF-8 бошад"
 msgid "The configuration file is too large"
 msgstr "Файли танзимот хеле калон аст"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -726,7 +800,6 @@ msgstr "Шабакаҳои Wi-Fi ёфт нашуданд"
 msgid "No wired connections"
 msgstr "Пайвастшавиҳои симдор вуҷуд надоранд"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} шабакаи дигар дар рӯйхат нишон дода нашудааст"
@@ -735,7 +808,6 @@ msgstr[1] "{count} шабакаи дигар дар рӯйхат нишон до
 msgid "Wi-Fi authentication"
 msgstr "Аутентификатсияи Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Пайваст шудан ба {network}"
 
@@ -757,7 +829,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Пайваст"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -835,7 +906,6 @@ msgstr "Роҳҳои иловагӣ…"
 msgid "Forget this connection"
 msgstr "Ин пайвастшавиро фаромӯш кардан"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -911,14 +981,12 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Роҳро нест кардан"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} тавассути {gateway} · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Роҳҳои фаъол барои ин интерфейси вуҷуд надоранд."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -934,6 +1002,17 @@ msgstr "Сертификат ё калиди хусусиро ворид кар�
 
 msgid "Cannot read certificate"
 msgstr "Сертификат хонда намешавад"
+
+msgid "Certificate must be PEM text"
+msgstr "Сертификат бояд матни PEM бошад"
+
+msgid "Certificate file is too large"
+msgstr "Файли сертификат хеле калон аст"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Гувоҳинома/калидро ворид кардан ғайриимкон аст; файли PEM-и хурдтар аз 128 "
+"KiB-ро истифода баред"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Ширкати Wi-Fi"
@@ -1016,6 +1095,13 @@ msgstr "Пеш аз ҷустуҷӯ Wi-Fi-ро фаъол кунед"
 msgid "Connection disappeared"
 msgstr "Пайваст қатъ шудааст"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan барои {name} қиммати {key}-ро рад кард. Мумкин аст майдонҳои пешина "
+"аллакай татбиқ шуда бошанд; пайвастро санҷед."
+
 msgid "Not a networking operation"
 msgstr "Амали шабакавӣ нест"
 
@@ -1028,6 +1114,12 @@ msgstr "Санҷиши ҳаққоният лозим аст"
 msgid "Invalid desktop preferences"
 msgstr "Танзимоти мизи корӣ нодуруст аст"
 
+msgid "Invalid window rule"
+msgstr "Қоидаи панҷара нодуруст аст"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Миёнбури клавиатура нодуруст ё такрорӣ мебошад"
+
 msgid "Missing parent directory"
 msgstr "Ҷузвдони аслӣ мавҷуд нест"
 
@@ -1039,6 +1131,9 @@ msgstr "Ҳеҷ экрани пайвастшуда реҷаи корбаст н�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Фосилаи равзанаҳо бояд байни 0 ва 128 пиксел бошад"
+
+msgid "Incoming"
+msgstr "воридшаванда"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Ҷустуҷӯи хизматрасониҳои Bluetooth sdptool-ро талаб мекунад"
@@ -1106,6 +1201,15 @@ msgstr "Барои boot_menu интихоб кунед: menu ё hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Танзими боркунӣ машғул аст"
 
+msgid "Limited connectivity"
+msgstr "Пайвасти маҳдуд"
+
+msgid "Disconnecting…"
+msgstr "Пайваст ҷудо шуда истодааст…"
+
+msgid "Unknown"
+msgstr "Номаълум"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf дастрас нест"
 
@@ -1119,15 +1223,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Садо дастрас нест"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · пайвастагии маҳдуд"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Пайваст шудан ба {name}"
 
@@ -1137,31 +1238,35 @@ msgstr "Аудио дастрас нест"
 msgid "Sound muted"
 msgstr "Садо"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Сатҳи овоз {volume}%"
 
 msgid "External power"
 msgstr "Қувваи беруна"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарея {percent}% · дар ҳоли заряд"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарея {percent}% · дар ҳоли тамомшавӣ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарея {percent}% · пурра заряд шуд"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарея {percent}% · заряд намешавад"
 
 msgid "Battery level unavailable"
 msgstr "Сатҳи батарея дастрас нест"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ин танзимот барои ин навъи дастгоҳ дастрас нест"
+
+msgid "Pointer speed is out of range"
+msgstr "Суръати курсор аз ҳудуд берун аст"
+
+msgid "Scroll speed is out of range"
+msgstr "Суръати ҷойивазкунӣ аз ҳудуд берун аст"
 
 msgid "Incomplete split"
 msgstr "Тақсимоти нопурра"
@@ -1311,8 +1416,14 @@ msgstr "Миқёс, самт ё ҷойгиршавии экран нодурус
 msgid "Choose an advertised display mode"
 msgstr "Реҷаи эълоншудаи экранро интихоб кунед"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Назорати VRR дар ин композитор дастрас нест"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Пеш аз фаъол кардани HDR ранги 6-битиро хомӯш кунед"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Режими рангии дархостшуда дар ин дисплей дастрас нест"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Дар ин пайваст ҳеҷ реҷаи Adaptive-Sync дастрас нест."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID бояд 1–32 байт дошта бошад"
@@ -1349,6 +1460,12 @@ msgstr "Ба пайвастагии VPN номе то 64 аломат диҳед
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Нуқтаи ниҳоии VPN номи мизбон ё суроғаи дуруст нест"
+
+msgid "{key} is not a valid value"
+msgstr "{key} қиммати дуруст нест"
+
+msgid "The configuration is missing {required}"
+msgstr "Дар танзимот {required} мавҷуд нест"
 
 msgid "Not a VPN action"
 msgstr "Амали VPN нест"
@@ -1416,6 +1533,9 @@ msgstr "Дастрасии сахтафзори монитор root-ро тал�
 msgid "Invalid monitor request"
 msgstr "Реҷа нодуруст аст"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Амали монитор ноком шуд ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор фосилаи нодурусти дурахшониро баргардонид"
 
@@ -1429,8 +1549,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор барои ин имконият назорати навишташаванда надорад"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Монитор баъд аз навиштан {actual}-ро хабар дод"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Қимат берун аз фосилаи дастгиришавандаи назорати монитор аст"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Тавассути DisplayPort MST ҷавоби DDC/CI нест. Танзими DDC/CI-и мониторро "
+"санҷед ё пайвасти мустақимро озмудед."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Монитор ҷудо шуд ё шиносаи он тағйир ёфт"
@@ -1447,11 +1577,17 @@ msgstr "Профил имконияти такрории мониторро да
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профил имкониятере дорад, ки барқарор карда намешавад"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} дастрас нест"
+
 msgid "A driver operation is already running"
 msgstr "Хадамоти Танзимот аллакай кор мекунад"
 
 msgid "PC setup is not pending"
 msgstr "Танзими компютер дар интизор нест"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Версияи ядрои боргузории дарйвери графикӣ хонда нашуд"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Омода кардани initramfs-и NVIDIA дар x86_64 root-ро талаб мекунад"
@@ -1459,11 +1595,17 @@ msgstr "Омода кардани initramfs-и NVIDIA дар x86_64 root-ро т
 msgid "The NVIDIA kernel is missing"
 msgstr "Ядрои NVIDIA мавҷуд нест"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Барои ядроии боргузории {version} модулҳои насбшудаи мувофиқ нест"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Хизмат ё масири нодурусти элемент"
 
 msgid "Invalid initramfs path"
 msgstr "Хизмат ё масири нодурусти элемент"
+
+msgid "Missing graphics driver initramfs"
+msgstr "initramfs-и дарйвери графикӣ мавҷуд нест"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Кӯчонидани вурудҳои боркунии NVIDIA root-ро талаб мекунад"
@@ -1483,6 +1625,22 @@ msgstr "Тавлидкунандаи менюи боркунӣ ҳеҷ вуруд
 msgid "The package database is unreadable"
 msgstr "Пойгоҳи маълумоти бастаҳо ғайриқобили хондан аст"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Ивази дарйверҳои графикӣ системаи насбшудаи x86_64-ро талаб мекунад"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ҳамаи кортҳои графикавии NVIDIA-ёфташударо дастгирӣ намекунад"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER ҳанӯз барои ҳамаи кортҳои графикавии NVIDIA-ёфташуда мусоид "
+"нашудааст"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Дарйвери графикӣ интихобшуда аз анбори баста муваққатан дастрас нест"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Вуруди боркунии NVIDIA Standard ёфт нашуд"
 
@@ -1501,6 +1659,12 @@ msgstr "Вурудҳои роҳандозиро хондан имкон надо
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Ҳаста барои ин GPU кушоданро хабар надод"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} амалро рад кард"
+
+msgid "{executable} timed out"
+msgstr "{executable} аз муҳлати интизорӣ гузашт"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Барои ин амал қоидаи иҷозат муайян карда нашудааст"
@@ -1588,6 +1752,42 @@ msgstr "Намудани ингибиторҳои барқи система им
 
 msgid "A running application is blocking this power action"
 msgstr "Барномаи коркунанда ин амали барқро монеъ мешавад"
+
+msgid "The driver refused the power limit"
+msgstr "Дарйвер ҳадди қувваро рад кард"
+
+msgid "Could not read back the power limit"
+msgstr "Ҳадди қувваро дубора хондан нашуд"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Сарфоз ҳадди қувваи дархостшударо нигоҳ надошт"
+
+msgid "Power limits are busy"
+msgstr "Ҳадҳои қувва машғуланд"
+
+msgid "This power limit is no longer available"
+msgstr "Ин ҳадди қувва дигар дастрас нест"
+
+msgid "There is no original power limit to restore"
+msgstr "Барқарор кардани ҳадди қувваи аслӣ вуҷуд надорад"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Ҳадди қувваи дархостшуда аз ҳудуди танзимшаванда берун аст"
+
+msgid "Could not save the original power limit"
+msgstr "Ҳадди қувваи аслӣ захира нашуд"
+
+msgid "The power management tool failed"
+msgstr "Асбоби идоракунии қувва ноком шуд"
+
+msgid "The power management tool timed out"
+msgstr "Мӯҳлати асбоби идоракунии қувва тамом шуд"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Дарйвери Ryzen SMU дастрас нест"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} принтери танзимшуда нест"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Саҳифаи озмоишии CUPS дар ин тасвир мавҷуд нест"
@@ -1704,110 +1904,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux-ро дар ин компютер насб кардан"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ин танзимот барои ин навъи дастгоҳ дастрас нест"
+msgid "A PAM/elogind login session is required"
+msgstr "Сессияи вуруди PAM/elogind лозим аст"
 
-msgid "Pointer speed is out of range"
-msgstr "Суръати курсор аз ҳудуд берун аст"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Насбкунади зинда ғайриинтизор баромад. Мизи корӣ оғоз ёфта истодааст."
 
-msgid "Scroll speed is out of range"
-msgstr "Суръати ҷойивазкунӣ аз ҳудуд берун аст"
+#~ msgid "remaining space"
+#~ msgstr "фазои боқимонда"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Версияи ядрои боргузории дарйвери графикӣ хонда нашуд"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux драйвери NVIDIA-ро зеркашӣ мекунад. Барои истифодаи он пас аз "
+#~ "насб бозоғозӣ кунед. Ядрои аслӣ дар менюи пӯшидан дастрас мемонад."
 
-msgid "Missing graphics driver initramfs"
-msgstr "initramfs-и дарйвери графикӣ мавҷуд нест"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Ивази дарйверҳои графикӣ системаи насбшудаи x86_64-ро талаб мекунад"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ҳамаи кортҳои графикавии NVIDIA-ёфташударо дастгирӣ намекунад"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ҳанӯз барои ҳамаи кортҳои графикавии NVIDIA-ёфташуда мусоид нашудааст"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Дарйвери графикӣ интихобшуда аз анбори баста муваққатан дастрас нест"
-
-msgid "The driver refused the power limit"
-msgstr "Дарйвер ҳадди қувваро рад кард"
-
-msgid "Could not read back the power limit"
-msgstr "Ҳадди қувваро дубора хондан нашуд"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Сарфоз ҳадди қувваи дархостшударо нигоҳ надошт"
-
-msgid "Power limits are busy"
-msgstr "Ҳадҳои қувва машғуланд"
-
-msgid "This power limit is no longer available"
-msgstr "Ин ҳадди қувва дигар дастрас нест"
-
-msgid "There is no original power limit to restore"
-msgstr "Барқарор кардани ҳадди қувваи аслӣ вуҷуд надорад"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Ҳадди қувваи дархостшуда аз ҳудуди танзимшаванда берун аст"
-
-msgid "Could not save the original power limit"
-msgstr "Ҳадди қувваи аслӣ захира нашуд"
-
-msgid "The power management tool failed"
-msgstr "Асбоби идоракунии қувва ноком шуд"
-
-msgid "The power management tool timed out"
-msgstr "Мӯҳлати асбоби идоракунии қувва тамом шуд"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Дарйвери Ryzen SMU дастрас нест"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ва OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ва Blender"
-
-msgid "Photography & Design"
-msgstr "Аксбардорӣ ва тарроҳӣ"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ва VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Тарҳбандӣ ва нашр"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ва PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Видео, аниматсия ва аудио"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ва LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD ва истеҳсолот"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ва MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Идоракорӣ ва маҳсулнокӣ"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ва NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Қоидаи панҷара нодуруст аст"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Миёнбури клавиатура нодуруст ё такрорӣ мебошад"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Пеш аз фаъол кардани HDR ранги 6-битиро хомӯш кунед"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Режими рангии дархостшуда дар ин дисплей дастрас нест"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Назорати VRR дар ин композитор дастрас нест"

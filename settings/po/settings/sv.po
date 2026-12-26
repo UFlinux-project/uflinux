@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Aktivitetsfält"
 
+msgid "Desktop layout"
+msgstr "Skrivbordslayout"
+
 msgid "Search box"
 msgstr "Sökfält"
 
@@ -24,11 +27,23 @@ msgstr "Sökikon"
 msgid "Hidden"
 msgstr "Dold"
 
+msgid "Search"
+msgstr "Sök"
+
+msgid "Overview button"
+msgstr "Översiktknapp"
+
+msgid "Show desktop button"
+msgstr "Visa skrivbord-knapp"
+
 msgid "Current desktop"
 msgstr "Aktuellt skrivbord"
 
 msgid "All desktops"
 msgstr "Alla skrivbord"
+
+msgid "Running apps"
+msgstr "Aktiva appar"
 
 msgid "Search in Start and the taskbar"
 msgstr "Sök i Start och aktivitetsfältet"
@@ -40,14 +55,35 @@ msgstr ""
 "Sökning kräver UFlinux Filer. Innehållsmatchningar är begränsade till mappar "
 "med innehållsindexering aktiverad."
 
+msgid "Show search in Start menu"
+msgstr "Visa sökning på Start-menyn"
+
+msgid "Include files"
+msgstr "Inkludera filer"
+
+msgid "Include hidden files"
+msgstr "Inkludera dolda filer"
+
+msgid "Search file contents"
+msgstr "Sök i filinnehåll"
+
 msgid "Virtual desktops"
 msgstr "Virtuella skrivbord"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "Flytta fönster mellan skrivbord med Super+Ctrl+Shift+Left eller Right."
 
 msgid "Dynamic"
 msgstr "Dynamiskt"
 
 msgid "Single desktop"
 msgstr "Enskilt skrivbord"
+
+msgid "Desktops"
+msgstr "Skrivbord"
+
+msgid "Open Overview from a hot corner"
+msgstr "Öppna Översikt från ett varmt hörn"
 
 msgid "Top left"
 msgstr "Övre vänster"
@@ -61,8 +97,25 @@ msgstr "Nedre vänster"
 msgid "Bottom right"
 msgstr "Nedre höger"
 
+msgid "Hot corner"
+msgstr "Varmt hörn"
+
 msgid "Corner delay (ms)"
 msgstr "Hörn-fördröjning (ms)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Performance"
+msgstr "Prestanda"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Ge det aktiva programmet mer CPU-tid vid belastning och skydda videominnet "
+"för helskärmsprogram på GPU:er som stöds."
+
+msgid "Prioritize the active app"
+msgstr "Prioritera det aktiva programmet"
 
 msgid "Motion"
 msgstr "Rörelse"
@@ -80,17 +133,255 @@ msgstr "På"
 msgid "Off"
 msgstr "Frånkopplad"
 
+msgid "Reduced motion"
+msgstr "Minskad rörelse"
+
 msgid "Animations"
 msgstr "Animationer"
+
+msgid "Slow"
+msgstr "Långsam"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Fast"
+msgstr "Snabb"
+
+msgid "Animation speed"
+msgstr "Animationshastighet"
+
+msgid "Open windows"
+msgstr "Öppna fönster"
+
+msgid "Close windows"
+msgstr "Stäng fönster"
+
+msgid "Minimize and restore"
+msgstr "Minimera och återställ"
+
+msgid "Switch desktops"
+msgstr "Byt skrivbord"
+
+msgid "Overview"
+msgstr "Översikt"
+
+msgid "Move and resize windows"
+msgstr "Flytta och ändra storlek på fönster"
+
+msgid "Shell popups"
+msgstr "Skalpopupar"
+
+msgid "Show desktop"
+msgstr "Visa skrivbordet"
+
+msgid "Window snapping"
+msgstr "Fönsterklistring"
+
+msgid "Minimize window"
+msgstr "Minimera fönstret"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Filer"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "Inställningar"
+
+msgid "Keyboard shortcuts"
+msgstr "Tangentbordsgenvägar"
+
+msgid "Restore Defaults"
+msgstr "Återställ standardinställningar"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Tryck en ny genväg tillsammans med Super, Ctrl eller Alt. Tryck Esc för att "
+"avbryta."
+
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Den genvägen används redan. Prova en annan kombination."
+
+msgid "Window rules"
+msgstr "Fönsterregler"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Välj var program öppnas. Den första matchande regeln gäller för varje nytt "
+"fönster."
+
+msgid "New Rule"
+msgstr "Ny regel"
+
+msgid "Remove rule"
+msgstr "Ta bort regel"
+
+msgid "Desktop"
+msgstr "Skrivbord"
+
+msgid "Default position"
+msgstr "Standardposition"
+
+msgid "Centered"
+msgstr "Centrerad"
+
+msgid "Maximized"
+msgstr "Maximerad"
+
+msgid "Full screen"
+msgstr "Helskärm"
+
+msgid "Always on top"
+msgstr "Alltid överst"
+
+msgid "New Window Rule"
+msgstr "Ny fönsterregel"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Ange programmets ID eller X11-fönsterklass. Låt valfria fält vara tomma för "
+"att matcha valfri titel eller skärm."
+
+msgid "Application ID"
+msgstr "Program-ID"
+
+msgid "Title contains"
+msgstr "Titeln innehåller"
+
+msgid "Display connector"
+msgstr "Skärmanslutning"
+
+msgid "Open as"
+msgstr "Öppna som"
+
+msgid "0 uses the current desktop"
+msgstr "0 använder aktuellt skrivbord"
+
+msgid "Add Rule"
+msgstr "Lägg till regel"
+
+msgid "Power saving"
+msgstr "Strömsparläge"
+
+msgid "High performance"
+msgstr "Hög prestanda"
+
+msgid "Graphics cards"
+msgstr "Grafikkort"
+
+msgid "Integrated graphics"
+msgstr "Integrerad grafik"
+
+msgid "Discrete graphics"
+msgstr "Separat grafik"
+
+msgid "Graphics processor"
+msgstr "Grafikprocessor"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU-val kräver två eller flera kompatibla grafikkort. Program använder för "
+"närvarande systemstandardet."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Vissa grafikdrivrutiner stöder inte val av enskilt kort."
+
+msgid "Application preferences"
+msgstr "Programinställningar"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Avsluta programmet helt och öppna det igen för att använda dess valda GPU. "
+"Vissa program väljer eget grafikkort."
+
+msgid "Customized"
+msgstr "Anpassad"
+
+msgid "Search applications"
+msgstr "Sök program"
+
+msgid "No matching applications"
+msgstr "Inga matchande program"
+
+msgid "Reset to Automatic"
+msgstr "Återställ till Automatiskt"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (användare)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (system)"
+
+msgid "Native"
+msgstr "Nativ"
+
+msgid "System default"
+msgstr "Systemstandard"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU är inte tillgänglig · Automatiskt används"
+
+msgid "Specific GPU"
+msgstr "Angiven GPU"
+
+msgid "Desktop rendering"
+msgstr "Skrivbordsrendering"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER åsidosätter den här inställningen. Logga in utan den "
+"för att använda ditt val."
+
+msgid "Adaptive (default)"
+msgstr "Adaptiv (standard)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Omedelbart"
+
+msgid "Frame scheduler"
+msgstr "Bildschemaläggare"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Använd Mutters inbyggda bildtidsstyrning."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Börja renderingen så tidligt som möjligt. Det kan öka "
+"inmatningsfördröjningen."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Anpassa takten efter varje skärms uppdateringsfrekvens och återhämta dig "
+"från missade bilder."
+
+msgid "Applications"
+msgstr "Program"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA Grafik"
 
 msgid "Date & Time"
 msgstr "Datum och tid"
 
 msgid "Restore system defaults"
 msgstr "Återställ systemstandardinställningar"
-
-msgid "Cancel"
-msgstr "Avbryt"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -179,6 +470,21 @@ msgstr "Läs"
 msgid "Monitor information"
 msgstr "Skärminformation"
 
+msgid "Manufacturer"
+msgstr "Tillverkare"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Serial number"
+msgstr "Serienummer"
+
+msgid "Connector"
+msgstr "Kontakt"
+
+msgid "Device"
+msgstr "Enhet"
+
 msgid "MCCS version"
 msgstr "MCCS-version"
 
@@ -196,6 +502,9 @@ msgstr "Skrivbordsupplösning och uppdateringsfrekvens"
 
 msgid "Desktop variable refresh rate"
 msgstr "Variabel uppdateringsfrekvens för skrivbordet"
+
+msgid "Unavailable on this connection"
+msgstr "Inte tillgänglig med den här anslutningen"
 
 msgid "Desktop HDR status"
 msgstr "HDR-status för skrivbordet"
@@ -249,7 +558,6 @@ msgstr "Profilen är för en annan skärm"
 msgid "Restore monitor profile?"
 msgstr "Återställ skärmprofil?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "{applied} kontroller tillämpades innan återställningen avbröts. {error}"
@@ -275,6 +583,38 @@ msgstr "Grafikkort"
 msgid "Install the NVIDIA driver"
 msgstr "Installera NVIDIA-drivrutinen"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "ingen grafikdrivrutin är bunden till de identifierade NVIDIA-korten."
+
+msgid "{driver} is in use."
+msgstr "{driver} används."
+
+msgid "Driver for the next boot"
+msgstr "drivrutin för nästa start"
+
+msgid "Apply driver selection"
+msgstr "tillämpa drivrutinsval"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA stöder inte alla identifierade NVIDIA-grafikkort."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER har ännu inte kvalificerats för alla identifierade NVIDIA-"
+"grafikkort."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER är tillfälligt otillgängligt från paketförrådet."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER är experimentellt. Standardkärnan finns under Avancerade alternativ."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER version {version}"
+
 msgid "GPU unlock"
 msgstr "GPU-upplåsning"
 
@@ -294,6 +634,9 @@ msgstr "NVIDIA-grafikkort"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "Stöder NVIDIAs öppna kärnmodul"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "äldre NVIDIA-grafik"
 
 msgid "GPU unlock working"
 msgstr "GPU-upplåsningen fungerar"
@@ -323,7 +666,6 @@ msgstr "Ta bort drivrutin och återgå till standardkärnan"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Inget NVIDIA-grafikkort upptäcktes i den här datorn."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -338,7 +680,6 @@ msgstr ""
 "Ett NVIDIA-grafikkort upptäcktes, men ingen NVIDIA-drivrutin publiceras för "
 "den här datorn."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -358,28 +699,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Drivrutinen är installerad. Starta om för att slutföra."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " på {count} grafikkort"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " på {count} grafikkort"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA-drivrutinen{version} används{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Drivrutinen är installerad men dess kärnmoduler är inte laddade."
 
-#, rust-format
 msgid " version {version}"
 msgstr " version {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Grafikkort som måste fortsätta använda nouveau: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI-ID {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · enhets-ID {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -450,6 +792,9 @@ msgstr ""
 "Startmenyn ger åtkomst till återställning, detaljerad start och "
 "firmwareinställningar."
 
+msgid "Show the boot menu"
+msgstr "Visa startmenyn"
+
 msgid "The menu will appear at the next restart."
 msgstr "Menyn visas vid nästa omstart."
 
@@ -459,11 +804,9 @@ msgstr "Vid nästa omstart hoppas menyn över."
 msgid "The boot entries could not be read."
 msgstr "Det gick inte att läsa startposterna."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Konfigurerat: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -471,10 +814,91 @@ msgstr ""
 "Konfigurerat: {state}. Systemet kör fortfarande med lösningarna {running}; "
 "starta om för att tillämpa ändringen."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Konfigurerat: {state}. Systemet kör med lösningarna {running}."
+
+msgid "Mouse"
+msgstr "mus"
+
+msgid "Touchpad"
+msgstr "pekplatta"
+
+msgid "Trackpoint"
+msgstr "trackpoint"
+
+msgid "Trackball"
+msgstr "trackball"
+
+msgid "Graphics Tablet"
+msgstr "grafritplatta"
+
+msgid "No pointing devices connected"
+msgstr "inga pekdonn anslutna"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "lokala pekdon är inte tillgängliga i den här sessionen"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Penninmatningen hanteras av kompositionshanteraren."
+
+msgid "Connected mice"
+msgstr "anslutna möss"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"den här musen delar standardinställningarna eftersom den inte kan "
+"identifieras separat."
+
+msgid "Pointer"
+msgstr "markör"
+
+msgid "Scrolling"
+msgstr "rullning"
+
+msgid "Buttons and tapping"
+msgstr "knappar och tryckning"
+
+msgid "Buttons"
+msgstr "knappar"
+
+msgid "Flat"
+msgstr "Platt"
+
+msgid "Adaptive"
+msgstr "Anpassningsbar"
+
+msgid "Device default"
+msgstr "enhetsstandard"
+
+msgid "Acceleration profile"
+msgstr "accelereringsprofil"
+
+msgid "Pointer speed"
+msgstr "markörhastighet"
+
+msgid "Scroll speed"
+msgstr "rullhastighet"
+
+msgid "Natural scrolling"
+msgstr "naturlig rullning"
+
+msgid "Left-handed buttons"
+msgstr "vänsterhänta knappar"
+
+msgid "Middle-click emulation"
+msgstr "emulering av midtklick"
+
+msgid "Tap to click"
+msgstr "tryck för att klicka"
+
+msgid "Disable while typing"
+msgstr "inaktivera under skrivning"
+
+msgid "Use shared setting"
+msgstr "använd delad inställning"
 
 msgid "Internet"
 msgstr "Internet"
@@ -484,6 +908,33 @@ msgstr "Filer och dokument"
 
 msgid "Media"
 msgstr "Media"
+
+msgid "Web browser"
+msgstr "Webbläsare"
+
+msgid "Email"
+msgstr "E-post"
+
+msgid "File manager"
+msgstr "Filhanterare"
+
+msgid "Text"
+msgstr "Text"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Bilder"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Musik"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Film"
 
 msgid "No application installed"
 msgstr "Inget program installerat"
@@ -540,7 +991,6 @@ msgstr "Nätverksservrar och reservservrar"
 msgid "No time server is currently configured."
 msgstr "Ingen tidsserver är konfigurerad."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -549,6 +999,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan använder först servrar som annonseras av det anslutna nätverket och "
 "därefter den konfigurerade reservlistan."
+
+msgid "Automatic date and time"
+msgstr "Automatisk datum och tid"
 
 msgid "Time zone"
 msgstr "Tidszon"
@@ -574,6 +1027,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "Lokal tid"
+
+msgid "Hour"
+msgstr "Timme"
+
+msgid "Minute"
+msgstr "Minut"
+
+msgid "Second"
+msgstr "Sekund"
 
 msgid "Set date and time"
 msgstr "Ställ in datum och tid"
@@ -602,6 +1064,9 @@ msgstr "Mosaik"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "Stil"
+
+msgid "Window previews"
+msgstr "Fönsterförhandsvisningar"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Visa miniatyrbilder på uppgiftslinjen och i Alt+Tab."
@@ -684,7 +1149,6 @@ msgstr "inga skrivare konfigurerade"
 msgid "1 printer is configured"
 msgstr "1 skrivare konfigurerad"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} skrivare konfigurerade"
 
@@ -694,11 +1158,9 @@ msgstr "inga skannrar identifierade"
 msgid "1 scanner detected"
 msgstr "1 skanner identifierad"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} skannrar identifierade"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Skrivning är på, {printers}, {scanners}."
 
@@ -737,6 +1199,9 @@ msgstr " · accepterar inte jobb"
 msgid "Print test page"
 msgstr "Skriv ut test sida"
 
+msgid "UFLinux test page"
+msgstr "UFLinux testsida"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Pausa"
@@ -752,7 +1217,6 @@ msgstr "Gör till standard"
 msgid "Remove"
 msgstr "Ta bort"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -845,6 +1309,13 @@ msgstr "En adress krävs"
 msgid "The address cannot contain spaces"
 msgstr "Adressen får inte innehålla blanksteg"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Adressen måste börja med ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// eller hp:"
+
 msgid "Desktop sharing"
 msgstr "Skrivbordssammanträffande"
 
@@ -888,7 +1359,6 @@ msgstr "Uppdatera status"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight returnerade ingen PIN-kod för parkoppling."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -911,7 +1381,6 @@ msgstr "Moonlight är av"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Installera uflinux-rds-moonlight för att använda Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Parningsförfrågan från {client}"
 
@@ -921,20 +1390,21 @@ msgstr "PIN visas i Moonlight"
 msgid "Enter client PIN"
 msgstr "Klientens PIN Enter"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Återkalla klient {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Tjänsten Fjärrskrivbord är inte installerad på det här systemet."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Fjärrskrivbord är på och tar emot anslutningar på port {port}."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "Fjärrskrivbordet är av."
+
+msgid "Share this desktop"
+msgstr "Dela denna skrivbordsmiljö"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1032,7 +1502,6 @@ msgstr "Tillåt RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hårdvaruacceleration"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hårdvarukodek hittades: {device}."
 
@@ -1072,7 +1541,6 @@ msgstr "Avsluta session"
 msgid "Native client"
 msgstr "Nativ klient"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · ansluten i {since}"
 
@@ -1167,7 +1635,6 @@ msgstr "Bakände"
 msgid "GPU screen recorder"
 msgstr "Skärminspelning via GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1192,9 +1659,6 @@ msgstr "Kontrollerar inspelningsprogrammet…"
 msgid "Refresh"
 msgstr "Uppdatera"
 
-msgid "Keyboard shortcuts"
-msgstr "Tangentbordsgenvägar"
-
 msgid "Open the capture tool"
 msgstr "Öppna fångstverktyget"
 
@@ -1209,9 +1673,6 @@ msgstr "Anpassa texten automatiskt efter skärmen"
 
 msgid "Align letters to pixels for small text"
 msgstr "Rikta in bokstäver mot pixlar för liten text"
-
-msgid "Text"
-msgstr "Text"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "Vissa program måste öppnas igen för att visa ändringarna."
@@ -1241,8 +1702,287 @@ msgstr "Textförhandsvisning"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Yxskaftbud, ge vår WC-zonmö IQ-hjälp."
 
-msgid "Window snapping"
-msgstr "Fönsterklistring"
+msgid "Blue"
+msgstr "Blå"
+
+msgid "Teal"
+msgstr "Blågrön"
+
+msgid "Green"
+msgstr "Grön"
+
+msgid "Yellow"
+msgstr "Gul"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Red"
+msgstr "Röd"
+
+msgid "Pink"
+msgstr "Rosa"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Slate"
+msgstr "Skiffergrå"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"Temat har tillämpats. Öppna programmen och webbläsaren igen för att "
+"uppdatera färgerna."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Ångra"
+
+msgid "Accent color"
+msgstr "Accentfärg"
+
+msgid "Themes"
+msgstr "Teman"
+
+msgid "Custom themes"
+msgstr "Egna teman"
+
+msgid "Duplicate"
+msgstr "Duplicera"
+
+msgid "Edit"
+msgstr "Redigera"
+
+msgid "Import…"
+msgstr "Importera…"
+
+msgid "Export…"
+msgstr "Exportera…"
+
+msgid "Delete"
+msgstr "Radera"
+
+msgid "Create theme"
+msgstr "Skapa tema"
+
+msgid "Copy"
+msgstr "Kopiera"
+
+msgid "Blur and transparency"
+msgstr "Suddighet och genomskinlighet"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Hög kontrast inaktiverar tillfälligt egna färger och suddighet."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Det här temat använder alltid enfärgade bakgrunder."
+
+msgid "This theme always uses transparency."
+msgstr "Det här temat använder alltid genomskinlighet."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Gör bakgrunden bakom paneler och stödda kontroller mjukare."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Enfärgade bakgrunder används tills maskinvarusuddighet är tillgänglig."
+
+msgid "Flatpak themes"
+msgstr "Flatpak-teman"
+
+msgid "Restore default theme"
+msgstr "Återställ standardtema"
+
+msgid "Delete this theme?"
+msgstr "Radera det här temat?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Skrivbordet återgår till standardpaletten."
+
+msgid "UFlinux themes"
+msgstr "UFlinux-teman"
+
+msgid "Choose a local file."
+msgstr "Välj en lokal fil."
+
+msgid "Invalid theme file"
+msgstr "Ogiltig temafil"
+
+msgid "Custom theme"
+msgstr "Eget tema"
+
+msgid "Name"
+msgstr "Namn"
+
+msgid "Follow system"
+msgstr "Följ systemet"
+
+msgid "Always on"
+msgstr "Alltid på"
+
+msgid "Always off"
+msgstr "Alltid av"
+
+msgid "Transparency"
+msgstr "Genomskinlighet"
+
+msgid "Light"
+msgstr "Ljust"
+
+msgid "Dark"
+msgstr "Mörk"
+
+msgid "Window"
+msgstr "Fönster"
+
+msgid "View"
+msgstr "Vy"
+
+msgid "Sidebar"
+msgstr "Sidopanel"
+
+msgid "Header bar"
+msgstr "Titelfält"
+
+msgid "Card"
+msgstr "Kort"
+
+msgid "Window transparency (%)"
+msgstr "Fönstergenomskinlighet (%)"
+
+msgid "Window background"
+msgstr "Fönsterbakgrund"
+
+msgid "Main content"
+msgstr "Huvudinnehåll"
+
+msgid "Sidebar transparency (%)"
+msgstr "Sidopanelens genomskinlighet (%)"
+
+msgid "Header bars"
+msgstr "Titelfält"
+
+msgid "Cards"
+msgstr "Kort"
+
+msgid "Dialogs"
+msgstr "Dialogrutor"
+
+msgid "Buttons and inputs"
+msgstr "Knappar och inmatningar"
+
+msgid "Desktop transparency (%)"
+msgstr "Skrivbordsgenomskinlighet (%)"
+
+msgid "Start menu"
+msgstr "Startmeny"
+
+msgid "Quick settings"
+msgstr "Snabba inställningar"
+
+msgid "Menus and popovers"
+msgstr "Menyer och popover-fönster"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "Aviseringar"
+
+msgid "Volume and brightness"
+msgstr "Volym och ljusstyrka"
+
+msgid "Overview and snap layouts"
+msgstr "Översikt och fästanordningar"
+
+msgid "Lock and sign-in cards"
+msgstr "Lås och inloggningskort"
+
+msgid "Reset transparency levels"
+msgstr "Återställ genomskinlighetsnivåer"
+
+msgid "Save and apply"
+msgstr "Spara och verkställ"
+
+msgid "That theme name is already in use."
+msgstr "Det temanamnet används redan."
+
+msgid "The theme library is full."
+msgstr "Temabiblioteket är fullt."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Tillämpa teman på Flatpak-program"
+
+msgid "No Flatpak apps installed."
+msgstr "Inga Flatpak-program installerade."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "För full GTK 3-stil installerar du båda adw-gtk3-teman för Flatpak."
+
+msgid "Could not list Flatpak apps."
+msgstr "Det gick inte att lista Flatpak-program."
+
+msgid "Sign-in theme"
+msgstr "Inloggningstema"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Gäller lokal inloggning och Moonlight-inloggning för alla. Egna färger "
+"kopieras till den här enheten."
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Sign-in theme saved"
+msgstr "Inloggningstemat har sparats"
+
+msgid "Desktop layout applied"
+msgstr "Skrivbordslayout tillämpad"
+
+msgid "Bottom"
+msgstr "Nederst"
+
+msgid "Left"
+msgstr "Vänster"
+
+msgid "Right"
+msgstr "Höger"
+
+msgid "Top"
+msgstr "Överst"
+
+msgid "Dock position"
+msgstr "dock-placering"
+
+msgid "Taskbar position"
+msgstr "Aktivitetsfältets placering"
+
+msgid "Automatically hide dock"
+msgstr "\\dölj dock automatiskt"
+
+msgid "Global menu"
+msgstr "Global meny"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Visa programmenyer som stöds i den övre panelen"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Dra ett fönster till mitten av den övre kanten och släpp det över en mosaik. "
+"Dra till en annan del av den övre kanten för att maximera."
+
+msgid "Tiling flyout"
+msgstr "Kallning flyt"
+
+msgid "Show drag indicator"
+msgstr "Visa dragindikator"
+
+msgid "Placement preview"
+msgstr "Placering förhandsvisning"
+
+msgid "Enable keyboard shortcut"
+msgstr "Aktivera tangentbordsgenväg"
 
 msgid "Low"
 msgstr "Låg"
@@ -1260,14 +2000,14 @@ msgstr "Aktiveringssänslighet"
 msgid "Window gaps"
 msgstr "Fönsteravstånd"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Avstånd runt fästa fönster, i logiska pixlar"
+
 msgid "Layouts"
 msgstr "Layouter"
 
 msgid "New Layout"
 msgstr "Ny layout"
-
-msgid "Restore Defaults"
-msgstr "Återställ standardinställningar"
 
 msgid "Restore default layouts and settings?"
 msgstr "Återställ standardlayouter och inställningar?"
@@ -1279,7 +2019,9 @@ msgstr "Detta tar bort dina anpassade layouter."
 msgid "Restore"
 msgstr "Återställ"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "Visa {layout}"
+
 msgid "{layout} options"
 msgstr "Alternativ för {layout}"
 
@@ -1291,6 +2033,12 @@ msgstr "Flytta senare"
 
 msgid "Delete layout?"
 msgstr "Ta bort layouten?"
+
+msgid "Tile {number}"
+msgstr "Platta {number}"
+
+msgid "Divider {number}"
+msgstr "Avgränsare {number}"
 
 msgid "Edit Layout"
 msgstr "Redigera layout"
@@ -1311,10 +2059,6 @@ msgstr "Platta eller avgränsare"
 
 msgid "Divider position in percent"
 msgstr "Avgränsarens position i procent"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Ångra"
 
 msgid "Merge"
 msgstr "Sammanfogning"
@@ -1359,9 +2103,6 @@ msgstr "Dölj användarkonton på inloggningsskärmen"
 
 msgid "Administrator"
 msgstr "Administratör"
-
-msgid "Standard"
-msgstr "Standard"
 
 msgid "No local profile"
 msgstr "Ingen lokal profil"
@@ -1466,7 +2207,6 @@ msgstr "Lösenorden överensstämmer inte."
 msgid "The current password is too long."
 msgstr "Det nuvarande lösenordet är för långt."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1480,7 +2220,6 @@ msgstr "Ta bort de här filerna permanent?"
 msgid "Delete Files"
 msgstr "Ta bort filer"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "En administratör kan återställa filerna från {path}."
 
@@ -1518,13 +2257,18 @@ msgstr "Prova en annan sökning."
 msgid "This setting is unavailable on this device."
 msgstr "Den här inställningen är inte tillgänglig på den här enheten."
 
+msgid "Connectivity"
+msgstr "Anslutning"
+
+msgid "Personalization"
+msgstr "Anpassning"
+
+msgid "System"
+msgstr "System"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "Verkställ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "Inställningar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1532,6 +2276,9 @@ msgstr "Sök inställningar"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Fönstermellanrum måste vara mellan 0 och 128 bildpunkter"
+
+msgid "Incoming"
+msgstr "Inkommande"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Sökning efter Bluetooth-tjänster kräver sdptool"
@@ -1590,9 +2337,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Skärm"
-
-msgid "Window"
-msgstr "Fönster"
 
 msgid "Area"
 msgstr "Område"
@@ -1728,6 +2472,9 @@ msgstr "Den här datorn"
 msgid "Recycle Bin"
 msgstr "Papperskorgen"
 
+msgid "Unknown theme or accent"
+msgstr "Okänt tema eller accentfärg"
+
 msgid "Text Document"
 msgstr "Textdokument"
 
@@ -1815,7 +2562,6 @@ msgstr "Ingen användar-D-Bus-session är tillgänglig"
 msgid "Applications could not be loaded"
 msgstr "Program kunde inte laddas"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Det gick inte att öppna Inställningar: {error}"
 
@@ -1856,12 +2602,20 @@ msgstr "Visa i Filer"
 msgid "Move to Trash"
 msgstr "Flytta till papperskorgen"
 
+msgid "More"
+msgstr "Mer"
+
+msgid "Missing panel name"
+msgstr "Panelnamn saknas"
+
+msgid "Unknown panel: {panel}"
+msgstr "Okänd panel: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Skrivbordet stängs ner"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "Aviseringar"
+msgid "UFlinux Desktop"
+msgstr "UFlinux skrivbord"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1886,16 +2640,84 @@ msgstr "Fäll ihop"
 msgid "Mute banners from this app"
 msgstr "Tysta banderoller från den här appen"
 
+msgid "On-screen display"
+msgstr "skärmvisning"
+
+msgid "Built-in display"
+msgstr "inbyggt skärm"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Ljud"
+
+msgid "Volume"
+msgstr "Volym"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Ljusstyrka"
+
 msgid "Search apps and files"
 msgstr "Sök program och filer"
 
 msgid "Search apps"
 msgstr "Sök program"
 
+msgid "Rename folder"
+msgstr "Byt namn på mapp"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "Bakåt"
+
+msgid "Show applications"
+msgstr "Visa program"
+
+msgid "New window"
+msgstr "Ny fönster"
+
+msgid "Unpin from taskbar"
+msgstr "Lossa från aktivitetsfältet"
+
+msgid "Pin to taskbar"
+msgstr "Fäst vid aktivitetsfältet"
+
+msgid "Remove from folder"
+msgstr "Ta bort från mapp"
+
+msgid "Remove folder"
+msgstr "Ta bort mapp"
+
+msgid "Folder"
+msgstr "Mapp"
+
+msgid "Files and folders"
+msgstr "Filer och mappar"
+
+msgid "Could not open file"
+msgstr "Kunde inte öppna filen"
+
+msgid "Searching…"
+msgstr "Söker…"
+
+msgid "No results"
+msgstr "Inga resultat"
+
+msgid "Close"
+msgstr "Stäng"
+
+msgid "The application layout changed on disk"
+msgstr "Programlayouten har ändrats på disk"
+
+msgid "Could not save application layout"
+msgstr "Kunde inte spara programlayouten"
+
+msgid "Application layout writer stopped"
+msgstr "Skrivaren för programlayout stoppades"
+
 msgid "Show 1 hidden icon"
 msgstr "Visa 1 dold ikon"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Visa {count} dolda ikoner"
 
@@ -1905,26 +2727,19 @@ msgstr "Kunde inte spara aktivitetsfältsstartare"
 msgid "Application unavailable"
 msgstr "Programmet är inte tillgängligt"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Det gick inte att hitta {id}. Högerklicka på ikonen för att ta bort den från "
 "fältet."
 
+msgid "Could not launch application"
+msgstr "Kunde inte starta program"
+
 msgid "Close window"
 msgstr "Stäng fönster"
 
-msgid "New Window"
-msgstr "Nytt fönster"
-
 msgid "Activate"
 msgstr "Aktivera"
-
-msgid "Unpin from taskbar"
-msgstr "Lossa från aktivitetsfältet"
-
-msgid "Pin to taskbar"
-msgstr "Fäst vid aktivitetsfältet"
 
 msgid "Close all windows"
 msgstr "Stäng alla fönster"
@@ -1938,14 +2753,17 @@ msgstr "Start"
 msgid "Search (Super+S)"
 msgstr "Sök (Super+S)"
 
-msgid "Search"
-msgstr "Sök"
-
 msgid "Overview (Super+Tab)"
 msgstr "Översikt (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Visa skrivbordet (Super+D)"
+
+msgid "Activities"
+msgstr "Aktiviteter"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux dock"
 
 msgid "Hidden icons"
 msgstr "Dolda ikoner"
@@ -1956,7 +2774,6 @@ msgstr "Bluetooth är av"
 msgid "Bluetooth on"
 msgstr "Bluetooth är på"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} anslutna"
 
@@ -1973,14 +2790,26 @@ msgstr "Föregående fönster"
 msgid "Next window"
 msgstr "Nästa fönster"
 
-msgid "Stop recording"
-msgstr "Stoppa inspelning"
+msgid "Close {title}"
+msgstr "Stäng {title}"
+
+msgid "Preview of {title}"
+msgstr "Förhandsvisning av {title}"
 
 msgid "Pause recording"
 msgstr "Pausa inspelning"
 
+msgid "Stop recording"
+msgstr "Stoppa inspelning"
+
+msgid "Resume recording"
+msgstr "Fortsätt inspelning"
+
 msgid "Starting…"
 msgstr "Startar…"
+
+msgid "Software encoding"
+msgstr "Mjukvarukodning"
 
 msgid "Capture worker stopped"
 msgstr "Fångstprocessen stoppades"
@@ -2007,6 +2836,12 @@ msgstr "Läser in…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "pekdon"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "Skärm­ar"
@@ -2018,10 +2853,6 @@ msgstr "Ljud"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "Ström"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Performance"
-msgstr "Prestanda"
 
 msgid "Default Applications"
 msgstr "Standardprogram"
@@ -2036,9 +2867,6 @@ msgstr "Användare"
 msgid "Appearance"
 msgstr "Utseende"
 
-msgid "Desktop"
-msgstr "Skrivbord"
-
 msgid "Window Tiling"
 msgstr "Fönsterplacering"
 
@@ -2049,9 +2877,6 @@ msgstr "Skärminspelning"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "Fjärrskrivbord"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA Grafik"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -2092,9 +2917,11 @@ msgstr ""
 "Inställningstjänsten kunde inte starta. Kontrollera sessionens D-Bus och "
 "tjänstepaketet."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Det gick inte att starta skrivbordets auktoriseringsagent: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Anslutningen är inte längre tillgänglig"
 
 msgid "Loading settings…"
 msgstr "Läser in inställningar…"
@@ -2158,6 +2985,48 @@ msgstr "Delvis översatt · Engelsk reserv"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux kommer att använda engelska där översättningar saknas"
 
+msgid "Invalid window list"
+msgstr "Ogiltig fönsterlista"
+
+msgid "Capture cancelled"
+msgstr "Skärmbild avbröts"
+
+msgid "Missing session object"
+msgstr "Sessionsobjekt saknas"
+
+msgid "Missing stream object"
+msgstr "Strömobjekt saknas"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-bildruta är inte tillgänglig"
+
+msgid "Invalid window crop"
+msgstr "Ogiltigt fönsterklipp"
+
+msgid "Frame exceeds capture limit"
+msgstr "Bildrutan överskrider inspelningsgränsen"
+
+msgid "Invalid window stride"
+msgstr "Ogiltigt fönstersteg"
+
+msgid "Missing capture pipeline"
+msgstr "Fångstring saknas"
+
+msgid "Missing frame sink"
+msgstr "Bildmottagare saknas"
+
+msgid "No frame format"
+msgstr "Inget bildformat"
+
+msgid "No frame"
+msgstr "Ingen bild"
+
+msgid "Invalid capture region"
+msgstr "Ogiltigt fångstområde"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire-bild förkortad"
+
 msgid "Output"
 msgstr "Utgång"
 
@@ -2191,17 +3060,14 @@ msgstr "Utgångsvolym"
 msgid "Device profiles"
 msgstr "Enhetsprofiler"
 
-msgid "Applications"
-msgstr "Program"
-
 msgid "Applications using this device will appear here."
 msgstr "Program som använder denna enhet visas här."
 
 msgid "Mute application"
 msgstr "Ljudlösna program"
 
-msgid "Volume"
-msgstr "Volym"
+msgid "Mute"
+msgstr "Ljud av"
 
 msgid "Balance (left → right)"
 msgstr "Balans (vänster → höger)"
@@ -2214,10 +3080,6 @@ msgstr "Välj inmatningsenhet"
 
 msgid "Choose output device"
 msgstr "Välj utmatningsenhet"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "Bakåt"
 
 msgid "(selected)"
 msgstr "(vald)"
@@ -2252,11 +3114,9 @@ msgstr "Radio av · kontrollera flygplansläge"
 msgid "No devices connected"
 msgstr "Inga enheter anslutna"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Ansluten · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} enhet ansluten"
@@ -2271,7 +3131,6 @@ msgstr "Stoppa mottagning"
 msgid "Receive Files"
 msgstr "Motta filer"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Paras med {device}"
 
@@ -2349,12 +3208,8 @@ msgstr "Titel och förhandsvisning"
 msgid "Show"
 msgstr "Visa"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Enhetsmodul · {module}"
-
-msgid "Name"
-msgstr "Namn"
 
 msgid "Rename"
 msgstr "Byt namn"
@@ -2368,12 +3223,12 @@ msgstr "Betro enhet"
 msgid "Forget Device…"
 msgstr "Glöm enhet…"
 
-msgid "Forget Device?"
-msgstr "Glöm enhet?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr "Detta tar bort parning och sparade inställningar. Du behöver para om."
+
+msgid "Forget Device?"
+msgstr "Glöm enhet?"
 
 msgid "Forget Device"
 msgstr "Glöm enhet"
@@ -2381,18 +3236,15 @@ msgstr "Glöm enhet"
 msgid "Send via Bluetooth"
 msgstr "Skicka via Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Välj en parade enhet för {count} fil(er)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Aktivera Bluetooth och parningssamordna en enhet först."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · laddar"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2410,9 +3262,6 @@ msgstr "Ange som standard"
 
 msgid "Unmute"
 msgstr "Ljud på"
-
-msgid "Mute"
-msgstr "Ljud av"
 
 msgid "Refresh live readings"
 msgstr "Uppdatera liveavläsningar"
@@ -2453,7 +3302,6 @@ msgstr "Paringssamordna"
 msgid "Presets"
 msgstr "Förinställningar"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Senast ansluten · {time}"
 
@@ -2558,6 +3406,11 @@ msgstr ""
 "tillämpas när uppspelningen öppnas. Anslutningsförinställningen återställs "
 "när den sista matchande strömmen stängs."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Den här upplösningen och uppdateringsfrekvensen tillåter bara ett "
+"uppdateringsläge."
+
 msgid "Display layout"
 msgstr "Skärmupplägg"
 
@@ -2605,6 +3458,27 @@ msgstr "Orientering"
 msgid "Variable refresh rate"
 msgstr "Variabel uppdateringshastighet"
 
+msgid "High dynamic range (HDR)"
+msgstr "Högt dynamiskt omfång (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"Inget HDR-läge är tillgängligt. Om DisplayPort MST är aktiverat kan du prova "
+"SST."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Inget HDR-läge är tillgängligt på den här anslutningen."
+
+msgid "6-bit color (SDR only)"
+msgstr "6-bitars färg (endast SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Minska färgnoggrannheten för att tillåta högre upplösningar eller "
+"uppdateringsfrekvenser på vissa skärmar."
+
 msgid "Position"
 msgstr "Position"
 
@@ -2617,14 +3491,9 @@ msgstr "Vertikal position"
 msgid "Apply display settings"
 msgstr "Verkställ skärminställningar"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Ljusstyrka"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Ingen styrbar bakgrundsbelysning eller DDC/CI-skärm hittades."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2743,7 +3612,6 @@ msgstr "Anslutningen misslyckades"
 msgid "Disconnected"
 msgstr "Frånkopplad"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2757,6 +3625,15 @@ msgstr "Ta bort den här VPN-anslutningen?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigurationen saknar ett [Interface]-värde"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigurationen saknar ett [Peer]-värde"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurationen har ingen [Peer]-slutpunkt"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer]-slutpunkten har ingen värd"
+
 msgid "Import WireGuard configuration"
 msgstr "Importera WireGuard-konfiguration"
 
@@ -2769,7 +3646,6 @@ msgstr "Konfigurationen måste vara UTF-8-text"
 msgid "The configuration file is too large"
 msgstr "Konfigurationsfilen är för stor"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2827,7 +3703,6 @@ msgstr "Inga Wi-Fi-nätverk hittades"
 msgid "No wired connections"
 msgstr "Inga trådbundna anslutningar"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ytterligare {count} nätverk visas inte"
@@ -2836,7 +3711,6 @@ msgstr[1] "Ytterligare {count} nätverk visas inte"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentisering"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Anslut till {network}"
 
@@ -2861,7 +3735,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Anslutning"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2938,7 +3811,6 @@ msgstr "Ytterligare rutter…"
 msgid "Forget this connection"
 msgstr "Glöm denna anslutning"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3015,14 +3887,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Ta bort rutt"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Inga aktiva rutter för denna gränssnitt."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3038,6 +3908,16 @@ msgstr "Importera certifikat eller privat nyckel"
 
 msgid "Cannot read certificate"
 msgstr "Kan inte läsa certifikatet"
+
+msgid "Certificate must be PEM text"
+msgstr "Certifikatet måste vara PEM-text"
+
+msgid "Certificate file is too large"
+msgstr "Certifikatfilen är för stor"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Certifikat/nyckel kan inte importeras; använd en PEM-fil mindre än 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Företags Wi-Fi"
@@ -3167,6 +4047,12 @@ msgstr ""
 "Minuter innan varje åtgärd. Ställ in noll för att inaktivera. Den live-"
 "sessionen hoppar över automatisk viloläge."
 
+msgid "Plugged in"
+msgstr "När ansluten till ström"
+
+msgid "Battery"
+msgstr "Batteri"
+
 msgid "Dim backlight"
 msgstr "Tona ned bakgrundsbelysningen"
 
@@ -3181,6 +4067,18 @@ msgstr "Viloläge är inte tillgängligt på det här systemet."
 
 msgid "Apply inactivity settings"
 msgstr "Verkställ inställningar för inaktivitet"
+
+msgid "Checking whether this action is available…"
+msgstr "Kontrollerar om åtgärden är tillgänglig…"
+
+msgid "Authorization may be required"
+msgstr "Autentisering kan krävas"
+
+msgid "This action is unavailable on this system"
+msgstr "Den här åtgärden är inte tillgänglig på det här systemet"
+
+msgid "Session manager unavailable"
+msgstr "Sessionshanterare tillgänglig ej"
 
 msgid "On battery"
 msgstr "På batteri"
@@ -3200,6 +4098,46 @@ msgstr "Laddar inte"
 msgid "Unknown charge"
 msgstr "Okänd laddning"
 
+msgid "CPU package {package}"
+msgstr "cpu-paket {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "effektgräns för {device}"
+
+msgid "Restore default"
+msgstr "återställ standard"
+
+msgid "Restore original"
+msgstr "återställ ursprunglig"
+
+msgid "Power limits"
+msgstr "effektgränser"
+
+msgid "Checking device power limits…"
+msgstr "kontrollerar enhetens effektgränser…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "inga justerbara effektgränser hittades på det här systemet."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr "fastvara eller byte av effektenläge kan nollställa de här gränserna."
+
+msgid "Power limit"
+msgstr "effektgräns"
+
+msgid "Power limit device"
+msgstr "effektgränsenhet"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu program grafik kort ström sparläge hög prestanda integrerad separat "
+"grafik prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3208,8 +4146,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "trådbunden lan internet dns proxy ip-adress rutter"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"lägg till enhet parning skans anslut enheter hörlurar hörlurar radio "
+"brusreducering anc"
+
 msgid "send transfer obex sharing"
 msgstr "skicka överför obex delning"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptik vibration sensorer gamepad server Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"mus pekplatta trackpoint trackball grafik ritplatta penna accelerering platt "
+"adaptiv markör hastighet naturlig rullning"
 
 msgid "wireguard import tunnel"
 msgstr "wireguard importera tunnel"
@@ -3231,6 +4186,9 @@ msgstr "rotation rotera"
 
 msgid "vrr adaptive sync"
 msgstr "vrr adaptiv synk"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "DDC-bakgrundsbelysning"
@@ -3256,14 +4214,14 @@ msgstr "Programvolym"
 msgid "mixer stream playback"
 msgstr "mixare ström uppspelning"
 
-msgid "Battery"
-msgstr "Batteri"
-
 msgid "charge energy"
 msgstr "laddning energi"
 
 msgid "saver balanced performance profile tlp"
 msgstr "skärmsläckare balanserad prestanda profil tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp effektgräns watt watt cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "tryck stäng av viloläge"
@@ -3289,20 +4247,11 @@ msgstr "Startmeny"
 msgid "boot recovery console firmware"
 msgstr "start återställning konsol firmware"
 
-msgid "Web browser"
-msgstr "Webbläsare"
-
 msgid "internet http https"
 msgstr "internet HTTP HTTPS"
 
-msgid "Email"
-msgstr "E-post"
-
 msgid "mail mailto"
 msgstr "e-post mailto"
-
-msgid "File manager"
-msgstr "Filhanterare"
 
 msgid "files folders directory"
 msgstr "filer mappar katalog"
@@ -3310,29 +4259,14 @@ msgstr "filer mappar katalog"
 msgid "editor documents"
 msgstr "redigerare dokument"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "visare dokument"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Bilder"
 
 msgid "photos pictures"
 msgstr "foton bilder"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Musik"
-
 msgid "player audio"
 msgstr "spelare ljud"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Film"
 
 msgid "player movies"
 msgstr "spelare filmer"
@@ -3351,9 +4285,6 @@ msgstr "region datum talformat valuta"
 
 msgid "keyboard layout variant input"
 msgstr "tangentbordslayout variant inmatning"
-
-msgid "Automatic date and time"
-msgstr "Automatisk datum och tid"
 
 msgid "clock sntp synchronization sync"
 msgstr "klocka sntp synkronisering sync"
@@ -3385,6 +4316,21 @@ msgstr "inloggning bakgrundsbilder bilder inloggningsskärm"
 msgid "theme dark light color scheme"
 msgstr "tema mörk ljus färgschema"
 
+msgid "colors presets custom palette import export"
+msgstr "färger förinställningar egna palett import export"
+
+msgid "highlight swatches"
+msgstr "accent prover"
+
+msgid "effects translucent glass"
+msgstr "effekter halvgenomskinlig glas"
+
+msgid "application colors"
+msgstr "program färger"
+
+msgid "login greeter colors"
+msgstr "inloggning inloggningsskärm färger"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "typsnitt text utjämning hinting naturlig balanserad skarp"
 
@@ -3400,65 +4346,44 @@ msgstr "Bildpassning"
 msgid "crop stretch tile"
 msgstr "beskär sträck kalla"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"aktivitetsfält dock placering automatiskt dölj global meny UFlinux Eleven "
+"Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "animation fönsterklistring"
+
 msgid "files apps launcher box icon hidden"
 msgstr "filer appar startmeny sökruta ikon dold"
-
-msgid "Show search in Start menu"
-msgstr "Visa sökning på Start-menyn"
 
 msgid "launcher box hide show"
 msgstr "programstartare sökruta dölj visa"
 
-msgid "Overview button"
-msgstr "Översiktknapp"
-
 msgid "windows spread super tab"
 msgstr "fönster spridning super tab"
-
-msgid "Show desktop button"
-msgstr "Visa skrivbord-knapp"
 
 msgid "minimize restore super d"
 msgstr "minimera återställ super d"
 
-msgid "Running apps"
-msgstr "Aktiva appar"
-
 msgid "current all taskbar workspaces"
 msgstr "aktuella alla aktivitetsfält arbetsytor"
-
-msgid "Include files"
-msgstr "Inkludera filer"
 
 msgid "documents folders index"
 msgstr "dokument mappar index"
 
-msgid "Include hidden files"
-msgstr "Inkludera dolda filer"
-
 msgid "dotfiles"
 msgstr "dold filer"
-
-msgid "Search file contents"
-msgstr "Sök i filinnehåll"
 
 msgid "index full text"
 msgstr "index fulltext"
 
-msgid "Desktops"
-msgstr "Skrivbord"
-
 msgid "dynamic single virtual workspaces"
 msgstr "dynamisk enkel virtuell arbetsytor"
 
-msgid "Open Overview from a hot corner"
-msgstr "Öppna Översikt från ett varmt hörn"
-
 msgid "overview mouse"
 msgstr "översikt mus"
-
-msgid "Hot corner"
-msgstr "Varmt hörn"
 
 msgid "position top left right bottom"
 msgstr "position övre vänster höger nedre"
@@ -3466,59 +4391,29 @@ msgstr "position övre vänster höger nedre"
 msgid "delay milliseconds"
 msgstr "fördröjning millisekunder"
 
-msgid "Reduced motion"
-msgstr "Minskad rörelse"
-
 msgid "animation accessibility software rendering"
 msgstr "animation tillgänglighet mjukvaruresning"
-
-msgid "Open windows"
-msgstr "Öppna fönster"
 
 msgid "animations"
 msgstr "animationer"
 
-msgid "Close windows"
-msgstr "Stäng fönster"
-
-msgid "Minimize and restore"
-msgstr "Minimera och återställ"
-
-msgid "Switch desktops"
-msgstr "Byt skrivbord"
-
 msgid "workspace animation slide"
 msgstr "arbetsytesanimation glid"
-
-msgid "Overview"
-msgstr "Översikt"
 
 msgid "spread windows animation"
 msgstr "sprid fönsteranimation"
 
-msgid "Shell popups"
-msgstr "Skalpopupar"
-
 msgid "menu animation"
 msgstr "menyanimation"
 
-msgid "Tiling flyout"
-msgstr "Kallning flyt"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "snap layout fönster dra topp assistent"
-
-msgid "Show drag indicator"
-msgstr "Visa dragindikator"
 
 msgid "window tiling guide"
 msgstr "fönster kallning guide"
 
 msgid "tiling trigger"
 msgstr "kallning utlösare"
-
-msgid "Placement preview"
-msgstr "Placering förhandsvisning"
 
 msgid "snap highlight"
 msgstr "snap markering"
@@ -3584,9 +4479,6 @@ msgstr "Ljudkälla"
 msgid "microphone recording"
 msgstr "Mikrofon, inspelning"
 
-msgid "Window previews"
-msgstr "Fönsterförhandsvisningar"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "Aktivitetslista, miniatyrer, Alt+Tab"
 
@@ -3621,9 +4513,6 @@ msgstr "GPU-skärminspelare"
 msgid "printscreen keys"
 msgstr "printscreen-tangenter"
 
-msgid "Share this desktop"
-msgstr "Dela denna skrivbordsmiljö"
-
 msgid "rdp connect server"
 msgstr "RDP-anslutning till server"
 
@@ -3632,9 +4521,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "Gamestream PIN-parning strömning"
-
-msgid "Connectivity"
-msgstr "Anslutning"
 
 msgid "rdp port web https"
 msgstr "RDP-port web https"
@@ -3659,6 +4545,13 @@ msgstr "skanna dokument sane"
 
 msgid "printer network share"
 msgstr "skrivare nätverksdelning"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu skrivbord rendering bildväntider adaptiv mutter omedelbar "
+"uppdateringsfrekvens latens"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA drivrutin"
@@ -3726,11 +4619,23 @@ msgstr "Fångstbufferten kan inte mappas"
 msgid "Unsupported capture transform"
 msgstr "Fångstomvandlingen stöds inte"
 
+msgid "Cancelled"
+msgstr "Avbruten"
+
 msgid "Capture timed out"
 msgstr "Tidsgränsen för fångsten överskreds"
 
-msgid "Start menu"
-msgstr "Startmeny"
+msgid "Wayland disconnected"
+msgstr "Wayland kopplades från"
+
+msgid "All"
+msgstr "Alla"
+
+msgid "Open containing folder"
+msgstr "Öppna innehållande mapp"
+
+msgid "Could not open folder"
+msgstr "Kunde inte öppna mapp"
 
 msgid "Favorites"
 msgstr "Favoriter"
@@ -3757,16 +4662,6 @@ msgstr "Sök program och filer"
 msgid "Try again"
 msgstr "Försök igen"
 
-msgid "All"
-msgstr "Alla"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Filer"
-
-msgid "Files and folders"
-msgstr "Filer och mappar"
-
 msgid "Applications and files"
 msgstr "Program och filer"
 
@@ -3776,14 +4671,8 @@ msgstr "Sök program och filer…"
 msgid "Search applications…"
 msgstr "Sök program…"
 
-msgid "New window"
-msgstr "Ny fönster"
-
-msgid "Open containing folder"
-msgstr "Öppna innehållande mapp"
-
-msgid "Searching…"
-msgstr "Söker…"
+msgid "Back to favorites"
+msgstr "Tillbaka till favoriter"
 
 msgid "File search unavailable"
 msgstr "Filsökning tillgänglig ej"
@@ -3800,20 +4689,17 @@ msgstr "Laddar program…"
 msgid "Search results"
 msgstr "Sökresultat"
 
-msgid "Back to favorites"
-msgstr "Tillbaka till favoriter"
+msgid "No matching results"
+msgstr "Inga matchande resultat"
 
 msgid "No applications available"
 msgstr "Inga program tillgängliga"
 
-msgid "No matching results"
-msgstr "Inga matchande resultat"
+msgid "Terminal is not installed"
+msgstr "Terminal är inte installerad"
 
 msgid "This application is no longer available"
 msgstr "Det här programmet är inte längre tillgängligt"
-
-msgid "Could not open file"
-msgstr "Kunde inte öppna filen"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Home"
@@ -3832,29 +4718,17 @@ msgstr "Bilder"
 msgid "Videos"
 msgstr "Videor"
 
-msgid "Could not launch application"
-msgstr "Kunde inte starta program"
-
-msgid "Terminal is not installed"
-msgstr "Terminal är inte installerad"
-
-msgid "Could not open folder"
-msgstr "Kunde inte öppna mapp"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Den här mappen är inte konfigurerad eller finns inte"
 
-msgid "Checking whether this action is available…"
-msgstr "Kontrollerar om åtgärden är tillgänglig…"
+msgid "Log out?"
+msgstr "Logga ut?"
 
-msgid "Authorization may be required"
-msgstr "Autentisering kan krävas"
+msgid "Restart?"
+msgstr "Starta om?"
 
-msgid "This action is unavailable on this system"
-msgstr "Den här åtgärden är inte tillgänglig på det här systemet"
-
-msgid "Session manager unavailable"
-msgstr "Sessionshanterare tillgänglig ej"
+msgid "Shut down?"
+msgstr "Stäng av?"
 
 msgid "Action could not be completed"
 msgstr "Åtgärden kunde inte slutföras"
@@ -3890,6 +4764,13 @@ msgstr "Strömfunktion inte tillgänglig"
 
 msgid "Welcome"
 msgstr "Välkommen"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Användning: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Lösenord för trådlöst nätverk"
@@ -3930,12 +4811,6 @@ msgstr "Inget matchande Samsung-meddelande"
 
 msgid "No recognized device response"
 msgstr "Inget igenkänt enhetssvar"
-
-msgid "Left"
-msgstr "Vänster"
-
-msgid "Right"
-msgstr "Höger"
 
 msgid "Case"
 msgstr "Fodral"
@@ -4043,9 +4918,6 @@ msgstr "Personlig volym"
 
 msgid "Conversation awareness"
 msgstr "Samtalsmedvetenhet"
-
-msgid "Adaptive"
-msgstr "Anpassningsbar"
 
 msgid "Noise control"
 msgstr "Bruskontroll"
@@ -4249,9 +5121,6 @@ msgstr "Huvud"
 msgid "Bass Boost"
 msgstr "Basförstärkning"
 
-msgid "Flat"
-msgstr "Platt"
-
 msgid "Unknown preset"
 msgstr "Okänd förinställning"
 
@@ -4272,12 +5141,6 @@ msgstr "Synkronisera"
 
 msgid "Watch time"
 msgstr "Klockans tid"
-
-msgid "Model"
-msgstr "Modell"
-
-msgid "Manufacturer"
-msgstr "Tillverkare"
 
 msgid "HID++ request timed out"
 msgstr "HID++-begäran tog för lång tid"
@@ -4357,26 +5220,14 @@ msgstr "Axelvärde"
 msgid "Input features"
 msgstr "Inmatningsfunktioner"
 
-msgid "Blue"
-msgstr "Blå"
-
 msgid "Mint"
 msgstr "Mynta"
-
-msgid "Purple"
-msgstr "Lila"
 
 msgid "Amber"
 msgstr "Bärnstensfärgad"
 
-msgid "Red"
-msgstr "Röd"
-
 msgid "Release"
 msgstr "Släpp"
-
-msgid "Light"
-msgstr "Ljust"
 
 msgid "Firm"
 msgstr "Fast"
@@ -4605,9 +5456,6 @@ msgstr "En annan skärmändring väntar"
 msgid "Display event polling failed"
 msgstr "Det gick inte att läsa av skärmhändelser"
 
-msgid "Wayland disconnected"
-msgstr "Wayland kopplades från"
-
 msgid "Output manager disappeared"
 msgstr "Utdatahanteraren försvann"
 
@@ -4731,6 +5579,12 @@ msgstr "Ingen styrbar bakgrundsbelysning eller DDC/CI-skärm hittades"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Skärmbekräftelsen har gått ut eller hör till ett annat fönster"
 
+msgid "The selected mouse is no longer available"
+msgstr "den valda musen är inte längre tillgänglig"
+
+msgid "This setting is unavailable for this device type"
+msgstr "den här inställningen är inte tillgänglig för den här enhetstypen"
+
 msgid "Invalid capture state"
 msgstr "Ogiltigt fångsttillstånd"
 
@@ -4755,6 +5609,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "Ogiltigt uppstartstillstånd"
+
+msgid "Invalid system response"
+msgstr "Ogiltigt systemsvar"
 
 msgid "Unknown brightness device"
 msgstr "Okänd ljusstyrkeenhet"
@@ -4800,6 +5657,9 @@ msgstr "Bakgrunden överskrider minnesgränsen på 16 megapixel"
 
 msgid "Wallpaper worker failed"
 msgstr "Processen för skrivbordsbilden misslyckades"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Den här genvägen används redan eller är inte tillgänglig."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Ange PIN-koden som visas på enheten"
@@ -4937,6 +5797,9 @@ msgstr "Ogiltig mapp för nedladdningar"
 msgid "Request expired"
 msgstr "Begäran har gått ut"
 
+msgid "Receiving"
+msgstr "Tar emot"
+
 msgid "Pair this device first"
 msgstr "Parkoppla den här enheten först"
 
@@ -4955,6 +5818,9 @@ msgstr "Enheten tog inte emot överföringen"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth stängdes av"
 
+msgid "Sending"
+msgstr "Skickar"
+
 msgid "Invalid transfer"
 msgstr "Ogiltig överföring"
 
@@ -4967,17 +5833,32 @@ msgstr "Textstorleken måste vara mellan 80% och 200%"
 msgid "Text settings are unavailable"
 msgstr "Textinställningar är inte tillgängliga"
 
+msgid "Could not start the haptics service"
+msgstr "Haptiktjänsten kunde inte startas"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Öppna Inställningar i en olåst lokal session"
+
+msgid "No haptic device connected"
+msgstr "Ingen haptisk enhet är ansluten"
+
+msgid "Haptics service busy"
+msgstr "Haptiktjänsten är upptagen"
+
+msgid "Invalid mouse profile identifier"
+msgstr "ogiltigt musprofil-id"
+
+msgid "Invalid power limit state"
+msgstr "ogiltig effektgränstillstånd"
+
+msgid "Could not read device power limits"
+msgstr "kunde inte läsa enhetens effektgränser"
+
 msgid "Invalid Settings reply"
 msgstr "Ogiltigt svar från Inställningar"
 
-msgid "Invalid system response"
-msgstr "Ogiltigt systemsvar"
-
 msgid "Settings service is already running"
 msgstr "Inställningstjänsten körs redan"
-
-msgid "The connection is no longer available"
-msgstr "Anslutningen är inte längre tillgänglig"
 
 msgid "Invalid ConnMan properties"
 msgstr "Ogiltiga ConnMan-egenskaper"
@@ -5000,6 +5881,13 @@ msgstr "Slå på Wi-Fi innan du söker"
 msgid "Connection disappeared"
 msgstr "Anslutningen försvann"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan avvisade {key} för {name}. Tidigare fält kan redan ha tillämpats; "
+"kontrollera anslutningen."
+
 msgid "Not a networking operation"
 msgstr "Inte en nätverksåtgärd"
 
@@ -5013,6 +5901,12 @@ msgstr "Autentiseringsbegäran har gått ut"
 msgid "Invalid desktop preferences"
 msgstr "Ogiltiga skrivbordsinställningar"
 
+msgid "Invalid window rule"
+msgstr "Ogiltig fönsterregel"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Ogiltig eller duplicerad tangentbordsgenväg"
+
 msgid "Missing parent directory"
 msgstr "Överordnad mapp saknas"
 
@@ -5021,6 +5915,12 @@ msgstr "Skrivbordsbilden stöds inte"
 
 msgid "No connected display has a usable mode"
 msgstr "Ingen ansluten skärm har ett användbart läge"
+
+msgid "Limited connectivity"
+msgstr "Begränsad anslutning"
+
+msgid "Disconnecting…"
+msgstr "Kopplar från…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan inte tillgängligt"
@@ -5035,47 +5935,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN är inte tillgängligt"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · begränsad anslutning"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ansluter till {name}"
 
 msgid "Audio unavailable"
 msgstr "Ljud är inte tillgängligt"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Ljud"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volym {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batteri {percent}% · laddar"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batteri {percent}% · urladdning"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batteri {percent}% · fulladdat"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batteri {percent}% · laddar inte"
 
 msgid "Battery level unavailable"
 msgstr "Batterinivå är inte tillgänglig"
+
+msgid "Pointer speed is out of range"
+msgstr "markörhastigheten är utanför intervallet"
+
+msgid "Scroll speed is out of range"
+msgstr "rullhastigheten är utanför intervallet"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Använd en färg i formatet #RRGGBB."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Genomskinlighet måste vara mellan 0 och 100 procent."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Text behöver minst 4.5:1 i kontrast på alla ytor."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Välj ett unikt temanamn och en palett i version 1."
+
+msgid "Invalid application selection"
+msgstr "Ogiltigt programval"
 
 msgid "Incomplete split"
 msgstr "Ofullständig delning"
@@ -5221,8 +6130,14 @@ msgstr "Ogiltig skärmskala, orientering eller position"
 msgid "Choose an advertised display mode"
 msgstr "Välj ett annonserat skärmläge"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR-styrningen är inte tillgänglig i den här kompositorn"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Inaktivera 6-bitars färg innan HDR slås på"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Det begärda färgläget är inte tillgängligt på den här skärmen"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Inga Adaptive-Sync-lägen är tillgängliga på den här anslutningen."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID:t måste vara 1–32 byte"
@@ -5260,6 +6175,12 @@ msgstr "Ge VPN-anslutningen ett namn på upp till 64 tecken"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN-slutpunkten är inte ett giltigt värdnamn eller en giltig adress"
+
+msgid "{key} is not a valid value"
+msgstr "{key} är inte ett giltigt värde"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfigurationen saknar {required}"
 
 msgid "Not a VPN action"
 msgstr "Inte en VPN-åtgärd"
@@ -5303,6 +6224,24 @@ msgstr "Enheten tog inte emot överföringen"
 msgid "The boot partition is missing"
 msgstr "Startpartitionen saknas"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Förväntade ett anslutet haptikuttag som ägs av anroparen"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Den körande kärnan erbjuder inte UFlinux-haptik"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Inkompatibelt kernelgränssnitt för UFlinux-haptik"
+
+msgid "Invalid controller connection"
+msgstr "Ogiltig styrenhetsanslutning"
+
+msgid "Too many active haptics endpoints"
+msgstr "För många aktiva haptikslutpunkter"
+
+msgid "Cannot start the haptics worker"
+msgstr "Haptikarbetaren kan inte startas"
+
 msgid "Monitor worker is unavailable"
 msgstr "Skärmprocessen är inte tillgänglig"
 
@@ -5327,6 +6266,9 @@ msgstr "Åtkomst till skärmhårdvaran kräver root"
 msgid "Invalid monitor request"
 msgstr "Ogiltig skärbegäran"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Skärmåtgärden misslyckades ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Skärmen returnerade ett ogiltigt ljusstyrkeintervall"
 
@@ -5340,8 +6282,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Skärmen saknar skrivbart reglage för den här funktionen"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Skärmen rapporterade {actual} efter skrivningen"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Värdet ligger utanför skärmens styrintervall"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Inget DDC/CI-svar över DisplayPort MST. Kontrollera skärmens "
+"DDC/CI-inställning eller prova en direkt anslutning."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Skärmen kopplades från eller dess identitet ändrades"
@@ -5358,11 +6310,17 @@ msgstr "Profilen innehåller en duplicerad skärmfunktion"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profilen innehåller en funktion som inte kan återställas"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} är inte tillgänglig"
+
 msgid "A driver operation is already running"
 msgstr "En driveråtgärd pågår redan"
 
 msgid "PC setup is not pending"
 msgstr "Det finns ingen datorinstallation som väntar"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "kunde inte läsa grafikdrivrutins startkärneversion"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Att förbereda NVIDIA-initramfs kräver root på x86_64"
@@ -5370,11 +6328,17 @@ msgstr "Att förbereda NVIDIA-initramfs kräver root på x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA-kärnan saknas"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Startkärnan {version} har inga matchande installerade moduler"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Ogiltig sökväg för mkinitfs-konfiguration"
 
 msgid "Invalid initramfs path"
 msgstr "Ogiltig initramfs-sökväg"
+
+msgid "Missing graphics driver initramfs"
+msgstr "initramfs för grafikdrivrutin saknas"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Att flytta NVIDIA:s uppstartsposter kräver root"
@@ -5394,6 +6358,22 @@ msgstr "Generatorn av uppstartsmenyn gav inga poster"
 msgid "The package database is unreadable"
 msgstr "Paketsdatabasen är oläsbar"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "byte av grafikdrivrutiner kräver ett installerat x86_64-system"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA stöder inte alla identifierade NVIDIA-grafikkort"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER har ännu inte kvalificerats för alla identifierade NVIDIA-grafikkort"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"den valda grafikdrivrutinen är tillfälligt otillgänglig från paketförrådet"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Uppstartsposten NVIDIA Standard kunde inte hittas"
 
@@ -5412,6 +6392,12 @@ msgstr "Det gick inte att läsa startposterna."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kärnan rapporterade ingen upplåsning för denna GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} avvisade åtgärden"
+
+msgid "{executable} timed out"
+msgstr "{executable} tog för lång tid"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ingen auktoriseringsregel har definierats för den här åtgärden"
@@ -5493,6 +6479,42 @@ msgstr "Kunde inte inspektera systemets ströminhibitorer"
 
 msgid "A running application is blocking this power action"
 msgstr "Ett program som körs blockerar den här strömåtgärden"
+
+msgid "The driver refused the power limit"
+msgstr "drivrutinen nekade effektgränsen"
+
+msgid "Could not read back the power limit"
+msgstr "kunde inte läsa tillbaka effektgränsen"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "hårdvaran behöll inte den begärda effektgränsen"
+
+msgid "Power limits are busy"
+msgstr "effektgränser är upptagna"
+
+msgid "This power limit is no longer available"
+msgstr "den här effektgränsen är inte längre tillgänglig"
+
+msgid "There is no original power limit to restore"
+msgstr "det finns ingen ursprunglig effektgräns att återställa"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "den begärda effektgränsen är utanför det justerbara intervallet"
+
+msgid "Could not save the original power limit"
+msgstr "kunde inte spara den ursprungliga effektgränsen"
+
+msgid "The power management tool failed"
+msgstr "verktyget för strömhantering misslyckades"
+
+msgid "The power management tool timed out"
+msgstr "tidsgräns överskreds för strömhanteringsverktyget"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "drivrutinen för Ryzen SMU är otillgänglig"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} är ingen konfigurerad skrivare"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "CUPS testsida saknas i den här avbildningen"
@@ -5625,6 +6647,12 @@ msgstr "Välj systemets strömprofil"
 msgid "Authorization is required to change the power profile"
 msgstr "Auktorisation krävs för att ändra strömprofilen"
 
+msgid "Change device power limits"
+msgstr "ändra enhetens effektgränser"
+
+msgid "Authorization is required to change device power limits"
+msgstr "behörighet krävs för att ändra effektgränser"
+
 msgid "Configure physical power-button behavior"
 msgstr "Konfigurera beteendet för den fysiska strömbrytaren"
 
@@ -5636,6 +6664,12 @@ msgstr "Hantera lokala användarkonton"
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr "Administratörsgodkännande krävs för att hantera lokala användarkonton"
+
+msgid "Change the sign-in theme"
+msgstr "Ändra inloggningstemat"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Administratörsgodkännande krävs för att ändra inloggningstemat"
 
 msgid "Change the sign-in background"
 msgstr "Ändra bakgrunden på inloggningsskärmen"
@@ -5682,6 +6716,9 @@ msgstr "Aktivera skrivning och skanning och hantera skrivare"
 msgid "Authentication is required to change printing settings"
 msgstr "Autentisering krävs för att ändra skrivinställningar"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "välj en grafikdrivrutin för ett NVIDIA-GPU"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "Autentisering krävs för att ändra grafikkortet"
 
@@ -5697,633 +6734,6 @@ msgstr "Slå Bluetooth på eller av"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Autentisering krävs för att ändra strömläget för Bluetooth"
 
-msgid "On-screen display"
-msgstr "skärmvisning"
-
-msgid "Built-in display"
-msgstr "inbyggt skärm"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "lägg till enhet parning skans anslut enheter hörlurar hörlurar radio brusreducering anc"
-
-msgid "Driver for the next boot"
-msgstr "drivrutin för nästa start"
-
-msgid "Apply driver selection"
-msgstr "tillämpa drivrutinsval"
-
-msgid "{driver} is in use."
-msgstr "{driver} används."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "ingen grafikdrivrutin är bunden till de identifierade NVIDIA-korten."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA stöder inte alla identifierade NVIDIA-grafikkort."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER har ännu inte kvalificerats för alla identifierade NVIDIA-grafikkort."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER är tillfälligt otillgängligt från paketförrådet."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER är experimentellt. Standardkärnan finns under Avancerade alternativ."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER version {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "äldre NVIDIA-grafik"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "välj en grafikdrivrutin för ett NVIDIA-GPU"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "den valda grafikdrivrutinen är tillfälligt otillgänglig från paketförrådet"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "byte av grafikdrivrutiner kräver ett installerat x86_64-system"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA stöder inte alla identifierade NVIDIA-grafikkort"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER har ännu inte kvalificerats för alla identifierade NVIDIA-grafikkort"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "kunde inte läsa grafikdrivrutins startkärneversion"
-
-msgid "Missing graphics driver initramfs"
-msgstr "initramfs för grafikdrivrutin saknas"
-
-msgid "Mouse"
-msgstr "mus"
-
-msgid "Touchpad"
-msgstr "pekplatta"
-
-msgid "Trackpoint"
-msgstr "trackpoint"
-
-msgid "Trackball"
-msgstr "trackball"
-
-msgid "Graphics Tablet"
-msgstr "grafritplatta"
-
-msgid "No pointing devices connected"
-msgstr "inga pekdonn anslutna"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "lokala pekdon är inte tillgängliga i den här sessionen"
-
-msgid "Pointer"
-msgstr "markör"
-
-msgid "Device default"
-msgstr "enhetsstandard"
-
-msgid "Acceleration profile"
-msgstr "accelereringsprofil"
-
-msgid "Pointer speed"
-msgstr "markörhastighet"
-
-msgid "Scrolling"
-msgstr "rullning"
-
-msgid "Scroll speed"
-msgstr "rullhastighet"
-
-msgid "Natural scrolling"
-msgstr "naturlig rullning"
-
-msgid "Buttons and tapping"
-msgstr "knappar och tryckning"
-
-msgid "Left-handed buttons"
-msgstr "vänsterhänta knappar"
-
-msgid "Middle-click emulation"
-msgstr "emulering av midtklick"
-
-msgid "Tap to click"
-msgstr "tryck för att klicka"
-
-msgid "Disable while typing"
-msgstr "inaktivera under skrivning"
-
-msgid "This setting is unavailable for this device type"
-msgstr "den här inställningen är inte tillgänglig för den här enhetstypen"
-
-msgid "Pointer speed is out of range"
-msgstr "markörhastigheten är utanför intervallet"
-
-msgid "Scroll speed is out of range"
-msgstr "rullhastigheten är utanför intervallet"
-
-msgid "Pointing Devices"
-msgstr "pekdon"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "mus pekplatta trackpoint trackball grafik ritplatta penna accelerering platt adaptiv markör hastighet naturlig rullning"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "cpu-paket {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "effektgräns för {device}"
-
-msgid "Restore default"
-msgstr "återställ standard"
-
-msgid "Restore original"
-msgstr "återställ ursprunglig"
-
-msgid "Could not read device power limits"
-msgstr "kunde inte läsa enhetens effektgränser"
-
-msgid "Power limits"
-msgstr "effektgränser"
-
-msgid "Checking device power limits…"
-msgstr "kontrollerar enhetens effektgränser…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "inga justerbara effektgränser hittades på det här systemet."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "fastvara eller byte av effektenläge kan nollställa de här gränserna."
-
-msgid "Power limit"
-msgstr "effektgräns"
-
-msgid "Power limit device"
-msgstr "effektgränsenhet"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp effektgräns watt watt cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "ogiltig effektgränstillstånd"
-
-msgid "The driver refused the power limit"
-msgstr "drivrutinen nekade effektgränsen"
-
-msgid "Could not read back the power limit"
-msgstr "kunde inte läsa tillbaka effektgränsen"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "hårdvaran behöll inte den begärda effektgränsen"
-
-msgid "Power limits are busy"
-msgstr "effektgränser är upptagna"
-
-msgid "This power limit is no longer available"
-msgstr "den här effektgränsen är inte längre tillgänglig"
-
-msgid "There is no original power limit to restore"
-msgstr "det finns ingen ursprunglig effektgräns att återställa"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "den begärda effektgränsen är utanför det justerbara intervallet"
-
-msgid "Could not save the original power limit"
-msgstr "kunde inte spara den ursprungliga effektgränsen"
-
-msgid "The power management tool failed"
-msgstr "verktyget för strömhantering misslyckades"
-
-msgid "The power management tool timed out"
-msgstr "tidsgräns överskreds för strömhanteringsverktyget"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "drivrutinen för Ryzen SMU är otillgänglig"
-
-msgid "Change device power limits"
-msgstr "ändra enhetens effektgränser"
-
-msgid "Authorization is required to change device power limits"
-msgstr "behörighet krävs för att ändra effektgränser"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "den här musen delar standardinställningarna eftersom den inte kan identifieras separat."
-
-msgid "The selected mouse is no longer available"
-msgstr "den valda musen är inte längre tillgänglig"
-
-msgid "Invalid mouse profile identifier"
-msgstr "ogiltigt musprofil-id"
-
-msgid "Buttons"
-msgstr "knappar"
-
-msgid "Use shared setting"
-msgstr "använd delad inställning"
-
-msgid "Connected mice"
-msgstr "anslutna möss"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Flytta fönster mellan skrivbord med Super+Ctrl+Shift+Left eller Right."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Ge det aktiva programmet mer CPU-tid vid belastning och skydda videominnet för helskärmsprogram på GPU:er som stöds."
-
-msgid "Slow"
-msgstr "Långsam"
-
-msgid "Fast"
-msgstr "Snabb"
-
-msgid "Show desktop"
-msgstr "Visa skrivbordet"
-
-msgid "Minimize window"
-msgstr "Minimera fönstret"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Tryck en ny genväg tillsammans med Super, Ctrl eller Alt. Tryck Esc för att avbryta."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Den genvägen används redan. Prova en annan kombination."
-
-msgid "Window rules"
-msgstr "Fönsterregler"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Välj var program öppnas. Den första matchande regeln gäller för varje nytt fönster."
-
-msgid "New Rule"
-msgstr "Ny regel"
-
-msgid "Remove rule"
-msgstr "Ta bort regel"
-
-msgid "Default position"
-msgstr "Standardposition"
-
-msgid "Centered"
-msgstr "Centrerad"
-
-msgid "Maximized"
-msgstr "Maximerad"
-
-msgid "Full screen"
-msgstr "Helskärm"
-
-msgid "Always on top"
-msgstr "Alltid överst"
-
-msgid "New Window Rule"
-msgstr "Ny fönsterregel"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Ange programmets ID eller X11-fönsterklass. Låt valfria fält vara tomma för att matcha valfri titel eller skärm."
-
-msgid "Application ID"
-msgstr "Program-ID"
-
-msgid "Title contains"
-msgstr "Titeln innehåller"
-
-msgid "Display connector"
-msgstr "Skärmanslutning"
-
-msgid "Open as"
-msgstr "Öppna som"
-
-msgid "0 uses the current desktop"
-msgstr "0 använder aktuellt skrivbord"
-
-msgid "Add Rule"
-msgstr "Lägg till regel"
-
-msgid "Power saving"
-msgstr "Strömsparläge"
-
-msgid "High performance"
-msgstr "Hög prestanda"
-
-msgid "Graphics cards"
-msgstr "Grafikkort"
-
-msgid "Integrated graphics"
-msgstr "Integrerad grafik"
-
-msgid "Discrete graphics"
-msgstr "Separat grafik"
-
-msgid "Graphics processor"
-msgstr "Grafikprocessor"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU-val kräver två eller flera kompatibla grafikkort. Program använder för närvarande systemstandardet."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Vissa grafikdrivrutiner stöder inte val av enskilt kort."
-
-msgid "Application preferences"
-msgstr "Programinställningar"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "Avsluta programmet helt och öppna det igen för att använda dess valda GPU. Vissa program väljer eget grafikkort."
-
-msgid "Customized"
-msgstr "Anpassad"
-
-msgid "Search applications"
-msgstr "Sök program"
-
-msgid "No matching applications"
-msgstr "Inga matchande program"
-
-msgid "Reset to Automatic"
-msgstr "Återställ till Automatiskt"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (användare)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (system)"
-
-msgid "Native"
-msgstr "Nativ"
-
-msgid "System default"
-msgstr "Systemstandard"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU är inte tillgänglig · Automatiskt används"
-
-msgid "Specific GPU"
-msgstr "Angiven GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Penninmatningen hanteras av kompositionshanteraren."
-
-msgid "UFLinux test page"
-msgstr "UFLinux testsida"
-
-msgid "Teal"
-msgstr "Blågrön"
-
-msgid "Green"
-msgstr "Grön"
-
-msgid "Yellow"
-msgstr "Gul"
-
-msgid "Orange"
-msgstr "Orange"
-
-msgid "Pink"
-msgstr "Rosa"
-
-msgid "Slate"
-msgstr "Skiffergrå"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Temat har tillämpats. Öppna programmen och webbläsaren igen för att uppdatera färgerna."
-
-msgid "Accent color"
-msgstr "Accentfärg"
-
-msgid "Themes"
-msgstr "Teman"
-
-msgid "Custom themes"
-msgstr "Egna teman"
-
-msgid "Duplicate"
-msgstr "Duplicera"
-
-msgid "Edit"
-msgstr "Redigera"
-
-msgid "Import…"
-msgstr "Importera…"
-
-msgid "Export…"
-msgstr "Exportera…"
-
-msgid "Delete"
-msgstr "Radera"
-
-msgid "Create theme"
-msgstr "Skapa tema"
-
-msgid "Copy"
-msgstr "Kopiera"
-
-msgid "Blur and transparency"
-msgstr "Suddighet och genomskinlighet"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Hög kontrast inaktiverar tillfälligt egna färger och suddighet."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Gör bakgrunden bakom paneler och stödda kontroller mjukare."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Enfärgade bakgrunder används tills maskinvarusuddighet är tillgänglig."
-
-msgid "Flatpak themes"
-msgstr "Flatpak-teman"
-
-msgid "Restore default theme"
-msgstr "Återställ standardtema"
-
-msgid "Delete this theme?"
-msgstr "Radera det här temat?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Skrivbordet återgår till standardpaletten."
-
-msgid "UFlinux themes"
-msgstr "UFlinux-teman"
-
-msgid "Choose a local file."
-msgstr "Välj en lokal fil."
-
-msgid "Invalid theme file"
-msgstr "Ogiltig temafil"
-
-msgid "Custom theme"
-msgstr "Eget tema"
-
-msgid "Dark"
-msgstr "Mörk"
-
-msgid "View"
-msgstr "Vy"
-
-msgid "Sidebar"
-msgstr "Sidopanel"
-
-msgid "Header bar"
-msgstr "Titelfält"
-
-msgid "Card"
-msgstr "Kort"
-
-msgid "Save and apply"
-msgstr "Spara och verkställ"
-
-msgid "That theme name is already in use."
-msgstr "Det temanamnet används redan."
-
-msgid "The theme library is full."
-msgstr "Temabiblioteket är fullt."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Tillämpa teman på Flatpak-program"
-
-msgid "No Flatpak apps installed."
-msgstr "Inga Flatpak-program installerade."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "För full GTK 3-stil installerar du båda adw-gtk3-teman för Flatpak."
-
-msgid "Could not list Flatpak apps."
-msgstr "Det gick inte att lista Flatpak-program."
-
-msgid "Sign-in theme"
-msgstr "Inloggningstema"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "Gäller lokal inloggning och Moonlight-inloggning för alla. Egna färger kopieras till den här enheten."
-
-msgid "Theme"
-msgstr "Tema"
-
-msgid "Sign-in theme saved"
-msgstr "Inloggningstemat har sparats"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Dra ett fönster till mitten av den övre kanten och släpp det över en mosaik. Dra till en annan del av den övre kanten för att maximera."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Avstånd runt fästa fönster, i logiska pixlar"
-
-msgid "Resume recording"
-msgstr "Fortsätt inspelning"
-
-msgid "Software encoding"
-msgstr "Mjukvarukodning"
-
-msgid "High dynamic range (HDR)"
-msgstr "Högt dynamiskt omfång (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6-bitars färg (endast SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Minska färgnoggrannheten för att tillåta högre upplösningar eller uppdateringsfrekvenser på vissa skärmar."
-
-msgid "Plugged in"
-msgstr "När ansluten till ström"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu program grafik kort ström sparläge hög prestanda integrerad separat grafik prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "haptik vibration sensorer gamepad server Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "färger förinställningar egna palett import export"
-
-msgid "highlight swatches"
-msgstr "accent prover"
-
-msgid "effects translucent glass"
-msgstr "effekter halvgenomskinlig glas"
-
-msgid "application colors"
-msgstr "program färger"
-
-msgid "login greeter colors"
-msgstr "inloggning inloggningsskärm färger"
-
-msgid "This display supports SDR output only"
-msgstr "Den här skärmen stöder endast SDR-utdata"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Den här genvägen används redan eller är inte tillgänglig."
-
-msgid "Could not start the haptics service"
-msgstr "Haptiktjänsten kunde inte startas"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Öppna Inställningar i en olåst lokal session"
-
-msgid "No haptic device connected"
-msgstr "Ingen haptisk enhet är ansluten"
-
-msgid "Haptics service busy"
-msgstr "Haptiktjänsten är upptagen"
-
-msgid "Invalid window rule"
-msgstr "Ogiltig fönsterregel"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Ogiltig eller duplicerad tangentbordsgenväg"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "Använd en färg i formatet #RRGGBB."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Text behöver minst 4.5:1 i kontrast på alla ytor."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Välj ett unikt temanamn och en palett i version 1."
-
-msgid "Unknown theme or accent"
-msgstr "Okänt tema eller accentfärg"
-
-msgid "Invalid application selection"
-msgstr "Ogiltigt programval"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Inaktivera 6-bitars färg innan HDR slås på"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Det begärda färgläget är inte tillgängligt på den här skärmen"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Förväntade ett anslutet haptikuttag som ägs av anroparen"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Den körande kärnan erbjuder inte UFlinux-haptik"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Inkompatibelt kernelgränssnitt för UFlinux-haptik"
-
-msgid "Invalid controller connection"
-msgstr "Ogiltig styrenhetsanslutning"
-
-msgid "Too many active haptics endpoints"
-msgstr "För många aktiva haptikslutpunkter"
-
-msgid "Cannot start the haptics worker"
-msgstr "Haptikarbetaren kan inte startas"
-
-msgid "Change the sign-in theme"
-msgstr "Ändra inloggningstemat"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "Administratörsgodkännande krävs för att ändra inloggningstemat"
-
 msgid "Use a virtual haptic controller"
 msgstr "Använd en virtuell haptisk styrenhet"
 
@@ -6333,14 +6743,46 @@ msgstr "Auktorisering krävs för att skapa en virtuell haptisk styrenhet"
 msgid "UFlinux Settings"
 msgstr "UFlinux-inställningar"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Ett fönster för hela datorn: nätverk och VPN, skärmar och deras uppdateringsfrekvenser, ljudenheter och Bluetooth-hårdvara, strömprofiler och startobjekt, utskrift, fjärrskrivbord och själva skrivbordet."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Ett fönster för hela datorn: nätverk och VPN, skärmar och deras "
+"uppdateringsfrekvenser, ljudenheter och Bluetooth-hårdvara, strömprofiler "
+"och startobjekt, utskrift, fjärrskrivbord och själva skrivbordet."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Varje ändring tillämpas av UFlinux-inställningstjänsten i samma stund som den görs, så skärmen visar vad datorn gör nu och inte vad den kommer att göra efter en omstart. Samma fönster körs under installationen, och där ställer det bara de frågor en installerad dator inte behöver ställa."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Varje ändring tillämpas av UFlinux-inställningstjänsten i samma stund som "
+"den görs, så skärmen visar vad datorn gör nu och inte vad den kommer att "
+"göra efter en omstart. Samma fönster körs under installationen, och där "
+"ställer det bara de frågor en installerad dator inte behöver ställa."
 
 msgid "Audio"
 msgstr "Ljud"
 
 msgid "First release shipped with UFlinux."
 msgstr "Första utgåvan, som följde med UFlinux."
+
+msgid "Screen not locked"
+msgstr "Skärmen är inte låst"
+
+msgid "Log out to end this remote session."
+msgstr "Logga ut för att avsluta den här fjärrsessionen."
+
+msgid "The lock could not be acquired."
+msgstr "Låset kunde inte erhållas."
+
+#~ msgid "New Window"
+#~ msgstr "Nytt fönster"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR-styrningen är inte tillgänglig i den här kompositorn"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Den här skärmen stöder endast SDR-utdata"

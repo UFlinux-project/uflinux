@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Pencere aralıkları 0 ile 128 piksel arasında olmalıdır"
 
+msgid "Incoming"
+msgstr "Gelen"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth hizmetleri araması sdptool gerektirir"
 
@@ -70,6 +73,18 @@ msgstr "Pencere"
 msgid "Area"
 msgstr "Alan"
 
+msgid "No audio"
+msgstr "Ses yok"
+
+msgid "System output"
+msgstr "Sistem çıkışı"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Sistem çıkışı ve mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "güç tasarrufu, dengeli veya performans seçin"
 
@@ -91,14 +106,78 @@ msgstr "boot_menu için menu veya hidden seçin"
 msgid "Boot configuration has not been read yet"
 msgstr "Önyükleme yapılandırması meşgul"
 
+msgid "Missing video bus"
+msgstr "Veriyolu eksik"
+
+msgid "Video pipeline timed out"
+msgstr "Video hattı zaman aşımına uğradı"
+
+msgid "No video received"
+msgstr "Video alınmadı"
+
+msgid "{program} is not installed"
+msgstr "{program} yüklü değil"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire çalışma dizini eksik"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire'a bağlanılamıyor: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Kaydedici başlatılamıyor: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Kaydedici herhangi bir video yazmadı"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Kaydedici başarısız (çıkış {code})"
 
 msgid "Recording was interrupted"
 msgstr "Kayıt kesintiye uğradı"
 
 msgid "Recorder exited before the request finished"
 msgstr "Kaydedici, istek tamamlanmadan önce sonlandı"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Beklenmedik kaydedici yanıtı: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ekran görüntüsü ve ekran kaydı\n"
+"\n"
+"Kullanım:\n"
+"  uflinux-screencapture [options]                Yakalama seçicisini göster\n"
+"  uflinux-screencapture --screenshot [options]   Ekran görüntüsü yakala\n"
+"  uflinux-screencapture --record [options]       Kaydı başlat\n"
+"\n"
+"Seçenekler:\n"
+"  --target screen|window|area   Yakalama hedefini seçin (varsayılan: "
+"ayarlardan)\n"
+"  --delay SECONDS               Yakalamadan önce ek gecikme (en çok 30)\n"
+"  --stop                        Etkin kaydı durdur\n"
+"  --silent                      Başarısızlıkta bildirim gösterme\n"
+"  -h, --help                    Bu yardımı göster\n"
+"\n"
+"Ekran görüntüleri ve kayıtlar Ayarlar'da yapılandırılan klasörü kullanır.\n"
+"Kaydı görev çubuğundan denetleyin."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Ekran yakalama, layer shell destekli bir Wayland oturumu gerektirir"
@@ -123,19 +202,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay bir değer gerektirir"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "geçersiz gecikme: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "gecikme en fazla {max} saniye olmalı"
 
 msgid "--target needs a value"
 msgstr "--target bir değer gerektirir"
 
+msgid "unknown option: {option}"
+msgstr "bilinmeyen seçenek: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target için --screenshot veya --record gerekli"
+
+msgid "unknown target: {target}"
+msgstr "bilinmeyen hedef: {target}"
+
+msgid "Drag to select an area"
+msgstr "Bir alan seçmek için sürükleyin"
 
 msgid "Start Recording"
 msgstr "Kaydı Başlat"
@@ -144,84 +230,15 @@ msgstr "Kaydı Başlat"
 msgid "Capture"
 msgstr "Yakala"
 
+msgid "Display"
+msgstr "Ekran"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Ekran Görüntüsü"
 
 msgid "Record"
 msgstr "Kaydet"
-
-msgid "Drag to select an area"
-msgstr "Bir alan seçmek için sürükleyin"
-
-msgid "Finding windows…"
-msgstr "Pencereler aranıyor…"
-
-msgid "Cancel"
-msgstr "İptal"
-
-msgid "No windows available"
-msgstr "Kullanılabilir pencere yok"
-
-msgid "Bad GetState reply"
-msgstr "Geçersiz GetState yanıtı"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Ekran Yakalama"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Ekran görüntüsü alın veya ekranı kaydedin"
-
-msgid "No audio"
-msgstr "Ses yok"
-
-msgid "System output"
-msgstr "Sistem çıkışı"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Sistem çıkışı ve mikrofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ekran görüntüsü ve ekran kaydı\n"
-"\n"
-"Kullanım:\n"
-"  uflinux-screencapture [options]                Yakalama seçicisini göster\n"
-"  uflinux-screencapture --screenshot [options]   Ekran görüntüsü yakala\n"
-"  uflinux-screencapture --record [options]       Kaydı başlat\n"
-"\n"
-"Seçenekler:\n"
-"  --target screen|window|area   Yakalama hedefini seçin (varsayılan: ayarlardan)\n"
-"  --delay SECONDS               Yakalamadan önce ek gecikme (en çok 30)\n"
-"  --stop                        Etkin kaydı durdur\n"
-"  --silent                      Başarısızlıkta bildirim gösterme\n"
-"  -h, --help                    Bu yardımı göster\n"
-"\n"
-"Ekran görüntüleri ve kayıtlar Ayarlar'da yapılandırılan klasörü kullanır.\n"
-"Kaydı görev çubuğundan denetleyin."
-
-msgid "Display"
-msgstr "Ekran"
 
 msgid "Capture options"
 msgstr "Yakalama seçenekleri"
@@ -234,3 +251,151 @@ msgstr "Gecikme (saniye)"
 
 msgid "Audio"
 msgstr "Ses"
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "Finding windows…"
+msgstr "Pencereler aranıyor…"
+
+msgid "Window discovery was interrupted"
+msgstr "Pencere keşfi kesintiye uğradı"
+
+msgid "No windows available"
+msgstr "Kullanılabilir pencere yok"
+
+msgid "Bad GetState reply"
+msgstr "Geçersiz GetState yanıtı"
+
+msgid "A screen recording is already running"
+msgstr "Bir ekran kaydı zaten çalışıyor"
+
+msgid "Missing session object"
+msgstr "Oturum nesnesi eksik"
+
+msgid "Missing display connector"
+msgstr "Ekran bağlantı noktası eksik"
+
+msgid "Missing stream object"
+msgstr "Akış nesnesi eksik"
+
+msgid "Capture source disappeared"
+msgstr "Yakalama kaynağı kayboldu"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire akışı kullanılamıyor"
+
+msgid "Missing video pipeline"
+msgstr "Video hattı eksik"
+
+msgid "Missing video output"
+msgstr "Video çıkışı eksik"
+
+msgid "Missing crop filter"
+msgstr "Kırpma filtresi eksik"
+
+msgid "Missing video canvas"
+msgstr "Video tuvali eksik"
+
+msgid "Missing crop input"
+msgstr "Kırpma girdisi eksik"
+
+msgid "Untitled window"
+msgstr "Adsız pencere"
+
+msgid "The selected window was closed"
+msgstr "Seçilen pencere kapatıldı"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Ekran görüntüsü WebP olarak kodlanamadı"
+
+msgid "Invalid window list"
+msgstr "Pencere listesi geçersiz"
+
+msgid "Capture cancelled"
+msgstr "Ekran görüntüsü alınmadı"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire karesi kullanılamıyor"
+
+msgid "Invalid window crop"
+msgstr "Pencere kırpma geçersiz"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kare, yakalama sınırını aşıyor"
+
+msgid "Invalid window stride"
+msgstr "Pencere adımı geçersiz"
+
+msgid "Missing capture pipeline"
+msgstr "Yakalama hattı eksik"
+
+msgid "Missing frame sink"
+msgstr "Kare hedefi eksik"
+
+msgid "No frame format"
+msgstr "Kare biçimi yok"
+
+msgid "No frame"
+msgstr "Kare yok"
+
+msgid "Invalid capture region"
+msgstr "Yakalama bölgesi geçersiz"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire karesi kesilmiş"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Bu birleştiricide pencere yakalaması kullanılamıyor"
+
+msgid "Window capture unavailable"
+msgstr "Pencere yakalaması kullanılamıyor"
+
+msgid "Screen capture unavailable"
+msgstr "Ekran yakalaması kullanılamıyor"
+
+msgid "The selected screen is unavailable"
+msgstr "Seçilen ekran kullanılamıyor"
+
+msgid "Image capture unavailable"
+msgstr "Görüntü yakalaması kullanılamıyor"
+
+msgid "Shared memory unavailable"
+msgstr "Paylaşılan bellek kullanılamıyor"
+
+msgid "Source exceeds capture size limit"
+msgstr "Kaynak, yakalama boyutu sınırını aşıyor"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Kaynak, düşük bellek önizleme sınırını aşıyor"
+
+msgid "Unsupported capture format"
+msgstr "Desteklenmeyen yakalama biçimi"
+
+msgid "Capture stopped"
+msgstr "Yakalama durduruldu"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Yakalama arabelleği ayrılamıyor"
+
+msgid "Cannot map capture buffer"
+msgstr "Yakalama arabelleği eşlenemiyor"
+
+msgid "Unsupported capture transform"
+msgstr "Desteklenmeyen yakalama dönüşümü"
+
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
+msgid "Capture timed out"
+msgstr "Yakalama zaman aşımına uğradı"
+
+msgid "Wayland disconnected"
+msgstr "Wayland bağlantısı kesildi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Ekran Yakalama"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Ekran görüntüsü alın veya ekranı kaydedin"

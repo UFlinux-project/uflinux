@@ -69,8 +69,30 @@ msgstr "Раскладка клавіятуры"
 msgid "Account"
 msgstr "Рахунак"
 
+msgid "Personalize your desktop"
+msgstr "Персаналізуйце працоўны стол"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Цёмная"
+
 msgid "None"
 msgstr "Няма"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux загрузіць драйвер NVIDIA. Перазагрузіце сыстэму пасля наладкі, каб"
+"выкарыстоўваць яго. Стандартнае ядро застаецца даступным у меню загрузкі."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Афлайн. Усталявайце драйвер NVIDIA пазней у Наладах."
+
+msgid "NVIDIA graphics detected"
+msgstr "Выяўлена графіка NVIDIA"
 
 msgid "Invalid user name"
 msgstr "Няправільнае імя карыстальніка"
@@ -141,6 +163,44 @@ msgstr "Прапушчанае праграмнае забеспячэнне"
 
 msgid "Could not install optional software"
 msgstr "Не атрымалася ўсталяваць дадатковае праграмнае забеспячэнне"
+
+msgid "Photography & Design"
+msgstr "Фатаграфія і дызайн"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft і VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Вёрстка і выданне"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft і PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Відэа, анімацыя і аўдыя"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft і LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft і OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD і вытворчасць"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft і MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft і Blender"
+
+msgid "Office and Productivity"
+msgstr "Офіс і прадукцыйнасць"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft і NoteCraft"
 
 msgid "Development"
 msgstr "Распрацоўка"
@@ -229,6 +289,15 @@ msgstr "Пароль"
 msgid "Repeat password"
 msgstr "Паўтарыце пароль"
 
+msgid "Desktop layout"
+msgstr "Кампаноўка працоўнага стала"
+
+msgid "Theme"
+msgstr "Тэма"
+
+msgid "Color mode"
+msgstr "Каляровы рэжым"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Назад"
@@ -269,6 +338,12 @@ msgstr ""
 "Настройка будзе працягвацца на англійскай мове. Ваш працоўны стол будзе "
 "выкарыстоўваць выбраную мову."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui патрабуе інтэрактыўнага тэрмінала"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Выкарыстанне: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Пошук"
@@ -287,6 +362,12 @@ msgstr "Раскладка клавіятуры недаступная"
 
 msgid "Sign in with your new account to continue."
 msgstr "Увайдзіце ў новы ўліковы запіс, каб працягнуць."
+
+msgid "Use defaults"
+msgstr "Выкарыстаць прадвызначаныя"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Цёмны рэжым з кампаноўкай і тэмай UFlinux"
 
 msgid "UFlinux Setup"
 msgstr "Наладжванне UFlinux"
@@ -435,7 +516,6 @@ msgstr "Адключана"
 msgid "Remove"
 msgstr "Выдаліць"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -448,6 +528,15 @@ msgstr "Выдаліць гэтае злучэнне VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "У канфігурацыі адсутнічае значэнне [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "У канфігурацыі адсутнічае значэнне [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "У канфігурацыі няма [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "У [Peer] Endpoint няма вузла"
 
 msgid "Open"
 msgstr "Адкрыць"
@@ -464,7 +553,6 @@ msgstr "Канфігурацыя павінна быць тэкстам UTF-8"
 msgid "The configuration file is too large"
 msgstr "Файл канфігурацыі занадта вялікі"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -528,7 +616,6 @@ msgstr "Сеткі Wi-Fi не знойдзены"
 msgid "No wired connections"
 msgstr "Немае правадных злучэнняў"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Яшчэ {count} сетка не паказана ў спісе"
@@ -538,7 +625,6 @@ msgstr[2] "Яшчэ {count} сетак не паказана ў спісе"
 msgid "Wi-Fi authentication"
 msgstr "Аўтэнтыфікацыя Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Падключыцца да {network}"
 
@@ -560,7 +646,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Злучэнне"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -638,7 +723,6 @@ msgstr "Дадатковыя маршруты…"
 msgid "Forget this connection"
 msgstr "Забіць гэтае падключэнне"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -713,14 +797,12 @@ msgstr "Мэтрыка"
 msgid "Remove route"
 msgstr "Выдаліць маршрут"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} праз {gateway} · метрыка {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Немае актыўных маршрутаў для гэтага інтэрфейсу."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -736,6 +818,17 @@ msgstr "Імпартаваць сертыфікат або прыватны кл
 
 msgid "Cannot read certificate"
 msgstr "Не ўдаецца прачытаць сертыфікат"
+
+msgid "Certificate must be PEM text"
+msgstr "Сертыфікат павінен быць тэкстам PEM"
+
+msgid "Certificate file is too large"
+msgstr "Файл сертыфіката занадта вялікі"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Не ўдалося імпартаваць сертыфікат/ключ; выкарыстоўвайце файл PEM памерам "
+"менш за 128 КіБ"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Карпаратыўная сетка Wi-Fi"
@@ -791,38 +884,27 @@ msgstr "Працягніце канфігурацыю з першапачатк�
 msgid "Choose a user name that is not already in use"
 msgstr "Выберыце імя карыстальніка, якое яшчэ не выкарыстоўваецца"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft і OBS Studio"
+msgid "Limited connectivity"
+msgstr "Абмежаванае падключэнне"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft і Blender"
+msgid "Disconnecting…"
+msgstr "Адключэнне…"
 
-msgid "Photography & Design"
-msgstr "Фатаграфія і дызайн"
+msgid "Unknown"
+msgstr "Невядома"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft і VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan недаступны"
 
-msgid "Layout and Publishing"
-msgstr "Вёрстка і выданне"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Схаваная сетка не знойдзена. Праверце яе назву, сігнал і стан радыё, затым"
+"скануйце зноў."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft і PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN недаступны"
 
-msgid "Video, Animation and Audio"
-msgstr "Відэа, анімацыя і аўдыя"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft і LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD і вытворчасць"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft і MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Офіс і прадукцыйнасць"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft і NoteCraft"
+msgid "Not a networking operation"
+msgstr "Не сеткавая аперацыя"

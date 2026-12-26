@@ -10,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Deny Access"
 msgstr "Отказать в доступе"
@@ -39,12 +40,35 @@ msgstr "Отменить"
 msgid "Open"
 msgstr "_Открыть"
 
-#, rust-format
 msgid "Select an application to open the file \"%{filename}\""
 msgstr "Выберите приложение для открытия «%{filename}»."
 
 msgid "Select an application to open"
 msgstr "Выберите приложение для открытия"
+
+msgid "Share a screenshot?"
+msgstr "Поделиться снимком экрана?"
+
+msgid ""
+"The app will receive an image of your primary display, including any visible "
+"windows."
+msgstr ""
+"Приложение получит изображение основного дисплея, включая все видимые окна."
+
+msgid "Share Screenshot"
+msgstr "Поделиться снимком экрана"
+
+msgid "Pick a Color"
+msgstr "Выбор цвета"
+
+msgid "Select a pixel to share its color."
+msgstr "Выберите пиксель, чтобы поделиться его цветом."
+
+msgid "Allow global shortcuts?"
+msgstr "Разрешить глобальные сочетания клавиш?"
+
+msgid "Allow"
+msgstr "Разрешить"
 
 msgid "Create Web Application"
 msgstr "Создать веб-приложение"
@@ -52,11 +76,9 @@ msgstr "Создать веб-приложение"
 msgid "Create Application"
 msgstr "Создать веб-приложение"
 
-#, rust-format
 msgid "%{app_id} wants to create a web application."
 msgstr "%{app_id} хочет создать веб-приложение."
 
-#, rust-format
 msgid "%{app_id} wants to create an application."
 msgstr "%{app_id} хочет создать приложение."
 
@@ -65,6 +87,27 @@ msgstr "С_оздать"
 
 msgid "Name"
 msgstr "Имя"
+
+msgid "Share Your Screen"
+msgstr "Поделиться экраном"
+
+msgid "An application"
+msgstr "Приложение"
+
+msgid "Choose what to share."
+msgstr "Выберите, чем поделиться."
+
+msgid "Remember this selection"
+msgstr "Запомнить этот выбор"
+
+msgid "Share"
+msgstr "Общий ресурс"
+
+msgid "Untitled Window"
+msgstr "Окно без названия"
+
+msgid "New Virtual Display"
+msgstr "Новый виртуальный дисплей"
 
 msgid "Unknown device"
 msgstr "Неизвестное устройство"
@@ -78,16 +121,9 @@ msgstr "Разрешить доступ к USB"
 msgid "_Allow"
 msgstr "_Разрешить"
 
-#, rust-format
 msgid "%{app_id} wants to access the following USB devices"
 msgstr ""
 "Приложение «%{app_id}» хочет получить доступ к следующим устройствам USB"
 
-msgid "The app will receive an image of your primary display, including any visible windows."
-msgstr "Приложение получит изображение основного дисплея, включая все видимые окна."
-
-msgid "Pick a Color"
-msgstr "Выбор цвета"
-
-msgid "Select a pixel to share its color."
-msgstr "Выберите пиксель, чтобы поделиться его цветом."
+msgid "Serial number: {serial}"
+msgstr "Серийный номер: {serial}"

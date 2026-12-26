@@ -17,6 +17,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Užduočių juosta"
 
+msgid "Desktop layout"
+msgstr "Darbalaukio išdėstymas"
+
 msgid "Search box"
 msgstr "Paieškos laukas"
 
@@ -26,11 +29,23 @@ msgstr "Paieškos piktograma"
 msgid "Hidden"
 msgstr "Paslėpta"
 
+msgid "Search"
+msgstr "Paieška"
+
+msgid "Overview button"
+msgstr "„Overview“ mygtukas"
+
+msgid "Show desktop button"
+msgstr "Rodyti darbalaukio mygtukas"
+
 msgid "Current desktop"
 msgstr "Dabartinis darbalaukis"
 
 msgid "All desktops"
 msgstr "Visi darbalaukiai"
+
+msgid "Running apps"
+msgstr "Veikiančios programos"
 
 msgid "Search in Start and the taskbar"
 msgstr "Ieškoti „Pradėti“ meniu ir užduočių juostoje"
@@ -42,14 +57,37 @@ msgstr ""
 "Paieškai reikia „UFlinux Files“. Turinio sutapimai apriboti aplankais, "
 "kuriuose įgalintas turinio indeksavimas."
 
+msgid "Show search in Start menu"
+msgstr "Rodyti paiešką „Pradėti“ meniu"
+
+msgid "Include files"
+msgstr "Įtraukti failus"
+
+msgid "Include hidden files"
+msgstr "Įtraukti paslėptus failus"
+
+msgid "Search file contents"
+msgstr "Ieškoti failų turinio"
+
 msgid "Virtual desktops"
 msgstr "Virtualesni darbalaukiai"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Perkelkite langus iš vieno darbalaukio į kitą paspausdami "
+"Super+Ctrl+Shift+Left arba Right."
 
 msgid "Dynamic"
 msgstr "Dinaminis"
 
 msgid "Single desktop"
 msgstr "Vienas darbalaukis"
+
+msgid "Desktops"
+msgstr "Darbalaukiai"
+
+msgid "Open Overview from a hot corner"
+msgstr "Atidaryti „Overview“ iš karšto kampo"
 
 msgid "Top left"
 msgstr "Viršuje kairėje"
@@ -63,8 +101,25 @@ msgstr "Apačioje kairėje"
 msgid "Bottom right"
 msgstr "Apačioje dešinėje"
 
+msgid "Hot corner"
+msgstr "Karštas kampas"
+
 msgid "Corner delay (ms)"
 msgstr "Kampų vėlavimas (ms)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Performance"
+msgstr "Našumas"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Esant apkrovai skirkite aktyviai programai daugiau CPU laiko ir apsaugokite "
+"vaizdo atmintį viso ekrano programoms palaikomuose GPU."
+
+msgid "Prioritize the active app"
+msgstr "Pirmenybė aktyviai programai"
 
 msgid "Motion"
 msgstr "Judėjimas"
@@ -84,8 +139,248 @@ msgstr "Įjungta"
 msgid "Off"
 msgstr "Išjungta"
 
+msgid "Reduced motion"
+msgstr "Sumažintas judėjimas"
+
 msgid "Animations"
 msgstr "Animacijos"
+
+msgid "Slow"
+msgstr "Lėtai"
+
+msgid "Standard"
+msgstr "Standartinis"
+
+msgid "Fast"
+msgstr "Greitai"
+
+msgid "Animation speed"
+msgstr "Animacijų greitis"
+
+msgid "Open windows"
+msgstr "Atidaryti langus"
+
+msgid "Close windows"
+msgstr "Uždaryti langus"
+
+msgid "Minimize and restore"
+msgstr "Sumažinti ir atstatyti"
+
+msgid "Switch desktops"
+msgstr "Perjungti darbalaukius"
+
+msgid "Overview"
+msgstr "Apžvalga"
+
+msgid "Move and resize windows"
+msgstr "Perkelti ir keisti langų dydį"
+
+msgid "Shell popups"
+msgstr "Apvalkalo iššokantys langai"
+
+msgid "Show desktop"
+msgstr "Rodyti darbalaukį"
+
+msgid "Window snapping"
+msgstr "Langų pritaikymas"
+
+msgid "Minimize window"
+msgstr "Sumažinti langą"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Failai"
+
+msgid "Settings"
+msgstr "Nustatymai"
+
+msgid "Keyboard shortcuts"
+msgstr "Klaviatūros trumpiniai"
+
+msgid "Restore Defaults"
+msgstr "Atkurti numatytuosius"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Paspauskite naują spartųjį klavišą su Super, Ctrl arba Alt. Norėdami "
+"atšaukti, paspauskite Esc."
+
+msgid "Cancel"
+msgstr "Atsisakyti"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Šis spartusis klavišas jau naudojamas. Išbandykite kitą derinį."
+
+msgid "Window rules"
+msgstr "Langų taisyklės"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Pasirinkite, kur atidaromos programos. Kiekvienam naujam langui taikoma "
+"pirma atitikusi taisyklė."
+
+msgid "New Rule"
+msgstr "Nauja taisyklė"
+
+msgid "Remove rule"
+msgstr "Pašalinti taisyklę"
+
+msgid "Desktop"
+msgstr "Darbastalis"
+
+msgid "Default position"
+msgstr "Numatytoji vieta"
+
+msgid "Centered"
+msgstr "Centruota"
+
+msgid "Maximized"
+msgstr "Išdidinta"
+
+msgid "Full screen"
+msgstr "Visas ekranas"
+
+msgid "Always on top"
+msgstr "Visada viršuje"
+
+msgid "New Window Rule"
+msgstr "Nauja lango taisyklė"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Įveskite programos ID arba X11 lango klasę. Neprivalomus laukus palikite "
+"tuščius, kad atitiktų bet kokį pavadinimą ar ekraną."
+
+msgid "Application ID"
+msgstr "Programos ID"
+
+msgid "Title contains"
+msgstr "Pavadinime yra"
+
+msgid "Display connector"
+msgstr "Ekrano jungtis"
+
+msgid "Open as"
+msgstr "Atidaryti kaip"
+
+msgid "0 uses the current desktop"
+msgstr "0 reiškia dabartinį darbalaukį"
+
+msgid "Add Rule"
+msgstr "Pridėti taisyklę"
+
+msgid "Power saving"
+msgstr "Energijos taupymas"
+
+msgid "High performance"
+msgstr "Didelis našumas"
+
+msgid "Graphics cards"
+msgstr "Vaizdo plokštės"
+
+msgid "Integrated graphics"
+msgstr "Integruota grafika"
+
+msgid "Discrete graphics"
+msgstr "Atskira grafika"
+
+msgid "Graphics processor"
+msgstr "Grafikos procesorius"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU pasirinkti reikia dviejų ar daugiau suderinamų vaizdo plokščių. Šiuo "
+"metu programos naudoja sistemos numatytąją plokštę."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr ""
+"Kai kurios grafikos tvarkyklės nepalaiko atskiros plokštės pasirinkimo."
+
+msgid "Application preferences"
+msgstr "Programų nuostatos"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Visiškai uždarykite ir iš naujo atidarykite programą, kad ji naudotų "
+"pasirinktą GPU. Kai kurios programos pačios pasirenka vaizdo plokštę."
+
+msgid "Customized"
+msgstr "Pasirinktinė"
+
+msgid "Search applications"
+msgstr "Ieškoti programų"
+
+msgid "No matching applications"
+msgstr "Atitinkančių programų nėra"
+
+msgid "Reset to Automatic"
+msgstr "Atstatyti į automatinį"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (naudotojo)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (sistemos)"
+
+msgid "Native"
+msgstr "Gimtoji"
+
+msgid "System default"
+msgstr "Sistemos numatytoji"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU nepasiekiamas · naudojamas automatinis režimas"
+
+msgid "Specific GPU"
+msgstr "Konkretus GPU"
+
+msgid "Desktop rendering"
+msgstr "Darbalaukio atvaizdavimas"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER nepaiso šio nustatymo. Prisijunkite be jo, kad "
+"galiotų jūsų pasirinkimas."
+
+msgid "Adaptive (default)"
+msgstr "Pritaikantis (numatytoji reikšmė)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Nedelsiant"
+
+msgid "Frame scheduler"
+msgstr "Kadrų planuoklė"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Naudokite integruotą „Mutter“ kadrų laiką."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Pradėkite atvaizduoti kuo anksčiau. Tai gali padidinti įvesties vėlavimą."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Suderinkite laiką su kiekvieno ekrano atnaujinimo dažniu ir atsigaukite po "
+"praleistų kadrų."
+
+msgid "Applications"
+msgstr "Programos"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA grafika"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Date & Time"
@@ -93,9 +388,6 @@ msgstr "Data ir laikas"
 
 msgid "Restore system defaults"
 msgstr "Atkurti sistemos numatytuosius nustatymus"
-
-msgid "Cancel"
-msgstr "Atsisakyti"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -182,6 +474,21 @@ msgstr "Skaityti"
 msgid "Monitor information"
 msgstr "Monitoriaus informacija"
 
+msgid "Manufacturer"
+msgstr "Gamintojas"
+
+msgid "Model"
+msgstr "Modelis"
+
+msgid "Serial number"
+msgstr "Serijos numeris"
+
+msgid "Connector"
+msgstr "Jungtis"
+
+msgid "Device"
+msgstr "Įrenginys"
+
 msgid "MCCS version"
 msgstr "MCCS versija"
 
@@ -199,6 +506,9 @@ msgstr "Darbalaukio skyrė ir atnaujinimo dažnis"
 
 msgid "Desktop variable refresh rate"
 msgstr "Kintamas darbalaukio atnaujinimo dažnis"
+
+msgid "Unavailable on this connection"
+msgstr "Nepasiekiama šiuo ryšiu"
 
 msgid "Desktop HDR status"
 msgstr "Darbalaukio HDR būsena"
@@ -253,7 +563,6 @@ msgstr "Šis profilis skirtas kitam monitoriui"
 msgid "Restore monitor profile?"
 msgstr "Atkurti monitoriaus profilį?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Atkūrimas sustojo, pritaikius {applied} valdiklius. {error}"
 
@@ -278,6 +587,38 @@ msgstr "Grafikos priedas"
 msgid "Install the NVIDIA driver"
 msgstr "Įdiegti NVIDIA tvarkyklę"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "Su aptiktais NVIDIA kortelėmis nesieti jokia grafikos tvarkyklė."
+
+msgid "{driver} is in use."
+msgstr "Naudojamas {driver}."
+
+msgid "Driver for the next boot"
+msgstr "Tvarkyklė kitam paleidimui"
+
+msgid "Apply driver selection"
+msgstr "Taikyti tvarkyklės pasirinkimą"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA nepalaiko visų aptiktų NVIDIA grafikos kortelių."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER dar nequalifikuotas nė vienai aptiktai NVIDIA grafikos kortelei."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER laikinai neprieinamas iš paketų saugyklos."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER eksperimentinis. Standartinis branduolys prieinamas Išplėstiniuose "
+"parametruose."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER versija {version}"
+
 msgid "GPU unlock"
 msgstr "GPU atrakinimas"
 
@@ -297,6 +638,9 @@ msgstr "NVIDIA vaizdo plokštė"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "Palaiko NVIDIA atviro branduolio modulį"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Paveldėtoji NVIDIA grafika"
 
 msgid "GPU unlock working"
 msgstr "GPU blokavimo panaikinimas veikia"
@@ -326,7 +670,6 @@ msgstr "Pašalinti priedą ir grįžti prie standartinio branduolio"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Šiame kompiuteryje NVIDIA vaizdo plokštė nerasta."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -341,7 +684,6 @@ msgstr ""
 "Aptikta NVIDIA grafikos plokštė, tetapi šiam kompiuteriui NVIDIA tvarkyklė "
 "nepaskelbta."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -362,28 +704,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Tvarkyklė įdiegta. Perleiskite norėdami užbaigti."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " ant {count} vaizdo plokštės"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " ant {count} vaizdo plokščių"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA tvarkyklė{version} naudojama{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Tvarkyklė įdiegta, tetapi jos branduolio moduliai neįkelti."
 
-#, rust-format
 msgid " version {version}"
 msgstr " versijos {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Plokštės, kurios turi likti prie nouveau: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI ID {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · įrenginio ID {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -454,6 +797,9 @@ msgstr ""
 "Paleidimo meniu suteikia prieigą prie atkūrimo, išsamaus paleidimo ir "
 "programinės įrangos nustatymų."
 
+msgid "Show the boot menu"
+msgstr "Rodyti įkrovimo meniu"
+
 msgid "The menu will appear at the next restart."
 msgstr "Meniu bus rodomas kitą kartą perleidus."
 
@@ -463,11 +809,9 @@ msgstr "Kitą kartą perleidus meniu bus praleistas."
 msgid "The boot entries could not be read."
 msgstr "Nepavyko nuskaityti įkėlimo įrašų."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Sukonfigūruota: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -475,11 +819,92 @@ msgstr ""
 "Sukonfigūruota: {state}. Sistema vis dar veikia su apeimo priemonėmis "
 "{running}; paleiskite iš naujo, kad pakeitimas įsigaliotų."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
 "Sukonfigūruota: {state}. Sistema veikia su apeimo priemonėmis {running}."
+
+msgid "Mouse"
+msgstr "Pelė"
+
+msgid "Touchpad"
+msgstr "Jutiklinis kilimėlis"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "Grafikos planšetė"
+
+msgid "No pointing devices connected"
+msgstr "Neprijungta jokių rodiklio įrenginių"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "Vietiniai rodiklio įrenginiai šioje seanso neprieinami"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Pieštuko įvestį tvarko kompozitorius."
+
+msgid "Connected mice"
+msgstr "Prijungtos pelės"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"Ši pelė naudoja bendruosius numatytuosius nustatymus, nes jos negalima "
+"atpažinti atskirai."
+
+msgid "Pointer"
+msgstr "Žymeklis"
+
+msgid "Scrolling"
+msgstr "Slinkimas"
+
+msgid "Buttons and tapping"
+msgstr "Mygtukai ir palietimas"
+
+msgid "Buttons"
+msgstr "Mygtukai"
+
+msgid "Flat"
+msgstr "Plokščia"
+
+msgid "Adaptive"
+msgstr "Prisitaikantis"
+
+msgid "Device default"
+msgstr "Įrenginio numatyta"
+
+msgid "Acceleration profile"
+msgstr "Įspejimo profilis"
+
+msgid "Pointer speed"
+msgstr "Žymeklio greitis"
+
+msgid "Scroll speed"
+msgstr "Slinkimo greitis"
+
+msgid "Natural scrolling"
+msgstr "Natūralus slinkimas"
+
+msgid "Left-handed buttons"
+msgstr "Kairiarankių mygtukai"
+
+msgid "Middle-click emulation"
+msgstr "Vidurinio spustelėjimo emuliacija"
+
+msgid "Tap to click"
+msgstr "Palieskite, kad spustumėte"
+
+msgid "Disable while typing"
+msgstr "Išjungti rašant"
+
+msgid "Use shared setting"
+msgstr "Naudoti bendrą nustatymą"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -491,6 +916,34 @@ msgstr "Failai ir dokumentai"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "Laikmena"
+
+msgid "Web browser"
+msgstr "Žiniatinklio naršyklė"
+
+msgid "Email"
+msgstr "El. paštas"
+
+msgid "File manager"
+msgstr "Failų tvarkyklė"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Tekstas"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Paveikslai"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Muzika"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Vaizdo įrašas"
 
 msgid "No application installed"
 msgstr "Nėra įdiegtų programų"
@@ -547,7 +1000,6 @@ msgstr "Tinklo ir atsarginiai serveriai"
 msgid "No time server is currently configured."
 msgstr "Laiko serveris šiuo metu nesukonfigūruotas."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -556,6 +1008,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan pirmiausia naudoja prisijungusio tinklo skelbiamus serverius, tada "
 "savo konfigūruotą atsarginį sąrašą."
+
+msgid "Automatic date and time"
+msgstr "Automatinė data ir laikas"
 
 msgid "Time zone"
 msgstr "Laiko zona"
@@ -581,6 +1036,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "Vietinis laikas"
+
+msgid "Hour"
+msgstr "Valanda"
+
+msgid "Minute"
+msgstr "Valandėlė"
+
+msgid "Second"
+msgstr "Valandėlės dalis"
 
 msgid "Set date and time"
 msgstr "Nustatyti datą ir laiką"
@@ -609,6 +1073,9 @@ msgstr "Plytelės"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "Stilius"
+
+msgid "Window previews"
+msgstr "Lango peržiūros"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Rodyti miniatiūras užduočių juostoje ir Alt+Tab."
@@ -694,7 +1161,6 @@ msgstr "nėra sukonfigūruotų spausdintuvų"
 msgid "1 printer is configured"
 msgstr "Sukonfigūruotas 1 spausdintuvas"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "Sukonfigūruoti {count} spausdintuvai"
 
@@ -704,11 +1170,9 @@ msgstr "nerasta skaitytuvų"
 msgid "1 scanner detected"
 msgstr "Aptiktas 1 skaitytuvas"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "Aptikta {count} skaitytuvų"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Spausdinimas įjungtas, {printers}, {scanners}."
 
@@ -748,6 +1212,9 @@ msgstr " · neima užsakymų"
 msgid "Print test page"
 msgstr "Spausdinti bandymo lapą"
 
+msgid "UFLinux test page"
+msgstr "UFLinux bandomasis puslapis"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Pristabdyti"
@@ -763,7 +1230,6 @@ msgstr "Nustatyti kaip numatytąjį"
 msgid "Remove"
 msgstr "Pašalinti"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -857,6 +1323,13 @@ msgstr "Reikalingas adresas"
 msgid "The address cannot contain spaces"
 msgstr "Adrese negali būti tarpų"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Adresas turi prasidėti ipp://, https://, socket://, lpd://, smb://, dnssd:// "
+"arba hp:"
+
 msgid "Desktop sharing"
 msgstr "Darbalaukio dalijimasis"
 
@@ -900,7 +1373,6 @@ msgstr "Atnaujinti būseną"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "„Moonlight“ negrąžino poravimo PIN kodo."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -923,7 +1395,6 @@ msgstr "Moonlight išjungtas"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Įdiekite uflinux-rds-moonlight, kad galėtumėte naudoti Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Susiejimo užklausa iš {client}"
 
@@ -933,14 +1404,12 @@ msgstr "PIN kodas, rodomas „Moonlight“"
 msgid "Enter client PIN"
 msgstr "Enter kliento PIN kodas"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Atšaukti klientą {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Nuotolinio darbalaukio tarnyba šioje sistemoje neįdiegta."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Nuotolinis darbalaukis įjungtas, priimami prisijungimai per {port} prievadą."
@@ -948,6 +1417,9 @@ msgstr ""
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "Nuotolinis darbalaukis išjungtas."
+
+msgid "Share this desktop"
+msgstr "Bendrinti šį darbalaukį"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1045,7 +1517,6 @@ msgstr "Leisti RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Aparatinis pagreitinimas"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Aptiktas aparatinis koduotuvas: {device}."
 
@@ -1088,7 +1559,6 @@ msgstr "Baigti sesiją"
 msgid "Native client"
 msgstr "Gimtoji kliento programa"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · prisijungta prieš {since}"
 
@@ -1180,7 +1650,6 @@ msgstr "Galutinis galas"
 msgid "GPU screen recorder"
 msgstr "Ekrano įrašymas naudojant GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1205,9 +1674,6 @@ msgstr "Tikrinamas įrašymo įrankis…"
 msgid "Refresh"
 msgstr "Atnaujinti"
 
-msgid "Keyboard shortcuts"
-msgstr "Klaviatūros trumpiniai"
-
 msgid "Open the capture tool"
 msgstr "Atidaryti ekrano kopijos įrankį"
 
@@ -1222,10 +1688,6 @@ msgstr "Automatiškai pritaikyti tekstą ekranui"
 
 msgid "Align letters to pixels for small text"
 msgstr "Mažo teksto raidžių lygiavimas pikseliais"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Tekstas"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "Kai kurias programas reikia vėl atidaryti, kad pakeitimai būtų matomi."
@@ -1256,8 +1718,288 @@ msgstr "Teksto peržiūra"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Greita ruda lapė šoka per tingų šunį."
 
-msgid "Window snapping"
-msgstr "Langų pritaikymas"
+msgid "Blue"
+msgstr "Mėlyna"
+
+msgid "Teal"
+msgstr "Žalsvai mėlyna"
+
+msgid "Green"
+msgstr "Žalia"
+
+msgid "Yellow"
+msgstr "Geltona"
+
+msgid "Orange"
+msgstr "Oranžinė"
+
+msgid "Red"
+msgstr "Raudona"
+
+msgid "Pink"
+msgstr "Rožinė"
+
+msgid "Purple"
+msgstr "Violetinė"
+
+msgid "Slate"
+msgstr "Melsvai pilka"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"Tema pritaikyta. Iš naujo atidarykite programas ir naršyklę, kad būtų "
+"atnaujintos spalvos."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Atšaukti"
+
+msgid "Accent color"
+msgstr "Akcento spalva"
+
+msgid "Themes"
+msgstr "Temos"
+
+msgid "Custom themes"
+msgstr "Pasirinktinės temos"
+
+msgid "Duplicate"
+msgstr "Dubliuoti"
+
+msgid "Edit"
+msgstr "Redaguoti"
+
+msgid "Import…"
+msgstr "Importuoti…"
+
+msgid "Export…"
+msgstr "Eksportuoti…"
+
+msgid "Delete"
+msgstr "Ištrinti"
+
+msgid "Create theme"
+msgstr "Sukurti temą"
+
+msgid "Copy"
+msgstr "Kopijuoti"
+
+msgid "Blur and transparency"
+msgstr "Suliejimas ir skaidrumas"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr ""
+"Didelis kontrastas laikinai išjungia pasirinktines spalvas ir suliejimą."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Ši tema visada naudoja nepermatomą foną."
+
+msgid "This theme always uses transparency."
+msgstr "Ši tema visada naudoja permatomumą."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Sušvelninti foną už skydelių ir palaikomų valdiklių."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Kol aparatinis suliejimas nepasiekiamas, naudojami vientisi fonai."
+
+msgid "Flatpak themes"
+msgstr "Flatpak temos"
+
+msgid "Restore default theme"
+msgstr "Atkurti numatytąją temą"
+
+msgid "Delete this theme?"
+msgstr "Ištrinti šią temą?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Darbalaukyje vėl bus naudojama numatytoji paletė."
+
+msgid "UFlinux themes"
+msgstr "UFlinux temos"
+
+msgid "Choose a local file."
+msgstr "Pasirinkite vietinį failą."
+
+msgid "Invalid theme file"
+msgstr "Netinkamas temos failas"
+
+msgid "Custom theme"
+msgstr "Pasirinktinė tema"
+
+msgid "Name"
+msgstr "Pavadinimas"
+
+msgid "Follow system"
+msgstr "Pakartoti sistemos"
+
+msgid "Always on"
+msgstr "Visada įjungta"
+
+msgid "Always off"
+msgstr "Visada išjungta"
+
+msgid "Transparency"
+msgstr "Permatomumas"
+
+msgid "Light"
+msgstr "Šviesi"
+
+msgid "Dark"
+msgstr "Tamsi"
+
+msgid "Window"
+msgstr "Langas"
+
+msgid "View"
+msgstr "Rodinys"
+
+msgid "Sidebar"
+msgstr "Šoninė juosta"
+
+msgid "Header bar"
+msgstr "Antraštės juosta"
+
+msgid "Card"
+msgstr "Kortelė"
+
+msgid "Window transparency (%)"
+msgstr "Lango permatomumas (%)"
+
+msgid "Window background"
+msgstr "Lango fonas"
+
+msgid "Main content"
+msgstr "Pagrindinis turinys"
+
+msgid "Sidebar transparency (%)"
+msgstr "Šoninės juostos permatomumas (%)"
+
+msgid "Header bars"
+msgstr "Antraščių juostos"
+
+msgid "Cards"
+msgstr "Kortelės"
+
+msgid "Dialogs"
+msgstr "Dialogai"
+
+msgid "Buttons and inputs"
+msgstr "Mygtukai ir įvestys"
+
+msgid "Desktop transparency (%)"
+msgstr "Darbalaukio permatomumas (%)"
+
+msgid "Start menu"
+msgstr "Pradėti meniu"
+
+msgid "Quick settings"
+msgstr "Greiti nustatymai"
+
+msgid "Menus and popovers"
+msgstr "Meniu ir iškylantys langai"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "Pranešimai"
+
+msgid "Volume and brightness"
+msgstr "Garsumas ir ryškumas"
+
+msgid "Overview and snap layouts"
+msgstr "Apžvalga ir strigties išdėstymai"
+
+msgid "Lock and sign-in cards"
+msgstr "Užrakinimo ir prisijungimo kortelės"
+
+msgid "Reset transparency levels"
+msgstr "Atstatyti permatomumo lygius"
+
+msgid "Save and apply"
+msgstr "Įrašyti ir pritaikyti"
+
+msgid "That theme name is already in use."
+msgstr "Toks temos pavadinimas jau naudojamas."
+
+msgid "The theme library is full."
+msgstr "Temų biblioteka pilna."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Pritaikyti temas Flatpak programoms"
+
+msgid "No Flatpak apps installed."
+msgstr "Neįdiegta jokių Flatpak programų."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "Norėdami visiško GTK 3 stiliaus, įdiekite abi adw-gtk3 Flatpak temas."
+
+msgid "Could not list Flatpak apps."
+msgstr "Nepavyko gauti Flatpak programų sąrašo."
+
+msgid "Sign-in theme"
+msgstr "Prisijungimo tema"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Taikoma visų vietiniam ir Moonlight prisijungimui. Pasirinktinės spalvos "
+"nukopijuojamos į šį įrenginį."
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Sign-in theme saved"
+msgstr "Prisijungimo tema įrašyta"
+
+msgid "Desktop layout applied"
+msgstr "Darbalaukio išdėstymas pritaikytas"
+
+msgid "Bottom"
+msgstr "Apačioje"
+
+msgid "Left"
+msgstr "Kairė"
+
+msgid "Right"
+msgstr "Dešinė"
+
+msgid "Top"
+msgstr "Viršuje"
+
+msgid "Dock position"
+msgstr "Docko pozicija"
+
+msgid "Taskbar position"
+msgstr "Užduočių juostos pozicija"
+
+msgid "Automatically hide dock"
+msgstr "automatiškai slėpti dock"
+
+msgid "Global menu"
+msgstr "Globalus meniu"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Rodyti palaikomų programų meniu viršutiniame skydelyje"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Nutempkite langą į viršutinį vidurį ir paleiskite virš išklotinės. Norėdami "
+"išdidinti, tempkite į kitą viršutinio krašto vietą."
+
+msgid "Tiling flyout"
+msgstr "Dalytų išskleidimas"
+
+msgid "Show drag indicator"
+msgstr "Rodyti tempimo indikatorių"
+
+msgid "Placement preview"
+msgstr "Padėties peržiūra"
+
+msgid "Enable keyboard shortcut"
+msgstr "Įjungti klaviatūros sparčiąją komandą"
 
 msgid "Low"
 msgstr "Žemas"
@@ -1274,14 +2016,14 @@ msgstr "Aktyvavimo jautrumas"
 msgid "Window gaps"
 msgstr "Tarpai tarp langų"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Tarpas aplink prigludusius langus, loginiais pikseliais"
+
 msgid "Layouts"
 msgstr "Išdėstymai"
 
 msgid "New Layout"
 msgstr "Naujas išdėstymas"
-
-msgid "Restore Defaults"
-msgstr "Atkurti numatytuosius"
 
 msgid "Restore default layouts and settings?"
 msgstr "Atkurti numatytuosius išdėstymus ir nustatymus?"
@@ -1293,7 +2035,9 @@ msgstr "Tai pašalins jūsų tinkintus išdėstymus."
 msgid "Restore"
 msgstr "Atkurti"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "Rodyti {layout}"
+
 msgid "{layout} options"
 msgstr "{layout} parinktys"
 
@@ -1305,6 +2049,12 @@ msgstr "Perkelti vėliau"
 
 msgid "Delete layout?"
 msgstr "Ištrinti išdėstymą?"
+
+msgid "Tile {number}"
+msgstr "Plytelė {number}"
+
+msgid "Divider {number}"
+msgstr "Skirtukas {number}"
 
 msgid "Edit Layout"
 msgstr "Keisti išdėstymą"
@@ -1325,10 +2075,6 @@ msgstr "Plytelė arba skirstiklis"
 
 msgid "Divider position in percent"
 msgstr "Skirstiklio padėtis procentais"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Atšaukti"
 
 msgid "Merge"
 msgstr "Sujungti"
@@ -1373,9 +2119,6 @@ msgstr "Slėpti naudotojų paskyras prisijungimo ekrane"
 
 msgid "Administrator"
 msgstr "Administratorius"
-
-msgid "Standard"
-msgstr "Standartinis"
 
 msgid "No local profile"
 msgstr "Nėra vietinio profilio"
@@ -1480,7 +2223,6 @@ msgstr "Slaptažodžiai nesutampa."
 msgid "The current password is too long."
 msgstr "Dabartinis slaptažodis per ilgas."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1494,7 +2236,6 @@ msgstr "Visiškai ištrinti šiuos failus?"
 msgid "Delete Files"
 msgstr "Ištrinti failus"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Administratorius gali atkurti failus iš {path}."
 
@@ -1531,12 +2272,18 @@ msgstr "Pabandykite kitą paiešką."
 msgid "This setting is unavailable on this device."
 msgstr "Šis nustatymas šiame įrenginyje nepasiekiamas."
 
+msgid "Connectivity"
+msgstr "Ryšys"
+
+msgid "Personalization"
+msgstr "Asmeninimas"
+
+msgid "System"
+msgstr "Sistema"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "Pritaikyti"
-
-msgid "Settings"
-msgstr "Nustatymai"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1544,6 +2291,9 @@ msgstr "Ieškoti nuostatų"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Tarpai tarp langų turi būti nuo 0 iki 128 pikselių"
+
+msgid "Incoming"
+msgstr "Įeinantys"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth paslaugų paieškai reikia sdptool"
@@ -1602,9 +2352,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Ekranas"
-
-msgid "Window"
-msgstr "Langas"
 
 msgid "Area"
 msgstr "Sritis"
@@ -1742,6 +2489,9 @@ msgstr "Šis kompiuteris"
 msgid "Recycle Bin"
 msgstr "Šiukšlinė"
 
+msgid "Unknown theme or accent"
+msgstr "Nežinoma tema arba akcento spalva"
+
 msgid "Text Document"
 msgstr "Teksto dokumentas"
 
@@ -1829,7 +2579,6 @@ msgstr "Nėra naudotojo D-Bus sesijos"
 msgid "Applications could not be loaded"
 msgstr "Programų įkelti nepavyko"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Nepavyko atverti nustatymų: {error}"
 
@@ -1869,12 +2618,20 @@ msgstr "Rodyti Failuose"
 msgid "Move to Trash"
 msgstr "Perkelti į šiukšlinę"
 
+msgid "More"
+msgstr "Daugiau"
+
+msgid "Missing panel name"
+msgstr "Trūksta skydelio pavadinimo"
+
+msgid "Unknown panel: {panel}"
+msgstr "Nežinomas skydelis: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Darbalaukis užveriamas"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "Pranešimai"
+msgid "UFlinux Desktop"
+msgstr "UFlinux darbalaukis"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1899,16 +2656,83 @@ msgstr "Sutraukti"
 msgid "Mute banners from this app"
 msgstr "Nutildyti šios programos pranešimus"
 
+msgid "On-screen display"
+msgstr "Ekrano rodymas"
+
+msgid "Built-in display"
+msgstr "Integruotas ekranas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Garsas"
+
+msgid "Volume"
+msgstr "Garsumas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Šviesumas"
+
 msgid "Search apps and files"
 msgstr "Ieškoti programų ir failų"
 
 msgid "Search apps"
 msgstr "Ieškoti programų"
 
+msgid "Rename folder"
+msgstr "Pervadinti aplanką"
+
+msgid "Back"
+msgstr "Atgal"
+
+msgid "Show applications"
+msgstr "Rodyti programas"
+
+msgid "New window"
+msgstr "Naujas langas"
+
+msgid "Unpin from taskbar"
+msgstr "Atsieti nuo užduočių juostos"
+
+msgid "Pin to taskbar"
+msgstr "Pritvirtinti prie užduočių juostos"
+
+msgid "Remove from folder"
+msgstr "Pašalinti iš aplanko"
+
+msgid "Remove folder"
+msgstr "Pašalinti aplanką"
+
+msgid "Folder"
+msgstr "Aplankas"
+
+msgid "Files and folders"
+msgstr "Failai ir aplankai"
+
+msgid "Could not open file"
+msgstr "Failo atidaryti nepavyko"
+
+msgid "Searching…"
+msgstr "Ieškoma…"
+
+msgid "No results"
+msgstr "Rezultatų nerasta"
+
+msgid "Close"
+msgstr "Užverti"
+
+msgid "The application layout changed on disk"
+msgstr "Programos išdėstymas diske pasikeitė"
+
+msgid "Could not save application layout"
+msgstr "Nepavyko išsaugoti programos išdėstymo"
+
+msgid "Application layout writer stopped"
+msgstr "Programos išdėstymo rašyklė sustojo"
+
 msgid "Show 1 hidden icon"
 msgstr "Rodyti 1 paslėptą piktogramą"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Rodyti {count} paslėptas piktogramas"
 
@@ -1918,26 +2742,19 @@ msgstr "Nepavyko išsaugoti užduočių juostos paleidimo mygtukų"
 msgid "Application unavailable"
 msgstr "Programa neprieinama"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} nerastas. Spustelėkite dešiniuoju pelės mygtuku jo piktogramą, kad "
 "atsegtumėte."
 
+msgid "Could not launch application"
+msgstr "Programos paleisti nepavyko"
+
 msgid "Close window"
 msgstr "Uždaryti langą"
 
-msgid "New Window"
-msgstr "Naujas langas"
-
 msgid "Activate"
 msgstr "Aktyvuoti"
-
-msgid "Unpin from taskbar"
-msgstr "Atsieti nuo užduočių juostos"
-
-msgid "Pin to taskbar"
-msgstr "Pritvirtinti prie užduočių juostos"
 
 msgid "Close all windows"
 msgstr "Uždaryti visus langus"
@@ -1951,14 +2768,17 @@ msgstr "Pradėti"
 msgid "Search (Super+S)"
 msgstr "Paieška (Super+S)"
 
-msgid "Search"
-msgstr "Paieška"
-
 msgid "Overview (Super+Tab)"
 msgstr "Apžvalga (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Rodyti darbalaukį (Super+D)"
+
+msgid "Activities"
+msgstr "Veiklos"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux dokas"
 
 msgid "Hidden icons"
 msgstr "Paslėpti piktogramos"
@@ -1969,7 +2789,6 @@ msgstr "Bluetooth išjungtas"
 msgid "Bluetooth on"
 msgstr "Bluetooth įjungtas"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} prisijungę"
 
@@ -1986,14 +2805,26 @@ msgstr "Ankstesnis langas"
 msgid "Next window"
 msgstr "Kitas langas"
 
-msgid "Stop recording"
-msgstr "Sustabdyti įrašymą"
+msgid "Close {title}"
+msgstr "Uždaryti {title}"
+
+msgid "Preview of {title}"
+msgstr "{title} peržiūra"
 
 msgid "Pause recording"
 msgstr "Pristabdyti įrašymą"
 
+msgid "Stop recording"
+msgstr "Sustabdyti įrašymą"
+
+msgid "Resume recording"
+msgstr "Tęsti įrašymą"
+
 msgid "Starting…"
 msgstr "Pradedama…"
+
+msgid "Software encoding"
+msgstr "Programinis kodavimas"
 
 msgid "Capture worker stopped"
 msgstr "Ekrano kopijų foninė užduotis sustabdyta"
@@ -2020,6 +2851,12 @@ msgstr "Įkeliama…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Rodiklio įrenginiai"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "Ekranai"
@@ -2031,10 +2868,6 @@ msgstr "Garsas"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "Energija"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Performance"
-msgstr "Našumas"
 
 msgid "Default Applications"
 msgstr "Numatytosios programos"
@@ -2049,9 +2882,6 @@ msgstr "Naudotojai"
 msgid "Appearance"
 msgstr "Išvaizda"
 
-msgid "Desktop"
-msgstr "Darbastalis"
-
 msgid "Window Tiling"
 msgstr "Langų išdėstymas"
 
@@ -2062,9 +2892,6 @@ msgstr "Ekrano įrašymas"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "Nuotolinis darbalaukis"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA grafika"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -2105,9 +2932,11 @@ msgstr ""
 "Nepavyko paleisti nustatymų tarnybos. Patikrinkite sesijos D-Bus ir tarnybos "
 "paketą."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Nepavyko paleisti darbalaukio autorizacijos agento: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Prijungtis nebeprieinama"
 
 msgid "Loading settings…"
 msgstr "Nustatymai įkeliami…"
@@ -2171,6 +3000,48 @@ msgstr "Išversta dalinai · naudojamas anglų kalbos atitikmuo"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux ten, kur vertimo nėra, naudos anglų kalbą"
 
+msgid "Invalid window list"
+msgstr "Netinkamas langų sąrašas"
+
+msgid "Capture cancelled"
+msgstr "Įvykdymo atšaukimas"
+
+msgid "Missing session object"
+msgstr "Trūksta seanso objekto"
+
+msgid "Missing stream object"
+msgstr "Trūksta srauto objekto"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire kadras neprieinamas"
+
+msgid "Invalid window crop"
+msgstr "Netinkamas lango iškirpimas"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadras viršija paėrimo limitą"
+
+msgid "Invalid window stride"
+msgstr "Netinkamas lango žingsnis"
+
+msgid "Missing capture pipeline"
+msgstr "Trūksta gavimo kanalo"
+
+msgid "Missing frame sink"
+msgstr "Trūksta kadrų imtuvo"
+
+msgid "No frame format"
+msgstr "Nėra kadrų formato"
+
+msgid "No frame"
+msgstr "Nėra kadro"
+
+msgid "Invalid capture region"
+msgstr "Netinkama gavimo sritis"
+
+msgid "Truncated PipeWire frame"
+msgstr "Nupjautas PipeWire kadras"
+
 msgid "Output"
 msgstr "Išvestis"
 
@@ -2204,17 +3075,14 @@ msgstr "Išėjimo garsas"
 msgid "Device profiles"
 msgstr "Įrenginių profiliai"
 
-msgid "Applications"
-msgstr "Programos"
-
 msgid "Applications using this device will appear here."
 msgstr "Čia bus rodomos programos, naudojantys šį įrenginį."
 
 msgid "Mute application"
 msgstr "Užtildyti programą"
 
-msgid "Volume"
-msgstr "Garsumas"
+msgid "Mute"
+msgstr "Nutildyti"
 
 msgid "Balance (left → right)"
 msgstr "Balansas (kairė → dešinė)"
@@ -2228,9 +3096,6 @@ msgstr "Pasirinkite įėjimo įrenginį"
 
 msgid "Choose output device"
 msgstr "Pasirinkite išėjimo įrenginį"
-
-msgid "Back"
-msgstr "Atgal"
 
 msgid "(selected)"
 msgstr "(pasirinkta)"
@@ -2265,11 +3130,9 @@ msgstr "Radijas išjungtas · patikrinkite lėktuvo režimą"
 msgid "No devices connected"
 msgstr "Nėra prijungtų įrenginių"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Prijungta · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} įrenginys prijungtas"
@@ -2285,7 +3148,6 @@ msgstr "Sustabdyti gavimą"
 msgid "Receive Files"
 msgstr "Gauti failus"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Sujungama su {device}"
 
@@ -2363,12 +3225,8 @@ msgstr "Pavadinimas ir peržiūra"
 msgid "Show"
 msgstr "Rodyti"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Įrenginio modulis · {module}"
-
-msgid "Name"
-msgstr "Pavadinimas"
 
 msgid "Rename"
 msgstr "Pervadinti"
@@ -2382,13 +3240,13 @@ msgstr "Pasitikėti įrenginiu"
 msgid "Forget Device…"
 msgstr "Pamiršti įrenginį…"
 
-msgid "Forget Device?"
-msgstr "Pamiršti įrenginį?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Tai pašalins poravimą ir išsaugotus nustatymus. Reikės poruoti iš naujo."
+
+msgid "Forget Device?"
+msgstr "Pamiršti įrenginį?"
 
 msgid "Forget Device"
 msgstr "Pamiršti įrenginį"
@@ -2396,18 +3254,15 @@ msgstr "Pamiršti įrenginį"
 msgid "Send via Bluetooth"
 msgstr "Siųsti per Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Pasirinkite suporuotą įrenginį {count} failui (-ams)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Įjunkite Bluetooth ir pirmiausia suporuokite įrenginį."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · įkraunama"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2425,9 +3280,6 @@ msgstr "Nustatyti numatytąjį"
 
 msgid "Unmute"
 msgstr "Įjungti garsą"
-
-msgid "Mute"
-msgstr "Nutildyti"
 
 msgid "Refresh live readings"
 msgstr "Atnaujinti gyvus rodmenis"
@@ -2468,7 +3320,6 @@ msgstr "Poruoti"
 msgid "Presets"
 msgstr "Išankstiniai nustatymai"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Paskutinė jungtis · {time}"
 
@@ -2574,6 +3425,9 @@ msgstr ""
 "išankstinis nustatymas taikomas, kai atkūrimas atidaromas. Jungimosi "
 "išankstinis nustatymas grįžta, kai uždaroma paskutinė atitinkanti srautą."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr "Ši raiška ir atnaujinimo dažnis leidžia tik vieną atnaujinimo režimą."
+
 msgid "Display layout"
 msgstr "Ekrano išdėstymas"
 
@@ -2622,6 +3476,26 @@ msgstr "Orientacija"
 msgid "Variable refresh rate"
 msgstr "Kintamas atnaujinimo dažnis"
 
+msgid "High dynamic range (HDR)"
+msgstr "Didelis dinaminis diapazonas (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"HDR režimas nepasiekiamas. Jei įjungtas DisplayPort MST, bandykite SST."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Šiame ryšyje nėra HDR režimo."
+
+msgid "6-bit color (SDR only)"
+msgstr "6 bitų spalva (tik SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Sumažina spalvų tikslumą, kad kai kuriuose ekranuose būtų galima naudoti "
+"didesnę raišką ar atnaujinimo dažnį."
+
 msgid "Position"
 msgstr "Padėtis"
 
@@ -2634,14 +3508,9 @@ msgstr "Vertikalioji padėtis"
 msgid "Apply display settings"
 msgstr "Pritaikyti ekrano nustatymus"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Šviesumas"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nerastas ekranas su valdomu fono apšvietimu arba DDC/CI."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2761,7 +3630,6 @@ msgstr "Prisijungti nepavyko"
 msgid "Disconnected"
 msgstr "Atsijungta"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2775,6 +3643,15 @@ msgstr "Pašalinti šį VPN ryšį?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigūracijoje trūksta [Interface] reikšmės"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigūracijoje trūksta [Peer] reikšmės"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigūracijoje nėra [Peer] galinio taško"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] galinis taškas neturi serverio"
+
 msgid "Import WireGuard configuration"
 msgstr "Importuoti WireGuard konfigūraciją"
 
@@ -2787,7 +3664,6 @@ msgstr "Konfigūracija turi būti UTF-8 tekstas"
 msgid "The configuration file is too large"
 msgstr "Konfigūracijos failas per didelis"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2845,7 +3721,6 @@ msgstr "Wi-Fi tinklų nerasta"
 msgid "No wired connections"
 msgstr "Laidinių ryšių nėra"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} tinklas daugiau sąraše neišvardytas"
@@ -2855,7 +3730,6 @@ msgstr[2] "{count} tinklų daugiau sąraše neišvardyta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tapatybės patvirtinimas"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Prisijungti prie {network}"
 
@@ -2881,7 +3755,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Ryšys"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2959,7 +3832,6 @@ msgstr "Papildomos maršrutizacijos…"
 msgid "Forget this connection"
 msgstr "Pamiršti šį prisijungimą"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3037,14 +3909,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Pašalinti maršrutizaciją"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} per {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Šiam sąsajai nėra aktyvių maršrutizacijų."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3060,6 +3930,17 @@ msgstr "Importuoti sertifikatą ar privačių raktą"
 
 msgid "Cannot read certificate"
 msgstr "Nepavyko nuskaityti liudijimo"
+
+msgid "Certificate must be PEM text"
+msgstr "Liudijimas turi būti PEM tekstas"
+
+msgid "Certificate file is too large"
+msgstr "Liudijimo failas per didelis"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nepavyksta importuoti liudijimo / rakto; naudokite mažesnį nei 128 KiB PEM "
+"failą"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Įmonės Wi-Fi"
@@ -3191,6 +4072,13 @@ msgstr ""
 "Minutės iki kiekvieno veiksmo. Nustatykite nulį, kad išjungtumėte. Gyvoji "
 "sesija praleidžia automatinį budėjimo režimą."
 
+msgid "Plugged in"
+msgstr "Prijungus prie maitinimo"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Battery"
+msgstr "Akumuliatorius"
+
 msgid "Dim backlight"
 msgstr "Ekrinti fono apšvietimą"
 
@@ -3205,6 +4093,18 @@ msgstr "Šioje sistemoje užmigdymas nepasiekiamas."
 
 msgid "Apply inactivity settings"
 msgstr "Pritaikyti neveiklumo nustatymus"
+
+msgid "Checking whether this action is available…"
+msgstr "Tikrinama, ar šis veiksmas pasiekiamas…"
+
+msgid "Authorization may be required"
+msgstr "Gali būti reikalinga autorizacija"
+
+msgid "This action is unavailable on this system"
+msgstr "Šis veiksmas šioje sistemoje nepasiekiamas"
+
+msgid "Session manager unavailable"
+msgstr "Sesijų valdytojas nepasiekiamas"
 
 msgid "On battery"
 msgstr "Dirbant nuo baterijos"
@@ -3224,6 +4124,48 @@ msgstr "Nekraunamas"
 msgid "Unknown charge"
 msgstr "Nežinomas įkrovimas"
 
+msgid "CPU package {package}"
+msgstr "Procesoriaus korpusas {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} galios limitas"
+
+msgid "Restore default"
+msgstr "Atkurti numatytąją"
+
+msgid "Restore original"
+msgstr "Atkurti pradinę"
+
+msgid "Power limits"
+msgstr "Galios limitai"
+
+msgid "Checking device power limits…"
+msgstr "Tikrinami įrenginio galios limitai…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "Šioje sistemoje nerasta reguliuojamų galios limitų."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"Programinė aparatinė įranga arba maitinimo režimo keitimas gali atstatyti "
+"šiuos limitus."
+
+msgid "Power limit"
+msgstr "Galios limitas"
+
+msgid "Power limit device"
+msgstr "Galios limito įrenginys"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu programos grafikos plokštė energijos taupymas didelis našumas integruota "
+"atskira grafika prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3233,8 +4175,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "laikmeninis lan internetas dns proxy ip adresas maršrutai"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"pridėti įrenginį suporuoti nuskaityti prijungti įrenginius ausines ausines "
+"radijas triukšmo slopinimas anc"
+
 msgid "send transfer obex sharing"
 msgstr "siųsti perkelimą obex bendrinimas"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptics vibracija jutikliai gamepad serveris Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"pelė jutiklinis kilimėlis trackpoint trackball grafika planšetė stiliumas "
+"įspejimas plokščia adaptyvi rodiklio greitis natūralus slinkimas"
 
 msgid "wireguard import tunnel"
 msgstr "wireguard import tunelis"
@@ -3256,6 +4215,9 @@ msgstr "pasukimas sukimas"
 
 msgid "vrr adaptive sync"
 msgstr "vrr adaptacinis sinchronizavimas"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "šviesos reguliavimas ddc"
@@ -3281,15 +4243,14 @@ msgstr "Programos garsas"
 msgid "mixer stream playback"
 msgstr "mikseris srautas atkūrimas"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Battery"
-msgstr "Akumuliatorius"
-
 msgid "charge energy"
 msgstr "įkrovimas energija"
 
 msgid "saver balanced performance profile tlp"
 msgstr "taupymas subalansuotas našumas profilis tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp galios limitas vatas vatai cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "paspaudimas išjungti pristabdyti"
@@ -3316,20 +4277,11 @@ msgstr "Paleidimo meniu"
 msgid "boot recovery console firmware"
 msgstr "paleidimas atkūrimas konsolė programinė įranga"
 
-msgid "Web browser"
-msgstr "Žiniatinklio naršyklė"
-
 msgid "internet http https"
 msgstr "internetas http https"
 
-msgid "Email"
-msgstr "El. paštas"
-
 msgid "mail mailto"
 msgstr "laiškas mailto"
-
-msgid "File manager"
-msgstr "Failų tvarkyklė"
 
 msgid "files folders directory"
 msgstr "failai aplankai katalogas"
@@ -3337,29 +4289,14 @@ msgstr "failai aplankai katalogas"
 msgid "editor documents"
 msgstr "rengyklė dokumentai"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "žiūryklė dokumentai"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Paveikslai"
 
 msgid "photos pictures"
 msgstr "nuotraukos paveikslai vaizdai"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Muzika"
-
 msgid "player audio"
 msgstr "grotuvas garsas"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Vaizdo įrašas"
 
 msgid "player movies"
 msgstr "grotuvas filmai"
@@ -3378,9 +4315,6 @@ msgstr "regionas data skaičius formatas valiuta"
 
 msgid "keyboard layout variant input"
 msgstr "klaviatūra išdėstymas variantas įvestis"
-
-msgid "Automatic date and time"
-msgstr "Automatinė data ir laikas"
 
 msgid "clock sntp synchronization sync"
 msgstr "laikrodis SNTP sinchronizavimas"
@@ -3416,6 +4350,21 @@ msgstr "prisijungimas fonai paveikslėliai prisijungimo ekranas"
 msgid "theme dark light color scheme"
 msgstr "tema tamsi šviesi spalvų schema"
 
+msgid "colors presets custom palette import export"
+msgstr "spalvos presetai pasirinktinė paletė importuoti eksportuoti"
+
+msgid "highlight swatches"
+msgstr "akcentas pavyzdžiai"
+
+msgid "effects translucent glass"
+msgstr "efektai permatomas stiklas"
+
+msgid "application colors"
+msgstr "programų spalvos"
+
+msgid "login greeter colors"
+msgstr "prisijungimo pasisveikinimo spalvos"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "šriftas tekstas išlyginimas hintingas natūralu subalansuota aštru"
 
@@ -3431,65 +4380,44 @@ msgstr "Vaizdo pritaikymas"
 msgid "crop stretch tile"
 msgstr "apkirpti ištempti iškloti"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"užduočių juosta dokas pozicija automatinis slėpimas globalus meniu UFlinux "
+"Eleven Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "animacija pritraukimas"
+
 msgid "files apps launcher box icon hidden"
 msgstr "failai programos paleidėjas langas piktograma paslėpta"
-
-msgid "Show search in Start menu"
-msgstr "Rodyti paiešką „Pradėti“ meniu"
 
 msgid "launcher box hide show"
 msgstr "leistukas paieškos laukelis slėpti rodyti"
 
-msgid "Overview button"
-msgstr "„Overview“ mygtukas"
-
 msgid "windows spread super tab"
 msgstr "langai išskleisti super tab"
-
-msgid "Show desktop button"
-msgstr "Rodyti darbalaukio mygtukas"
 
 msgid "minimize restore super d"
 msgstr "mažinti atstatyti super d"
 
-msgid "Running apps"
-msgstr "Veikiančios programos"
-
 msgid "current all taskbar workspaces"
 msgstr "dabartinis visi užduočių juosta darbalaukiai"
-
-msgid "Include files"
-msgstr "Įtraukti failus"
 
 msgid "documents folders index"
 msgstr "dokumentai aplankai indeksas"
 
-msgid "Include hidden files"
-msgstr "Įtraukti paslėptus failus"
-
 msgid "dotfiles"
 msgstr "taškų failai"
-
-msgid "Search file contents"
-msgstr "Ieškoti failų turinio"
 
 msgid "index full text"
 msgstr "indeksas pilnas tekstas"
 
-msgid "Desktops"
-msgstr "Darbalaukiai"
-
 msgid "dynamic single virtual workspaces"
 msgstr "dinaminis vienas virtualus darbalaukis"
 
-msgid "Open Overview from a hot corner"
-msgstr "Atidaryti „Overview“ iš karšto kampo"
-
 msgid "overview mouse"
 msgstr "„overview“ pelė"
-
-msgid "Hot corner"
-msgstr "Karštas kampas"
 
 msgid "position top left right bottom"
 msgstr "padėtis viršuje kairėje dešinėje apačioje"
@@ -3497,59 +4425,29 @@ msgstr "padėtis viršuje kairėje dešinėje apačioje"
 msgid "delay milliseconds"
 msgstr "vėlavimas milisekundėmis"
 
-msgid "Reduced motion"
-msgstr "Sumažintas judėjimas"
-
 msgid "animation accessibility software rendering"
 msgstr "animacija prieinamumas programinis vaizdo apdorojimas"
-
-msgid "Open windows"
-msgstr "Atidaryti langus"
 
 msgid "animations"
 msgstr "animacijos"
 
-msgid "Close windows"
-msgstr "Uždaryti langus"
-
-msgid "Minimize and restore"
-msgstr "Sumažinti ir atstatyti"
-
-msgid "Switch desktops"
-msgstr "Perjungti darbalaukius"
-
 msgid "workspace animation slide"
 msgstr "darbo srities animacijos slinkimas"
-
-msgid "Overview"
-msgstr "Apžvalga"
 
 msgid "spread windows animation"
 msgstr "langų išdėstymo animacija"
 
-msgid "Shell popups"
-msgstr "Apvalkalo iššokantys langai"
-
 msgid "menu animation"
 msgstr "meniu animacija"
 
-msgid "Tiling flyout"
-msgstr "Dalytų išskleidimas"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "langų pritraukimas išdėstymai tempimas viršus pagalbininkas"
-
-msgid "Show drag indicator"
-msgstr "Rodyti tempimo indikatorių"
 
 msgid "window tiling guide"
 msgstr "langų dalytų gidas"
 
 msgid "tiling trigger"
 msgstr "dalytų paleidimas"
-
-msgid "Placement preview"
-msgstr "Padėties peržiūra"
 
 msgid "snap highlight"
 msgstr "snap paryškinimas"
@@ -3615,9 +4513,6 @@ msgstr "Garso šaltinis"
 msgid "microphone recording"
 msgstr "mikrofono įrašymas"
 
-msgid "Window previews"
-msgstr "Lango peržiūros"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "uždangos miniatiūros alternatyvusis skirtukas"
 
@@ -3652,9 +4547,6 @@ msgstr "GPU ekrano įrašymo įrenginys"
 msgid "printscreen keys"
 msgstr "printscreen klavišai"
 
-msgid "Share this desktop"
-msgstr "Bendrinti šį darbalaukį"
-
 msgid "rdp connect server"
 msgstr "rdp prisijungti serveris"
 
@@ -3663,9 +4555,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin poravimas srautas"
-
-msgid "Connectivity"
-msgstr "Ryšys"
 
 msgid "rdp port web https"
 msgstr "rdp prievadas web https"
@@ -3690,6 +4579,13 @@ msgstr "nuskaityti dokumentą SANE"
 
 msgid "printer network share"
 msgstr "spausdintuvo tinklo bendrinimas"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu darbalaukio atvaizdavimas kadrų sinchronizavimas adaptyvus mutter "
+"momentinis atnaujinimo dažnis delsa"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA tvarkyklė"
@@ -3758,11 +4654,23 @@ msgstr "Nepavyko susieti kopijavimo buferio"
 msgid "Unsupported capture transform"
 msgstr "Nepalaikoma įrašymo transformacija"
 
+msgid "Cancelled"
+msgstr "Atsisakyta"
+
 msgid "Capture timed out"
 msgstr "Įrašymo laikas baigėsi"
 
-msgid "Start menu"
-msgstr "Pradėti meniu"
+msgid "Wayland disconnected"
+msgstr "Wayland atjungtas"
+
+msgid "All"
+msgstr "Visi"
+
+msgid "Open containing folder"
+msgstr "Atidaryti aplanką"
+
+msgid "Could not open folder"
+msgstr "Aplanko atidaryti nepavyko"
 
 msgid "Favorites"
 msgstr "Mėgstamiausi"
@@ -3789,16 +4697,6 @@ msgstr "Ieškoti programų ir failų"
 msgid "Try again"
 msgstr "Bandyti dar kartą"
 
-msgid "All"
-msgstr "Visi"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Failai"
-
-msgid "Files and folders"
-msgstr "Failai ir aplankai"
-
 msgid "Applications and files"
 msgstr "Programos ir failai"
 
@@ -3808,14 +4706,8 @@ msgstr "Ieškoma programų ir failų…"
 msgid "Search applications…"
 msgstr "Ieškoti programų…"
 
-msgid "New window"
-msgstr "Naujas langas"
-
-msgid "Open containing folder"
-msgstr "Atidaryti aplanką"
-
-msgid "Searching…"
-msgstr "Ieškoma…"
+msgid "Back to favorites"
+msgstr "Grįžti į mėgstamiausius"
 
 msgid "File search unavailable"
 msgstr "Failų paieška nepasiekiama"
@@ -3833,20 +4725,17 @@ msgstr "Įkeliamos programos…"
 msgid "Search results"
 msgstr "Paieškos rezultatai"
 
-msgid "Back to favorites"
-msgstr "Grįžti į mėgstamiausius"
+msgid "No matching results"
+msgstr "Nėra atitinkančių rezultatų"
 
 msgid "No applications available"
 msgstr "Nėra prieinamų programų"
 
-msgid "No matching results"
-msgstr "Nėra atitinkančių rezultatų"
+msgid "Terminal is not installed"
+msgstr "Terminalas neįdiegtas"
 
 msgid "This application is no longer available"
 msgstr "Ši programa nebeįmanoma naudoti"
-
-msgid "Could not open file"
-msgstr "Failo atidaryti nepavyko"
 
 msgid "Home"
 msgstr "Namai"
@@ -3864,29 +4753,17 @@ msgstr "Paveikslai"
 msgid "Videos"
 msgstr "Vaizdo įrašai"
 
-msgid "Could not launch application"
-msgstr "Programos paleisti nepavyko"
-
-msgid "Terminal is not installed"
-msgstr "Terminalas neįdiegtas"
-
-msgid "Could not open folder"
-msgstr "Aplanko atidaryti nepavyko"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Šis aplankas nekonfigūruotas arba neegzistuoja"
 
-msgid "Checking whether this action is available…"
-msgstr "Tikrinama, ar šis veiksmas pasiekiamas…"
+msgid "Log out?"
+msgstr "Atsijungti?"
 
-msgid "Authorization may be required"
-msgstr "Gali būti reikalinga autorizacija"
+msgid "Restart?"
+msgstr "Paleisti iš naujo?"
 
-msgid "This action is unavailable on this system"
-msgstr "Šis veiksmas šioje sistemoje nepasiekiamas"
-
-msgid "Session manager unavailable"
-msgstr "Sesijų valdytojas nepasiekiamas"
+msgid "Shut down?"
+msgstr "Išjungti?"
 
 msgid "Action could not be completed"
 msgstr "Veiksmo užbaigti nepavyko"
@@ -3922,6 +4799,13 @@ msgstr "Energijos veiksmas nepasiekiamas"
 
 msgid "Welcome"
 msgstr "Sveiki atvykę"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Naudojimas: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Belaidžio tinklo slaptažodis"
@@ -3961,12 +4845,6 @@ msgstr "Nėra atitinkančios Samsung žinutės"
 
 msgid "No recognized device response"
 msgstr "Nėra atpažinto įrenginio atsakymo"
-
-msgid "Left"
-msgstr "Kairė"
-
-msgid "Right"
-msgstr "Dešinė"
 
 msgid "Case"
 msgstr "Dėklas"
@@ -4074,9 +4952,6 @@ msgstr "Asmeninis garsumas"
 
 msgid "Conversation awareness"
 msgstr "Pokalbio atpažinimas"
-
-msgid "Adaptive"
-msgstr "Prisitaikantis"
 
 msgid "Noise control"
 msgstr "Triukšmo valdymas"
@@ -4279,9 +5154,6 @@ msgstr "Įprastai"
 msgid "Bass Boost"
 msgstr "Baso stiprinimas"
 
-msgid "Flat"
-msgstr "Plokščia"
-
 msgid "Unknown preset"
 msgstr "Nežinomas išankstinis nustatymas"
 
@@ -4302,12 +5174,6 @@ msgstr "Sinchronizuoti"
 
 msgid "Watch time"
 msgstr "Laikrodžio laikas"
-
-msgid "Model"
-msgstr "Modelis"
-
-msgid "Manufacturer"
-msgstr "Gamintojas"
 
 msgid "HID++ request timed out"
 msgstr "HID++ užklausos laikas baigėsi"
@@ -4388,26 +5254,14 @@ msgstr "Ašies pavyzdys"
 msgid "Input features"
 msgstr "Įvesties funkcijos"
 
-msgid "Blue"
-msgstr "Mėlyna"
-
 msgid "Mint"
 msgstr "Mėtų"
-
-msgid "Purple"
-msgstr "Violetinė"
 
 msgid "Amber"
 msgstr "Gintarinė"
 
-msgid "Red"
-msgstr "Raudona"
-
 msgid "Release"
 msgstr "Atleiskite"
-
-msgid "Light"
-msgstr "Šviesi"
 
 msgid "Firm"
 msgstr "Kietas"
@@ -4634,9 +5488,6 @@ msgstr "Laukiama kito ekrano keitimo"
 msgid "Display event polling failed"
 msgstr "Nepavyko teirautis ekrano įvykių"
 
-msgid "Wayland disconnected"
-msgstr "Wayland atjungtas"
-
 msgid "Output manager disappeared"
 msgstr "Išvesties tvarkytuvė dingo"
 
@@ -4760,6 +5611,12 @@ msgstr "Nerastas ekranas su valdomu fono apšvietimu arba DDC/CI"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Ekrano patvirtinimas baigėsi arba priklauso kitam langui"
 
+msgid "The selected mouse is no longer available"
+msgstr "Pasirinkta pelė nebeprieinama"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Šis nustatymas neprieinamas šio tipo įrenginiui"
+
 msgid "Invalid capture state"
 msgstr "Netinkama įrašymo būsena"
 
@@ -4784,6 +5641,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "Netinkama paleidimo būsena"
+
+msgid "Invalid system response"
+msgstr "Netinkamas sistemos atsakymas"
 
 msgid "Unknown brightness device"
 msgstr "Nežinomas ryškumo įrenginis"
@@ -4829,6 +5689,9 @@ msgstr "Darbalaukio fonas viršija 16 megapikselių atminties limitą"
 
 msgid "Wallpaper worker failed"
 msgstr "Darbalaukio fono foninė užduotis nepavyko"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Šis spartusis klavišas jau naudojamas arba nepasiekiamas."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Įveskite ant įrenginio rodomą PIN kodą"
@@ -4965,6 +5828,9 @@ msgstr "Netinkamas Atsiuntimų aplankas"
 msgid "Request expired"
 msgstr "Užklausos laikas baigėsi"
 
+msgid "Receiving"
+msgstr "Gaunama"
+
 msgid "Pair this device first"
 msgstr "Pirmiausia suporuokite šį įrenginį"
 
@@ -4983,6 +5849,9 @@ msgstr "Įrenginys nepriėmė perdavimo"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth buvo išjungtas"
 
+msgid "Sending"
+msgstr "Siunčiama"
+
 msgid "Invalid transfer"
 msgstr "Netinkamas perdavimas"
 
@@ -4995,17 +5864,32 @@ msgstr "Teksto dydis turi būti nuo 80% iki 200%"
 msgid "Text settings are unavailable"
 msgstr "Teksto nustatymai nepasiekiami"
 
+msgid "Could not start the haptics service"
+msgstr "Nepavyko paleisti haptics tarnybos"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Atidarykite nustatymus atrakintoje vietinėje sesijoje"
+
+msgid "No haptic device connected"
+msgstr "Neprijungtas joks haptinis įrenginys"
+
+msgid "Haptics service busy"
+msgstr "Haptics tarnyba užimta"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Netinkamas pelės profilio identifikatorius"
+
+msgid "Invalid power limit state"
+msgstr "Netinkama galios limito būsena"
+
+msgid "Could not read device power limits"
+msgstr "Nepavyko nuskaityti įrenginio galios limitų"
+
 msgid "Invalid Settings reply"
 msgstr "Netinkamas nustatymų atsakymas"
 
-msgid "Invalid system response"
-msgstr "Netinkamas sistemos atsakymas"
-
 msgid "Settings service is already running"
 msgstr "Nustatymų tarnyba jau veikia"
-
-msgid "The connection is no longer available"
-msgstr "Prijungtis nebeprieinama"
 
 msgid "Invalid ConnMan properties"
 msgstr "Netinkamos ConnMan savybės"
@@ -5026,6 +5910,13 @@ msgstr "Prieš skenuodami įjunkite Wi-Fi"
 msgid "Connection disappeared"
 msgstr "Prijungtis dingo"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan atmetė {name} lauko {key} reikšmę. Ankstesni laukai jau galėjo būti "
+"pritaikyti; peržiūrėkite ryšį."
+
 msgid "Not a networking operation"
 msgstr "Ne tinklo operacija"
 
@@ -5039,6 +5930,12 @@ msgstr "Autentifikavimo užklausos laikas baigėsi"
 msgid "Invalid desktop preferences"
 msgstr "Netinkami darbalaukio nustatymai"
 
+msgid "Invalid window rule"
+msgstr "Netinkama lango taisyklė"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Netinkamas arba pasikartojantis klaviatūros spartusis klavišas"
+
 msgid "Missing parent directory"
 msgstr "Trūksta tėvinio aplanko"
 
@@ -5047,6 +5944,12 @@ msgstr "Nepalaikomas darbalaukio paveikslėlis"
 
 msgid "No connected display has a usable mode"
 msgstr "Nė vienas prijungtas ekranas neturi naudojamino režimo"
+
+msgid "Limited connectivity"
+msgstr "Ribotas sujungiamumas"
+
+msgid "Disconnecting…"
+msgstr "Atsijungiama…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan neprieinamas"
@@ -5061,47 +5964,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN neprieinamas"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · apribotas ryšys"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Jungiama prie {name}"
 
 msgid "Audio unavailable"
 msgstr "Garsas neprieinamas"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Garsas"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Garsumas {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterija {percent}% · įkraunama"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterija {percent}% · iškraunama"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterija {percent}% · pilnai įkrauta"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterija {percent}% · nekraunama"
 
 msgid "Battery level unavailable"
 msgstr "Baterijos lygis neprieinamas"
+
+msgid "Pointer speed is out of range"
+msgstr "Rodiklio greitis neįeina į diapazoną"
+
+msgid "Scroll speed is out of range"
+msgstr "Slinkimo greitis neįeina į diapazoną"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Naudokite #RRGGBB formato spalvą."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Permatomumas turi būti nuo 0 iki 100 procentų."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Teksto kontrastas kiekviename paviršiuje turi būti bent 4.5:1."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Pasirinkite unikalų temos pavadinimą ir 1 versijos paletę."
+
+msgid "Invalid application selection"
+msgstr "Netinkamas programos pasirinkimas"
 
 msgid "Incomplete split"
 msgstr "Nepilnas padalijimas"
@@ -5250,8 +6162,14 @@ msgstr "Netinkamas ekrano mastelis, orientacija arba padėtis"
 msgid "Choose an advertised display mode"
 msgstr "Pasirinkite skelbiamą ekrano režimą"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR valdiklis šiame kompozitoriuje nepasiekiamas"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Prieš įjungdami HDR išjunkite 6 bitų spalvą"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Šiame ekrane prašytas spalvų režimas nepasiekiamas"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Šiame ryšyje nėra galimų Adaptive-Sync režimų."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID turi būti 1–32 baitų ilgio"
@@ -5289,6 +6207,12 @@ msgstr "VPN prijungties pavadinimas turi būti ne ilgesnis kaip 64 simboliai"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN pabaigos taškas nėra tinkamas serverio vardas arba adresas"
+
+msgid "{key} is not a valid value"
+msgstr "{key} nėra tinkama reikšmė"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfigūracijoje trūksta {required}"
 
 msgid "Not a VPN action"
 msgstr "Ne VPN veiksmas"
@@ -5332,6 +6256,24 @@ msgstr "Įrenginys nepriėmė perdavimo"
 msgid "The boot partition is missing"
 msgstr "Trūksta paleidimo skirsnio"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Tikėtasi prijungto iškvietėjui priklausančio haptics lizdo"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Veikiantis branduolys nepateikia UFlinux haptics"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Nesuderinama UFlinux haptics branduolio sąsaja"
+
+msgid "Invalid controller connection"
+msgstr "Netinkamas valdiklio ryšys"
+
+msgid "Too many active haptics endpoints"
+msgstr "Per daug aktyvių haptics galinių taškų"
+
+msgid "Cannot start the haptics worker"
+msgstr "Nepavyksta paleisti haptics darbininko"
+
 msgid "Monitor worker is unavailable"
 msgstr "Monitoriaus foninė užduotis neprieinama"
 
@@ -5356,6 +6298,9 @@ msgstr "Prieigai prie monitoriaus aparatinės įrangos reikia root"
 msgid "Invalid monitor request"
 msgstr "Netinkama monitoriaus užklausa"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitoriaus operacija nepavyko ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitorius grąžino netinkamą ryškumo diapazoną"
 
@@ -5369,8 +6314,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitorius neturi šiai funkcijai rašomo valdiklio"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Po įrašymo monitorius nurodė {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Reikšmė viršija palaikomą monitoriaus valdiklio diapazoną"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Per DisplayPort MST negautas DDC/CI atsakas. Patikrinkite monitoriaus DDC/CI "
+"nustatymą arba bandykite tiesiogiai prijungti."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitorius atjungtas arba jo tapatybė pasikeitė"
@@ -5387,11 +6342,17 @@ msgstr "Profilis turi pasikartojančią monitoriaus funkciją"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profilis turi funkciją, kurios negalima atkurti"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} nepasiekiamas"
+
 msgid "A driver operation is already running"
 msgstr "Tvarkyklės operacija jau vykdoma"
 
 msgid "PC setup is not pending"
 msgstr "Kompiuterio sąranka nėra laukiama"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nepavyko nuskaityti grafikos tvarkyklės paleidimo branduolio versijos"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs ruošimui reikia root sistemoje x86_64"
@@ -5399,11 +6360,17 @@ msgstr "NVIDIA initramfs ruošimui reikia root sistemoje x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Trūksta NVIDIA branduolio"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Paleidimo branduoliui {version} nėra atitinkamų įdiegtų modulių"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Netinkamas mkinitfs konfigūracijos kelias"
 
 msgid "Invalid initramfs path"
 msgstr "Netinkamas initramfs kelias"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Trūksta grafikos tvarkyklės initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA paleidimo įrašams perkelti reikia root"
@@ -5423,6 +6390,21 @@ msgstr "Paleidimo meniu generatorius nesukūrė jokių įrašų"
 msgid "The package database is unreadable"
 msgstr "Paketų duomenų bazė neįskaitoma"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Grafikos tvarkyklių keitimui reikia įdiegtos x86_64 sistemos"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA nepalaiko visų aptiktų NVIDIA grafikos kortelių"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER dar nequalifikuotas nė vienai aptiktai NVIDIA grafikos kortelei"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Pasirinkta grafikos tvarkyklė laikinai neprieinama iš paketų saugyklos"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nepavyko rasti NVIDIA Standard paleidimo įrašo"
 
@@ -5441,6 +6423,12 @@ msgstr "Nepavyko nuskaityti įkėlimo įrašų."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Branduolys nepranešė apie šio GPU atrakinimą"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} atmetė operaciją"
+
+msgid "{executable} timed out"
+msgstr "{executable} baigėsi skirtas laikas"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Šiam veiksmui neapibrėžta leidimo taisyklė"
@@ -5522,6 +6510,42 @@ msgstr "Nepavyko apžiūrėti sistemos maitinimo inhibitorių"
 
 msgid "A running application is blocking this power action"
 msgstr "Veikianti programa blokuoja šį maitinimo veiksmą"
+
+msgid "The driver refused the power limit"
+msgstr "Tvarkyklė atmetė galios limitą"
+
+msgid "Could not read back the power limit"
+msgstr "Nepavyko perskaityti galios limito"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Aparatinė įranga išlaikė prašomo galios limito"
+
+msgid "Power limits are busy"
+msgstr "Galios limitai užimti"
+
+msgid "This power limit is no longer available"
+msgstr "Šis galios limitas nebeprieinamas"
+
+msgid "There is no original power limit to restore"
+msgstr "Nėra pradinio galios limito atkūrimui"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Prašomas galios limitas yra už reguliuojamo diapazono ribų"
+
+msgid "Could not save the original power limit"
+msgstr "Nepavyko išsaugoti pradinio galios limito"
+
+msgid "The power management tool failed"
+msgstr "Energijos valdymo įrankis nepavyko"
+
+msgid "The power management tool timed out"
+msgstr "Energijos valdymo įrankio laikas baigėsi"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU tvarkyklė neprieinama"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} nėra sukonfigūruotas spausdintuvas"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Šiame atvaizde nėra CUPS bandomojo puslapio"
@@ -5654,6 +6678,12 @@ msgstr "Pasirinkti sistemos maitinimo profilį"
 msgid "Authorization is required to change the power profile"
 msgstr "Norint pakeisti maitinimo profilį, reikalinga autorizacija"
 
+msgid "Change device power limits"
+msgstr "Keisti įrenginio galios limitus"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Galios limitams keisti reikia įgaliojimo"
+
 msgid "Configure physical power-button behavior"
 msgstr "Konfigūruoti fizinio maitinimo mygtuko elgseną"
 
@@ -5667,6 +6697,13 @@ msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
 "Tvarkant vietines naudotojų paskyras reikalingas administratoriaus "
 "patvirtinimas"
+
+msgid "Change the sign-in theme"
+msgstr "Keisti prisijungimo temą"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr ""
+"Norint pakeisti prisijungimo temą būtinas administratoriaus patvirtinimas"
 
 msgid "Change the sign-in background"
 msgstr "Keisti prisijungimo foną"
@@ -5714,6 +6751,9 @@ msgstr "Įgalinti spausdinimą ir skenavimą bei valdyti spausdintuvus"
 msgid "Authentication is required to change printing settings"
 msgstr "Norint keisti spausdinimo nustatymus, reikia patvirtinimo"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "Pasirinkite grafikos tvarkyklę NVIDIA GPU"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "Norint keisti grafikos priedą, reikia patvirtinimo"
 
@@ -5731,633 +6771,6 @@ msgstr "Įjungti arba išjungti Bluetooth"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Norint keisti Bluetooth maitinimą, reikia autorizacijos"
 
-msgid "On-screen display"
-msgstr "Ekrano rodymas"
-
-msgid "Built-in display"
-msgstr "Integruotas ekranas"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "pridėti įrenginį suporuoti nuskaityti prijungti įrenginius ausines ausines radijas triukšmo slopinimas anc"
-
-msgid "Driver for the next boot"
-msgstr "Tvarkyklė kitam paleidimui"
-
-msgid "Apply driver selection"
-msgstr "Taikyti tvarkyklės pasirinkimą"
-
-msgid "{driver} is in use."
-msgstr "Naudojamas {driver}."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Su aptiktais NVIDIA kortelėmis nesieti jokia grafikos tvarkyklė."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA nepalaiko visų aptiktų NVIDIA grafikos kortelių."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER dar nequalifikuotas nė vienai aptiktai NVIDIA grafikos kortelei."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER laikinai neprieinamas iš paketų saugyklos."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER eksperimentinis. Standartinis branduolys prieinamas Išplėstiniuose parametruose."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER versija {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Paveldėtoji NVIDIA grafika"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "Pasirinkite grafikos tvarkyklę NVIDIA GPU"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Pasirinkta grafikos tvarkyklė laikinai neprieinama iš paketų saugyklos"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafikos tvarkyklių keitimui reikia įdiegtos x86_64 sistemos"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA nepalaiko visų aptiktų NVIDIA grafikos kortelių"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER dar nequalifikuotas nė vienai aptiktai NVIDIA grafikos kortelei"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nepavyko nuskaityti grafikos tvarkyklės paleidimo branduolio versijos"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Trūksta grafikos tvarkyklės initramfs"
-
-msgid "Mouse"
-msgstr "Pelė"
-
-msgid "Touchpad"
-msgstr "Jutiklinis kilimėlis"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "Grafikos planšetė"
-
-msgid "No pointing devices connected"
-msgstr "Neprijungta jokių rodiklio įrenginių"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Vietiniai rodiklio įrenginiai šioje seanso neprieinami"
-
-msgid "Pointer"
-msgstr "Žymeklis"
-
-msgid "Device default"
-msgstr "Įrenginio numatyta"
-
-msgid "Acceleration profile"
-msgstr "Įspejimo profilis"
-
-msgid "Pointer speed"
-msgstr "Žymeklio greitis"
-
-msgid "Scrolling"
-msgstr "Slinkimas"
-
-msgid "Scroll speed"
-msgstr "Slinkimo greitis"
-
-msgid "Natural scrolling"
-msgstr "Natūralus slinkimas"
-
-msgid "Buttons and tapping"
-msgstr "Mygtukai ir palietimas"
-
-msgid "Left-handed buttons"
-msgstr "Kairiarankių mygtukai"
-
-msgid "Middle-click emulation"
-msgstr "Vidurinio spustelėjimo emuliacija"
-
-msgid "Tap to click"
-msgstr "Palieskite, kad spustumėte"
-
-msgid "Disable while typing"
-msgstr "Išjungti rašant"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Šis nustatymas neprieinamas šio tipo įrenginiui"
-
-msgid "Pointer speed is out of range"
-msgstr "Rodiklio greitis neįeina į diapazoną"
-
-msgid "Scroll speed is out of range"
-msgstr "Slinkimo greitis neįeina į diapazoną"
-
-msgid "Pointing Devices"
-msgstr "Rodiklio įrenginiai"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "pelė jutiklinis kilimėlis trackpoint trackball grafika planšetė stiliumas įspejimas plokščia adaptyvi rodiklio greitis natūralus slinkimas"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "Procesoriaus korpusas {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} galios limitas"
-
-msgid "Restore default"
-msgstr "Atkurti numatytąją"
-
-msgid "Restore original"
-msgstr "Atkurti pradinę"
-
-msgid "Could not read device power limits"
-msgstr "Nepavyko nuskaityti įrenginio galios limitų"
-
-msgid "Power limits"
-msgstr "Galios limitai"
-
-msgid "Checking device power limits…"
-msgstr "Tikrinami įrenginio galios limitai…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "Šioje sistemoje nerasta reguliuojamų galios limitų."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "Programinė aparatinė įranga arba maitinimo režimo keitimas gali atstatyti šiuos limitus."
-
-msgid "Power limit"
-msgstr "Galios limitas"
-
-msgid "Power limit device"
-msgstr "Galios limito įrenginys"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp galios limitas vatas vatai cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "Netinkama galios limito būsena"
-
-msgid "The driver refused the power limit"
-msgstr "Tvarkyklė atmetė galios limitą"
-
-msgid "Could not read back the power limit"
-msgstr "Nepavyko perskaityti galios limito"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Aparatinė įranga išlaikė prašomo galios limito"
-
-msgid "Power limits are busy"
-msgstr "Galios limitai užimti"
-
-msgid "This power limit is no longer available"
-msgstr "Šis galios limitas nebeprieinamas"
-
-msgid "There is no original power limit to restore"
-msgstr "Nėra pradinio galios limito atkūrimui"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Prašomas galios limitas yra už reguliuojamo diapazono ribų"
-
-msgid "Could not save the original power limit"
-msgstr "Nepavyko išsaugoti pradinio galios limito"
-
-msgid "The power management tool failed"
-msgstr "Energijos valdymo įrankis nepavyko"
-
-msgid "The power management tool timed out"
-msgstr "Energijos valdymo įrankio laikas baigėsi"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU tvarkyklė neprieinama"
-
-msgid "Change device power limits"
-msgstr "Keisti įrenginio galios limitus"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Galios limitams keisti reikia įgaliojimo"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "Ši pelė naudoja bendruosius numatytuosius nustatymus, nes jos negalima atpažinti atskirai."
-
-msgid "The selected mouse is no longer available"
-msgstr "Pasirinkta pelė nebeprieinama"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Netinkamas pelės profilio identifikatorius"
-
-msgid "Buttons"
-msgstr "Mygtukai"
-
-msgid "Use shared setting"
-msgstr "Naudoti bendrą nustatymą"
-
-msgid "Connected mice"
-msgstr "Prijungtos pelės"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Perkelkite langus iš vieno darbalaukio į kitą paspausdami Super+Ctrl+Shift+Left arba Right."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Esant apkrovai skirkite aktyviai programai daugiau CPU laiko ir apsaugokite vaizdo atmintį viso ekrano programoms palaikomuose GPU."
-
-msgid "Slow"
-msgstr "Lėtai"
-
-msgid "Fast"
-msgstr "Greitai"
-
-msgid "Show desktop"
-msgstr "Rodyti darbalaukį"
-
-msgid "Minimize window"
-msgstr "Sumažinti langą"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Paspauskite naują spartųjį klavišą su Super, Ctrl arba Alt. Norėdami atšaukti, paspauskite Esc."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Šis spartusis klavišas jau naudojamas. Išbandykite kitą derinį."
-
-msgid "Window rules"
-msgstr "Langų taisyklės"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Pasirinkite, kur atidaromos programos. Kiekvienam naujam langui taikoma pirma atitikusi taisyklė."
-
-msgid "New Rule"
-msgstr "Nauja taisyklė"
-
-msgid "Remove rule"
-msgstr "Pašalinti taisyklę"
-
-msgid "Default position"
-msgstr "Numatytoji vieta"
-
-msgid "Centered"
-msgstr "Centruota"
-
-msgid "Maximized"
-msgstr "Išdidinta"
-
-msgid "Full screen"
-msgstr "Visas ekranas"
-
-msgid "Always on top"
-msgstr "Visada viršuje"
-
-msgid "New Window Rule"
-msgstr "Nauja lango taisyklė"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Įveskite programos ID arba X11 lango klasę. Neprivalomus laukus palikite tuščius, kad atitiktų bet kokį pavadinimą ar ekraną."
-
-msgid "Application ID"
-msgstr "Programos ID"
-
-msgid "Title contains"
-msgstr "Pavadinime yra"
-
-msgid "Display connector"
-msgstr "Ekrano jungtis"
-
-msgid "Open as"
-msgstr "Atidaryti kaip"
-
-msgid "0 uses the current desktop"
-msgstr "0 reiškia dabartinį darbalaukį"
-
-msgid "Add Rule"
-msgstr "Pridėti taisyklę"
-
-msgid "Power saving"
-msgstr "Energijos taupymas"
-
-msgid "High performance"
-msgstr "Didelis našumas"
-
-msgid "Graphics cards"
-msgstr "Vaizdo plokštės"
-
-msgid "Integrated graphics"
-msgstr "Integruota grafika"
-
-msgid "Discrete graphics"
-msgstr "Atskira grafika"
-
-msgid "Graphics processor"
-msgstr "Grafikos procesorius"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU pasirinkti reikia dviejų ar daugiau suderinamų vaizdo plokščių. Šiuo metu programos naudoja sistemos numatytąją plokštę."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Kai kurios grafikos tvarkyklės nepalaiko atskiros plokštės pasirinkimo."
-
-msgid "Application preferences"
-msgstr "Programų nuostatos"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "Visiškai uždarykite ir iš naujo atidarykite programą, kad ji naudotų pasirinktą GPU. Kai kurios programos pačios pasirenka vaizdo plokštę."
-
-msgid "Customized"
-msgstr "Pasirinktinė"
-
-msgid "Search applications"
-msgstr "Ieškoti programų"
-
-msgid "No matching applications"
-msgstr "Atitinkančių programų nėra"
-
-msgid "Reset to Automatic"
-msgstr "Atstatyti į automatinį"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (naudotojo)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (sistemos)"
-
-msgid "Native"
-msgstr "Gimtoji"
-
-msgid "System default"
-msgstr "Sistemos numatytoji"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU nepasiekiamas · naudojamas automatinis režimas"
-
-msgid "Specific GPU"
-msgstr "Konkretus GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Pieštuko įvestį tvarko kompozitorius."
-
-msgid "UFLinux test page"
-msgstr "UFLinux bandomasis puslapis"
-
-msgid "Teal"
-msgstr "Žalsvai mėlyna"
-
-msgid "Green"
-msgstr "Žalia"
-
-msgid "Yellow"
-msgstr "Geltona"
-
-msgid "Orange"
-msgstr "Oranžinė"
-
-msgid "Pink"
-msgstr "Rožinė"
-
-msgid "Slate"
-msgstr "Melsvai pilka"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Tema pritaikyta. Iš naujo atidarykite programas ir naršyklę, kad būtų atnaujintos spalvos."
-
-msgid "Accent color"
-msgstr "Akcento spalva"
-
-msgid "Themes"
-msgstr "Temos"
-
-msgid "Custom themes"
-msgstr "Pasirinktinės temos"
-
-msgid "Duplicate"
-msgstr "Dubliuoti"
-
-msgid "Edit"
-msgstr "Redaguoti"
-
-msgid "Import…"
-msgstr "Importuoti…"
-
-msgid "Export…"
-msgstr "Eksportuoti…"
-
-msgid "Delete"
-msgstr "Ištrinti"
-
-msgid "Create theme"
-msgstr "Sukurti temą"
-
-msgid "Copy"
-msgstr "Kopijuoti"
-
-msgid "Blur and transparency"
-msgstr "Suliejimas ir skaidrumas"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Didelis kontrastas laikinai išjungia pasirinktines spalvas ir suliejimą."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Sušvelninti foną už skydelių ir palaikomų valdiklių."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Kol aparatinis suliejimas nepasiekiamas, naudojami vientisi fonai."
-
-msgid "Flatpak themes"
-msgstr "Flatpak temos"
-
-msgid "Restore default theme"
-msgstr "Atkurti numatytąją temą"
-
-msgid "Delete this theme?"
-msgstr "Ištrinti šią temą?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Darbalaukyje vėl bus naudojama numatytoji paletė."
-
-msgid "UFlinux themes"
-msgstr "UFlinux temos"
-
-msgid "Choose a local file."
-msgstr "Pasirinkite vietinį failą."
-
-msgid "Invalid theme file"
-msgstr "Netinkamas temos failas"
-
-msgid "Custom theme"
-msgstr "Pasirinktinė tema"
-
-msgid "Dark"
-msgstr "Tamsi"
-
-msgid "View"
-msgstr "Rodinys"
-
-msgid "Sidebar"
-msgstr "Šoninė juosta"
-
-msgid "Header bar"
-msgstr "Antraštės juosta"
-
-msgid "Card"
-msgstr "Kortelė"
-
-msgid "Save and apply"
-msgstr "Įrašyti ir pritaikyti"
-
-msgid "That theme name is already in use."
-msgstr "Toks temos pavadinimas jau naudojamas."
-
-msgid "The theme library is full."
-msgstr "Temų biblioteka pilna."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Pritaikyti temas Flatpak programoms"
-
-msgid "No Flatpak apps installed."
-msgstr "Neįdiegta jokių Flatpak programų."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "Norėdami visiško GTK 3 stiliaus, įdiekite abi adw-gtk3 Flatpak temas."
-
-msgid "Could not list Flatpak apps."
-msgstr "Nepavyko gauti Flatpak programų sąrašo."
-
-msgid "Sign-in theme"
-msgstr "Prisijungimo tema"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "Taikoma visų vietiniam ir Moonlight prisijungimui. Pasirinktinės spalvos nukopijuojamos į šį įrenginį."
-
-msgid "Theme"
-msgstr "Tema"
-
-msgid "Sign-in theme saved"
-msgstr "Prisijungimo tema įrašyta"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Nutempkite langą į viršutinį vidurį ir paleiskite virš išklotinės. Norėdami išdidinti, tempkite į kitą viršutinio krašto vietą."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Tarpas aplink prigludusius langus, loginiais pikseliais"
-
-msgid "Resume recording"
-msgstr "Tęsti įrašymą"
-
-msgid "Software encoding"
-msgstr "Programinis kodavimas"
-
-msgid "High dynamic range (HDR)"
-msgstr "Didelis dinaminis diapazonas (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6 bitų spalva (tik SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Sumažina spalvų tikslumą, kad kai kuriuose ekranuose būtų galima naudoti didesnę raišką ar atnaujinimo dažnį."
-
-msgid "Plugged in"
-msgstr "Prijungus prie maitinimo"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu programos grafikos plokštė energijos taupymas didelis našumas integruota atskira grafika prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "haptics vibracija jutikliai gamepad serveris Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "spalvos presetai pasirinktinė paletė importuoti eksportuoti"
-
-msgid "highlight swatches"
-msgstr "akcentas pavyzdžiai"
-
-msgid "effects translucent glass"
-msgstr "efektai permatomas stiklas"
-
-msgid "application colors"
-msgstr "programų spalvos"
-
-msgid "login greeter colors"
-msgstr "prisijungimo pasisveikinimo spalvos"
-
-msgid "This display supports SDR output only"
-msgstr "Šis ekranas palaiko tik SDR išvestį"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Šis spartusis klavišas jau naudojamas arba nepasiekiamas."
-
-msgid "Could not start the haptics service"
-msgstr "Nepavyko paleisti haptics tarnybos"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Atidarykite nustatymus atrakintoje vietinėje sesijoje"
-
-msgid "No haptic device connected"
-msgstr "Neprijungtas joks haptinis įrenginys"
-
-msgid "Haptics service busy"
-msgstr "Haptics tarnyba užimta"
-
-msgid "Invalid window rule"
-msgstr "Netinkama lango taisyklė"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Netinkamas arba pasikartojantis klaviatūros spartusis klavišas"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "Naudokite #RRGGBB formato spalvą."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Teksto kontrastas kiekviename paviršiuje turi būti bent 4.5:1."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Pasirinkite unikalų temos pavadinimą ir 1 versijos paletę."
-
-msgid "Unknown theme or accent"
-msgstr "Nežinoma tema arba akcento spalva"
-
-msgid "Invalid application selection"
-msgstr "Netinkamas programos pasirinkimas"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Prieš įjungdami HDR išjunkite 6 bitų spalvą"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Šiame ekrane prašytas spalvų režimas nepasiekiamas"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Tikėtasi prijungto iškvietėjui priklausančio haptics lizdo"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Veikiantis branduolys nepateikia UFlinux haptics"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Nesuderinama UFlinux haptics branduolio sąsaja"
-
-msgid "Invalid controller connection"
-msgstr "Netinkamas valdiklio ryšys"
-
-msgid "Too many active haptics endpoints"
-msgstr "Per daug aktyvių haptics galinių taškų"
-
-msgid "Cannot start the haptics worker"
-msgstr "Nepavyksta paleisti haptics darbininko"
-
-msgid "Change the sign-in theme"
-msgstr "Keisti prisijungimo temą"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "Norint pakeisti prisijungimo temą būtinas administratoriaus patvirtinimas"
-
 msgid "Use a virtual haptic controller"
 msgstr "Naudoti virtualų haptinį valdiklį"
 
@@ -6367,14 +6780,47 @@ msgstr "Norint sukurti virtualų haptinį valdiklį būtina autorizacija"
 msgid "UFlinux Settings"
 msgstr "UFlinux nustatymai"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Vienas langas visam įrenginiui: tinklai ir VPN, ekranai ir jų atnaujinimo dažniai, garso įrenginiai ir Bluetooth aparatinė įranga, maitinimo profiliai ir paleidimo įrašai, spausdinimas, nuotolinis darbalaukis ir pats darbalaukis."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Vienas langas visam įrenginiui: tinklai ir VPN, ekranai ir jų atnaujinimo "
+"dažniai, garso įrenginiai ir Bluetooth aparatinė įranga, maitinimo profiliai "
+"ir paleidimo įrašai, spausdinimas, nuotolinis darbalaukis ir pats "
+"darbalaukis."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Kiekvieną pakeitimą UFlinux nustatymų tarnyba pritaiko iškart, todėl ekrane rodoma, ką įrenginys daro dabar, o ne ką darys po paleidimo iš naujo. Tas pats langas veikia ir diegimo metu; tada klausiama tik to, ko įdiegtam įrenginiui klausti nereikia."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Kiekvieną pakeitimą UFlinux nustatymų tarnyba pritaiko iškart, todėl ekrane "
+"rodoma, ką įrenginys daro dabar, o ne ką darys po paleidimo iš naujo. Tas "
+"pats langas veikia ir diegimo metu; tada klausiama tik to, ko įdiegtam "
+"įrenginiui klausti nereikia."
 
 msgid "Audio"
 msgstr "Garsas"
 
 msgid "First release shipped with UFlinux."
 msgstr "Pirmoji laida, išleista kartu su UFlinux."
+
+msgid "Screen not locked"
+msgstr "Ekranas neužrakintas"
+
+msgid "Log out to end this remote session."
+msgstr "Atsijunkite, kad užbaigtumėte šį nuotolinį seansą."
+
+msgid "The lock could not be acquired."
+msgstr "Nepavyko įgyti užrakto."
+
+#~ msgid "New Window"
+#~ msgstr "Naujas langas"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR valdiklis šiame kompozitoriuje nepasiekiamas"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Šis ekranas palaiko tik SDR išvestį"

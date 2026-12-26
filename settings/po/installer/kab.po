@@ -24,6 +24,9 @@ msgstr "Demanda tal-installatur twila wisq"
 msgid "Another UFlinux installation is already running"
 msgstr "Yenħadha UFlinux installazzjoni diġà qed tmur"
 
+msgid "Drive is in use"
+msgstr "Driv qed jintuża"
+
 msgid "Unsupported drive"
 msgstr "Driv sans sipò"
 
@@ -32,9 +35,6 @@ msgstr "Driv se biss għall-qari"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Driv fih sistemi fayl immontati jew medya live"
-
-msgid "Drive is in use"
-msgstr "Driv qed jintuża"
 
 msgid "Could not verify drive availability"
 msgstr "Ma setax jiġi vverifikat jekk id-drive huwiex disponibbli"
@@ -93,6 +93,9 @@ msgstr "Enstalasyon pakè sistèm ak bootloader"
 
 msgid "Finishing installation"
 msgstr "Qed ntemmu l-installazzjoni"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Ur nezmir ara ad nekki anagraw n ifuyla n usebded"
 
 msgid "Installation complete"
 msgstr "Enstalasyon fini"
@@ -179,8 +182,8 @@ msgstr "PReP partiçioun (8 MiB) ak sistèm fichiers boot (1 GiB)"
 msgid "New partitions"
 msgstr "Partiçioun nouvo"
 
-msgid "remaining space"
-msgstr "espas ki rete"
+msgid "LVM thin pool (remaining space)"
+msgstr "Pul LVM arqay (adig iqqimen)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Espas libre estimé après l'installation et swap"
@@ -198,15 +201,17 @@ msgstr "Tqassim tal-klaviatur"
 msgid "Account"
 msgstr "Kont"
 
+msgid "Personalize your desktop"
+msgstr "Mmel tanarit-ik"
+
+msgid "Light"
+msgstr "Afaw"
+
+msgid "Dark"
+msgstr "Aberkan"
+
 msgid "None"
 msgstr "Ula d yiwen"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux ad isider ameẓlu NVIDIA. Ales asenker ticki ad ifak usebded i wakken "
-"ad t-tesseqdceḍ. Iɣes amezwer ad yeqqim deg wumuɣ n usenker."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -305,6 +310,44 @@ msgstr "Software skippjat"
 msgid "Could not install optional software"
 msgstr "Ma tistax ninstall software opzjonel"
 
+msgid "Photography & Design"
+msgstr "Tasura d tmeẓri"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft d VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Tabadut d tbaɛt"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft d PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Tavidyut, anemi d uṭiṭ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft d LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft d OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D d usfel"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft d MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft d Blender"
+
+msgid "Office and Productivity"
+msgstr "Tawila d tarummi"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft d NoteCraft"
+
 msgid "Development"
 msgstr "Devlopman"
 
@@ -390,6 +433,15 @@ msgstr "Awal n uɛeddi"
 msgid "Repeat password"
 msgstr "Erġa' daħħal il-password"
 
+msgid "Desktop layout"
+msgstr "Taneɣmant n tnarit"
+
+msgid "Theme"
+msgstr "Aglam"
+
+msgid "Color mode"
+msgstr "Askar n yini"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Uhu"
@@ -458,6 +510,15 @@ msgstr "↑↓ Ċaqlaq · ←→ Ibdel · Enter/Space Attiva"
 msgid "English installer · selected language will be installed"
 msgstr "Installer bl-Ingliż · il-lingwa magħżula se tiġi installata"
 
+msgid "The live session is required"
+msgstr "Taqwant udam yesra-t"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui yesra atermenal amazzag"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Aseqdec: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Chikha"
 
@@ -491,6 +552,9 @@ msgstr "Nekk nettwerk"
 msgid "Network"
 msgstr "Aẓeṭṭa"
 
+msgid "Steps"
+msgstr "Etap"
+
 msgid "Try UFlinux"
 msgstr "Ipprova UFlinux"
 
@@ -500,11 +564,14 @@ msgstr "Inig tanarit tilellit war usebded n UFlinux."
 msgid "Installation details"
 msgstr "Detayi installasyon"
 
-msgid "Steps"
-msgstr "Etap"
-
 msgid "Return to installer"
 msgstr "Irji lura le installer"
+
+msgid "Use defaults"
+msgstr "Seqdec iɣewwaren inimeɣsawen"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Askar aberkan s tneɣmant d usentel UFlinux"
 
 msgid "Power"
 msgstr "Tanezmert"
@@ -628,7 +695,6 @@ msgstr "Mqayyad"
 msgid "Remove"
 msgstr "Kkes"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -641,6 +707,15 @@ msgstr "Kkes tuqqna-agi VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Iɣewwaren ulac-nsen azal [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Aselki ur yesɛi azal n [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Aselki ur yesɛi tammad n [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Tammad n [Peer] ur yesɛi ammag"
 
 msgid "Open"
 msgstr "Ldi"
@@ -657,7 +732,6 @@ msgstr "Iɣewwaren yesran aḍris UTF-8"
 msgid "The configuration file is too large"
 msgstr "Afaylu n iɣewwaren meqqar aṭṭas"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -720,7 +794,6 @@ msgstr "L-ebda Wi-Fi xarabank ma nstab"
 msgid "No wired connections"
 msgstr "L-ebda konnessjonijiet bil-wajer"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} anetwark-nniḍen ur yelli deg sswayes"
@@ -729,7 +802,6 @@ msgstr[1] "{count} yinetwark-nniḍen ur llin deg sswayes"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi awtentikazzjoni"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Nekkonnekta ma' {network}"
 
@@ -752,7 +824,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Tuqqna"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -829,7 +900,6 @@ msgstr "Rotot addizzjonali…"
 msgid "Forget this connection"
 msgstr "Nsah dan il-konnessjoni"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -904,14 +974,12 @@ msgstr "Ametri"
 msgid "Remove route"
 msgstr "Neħħi rotta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} permezz ta' {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "M'hemmx rotot attivi għal din l-interfaċċa."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -927,6 +995,17 @@ msgstr "Importa sertifikat jew miftuħ privat"
 
 msgid "Cannot read certificate"
 msgstr "Ur nezmir ad neqra asertifikat"
+
+msgid "Certificate must be PEM text"
+msgstr "Asertifikat ilaq ad yili d aḍris PEM"
+
+msgid "Certificate file is too large"
+msgstr "Afaylu n usertifikat meqqar aṭas"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Ur izmir ara ad d-iqqlim asertifikat/aselken; seqdec afaylu PEM ur nfusin "
+"ɣef 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi għall-intrapriżi"
@@ -1010,6 +1089,13 @@ msgstr "Rmu Wi-Fi uqbel anadi"
 msgid "Connection disappeared"
 msgstr "Tuqna ur teddi yara"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan yegga {key} i {name}. Yizri inmezwaru nezmer a tili ttusnesen; seḥḥu "
+"tuqqna."
+
 msgid "Not a networking operation"
 msgstr "Mačči d amahil n uẓeṭṭa"
 
@@ -1022,6 +1108,12 @@ msgstr "Jeħtieġ awtentikazzjoni"
 msgid "Invalid desktop preferences"
 msgstr "Iɣewwaren n tfelwit mačči d ihwayen"
 
+msgid "Invalid window rule"
+msgstr "Aregla n tsutla d arameɣtu"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Asegzal n uklavya d arameɣtu neɣ yettwuɛawed"
+
 msgid "Missing parent directory"
 msgstr "Akatar amaggar ulac-it"
 
@@ -1033,6 +1125,9 @@ msgstr "Ula d yiwen n wekkid yeqqnen ur yesɛi ara askar yettwasxdamen"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Iɣbel gar yiswafen ilaq ad yili ger 0 ar 128 n yikilaten"
+
+msgid "Incoming"
+msgstr "Id-meddlen"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Anadi n wuɣlanen Bluetooth yesra sdptool"
@@ -1100,6 +1195,15 @@ msgstr "Fren menu neɣ hidden i boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Iɣewwaren n usebdadu n uɛebbiɛel"
 
+msgid "Limited connectivity"
+msgstr "Tuqqna s tezwara"
+
+msgid "Disconnecting…"
+msgstr "Senser tuqqna…"
+
+msgid "Unknown"
+msgstr "Arussin"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ulac"
 
@@ -1113,15 +1217,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ulac imeslawen"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · amḍil n tuqqna yettwamḍil"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Nettuqqna ɣer {name}"
 
@@ -1131,31 +1232,35 @@ msgstr "Ula d ameslaw yella"
 msgid "Sound muted"
 msgstr "Imesli"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume}%"
 
 msgid "External power"
 msgstr "Enerġija esterna"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Tabatrimt {percent}% · tettawa"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Tabatrimt {percent}% · yettneḥfa"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Tabatrimt {percent}% · temleḥ d war"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Tabatrimt {percent}% · ur tettawa ara"
 
 msgid "Battery level unavailable"
 msgstr "Ula d awan n bṭiri yellin"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Agbur-a ur yelli ara i ukkar-nneɣ"
+
+msgid "Pointer speed is out of range"
+msgstr "Tuddut n umawal tzed ɣer beɛd n umedya"
+
+msgid "Scroll speed is out of range"
+msgstr "Tuddut n ufini tzed ɣer beɛd n umedya"
 
 msgid "Incomplete split"
 msgstr "Abḍi ur ikemmla ara"
@@ -1304,8 +1409,14 @@ msgstr "Ammag n wekran mačči d ahwyan, ameskan neɣ adig"
 msgid "Choose an advertised display mode"
 msgstr "Fren askar n wekran yettwasmektin"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Aɛeggen VRR ur yelli ara ɣef usebdad-a"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Sens ini n 6 n ibitud send sefra n HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Askar n initen i d-yeṭṭfen ulac-it ɣef ugdil-a"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ulac ipɣewwaren Adaptive-Sync deg tuqqna-a."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID ilaq ad yesɛu 1–32 n yibiten"
@@ -1342,6 +1453,12 @@ msgstr "Fren isem n tuqqna VPN ur yecudden 64 n yisekkilen"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Ammag n VPN mačči d isem n asebter neɣ adras ahwyan"
+
+msgid "{key} is not a valid value"
+msgstr "{key} mačči d azal ameɣtu"
+
+msgid "The configuration is missing {required}"
+msgstr "Aselki ur yesɛi {required}"
 
 msgid "Not a VPN action"
 msgstr "Mačči d ighawas VPN"
@@ -1409,6 +1526,9 @@ msgstr "Menuṭ n monitur yesra root"
 msgid "Invalid monitor request"
 msgstr "Aswir d arameɣtu"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Tigawt n umunuḍ teccreg ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Umonitur yuɣal-d afaz n tafat arhwant"
 
@@ -1422,8 +1542,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Umonitur ur d-ifek ara aɛeggen i tzemren ad ttwarin i tfella-a"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Umunuḍ d-yenna {actual} ticki iḍamren"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Azal i yeffren ɣef wafaz n uɛeggen n wmonitur yettwaheglen"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Ulac tiririt DDC/CI s DisplayPort MST. Seḥḥu isettren DDC/CI n umunuḍ neɣ "
+"erez tuqqna s tidet."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Amonitur yegzem neɣ tinili-s tbeddel"
@@ -1440,11 +1570,17 @@ msgstr "Adfeqqar sɛa tfella n wmonitur yettwaɛawden"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Adfeqqar sɛa tfella ur nezmir ara ad tt-id-nelmed"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ulac"
+
 msgid "A driver operation is already running"
 msgstr "Taddadut n yigmaḍen teddu yakan"
 
 msgid "PC setup is not pending"
 msgstr "Iselaken n useqdec n UMSUL ulac-iten"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Ur izmir ara ad iɣer lqem n uɣbalu n usenker n unfeck n tneflit"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Awehhi n NVIDIA initramfs yesra root ɣef x86_64"
@@ -1452,11 +1588,17 @@ msgstr "Awehhi n NVIDIA initramfs yesra root ɣef x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Yettiwaakfa anawan NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Akernil n unekcum {version} ur yesɛi ayumla inumen yettwasdaben"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Addad neɣ abrid n uferdis d arameɣbut"
 
 msgid "Invalid initramfs path"
 msgstr "Addad neɣ abrid n uferdis d arameɣbut"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Yuḍal initramfs n unfeck n tneflit"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Asnadi n yizmagen n usebdadu NVIDIA yesra root"
@@ -1476,6 +1618,21 @@ msgstr "Aselkaid n umenu n usebdadu ur d-yefki ayen"
 msgid "The package database is unreadable"
 msgstr "Taffa n isefka n yipakicen ur tezri ara"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Asnifel n inefcek n tneflit yesra anagraw x86_64 yettwasbadun"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ur yetteḥmil ara timucuḥin n tneflit NVIDIA yettwafen"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER ur yettwaqbel ara yakan i tkaddasin n tneflit NVIDIA yettwafen"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Anfeck n tneflit yetwafranen ur yelli ara kan seg uccɛeṛ n yifiksiyen"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Ur d-naf ara azamul n usebdadu NVIDIA Standard"
 
@@ -1493,6 +1650,12 @@ msgstr "Ur nezmir ara ad neɣreḍ inekcam n usekker."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Tawla ur d-tini ara userreḥ i u-GPU-a"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} yegga tigawt"
+
+msgid "{executable} timed out"
+msgstr "{executable} iḥel wakud"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ula d yiwen n ungal n usireg ur yettwamlen i tmahilt-a"
@@ -1578,6 +1741,42 @@ msgstr "Ur nezmir ara ad niniḍen yinhibituri n tezmert n unagraw"
 
 msgid "A running application is blocking this power action"
 msgstr "Asnas iteddu yeccew-d ighawas-a n tezmert"
+
+msgid "The driver refused the power limit"
+msgstr "Anfeck yrefed talast n tezzit"
+
+msgid "Could not read back the power limit"
+msgstr "Ur izmir ara ad iɣer-d telast n tezzit"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Ibenk ur yeqqim ara talast n tezzit yettwasnen"
+
+msgid "Power limits are busy"
+msgstr "Tlasiyin n tezzit llant ttent"
+
+msgid "This power limit is no longer available"
+msgstr "Talast-a n tezzit ur tellic ara"
+
+msgid "There is no original power limit to restore"
+msgstr "Ulac talast n tezzit tamezwarut ara yerrwen"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Talast n tezzit yettwasnen tzed ɣer beɛd n umedya yettwaselhan"
+
+msgid "Could not save the original power limit"
+msgstr "Ur izmir ara ad yenker talast n tezzit tamezwarut"
+
+msgid "The power management tool failed"
+msgstr "Icellem n usenker n tezzit yeclem"
+
+msgid "The power management tool timed out"
+msgstr "Tmedd tella n usenker n tezzit"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Anfeck Ryzen SMU ur yelli ara"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} mačči d tasaggazt yettwaselken"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Aglam n uzwel CUPS yettwakfa seg tugna-a"
@@ -1693,110 +1892,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Čaf UFlinux fuq kompjuter hawn"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Agbur-a ur yelli ara i ukkar-nneɣ"
+msgid "A PAM/elogind login session is required"
+msgstr "Yesra taqwant n unekcum PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Tuddut n umawal tzed ɣer beɛd n umedya"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Amsebded udam yuɣal s wayagi ur neṛǧu. Tanarit la tettwakker."
 
-msgid "Scroll speed is out of range"
-msgstr "Tuddut n ufini tzed ɣer beɛd n umedya"
+#~ msgid "remaining space"
+#~ msgstr "espas ki rete"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Ur izmir ara ad iɣer lqem n uɣbalu n usenker n unfeck n tneflit"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux ad isider ameẓlu NVIDIA. Ales asenker ticki ad ifak usebded i "
+#~ "wakken ad t-tesseqdceḍ. Iɣes amezwer ad yeqqim deg wumuɣ n usenker."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Yuḍal initramfs n unfeck n tneflit"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Asnifel n inefcek n tneflit yesra anagraw x86_64 yettwasbadun"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ur yetteḥmil ara timucuḥin n tneflit NVIDIA yettwafen"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ur yettwaqbel ara yakan i tkaddasin n tneflit NVIDIA yettwafen"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Anfeck n tneflit yetwafranen ur yelli ara kan seg uccɛeṛ n yifiksiyen"
-
-msgid "The driver refused the power limit"
-msgstr "Anfeck yrefed talast n tezzit"
-
-msgid "Could not read back the power limit"
-msgstr "Ur izmir ara ad iɣer-d telast n tezzit"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Ibenk ur yeqqim ara talast n tezzit yettwasnen"
-
-msgid "Power limits are busy"
-msgstr "Tlasiyin n tezzit llant ttent"
-
-msgid "This power limit is no longer available"
-msgstr "Talast-a n tezzit ur tellic ara"
-
-msgid "There is no original power limit to restore"
-msgstr "Ulac talast n tezzit tamezwarut ara yerrwen"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Talast n tezzit yettwasnen tzed ɣer beɛd n umedya yettwaselhan"
-
-msgid "Could not save the original power limit"
-msgstr "Ur izmir ara ad yenker talast n tezzit tamezwarut"
-
-msgid "The power management tool failed"
-msgstr "Icellem n usenker n tezzit yeclem"
-
-msgid "The power management tool timed out"
-msgstr "Tmedd tella n usenker n tezzit"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Anfeck Ryzen SMU ur yelli ara"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft d OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft d Blender"
-
-msgid "Photography & Design"
-msgstr "Tasura d tmeẓri"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft d VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Tabadut d tbaɛt"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft d PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Tavidyut, anemi d uṭiṭ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft d LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D d usfel"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft d MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Tawila d tarummi"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft d NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Aregla n tsutla d arameɣtu"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Asegzal n uklavya d arameɣtu neɣ yettwuɛawed"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Sens ini n 6 n ibitud send sefra n HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Askar n initen i d-yeṭṭfen ulac-it ɣef ugdil-a"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Aɛeggen VRR ur yelli ara ɣef usebdad-a"

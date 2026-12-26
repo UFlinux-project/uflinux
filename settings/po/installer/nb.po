@@ -24,6 +24,9 @@ msgstr "Installerforespørsel for stor"
 msgid "Another UFlinux installation is already running"
 msgstr "En annen UFlinux-installasjon kjører allerede"
 
+msgid "Drive is in use"
+msgstr "Drevet er i bruk"
+
 msgid "Unsupported drive"
 msgstr "Ustøttet drev"
 
@@ -32,9 +35,6 @@ msgstr "Drevet er skrivebeskyttet"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Drevet inneholder montert filsystemer eller levende medier"
-
-msgid "Drive is in use"
-msgstr "Drevet er i bruk"
 
 msgid "Could not verify drive availability"
 msgstr "Kunne ikke verifisere drevtilgjengelighet"
@@ -93,6 +93,9 @@ msgstr "Installerer systempakker og oppstartslaster"
 
 msgid "Finishing installation"
 msgstr "Fullfører installasjon"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Kunne ikke avmontere et filsystem fra installasjonen"
 
 msgid "Installation complete"
 msgstr "Installasjon fullført"
@@ -177,8 +180,8 @@ msgstr "PReP partisjon (8 MiB) og bootfilsystem (1 GiB)"
 msgid "New partitions"
 msgstr "Nye partisjoner"
 
-msgid "remaining space"
-msgstr "gjenstående plass"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM-tyntpool (plass som er igjen)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Anslått ledig plass etter installasjon og swap"
@@ -196,15 +199,17 @@ msgstr "Tastaturlayout"
 msgid "Account"
 msgstr "Konto"
 
+msgid "Personalize your desktop"
+msgstr "Tilpass skrivebordet ditt"
+
+msgid "Light"
+msgstr "Lys"
+
+msgid "Dark"
+msgstr "Mørk"
+
 msgid "None"
 msgstr "Ingen"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux vil laste ned NVIDIA-driveren. Start på nytt etter oppsett for å "
-"bruke den. Standardkjernen forblir tilgjengelig i oppstartsmenyen."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -303,6 +308,44 @@ msgstr "Hoppet over programvare"
 msgid "Could not install optional software"
 msgstr "Kunne ikke installere valgfri programvare"
 
+msgid "Photography & Design"
+msgstr "Fotografering & design"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft og VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Layout og publisering"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft og PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animasjon og lyd"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft og LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft og OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD og tilvirkning"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft og MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft og Blender"
+
+msgid "Office and Productivity"
+msgstr "Kontor og produktivitet"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft og NoteCraft"
+
 msgid "Development"
 msgstr "Utvikling"
 
@@ -389,6 +432,15 @@ msgstr "Passord"
 msgid "Repeat password"
 msgstr "Gjenta passord"
 
+msgid "Desktop layout"
+msgstr "Skrivebordslayout"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Fargemodus"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Nei"
@@ -458,6 +510,15 @@ msgstr "↑↓ Flytt · ←→ Endre · Enter/Mellomrom Aktiver"
 msgid "English installer · selected language will be installed"
 msgstr "Engelsk installerer · valgt språk vil bli installert"
 
+msgid "The live session is required"
+msgstr "Live-økten er nødvendig"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui krever en interaktiv terminal"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Bruk: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Søk"
@@ -491,6 +552,9 @@ msgstr "Koble til et nettverk"
 msgid "Network"
 msgstr "Nettverk"
 
+msgid "Steps"
+msgstr "Steg"
+
 msgid "Try UFlinux"
 msgstr "Prøv UFlinux"
 
@@ -500,11 +564,14 @@ msgstr "Utforsk live-skrivebordet uten å installere UFlinux."
 msgid "Installation details"
 msgstr "Installasjonsdetaljer"
 
-msgid "Steps"
-msgstr "Steg"
-
 msgid "Return to installer"
 msgstr "Tilbake til installasjonsprogrammet"
+
+msgid "Use defaults"
+msgstr "Bruk standardverdier"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Mørk modus med UFlinux-oppsett og -tema"
 
 msgid "Power"
 msgstr "Strøm"
@@ -629,7 +696,6 @@ msgstr "Frakoblet"
 msgid "Remove"
 msgstr "Fjern"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -642,6 +708,15 @@ msgstr "Fjerne denne VPN-tilkoblingen?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Oppsettet mangler en [Interface]-verdi"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Oppsettet mangler en [Peer]-verdi"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Oppsettet har ikke noe [Peer]-sluttpunkt"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer]-sluttpunktet har ingen vert"
 
 msgid "Open"
 msgstr "Åpne"
@@ -658,7 +733,6 @@ msgstr "Oppsettet må være UTF-8-tekst"
 msgid "The configuration file is too large"
 msgstr "Oppsettsfilen er for stor"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -722,7 +796,6 @@ msgstr "Ingen Wi-Fi-nettverk funnet"
 msgid "No wired connections"
 msgstr "Ingen kabeltilkoblinger"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} nettverk til er ikke oppført"
@@ -731,7 +804,6 @@ msgstr[1] "{count} nettverk til er ikke oppført"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentisering"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Koble til {network}"
 
@@ -754,7 +826,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Tilkobling"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -832,7 +903,6 @@ msgstr "Ytterligere ruter…"
 msgid "Forget this connection"
 msgstr "Glem denne tilkoblingen"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -908,14 +978,12 @@ msgstr "Metrikk"
 msgid "Remove route"
 msgstr "Fjern rute"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ingen aktive ruter for denne grensesnittet."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -931,6 +999,16 @@ msgstr "Importer sertifikat eller privat nøkkel"
 
 msgid "Cannot read certificate"
 msgstr "Kan ikke lese sertifikat"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikatet må være PEM-tekst"
+
+msgid "Certificate file is too large"
+msgstr "Sertifikatfilen er for stor"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Sertifikat/nøkkel kan ikke importeres; bruk en PEM-fil på mindre enn 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi for bedrifter"
@@ -1013,6 +1091,13 @@ msgstr "Slå på Wi-Fi før søk"
 msgid "Connection disappeared"
 msgstr "Tilkobling mislyktes"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan avviste {key} for {name}. Tidligere felter kan allerede ha blitt "
+"brukt; kontroller tilkoblingen."
+
 msgid "Not a networking operation"
 msgstr "Ikke en nettverksoperasjon"
 
@@ -1025,6 +1110,12 @@ msgstr "Autentisering kreves"
 msgid "Invalid desktop preferences"
 msgstr "Ugyldige skrivebordsinnstillinger"
 
+msgid "Invalid window rule"
+msgstr "Ugyldig vindusregel"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Ugyldig eller duplisert tastatursnarvei"
+
 msgid "Missing parent directory"
 msgstr "Foreldermappen mangler"
 
@@ -1036,6 +1127,9 @@ msgstr "Ingen tilkoblet skjerm har en brukbar modus"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Mellomrom mellom vinduer må være mellom 0 og 128 piksler"
+
+msgid "Incoming"
+msgstr "Innkommende"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Søk etter Bluetooth-tjenester krever sdptool"
@@ -1103,6 +1197,15 @@ msgstr "Velg menu eller hidden for boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Oppstartsoppsettet er opptatt"
 
+msgid "Limited connectivity"
+msgstr "Begrenset tilkobling"
+
+msgid "Disconnecting…"
+msgstr "Kobler fra…"
+
+msgid "Unknown"
+msgstr "Ukjent"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf utilgjengelig"
 
@@ -1116,15 +1219,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Lyd er utilgjengelig"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · begrenset tilkobling"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kobler til {name}"
 
@@ -1134,31 +1234,35 @@ msgstr "Lyd utilgjengelig"
 msgid "Sound muted"
 msgstr "Lyd"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
 msgid "External power"
 msgstr "Ekstern strøm"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batteri {percent}% · lader"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batteri {percent}% · tommer for strøm"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batteri {percent}% · fullt ladet"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batteri {percent}% · lader ikke"
 
 msgid "Battery level unavailable"
 msgstr "Batterinivå utilgjengelig"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Denne innstillingen er utilgjengelig for denne enhetstypen"
+
+msgid "Pointer speed is out of range"
+msgstr "Pekerhastighet er utenfor området"
+
+msgid "Scroll speed is out of range"
+msgstr "Rullehastighet er utenfor området"
 
 msgid "Incomplete split"
 msgstr "Ufullstendig deling"
@@ -1307,8 +1411,14 @@ msgstr "Ugyldig skala, orientering eller posisjon for skjermen"
 msgid "Choose an advertised display mode"
 msgstr "Velg en skjermmodus som kunngjøres"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR-kontroll er ikke tilgjengelig i denne komposittoren"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Slå av 6-bits farge før HDR slås på"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Den valgte fargemodusen er utilgjengelig på denne skjermen"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ingen Adaptive-Sync-moduser er tilgjengelige på denne tilkoblingen."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID må inneholde 1–32 byte"
@@ -1345,6 +1455,12 @@ msgstr "Gi VPN-tilkoblingen et navn på inntil 64 tegn"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN-endepunktet er ikke et gyldig vertsnavn eller adresse"
+
+msgid "{key} is not a valid value"
+msgstr "{key} er ikke en gyldig verdi"
+
+msgid "The configuration is missing {required}"
+msgstr "Oppsettet mangler {required}"
 
 msgid "Not a VPN action"
 msgstr "Ikke en VPN-handling"
@@ -1413,6 +1529,9 @@ msgstr "Tilgang til skjermmaskinvare krever root"
 msgid "Invalid monitor request"
 msgstr "Ugyldig modus"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Skjermhandlingen mislyktes ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Skjermen returnerte et ugyldig område for lysstyrke"
 
@@ -1426,8 +1545,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Skjermen har ingen skrivbar kontroll for denne funksjonen"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Skjermen rapporterte {actual} etter skrivingen"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Verdien er utenfor det støttede kontrollområdet for skjermen"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Fikk ikke noe DDC/CI-svar over DisplayPort MST. Kontroller skjermens "
+"DDC/CI-innstilling eller prøv en direkte tilkobling."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitoren ble frakoblet eller identiteten endret seg"
@@ -1444,11 +1573,17 @@ msgstr "Profilen inneholder en duplisert skjermfunksjon"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profilen inneholder en funksjon som ikke kan gjenopprettes"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} er utilgjengelig"
+
 msgid "A driver operation is already running"
 msgstr "Innstillingstjenesten kjører allerede"
 
 msgid "PC setup is not pending"
 msgstr "PC-oppsettet venter ikke"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Kunne ikke lese versjonen av oppstartskjernen til grafikkdriveren"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Klargjøring av NVIDIA initramfs krever root på x86_64"
@@ -1456,11 +1591,17 @@ msgstr "Klargjøring av NVIDIA initramfs krever root på x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA-kernelen mangler"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Oppstartskjernen {version} har ingen matchende installerte moduler"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Ugyldig tjeneste eller sti for elementet"
 
 msgid "Invalid initramfs path"
 msgstr "Ugyldig tjeneste eller sti for elementet"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Grafikkdriver-initramfs mangler"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Overføring av NVIDIA-oppstartsoppføringer krever root"
@@ -1480,6 +1621,21 @@ msgstr "Generatoren av oppstartsmenyen lagde ingen oppføringer"
 msgid "The package database is unreadable"
 msgstr "Pakedatabasen er uleselig"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Bytte av grafikkdrivere krever et installert x86_64-system"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA støtter ikke alle funne NVIDIA-skjermkort"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER er ikke kvalifisert for alle funne NVIDIA-skjermkort ennå"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Den valgte grafikkdriveren er midlertidig utilgjengelig fra pakkebrønnen"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-oppstartsoppføringen ble ikke funnet"
 
@@ -1498,6 +1654,12 @@ msgstr "Oppstartsoppføringene kunne ikke leses."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kjernen rapporterte ikke en opplåsing for denne GPU-en"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} avviste handlingen"
+
+msgid "{executable} timed out"
+msgstr "{executable} fikk tidsavbrudd"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ingen autorisasjonsregel er definert for denne handlingen"
@@ -1585,6 +1747,42 @@ msgstr "Kunne ikke inspisere systemets strømhemmere"
 
 msgid "A running application is blocking this power action"
 msgstr "Et program som kjører, blokkerer denne strømhandlingen"
+
+msgid "The driver refused the power limit"
+msgstr "Driveren avslo effektgrensen"
+
+msgid "Could not read back the power limit"
+msgstr "Kunne ikke lese effektgrensen tilbake"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Varemaskinen beholdt ikke den forespurte effektgrensen"
+
+msgid "Power limits are busy"
+msgstr "Effektgrenser er opptatt"
+
+msgid "This power limit is no longer available"
+msgstr "Effektgrensen er ikke lenger tilgjengelig"
+
+msgid "There is no original power limit to restore"
+msgstr "Det finnes ingen original effektgrense å gjenopprette"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Den forespurte effektgrensen er utenfor det justerbare området"
+
+msgid "Could not save the original power limit"
+msgstr "Kunne ikke lagre original effektgrense"
+
+msgid "The power management tool failed"
+msgstr "Effektstyringsverktøyet feilet"
+
+msgid "The power management tool timed out"
+msgstr "Effektstyringsverktøyet fikk tidsavbrudd"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU-driveren er utilgjengelig"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} er ikke en konfigurert skriver"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "CUPS-testssiden mangler i dette bildet"
@@ -1699,110 +1897,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Installer UFlinux på denne datamaskinen"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Denne innstillingen er utilgjengelig for denne enhetstypen"
+msgid "A PAM/elogind login session is required"
+msgstr "En PAM/elogind-innloggingssesjon kreves"
 
-msgid "Pointer speed is out of range"
-msgstr "Pekerhastighet er utenfor området"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Live-installeren avsluttet uventet. Starter skrivebordet."
 
-msgid "Scroll speed is out of range"
-msgstr "Rullehastighet er utenfor området"
+#~ msgid "remaining space"
+#~ msgstr "gjenstående plass"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Kunne ikke lese versjonen av oppstartskjernen til grafikkdriveren"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux vil laste ned NVIDIA-driveren. Start på nytt etter oppsett for å "
+#~ "bruke den. Standardkjernen forblir tilgjengelig i oppstartsmenyen."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Grafikkdriver-initramfs mangler"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Bytte av grafikkdrivere krever et installert x86_64-system"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA støtter ikke alle funne NVIDIA-skjermkort"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER er ikke kvalifisert for alle funne NVIDIA-skjermkort ennå"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Den valgte grafikkdriveren er midlertidig utilgjengelig fra pakkebrønnen"
-
-msgid "The driver refused the power limit"
-msgstr "Driveren avslo effektgrensen"
-
-msgid "Could not read back the power limit"
-msgstr "Kunne ikke lese effektgrensen tilbake"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Varemaskinen beholdt ikke den forespurte effektgrensen"
-
-msgid "Power limits are busy"
-msgstr "Effektgrenser er opptatt"
-
-msgid "This power limit is no longer available"
-msgstr "Effektgrensen er ikke lenger tilgjengelig"
-
-msgid "There is no original power limit to restore"
-msgstr "Det finnes ingen original effektgrense å gjenopprette"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Den forespurte effektgrensen er utenfor det justerbare området"
-
-msgid "Could not save the original power limit"
-msgstr "Kunne ikke lagre original effektgrense"
-
-msgid "The power management tool failed"
-msgstr "Effektstyringsverktøyet feilet"
-
-msgid "The power management tool timed out"
-msgstr "Effektstyringsverktøyet fikk tidsavbrudd"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU-driveren er utilgjengelig"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft og OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft og Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografering & design"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft og VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Layout og publisering"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft og PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, animasjon og lyd"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft og LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD og tilvirkning"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft og MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Kontor og produktivitet"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft og NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Ugyldig vindusregel"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Ugyldig eller duplisert tastatursnarvei"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Slå av 6-bits farge før HDR slås på"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Den valgte fargemodusen er utilgjengelig på denne skjermen"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR-kontroll er ikke tilgjengelig i denne komposittoren"

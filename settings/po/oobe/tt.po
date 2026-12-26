@@ -66,8 +66,30 @@ msgstr "Клавиатура расламасы"
 msgid "Account"
 msgstr "Хисап язмасы"
 
+msgid "Personalize your desktop"
+msgstr "Эш өстәлеңезне шәхсиләштерегез"
+
+msgid "Light"
+msgstr "Якты"
+
+msgid "Dark"
+msgstr "Караңгы"
+
 msgid "None"
 msgstr "Юк"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux NVIDIA драйверын йөкләп алачак. Куллану өчен урнаштырудан соң яңадан"
+"йөкләгез. Стандарт kernel йөкләү менюсында кулланыла торган булып кала."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Офлайн. NVIDIA драйверын соңрак Күренешләрдә урнаштырыгыз."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA графикасы ачыкланды"
 
 msgid "Invalid user name"
 msgstr "Кулланучы исеме дөрес түгел"
@@ -137,6 +159,44 @@ msgstr "Узып киткән программалар"
 
 msgid "Could not install optional software"
 msgstr "Сайланма программаларны урнаштырып булмады"
+
+msgid "Photography & Design"
+msgstr "Фотосурәт һәм дизайн"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft һәм VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Бит төзелеше һәм нәшер итү"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft һәм PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Видео, анимация һәм аудио"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft һәм LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft һәм OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD һәм җитештерү"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft һәм MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft һәм Blender"
+
+msgid "Office and Productivity"
+msgstr "Офис һәм нәтиҗәлелек"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft һәм NoteCraft"
 
 msgid "Development"
 msgstr "Үсеш"
@@ -222,6 +282,15 @@ msgstr "Пароль"
 msgid "Repeat password"
 msgstr "Парольне кабатлагыз"
 
+msgid "Desktop layout"
+msgstr "Эш өстәле урнашуы"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Color mode"
+msgstr "Төс режимы"
+
 msgid "Back"
 msgstr "Артка"
 
@@ -261,6 +330,12 @@ msgstr ""
 "Урнаштыру инглиз телендә дәвам итәчәк. Сездәге өстәл сайланган телне "
 "кулланыр."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui интерактив терминал таләп итә"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Куллану: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Эзләү"
 
@@ -278,6 +353,12 @@ msgstr "Клавиатура төймәләре тезелеше кулланы�
 
 msgid "Sign in with your new account to continue."
 msgstr "Дәвам итү өчен яңа хисап язмасыгыз белән керегез."
+
+msgid "Use defaults"
+msgstr "Килем кыйммәтләрне куллану"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux урнашуы һәм темасы белән караңгы режим"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux урнаштыру"
@@ -421,7 +502,6 @@ msgstr "Тоташу өзелгән"
 msgid "Remove"
 msgstr "Бетерү"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -434,6 +514,15 @@ msgstr "Бу VPN тоташуын бетерергәме?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Конфигурациядә [Interface] кыйммәте юк"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Көйләнештә [Peer] кыйммәте юк"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Көйләнештә [Peer] Endpoint юк"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint кыйммәтендә хост юк"
 
 msgid "Open"
 msgstr "Ачу"
@@ -450,7 +539,6 @@ msgstr "Конфигурация UTF-8 текст булырга тиеш"
 msgid "The configuration file is too large"
 msgstr "Конфигурация файлы бик зур"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -515,7 +603,6 @@ msgstr "Wi-Fi рәсәйләре табылмады"
 msgid "No wired connections"
 msgstr "Кабельле тоташулар юк"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Тагын {count} челтәр исемлектә күрсәтелмәгән"
@@ -523,7 +610,6 @@ msgstr[0] "Тагын {count} челтәр исемлектә күрсәтелм
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификациясе"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} рәсәенә тоташу"
 
@@ -544,7 +630,6 @@ msgstr "Ачык рәсәй өчен парольне буш калдырыгы�
 msgid "Connection"
 msgstr "Тоташу"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -621,7 +706,6 @@ msgstr "Өстәмә юллар…"
 msgid "Forget this connection"
 msgstr "Бу тоташуны оныту"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -696,14 +780,12 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Юлны бетерү"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} аша · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Бу интерфейс өчен актив юллар юк."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -719,6 +801,16 @@ msgstr "Сертификат яки шәхси ачкычны импортлау
 
 msgid "Cannot read certificate"
 msgstr "Сертификатны укып булмады"
+
+msgid "Certificate must be PEM text"
+msgstr "Сертификат PEM тексты булырга тиеш"
+
+msgid "Certificate file is too large"
+msgstr "Сертификат файлы бик зур"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Сертификат/ачкычны эртеп булмады; 128 KiB-тан кечерәк PEM файлы кулланыгыз"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоратив Wi-Fi"
@@ -773,38 +865,27 @@ msgstr "Баштагы кулланучы исеме белән урнаштыр
 msgid "Choose a user name that is not already in use"
 msgstr "Кулланылмый торган кулланучы исеме сайлагыз"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft һәм OBS Studio"
+msgid "Limited connectivity"
+msgstr "Чикләнгән тоташу"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft һәм Blender"
+msgid "Disconnecting…"
+msgstr "Тоташу өзелә…"
 
-msgid "Photography & Design"
-msgstr "Фотосурәт һәм дизайн"
+msgid "Unknown"
+msgstr "Bilgesez"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft һәм VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan мөмкин түгел"
 
-msgid "Layout and Publishing"
-msgstr "Бит төзелеше һәм нәшер итү"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Яшерен рәсәй табылмады. Аның исемен, сигналын һәм радио халәтен тикшерегез,"
+"аннары яңадан эзләгез."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft һәм PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN мөмкин түгел"
 
-msgid "Video, Animation and Audio"
-msgstr "Видео, анимация һәм аудио"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft һәм LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD һәм җитештерү"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft һәм MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Офис һәм нәтиҗәлелек"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft һәм NoteCraft"
+msgid "Not a networking operation"
+msgstr "Бу челтәр гамәле түгел"

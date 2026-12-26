@@ -24,6 +24,9 @@ msgstr "درخواست نصب‌کننده بیش از حد بزرگ است"
 msgid "Another UFlinux installation is already running"
 msgstr "یک نصب دیگر از UFlinux در حال اجراست"
 
+msgid "Drive is in use"
+msgstr "درایو در حال استفاده است"
+
 msgid "Unsupported drive"
 msgstr "درایو پشتیبانی نمی‌شود"
 
@@ -32,9 +35,6 @@ msgstr "درایو فقط‌خواندنی است"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "درایو حاوی سیستم‌های فایل یا رسانه‌های زنده‌ی مونتاژشده است"
-
-msgid "Drive is in use"
-msgstr "درایو در حال استفاده است"
 
 msgid "Could not verify drive availability"
 msgstr "امکان تأیید در دسترس بودن درایو وجود ندارد"
@@ -92,6 +92,9 @@ msgstr "نصب بسته‌های سیستم و بوت‌لودر"
 
 msgid "Finishing installation"
 msgstr "پایان نصب"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "جدا کردن سامانهٔ پروندهٔ نصب ممکن نشد"
 
 msgid "Installation complete"
 msgstr "نصب کامل شد"
@@ -177,8 +180,8 @@ msgstr "پارتیشن PReP (8 MiB) و سیستم فایل بوت (1 GiB)"
 msgid "New partitions"
 msgstr "پارتیشن‌های جدید"
 
-msgid "remaining space"
-msgstr "فضای باقی‌مانده"
+msgid "LVM thin pool (remaining space)"
+msgstr "مخزن نازک LVM (فضای باقی‌مانده)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "تخمین فضای آزاد پس از نصب و سوآپ"
@@ -196,16 +199,17 @@ msgstr "چیدمان صفحه‌کلید"
 msgid "Account"
 msgstr "حساب کاربری"
 
+msgid "Personalize your desktop"
+msgstr "میز کار خود را شخصی‌سازی کنید"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
 msgid "None"
 msgstr "هیچ‌کدام"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux درایور NVIDIA را دانلود خواهد کرد. پس از راه‌اندازی برای استفاده از "
-"آن، سیستم را راه‌اندازی مجدد کنید. هسته پیش‌فرض همچنان در منوی بوت در دسترس "
-"خواهد بود."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -302,6 +306,44 @@ msgstr "نرم‌افزارهای ردشده"
 msgid "Could not install optional software"
 msgstr "امکان نصب نرم‌افزارهای اختیاری وجود ندارد"
 
+msgid "Photography & Design"
+msgstr "عکاسی & طراحی"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft و VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "صفحه‌آرایی و نشر"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft و PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ویدیو، پویانمایی و صدا"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft و LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft و OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD سه‌بعدی و ساخت"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft و MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft و Blender"
+
+msgid "Office and Productivity"
+msgstr "اداری و بهره‌وری"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft و NoteCraft"
+
 msgid "Development"
 msgstr "توسعه"
 
@@ -387,6 +429,15 @@ msgstr "گذرواژه"
 msgid "Repeat password"
 msgstr "تکرار گذرواژه"
 
+msgid "Desktop layout"
+msgstr "چیدمان میز کار"
+
+msgid "Theme"
+msgstr "پوسته"
+
+msgid "Color mode"
+msgstr "حالت رنگ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "نه"
@@ -455,6 +506,15 @@ msgstr "↑↓ جابه‌جایی · ←→ تغییر · Enter/Space فعال�
 msgid "English installer · selected language will be installed"
 msgstr "نصب‌کننده انگلیسی · زبان انتخاب‌شده نصب خواهد شد"
 
+msgid "The live session is required"
+msgstr "نشست زنده لازم است"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui به یک پایانهٔ تعاملی نیاز دارد"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "استفاده: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "جست‌وجو"
@@ -488,6 +548,9 @@ msgstr "اتصال به شبکه"
 msgid "Network"
 msgstr "شبکه"
 
+msgid "Steps"
+msgstr "مراحل"
+
 msgid "Try UFlinux"
 msgstr "آزمایش UFlinux"
 
@@ -497,11 +560,14 @@ msgstr "کشف دسکتاپ زنده بدون نصب UFlinux."
 msgid "Installation details"
 msgstr "جزئیات نصب"
 
-msgid "Steps"
-msgstr "مراحل"
-
 msgid "Return to installer"
 msgstr "بازگشت به نصب‌کننده"
+
+msgid "Use defaults"
+msgstr "استفاده از پیش‌فرض‌ها"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "حالت تیره با چیدمان و پوستهٔ UFlinux"
 
 msgid "Power"
 msgstr "برق"
@@ -625,7 +691,6 @@ msgstr "اتصال قطع شد"
 msgid "Remove"
 msgstr "برداشتن"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -638,6 +703,15 @@ msgstr "این اتصال VPN حذف شود?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "یک مقدار [Interface] در پیکربندی وجود ندارد"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "یک مقدار [Peer] در پیکربندی وجود ندارد"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "پیکربندی نقطهٔ پایانی [Peer] ندارد"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "نقطهٔ پایانی [Peer] میزبان ندارد"
 
 msgid "Open"
 msgstr "گشودن"
@@ -654,7 +728,6 @@ msgstr "پیکربندی باید متن UTF-8 باشد"
 msgid "The configuration file is too large"
 msgstr "پروندهٔ پیکربندی بیش از حد بزرگ است"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -718,7 +791,6 @@ msgstr "هیچ شبکهٔ Wi-Fi پیدا نشد"
 msgid "No wired connections"
 msgstr "اتصال سیمی وجود ندارد"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} شبکهٔ دیگر فهرست نشده است"
@@ -727,7 +799,6 @@ msgstr[1] "{count} شبکهٔ دیگر فهرست نشده است"
 msgid "Wi-Fi authentication"
 msgstr "احراز هویت Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "اتصال به {network}"
 
@@ -748,7 +819,6 @@ msgstr "برای شبکه باز، گذرواژه را خالی بگذارید. 
 msgid "Connection"
 msgstr "اتصال"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -825,7 +895,6 @@ msgstr "مسیرهای اضافی…"
 msgid "Forget this connection"
 msgstr "فراموش کردن این اتصال"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -900,14 +969,12 @@ msgstr "متریک"
 msgid "Remove route"
 msgstr "برداشتن مسیر"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} از طریق {gateway} · متریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "مسیر فعالی برای این رابط وجود ندارد."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -923,6 +990,15 @@ msgstr "استوراج گواهی یا کلید خصوصی"
 
 msgid "Cannot read certificate"
 msgstr "گواهی خوانده نمی‌شود"
+
+msgid "Certificate must be PEM text"
+msgstr "گواهی باید متن PEM باشد"
+
+msgid "Certificate file is too large"
+msgstr "فایل گواهی بیش از حد بزرگ است"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "گواهی/کلید وارد نشد؛ از یک فایل PEM کوچک‌تر از 128 KiB استفاده کنید"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi سازمانی"
@@ -1004,6 +1080,13 @@ msgstr "پیش از پویش، Wi-Fi را روشن کنید"
 msgid "Connection disappeared"
 msgstr "اتّصال شکست خورد"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan مقدار {key} را برای {name} نپذیرفت. ممکن است فیلدهای قبلی اعمال شده "
+"باشند؛ اتصال را بررسی کنید."
+
 msgid "Not a networking operation"
 msgstr "این یک عملیات شبکه نیست"
 
@@ -1016,6 +1099,12 @@ msgstr "احراز هویت لازم است"
 msgid "Invalid desktop preferences"
 msgstr "ترجیحات رومیز نامعتبر"
 
+msgid "Invalid window rule"
+msgstr "قاعده پنجره نامعتبر"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "میان‌بر صفحه‌کلید نامعتبر یا تکراری"
+
 msgid "Missing parent directory"
 msgstr "پوشهٔ والد موجود نیست"
 
@@ -1027,6 +1116,9 @@ msgstr "هیچ نمایشگر متصلی حالت قابل استفاده ندا
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "فاصلهٔ پنجره‌ها باید بین 0 و 128 پیکسل باشد"
+
+msgid "Incoming"
+msgstr "واردش"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "جست‌وجوی سرویس‌های بلوتوث به sdptool نیاز دارد"
@@ -1094,6 +1186,15 @@ msgstr "برای boot_menu مقدار menu یا hidden را انتخاب کنی�
 msgid "Boot configuration has not been read yet"
 msgstr "پیکربندی بوت مشغول است"
 
+msgid "Limited connectivity"
+msgstr "اتصال محدود"
+
+msgid "Disconnecting…"
+msgstr "در حال قطع اتصال…"
+
+msgid "Unknown"
+msgstr "نامشخص"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf در دسترس نیست"
 
@@ -1107,15 +1208,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "صدا در دسترس نیست"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · اتصال محدود"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "در حال اتصال به {name}"
 
@@ -1125,31 +1223,35 @@ msgstr "صوت در دسترس نیست"
 msgid "Sound muted"
 msgstr "صدا"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "میزان صدا {volume}٪"
 
 msgid "External power"
 msgstr "برق شهری"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "باتری {percent}٪ · در حال شارژ"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "باتری {percent}٪ · در حال تخلیه"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "باتری {percent}٪ · کاملاً شارژ شده"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "باتری {percent}٪ · در حال شارژ نیست"
 
 msgid "Battery level unavailable"
 msgstr "سطح باتری در دسترس نیست"
+
+msgid "This setting is unavailable for this device type"
+msgstr "این تنظیم برای این نوع دستگاه در دسترس نیست"
+
+msgid "Pointer speed is out of range"
+msgstr "سرعت اشاره‌گر خارج از بازه است"
+
+msgid "Scroll speed is out of range"
+msgstr "سرعت اسکرول خارج از بازه است"
 
 msgid "Incomplete split"
 msgstr "تقسیم ناقص"
@@ -1298,8 +1400,14 @@ msgstr "مقیاس، جهت یا موقعیت نمایشگر نامعتبر"
 msgid "Choose an advertised display mode"
 msgstr "یک حالت نمایشگر اعلام‌شده انتخاب کنید"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "کنترل VRR روی این ترکیب‌کننده در دسترس نیست"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "پیش از فعال کردن HDR، رنگ 6بیتی را خاموش کنید"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "حالت رنگ درخواستی روی این نمایشگر در دسترس نیست"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "در این اتصال حالت Adaptive-Sync موجود نیست."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID باید 1–32 بایت داشته باشد"
@@ -1336,6 +1444,12 @@ msgstr "به اتصال VPN نامی با حداکثر 64 نویسه بدهید"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "نقطهٔ پایانی VPN یک نام میزبان یا نشانی معتبر نیست"
+
+msgid "{key} is not a valid value"
+msgstr "{key} مقدار معتبری نیست"
+
+msgid "The configuration is missing {required}"
+msgstr "{required} در پیکربندی وجود ندارد"
 
 msgid "Not a VPN action"
 msgstr "این یک اقدام VPN نیست"
@@ -1403,6 +1517,9 @@ msgstr "دسترسی به سخت‌افزار نمایشگر به root نیاز 
 msgid "Invalid monitor request"
 msgstr "حالت نامعتبر است"
 
+msgid "Monitor operation failed ({status})"
+msgstr "عملیات مانیتور ناموفق بود ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "نمایشگر یک بازهٔ روشنایی نامعتبر برگرداند"
 
@@ -1416,8 +1533,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "نمایشگر کنترلی قابل نوشتن برای این ویژگی ارائه نمی‌کند"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "مانیتور پس از نوشتن {actual} را گزارش کرد"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "مقدار خارج از بازهٔ پشتیبانی‌شدهٔ کنترل نمایشگر است"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"از طریق DisplayPort MST پاسخی از DDC/CI دریافت نشد. تنظیم DDC/CI مانیتور را "
+"بررسی کنید یا اتصال مستقیم را بیازمایید."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "مانیتور قطع شد یا هویتش تغییر کرد"
@@ -1434,11 +1561,17 @@ msgstr "پروفایل یک ویژگی تکراری نمایشگر دارد"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "پروفایل ویژگی‌ای دارد که قابل بازگردانی نیست"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP ‏{code} در دسترس نیست"
+
 msgid "A driver operation is already running"
 msgstr "سرویس تنظیمات از قبل در حال اجرا است"
 
 msgid "PC setup is not pending"
 msgstr "تنظیم رایانه در انتظار نیست"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "خواندن نسخه هسته بوت راه‌انداز گرافیک ممکن نبود"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "آماده‌سازی initramfs NVIDIA روی x86_64 به root نیاز دارد"
@@ -1446,11 +1579,17 @@ msgstr "آماده‌سازی initramfs NVIDIA روی x86_64 به root نیاز 
 msgid "The NVIDIA kernel is missing"
 msgstr "هستهٔ NVIDIA وجود ندارد"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "هستهٔ راه‌انداز {version} هیچ ماژول نصب‌شدهٔ سازگاری ندارد"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "سرویس یا مسیر آیتم نامعتبر است"
 
 msgid "Invalid initramfs path"
 msgstr "سرویس یا مسیر آیتم نامعتبر است"
+
+msgid "Missing graphics driver initramfs"
+msgstr "initramfs راه‌انداز گرافیک غایب است"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "مهاجرت ورودی‌های بوت NVIDIA به root نیاز دارد"
@@ -1470,6 +1609,21 @@ msgstr "تولیدکنندهٔ فهرست بوت هیچ ورودی‌ای تول
 msgid "The package database is unreadable"
 msgstr "پایگاه داده بسته‌ها ناخوانا است"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "تغییر راه‌انداز گرافیک به یک سیستم x86_64 نصب‌شده نیاز دارد"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA از همه کارت‌های گرافیک NVIDIA شناسایی‌شده پشتیبانی نمی‌کند"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER هنوز برای همه کارت‌های گرافیک NVIDIA شناسایی‌شده واجد شرایط نشده است"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "راه‌انداز گرافیک انتخاب‌شده موقتاً از مخزن بسته در دسترس نیست"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "ورودی بوت NVIDIA Standard یافت نشد"
 
@@ -1487,6 +1641,12 @@ msgstr "خواندن ورودی‌های راه‌اندازی ممکن نبود
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "هسته برای این GPU قفل‌گشایی گزارش نکرد"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} عملیات را رد کرد"
+
+msgid "{executable} timed out"
+msgstr "مهلت {executable} به پایان رسید"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "هیچ قانون مجوزی برای این عملیات تعریف نشده است"
@@ -1574,6 +1734,42 @@ msgstr "بازرسی مهارکننده‌های برق سیستم ممکن نی
 
 msgid "A running application is blocking this power action"
 msgstr "یک برنامه در حال اجرا این اقدام برق را مسدود کرده است"
+
+msgid "The driver refused the power limit"
+msgstr "راه‌انداز محدودیت توان را رد کرد"
+
+msgid "Could not read back the power limit"
+msgstr "خواندن مجدد محدودیت توان ممکن نبود"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "سخت‌افزار محدودیت توان درخواستی را نگه نداشت"
+
+msgid "Power limits are busy"
+msgstr "محدودیت‌های توان مشغول هستند"
+
+msgid "This power limit is no longer available"
+msgstr "این محدودیت توان دیگر در دسترس نیست"
+
+msgid "There is no original power limit to restore"
+msgstr "هیچ محدودیت توان اصلی برای بازگردانی وجود ندارد"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "محدودیت توان درخواستی خارج از بازه قابل تنظیم است"
+
+msgid "Could not save the original power limit"
+msgstr "ذخیره محدودیت توان اصلی ممکن نبود"
+
+msgid "The power management tool failed"
+msgstr "ابزار مدیریت توان ناموفق بود"
+
+msgid "The power management tool timed out"
+msgstr "ابزار مدیریت توان تایم‌اوت شد"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "راه‌انداز Ryzen SMU در دسترس نیست"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} چاپگر پیکربندی‌شده‌ای نیست"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "برگهٔ آزماش CUPS در این تصویر وجود ندارد"
@@ -1686,110 +1882,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "نصب UFlinux روی این رایانه"
 
-msgid "This setting is unavailable for this device type"
-msgstr "این تنظیم برای این نوع دستگاه در دسترس نیست"
+msgid "A PAM/elogind login session is required"
+msgstr "نشست ورود PAM/elogind لازم است"
 
-msgid "Pointer speed is out of range"
-msgstr "سرعت اشاره‌گر خارج از بازه است"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "نصب‌کنندهٔ زنده به‌طور غیرمنتظره خارج شد. میز کار راه‌اندازی می‌شود."
 
-msgid "Scroll speed is out of range"
-msgstr "سرعت اسکرول خارج از بازه است"
+#~ msgid "remaining space"
+#~ msgstr "فضای باقی‌مانده"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "خواندن نسخه هسته بوت راه‌انداز گرافیک ممکن نبود"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux درایور NVIDIA را دانلود خواهد کرد. پس از راه‌اندازی برای استفاده "
+#~ "از آن، سیستم را راه‌اندازی مجدد کنید. هسته پیش‌فرض همچنان در منوی بوت در "
+#~ "دسترس خواهد بود."
 
-msgid "Missing graphics driver initramfs"
-msgstr "initramfs راه‌انداز گرافیک غایب است"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "تغییر راه‌انداز گرافیک به یک سیستم x86_64 نصب‌شده نیاز دارد"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA از همه کارت‌های گرافیک NVIDIA شناسایی‌شده پشتیبانی نمی‌کند"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER هنوز برای همه کارت‌های گرافیک NVIDIA شناسایی‌شده واجد شرایط نشده است"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "راه‌انداز گرافیک انتخاب‌شده موقتاً از مخزن بسته در دسترس نیست"
-
-msgid "The driver refused the power limit"
-msgstr "راه‌انداز محدودیت توان را رد کرد"
-
-msgid "Could not read back the power limit"
-msgstr "خواندن مجدد محدودیت توان ممکن نبود"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "سخت‌افزار محدودیت توان درخواستی را نگه نداشت"
-
-msgid "Power limits are busy"
-msgstr "محدودیت‌های توان مشغول هستند"
-
-msgid "This power limit is no longer available"
-msgstr "این محدودیت توان دیگر در دسترس نیست"
-
-msgid "There is no original power limit to restore"
-msgstr "هیچ محدودیت توان اصلی برای بازگردانی وجود ندارد"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "محدودیت توان درخواستی خارج از بازه قابل تنظیم است"
-
-msgid "Could not save the original power limit"
-msgstr "ذخیره محدودیت توان اصلی ممکن نبود"
-
-msgid "The power management tool failed"
-msgstr "ابزار مدیریت توان ناموفق بود"
-
-msgid "The power management tool timed out"
-msgstr "ابزار مدیریت توان تایم‌اوت شد"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "راه‌انداز Ryzen SMU در دسترس نیست"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft و OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft و Blender"
-
-msgid "Photography & Design"
-msgstr "عکاسی & طراحی"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft و VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "صفحه‌آرایی و نشر"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft و PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "ویدیو، پویانمایی و صدا"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft و LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD سه‌بعدی و ساخت"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft و MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "اداری و بهره‌وری"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft و NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "قاعده پنجره نامعتبر"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "میان‌بر صفحه‌کلید نامعتبر یا تکراری"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "پیش از فعال کردن HDR، رنگ 6بیتی را خاموش کنید"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "حالت رنگ درخواستی روی این نمایشگر در دسترس نیست"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "کنترل VRR روی این ترکیب‌کننده در دسترس نیست"

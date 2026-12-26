@@ -69,8 +69,30 @@ msgstr "Raspored tastature"
 msgid "Account"
 msgstr "Nalog"
 
+msgid "Personalize your desktop"
+msgstr "Prilagodite radnu površinu"
+
+msgid "Light"
+msgstr "Svetla"
+
+msgid "Dark"
+msgstr "Tamno"
+
 msgid "None"
 msgstr "Ništa"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux će preuzeti NVIDIA drajver. Restartujte nakon podešavanja da biste"
+"ga koristili. Standardno jezgro ostaje dostupno u meniju za podizanje."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Bez mreže. Instaliraj NVIDIA drajver kasnije u Podešavanjima."
+
+msgid "NVIDIA graphics detected"
+msgstr "Otkrivena NVIDIA grafika"
 
 msgid "Invalid user name"
 msgstr "Nevalidno korisničko ime"
@@ -141,6 +163,44 @@ msgstr "Preskočen softver"
 
 msgid "Could not install optional software"
 msgstr "Nije moguće instalirati opcioni softver"
+
+msgid "Photography & Design"
+msgstr "Fotohrafija i dizajn"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft i VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Slahanje i izdavanje"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft i PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animacija i zvuk"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft i LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft i OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD i izrada"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft i MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft i Blender"
+
+msgid "Office and Productivity"
+msgstr "Kancelarija i produktivnost"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft i NoteCraft"
 
 msgid "Development"
 msgstr "Razvoj"
@@ -229,6 +289,15 @@ msgstr "Lozinka"
 msgid "Repeat password"
 msgstr "Ponavljanje lozinke"
 
+msgid "Desktop layout"
+msgstr "Raspored radne površine"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Režim boje"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Nazad"
@@ -269,6 +338,12 @@ msgstr ""
 "Podešavanje će se nastaviti na engleskom. Radno okruženje će koristiti "
 "izabrani jezik."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui zahteva interaktivni terminal"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Korišćenje: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Pretraži"
 
@@ -286,6 +361,12 @@ msgstr "Raspored tastature nije dostupan"
 
 msgid "Sign in with your new account to continue."
 msgstr "Prijavite se na novi nalog da biste nastavili."
+
+msgid "Use defaults"
+msgstr "Koristi podrazumevano"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tamni režim sa rasporedom i temom Uflinux"
 
 msgid "UFlinux Setup"
 msgstr "Podešavanje UFlinux-a"
@@ -433,7 +514,6 @@ msgstr "Isključeno"
 msgid "Remove"
 msgstr "Ukloni"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -446,6 +526,15 @@ msgstr "Ukloniti ovu VPN vezu?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "U konfiguraciji nedostaje vrednost [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "U konfiguraciji nedostaje vrednost [peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfiguracija nema [peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Stavka [peer] Endpoint nema domaćina"
 
 msgid "Open"
 msgstr "Otvori"
@@ -462,7 +551,6 @@ msgstr "Konfiguracija mora biti UTF-8 tekst"
 msgid "The configuration file is too large"
 msgstr "Datoteka konfiguracije je prevelika"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -525,7 +613,6 @@ msgstr "Nije pronađen nijedan Wi-Fi mreža"
 msgid "No wired connections"
 msgstr "Nema kablovskih povezivanja"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Još {count} mreža nije na listi"
@@ -535,7 +622,6 @@ msgstr[2] "Još {count} mreža nije na listi"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikacija"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Povezi se na {network}"
 
@@ -557,7 +643,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Veza"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -634,7 +719,6 @@ msgstr "Dodatne rute…"
 msgid "Forget this connection"
 msgstr "Zaboravi ovu vezu"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -709,14 +793,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Ukloni rutu"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} preko {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nema aktivnih ruta za ovo sučelje."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -732,6 +814,16 @@ msgstr "Uvezi sertifikat ili privatni ključ"
 
 msgid "Cannot read certificate"
 msgstr "Sertifikat se ne može pročitati"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikat mora biti Pem tekst"
+
+msgid "Certificate file is too large"
+msgstr "Datoteka sertifikata je previše velika"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nije moguće uvesti sertifikat/ključ; koristite Pem datoteku manju od 128 Kib"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Privredni Wi-Fi"
@@ -786,38 +878,27 @@ msgstr "Nastavite podešavanje sa prvobitnim korisničkim imenom"
 msgid "Choose a user name that is not already in use"
 msgstr "Izaberite korisničko ime koje se već ne koristi"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft i OBS Studio"
+msgid "Limited connectivity"
+msgstr "Ograničena povezanost"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft i Blender"
+msgid "Disconnecting…"
+msgstr "Prekidanje veze…"
 
-msgid "Photography & Design"
-msgstr "Fotohrafija i dizajn"
+msgid "Unknown"
+msgstr "Nepoznato"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft i VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan nije dostupan"
 
-msgid "Layout and Publishing"
-msgstr "Slahanje i izdavanje"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Skrivena mreža nije pronađena. Proverite njeno ime, signal i stanje radija,"
+"pa ponovo skenirajte."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft i PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN nije dostupan"
 
-msgid "Video, Animation and Audio"
-msgstr "Video, animacija i zvuk"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft i LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD i izrada"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft i MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Kancelarija i produktivnost"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft i NoteCraft"
+msgid "Not a networking operation"
+msgstr "Ovo nije mrežna operacija"

@@ -25,6 +25,9 @@ msgstr "Cererea instalatorului este prea mare"
 msgid "Another UFlinux installation is already running"
 msgstr "O altă instalare UFlinux este deja în curs de desfășurare"
 
+msgid "Drive is in use"
+msgstr "Unitatea de stocare este în uz"
+
 msgid "Unsupported drive"
 msgstr "Unitate de stocare neacceptată"
 
@@ -34,9 +37,6 @@ msgstr "Unitatea de stocare este doar pentru citire"
 msgid "Drive contains mounted filesystems or live media"
 msgstr ""
 "Unitatea de stocare conține sisteme de fișiere montate sau suportul live"
-
-msgid "Drive is in use"
-msgstr "Unitatea de stocare este în uz"
 
 msgid "Could not verify drive availability"
 msgstr "Nu s-a putut verifica disponibilitatea unității de stocare"
@@ -98,6 +98,9 @@ msgstr "Se instalează pachetele de sistem și încărcătorul de pornire"
 
 msgid "Finishing installation"
 msgstr "Finalizare instalare"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Nu a putut fi demontat un sistem de fișiere de instalare"
 
 msgid "Installation complete"
 msgstr "Instalare completă"
@@ -187,8 +190,8 @@ msgstr "Partiție PReP (8 MiB) și sistem de fișiere de pornire (1 GiB)"
 msgid "New partitions"
 msgstr "Partiții noi"
 
-msgid "remaining space"
-msgstr "spațiu rămas"
+msgid "LVM thin pool (remaining space)"
+msgstr "Pool thin LVM (spațiu rămas)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Spațiu liber estimat după instalare și swap"
@@ -206,15 +209,17 @@ msgstr "Configurația tastaturii"
 msgid "Account"
 msgstr "Cont"
 
+msgid "Personalize your desktop"
+msgstr "Personalizați desktopul"
+
+msgid "Light"
+msgstr "Luminos"
+
+msgid "Dark"
+msgstr "Întunecat"
+
 msgid "None"
 msgstr "Niciuna"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux va descărca driverul NVIDIA. Reporniți după configurare pentru a-l "
-"utiliza. Kernelul standard rămâne disponibil în meniul de pornire."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -312,6 +317,44 @@ msgstr "Programe omise"
 msgid "Could not install optional software"
 msgstr "Nu s-a putut instala software opțional"
 
+msgid "Photography & Design"
+msgstr "Fotografie & Design"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft și VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Paginație și publicare"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft și PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, Animație și Audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft și LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft și OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D și fabricație"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft și MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft și Blender"
+
+msgid "Office and Productivity"
+msgstr "Birotică și productivitate"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft și NoteCraft"
+
 msgid "Development"
 msgstr "Dezvoltare"
 
@@ -398,6 +441,15 @@ msgstr "Parola"
 msgid "Repeat password"
 msgstr "Repetați parola"
 
+msgid "Desktop layout"
+msgstr "Aranjamentul desktopului"
+
+msgid "Theme"
+msgstr "Temă"
+
+msgid "Color mode"
+msgstr "Mod culoare"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Nu"
@@ -467,6 +519,15 @@ msgstr "↑↓ Navigare · ←→ Modificare · Enter/Spațiu Activare"
 msgid "English installer · selected language will be installed"
 msgstr "Instalator în engleză · limba selectată va fi instalată"
 
+msgid "The live session is required"
+msgstr "Este necesară sesiunea live"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui necesită un terminal interactiv"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Utilizare: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Caută"
 
@@ -498,6 +559,9 @@ msgstr "Conectați-vă la o rețea"
 msgid "Network"
 msgstr "Rețea"
 
+msgid "Steps"
+msgstr "Pași"
+
 msgid "Try UFlinux"
 msgstr "Încercați UFlinux"
 
@@ -507,11 +571,14 @@ msgstr "Încercați mediul de lucru live fără să instalați UFlinux."
 msgid "Installation details"
 msgstr "Detalii de instalare"
 
-msgid "Steps"
-msgstr "Pași"
-
 msgid "Return to installer"
 msgstr "Înapoi la programul de instalare"
+
+msgid "Use defaults"
+msgstr "Folosește valorile implicite"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Mod întunecat cu aranjamentul și tema UFlinux"
 
 msgid "Power"
 msgstr "Energie"
@@ -635,7 +702,6 @@ msgstr "Deconectat"
 msgid "Remove"
 msgstr "Elimină"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -648,6 +714,15 @@ msgstr "Elimini această conexiune VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Configurației îi lipsește o valoare [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Configurației îi lipsește o valoare [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Configurația nu are punct final [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Punctul final [Peer] nu are gazdă"
 
 msgid "Open"
 msgstr "Deschide"
@@ -664,7 +739,6 @@ msgstr "Configurația trebuie să fie text UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fișierul de configurare este prea mare"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -729,7 +803,6 @@ msgstr "Nu s-au găsit rețele Wi-Fi"
 msgid "No wired connections"
 msgstr "Nu există conexiuni cu fir"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Încă {count} rețea nu este listată"
@@ -739,7 +812,6 @@ msgstr[2] "Încă {count} de rețele nu sunt listate"
 msgid "Wi-Fi authentication"
 msgstr "Autentificare Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Conectează-te la {network}"
 
@@ -762,7 +834,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Conexiune"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -839,7 +910,6 @@ msgstr "Rute suplimentare…"
 msgid "Forget this connection"
 msgstr "Elimină această conexiune salvată"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -914,14 +984,12 @@ msgstr "Metrică"
 msgid "Remove route"
 msgstr "Elimină ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} prin {gateway} · metrică {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nu există rute active pentru această interfață."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -937,6 +1005,17 @@ msgstr "Importă certificatul sau cheia privată"
 
 msgid "Cannot read certificate"
 msgstr "Certificatul nu poate fi citit"
+
+msgid "Certificate must be PEM text"
+msgstr "Certificatul trebuie să fie text PEM"
+
+msgid "Certificate file is too large"
+msgstr "Fișierul de certificat este prea mare"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nu se poate importa certificatul/cheia; folosiți un fișier PEM mai mic de "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi pentru organizații"
@@ -1020,6 +1099,13 @@ msgstr "Activați Wi-Fi înainte de scanare"
 msgid "Connection disappeared"
 msgstr "Conectare nereușită"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan a respins {key} pentru {name}. Este posibil ca câmpurile anterioare "
+"să fi fost deja aplicate; verificați conexiunea."
+
 msgid "Not a networking operation"
 msgstr "Nu este o operație de rețea"
 
@@ -1032,6 +1118,12 @@ msgstr "Necesită autentificare"
 msgid "Invalid desktop preferences"
 msgstr "Preferințe de desktop nevalide"
 
+msgid "Invalid window rule"
+msgstr "Regulă de fereastră nevalidă"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Comandă rapidă de tastatură nevalidă sau duplicată"
+
 msgid "Missing parent directory"
 msgstr "Directorul părinte lipsește"
 
@@ -1043,6 +1135,9 @@ msgstr "Niciun ecran conectat nu are un mod utilizabil"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Spațiile dintre ferestre trebuie să fie între 0 și 128 de pixeli"
+
+msgid "Incoming"
+msgstr "Dintrare"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Căutarea serviciilor Bluetooth necesită sdptool"
@@ -1110,6 +1205,15 @@ msgstr "Alegeți boot_menu menu sau hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Configurarea de pornire este ocupată"
 
+msgid "Limited connectivity"
+msgstr "Conectivitate limitată"
+
+msgid "Disconnecting…"
+msgstr "Se deconectează…"
+
+msgid "Unknown"
+msgstr "Necunoscut"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf indisponibil"
 
@@ -1123,15 +1227,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audio nu este disponibil"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · conectivitate limitată"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Se conectează la {name}"
 
@@ -1141,31 +1242,35 @@ msgstr "Audio indisponibil"
 msgid "Sound muted"
 msgstr "Sunet"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
 msgid "External power"
 msgstr "Alimentare externă"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterie {percent}% · se încarcă"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterie {percent}% · se descarcă"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterie {percent}% · încărcată complet"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterie {percent}% · nu se încarcă"
 
 msgid "Battery level unavailable"
 msgstr "Nivelul bateriei indisponibil"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Această setare nu este disponibilă pentru acest tip de dispozitiv"
+
+msgid "Pointer speed is out of range"
+msgstr "Viteza indicatorului este în afara intervalului"
+
+msgid "Scroll speed is out of range"
+msgstr "Viteza de derulare este în afara intervalului"
 
 msgid "Incomplete split"
 msgstr "Împărțire incompletă"
@@ -1314,8 +1419,15 @@ msgstr "Scară, orientare sau poziție de ecran nevalidă"
 msgid "Choose an advertised display mode"
 msgstr "Alegeți un mod de afișare raportat de ecran"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Controlul VRR nu este disponibil pe acest compozitor"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Dezactivați culorile pe 6 biți înainte de a activa HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Modul de culoare cerut nu este disponibil pe acest ecran"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr ""
+"Nicio modalitate Adaptive-Sync nu este disponibilă pe această conexiune."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID trebuie să conțină 1–32 de octeți"
@@ -1353,6 +1465,12 @@ msgstr "Dați conexiunii VPN un nume de maximum 64 de caractere"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Punctul final VPN nu este un nume de gazdă sau o adresă validă"
+
+msgid "{key} is not a valid value"
+msgstr "{key} nu este o valoare validă"
+
+msgid "The configuration is missing {required}"
+msgstr "Configurației îi lipsește {required}"
 
 msgid "Not a VPN action"
 msgstr "Nu este o acțiune VPN"
@@ -1423,6 +1541,9 @@ msgstr "Accesul la hardware-ul monitorului cere root"
 msgid "Invalid monitor request"
 msgstr "Mod nevalid"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Operația pe monitor a eșuat ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitorul a returnat un interval de luminozitate nevalid"
 
@@ -1436,9 +1557,19 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitorul nu expune un control inscripționabil pentru această funcție"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitorul a raportat {actual} după scriere"
+
 msgid "Value is outside the supported monitor control range"
 msgstr ""
 "Valoarea este în afara intervalului acceptat al controlorului monitorului"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Niciun răspuns DDC/CI prin DisplayPort MST. Verificați setarea DDC/CI a "
+"monitorului sau încercați o conexiune directă."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitorul a fost deconectat sau identitatea sa s-a schimbat"
@@ -1455,11 +1586,17 @@ msgstr "Profilul conține o funcție de monitor duplicată"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profilul conține o funcție care nu poate fi restaurată"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} nu este disponibil"
+
 msgid "A driver operation is already running"
 msgstr "Serviciul de configurări rulează deja"
 
 msgid "PC setup is not pending"
 msgstr "Configurarea PC-ului nu este în așteptare"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nu s-a putut citi versiunea nucleului de pornire al driverului grafic"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Pregătirea initramfs NVIDIA cere root pe x86_64"
@@ -1467,11 +1604,17 @@ msgstr "Pregătirea initramfs NVIDIA cere root pe x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Lipsește nucleul NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Kernel-ul de pornire {version} nu are module instalate compatibile"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Serviciu sau cale nevalidă pentru element"
 
 msgid "Invalid initramfs path"
 msgstr "Serviciu sau cale nevalidă pentru element"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Lipsește initramfs driverului grafic"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Migrarea intrărilor de pornire NVIDIA cere root"
@@ -1491,6 +1634,23 @@ msgstr "Generatorul de meniu de pornire nu a produs nicio intrare"
 msgid "The package database is unreadable"
 msgstr "Baza de date a pachetelor este ilizibilă"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Comutarea driverelor grafice necesită un sistem x86_64 instalat"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA nu suportă fiecare placă grafică NVIDIA detectată"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER nu a fost încă calificat pentru fiecare placă grafică NVIDIA "
+"detectată"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Driverul grafic selectat este temporar indisponibil din depozitul de pachete"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Intrarea de pornire NVIDIA Standard nu a putut fi găsită"
 
@@ -1508,6 +1668,12 @@ msgstr "Intrările de pornire nu au putut fi citite."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Nucleul nu a raportat nicio deblocare pentru acest GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} a respins operația"
+
+msgid "{executable} timed out"
+msgstr "{executable} a depășit timpul de așteptare"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nu este definită nicio regulă de autorizare pentru această operație"
@@ -1594,6 +1760,42 @@ msgstr "Nu s-au putut inspecta cererile de blocare a alimentării sistemului"
 
 msgid "A running application is blocking this power action"
 msgstr "O aplicație în execuție blochează această acțiune de alimentare"
+
+msgid "The driver refused the power limit"
+msgstr "Driverul a refuzat limita de putere"
+
+msgid "Could not read back the power limit"
+msgstr "Nu s-a putut reciti limita de putere"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Hardware-ul nu a păstrat limita de putere solicitată"
+
+msgid "Power limits are busy"
+msgstr "Limitele de putere sunt ocupate"
+
+msgid "This power limit is no longer available"
+msgstr "Această limită de putere nu mai este disponibilă"
+
+msgid "There is no original power limit to restore"
+msgstr "Nu există o limită de putere originală de restaurat"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Limita de putere solicitată este în afara intervalului reglabil"
+
+msgid "Could not save the original power limit"
+msgstr "Nu s-a putut salva limita de putere originală"
+
+msgid "The power management tool failed"
+msgstr "Instrumentul de gestionare a puterii a eșuat"
+
+msgid "The power management tool timed out"
+msgstr "Instrumentul de gestionare a puterii a depășit timpul"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Driverul Ryzen SMU nu este disponibil"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} nu este o imprimantă configurată"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Pagina de probă CUPS lipsește din această imagine"
@@ -1714,110 +1916,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Instalați UFlinux pe acest calculator"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Această setare nu este disponibilă pentru acest tip de dispozitiv"
+msgid "A PAM/elogind login session is required"
+msgstr "Este necesară o sesiune de autentificare PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Viteza indicatorului este în afara intervalului"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Programul de instalare live a ieșit neașteptat. Se pornește desktopul."
 
-msgid "Scroll speed is out of range"
-msgstr "Viteza de derulare este în afara intervalului"
+#~ msgid "remaining space"
+#~ msgstr "spațiu rămas"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nu s-a putut citi versiunea nucleului de pornire al driverului grafic"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux va descărca driverul NVIDIA. Reporniți după configurare pentru a-"
+#~ "l utiliza. Kernelul standard rămâne disponibil în meniul de pornire."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Lipsește initramfs driverului grafic"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Comutarea driverelor grafice necesită un sistem x86_64 instalat"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA nu suportă fiecare placă grafică NVIDIA detectată"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER nu a fost încă calificat pentru fiecare placă grafică NVIDIA detectată"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Driverul grafic selectat este temporar indisponibil din depozitul de pachete"
-
-msgid "The driver refused the power limit"
-msgstr "Driverul a refuzat limita de putere"
-
-msgid "Could not read back the power limit"
-msgstr "Nu s-a putut reciti limita de putere"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Hardware-ul nu a păstrat limita de putere solicitată"
-
-msgid "Power limits are busy"
-msgstr "Limitele de putere sunt ocupate"
-
-msgid "This power limit is no longer available"
-msgstr "Această limită de putere nu mai este disponibilă"
-
-msgid "There is no original power limit to restore"
-msgstr "Nu există o limită de putere originală de restaurat"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Limita de putere solicitată este în afara intervalului reglabil"
-
-msgid "Could not save the original power limit"
-msgstr "Nu s-a putut salva limita de putere originală"
-
-msgid "The power management tool failed"
-msgstr "Instrumentul de gestionare a puterii a eșuat"
-
-msgid "The power management tool timed out"
-msgstr "Instrumentul de gestionare a puterii a depășit timpul"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Driverul Ryzen SMU nu este disponibil"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft și OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft și Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografie & Design"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft și VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Paginație și publicare"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft și PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, Animație și Audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft și LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D și fabricație"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft și MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Birotică și productivitate"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft și NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Regulă de fereastră nevalidă"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Comandă rapidă de tastatură nevalidă sau duplicată"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Dezactivați culorile pe 6 biți înainte de a activa HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Modul de culoare cerut nu este disponibil pe acest ecran"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Controlul VRR nu este disponibil pe acest compozitor"

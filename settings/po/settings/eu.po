@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Ataza-barra"
 
+msgid "Desktop layout"
+msgstr "Mahaigainaren diseinua"
+
 msgid "Search box"
 msgstr "Bilaketa-kaxa"
 
@@ -24,11 +27,23 @@ msgstr "Bilaketa-ikonoa"
 msgid "Hidden"
 msgstr "Ezkutua"
 
+msgid "Search"
+msgstr "Bilatu"
+
+msgid "Overview button"
+msgstr "Laburpen botoia"
+
+msgid "Show desktop button"
+msgstr "Mahaigaina erakutsi botoia"
+
 msgid "Current desktop"
 msgstr "Uneko mahaigaina"
 
 msgid "All desktops"
 msgstr "Mahaigain guztiak"
+
+msgid "Running apps"
+msgstr "Aplikazioak martxan"
 
 msgid "Search in Start and the taskbar"
 msgstr "Bilatu Hasieran eta ataza-barran"
@@ -40,14 +55,37 @@ msgstr ""
 "Bilaketak UFlinux Fitxategiak behar ditu. Eduki-bat etorriak edukiaren "
 "indexazioa gaituta duten karpetetara mugatzen dira."
 
+msgid "Show search in Start menu"
+msgstr "Erakutsi bilaketa Hasi menuan"
+
+msgid "Include files"
+msgstr "Sartu fitxategiak"
+
+msgid "Include hidden files"
+msgstr "Sartu ezkutuko fitxategiak"
+
+msgid "Search file contents"
+msgstr "Bilatu fitxategien edukia"
+
 msgid "Virtual desktops"
 msgstr "Mahaigain birtualak"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Lekualdatu leihoak mahaigainen artean Super+Ctrl+Shift+Left edo Right "
+"erabiliz."
 
 msgid "Dynamic"
 msgstr "Dinamikoa"
 
 msgid "Single desktop"
 msgstr "Mahaigain bakarra"
+
+msgid "Desktops"
+msgstr "Mahaigainak"
+
+msgid "Open Overview from a hot corner"
+msgstr "Ireki Laburpena izpi-izkin batetik"
 
 msgid "Top left"
 msgstr "Goiko ezkerreko"
@@ -61,8 +99,25 @@ msgstr "Beheko ezkerreko"
 msgid "Bottom right"
 msgstr "Beheko eskuineko"
 
+msgid "Hot corner"
+msgstr "Izpi-izkina"
+
 msgid "Corner delay (ms)"
 msgstr "Irispe-mugaren atzerapena (ms)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Performance"
+msgstr "Errendimendua"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Eman aplikazio aktiboari CPU denbora gehiago kargapean, eta babestu pantaila "
+"osoko aplikazioen bideo-memoria GPU bateragarrietan."
+
+msgid "Prioritize the active app"
+msgstr "Eman lehentasuna aplikazio aktiboari"
 
 msgid "Motion"
 msgstr "Mugimendua"
@@ -82,8 +137,253 @@ msgstr "Aktibatuta"
 msgid "Off"
 msgstr "Desaktibatuta"
 
+msgid "Reduced motion"
+msgstr "Mugimendu murriztua"
+
 msgid "Animations"
 msgstr "Animazioak"
+
+msgid "Slow"
+msgstr "Motela"
+
+msgid "Standard"
+msgstr "Estandarra"
+
+msgid "Fast"
+msgstr "Azkarra"
+
+msgid "Animation speed"
+msgstr "Animazioen abiadura"
+
+msgid "Open windows"
+msgstr "Leihoak ireki"
+
+msgid "Close windows"
+msgstr "Leihoak itxi"
+
+msgid "Minimize and restore"
+msgstr "Txikitu eta leheneratu"
+
+msgid "Switch desktops"
+msgstr "Mahaigainak aldatu"
+
+msgid "Overview"
+msgstr "Aurkezpen orokorra"
+
+msgid "Move and resize windows"
+msgstr "Leihoak lekualdatu eta tamainatu"
+
+msgid "Shell popups"
+msgstr "Shell-eko pop-upak"
+
+msgid "Show desktop"
+msgstr "Erakutsi mahaigaina"
+
+msgid "Window snapping"
+msgstr "Leihoen kokapena"
+
+msgid "Minimize window"
+msgstr "Txikitu leihoa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Fitxategiak"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "Ezarpenak"
+
+msgid "Keyboard shortcuts"
+msgstr "Teklatuko lasterbideak"
+
+msgid "Restore Defaults"
+msgstr "Leheneratu lehenetsiak"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Sakatu lasterbide berri bat Super, Ctrl edo Alt erabiliz. Sakatu Esc bertan "
+"behera uzteko."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Utzi"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr ""
+"Lasterbide hori dagoen erabilita dago. Saiatu beste konbinazio batekin."
+
+msgid "Window rules"
+msgstr "Leiho-arauak"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Aukeratu aplikazioak non irekitzen diren. Bat datorren lehen araua "
+"aplikatzen da leiho berri bakoitzean."
+
+msgid "New Rule"
+msgstr "Arau berria"
+
+msgid "Remove rule"
+msgstr "Kendu araua"
+
+msgid "Desktop"
+msgstr "Mahaigaina"
+
+msgid "Default position"
+msgstr "Lehenetsitako kokapena"
+
+msgid "Centered"
+msgstr "Erdian"
+
+msgid "Maximized"
+msgstr "Maximizatuta"
+
+msgid "Full screen"
+msgstr "Pantaila osoan"
+
+msgid "Always on top"
+msgstr "Beti gainean"
+
+msgid "New Window Rule"
+msgstr "Leiho-arau berria"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Sartu aplikazioaren ID-a edo X11 leiho-klasea. Utzi aukerako eremuak hutsik "
+"edozein izenburu edo pantaila onartzeko."
+
+msgid "Application ID"
+msgstr "Aplikazioaren ID-a"
+
+msgid "Title contains"
+msgstr "Izenburuak hau dauka"
+
+msgid "Display connector"
+msgstr "Pantaila-konektorea"
+
+msgid "Open as"
+msgstr "Ireki honela"
+
+msgid "0 uses the current desktop"
+msgstr "0-k uneko mahaigaina erabiltzen du"
+
+msgid "Add Rule"
+msgstr "Gehitu araua"
+
+msgid "Power saving"
+msgstr "Energia-aurrezpena"
+
+msgid "High performance"
+msgstr "Errendimendu handia"
+
+msgid "Graphics cards"
+msgstr "Grafiko-txartelak"
+
+msgid "Integrated graphics"
+msgstr "Grafiko integratuak"
+
+msgid "Discrete graphics"
+msgstr "Grafiko-txartel bereizia"
+
+msgid "Graphics processor"
+msgstr "Grafiko-prozesadorea"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPUa hautatzeko bi grafiko-txartel bateragarri edo gehiago behar dira. "
+"Aplikazioek sistemaren lehenetsia erabiltzen dute orain."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr ""
+"Grafiko-kontrolatzaile batzuek ez dute txartel banaka hautatzeko aukerarik "
+"onartzen."
+
+msgid "Application preferences"
+msgstr "Aplikazioen hobespenak"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Itxi aplikazioa erabat eta berriro ireki hobesitako GPUa erabil dezan. "
+"Aplikazio batzuek beren grafiko-txartela hautatzen dute."
+
+msgid "Customized"
+msgstr "Pertsonalizatua"
+
+msgid "Search applications"
+msgstr "Bilatu aplikazioak"
+
+msgid "No matching applications"
+msgstr "Ez dago bat datorren aplikaziorik"
+
+msgid "Reset to Automatic"
+msgstr "Leheneratu Automatikora"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (erabiltzailea)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (sistema)"
+
+msgid "Native"
+msgstr "Jatorrizkoa"
+
+msgid "System default"
+msgstr "Sistemaren lehenetsia"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU ez dago erabilgarri · Automatikoa erabiltzen"
+
+msgid "Specific GPU"
+msgstr "GPU zehatza"
+
+msgid "Desktop rendering"
+msgstr "Mahaigainaren errendatzea"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER lehentasun hau gainidazten du. Hasi saioa hura gabe "
+"zure hautapena erabiltzeko."
+
+msgid "Adaptive (default)"
+msgstr "Egokigarria (lehenetsia)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Berehala"
+
+msgid "Frame scheduler"
+msgstr "Fotograma antolatzailea"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Erabili Mutter-ren fotograma-denboratze integratua."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Hasi errendatzea ahalik eta lasterren. Horrek sarrera-latentzia handi "
+"dezake."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Denboratza egokitu pantaila bakoitzaren freskatze-maiztasunera, eta "
+"berreskuratu galduitako fotogramak."
+
+msgid "Applications"
+msgstr "Aplikazioak"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA grafikoak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Date & Time"
@@ -91,10 +391,6 @@ msgstr "Data eta ordua"
 
 msgid "Restore system defaults"
 msgstr "Leheneratu sistema lehenetsiak"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Utzi"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -185,6 +481,21 @@ msgstr "Irakurri"
 msgid "Monitor information"
 msgstr "Monitorearen informazioa"
 
+msgid "Manufacturer"
+msgstr "Fabrikatzailea"
+
+msgid "Model"
+msgstr "Modeloa"
+
+msgid "Serial number"
+msgstr "Serie-zenbakia"
+
+msgid "Connector"
+msgstr "Konektagailua"
+
+msgid "Device"
+msgstr "Gailua"
+
 msgid "MCCS version"
 msgstr "MCCS bertsioa"
 
@@ -202,6 +513,9 @@ msgstr "Mahaigaineko bereizmena eta freskatze-maiztasuna"
 
 msgid "Desktop variable refresh rate"
 msgstr "Mahaigaineko freskatze-maiztasun aldakorra"
+
+msgid "Unavailable on this connection"
+msgstr "Ez dago erabilgarri konexio honetan"
 
 msgid "Desktop HDR status"
 msgstr "Mahaigaineko HDR egoera"
@@ -256,7 +570,6 @@ msgstr "Profil hau beste monitore batekoa da"
 msgid "Restore monitor profile?"
 msgstr "Berrezarri monitorearen profila?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Berrezarpena gelditu aurretik {applied} kontrol aplikatu dira. {error}"
 
@@ -281,6 +594,40 @@ msgstr "Grafiko-motorra"
 msgid "Install the NVIDIA driver"
 msgstr "Instalatu NVIDIA gidaria"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr ""
+"Ez dago grafikoen kontrolatzailerik lotuta detektatutako NVIDIA txarteletan."
+
+msgid "{driver} is in use."
+msgstr "{driver} erabiltzen ari da."
+
+msgid "Driver for the next boot"
+msgstr "Hurrengo abiarazteko kontrolatzailea"
+
+msgid "Apply driver selection"
+msgstr "Aplikatu kontrolatzailearen hautaketa"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA-k ez du detektatutako NVIDIA grafiko-txartel guztia onartzen."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER oraindik ez da ziurtatu detektatutako NVIDIA grafiko-txartel "
+"guztietarako."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER aldi baterako erabilgarri ez dago paketen biltegian."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER esperimentala da. Kernel estandarra Aukera aurreratuetan dago "
+"erabilgarri."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER {version} bertsioa"
+
 msgid "GPU unlock"
 msgstr "GPU desblokeoa"
 
@@ -299,6 +646,9 @@ msgstr "NVIDIA grafiko-tarte"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "NVIDIAren kernel modulo irekiarekin bateragarria"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Oinordeko NVIDIA grafikoak"
 
 msgid "GPU unlock working"
 msgstr "GPU desblokeoa martxan"
@@ -328,7 +678,6 @@ msgstr "Kendu motorra eta itzuli kernel lehenetsira"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Ez da NVIDIA grafiko-tarterik detektatu makina honetan."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -343,7 +692,6 @@ msgstr ""
 "NVIDIA grafiko-tarta detektatu da, baina ez dago ordenagailu honetarako "
 "NVIDIA kontrolatzailerik argitaratuta."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -364,15 +712,12 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Kontrolatzailea instalatuta dago. Berrabiarazi amaitzeko."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} txartel grafikoan"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} txartel grafikotan"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA kontrolatzailea{version} erabiltzen ari da{cards}."
 
@@ -381,13 +726,17 @@ msgstr ""
 "Kontrolatzailea instalatuta dago, baina bere kernel-moduluak ez daude "
 "kargatuta."
 
-#, rust-format
 msgid " version {version}"
 msgstr " {version} bertsioa"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau erabiltzen jarraitu behar duten txartelak: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI ID {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · gailuaren IDa {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -460,6 +809,9 @@ msgstr ""
 "Abio-menuak berreskuratze, abio zehatza eta firmware-ezarpenetara sarbidea "
 "ematen du."
 
+msgid "Show the boot menu"
+msgstr "Abiarazte-menua erakutsi"
+
 msgid "The menu will appear at the next restart."
 msgstr "Menua hurrengo berrabiaraztean agertuko da."
 
@@ -469,11 +821,9 @@ msgstr "Hurrengo berrabiarazteak menua saltatu egingo du."
 msgid "The boot entries could not be read."
 msgstr "Ezin izan dira abioko sarrerak irakurri."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Konfiguratuta: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -481,10 +831,91 @@ msgstr ""
 "Konfiguratuta: {state}. Sistemak oraindik {running} konponbideekin "
 "funtzionatzen du; berrabiarazi aldaketa aplikatzeko."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Konfiguratuta: {state}. Sistema {running} konponbideekin ari da."
+
+msgid "Mouse"
+msgstr "Sagua"
+
+msgid "Touchpad"
+msgstr "Ukitu-panela"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "Grafiko-mahai"
+
+msgid "No pointing devices connected"
+msgstr "Ez dago seinalatze gailurik konektatuta"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "Tokiko seinalatze gailuak ez daude erabilgarri saio honetan"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Arkatzaren sarrera konposatzaileak kudeatzen du."
+
+msgid "Connected mice"
+msgstr "Konektatutako saguak"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"Sagu honek lehenetsitako ezarpenak partekatzen ditu, ezin baita bereizita "
+"identifikatu."
+
+msgid "Pointer"
+msgstr "Kurtsorea"
+
+msgid "Scrolling"
+msgstr "Korritzea"
+
+msgid "Buttons and tapping"
+msgstr "Botoiak eta ukitzea"
+
+msgid "Buttons"
+msgstr "Botoiak"
+
+msgid "Flat"
+msgstr "Laua"
+
+msgid "Adaptive"
+msgstr "Moldagarria"
+
+msgid "Device default"
+msgstr "Gailu lehenetsia"
+
+msgid "Acceleration profile"
+msgstr "Azelerazio-profila"
+
+msgid "Pointer speed"
+msgstr "Kurtsorearen abiadura"
+
+msgid "Scroll speed"
+msgstr "Korritze-abiadura"
+
+msgid "Natural scrolling"
+msgstr "Korritze naturala"
+
+msgid "Left-handed buttons"
+msgstr "Ezkerti botoiak"
+
+msgid "Middle-click emulation"
+msgstr "Erdiko botoiaren emulazioa"
+
+msgid "Tap to click"
+msgstr "Ukitu klik egiteko"
+
+msgid "Disable while typing"
+msgstr "Desaktibatu idaztean"
+
+msgid "Use shared setting"
+msgstr "Erabili partekatutako ezarpena"
 
 msgid "Internet"
 msgstr "Interneta"
@@ -495,6 +926,34 @@ msgstr "Fitxategiak eta dokumentuak"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "Euskarria"
+
+msgid "Web browser"
+msgstr "Web-nabigatzailea"
+
+msgid "Email"
+msgstr "E-posta"
+
+msgid "File manager"
+msgstr "Fitxategi kudeatzailea"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Testua"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Irudiak"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Musika"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Bideoa"
 
 msgid "No application installed"
 msgstr "Ez dago aplikaziorik instalatuta"
@@ -551,7 +1010,6 @@ msgstr "Sare-zerbitzariak eta ordezko zerbitzariak"
 msgid "No time server is currently configured."
 msgstr "Une honetan ez dago ordu-zerbitzaririk konfiguratuta."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -560,6 +1018,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan-ek konektatutako sareak iragarritako zerbitzariak erabiltzen ditu "
 "lehenik, eta ondoren konfiguratutako ordezkoen zerrenda."
+
+msgid "Automatic date and time"
+msgstr "Data eta ordu automatikoa"
 
 msgid "Time zone"
 msgstr "Ordu-eremua"
@@ -586,6 +1047,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "Lekuko denbora"
+
+msgid "Hour"
+msgstr "Ordua"
+
+msgid "Minute"
+msgstr "Minutua"
+
+msgid "Second"
+msgstr "Segundo"
 
 msgid "Set date and time"
 msgstr "Ezarri data eta ordua"
@@ -614,6 +1084,9 @@ msgstr "Lauzatua"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "Estiloa"
+
+msgid "Window previews"
+msgstr "Leihoen aurrebistak"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Erakutsi txikiak zeregin-barrean eta Alt+Tab-n."
@@ -687,7 +1160,8 @@ msgstr ""
 "ez dago porturik irekita."
 
 msgid "Printing is running. It will stay off after restart."
-msgstr "Inprimaketa martxan dago. Berrabiarazi ondoren desaktibatuta egongo da."
+msgstr ""
+"Inprimaketa martxan dago. Berrabiarazi ondoren desaktibatuta egongo da."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -699,7 +1173,6 @@ msgstr "ez dago inprimagailurik konfiguratuta"
 msgid "1 printer is configured"
 msgstr "Inprimagailu 1 dago konfiguratuta"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} inprimagailu daude konfiguratuta"
 
@@ -709,11 +1182,9 @@ msgstr "ez da eskaneatzailerik detektatu"
 msgid "1 scanner detected"
 msgstr "Eskaneatzaile 1 detektatu da"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} eskaneatzaile detektatu dira"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Inprimatzen aktibo dago, {printers}, {scanners}."
 
@@ -753,6 +1224,9 @@ msgstr " · ez du lanik onartzen"
 msgid "Print test page"
 msgstr "Inprimatu proba-orria"
 
+msgid "UFLinux test page"
+msgstr "UFLinux proba-orria"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Pausatu"
@@ -768,7 +1242,6 @@ msgstr "Egin lehenetsia"
 msgid "Remove"
 msgstr "Kendu"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -862,6 +1335,13 @@ msgstr "Helbidea behar da"
 msgid "The address cannot contain spaces"
 msgstr "Helbideak ezin du zuriunerik izan"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Helbideak ipp://, https://, socket://, lpd://, smb://, dnssd:// edo "
+"hp:(rekin hasi behar du"
+
 msgid "Desktop sharing"
 msgstr "Mahaigainaren partekatzea"
 
@@ -905,7 +1385,6 @@ msgstr "Freskatu egoera"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight-ek ez du parekatze-PINik itzuli."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -928,7 +1407,6 @@ msgstr "Moonlight itzalita dago"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Instalatu uflinux-rds-moonlight Moonlight erabiltzeko."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Parekatze-eskaera hemendik: {client}"
 
@@ -938,14 +1416,12 @@ msgstr "Moonlight-en erakusten den PINa"
 msgid "Enter client PIN"
 msgstr "Enter bezeroaren PINa"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Baliogabetu {client} bezeroa"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Urruneko mahaigainaren zerbitzua ez dago instalatuta sistema honetan."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Urruneko mahaigaina aktibatuta dago, eta konexioak onartzen ditu {port} "
@@ -954,6 +1430,9 @@ msgstr ""
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "Urruneko mahaigaina itzalita dago."
+
+msgid "Share this desktop"
+msgstr "Partekatu mahaigain hau"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1051,7 +1530,6 @@ msgstr "Baimendu RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Hardware bidezko azelerazioa"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hardware-kodetzailea detektatu da: {device}."
 
@@ -1095,7 +1573,6 @@ msgstr "Amaitu saioa"
 msgid "Native client"
 msgstr "Bezero natiboa"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · konekatuta {since}"
 
@@ -1190,7 +1667,6 @@ msgstr "Atzeko-zerbitzua"
 msgid "GPU screen recorder"
 msgstr "GPU pantaila-grabatzailea"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1214,9 +1690,6 @@ msgstr "Grabatzailea egiaztatzen…"
 msgid "Refresh"
 msgstr "Freskatu"
 
-msgid "Keyboard shortcuts"
-msgstr "Teklatuko lasterbideak"
-
 msgid "Open the capture tool"
 msgstr "Ireki kaptura-tresna"
 
@@ -1231,10 +1704,6 @@ msgstr "Testua pantailara automatikoki egokitzen da"
 
 msgid "Align letters to pixels for small text"
 msgstr "Letrak pixelkatu testu txikirako"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Testua"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "Aplikazio batzuk berriro ireki behar dira aldaketak erakusteko."
@@ -1265,8 +1734,292 @@ msgstr "Testuaren aurrebista"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Vulpe marroi azkarrak txakur nagia gainetik jauzi egiten du."
 
-msgid "Window snapping"
-msgstr "Leihoen kokapena"
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "Urdina"
+
+msgid "Teal"
+msgstr "Urdin-berdea"
+
+msgid "Green"
+msgstr "Berdea"
+
+msgid "Yellow"
+msgstr "Horia"
+
+msgid "Orange"
+msgstr "Laranja"
+
+msgid "Red"
+msgstr "Gorria"
+
+msgid "Pink"
+msgstr "Arrosa"
+
+msgid "Purple"
+msgstr "Morea"
+
+msgid "Slate"
+msgstr "Arbel grisa"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"Gaia aplikatu da. Berriro ireki aplikazioak eta nabigatzailea koloreak "
+"freskatzeko."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Desegin"
+
+msgid "Accent color"
+msgstr "Nabarmendu-kolorea"
+
+msgid "Themes"
+msgstr "Gaiak"
+
+msgid "Custom themes"
+msgstr "Gai pertsonalizatuak"
+
+msgid "Duplicate"
+msgstr "Bikoiztu"
+
+msgid "Edit"
+msgstr "Editatu"
+
+msgid "Import…"
+msgstr "Inportatu…"
+
+msgid "Export…"
+msgstr "Esportatu…"
+
+msgid "Delete"
+msgstr "Ezabatu"
+
+msgid "Create theme"
+msgstr "Sortu gaia"
+
+msgid "Copy"
+msgstr "Kopiatu"
+
+msgid "Blur and transparency"
+msgstr "Lausotzea eta gardentasuna"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr ""
+"Kontraste altuak kolore pertsonalizatuak eta lausotzea aldi baterako "
+"desgaitzen ditu."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Gaia beti atal opakoekin erabiltzen da."
+
+msgid "This theme always uses transparency."
+msgstr "Gaiak beti gardentasuna erabiltzen du."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Leundu paneleen eta onartutako kontrolen atzeko planoa."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr ""
+"Atzeko plano solidoak erabiltzen dira hardware-lausotzea erabilgarri dagoen "
+"arte."
+
+msgid "Flatpak themes"
+msgstr "Flatpak gaiak"
+
+msgid "Restore default theme"
+msgstr "Leheneratu lehenetsitako gaia"
+
+msgid "Delete this theme?"
+msgstr "Ezabatu gai hau?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Mahaigaina lehenetsitako paletara itzuliko da."
+
+msgid "UFlinux themes"
+msgstr "UFlinux gaiak"
+
+msgid "Choose a local file."
+msgstr "Aukeratu tokiko fitxategi bat."
+
+msgid "Invalid theme file"
+msgstr "Gai-fitxategi baliogabea"
+
+msgid "Custom theme"
+msgstr "Gai pertsonalizatua"
+
+msgid "Name"
+msgstr "Izena"
+
+msgid "Follow system"
+msgstr "Jarraitu sistema"
+
+msgid "Always on"
+msgstr "Betik piztuta"
+
+msgid "Always off"
+msgstr "Betik itzalita"
+
+msgid "Transparency"
+msgstr "Gardentasuna"
+
+msgid "Light"
+msgstr "Argia"
+
+msgid "Dark"
+msgstr "Iluna"
+
+msgid "Window"
+msgstr "Leihoa"
+
+msgid "View"
+msgstr "Ikuspegia"
+
+msgid "Sidebar"
+msgstr "Alboko barra"
+
+msgid "Header bar"
+msgstr "Goiburuko barra"
+
+msgid "Card"
+msgstr "Txartela"
+
+msgid "Window transparency (%)"
+msgstr "Leihoaren gardentasuna (%)"
+
+msgid "Window background"
+msgstr "Leihoaren atzealdea"
+
+msgid "Main content"
+msgstr "Eduki nagusia"
+
+msgid "Sidebar transparency (%)"
+msgstr "Alboko- barraren gardentasuna (%)"
+
+msgid "Header bars"
+msgstr "Goiburuko barrak"
+
+msgid "Cards"
+msgstr "Txartelak"
+
+msgid "Dialogs"
+msgstr "Elkarrizketak"
+
+msgid "Buttons and inputs"
+msgstr "Botoiak eta sarrerak"
+
+msgid "Desktop transparency (%)"
+msgstr "Mahaigainaren gardentasuna (%)"
+
+msgid "Start menu"
+msgstr "Hasiera menua"
+
+msgid "Quick settings"
+msgstr "Ezarpen azkarrak"
+
+msgid "Menus and popovers"
+msgstr "Menuak eta laster-leihoak"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "Jakinarazpenak"
+
+msgid "Volume and brightness"
+msgstr "Bolumena eta distira"
+
+msgid "Overview and snap layouts"
+msgstr "Ikuspegia eta akoplatze-diseinuak"
+
+msgid "Lock and sign-in cards"
+msgstr "Blokeoa eta saio-hasierako txartelak"
+
+msgid "Reset transparency levels"
+msgstr "Berrezarri gardentasun-mailak"
+
+msgid "Save and apply"
+msgstr "Gorde eta aplikatu"
+
+msgid "That theme name is already in use."
+msgstr "Gai-izen hori dagoen erabilita dago."
+
+msgid "The theme library is full."
+msgstr "Gai-liburutegia beteta dago."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Aplikatu gaiak Flatpak aplikazioetan"
+
+msgid "No Flatpak apps installed."
+msgstr "Ez dago Flatpak aplikaziorik instalatuta."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "GTK 3 estilismo osoa lortzeko, instalatu adw-gtk3 Flatpak gai biak."
+
+msgid "Could not list Flatpak apps."
+msgstr "Ezin izan da Flatpak aplikazioen zerrenda egin."
+
+msgid "Sign-in theme"
+msgstr "Saioa hasteko gaia"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Denei aplikatzen zaie tokiko eta Moonlight saio-hasieretan. Kolore "
+"pertsonalizatuak gailu honetan kopiatzen dira."
+
+msgid "Theme"
+msgstr "Gaia"
+
+msgid "Sign-in theme saved"
+msgstr "Saioa hasteko gaia gorde da"
+
+msgid "Desktop layout applied"
+msgstr "Mahaigainaren diseinua aplikatu da"
+
+msgid "Bottom"
+msgstr "Behean"
+
+msgid "Left"
+msgstr "Ezkerra"
+
+msgid "Right"
+msgstr "Eskuina"
+
+msgid "Top"
+msgstr "Goian"
+
+msgid "Dock position"
+msgstr "dock-en posizioa"
+
+msgid "Taskbar position"
+msgstr "ataza-barraren posizioa"
+
+msgid "Automatically hide dock"
+msgstr "Ezkutatu dock-a automatikoki"
+
+msgid "Global menu"
+msgstr "Menu globala"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Erakutsi bateragarriak diren aplikazio-menuak goiko panelean"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Arrastatu leiho bat goiko erdigunera eta askatu lauza baten gainean. "
+"Arrastatu goiko ertzeko beste leku batera maximizatzeko."
+
+msgid "Tiling flyout"
+msgstr "Laukizuzenatzea eta isiltzea"
+
+msgid "Show drag indicator"
+msgstr "Erakutsi arrastatze adierazlea"
+
+msgid "Placement preview"
+msgstr "Kokapen aurrebista"
+
+msgid "Enable keyboard shortcut"
+msgstr "Gaitu teklatu lasterbidea"
 
 msgid "Low"
 msgstr "Baxua"
@@ -1284,14 +2037,14 @@ msgstr "Aktibazio-sentsibilitatea"
 msgid "Window gaps"
 msgstr "Leihoen tartea"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Lekuztatutako leihoen inguruko tartea, pixel logikoetan"
+
 msgid "Layouts"
 msgstr "Diseinuak"
 
 msgid "New Layout"
 msgstr "Diseinu berria"
-
-msgid "Restore Defaults"
-msgstr "Leheneratu lehenetsiak"
 
 msgid "Restore default layouts and settings?"
 msgstr "Lehenetsitako diseinuak eta ezarpenak leheneratu?"
@@ -1303,7 +2056,9 @@ msgstr "Horrek zure diseinu pertsonalizatuak kenduko ditu."
 msgid "Restore"
 msgstr "Leheneratu"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "Erakutsi {layout}"
+
 msgid "{layout} options"
 msgstr "{layout} aukerak"
 
@@ -1315,6 +2070,12 @@ msgstr "Eraman geroago"
 
 msgid "Delete layout?"
 msgstr "Ezabatu diseinua?"
+
+msgid "Tile {number}"
+msgstr "Lauzia {number}"
+
+msgid "Divider {number}"
+msgstr "Banaketa-lerroa {number}"
 
 msgid "Edit Layout"
 msgstr "Editatu antolamendua"
@@ -1335,10 +2096,6 @@ msgstr "Laukia edo banaketa-lerroa"
 
 msgid "Divider position in percent"
 msgstr "Banaketa-lerroaren posizioa ehunekoetan"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Desegin"
 
 msgid "Merge"
 msgstr "Elkartu"
@@ -1383,9 +2140,6 @@ msgstr "Ezkutatu erabiltzaile kontuak saioa hasteko pantailan"
 
 msgid "Administrator"
 msgstr "Administratzailea"
-
-msgid "Standard"
-msgstr "Estandarra"
 
 msgid "No local profile"
 msgstr "Ez dago tokiko profilik"
@@ -1490,7 +2244,6 @@ msgstr "Pasahitzak ez datoz bat."
 msgid "The current password is too long."
 msgstr "Uneko pasahitza luzeegia da."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1504,7 +2257,6 @@ msgstr "Behin betiko ezabatu fitxategi hauek?"
 msgid "Delete Files"
 msgstr "Ezabatu fitxategiak"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr ""
 "Administratzaile batek {path} kokapeneko fitxategiak berreskura ditzake."
@@ -1542,13 +2294,18 @@ msgstr "Saiatu bilaketa desberdin batekin."
 msgid "This setting is unavailable on this device."
 msgstr "Ezarpen hau ez dago erabilgarri gailu honetan."
 
+msgid "Connectivity"
+msgstr "Konektibitatea"
+
+msgid "Personalization"
+msgstr "Pertsonalizazioa"
+
+msgid "System"
+msgstr "Sistema"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "Aplikatu"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "Ezarpenak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1556,6 +2313,9 @@ msgstr "Bilaketa-ezarpenak"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Leihoen arteko tarteek 0 eta 128 pixel artekoak izan behar dute"
+
+msgid "Incoming"
+msgstr "Sartzen"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth zerbitzu bilaketak sdptool behar du"
@@ -1614,9 +2374,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Pantaila"
-
-msgid "Window"
-msgstr "Leihoa"
 
 msgid "Area"
 msgstr "Azalera"
@@ -1754,6 +2511,9 @@ msgstr "Ordenagailu hau"
 msgid "Recycle Bin"
 msgstr "Zakarrontzia"
 
+msgid "Unknown theme or accent"
+msgstr "Gai ezezaguna edo nabarmendu-kolorea"
+
 msgid "Text Document"
 msgstr "Testu Dokumentua"
 
@@ -1841,7 +2601,6 @@ msgstr "Erabiltzailearen D-Bus saioa ez dago erabilgarri"
 msgid "Applications could not be loaded"
 msgstr "Ezin izan dira aplikazioak kargatu"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Ezin izan dira ezarpenak ireki: {error}"
 
@@ -1883,12 +2642,20 @@ msgstr "Erakutsi Fitxategiak aplikazioan"
 msgid "Move to Trash"
 msgstr "Bota zakarrontzira"
 
+msgid "More"
+msgstr "Gehiago"
+
+msgid "Missing panel name"
+msgstr "Panelaren izena falta da"
+
+msgid "Unknown panel: {panel}"
+msgstr "Panel ezezaguna: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Mahaigaina itzaltzen ari da"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "Jakinarazpenak"
+msgid "UFlinux Desktop"
+msgstr "UFlinux mahaigaina"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1913,16 +2680,84 @@ msgstr "Tolestu"
 msgid "Mute banners from this app"
 msgstr "Isilatu aplikazio honen banderak"
 
+msgid "On-screen display"
+msgstr "Pantailako erakustea"
+
+msgid "Built-in display"
+msgstr "Barne-pantaila"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Soinua"
+
+msgid "Volume"
+msgstr "Bolumena"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Distira"
+
 msgid "Search apps and files"
 msgstr "Bilatu aplikazioak eta fitxategiak"
 
 msgid "Search apps"
 msgstr "Bilatu aplikazioak"
 
+msgid "Rename folder"
+msgstr "Aldatu karpetaren izena"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "Atzera"
+
+msgid "Show applications"
+msgstr "Erakutsi aplikazioak"
+
+msgid "New window"
+msgstr "Leiho berria"
+
+msgid "Unpin from taskbar"
+msgstr "Askatu atazetablatik"
+
+msgid "Pin to taskbar"
+msgstr "Itxsi atazetaban"
+
+msgid "Remove from folder"
+msgstr "Kendu karpetatik"
+
+msgid "Remove folder"
+msgstr "Kendu karpeta"
+
+msgid "Folder"
+msgstr "Karpeta"
+
+msgid "Files and folders"
+msgstr "Fitxategiak eta karpetak"
+
+msgid "Could not open file"
+msgstr "Ezin izan da fitxategia ireki"
+
+msgid "Searching…"
+msgstr "Bilatzen…"
+
+msgid "No results"
+msgstr "Emaitzarik ez"
+
+msgid "Close"
+msgstr "Itxi"
+
+msgid "The application layout changed on disk"
+msgstr "Aplikazioen diseinua diskoan aldatu da"
+
+msgid "Could not save application layout"
+msgstr "Ezin izan da aplikazioen diseinua gorde"
+
+msgid "Application layout writer stopped"
+msgstr "Aplikazioen diseinua idazteko prozesua gelditu da"
+
 msgid "Show 1 hidden icon"
 msgstr "Erakutsi izkutiko ikono 1"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Erakutsi {count} izkutiko ikono"
 
@@ -1932,25 +2767,18 @@ msgstr "Ezin izan dira ataza-barrako abiarazleak gorde"
 msgid "Application unavailable"
 msgstr "Aplikazioa ez dago erabilgarri"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Ezin izan da {id} aurkitu. Egin eskuin-klik haren ikonoan aingura kentzeko."
 
+msgid "Could not launch application"
+msgstr "Ezin izan da aplikazioa abiarazi"
+
 msgid "Close window"
 msgstr "Itxi leihoa"
 
-msgid "New Window"
-msgstr "Leiho berria"
-
 msgid "Activate"
 msgstr "Aktibatu"
-
-msgid "Unpin from taskbar"
-msgstr "Askatu atazetablatik"
-
-msgid "Pin to taskbar"
-msgstr "Itxsi atazetaban"
 
 msgid "Close all windows"
 msgstr "Itxi leiho guztiak"
@@ -1964,14 +2792,17 @@ msgstr "Hasi"
 msgid "Search (Super+S)"
 msgstr "Bilatu (Super+S)"
 
-msgid "Search"
-msgstr "Bilatu"
-
 msgid "Overview (Super+Tab)"
 msgstr "Aurkezpen orokorra (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Mahaigaina erakutsi (Super+D)"
+
+msgid "Activities"
+msgstr "Toiminnot"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux dock-a"
 
 msgid "Hidden icons"
 msgstr "Izkutiko ikonoak"
@@ -1984,7 +2815,6 @@ msgstr "Bluetooth desaktibatuta"
 msgid "Bluetooth on"
 msgstr "Bluetooth aktibatuta"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} konekatuta"
 
@@ -2001,14 +2831,26 @@ msgstr "Aurreko leihoa"
 msgid "Next window"
 msgstr "Hurrengo leihoa"
 
-msgid "Stop recording"
-msgstr "Gelditu grabazioa"
+msgid "Close {title}"
+msgstr "Itxi {title}"
+
+msgid "Preview of {title}"
+msgstr "{title} aurrebista"
 
 msgid "Pause recording"
 msgstr "Pausatu grabazioa"
 
+msgid "Stop recording"
+msgstr "Gelditu grabazioa"
+
+msgid "Resume recording"
+msgstr "Berrekin grabaketa"
+
 msgid "Starting…"
 msgstr "Hasi…"
+
+msgid "Software encoding"
+msgstr "Software-kodeketa"
 
 msgid "Capture worker stopped"
 msgstr "Kaptura-lana gelditu da"
@@ -2036,6 +2878,12 @@ msgstr "Kargatzen…"
 msgid "Bluetooth"
 msgstr "Bluetooth-a"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Seinalatze gailuak"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "Pantailak"
@@ -2047,10 +2895,6 @@ msgstr "Soinua"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "Energia"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Performance"
-msgstr "Errendimendua"
 
 msgid "Default Applications"
 msgstr "Aplikazio lehenetsiak"
@@ -2065,9 +2909,6 @@ msgstr "Erabiltzaileak"
 msgid "Appearance"
 msgstr "Itxura"
 
-msgid "Desktop"
-msgstr "Mahaigaina"
-
 msgid "Window Tiling"
 msgstr "Leihoen laukizuzenketa"
 
@@ -2078,9 +2919,6 @@ msgstr "Pantaila-argazkia"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "Urruneko mahaigaina"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA grafikoak"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -2121,9 +2959,11 @@ msgstr ""
 "Ezarpenen zerbitzua ezin izan da abiarazi. Egiaztatu saioaren D-Bus eta "
 "zerbitzuaren paketea."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Ezin izan da mahaigaineko baimen-agentea abiarazi: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Konexioa ez dago erabilgarri jada"
 
 msgid "Loading settings…"
 msgstr "Ezarpenak kargatzen…"
@@ -2187,6 +3027,48 @@ msgstr "Partzialki itzulia · ingelesezko ordezkoa"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux-k ingelesez erabiliko du itzulpenik ez dagoen lekuetan"
 
+msgid "Invalid window list"
+msgstr "Leizerrenda baliogabea"
+
+msgid "Capture cancelled"
+msgstr "Argazkia bertan behera utzi da"
+
+msgid "Missing session object"
+msgstr "Saio-objetua falta da"
+
+msgid "Missing stream object"
+msgstr "Fluxu-objetua falta da"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire fotograma ez dago erabilgarri"
+
+msgid "Invalid window crop"
+msgstr "Leiho mozketa baliogabea"
+
+msgid "Frame exceeds capture limit"
+msgstr "Fotogramak muga gainditzen du argazkigintzan"
+
+msgid "Invalid window stride"
+msgstr "Leiho-pasoa baliogabea"
+
+msgid "Missing capture pipeline"
+msgstr "Harridura pipeline-a falta da"
+
+msgid "Missing frame sink"
+msgstr "Fotograma-hartzailea falta da"
+
+msgid "No frame format"
+msgstr "Ez dago fotograma-formaturik"
+
+msgid "No frame"
+msgstr "Ez dago fotogramarik"
+
+msgid "Invalid capture region"
+msgstr "Harridura-eremua baliogabea"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire fotograma moztua da"
+
 msgid "Output"
 msgstr "Irteera"
 
@@ -2220,17 +3102,14 @@ msgstr "Irteerako bolumena"
 msgid "Device profiles"
 msgstr "Gailu-profilak"
 
-msgid "Applications"
-msgstr "Aplikazioak"
-
 msgid "Applications using this device will appear here."
 msgstr "Gailu hau erabiltzen duten aplikazioak hemen agertuko dira."
 
 msgid "Mute application"
 msgstr "Isiltu aplikazioa"
 
-msgid "Volume"
-msgstr "Bolumena"
+msgid "Mute"
+msgstr "Isilarazi"
 
 msgid "Balance (left → right)"
 msgstr "Oreka (ezkerra → eskuina)"
@@ -2244,10 +3123,6 @@ msgstr "Aukeratu sarrera-gailua"
 
 msgid "Choose output device"
 msgstr "Aukeratu irteera-gailua"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "Atzera"
 
 msgid "(selected)"
 msgstr "(hautatua)"
@@ -2282,11 +3157,9 @@ msgstr "Erradioa itzala · egiaztatu hegazkin-modua"
 msgid "No devices connected"
 msgstr "Ez dago gailurik konektatuta"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Konektatuta · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} gailu konektatuta"
@@ -2301,7 +3174,6 @@ msgstr "Gelditu jaso"
 msgid "Receive Files"
 msgstr "Jaso fitxategiak"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}-rekin bikoteztatzen"
 
@@ -2379,12 +3251,8 @@ msgstr "Izenburua eta aurrebista"
 msgid "Show"
 msgstr "Erakutsi"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Gailu-modulua · {module}"
-
-msgid "Name"
-msgstr "Izena"
 
 msgid "Rename"
 msgstr "Izena aldatu"
@@ -2398,14 +3266,14 @@ msgstr "Eman konfiantza gailuari"
 msgid "Forget Device…"
 msgstr "Ahaztu gailua…"
 
-msgid "Forget Device?"
-msgstr "Gorde gailua?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Honek bikote-erlazionamendua eta gordetako hobespenak ezabatzen ditu. "
 "Berriro bikote-erlazionatu beharko duzu."
+
+msgid "Forget Device?"
+msgstr "Gorde gailua?"
 
 msgid "Forget Device"
 msgstr "Gorde gailua"
@@ -2413,18 +3281,15 @@ msgstr "Gorde gailua"
 msgid "Send via Bluetooth"
 msgstr "Bidali Bluetooth bidez"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Aukeratu parekatutako gailua {count} fitxategientzat"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Piztu Bluetooth eta bikote-erlazionatu gailu bat lehenik."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · kargatzen"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2442,9 +3307,6 @@ msgstr "Ezarri lehenetsia"
 
 msgid "Unmute"
 msgstr "Isiltasuna kendu"
-
-msgid "Mute"
-msgstr "Isilarazi"
 
 msgid "Refresh live readings"
 msgstr "Eguneratu irakurketa zuzenak"
@@ -2485,7 +3347,6 @@ msgstr "Bikote-erlazionatu"
 msgid "Presets"
 msgstr "Aurrezarpenak"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Azken konexioa · {time}"
 
@@ -2591,6 +3452,10 @@ msgstr ""
 "aurrezpena aplikatzen da erreprodukzioa irekitzean. Konektatzearen "
 "aurrezpena itzultzen da azken doitu-zerrenda itxitean."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Bereizmen eta freskatze-maiztasun honek freskatze-modu bakarra onartzen du."
+
 msgid "Display layout"
 msgstr "Pantailaren diseinua"
 
@@ -2639,6 +3504,27 @@ msgstr "Orientazioa"
 msgid "Variable refresh rate"
 msgstr "Berrizketa-tasa aldakorra"
 
+msgid "High dynamic range (HDR)"
+msgstr "Dinamika-tarte handia (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"Ez dago HDR modurik erabilgarri. DisplayPort MST gaituta badago, saiatu "
+"SST-rekin."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Ez dago HDR modurik erabilgarri konexio honetan."
+
+msgid "6-bit color (SDR only)"
+msgstr "6 biteko kolorea (SDR soilik)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Murriztu kolore-zehaztasuna pantaila batzuetan bereizmen edo freskatze-"
+"maiztasun handiagoak ahalbidetzeko."
+
 msgid "Position"
 msgstr "Kokalekua"
 
@@ -2651,14 +3537,9 @@ msgstr "Posizio bertikala"
 msgid "Apply display settings"
 msgstr "Aplikatu pantailaren ezarpenak"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Distira"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Ez da atzeko argi kontrolagarririk edo DDC/CI pantailarik aurkitu."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2775,7 +3656,6 @@ msgstr "Konexioak huts egin du"
 msgid "Disconnected"
 msgstr "Deskonektatuta"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2789,6 +3669,15 @@ msgstr "Kendu VPN konexio hau?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigurazioan [Interface] balio bat falta da"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigurazioak [Peer] balio bat falta du"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurazioak ez du [Peer] amaiera-punturik"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] amaiera-puntuak ez du ostatalarik"
+
 msgid "Import WireGuard configuration"
 msgstr "Inportatu WireGuard konfigurazioa"
 
@@ -2801,7 +3690,6 @@ msgstr "Konfigurazioak UTF-8 testua izan behar du"
 msgid "The configuration file is too large"
 msgstr "Konfigurazio-fitxategia handiegia da"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2860,7 +3748,6 @@ msgstr "Ez da Wi-Fi sare bat ere aurkitu"
 msgid "No wired connections"
 msgstr "Ez dago kablezko konektaketarik"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} sare gehiago ez dago zerrendatuta"
@@ -2869,7 +3756,6 @@ msgstr[1] "{count} sare gehiago ez daude zerrendatuta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikazioa"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Konektatu {network}-ra"
 
@@ -2894,7 +3780,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Konexioa"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2972,7 +3857,6 @@ msgstr "Bide gehigarriak…"
 msgid "Forget this connection"
 msgstr "Ahaztu konektatze hau"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3051,14 +3935,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Kendu bidea"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} bidez · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ez dago bide aktiborik interfaze honetarako."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3074,6 +3956,17 @@ msgstr "Inportatu ziurtagiria edo gako pribatua"
 
 msgid "Cannot read certificate"
 msgstr "Ezin da ziurtagiria irakurri"
+
+msgid "Certificate must be PEM text"
+msgstr "Ziurtagiriak PEM testua izan behar du"
+
+msgid "Certificate file is too large"
+msgstr "Ziurtagiriaren fitxategia handiegia da"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Ezin izan da ziurtagiria/gakoa inportatu; erabili 128 KiB baino txikiagoa "
+"den PEM fitxategia"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Enpresako Wi-Fi"
@@ -3205,6 +4098,13 @@ msgstr ""
 "Minutuak ekintza bakoitza gertatu arte. Ezarri zero desgaitzeko. Saio "
 "zuzenak automatikoki saltatzen du geldialdia."
 
+msgid "Plugged in"
+msgstr "Konektatuta"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Battery"
+msgstr "Bateria"
+
 msgid "Dim backlight"
 msgstr "Ilundu atzeko argia"
 
@@ -3219,6 +4119,18 @@ msgstr "Etenbidea ez dago erabilgarri sistem honetan."
 
 msgid "Apply inactivity settings"
 msgstr "Aplikatu inaktibitate-ezarpenak"
+
+msgid "Checking whether this action is available…"
+msgstr "Egiaztatzen da ekintza hau erabilgarri dagoen…"
+
+msgid "Authorization may be required"
+msgstr "Baimena behar izan daiteke"
+
+msgid "This action is unavailable on this system"
+msgstr "Ekintza hau ez dago erabilgarri sistem honetan"
+
+msgid "Session manager unavailable"
+msgstr "Saio-kudeatzailea ez dago erabilgarri"
 
 msgid "On battery"
 msgstr "Baterian"
@@ -3238,6 +4150,46 @@ msgstr "Kargarik ez"
 msgid "Unknown charge"
 msgstr "Karga ezezaguna"
 
+msgid "CPU package {package}"
+msgstr "CPU paketea {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} potentzia-muga"
+
+msgid "Restore default"
+msgstr "Leheneratu lehenetsia"
+
+msgid "Restore original"
+msgstr "Leheneratu jatorrizkoa"
+
+msgid "Power limits"
+msgstr "Potentzia-mugak"
+
+msgid "Checking device power limits…"
+msgstr "Gailuaren potentzia-mugak egiaztatzen…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "Ez da potentzia-muga doigarri aurkitu sistema honetan."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr "Firmware-ak edo energia-modu aldaketak muga hauak berrezar ditzake."
+
+msgid "Power limit"
+msgstr "Potentzia-muga"
+
+msgid "Power limit device"
+msgstr "Potentzia-muga gailua"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu aplikazioak grafiko txartela energia aurrezpena errendimendu handia "
+"integratua bereizia grafikoak prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3247,8 +4199,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "lan kableatua interneta dns proxy ip helbidea bideak"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"gehitu gailua parekatu eskaneatu konektatu gailuak entzungailuak "
+"entzungailuak irrati zarata deuseztapena anc"
+
 msgid "send transfer obex sharing"
 msgstr "bidali transferentzia obex partekatzea"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptika bibraketa sentsoreak gamepad zerbitzaria Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"sagua ukitu-panela trackpoint trackball grafiko mahaia arkatza azelerazioa "
+"laua egokikorra kurtsorea abiadura naturala korritzea"
 
 msgid "wireguard import tunnel"
 msgstr "wireguard tunela inportatu"
@@ -3270,6 +4239,9 @@ msgstr "biraketa biratu"
 
 msgid "vrr adaptive sync"
 msgstr "vrr sinkronizazio egokigarria"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "argi-atzekoa ddc"
@@ -3295,15 +4267,14 @@ msgstr "Aplikazioaren bolumena"
 msgid "mixer stream playback"
 msgstr "mexkladorea fluxu erreprodukzioa"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Battery"
-msgstr "Bateria"
-
 msgid "charge energy"
 msgstr "karga energia"
 
 msgid "saver balanced performance profile tlp"
 msgstr "aurrezki orekatu errendimendu profila tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp potentzia-muga watt watt cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "sakatu itzali geldiarazi"
@@ -3329,20 +4300,11 @@ msgstr "Abio-menua"
 msgid "boot recovery console firmware"
 msgstr "abio berreskuratu kontsola firmware"
 
-msgid "Web browser"
-msgstr "Web-nabigatzailea"
-
 msgid "internet http https"
 msgstr "interneta http https"
 
-msgid "Email"
-msgstr "E-posta"
-
 msgid "mail mailto"
 msgstr "posta mailto"
-
-msgid "File manager"
-msgstr "Fitxategi kudeatzailea"
 
 msgid "files folders directory"
 msgstr "fitxategiak karpetak direktorioa"
@@ -3350,29 +4312,14 @@ msgstr "fitxategiak karpetak direktorioa"
 msgid "editor documents"
 msgstr "editorea dokumentuak"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "ikuskatzailea dokumentuak"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Irudiak"
 
 msgid "photos pictures"
 msgstr "argazkiak irudiak"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Musika"
-
 msgid "player audio"
 msgstr "erreproditzailoa audioa"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Bideoa"
 
 msgid "player movies"
 msgstr "erreproditzailoa filmak"
@@ -3391,9 +4338,6 @@ msgstr "eskualdea data zenbaki formatua dirua"
 
 msgid "keyboard layout variant input"
 msgstr "teklatuaren kokapena bariantea sarrera"
-
-msgid "Automatic date and time"
-msgstr "Data eta ordu automatikoa"
 
 msgid "clock sntp synchronization sync"
 msgstr "erloia sntp sinkronizazioa sync"
@@ -3428,6 +4372,21 @@ msgstr "saioa hasi aurrebista hormapaperak irudiak ongietorria"
 msgid "theme dark light color scheme"
 msgstr "gaia iluna argia kolore-eskema"
 
+msgid "colors presets custom palette import export"
+msgstr "koloreak aurrezarpenak pertsonalizatua paleta inportatu esportatu"
+
+msgid "highlight swatches"
+msgstr "nabarmendu kolore-laginak"
+
+msgid "effects translucent glass"
+msgstr "efektuak gardena kristoa"
+
+msgid "application colors"
+msgstr "aplikazioak koloreak"
+
+msgid "login greeter colors"
+msgstr "saio-hasiera ongi-etortzea koloreak"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "letra-tipoa testua leunketa hinting naturala ekuilibrikoa zorrotza"
 
@@ -3443,65 +4402,44 @@ msgstr "Irudiaren doikuntza"
 msgid "crop stretch tile"
 msgstr "moztu luzatu laukizuzenatu"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"ataza-barra dock posizioa automatikoki ezkutatu menu globala UFlinux Eleven "
+"Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "animazioa leihoen kokapena"
+
 msgid "files apps launcher box icon hidden"
 msgstr "fitxategiak aplikazioak abiarazlea kaxa ikonoa ezkutua"
-
-msgid "Show search in Start menu"
-msgstr "Erakutsi bilaketa Hasi menuan"
 
 msgid "launcher box hide show"
 msgstr "abiarazlea bilaketa-koadroa ezkutatu erakutsi"
 
-msgid "Overview button"
-msgstr "Laburpen botoia"
-
 msgid "windows spread super tab"
 msgstr "leihoak zabaldu super tab"
-
-msgid "Show desktop button"
-msgstr "Mahaigaina erakutsi botoia"
 
 msgid "minimize restore super d"
 msgstr "txikitu leheneratu super d"
 
-msgid "Running apps"
-msgstr "Aplikazioak martxan"
-
 msgid "current all taskbar workspaces"
 msgstr "uneako guztiak ataza-barra lan-espazioak"
-
-msgid "Include files"
-msgstr "Sartu fitxategiak"
 
 msgid "documents folders index"
 msgstr "dokumentuak karpetak indexa"
 
-msgid "Include hidden files"
-msgstr "Sartu ezkutuko fitxategiak"
-
 msgid "dotfiles"
 msgstr "puntu-fitxategiak"
-
-msgid "Search file contents"
-msgstr "Bilatu fitxategien edukia"
 
 msgid "index full text"
 msgstr "indexa testu osoa"
 
-msgid "Desktops"
-msgstr "Mahaigainak"
-
 msgid "dynamic single virtual workspaces"
 msgstr "dinamikoak bakarrak birtualak lan-espazioak"
 
-msgid "Open Overview from a hot corner"
-msgstr "Ireki Laburpena izpi-izkin batetik"
-
 msgid "overview mouse"
 msgstr "laburpen sagua"
-
-msgid "Hot corner"
-msgstr "Izpi-izkina"
 
 msgid "position top left right bottom"
 msgstr "kokapena goiko ezkerreko eskuineko beheko"
@@ -3509,59 +4447,29 @@ msgstr "kokapena goiko ezkerreko eskuineko beheko"
 msgid "delay milliseconds"
 msgstr "atzerapena milisegundoak"
 
-msgid "Reduced motion"
-msgstr "Mugimendu murriztua"
-
 msgid "animation accessibility software rendering"
 msgstr "animazioa irisgarritasuna software-errendatzea"
-
-msgid "Open windows"
-msgstr "Leihoak ireki"
 
 msgid "animations"
 msgstr "animazioak"
 
-msgid "Close windows"
-msgstr "Leihoak itxi"
-
-msgid "Minimize and restore"
-msgstr "Txikitu eta leheneratu"
-
-msgid "Switch desktops"
-msgstr "Mahaigainak aldatu"
-
 msgid "workspace animation slide"
 msgstr "lan-espazioen animazioa: korronka"
-
-msgid "Overview"
-msgstr "Aurkezpen orokorra"
 
 msgid "spread windows animation"
 msgstr "leihoak zabaltzeko animazioa"
 
-msgid "Shell popups"
-msgstr "Shell-eko pop-upak"
-
 msgid "menu animation"
 msgstr "menuaren animazioa"
 
-msgid "Tiling flyout"
-msgstr "Laukizuzenatzea eta isiltzea"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "snap kokapenak leihoak arrastatu goia laguntzailea"
-
-msgid "Show drag indicator"
-msgstr "Erakutsi arrastatze adierazlea"
 
 msgid "window tiling guide"
 msgstr "leihoaren laukizuzenatze gidaria"
 
 msgid "tiling trigger"
 msgstr "laukizuzenatze aktibatzailea"
-
-msgid "Placement preview"
-msgstr "Kokapen aurrebista"
 
 msgid "snap highlight"
 msgstr "snap nabarmendura"
@@ -3627,9 +4535,6 @@ msgstr "Audio-iturria"
 msgid "microphone recording"
 msgstr "mikrofonoa grabazioa"
 
-msgid "Window previews"
-msgstr "Leihoen aurrebistak"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "zeregin-barra txiki-irudiak alt tab"
 
@@ -3664,9 +4569,6 @@ msgstr "gpu pantaila grabatzailea"
 msgid "printscreen keys"
 msgstr "printscreen tekla"
 
-msgid "Share this desktop"
-msgstr "Partekatu mahaigain hau"
-
 msgid "rdp connect server"
 msgstr "rdp konektatu zerbitzaria"
 
@@ -3675,9 +4577,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin bikote streaming"
-
-msgid "Connectivity"
-msgstr "Konektibitatea"
 
 msgid "rdp port web https"
 msgstr "rdp portu web https"
@@ -3702,6 +4601,13 @@ msgstr "eskaner dokumentua sane"
 
 msgid "printer network share"
 msgstr "inprimagailu sare partekapena"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu mahaigain errendatze fotograma-erritmoa egokigarria mutter berehalako "
+"freskatze-maiztasuna latentzia"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA gidaria"
@@ -3769,11 +4675,23 @@ msgstr "Ezin da kaptura-bufferra mapeatu"
 msgid "Unsupported capture transform"
 msgstr "Onartzen ez den kapturaketa-eraldaketa"
 
+msgid "Cancelled"
+msgstr "Bertan behera utzita"
+
 msgid "Capture timed out"
 msgstr "Kapturaketak denbora-muga gainditu du"
 
-msgid "Start menu"
-msgstr "Hasiera menua"
+msgid "Wayland disconnected"
+msgstr "Wayland deskonektatu da"
+
+msgid "All"
+msgstr "Denak"
+
+msgid "Open containing folder"
+msgstr "Ireki dagoen karpeta"
+
+msgid "Could not open folder"
+msgstr "Ezin izan da karpetarik ireki"
 
 msgid "Favorites"
 msgstr "Gogokoak"
@@ -3800,16 +4718,6 @@ msgstr "Bilatu aplikazioak eta fitxategiak"
 msgid "Try again"
 msgstr "Saiatu berriro"
 
-msgid "All"
-msgstr "Denak"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Fitxategiak"
-
-msgid "Files and folders"
-msgstr "Fitxategiak eta karpetak"
-
 msgid "Applications and files"
 msgstr "Aplikazioak eta fitxategiak"
 
@@ -3819,14 +4727,8 @@ msgstr "Bilatu aplikazioak eta fitxategiak…"
 msgid "Search applications…"
 msgstr "Bilatu aplikazioak…"
 
-msgid "New window"
-msgstr "Leiho berria"
-
-msgid "Open containing folder"
-msgstr "Ireki dagoen karpeta"
-
-msgid "Searching…"
-msgstr "Bilatzen…"
+msgid "Back to favorites"
+msgstr "Itzuli gogokoetara"
 
 msgid "File search unavailable"
 msgstr "Fitxategi-bilaketa ez dago erabilgarri"
@@ -3845,20 +4747,17 @@ msgstr "Aplikazioak kargatzen…"
 msgid "Search results"
 msgstr "Bilaketa-emaitzak"
 
-msgid "Back to favorites"
-msgstr "Itzuli gogokoetara"
+msgid "No matching results"
+msgstr "Ez dago bat datorren emaitzarik"
 
 msgid "No applications available"
 msgstr "Ez dago aplikaziorik erabilgarri"
 
-msgid "No matching results"
-msgstr "Ez dago bat datorren emaitzarik"
+msgid "Terminal is not installed"
+msgstr "Terminala ez dago instalatuta"
 
 msgid "This application is no longer available"
 msgstr "Aplikazio hau ez dago berriro erabilgarri"
-
-msgid "Could not open file"
-msgstr "Ezin izan da fitxategia ireki"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Home"
@@ -3877,29 +4776,17 @@ msgstr "Irudiak"
 msgid "Videos"
 msgstr "Bideoak"
 
-msgid "Could not launch application"
-msgstr "Ezin izan da aplikazioa abiarazi"
-
-msgid "Terminal is not installed"
-msgstr "Terminala ez dago instalatuta"
-
-msgid "Could not open folder"
-msgstr "Ezin izan da karpetarik ireki"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Karpet hau ez dago konfiguratuta edo ez da existitzen"
 
-msgid "Checking whether this action is available…"
-msgstr "Egiaztatzen da ekintza hau erabilgarri dagoen…"
+msgid "Log out?"
+msgstr "Amaitu saioa?"
 
-msgid "Authorization may be required"
-msgstr "Baimena behar izan daiteke"
+msgid "Restart?"
+msgstr "Berrabiarazi?"
 
-msgid "This action is unavailable on this system"
-msgstr "Ekintza hau ez dago erabilgarri sistem honetan"
-
-msgid "Session manager unavailable"
-msgstr "Saio-kudeatzailea ez dago erabilgarri"
+msgid "Shut down?"
+msgstr "Itzali?"
 
 msgid "Action could not be completed"
 msgstr "Ezin izan da ekintza osatu"
@@ -3935,6 +4822,13 @@ msgstr "Energia-ekintza erabilezina da"
 
 msgid "Welcome"
 msgstr "Ongi etorri"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Erabilera: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Wifiaren pasahitza"
@@ -3975,12 +4869,6 @@ msgstr "Ez dago bat datorren Samsung mezurik"
 
 msgid "No recognized device response"
 msgstr "Ez da gailuaren erantzunik ezagutu"
-
-msgid "Left"
-msgstr "Ezkerra"
-
-msgid "Right"
-msgstr "Eskuina"
 
 msgid "Case"
 msgstr "Gordailua"
@@ -4088,9 +4976,6 @@ msgstr "Bolumen pertsonalizatua"
 
 msgid "Conversation awareness"
 msgstr "Elkarrizketaren kontzientzia"
-
-msgid "Adaptive"
-msgstr "Moldagarria"
 
 msgid "Noise control"
 msgstr "Zarata-kontrola"
@@ -4294,9 +5179,6 @@ msgstr "Normala"
 msgid "Bass Boost"
 msgstr "Grabeak igo"
 
-msgid "Flat"
-msgstr "Laua"
-
 msgid "Unknown preset"
 msgstr "Aurrezarpen ezezaguna"
 
@@ -4317,12 +5199,6 @@ msgstr "Sinkronizatu"
 
 msgid "Watch time"
 msgstr "Erlojuaren ordua"
-
-msgid "Model"
-msgstr "Modeloa"
-
-msgid "Manufacturer"
-msgstr "Fabrikatzailea"
 
 msgid "HID++ request timed out"
 msgstr "HID++ eskaerak denbora-muga gainditu du"
@@ -4403,27 +5279,14 @@ msgstr "Ardatz lagina"
 msgid "Input features"
 msgstr "Sarrerako eginbideak"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Blue"
-msgstr "Urdina"
-
 msgid "Mint"
 msgstr "Menta"
-
-msgid "Purple"
-msgstr "Morea"
 
 msgid "Amber"
 msgstr "Anbar"
 
-msgid "Red"
-msgstr "Gorria"
-
 msgid "Release"
 msgstr "Askatu"
-
-msgid "Light"
-msgstr "Argia"
 
 msgid "Firm"
 msgstr "Gogor"
@@ -4653,9 +5516,6 @@ msgstr "Beste pantaila-aldaketa bat zain dago"
 msgid "Display event polling failed"
 msgstr "Pantaila-gertaeren inkesta huts egin du"
 
-msgid "Wayland disconnected"
-msgstr "Wayland deskonektatu da"
-
 msgid "Output manager disappeared"
 msgstr "Irteerako kudeatzailea desagertu da"
 
@@ -4783,6 +5643,12 @@ msgstr "Ez dago distira kontrola daitekeen gailurik"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Pantailaren berrespena iraungita dago edo beste leiho bati dagokio"
 
+msgid "The selected mouse is no longer available"
+msgstr "Hautatutako sagua jada ez dago erabilgarri"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ezarpen hau ez dago erabilgarri gailu mota honentzat"
+
 msgid "Invalid capture state"
 msgstr "Kapturaren egoera baliogabea"
 
@@ -4807,6 +5673,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "Abio-egoera baliogabea"
+
+msgid "Invalid system response"
+msgstr "Sistemaren erantzun baliogabea"
 
 msgid "Unknown brightness device"
 msgstr "Distira gailu ezezaguna"
@@ -4852,6 +5721,9 @@ msgstr "Horma-paperak 16 megapixelren muga gainditzen du"
 
 msgid "Wallpaper worker failed"
 msgstr "Horma-paperaren lanak huts egin du"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Lasterbide hori dagoen erabilita dago edo ez dago erabilgarri."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Sartu gailuak erakusten duen PIN-a"
@@ -4990,6 +5862,9 @@ msgstr "Deskargak karpeta baliogabea"
 msgid "Request expired"
 msgstr "Eskaera iraungi da"
 
+msgid "Receiving"
+msgstr "Hartzen"
+
 msgid "Pair this device first"
 msgstr "Lotu gailu hau lehenik"
 
@@ -5008,6 +5883,9 @@ msgstr "Gailuak ez du transferentzia onartu"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth itzali da"
 
+msgid "Sending"
+msgstr "Bidaltzen"
+
 msgid "Invalid transfer"
 msgstr "Transferentzia baliogabea"
 
@@ -5020,17 +5898,32 @@ msgstr "Testu-tamaina 80% eta 200% artean egon behar du"
 msgid "Text settings are unavailable"
 msgstr "Testuaren ezarpenak ez daude erabilgarri"
 
+msgid "Could not start the haptics service"
+msgstr "Ezin izan da haptika-zerbitzua abiarazi"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Ireki Ezarpenak blokeatu gabeko tokiko saio batean"
+
+msgid "No haptic device connected"
+msgstr "Ez dago haptika-gailurik konektatuta"
+
+msgid "Haptics service busy"
+msgstr "Haptika-zerbitzua lanpetuta dago"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Sagu-profilaren identifikatzaile baliogabea"
+
+msgid "Invalid power limit state"
+msgstr "Potentzia-muga egoera baliogabea"
+
+msgid "Could not read device power limits"
+msgstr "Ezin izan dira gailuaren potentzia-mugak irakurri"
+
 msgid "Invalid Settings reply"
 msgstr "Ezarpenen erantzun baliogabea"
 
-msgid "Invalid system response"
-msgstr "Sistemaren erantzun baliogabea"
-
 msgid "Settings service is already running"
 msgstr "Ezarpenen zerbitzua dagoeneko martxan dago"
-
-msgid "The connection is no longer available"
-msgstr "Konexioa ez dago erabilgarri jada"
 
 msgid "Invalid ConnMan properties"
 msgstr "ConnMan propietate baliogabeak"
@@ -5053,6 +5946,13 @@ msgstr "Piztu Wi-Fi bilatu aurretik"
 msgid "Connection disappeared"
 msgstr "Konexioa desagertu da"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan-ek {key} baztertu du {name}(e)ntzat. Aurreko eremuak jada aplikatuta "
+"egon daitezke; berrikusi konexioa."
+
 msgid "Not a networking operation"
 msgstr "Ez da sare-eragiketa bat"
 
@@ -5066,6 +5966,12 @@ msgstr "Autentifikazio-eskaera iraungi da"
 msgid "Invalid desktop preferences"
 msgstr "Mahaigaineko hobespen baliogabeak"
 
+msgid "Invalid window rule"
+msgstr "Leiho-arau baliogabea"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Teklatuko lasterbide baliogabea edo bikoitza"
+
 msgid "Missing parent directory"
 msgstr "Guraso-karpeta falta da"
 
@@ -5074,6 +5980,12 @@ msgstr "Onartzen ez den horma-paper irudia"
 
 msgid "No connected display has a usable mode"
 msgstr "Konektatutako pantaila batek ere ez du erabilgarri den modurik"
+
+msgid "Limited connectivity"
+msgstr "Konektibitate mugatua"
+
+msgid "Disconnecting…"
+msgstr "Deskonektatzen…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan ez dago erabilgarri"
@@ -5088,47 +6000,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN-a ez dago erabilgarri"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · konektibitate mugatua"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}(e)ra konektatzen"
 
 msgid "Audio unavailable"
 msgstr "Audioa ez dago erabilgarri"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Soinua"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Bolumena {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · kargatzen"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · deskargatzen"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · guztiz kargatuta"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · ez da kargatzen"
 
 msgid "Battery level unavailable"
 msgstr "Bateria maila ez dago erabilgarri"
+
+msgid "Pointer speed is out of range"
+msgstr "Kurtsorearen abiadura tarteaz kanpo dago"
+
+msgid "Scroll speed is out of range"
+msgstr "Korritze-abiadura tarteaz kanpo dago"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Erabili kolore bat #RRGGBB formatuan."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Gardentasunak % 0 eta % 100 artean egon behar du."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Testuak gutxienez 4,5:1 kontrastea behar du gainazal guztietan."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Aukeratu gai-izen bakarra eta 1 bertsiooko paleta bat."
+
+msgid "Invalid application selection"
+msgstr "Aplikazio-hautaketa baliogabea"
 
 msgid "Incomplete split"
 msgstr "Zatiketa osatu gabea"
@@ -5276,8 +6197,14 @@ msgstr "Pantailaren eskala, orientazio edo posizio baliogabea"
 msgid "Choose an advertised display mode"
 msgstr "Aukeratu iragarritako pantaila-modu bat"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR kontrola ez dago erabilgarri konposatzaile honetan"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Desaktibatu 6 biteko kolorea HDR gaitu aurretik"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Eskatutako kolore-modua ez dago pantaila honetan erabilgarri"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ez dago Adaptive-Sync modurik erabilgarri konexio honetan."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSIDak 1–32 byte izan behar ditu"
@@ -5316,6 +6243,12 @@ msgstr "Eman gehienez 64 karaktereko izena VPN konexioari"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN amaiera-puntua ez da ostalari-izen edo helbide baliozkoa"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ez da balio baliozko bat"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfigurazioak {required} falta du"
 
 msgid "Not a VPN action"
 msgstr "Ez da VPN-ekintza bat"
@@ -5359,6 +6292,24 @@ msgstr "Gailuak ez du transferentzia onartu"
 msgid "The boot partition is missing"
 msgstr "Abio-partizioa falta da"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Deitzailearen jabetzako haptika-sokete konektatua espero zen"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Exekutatzen ari den kernelak ez du UFlinux haptika eskaintzen"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "UFlinux haptika-kernel interfaze bateraezina"
+
+msgid "Invalid controller connection"
+msgstr "Mandoaren konekzio baliogabea"
+
+msgid "Too many active haptics endpoints"
+msgstr "Haptika-amaigune aktibo gehiegi"
+
+msgid "Cannot start the haptics worker"
+msgstr "Ezin izan da haptika-langilea abiarazi"
+
 msgid "Monitor worker is unavailable"
 msgstr "Monitorearen prozesua ez dago erabilgarri"
 
@@ -5383,6 +6334,9 @@ msgstr "Monitorearen hardwarera sartzeko root behar da"
 msgid "Invalid monitor request"
 msgstr "Monitorearen eskaera baliogabea"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitoreko eragiketak huts egin du ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitoreak distira-tarte baliogabea itzuli du"
 
@@ -5396,8 +6350,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitoreak ez du eginbide honetarako kontrol idazgarririk eskaintzen"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitoreak {actual} jakinarazi du idatzi ondoren"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Balioa monitorearen kontrol-tarte onartutik kanpo dago"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Ez dago DDC/CI erantzunik DisplayPort MST bidez. Egiaztatu monitorearen "
+"DDC/CI ezarpena edo saiatu konekzio zuzen batez."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitorea deskonektatu da edo bere identitatea aldatu da"
@@ -5414,11 +6378,18 @@ msgstr "Profilak monitore-eginbide bikoiztua du"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profilak leheneratu ezin den eginbide bat du"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ez dago erabilgarri"
+
 msgid "A driver operation is already running"
 msgstr "Driver-eragiketa bat abian da jada"
 
 msgid "PC setup is not pending"
 msgstr "Ordenagailuaren konfigurazioa ez dago egiteke"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"Ezin izan da grafikoen kontrolagailuaren abiarazte kernel bertsioa irakurri"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs prestatzeak root behar du x86_64-n"
@@ -5426,11 +6397,18 @@ msgstr "NVIDIA initramfs prestatzeak root behar du x86_64-n"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA nukleoa falta da"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"{version} abio-kernelak ez du bat datorren kernel-modulurik instalatuta"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs konfigurazio-bide baliogabea"
 
 msgid "Invalid initramfs path"
 msgstr "initramfs bide baliogabea"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Grafiko-kontrolagailuaren initramfs falta da"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA abio-sarrerak migratzeko root behar da"
@@ -5450,6 +6428,25 @@ msgstr "Abio-menuaren sortzaileak ez du sarrerarik sortu"
 msgid "The package database is unreadable"
 msgstr "Paketeen datu-basea irakurtezina da"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Grafiko-kontrolagailuak aldatzeak x86_64 sistema instalatua eskatzen du"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA-k ez du detektatutako NVIDIA grafiko-txartel guztia onartzen"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER oraindik ez da ziurtatu detektatutako NVIDIA grafiko-txartel "
+"guztietarako"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Hautatutako kontrolatzaile grafikoa aldi baterako erabilgarri ez dago "
+"paketen biltegian"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Ezin izan da NVIDIA Standard abio-sarrera aurkitu"
 
@@ -5467,6 +6464,12 @@ msgstr "Ezin izan dira abioko sarrerak irakurri."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kernelak ez zuen GPU honen desblokeorik jakinarazi"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable}-k eragiketa baztertu du"
+
+msgid "{executable} timed out"
+msgstr "{executable}-k denbora-muga gainditu du"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ez da baimen-araurik zehaztu eragiketa honetarako"
@@ -5548,6 +6551,42 @@ msgstr "Ezin dira sistemaren energia-inhibidoreak aztertu"
 
 msgid "A running application is blocking this power action"
 msgstr "Abian dagoen aplikazio batek energia-ekintza hau blokeatzen du"
+
+msgid "The driver refused the power limit"
+msgstr "Kontrolagailuak potentzia-muga baztertu du"
+
+msgid "Could not read back the power limit"
+msgstr "Ezin izan da potentzia-muga berriro irakurri"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Hardwareak ez du eskatutako potentzia-muga mantendu"
+
+msgid "Power limits are busy"
+msgstr "Potentzia-mugak lanean daude"
+
+msgid "This power limit is no longer available"
+msgstr "Potentzia-muga hau jada ez dago erabilgarri"
+
+msgid "There is no original power limit to restore"
+msgstr "Ez dago leheneratzeko jatorrizko potentzia-mugarik"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Eskatutako potentzia-muga tarte doigarritik kanpo dago"
+
+msgid "Could not save the original power limit"
+msgstr "Ezin izan da jatorrizko potentzia-muga gorde"
+
+msgid "The power management tool failed"
+msgstr "Energia-kudeaketa tresiak huts egin du"
+
+msgid "The power management tool timed out"
+msgstr "Energia-kudeaketa tresiak denbora-muga gainditu du"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU kontrolagailua ez dago erabilgarri"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ez da konfiguratutako inprimagailua"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "CUPS probako orria falta da irudi honetan"
@@ -5682,6 +6721,12 @@ msgstr "Aukeratu sistemaren energia-profila"
 msgid "Authorization is required to change the power profile"
 msgstr "Baimena behar da energia-profila aldatzeko"
 
+msgid "Change device power limits"
+msgstr "Aldatu gailuaren potentzia-mugak"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Baimena behar da potentzia-mugak aldatzeko"
+
 msgid "Configure physical power-button behavior"
 msgstr "Konfiguratu energia-botoi fisikoaren portaera"
 
@@ -5695,6 +6740,12 @@ msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
 "Administratzailearen oniritzia behar da tokiko erabiltzaile kontuak "
 "kudeatzeko"
+
+msgid "Change the sign-in theme"
+msgstr "Aldatu saioa hasteko gaia"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Administratzailearen oniritzia behar da saioa hasteko gaia aldatzeko"
 
 msgid "Change the sign-in background"
 msgstr "Aldatu saioa hasteko atzeko irudia"
@@ -5743,6 +6794,9 @@ msgstr "Gaitu inprimatzea eta eskaneatzea, eta kudeatu inprimagailuak"
 msgid "Authentication is required to change printing settings"
 msgstr "Autentifikazioa behar da inprimatze-ezarpenak aldatzeko"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "Hautatu kontrolatzaile grafikoa NVIDIA GPU baterako"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "Autentifikazioa behar da grafiko-gidaria aldatzeko"
 
@@ -5759,633 +6813,6 @@ msgstr "Piztu edo itzali Bluetooth"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Baimena behar da Bluetooth-ren energia aldatzeko"
 
-msgid "On-screen display"
-msgstr "Pantailako erakustea"
-
-msgid "Built-in display"
-msgstr "Barne-pantaila"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "gehitu gailua parekatu eskaneatu konektatu gailuak entzungailuak entzungailuak irrati zarata deuseztapena anc"
-
-msgid "Driver for the next boot"
-msgstr "Hurrengo abiarazteko kontrolatzailea"
-
-msgid "Apply driver selection"
-msgstr "Aplikatu kontrolatzailearen hautaketa"
-
-msgid "{driver} is in use."
-msgstr "{driver} erabiltzen ari da."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Ez dago grafikoen kontrolatzailerik lotuta detektatutako NVIDIA txarteletan."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA-k ez du detektatutako NVIDIA grafiko-txartel guztia onartzen."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER oraindik ez da ziurtatu detektatutako NVIDIA grafiko-txartel guztietarako."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER aldi baterako erabilgarri ez dago paketen biltegian."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER esperimentala da. Kernel estandarra Aukera aurreratuetan dago erabilgarri."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER {version} bertsioa"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Oinordeko NVIDIA grafikoak"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "Hautatu kontrolatzaile grafikoa NVIDIA GPU baterako"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Hautatutako kontrolatzaile grafikoa aldi baterako erabilgarri ez dago paketen biltegian"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafiko-kontrolagailuak aldatzeak x86_64 sistema instalatua eskatzen du"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA-k ez du detektatutako NVIDIA grafiko-txartel guztia onartzen"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER oraindik ez da ziurtatu detektatutako NVIDIA grafiko-txartel guztietarako"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Ezin izan da grafikoen kontrolagailuaren abiarazte kernel bertsioa irakurri"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Grafiko-kontrolagailuaren initramfs falta da"
-
-msgid "Mouse"
-msgstr "Sagua"
-
-msgid "Touchpad"
-msgstr "Ukitu-panela"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "Grafiko-mahai"
-
-msgid "No pointing devices connected"
-msgstr "Ez dago seinalatze gailurik konektatuta"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Tokiko seinalatze gailuak ez daude erabilgarri saio honetan"
-
-msgid "Pointer"
-msgstr "Kurtsorea"
-
-msgid "Device default"
-msgstr "Gailu lehenetsia"
-
-msgid "Acceleration profile"
-msgstr "Azelerazio-profila"
-
-msgid "Pointer speed"
-msgstr "Kurtsorearen abiadura"
-
-msgid "Scrolling"
-msgstr "Korritzea"
-
-msgid "Scroll speed"
-msgstr "Korritze-abiadura"
-
-msgid "Natural scrolling"
-msgstr "Korritze naturala"
-
-msgid "Buttons and tapping"
-msgstr "Botoiak eta ukitzea"
-
-msgid "Left-handed buttons"
-msgstr "Ezkerti botoiak"
-
-msgid "Middle-click emulation"
-msgstr "Erdiko botoiaren emulazioa"
-
-msgid "Tap to click"
-msgstr "Ukitu klik egiteko"
-
-msgid "Disable while typing"
-msgstr "Desaktibatu idaztean"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Ezarpen hau ez dago erabilgarri gailu mota honentzat"
-
-msgid "Pointer speed is out of range"
-msgstr "Kurtsorearen abiadura tarteaz kanpo dago"
-
-msgid "Scroll speed is out of range"
-msgstr "Korritze-abiadura tarteaz kanpo dago"
-
-msgid "Pointing Devices"
-msgstr "Seinalatze gailuak"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "sagua ukitu-panela trackpoint trackball grafiko mahaia arkatza azelerazioa laua egokikorra kurtsorea abiadura naturala korritzea"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU paketea {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} potentzia-muga"
-
-msgid "Restore default"
-msgstr "Leheneratu lehenetsia"
-
-msgid "Restore original"
-msgstr "Leheneratu jatorrizkoa"
-
-msgid "Could not read device power limits"
-msgstr "Ezin izan dira gailuaren potentzia-mugak irakurri"
-
-msgid "Power limits"
-msgstr "Potentzia-mugak"
-
-msgid "Checking device power limits…"
-msgstr "Gailuaren potentzia-mugak egiaztatzen…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "Ez da potentzia-muga doigarri aurkitu sistema honetan."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "Firmware-ak edo energia-modu aldaketak muga hauak berrezar ditzake."
-
-msgid "Power limit"
-msgstr "Potentzia-muga"
-
-msgid "Power limit device"
-msgstr "Potentzia-muga gailua"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp potentzia-muga watt watt cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "Potentzia-muga egoera baliogabea"
-
-msgid "The driver refused the power limit"
-msgstr "Kontrolagailuak potentzia-muga baztertu du"
-
-msgid "Could not read back the power limit"
-msgstr "Ezin izan da potentzia-muga berriro irakurri"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Hardwareak ez du eskatutako potentzia-muga mantendu"
-
-msgid "Power limits are busy"
-msgstr "Potentzia-mugak lanean daude"
-
-msgid "This power limit is no longer available"
-msgstr "Potentzia-muga hau jada ez dago erabilgarri"
-
-msgid "There is no original power limit to restore"
-msgstr "Ez dago leheneratzeko jatorrizko potentzia-mugarik"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Eskatutako potentzia-muga tarte doigarritik kanpo dago"
-
-msgid "Could not save the original power limit"
-msgstr "Ezin izan da jatorrizko potentzia-muga gorde"
-
-msgid "The power management tool failed"
-msgstr "Energia-kudeaketa tresiak huts egin du"
-
-msgid "The power management tool timed out"
-msgstr "Energia-kudeaketa tresiak denbora-muga gainditu du"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU kontrolagailua ez dago erabilgarri"
-
-msgid "Change device power limits"
-msgstr "Aldatu gailuaren potentzia-mugak"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Baimena behar da potentzia-mugak aldatzeko"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "Sagu honek lehenetsitako ezarpenak partekatzen ditu, ezin baita bereizita identifikatu."
-
-msgid "The selected mouse is no longer available"
-msgstr "Hautatutako sagua jada ez dago erabilgarri"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Sagu-profilaren identifikatzaile baliogabea"
-
-msgid "Buttons"
-msgstr "Botoiak"
-
-msgid "Use shared setting"
-msgstr "Erabili partekatutako ezarpena"
-
-msgid "Connected mice"
-msgstr "Konektatutako saguak"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Lekualdatu leihoak mahaigainen artean Super+Ctrl+Shift+Left edo Right erabiliz."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Eman aplikazio aktiboari CPU denbora gehiago kargapean, eta babestu pantaila osoko aplikazioen bideo-memoria GPU bateragarrietan."
-
-msgid "Slow"
-msgstr "Motela"
-
-msgid "Fast"
-msgstr "Azkarra"
-
-msgid "Show desktop"
-msgstr "Erakutsi mahaigaina"
-
-msgid "Minimize window"
-msgstr "Txikitu leihoa"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Sakatu lasterbide berri bat Super, Ctrl edo Alt erabiliz. Sakatu Esc bertan behera uzteko."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Lasterbide hori dagoen erabilita dago. Saiatu beste konbinazio batekin."
-
-msgid "Window rules"
-msgstr "Leiho-arauak"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Aukeratu aplikazioak non irekitzen diren. Bat datorren lehen araua aplikatzen da leiho berri bakoitzean."
-
-msgid "New Rule"
-msgstr "Arau berria"
-
-msgid "Remove rule"
-msgstr "Kendu araua"
-
-msgid "Default position"
-msgstr "Lehenetsitako kokapena"
-
-msgid "Centered"
-msgstr "Erdian"
-
-msgid "Maximized"
-msgstr "Maximizatuta"
-
-msgid "Full screen"
-msgstr "Pantaila osoan"
-
-msgid "Always on top"
-msgstr "Beti gainean"
-
-msgid "New Window Rule"
-msgstr "Leiho-arau berria"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Sartu aplikazioaren ID-a edo X11 leiho-klasea. Utzi aukerako eremuak hutsik edozein izenburu edo pantaila onartzeko."
-
-msgid "Application ID"
-msgstr "Aplikazioaren ID-a"
-
-msgid "Title contains"
-msgstr "Izenburuak hau dauka"
-
-msgid "Display connector"
-msgstr "Pantaila-konektorea"
-
-msgid "Open as"
-msgstr "Ireki honela"
-
-msgid "0 uses the current desktop"
-msgstr "0-k uneko mahaigaina erabiltzen du"
-
-msgid "Add Rule"
-msgstr "Gehitu araua"
-
-msgid "Power saving"
-msgstr "Energia-aurrezpena"
-
-msgid "High performance"
-msgstr "Errendimendu handia"
-
-msgid "Graphics cards"
-msgstr "Grafiko-txartelak"
-
-msgid "Integrated graphics"
-msgstr "Grafiko integratuak"
-
-msgid "Discrete graphics"
-msgstr "Grafiko-txartel bereizia"
-
-msgid "Graphics processor"
-msgstr "Grafiko-prozesadorea"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPUa hautatzeko bi grafiko-txartel bateragarri edo gehiago behar dira. Aplikazioek sistemaren lehenetsia erabiltzen dute orain."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Grafiko-kontrolatzaile batzuek ez dute txartel banaka hautatzeko aukerarik onartzen."
-
-msgid "Application preferences"
-msgstr "Aplikazioen hobespenak"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "Itxi aplikazioa erabat eta berriro ireki hobesitako GPUa erabil dezan. Aplikazio batzuek beren grafiko-txartela hautatzen dute."
-
-msgid "Customized"
-msgstr "Pertsonalizatua"
-
-msgid "Search applications"
-msgstr "Bilatu aplikazioak"
-
-msgid "No matching applications"
-msgstr "Ez dago bat datorren aplikaziorik"
-
-msgid "Reset to Automatic"
-msgstr "Leheneratu Automatikora"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (erabiltzailea)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (sistema)"
-
-msgid "Native"
-msgstr "Jatorrizkoa"
-
-msgid "System default"
-msgstr "Sistemaren lehenetsia"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU ez dago erabilgarri · Automatikoa erabiltzen"
-
-msgid "Specific GPU"
-msgstr "GPU zehatza"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Arkatzaren sarrera konposatzaileak kudeatzen du."
-
-msgid "UFLinux test page"
-msgstr "UFLinux proba-orria"
-
-msgid "Teal"
-msgstr "Urdin-berdea"
-
-msgid "Green"
-msgstr "Berdea"
-
-msgid "Yellow"
-msgstr "Horia"
-
-msgid "Orange"
-msgstr "Laranja"
-
-msgid "Pink"
-msgstr "Arrosa"
-
-msgid "Slate"
-msgstr "Arbel grisa"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Gaia aplikatu da. Berriro ireki aplikazioak eta nabigatzailea koloreak freskatzeko."
-
-msgid "Accent color"
-msgstr "Nabarmendu-kolorea"
-
-msgid "Themes"
-msgstr "Gaiak"
-
-msgid "Custom themes"
-msgstr "Gai pertsonalizatuak"
-
-msgid "Duplicate"
-msgstr "Bikoiztu"
-
-msgid "Edit"
-msgstr "Editatu"
-
-msgid "Import…"
-msgstr "Inportatu…"
-
-msgid "Export…"
-msgstr "Esportatu…"
-
-msgid "Delete"
-msgstr "Ezabatu"
-
-msgid "Create theme"
-msgstr "Sortu gaia"
-
-msgid "Copy"
-msgstr "Kopiatu"
-
-msgid "Blur and transparency"
-msgstr "Lausotzea eta gardentasuna"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Kontraste altuak kolore pertsonalizatuak eta lausotzea aldi baterako desgaitzen ditu."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Leundu paneleen eta onartutako kontrolen atzeko planoa."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Atzeko plano solidoak erabiltzen dira hardware-lausotzea erabilgarri dagoen arte."
-
-msgid "Flatpak themes"
-msgstr "Flatpak gaiak"
-
-msgid "Restore default theme"
-msgstr "Leheneratu lehenetsitako gaia"
-
-msgid "Delete this theme?"
-msgstr "Ezabatu gai hau?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Mahaigaina lehenetsitako paletara itzuliko da."
-
-msgid "UFlinux themes"
-msgstr "UFlinux gaiak"
-
-msgid "Choose a local file."
-msgstr "Aukeratu tokiko fitxategi bat."
-
-msgid "Invalid theme file"
-msgstr "Gai-fitxategi baliogabea"
-
-msgid "Custom theme"
-msgstr "Gai pertsonalizatua"
-
-msgid "Dark"
-msgstr "Iluna"
-
-msgid "View"
-msgstr "Ikuspegia"
-
-msgid "Sidebar"
-msgstr "Alboko barra"
-
-msgid "Header bar"
-msgstr "Goiburuko barra"
-
-msgid "Card"
-msgstr "Txartela"
-
-msgid "Save and apply"
-msgstr "Gorde eta aplikatu"
-
-msgid "That theme name is already in use."
-msgstr "Gai-izen hori dagoen erabilita dago."
-
-msgid "The theme library is full."
-msgstr "Gai-liburutegia beteta dago."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Aplikatu gaiak Flatpak aplikazioetan"
-
-msgid "No Flatpak apps installed."
-msgstr "Ez dago Flatpak aplikaziorik instalatuta."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "GTK 3 estilismo osoa lortzeko, instalatu adw-gtk3 Flatpak gai biak."
-
-msgid "Could not list Flatpak apps."
-msgstr "Ezin izan da Flatpak aplikazioen zerrenda egin."
-
-msgid "Sign-in theme"
-msgstr "Saioa hasteko gaia"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "Denei aplikatzen zaie tokiko eta Moonlight saio-hasieretan. Kolore pertsonalizatuak gailu honetan kopiatzen dira."
-
-msgid "Theme"
-msgstr "Gaia"
-
-msgid "Sign-in theme saved"
-msgstr "Saioa hasteko gaia gorde da"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Arrastatu leiho bat goiko erdigunera eta askatu lauza baten gainean. Arrastatu goiko ertzeko beste leku batera maximizatzeko."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Lekuztatutako leihoen inguruko tartea, pixel logikoetan"
-
-msgid "Resume recording"
-msgstr "Berrekin grabaketa"
-
-msgid "Software encoding"
-msgstr "Software-kodeketa"
-
-msgid "High dynamic range (HDR)"
-msgstr "Dinamika-tarte handia (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6 biteko kolorea (SDR soilik)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Murriztu kolore-zehaztasuna pantaila batzuetan bereizmen edo freskatze-maiztasun handiagoak ahalbidetzeko."
-
-msgid "Plugged in"
-msgstr "Konektatuta"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu aplikazioak grafiko txartela energia aurrezpena errendimendu handia integratua bereizia grafikoak prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "haptika bibraketa sentsoreak gamepad zerbitzaria Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "koloreak aurrezarpenak pertsonalizatua paleta inportatu esportatu"
-
-msgid "highlight swatches"
-msgstr "nabarmendu kolore-laginak"
-
-msgid "effects translucent glass"
-msgstr "efektuak gardena kristoa"
-
-msgid "application colors"
-msgstr "aplikazioak koloreak"
-
-msgid "login greeter colors"
-msgstr "saio-hasiera ongi-etortzea koloreak"
-
-msgid "This display supports SDR output only"
-msgstr "Pantaila honek SDR irteera baino ez du onartzen"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Lasterbide hori dagoen erabilita dago edo ez dago erabilgarri."
-
-msgid "Could not start the haptics service"
-msgstr "Ezin izan da haptika-zerbitzua abiarazi"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Ireki Ezarpenak blokeatu gabeko tokiko saio batean"
-
-msgid "No haptic device connected"
-msgstr "Ez dago haptika-gailurik konektatuta"
-
-msgid "Haptics service busy"
-msgstr "Haptika-zerbitzua lanpetuta dago"
-
-msgid "Invalid window rule"
-msgstr "Leiho-arau baliogabea"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Teklatuko lasterbide baliogabea edo bikoitza"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "Erabili kolore bat #RRGGBB formatuan."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Testuak gutxienez 4,5:1 kontrastea behar du gainazal guztietan."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Aukeratu gai-izen bakarra eta 1 bertsiooko paleta bat."
-
-msgid "Unknown theme or accent"
-msgstr "Gai ezezaguna edo nabarmendu-kolorea"
-
-msgid "Invalid application selection"
-msgstr "Aplikazio-hautaketa baliogabea"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Desaktibatu 6 biteko kolorea HDR gaitu aurretik"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Eskatutako kolore-modua ez dago pantaila honetan erabilgarri"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Deitzailearen jabetzako haptika-sokete konektatua espero zen"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Exekutatzen ari den kernelak ez du UFlinux haptika eskaintzen"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "UFlinux haptika-kernel interfaze bateraezina"
-
-msgid "Invalid controller connection"
-msgstr "Mandoaren konekzio baliogabea"
-
-msgid "Too many active haptics endpoints"
-msgstr "Haptika-amaigune aktibo gehiegi"
-
-msgid "Cannot start the haptics worker"
-msgstr "Ezin izan da haptika-langilea abiarazi"
-
-msgid "Change the sign-in theme"
-msgstr "Aldatu saioa hasteko gaia"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "Administratzailearen oniritzia behar da saioa hasteko gaia aldatzeko"
-
 msgid "Use a virtual haptic controller"
 msgstr "Erabili haptika-mando birtuala"
 
@@ -6395,14 +6822,47 @@ msgstr "Baimena behar da haptika-mando birtuala sortzeko"
 msgid "UFlinux Settings"
 msgstr "UFlinux ezarpenak"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Leiho bakarra makinerako: sareak eta VPNak, pantailak eta haien freskatze-maiztasunak, audio-gailuak eta Bluetooth hardwarea, energia-profilak eta abio-sarrerak, inprimaketa, urruneko mahaigaina eta mahaigaina bera."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Leiho bakarra makinerako: sareak eta VPNak, pantailak eta haien freskatze-"
+"maiztasunak, audio-gailuak eta Bluetooth hardwarea, energia-profilak eta "
+"abio-sarrerak, inprimaketa, urruneko mahaigaina eta mahaigaina bera."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Aldaketa guztiak UFlinux ezarpen-zerbitzuak aplikatzen ditu egiten den unean; horrela, pantailak makinerak orain egiten duena erakusten du, eta ez berrabiarazi ondoren egingo duena. Leiho bera exekutatzen da instalazioan zehar, eta han instalatutako makinek erantzun behar ez dituen galderak soilik egiten ditu."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Aldaketa guztiak UFlinux ezarpen-zerbitzuak aplikatzen ditu egiten den "
+"unean; horrela, pantailak makinerak orain egiten duena erakusten du, eta ez "
+"berrabiarazi ondoren egingo duena. Leiho bera exekutatzen da instalazioan "
+"zehar, eta han instalatutako makinek erantzun behar ez dituen galderak "
+"soilik egiten ditu."
 
 msgid "Audio"
 msgstr "Audioa"
 
 msgid "First release shipped with UFlinux."
 msgstr "UFlinux-ekin batera argitaratutako lehen bertsioa."
+
+msgid "Screen not locked"
+msgstr "Pantaila ez da blokeatu"
+
+msgid "Log out to end this remote session."
+msgstr "Amaitu saioa saio urrun hau amaitzeko."
+
+msgid "The lock could not be acquired."
+msgstr "Blokeoa ezin izan da lortu."
+
+#~ msgid "New Window"
+#~ msgstr "Leiho berria"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR kontrola ez dago erabilgarri konposatzaile honetan"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Pantaila honek SDR irteera baino ez du onartzen"

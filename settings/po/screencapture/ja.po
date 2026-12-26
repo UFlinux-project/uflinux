@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ウィンドウの間隔は0から128ピクセルの間である必要があります"
 
+msgid "Incoming"
+msgstr "受信中"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth サービスの検索には sdptool が必要です"
 
@@ -70,6 +73,18 @@ msgstr "ウィンドウ"
 msgid "Area"
 msgstr "領域"
 
+msgid "No audio"
+msgstr "オーディオなし"
+
+msgid "System output"
+msgstr "システム出力"
+
+msgid "Microphone"
+msgstr "マイク"
+
+msgid "System output and microphone"
+msgstr "システム出力とマイク"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver、balanced、performanceのいずれかを選択してください"
 
@@ -91,8 +106,32 @@ msgstr "boot_menuにはmenuまたはhiddenを選択してください"
 msgid "Boot configuration has not been read yet"
 msgstr "ブート設定は使用中です"
 
+msgid "Missing video bus"
+msgstr "ビデオバスがありません"
+
+msgid "Video pipeline timed out"
+msgstr "ビデオパイプラインがタイムアウトしました"
+
+msgid "No video received"
+msgstr "ビデオを受信していません"
+
+msgid "{program} is not installed"
+msgstr "{program} はインストールされていません"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire ランタイムディレクトリがありません"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire に接続できません: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "レコーダーを開始できません: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "レコーダーが動画を書き込みませんでした"
+
+msgid "Recorder failed (exit {code})"
+msgstr "レコーダーが失敗しました (終了コード {code})"
 
 msgid "Recording was interrupted"
 msgstr "録画が中断されました"
@@ -100,90 +139,8 @@ msgstr "録画が中断されました"
 msgid "Recorder exited before the request finished"
 msgstr "リクエストが完了する前にレコーダーが終了しました"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "画面キャプチャにはレイヤーシェルを使った Wayland セッションが必要です"
-
-msgid "No screen available"
-msgstr "利用可能な画面がありません"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture failed"
-msgstr "キャプチャに失敗しました"
-
-msgid "Capture was interrupted"
-msgstr "キャプチャが中断されました"
-
-msgid "Screen recording"
-msgstr "画面録画"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr ""
-"WebM ハードウェアエンコーダが利用できないため、MP4 として保存しています。"
-
-msgid "--delay needs a value"
-msgstr "--delay には値が必要です"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "無効な遅延: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "遅延は最大{max}秒である必要があります"
-
-msgid "--target needs a value"
-msgstr "--target には値が必要です"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target には --screenshot または --record が必要です"
-
-msgid "Start Recording"
-msgstr "録画を開始"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture"
-msgstr "撮影"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screenshot"
-msgstr "スクリーンショット"
-
-msgid "Record"
-msgstr "録画"
-
-msgid "Drag to select an area"
-msgstr "ドラッグして領域を選択"
-
-msgid "Finding windows…"
-msgstr "ウィンドウを検索中…"
-
-msgid "Cancel"
-msgstr "キャンセル"
-
-msgid "No windows available"
-msgstr "利用可能なウィンドウがありません"
-
-msgid "Bad GetState reply"
-msgstr "GetState の応答が不正です"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "画面キャプチャ"
-
-msgid "Take a screenshot or record the screen"
-msgstr "スクリーンショットを撮影するか、画面を録画します"
-
-msgid "No audio"
-msgstr "オーディオなし"
-
-msgid "System output"
-msgstr "システム出力"
-
-msgid "Microphone"
-msgstr "マイク"
-
-msgid "System output and microphone"
-msgstr "システム出力とマイク"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "予期しないレコーダーの応答: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -194,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -220,8 +178,66 @@ msgstr ""
 "スクリーンショットと録画は設定で指定したフォルダーに保存されます。\n"
 "録画はタスクバーから操作できます。"
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "画面キャプチャにはレイヤーシェルを使った Wayland セッションが必要です"
+
+msgid "No screen available"
+msgstr "利用可能な画面がありません"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture failed"
+msgstr "キャプチャに失敗しました"
+
+msgid "Capture was interrupted"
+msgstr "キャプチャが中断されました"
+
+msgid "Screen recording"
+msgstr "画面録画"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr ""
+"WebM ハードウェアエンコーダが利用できないため、MP4 として保存しています。"
+
+msgid "--delay needs a value"
+msgstr "--delay には値が必要です"
+
+msgid "invalid delay: {value}"
+msgstr "無効な遅延: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "遅延は最大{max}秒である必要があります"
+
+msgid "--target needs a value"
+msgstr "--target には値が必要です"
+
+msgid "unknown option: {option}"
+msgstr "不明なオプション: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target には --screenshot または --record が必要です"
+
+msgid "unknown target: {target}"
+msgstr "不明なターゲット: {target}"
+
+msgid "Drag to select an area"
+msgstr "ドラッグして領域を選択"
+
+msgid "Start Recording"
+msgstr "録画を開始"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture"
+msgstr "撮影"
+
 msgid "Display"
 msgstr "ディスプレイ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screenshot"
+msgstr "スクリーンショット"
+
+msgid "Record"
+msgstr "録画"
 
 msgid "Capture options"
 msgstr "キャプチャのオプション"
@@ -234,3 +250,151 @@ msgstr "待ち時間 (秒)"
 
 msgid "Audio"
 msgstr "オーディオ"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "Finding windows…"
+msgstr "ウィンドウを検索中…"
+
+msgid "Window discovery was interrupted"
+msgstr "ウィンドウの検出が中断されました"
+
+msgid "No windows available"
+msgstr "利用可能なウィンドウがありません"
+
+msgid "Bad GetState reply"
+msgstr "GetState の応答が不正です"
+
+msgid "A screen recording is already running"
+msgstr "画面録画はすでに実行中です"
+
+msgid "Missing session object"
+msgstr "セッションオブジェクトがありません"
+
+msgid "Missing display connector"
+msgstr "ディスプレイのコネクタがありません"
+
+msgid "Missing stream object"
+msgstr "ストリームオブジェクトがありません"
+
+msgid "Capture source disappeared"
+msgstr "キャプチャ元が消失しました"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire ストリームを利用できません"
+
+msgid "Missing video pipeline"
+msgstr "映像パイプラインがありません"
+
+msgid "Missing video output"
+msgstr "映像出力がありません"
+
+msgid "Missing crop filter"
+msgstr "クロップフィルターがありません"
+
+msgid "Missing video canvas"
+msgstr "映像キャンバスがありません"
+
+msgid "Missing crop input"
+msgstr "クロップ入力がありません"
+
+msgid "Untitled window"
+msgstr "無題のウィンドウ"
+
+msgid "The selected window was closed"
+msgstr "選択したウィンドウは閉じられました"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP スクリーンショットをエンコードできませんでした"
+
+msgid "Invalid window list"
+msgstr "ウィンドウ一覧が無効です"
+
+msgid "Capture cancelled"
+msgstr "キャプチャを取り消しました"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire フレームを利用できません"
+
+msgid "Invalid window crop"
+msgstr "ウィンドウの切り抜きが無効です"
+
+msgid "Frame exceeds capture limit"
+msgstr "フレームがキャプチャ上限を超えています"
+
+msgid "Invalid window stride"
+msgstr "ウィンドウのストライドが無効です"
+
+msgid "Missing capture pipeline"
+msgstr "キャプチャパイプラインがありません"
+
+msgid "Missing frame sink"
+msgstr "フレームシンクがありません"
+
+msgid "No frame format"
+msgstr "フレーム形式がありません"
+
+msgid "No frame"
+msgstr "フレームがありません"
+
+msgid "Invalid capture region"
+msgstr "キャプチャ領域が無効です"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire フレームが切り詰められています"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "このコンポジターではウィンドウのキャプチャを利用できません"
+
+msgid "Window capture unavailable"
+msgstr "ウィンドウのキャプチャを利用できません"
+
+msgid "Screen capture unavailable"
+msgstr "画面キャプチャを利用できません"
+
+msgid "The selected screen is unavailable"
+msgstr "選択したディスプレイを利用できません"
+
+msgid "Image capture unavailable"
+msgstr "画像キャプチャを利用できません"
+
+msgid "Shared memory unavailable"
+msgstr "共有メモリを利用できません"
+
+msgid "Source exceeds capture size limit"
+msgstr "ソースがキャプチャサイズの上限を超えています"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "ソースが低メモリ時のプレビュー上限を超えています"
+
+msgid "Unsupported capture format"
+msgstr "対応していないキャプチャ形式"
+
+msgid "Capture stopped"
+msgstr "キャプチャが停止しました"
+
+msgid "Cannot allocate capture buffer"
+msgstr "キャプチャバッファを確保できません"
+
+msgid "Cannot map capture buffer"
+msgstr "キャプチャバッファをマッピングできません"
+
+msgid "Unsupported capture transform"
+msgstr "対応していないキャプチャ変換"
+
+msgid "Cancelled"
+msgstr "キャンセルしました"
+
+msgid "Capture timed out"
+msgstr "キャプチャがタイムアウトしました"
+
+msgid "Wayland disconnected"
+msgstr "Wayland の接続が切れました"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "画面キャプチャ"
+
+msgid "Take a screenshot or record the screen"
+msgstr "スクリーンショットを撮影するか、画面を録画します"

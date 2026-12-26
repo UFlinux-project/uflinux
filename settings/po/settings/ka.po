@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "დავალების ზოლი"
 
+msgid "Desktop layout"
+msgstr "სამუშაო მაგიდის განლაგება"
+
 msgid "Search box"
 msgstr "ძიების ველი"
 
@@ -24,11 +27,23 @@ msgstr "ძიების ხატულა"
 msgid "Hidden"
 msgstr "დამალული"
 
+msgid "Search"
+msgstr "ძიება"
+
+msgid "Overview button"
+msgstr "მიმოხილვის ღილაკი"
+
+msgid "Show desktop button"
+msgstr "სამუშაო მაგიდის ჩვენების ღილაკი"
+
 msgid "Current desktop"
 msgstr "მიმდინარე სამუშაო მაგიდა"
 
 msgid "All desktops"
 msgstr "ყველა სამუშაო მაგიდა"
+
+msgid "Running apps"
+msgstr "მუშა აპლიკაციები"
 
 msgid "Search in Start and the taskbar"
 msgstr "ძიება სტარტ მენიუში და დავალების ზოლში"
@@ -40,14 +55,36 @@ msgstr ""
 "ძიება მოითხოვს UFlinux Files-ს. შიგთავსის შესაბამისობა შეზღუდულია იმ "
 "საქაღალდეებით, სადაც შიგთავსის ინდექსაცია ჩართულია."
 
+msgid "Show search in Start menu"
+msgstr "ძიების ჩვენება სტარტ მენიუში"
+
+msgid "Include files"
+msgstr "ფაილების ჩათვლა"
+
+msgid "Include hidden files"
+msgstr "დამალული ფაილების ჩათვლა"
+
+msgid "Search file contents"
+msgstr "ფაილების შიგთავსის ძიება"
+
 msgid "Virtual desktops"
 msgstr "ვირტუალური სამუშაო მაგიდები"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"ფანჯრების გადატანა სამუშაო მაგიდებს შორის Super+Ctrl+Shift+Left ან Right-ით."
 
 msgid "Dynamic"
 msgstr "დინამიკური"
 
 msgid "Single desktop"
 msgstr "ერთი სამუშაო მაგიდა"
+
+msgid "Desktops"
+msgstr "სამუშაო მაგიდები"
+
+msgid "Open Overview from a hot corner"
+msgstr "მიმოხილვის გახსნა აქტიური კუთხიდან"
 
 msgid "Top left"
 msgstr "ზედა მარცხენა"
@@ -61,8 +98,25 @@ msgstr "ქვედა მარცხენა"
 msgid "Bottom right"
 msgstr "ქვედა მარჯვენა"
 
+msgid "Hot corner"
+msgstr "ცხელი კუთხე"
+
 msgid "Corner delay (ms)"
 msgstr "კუთხის დაყოვნება (მწ)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Performance"
+msgstr "წარმადობა"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"ატვირთვის პირობებში აქტიურ აპს მეტ CPU დროს ანიჭებს და იცავს "
+"ვიდეომეხსიერებას მთელ ეკრანზე მომუშავე აპებისთვის, მხარდაჭერილ GPU-ებზე."
+
+msgid "Prioritize the active app"
+msgstr "აქტიური აპლიკაციის პრიორიტეტი"
 
 msgid "Motion"
 msgstr "მოძრაობა"
@@ -81,17 +135,255 @@ msgstr "ჩართული"
 msgid "Off"
 msgstr "გამორთვა"
 
+msgid "Reduced motion"
+msgstr "შემცირებული მოძრაობა"
+
 msgid "Animations"
 msgstr "ანიმაციები"
+
+msgid "Slow"
+msgstr "ნელი"
+
+msgid "Standard"
+msgstr "სტანდარტული"
+
+msgid "Fast"
+msgstr "სწრაფი"
+
+msgid "Animation speed"
+msgstr "ანიმაციების სიჩქარე"
+
+msgid "Open windows"
+msgstr "ფანჯრების გახსნა"
+
+msgid "Close windows"
+msgstr "ფანჯრების დახურვა"
+
+msgid "Minimize and restore"
+msgstr "მინიმიზაცია და აღდგენა"
+
+msgid "Switch desktops"
+msgstr "სამუშაო მაგიდების გადართვა"
+
+msgid "Overview"
+msgstr "მიმოხილვა"
+
+msgid "Move and resize windows"
+msgstr "ფანჯრების გადატანა და ზომის შეცვლა"
+
+msgid "Shell popups"
+msgstr "შელის ამოცნობები"
+
+msgid "Show desktop"
+msgstr "სამუშაო მაგიდის ჩვენება"
+
+msgid "Window snapping"
+msgstr "ფანჯრის მიმაგრება"
+
+msgid "Minimize window"
+msgstr "ფანჯრის ჩაკეცვა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "ფაილები"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "მორგება"
+
+msgid "Keyboard shortcuts"
+msgstr "კლავიატურის სწრაფი კომბინაციები"
+
+msgid "Restore Defaults"
+msgstr "ნაგულისხმევის აღდგენა"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"დააჭირეთ ახალ კომბინაციას Super, Ctrl ან Alt-თან ერთად. გასაუქმებლად "
+"დააჭირეთ Esc-ს."
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "ეს კომბინაცია უკვე გამოიყენება. სცადეთ სხვა კომბინაცია."
+
+msgid "Window rules"
+msgstr "ფანჯრების წესები"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"აირჩიეთ, სად იხსნება აპები. ყოველი ახალი ფანჯრისთვის მოქმედებს პირველი "
+"დამთხვევადი წესი."
+
+msgid "New Rule"
+msgstr "ახალი წესი"
+
+msgid "Remove rule"
+msgstr "წესის წაშლა"
+
+msgid "Desktop"
+msgstr "სამუშაო მაგიდა"
+
+msgid "Default position"
+msgstr "ნაგულისხმევი მდებარეობა"
+
+msgid "Centered"
+msgstr "ცენტრში"
+
+msgid "Maximized"
+msgstr "გადიდებული"
+
+msgid "Full screen"
+msgstr "მთელი ეკრანი"
+
+msgid "Always on top"
+msgstr "ყოველთვის წინა პლანზე"
+
+msgid "New Window Rule"
+msgstr "ფანჯრის ახალი წესი"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"შეიყვანეთ აპლიკაციის ID ან X11 ფანჯრის კლასი. დატოვეთ არასავალდებულო არეები "
+"ცარიელი, რომ ნებისმიერ სათაურს ან ეკრანს დაემთხვეს."
+
+msgid "Application ID"
+msgstr "აპლიკაციის ID"
+
+msgid "Title contains"
+msgstr "სათაური შეიცავს"
+
+msgid "Display connector"
+msgstr "ეკრანის კონექტორი"
+
+msgid "Open as"
+msgstr "გახსნა, როგორც"
+
+msgid "0 uses the current desktop"
+msgstr "0 იყენებს მიმდინარე სამუშაო მაგიდას"
+
+msgid "Add Rule"
+msgstr "წესის დამატება"
+
+msgid "Power saving"
+msgstr "ენერგიის დაზოგვა"
+
+msgid "High performance"
+msgstr "მაღალი წარმადობა"
+
+msgid "Graphics cards"
+msgstr "გრაფიკული ბარათები"
+
+msgid "Integrated graphics"
+msgstr "ჩაშენებული გრაფიკა"
+
+msgid "Discrete graphics"
+msgstr "ცალკეული გრაფიკა"
+
+msgid "Graphics processor"
+msgstr "გრაფიკული პროცესორი"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU-ს არჩევისთვის საჭიროა ორი ან მეტი თავსებადი გრაფიკული ბარათი. აპები "
+"ამჟამად იყენებენ სისტემის ნაგულისხმევ მნიშვნელობას."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "ზოგიერთი გრაფიკული დრაივერი ცალკეული ბარათის არჩევას არ მხარს უჭერს."
+
+msgid "Application preferences"
+msgstr "აპლიკაციების პარამეტრები"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"სრულად დახურეთ და თავიდან გახსენით აპი, რომ მისი სასურველი GPU გამოიყენოს. "
+"ზოგიერთი აპი თავად ირჩევს გრაფიკულ ბარათს."
+
+msgid "Customized"
+msgstr "მორგებული"
+
+msgid "Search applications"
+msgstr "აპლიკაციების ძიება"
+
+msgid "No matching applications"
+msgstr "დამთხვევადი აპლიკაცია არ არის"
+
+msgid "Reset to Automatic"
+msgstr "ავტომატურზე დაბრუნება"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (მომხმარებელი)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (სისტემა)"
+
+msgid "Native"
+msgstr "ადგილობრივი"
+
+msgid "System default"
+msgstr "სისტემის ნაგულისხმევი"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU მიუწვდომელია · იყენებს ავტომატურს"
+
+msgid "Specific GPU"
+msgstr "კონკრეტული GPU"
+
+msgid "Desktop rendering"
+msgstr "სამუშაო მაგიდის გამოსახვა"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER აფართოებს ამ მორგებას. შედით მის გარეშე, რომ "
+"გამოიყენოთ თქვენი არჩევანი."
+
+msgid "Adaptive (default)"
+msgstr "ადაპტირებადი (ნაგულისხმევი)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "მყისიერი"
+
+msgid "Frame scheduler"
+msgstr "კადრის დამგეგმავი"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "გამოიყენეთ Mutter-ის ჩაშენებული კადრის დროის მართვა."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"დაწყება გამოსახვა რაც შეიძლება ადრე. ამან შეიძლება გაზარდოს შეყვანის "
+"დაყოვნება."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"მორგეთ დრო თითოეული ეკრანის განახლების სიხშირეს და აღიდგინეთ დაკარგული "
+"კადრები."
+
+msgid "Applications"
+msgstr "აპლიკაციები"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA გრაფიკა"
 
 msgid "Date & Time"
 msgstr "დრო და თარიღი"
 
 msgid "Restore system defaults"
 msgstr "სისტემის ნაგულისხმევი პარამეტრების აღდგენა"
-
-msgid "Cancel"
-msgstr "გაუქმება"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -178,6 +470,21 @@ msgstr "კითხვა"
 msgid "Monitor information"
 msgstr "მონიტორის ინფორმაცია"
 
+msgid "Manufacturer"
+msgstr "მწარმოებელი"
+
+msgid "Model"
+msgstr "მოდელი"
+
+msgid "Serial number"
+msgstr "სერიული ნომერი"
+
+msgid "Connector"
+msgstr "კონექტორი"
+
+msgid "Device"
+msgstr "მოწყობილობა"
+
 msgid "MCCS version"
 msgstr "MCCS-ის ვერსია"
 
@@ -195,6 +502,9 @@ msgstr "სამუშაო მაგიდის გარჩევადო�
 
 msgid "Desktop variable refresh rate"
 msgstr "სამუშაო მაგიდის განახლების ცვლადი სიხშირე"
+
+msgid "Unavailable on this connection"
+msgstr "ამ კავშირზე ხელმისაწვდომი არ არის"
 
 msgid "Desktop HDR status"
 msgstr "სამუშაო მაგიდის HDR მდგომარეობა"
@@ -249,7 +559,6 @@ msgstr "ეს პროფილი სხვა მონიტორისთ
 msgid "Restore monitor profile?"
 msgstr "აღდგეს მონიტორის პროფილი?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "აღდგენის შეჩერებამდე {applied} კონტროლი იქნა გამოყენებული. {error}"
 
@@ -274,6 +583,38 @@ msgstr "გრაფიკული დრაივერი"
 msgid "Install the NVIDIA driver"
 msgstr "NVIDIA დრაივერის დაყენება"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "ნაპოვნი NVIDIA ბარათებისთვის გრაფიკის დრაივერი მიბმული არ არის."
+
+msgid "{driver} is in use."
+msgstr "{driver} გამოიყენება."
+
+msgid "Driver for the next boot"
+msgstr "დრაივერი შემდეგი ჩატვირთვისთვის"
+
+msgid "Apply driver selection"
+msgstr "დრაივერის არჩევანის გადატანა"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA მხარს არ უჭერს ნაპოვნი ყველა NVIDIA გრაფიკის ბარათს."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER ჯერ არ დადასტურებულა ნაპოვნი ყველა NVIDIA გრაფიკის ბარათისთვის."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER დროებით ხელმისაწვდომი არაა პაკეტების რეპოზიტორიიდან."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER ექსპერიმენტულია. სტანდარტული ბირთვი ხელმისაწვდომია დამატებით "
+"პარამეტრებში."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER ვერსია {version}"
+
 msgid "GPU unlock"
 msgstr "GPU-ს გასაღება"
 
@@ -293,6 +634,9 @@ msgstr "NVIDIA გრაფიკული ბარათი"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "NVIDIA-ს ღია კერნელის მოდულის მხარდაჭერა"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "მემკვიდრეობითი NVIDIA გრაფიკა"
 
 msgid "GPU unlock working"
 msgstr "GPU-ს გასაღება მუშაობს"
@@ -322,7 +666,6 @@ msgstr "დრაივერის წაშლა და სტანდარ
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "ამ კომპიუტერში NVIDIA გრაფიკული ბარათი ვერ იქნა გამოვლენილი."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -337,7 +680,6 @@ msgstr ""
 "ნაპოვნია NVIDIA გრაფიკული ბარათი, მაგრამ ამ კომპიუტერისთვის NVIDIA დრაივერი "
 "გამოქვეყნებული არ არის."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -358,15 +700,12 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "დრაივერი დაყენებულია. გადატვირთეთ დასასრულებლად."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} გრაფიკულ ბარათზე"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} გრაფიკულ ბარათზე"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA-ის დრაივერი{version} გამოიყენება{cards}."
 
@@ -374,13 +713,17 @@ msgid "The driver is installed but its kernel modules are not loaded."
 msgstr ""
 "დრაივერი დაყენებულია, მაგრამ მისი კერნელის მოდულები ჩატვირთული არ არის."
 
-#, rust-format
 msgid " version {version}"
 msgstr " ვერსია {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " ბარათები, რომლებმაც nouveau უნდა გამოიყენონ: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI ID {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · მოწყობილობის ID {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -451,6 +794,9 @@ msgstr ""
 "ტვირთვის მენიუ უზრუნველყოფს წვდომას აღდგენაზე, დეტალურ სტარტზე და ფირმვერის "
 "პარამეტრებზე."
 
+msgid "Show the boot menu"
+msgstr "ნაჩვენები იყოს გაშვების მენიუ"
+
 msgid "The menu will appear at the next restart."
 msgstr "მენიუ შემდეგი გადატვირთვისას გამოჩნდება."
 
@@ -460,11 +806,9 @@ msgstr "შემდეგი გადატვირთვა მენიუ�
 msgid "The boot entries could not be read."
 msgstr "ტვირთვის ჩანაწერების წაკითხვა ვერ მოხერხდა."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "კონფიგურირებულია: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -472,10 +816,91 @@ msgstr ""
 "კონფიგურირებულია: {state}. სისტემა კვლავ მუშაობს შემოვლითი გზებით {running}; "
 "ცვლილების გამოსაყენებლად გადატვირთეთ."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "კონფიგურირებულია: {state}. სისტემა მუშაობს შემოვლითი გზებით {running}."
+
+msgid "Mouse"
+msgstr "მაუსი"
+
+msgid "Touchpad"
+msgstr "სენსორული პანელი"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "გრაფიკის პლანშეტი"
+
+msgid "No pointing devices connected"
+msgstr "მაჩვენებელი მოწყობილობა მიერთებული არ არის"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "ადგილობრივი მაჩვენებელი მოწყობილობები ამ სესიაში ხელმისაწვდომი არ არის"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "სტილუსის შეყვანას კომპოზიტორი მართავს."
+
+msgid "Connected mice"
+msgstr "მიერთებული მაუსები"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"ეს მაუსი იყენებს საერთო ნაგულისხმებ პარამეტრებს, რადგან მისი გამოყოფა "
+"შეუძლებელია"
+
+msgid "Pointer"
+msgstr "კურსორი"
+
+msgid "Scrolling"
+msgstr "გახვევა"
+
+msgid "Buttons and tapping"
+msgstr "ღილაკები და შეხება"
+
+msgid "Buttons"
+msgstr "ღილაკები"
+
+msgid "Flat"
+msgstr "ბრტყელი"
+
+msgid "Adaptive"
+msgstr "ადაპტიური"
+
+msgid "Device default"
+msgstr "მოწყობილობის ნაგულისხმები"
+
+msgid "Acceleration profile"
+msgstr "აჩქარების პროფილი"
+
+msgid "Pointer speed"
+msgstr "კურსორის სიჩქარე"
+
+msgid "Scroll speed"
+msgstr "გახვევის სიჩქარე"
+
+msgid "Natural scrolling"
+msgstr "ბუნებრივი გახვევა"
+
+msgid "Left-handed buttons"
+msgstr "მარცხენა ხელის ღილაკები"
+
+msgid "Middle-click emulation"
+msgstr "შუა კლიკის იმიტაცია"
+
+msgid "Tap to click"
+msgstr "შეეხეთ დააწკაპუნეთ"
+
+msgid "Disable while typing"
+msgstr "კრძალვას დროს გამორთვა"
+
+msgid "Use shared setting"
+msgstr "გაერთიანებული პარამეტრის გამოყენება"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -487,6 +912,34 @@ msgstr "ფაილები და დოკუმენტები"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "მედია"
+
+msgid "Web browser"
+msgstr "ვებ ბრაუზერი"
+
+msgid "Email"
+msgstr "ელფოსტა"
+
+msgid "File manager"
+msgstr "ფაილების მმართველი"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "ტექსტი"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "გამოსახულებები"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "მუსიკა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "ვიდეო"
 
 msgid "No application installed"
 msgstr "აპლიკაცია დაყენებული არ არის"
@@ -542,7 +995,6 @@ msgstr "ქსელისა და სარეზერვო სერვე
 msgid "No time server is currently configured."
 msgstr "დროის სერვერი ამჟამად კონფიგურირებული არ არის."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -551,6 +1003,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan ჯერ დაკავშირებული ქსელის მიერ გამოცხადებულ სერვერებს იყენებს, შემდეგ "
 "კი კონფიგურირებულ სათადარიგო სიას."
+
+msgid "Automatic date and time"
+msgstr "ავტომატური თარიღი და დრო"
 
 msgid "Time zone"
 msgstr "დროის ზონა"
@@ -576,6 +1031,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "ლოკალური დრო"
+
+msgid "Hour"
+msgstr "საათი"
+
+msgid "Minute"
+msgstr "წუთი"
+
+msgid "Second"
+msgstr "წამი"
 
 msgid "Set date and time"
 msgstr "თარიღისა და დროის დაყენება"
@@ -604,6 +1068,9 @@ msgstr "ფილაკებად"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "სტილი"
+
+msgid "Window previews"
+msgstr "ფანჯრების წინასწარი ნახვა"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "მინიატურების ჩვენება დავალებების ზოლში და Alt+Tab-ში."
@@ -685,7 +1152,6 @@ msgstr "ამომბეჭდავი არ არის მორგებ
 msgid "1 printer is configured"
 msgstr "1 ამომბეჭდავი მორგებულია"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} ამომბეჭდავია მორგებული"
 
@@ -695,11 +1161,9 @@ msgstr "სკანერი არ აღმოჩნდა"
 msgid "1 scanner detected"
 msgstr "1 სკანერი აღმოჩნდა"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} სკანერი აღმოჩნდა"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "ბეჭდვა ჩართულია, {printers}, {scanners}."
 
@@ -737,6 +1201,9 @@ msgstr " · არ იღებს ამოცანებს"
 msgid "Print test page"
 msgstr "ტესტური გვერდის დაბეჭდვა"
 
+msgid "UFLinux test page"
+msgstr "UFLinux-ის ტესტური გვერდი"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "შეჩერება"
@@ -752,7 +1219,6 @@ msgstr "ნაგულისხმევად დასახელება"
 msgid "Remove"
 msgstr "წაშლა"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -845,6 +1311,13 @@ msgstr "საჭიროა მისამართი"
 msgid "The address cannot contain spaces"
 msgstr "მისამართი არ შეიძლება შეიცავდეს სივრცეებს"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"მისამართი უნდა იწყებოდეს ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// ან hp:-ით"
+
 msgid "Desktop sharing"
 msgstr "სამუშაო მაგიდის გაზიარება"
 
@@ -888,7 +1361,6 @@ msgstr "სტატუსის განახლება"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight-მა ვერ დააბრუნა დაწყვილების PIN."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -911,7 +1383,6 @@ msgstr "Moonlight გამორთულია"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "დააყენეთ uflinux-rds-moonlight Moonlight-ის გამოსაყენებლად."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "დაწყვილების მოთხოვნა მისგან: {client}"
 
@@ -921,20 +1392,21 @@ msgstr "Moonlight-ში ნაჩვენები PIN-კოდი"
 msgid "Enter client PIN"
 msgstr "Enter კლიენტის PIN"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "კლიენტის {client} გაუქმება"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "დაშორებული სამუშაო მაგიდის სერვისი ამ სისტემაზე დაყენებული არ არის."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "დისტანციური სამუშაო მაგიდა ჩართულია და კავშირებს {port} პორტზე იღებს."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "დაშორებული სამუშაო მაგიდა გამორთულია."
+
+msgid "Share this desktop"
+msgstr "ამ სამუშაო მაგიდის გაზიარება"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1032,7 +1504,6 @@ msgstr "RemoteFX-ის დაშვება"
 msgid "Hardware acceleration"
 msgstr "აპარატული აჩქარება"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "აღმოჩენილია აპარატურული კოდერი: {device}."
 
@@ -1073,7 +1544,6 @@ msgstr "სესიის დასრულება"
 msgid "Native client"
 msgstr "ადგილობრივი კლიენტი"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · დაკავშირებულია {since}-ის წინ"
 
@@ -1166,7 +1636,6 @@ msgstr "ბექენდი"
 msgid "GPU screen recorder"
 msgstr "GPU ეკრანის ჩამწერი"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1190,9 +1659,6 @@ msgstr "ჩამწერის შემოწმება…"
 msgid "Refresh"
 msgstr "განახლება"
 
-msgid "Keyboard shortcuts"
-msgstr "კლავიატურის სწრაფი კომბინაციები"
-
 msgid "Open the capture tool"
 msgstr "გადაღების ინსტრუმენტის გახსნა"
 
@@ -1207,10 +1673,6 @@ msgstr "ტექსტის ავტომატურად მონიტ�
 
 msgid "Align letters to pixels for small text"
 msgstr "მცირე ტექსტისთვის ასოების პიქსელებთან გასწორება"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "ტექსტი"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "ზოგიერთი აპლიკაციის ხელახლა გახსნაა საჭირო ცვლილებების საჩვენებლად."
@@ -1241,8 +1703,288 @@ msgstr "ტექსტის გადახედვა"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "სწრაფი ყავისფერი ფოცხვერი ზარმაც ძაღლზე გადახტა."
 
-msgid "Window snapping"
-msgstr "ფანჯრის მიმაგრება"
+# Matched against installed GNOME translation catalogs.
+msgid "Blue"
+msgstr "ლურჯი"
+
+msgid "Teal"
+msgstr "ბირუზა"
+
+msgid "Green"
+msgstr "მწვანე"
+
+msgid "Yellow"
+msgstr "ყვითელი"
+
+msgid "Orange"
+msgstr "ნარინჯისფერი"
+
+msgid "Red"
+msgstr "წითელი"
+
+msgid "Pink"
+msgstr "ვარდისფერი"
+
+msgid "Purple"
+msgstr "იისფერი"
+
+msgid "Slate"
+msgstr "ლურჯ-ნაცრისფერი"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"თემა გადატარდა. ხელახლა გახსენით აპები და ბრაუზერი ფერების განახლებისთვის."
+
+msgid "Undo"
+msgstr "დაბრუნება"
+
+msgid "Accent color"
+msgstr "აკცენტის ფერი"
+
+msgid "Themes"
+msgstr "თემები"
+
+msgid "Custom themes"
+msgstr "მორგებული თემები"
+
+msgid "Duplicate"
+msgstr "გამეორება"
+
+msgid "Edit"
+msgstr "ჩასწორება"
+
+msgid "Import…"
+msgstr "იმპორტი…"
+
+msgid "Export…"
+msgstr "ექსპორტი…"
+
+msgid "Delete"
+msgstr "წაშლა"
+
+msgid "Create theme"
+msgstr "თემის შექმნა"
+
+msgid "Copy"
+msgstr "კოპირება"
+
+msgid "Blur and transparency"
+msgstr "ბუნდოვანება და გამჭვირვალობა"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "მაღალი კონტრასტი დროებით გამორთავს მორგებულ ფერებსა და ბუნდოვანებას."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "ეს თემა ყოველთვის მყარი ფონის იყენებს."
+
+msgid "This theme always uses transparency."
+msgstr "ეს თემა ყოველთვის გამჭვირვალობას იყენებს."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "აფუნდა პანელებისა და მხარდაჭერილი მართვის ელემენტების უკანა ფონი."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr ""
+"მყარი ფონი გამოიყენება იქამდე, სანამ აპარატული ბუნდოვანება არ გახდება "
+"ხელმისაწვდომი."
+
+msgid "Flatpak themes"
+msgstr "Flatpak-ის თემები"
+
+msgid "Restore default theme"
+msgstr "ნაგულისხმევი თემის აღდგენა"
+
+msgid "Delete this theme?"
+msgstr "წაიშალოს ეს თემა?"
+
+msgid "The desktop will return to the default palette."
+msgstr "სამუშაო მაგიდა ნაგულისხმევ პალიტრას დაუბრუნდება."
+
+msgid "UFlinux themes"
+msgstr "UFlinux-ის თემები"
+
+msgid "Choose a local file."
+msgstr "აირჩიეთ ადგილობრივი ფაილი."
+
+msgid "Invalid theme file"
+msgstr "თემის არასწორი ფაილი"
+
+msgid "Custom theme"
+msgstr "მორგებული თემა"
+
+msgid "Name"
+msgstr "სახელი"
+
+msgid "Follow system"
+msgstr "სისტემის მიჰყევით"
+
+msgid "Always on"
+msgstr "ყოველთვის ჩართული"
+
+msgid "Always off"
+msgstr "ყოველთვის გამორთული"
+
+msgid "Transparency"
+msgstr "გამჭვირვალობა"
+
+msgid "Light"
+msgstr "ღია"
+
+msgid "Dark"
+msgstr "მუქი"
+
+msgid "Window"
+msgstr "ფანჯარა"
+
+msgid "View"
+msgstr "ხედი"
+
+msgid "Sidebar"
+msgstr "გვერდითი ზოლი"
+
+msgid "Header bar"
+msgstr "სათაურის ზოლი"
+
+msgid "Card"
+msgstr "ბარათი"
+
+msgid "Window transparency (%)"
+msgstr "ფენესტრის გამჭვირვალობა (%)"
+
+msgid "Window background"
+msgstr "ფენესტრის ფონი"
+
+msgid "Main content"
+msgstr "მთავარი შიგთავსი"
+
+msgid "Sidebar transparency (%)"
+msgstr "გვერდითი ზოლის გამჭვირვალობა (%)"
+
+msgid "Header bars"
+msgstr "სათაურის ზოლები"
+
+msgid "Cards"
+msgstr "ბარათები"
+
+msgid "Dialogs"
+msgstr "დიალოგური ფანჯრები"
+
+msgid "Buttons and inputs"
+msgstr "ღილაკები და შეყვანები"
+
+msgid "Desktop transparency (%)"
+msgstr "სამუშაო მაგიდის გამჭვირვალობა (%)"
+
+msgid "Start menu"
+msgstr "სტარტ მენიუ"
+
+msgid "Quick settings"
+msgstr "სწრაფი პარამეტრები"
+
+msgid "Menus and popovers"
+msgstr "მენიუები და მცურავი პანელები"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "გაფრთხილებები"
+
+msgid "Volume and brightness"
+msgstr "ხმოვანება და სიკაშკაშე"
+
+msgid "Overview and snap layouts"
+msgstr "მიმოხილვა და მიმაგრების განლაგებები"
+
+msgid "Lock and sign-in cards"
+msgstr "ჩაკეტვისა და შესვლის ბარათები"
+
+msgid "Reset transparency levels"
+msgstr "გამჭვირვალობის დონეების განულება"
+
+msgid "Save and apply"
+msgstr "დამახსოვრება და გადატარება"
+
+msgid "That theme name is already in use."
+msgstr "ეს თემის სახელი უკვე გამოიყენება."
+
+msgid "The theme library is full."
+msgstr "თემების ბიბლიოთეკა სავსეა."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "თემების გადატარება Flatpak აპებზე"
+
+msgid "No Flatpak apps installed."
+msgstr "Flatpak აპლიკაციები დაინსტალირებული არ არის."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "GTK 3-ის სრული სტილისთვის დააინსტალირეთ ორივე adw-gtk3 Flatpak თემა."
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak აპლიკაციების ჩამონათვალი ვერ მოხერხდა."
+
+msgid "Sign-in theme"
+msgstr "შესვლის თემა"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"ყველასთვის მოქმედებს ადგილობრივ და Moonlight შესვლაზე. მორგებული ფერები ამ "
+"მოწყობილობაზე გადაინაწილებს."
+
+msgid "Theme"
+msgstr "თემა"
+
+msgid "Sign-in theme saved"
+msgstr "შესვლის თემა დამახსოვრდა"
+
+msgid "Desktop layout applied"
+msgstr "სამუშაო მაგიდის განლაგება გამოყენებულია"
+
+msgid "Bottom"
+msgstr "ქვედა"
+
+msgid "Left"
+msgstr "მარცხენა"
+
+msgid "Right"
+msgstr "მარჯვენა"
+
+msgid "Top"
+msgstr "ზედა"
+
+msgid "Dock position"
+msgstr "Dock-ის მდებარეობა"
+
+msgid "Taskbar position"
+msgstr "დავალების ზოლის მდებარეობა"
+
+msgid "Automatically hide dock"
+msgstr "Dock-ის ავტომატურად დამალვა"
+
+msgid "Global menu"
+msgstr "გლობალური მენიუ"
+
+msgid "Show supported application menus in the top panel"
+msgstr "მხარდაჭერილი აპლიკაციების მენიუების ზედა პანელზე ჩვენება"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"გადაათრიეთ ფანჯარა ზედა ცენტრში და გაუშვით ფილაზე. ზედა კიდის სხვა ნაწილში "
+"გადატანით ფანჯარა გაიშლება მთელ ეკრანზე."
+
+msgid "Tiling flyout"
+msgstr "კაფელისებრი განლაგების ჩამოშვება"
+
+msgid "Show drag indicator"
+msgstr "გადათრევის ინდიკატორის ჩვენება"
+
+msgid "Placement preview"
+msgstr "განთავსების წინასწარი ნახვა"
+
+msgid "Enable keyboard shortcut"
+msgstr "კლავიატურის მალსახმობის ჩართვა"
 
 msgid "Low"
 msgstr "დაბალი"
@@ -1261,14 +2003,14 @@ msgstr "აქტივაციის მგრძნობელობა"
 msgid "Window gaps"
 msgstr "ფანჯრებს შორის მანძილი"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "გადაჭედული ფანჯრების გარშემო მანძილი, ლოგიკურ პიქსელებში"
+
 msgid "Layouts"
 msgstr "ლაიაუტები"
 
 msgid "New Layout"
 msgstr "ახალი ლაიაუტი"
-
-msgid "Restore Defaults"
-msgstr "ნაგულისხმევის აღდგენა"
 
 msgid "Restore default layouts and settings?"
 msgstr "აღდგეს ნაგულისხმევი ლაიაუტები და პარამეტრები?"
@@ -1280,7 +2022,9 @@ msgstr "ეს წაშლის თქვენს მორგებულ �
 msgid "Restore"
 msgstr "აღდგენა"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout}-ის ჩვენება"
+
 msgid "{layout} options"
 msgstr "{layout}-ის პარამეტრები"
 
@@ -1292,6 +2036,12 @@ msgstr "უფრო გვიან გადატანა"
 
 msgid "Delete layout?"
 msgstr "წაიშალოს განლაგება?"
+
+msgid "Tile {number}"
+msgstr "ფილაკი {number}"
+
+msgid "Divider {number}"
+msgstr "გამყოფი {number}"
 
 msgid "Edit Layout"
 msgstr "განლაგების რედაქტირება"
@@ -1311,9 +2061,6 @@ msgstr "კვადრატი ან გამყოფი"
 
 msgid "Divider position in percent"
 msgstr "გამყოფის პოზიცია პროცენტებში"
-
-msgid "Undo"
-msgstr "დაბრუნება"
 
 msgid "Merge"
 msgstr "შერწყმა"
@@ -1358,9 +2105,6 @@ msgstr "მომხმარებლის ანგარიშების �
 
 msgid "Administrator"
 msgstr "ადმინისტრატორი"
-
-msgid "Standard"
-msgstr "სტანდარტული"
 
 msgid "No local profile"
 msgstr "ადგილობრივი პროფილი არ არის"
@@ -1466,7 +2210,6 @@ msgstr "პაროლები არ ემთხვევა ერთმა
 msgid "The current password is too long."
 msgstr "მიმდინარე პაროლი ძალიან გრძელია."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1480,7 +2223,6 @@ msgstr "წაიშალოს ეს ფაილები სამუდა
 msgid "Delete Files"
 msgstr "ფაილების წაშლა"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "ადმინისტრატორს შეუძლია აღადგინოს ფაილები {path}-დან."
 
@@ -1517,13 +2259,18 @@ msgstr "სცადეთ სხვა ძიება."
 msgid "This setting is unavailable on this device."
 msgstr "ეს პარამეტრი ამ მოწყობილობაზე მიუწვდომელია."
 
+msgid "Connectivity"
+msgstr "კავშირი"
+
+msgid "Personalization"
+msgstr "პერსონალიზაცია"
+
+msgid "System"
+msgstr "სისტემა"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "გადატარება"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "მორგება"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1531,6 +2278,9 @@ msgstr "ძიების პარამეტრები"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ფანჯრებს შორის სიგანე 0-სა და 128 პიქსელს შორის უნდა იყოს"
+
+msgid "Incoming"
+msgstr "შემომავალი"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth სერვისების ძიებას სჭირდება sdptool"
@@ -1589,9 +2339,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "ეკრანი"
-
-msgid "Window"
-msgstr "ფანჯარა"
 
 msgid "Area"
 msgstr "საზღვრის"
@@ -1727,6 +2474,9 @@ msgstr "ეს კომპიუტერი"
 msgid "Recycle Bin"
 msgstr "ნაგვის ყუთი"
 
+msgid "Unknown theme or accent"
+msgstr "უცნობი თემა ან აკცენტი"
+
 msgid "Text Document"
 msgstr "ტექსტური დოკუმენტი"
 
@@ -1814,7 +2564,6 @@ msgstr "მომხმარებლის D-Bus სესია მიუწ�
 msgid "Applications could not be loaded"
 msgstr "აპლიკაციების ჩატვირთვა ვერ მოხერხდა"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "პარამეტრების გახსნა ვერ მოხერხდა: {error}"
 
@@ -1855,12 +2604,20 @@ msgstr "ფაილებში ჩვენება"
 msgid "Move to Trash"
 msgstr "ნაგვის ყუთში გადატანა"
 
+msgid "More"
+msgstr "მეტი"
+
+msgid "Missing panel name"
+msgstr "პანელის სახელი აკლია"
+
+msgid "Unknown panel: {panel}"
+msgstr "უცნობი პანელი: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "სამუშაო მაგიდა ითიშება"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "გაფრთხილებები"
+msgid "UFlinux Desktop"
+msgstr "UFlinux-ის სამუშაო მაგიდა"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1885,16 +2642,84 @@ msgstr "ჩაკეცვა"
 msgid "Mute banners from this app"
 msgstr "ამ აპლიკაციის ბანერების ჩუმად გაყვანა"
 
+msgid "On-screen display"
+msgstr "ეკრანის ჩვენება"
+
+msgid "Built-in display"
+msgstr "ჩაშენებული ეკრანი"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "ხმა"
+
+msgid "Volume"
+msgstr "ხმის სიძლიერე"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "სიკაშკაშე"
+
 msgid "Search apps and files"
 msgstr "აპლიკაციებისა და ფაილების ძებნა"
 
 msgid "Search apps"
 msgstr "აპების ძებნა"
 
+msgid "Rename folder"
+msgstr "საქაღალდის სახელის შეცვლა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "უკან"
+
+msgid "Show applications"
+msgstr "აპლიკაციების ჩვენება"
+
+msgid "New window"
+msgstr "ახალი ფანჯარა"
+
+msgid "Unpin from taskbar"
+msgstr "ფიქსაციის გაუქმება ამოცნობის ზოლიდან"
+
+msgid "Pin to taskbar"
+msgstr "ფიქსაცია ამოცნობის ზოლზე"
+
+msgid "Remove from folder"
+msgstr "საქაღალდიდან ამოღება"
+
+msgid "Remove folder"
+msgstr "საქაღალდის წაშლა"
+
+msgid "Folder"
+msgstr "საქაღალდე"
+
+msgid "Files and folders"
+msgstr "ფაილები და საქაღალდეები"
+
+msgid "Could not open file"
+msgstr "ფაილის გახსნა ვერ მოხერხდა"
+
+msgid "Searching…"
+msgstr "ძებნა…"
+
+msgid "No results"
+msgstr "შედეგები არ მოიძებნა"
+
+msgid "Close"
+msgstr "დახურვა"
+
+msgid "The application layout changed on disk"
+msgstr "აპლიკაციის განლაგება დისკზე შეიცვალა"
+
+msgid "Could not save application layout"
+msgstr "აპლიკაციის განლაგების შენახვა ვერ მოხერხდა"
+
+msgid "Application layout writer stopped"
+msgstr "აპლიკაციის განლაგების მწერალი გაჩერდა"
+
 msgid "Show 1 hidden icon"
 msgstr "1 დამალული იკონის ჩვენება"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} დამალული იკონის ჩვენება"
 
@@ -1904,26 +2729,19 @@ msgstr "დავალების ზოლის გაშვების ვ
 msgid "Application unavailable"
 msgstr "აპლიკაცია მიუწვდომელია"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} ვერ მოიძებნა. ჩამაგრების მოსახსნელად მის ხატულაზე მარჯვენა ღილაკით "
 "დააწკაპუნეთ."
 
+msgid "Could not launch application"
+msgstr "აპლიკაციის გაშვება ვერ მოხერხდა"
+
 msgid "Close window"
 msgstr "ფანჯრის დახურვა"
 
-msgid "New Window"
-msgstr "ახალი ფანჯარა"
-
 msgid "Activate"
 msgstr "გააქტიურება"
-
-msgid "Unpin from taskbar"
-msgstr "ფიქსაციის გაუქმება ამოცნობის ზოლიდან"
-
-msgid "Pin to taskbar"
-msgstr "ფიქსაცია ამოცნობის ზოლზე"
 
 msgid "Close all windows"
 msgstr "ყველა ფანჯრის დახურვა"
@@ -1937,14 +2755,17 @@ msgstr "დაწყება"
 msgid "Search (Super+S)"
 msgstr "ძიება (Super+S)"
 
-msgid "Search"
-msgstr "ძიება"
-
 msgid "Overview (Super+Tab)"
 msgstr "მიმოხილვა (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "სამუშაო მაგიდის ჩვენება (Super+D)"
+
+msgid "Activities"
+msgstr "აქტივობები"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux Dock"
 
 msgid "Hidden icons"
 msgstr "დამალული იკონები"
@@ -1957,7 +2778,6 @@ msgstr "Bluetooth გამორთულია"
 msgid "Bluetooth on"
 msgstr "Bluetooth ჩართულია"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · დაკავშირებულია {count}"
 
@@ -1974,14 +2794,26 @@ msgstr "წინა ფანჯარა"
 msgid "Next window"
 msgstr "შემდეგი ფანჯარა"
 
-msgid "Stop recording"
-msgstr "ჩანაწერის შეჩერება"
+msgid "Close {title}"
+msgstr "{title}-ის დახურვა"
+
+msgid "Preview of {title}"
+msgstr "{title}-ის წინასწარი ნახვა"
 
 msgid "Pause recording"
 msgstr "ჩანაწერის პაუზა"
 
+msgid "Stop recording"
+msgstr "ჩანაწერის შეჩერება"
+
+msgid "Resume recording"
+msgstr "ჩანაწერის გაგრძელება"
+
 msgid "Starting…"
 msgstr "დაწყება…"
+
+msgid "Software encoding"
+msgstr "პროგრამული კოდირება"
 
 msgid "Capture worker stopped"
 msgstr "ჩაჭერის დამმუშავებელი შეჩერდა"
@@ -2009,6 +2841,12 @@ msgstr "იტვირთება…"
 msgid "Bluetooth"
 msgstr "ბლუთუზი"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "მაჩვენებელი მოწყობილობები"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "ეკრანები"
@@ -2020,10 +2858,6 @@ msgstr "ხმა"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "კვება"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Performance"
-msgstr "წარმადობა"
 
 msgid "Default Applications"
 msgstr "ნაგულისხმევი აპლიკაციები"
@@ -2038,9 +2872,6 @@ msgstr "მომხმარებლები"
 msgid "Appearance"
 msgstr "გარემოს იერსახე"
 
-msgid "Desktop"
-msgstr "სამუშაო მაგიდა"
-
 msgid "Window Tiling"
 msgstr "ფანჯრების განლაგება"
 
@@ -2051,9 +2882,6 @@ msgstr "ეკრანის გადაღება"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "დაშორებული სამუშაო მაგიდა"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA გრაფიკა"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -2094,9 +2922,11 @@ msgstr ""
 "მორგების სერვისის გაშვება ვერ მოხერხდა. შეამოწმეთ სესიის D-Bus და სერვისის "
 "პაკეტი."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "სამუშაო მაგიდის ავტორიზაციის აგენტის გაშვება ვერ მოხერხდა: {error}"
+
+msgid "The connection is no longer available"
+msgstr "კავშირი აღარ არის ხელმისაწვდომი"
 
 msgid "Loading settings…"
 msgstr "მორგების ჩატვირთვა…"
@@ -2159,6 +2989,48 @@ msgstr "პარციალურად თარგმნილი · ინ�
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux გამოიყენებს ინგლისურს, თუ თარგმანი არ არსებობს"
 
+msgid "Invalid window list"
+msgstr "ფენსტრების არასწორი სია"
+
+msgid "Capture cancelled"
+msgstr "დასაკავებელი ოპერაცია გაუქმდა"
+
+msgid "Missing session object"
+msgstr "სესიის ობიექტი აკლია"
+
+msgid "Missing stream object"
+msgstr "ნაკადის ობიექტი აკლია"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-ის კადრი მიუწვდომელია"
+
+msgid "Invalid window crop"
+msgstr "ფენსტრის ამოჭრის პარამეტრი არასწორია"
+
+msgid "Frame exceeds capture limit"
+msgstr "კადრი აღემატება დაკავების ზღვარს"
+
+msgid "Invalid window stride"
+msgstr "ფენესტრის ნაბიჯი არასწორია"
+
+msgid "Missing capture pipeline"
+msgstr "დაჭრის არხი აკლია"
+
+msgid "Missing frame sink"
+msgstr "კადრის მიმღები აკლია"
+
+msgid "No frame format"
+msgstr "კადრის ფორმატი არ არის"
+
+msgid "No frame"
+msgstr "კადრი არ არის"
+
+msgid "Invalid capture region"
+msgstr "დაჭრის რეგიონი არასწორია"
+
+msgid "Truncated PipeWire frame"
+msgstr "კადრი PipeWire მოკვეთილია"
+
 msgid "Output"
 msgstr "გამოტანა"
 
@@ -2192,17 +3064,14 @@ msgstr "გამოსავლის ხმა"
 msgid "Device profiles"
 msgstr "მოწყობილობის პროფილები"
 
-msgid "Applications"
-msgstr "აპლიკაციები"
-
 msgid "Applications using this device will appear here."
 msgstr "ამ მოწყობილობას გამოიყენებელი აპლიკაციები აქ გამოჩნდება."
 
 msgid "Mute application"
 msgstr "აპლიკაციის ჩუმდება"
 
-msgid "Volume"
-msgstr "ხმის სიძლიერე"
+msgid "Mute"
+msgstr "ხმის გამორთვა"
 
 msgid "Balance (left → right)"
 msgstr "ბალანსი (მარცხნივ → მარჯვნივ)"
@@ -2216,10 +3085,6 @@ msgstr "აირჩიეთ შემოსვლის მოწყობი�
 
 msgid "Choose output device"
 msgstr "აირჩიეთ გასვლის მოწყობილობა"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "უკან"
 
 msgid "(selected)"
 msgstr "(არჩეული)"
@@ -2254,11 +3119,9 @@ msgstr "რადიო გამორთულია · შეამოწმ�
 msgid "No devices connected"
 msgstr "დაკავშირებული მოწყობილობები არ არის"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "დაკავშირებულია · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} მოწყობილობა დაკავშირებულია"
@@ -2273,7 +3136,6 @@ msgstr "მიღების შეჩერება"
 msgid "Receive Files"
 msgstr "ფაილების მიღება"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}-თან შეწყვილება"
 
@@ -2352,12 +3214,8 @@ msgstr "სათაური და წინასწარი ნახვა
 msgid "Show"
 msgstr "ჩვენება"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "მოწყობილობის მოდული · {module}"
-
-msgid "Name"
-msgstr "სახელი"
 
 msgid "Rename"
 msgstr "გადარქმევა"
@@ -2371,13 +3229,13 @@ msgstr "მოწყობილობის ნდობა"
 msgid "Forget Device…"
 msgstr "მოწყობილობის დასახსოვრად…"
 
-msgid "Forget Device?"
-msgstr "მოწყობილობის დასახსოვრად?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "ეს წაშლის შეწყვილებას და შენახულ პარამეტრებს. მოგიწევთ ხელახლა შეწყვილება."
+
+msgid "Forget Device?"
+msgstr "მოწყობილობის დასახსოვრად?"
 
 msgid "Forget Device"
 msgstr "მოწყობილობის დასახსოვრად"
@@ -2385,18 +3243,15 @@ msgstr "მოწყობილობის დასახსოვრად"
 msgid "Send via Bluetooth"
 msgstr "გაგზავნა Bluetooth-ით"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "აირჩიეთ დაწყვილებული მოწყობილობა {count} ფაილისთვის"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "ჩართეთ Bluetooth და ჯერ შეაწყვილეთ მოწყობილობა."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · იტენება"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2414,9 +3269,6 @@ msgstr "ნაგულისხმევის დაყენება"
 
 msgid "Unmute"
 msgstr "ხმის ჩართვა"
-
-msgid "Mute"
-msgstr "ხმის გამორთვა"
 
 msgid "Refresh live readings"
 msgstr "ცოცხალი მონაცემების განახლება"
@@ -2457,7 +3309,6 @@ msgstr "წყვილის შექმნა"
 msgid "Presets"
 msgstr "წინასწარ განსაზღვრული პარამეტრები"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "ბოლო კავშირი · {time}"
 
@@ -2563,6 +3414,11 @@ msgstr ""
 "გამოიყენება, როდესაც გამოცემა იხსნება. კავშირის პრესეტი დაბრუნდება, როდესაც "
 "ბოლო შესაბამისი ნაკადი დაიხურება."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"ამ რეზოლუციისა და განახლების სიხშირისთვის მხოლოდ ერთი განახლების რეჟიმია "
+"დასაშვები."
+
 msgid "Display layout"
 msgstr "ჩვენების განლაგება"
 
@@ -2610,6 +3466,27 @@ msgstr "ორიენტაცია"
 msgid "Variable refresh rate"
 msgstr "ცვლადი განახლების სიხშირე"
 
+msgid "High dynamic range (HDR)"
+msgstr "მაღალი დინამიური დიაპაზონი (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"HDR-ის რეჟიმი ხელმისაწვდომი არ არის. თუ DisplayPort MST ჩართულია, სცადეთ "
+"SST."
+
+msgid "No HDR mode is available on this connection."
+msgstr "ამ კავშირზე HDR-ის რეჟიმი ხელმისაწვდომი არ არის."
+
+msgid "6-bit color (SDR only)"
+msgstr "6-ბიტიანი ფერი (მხოლოდ SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"აუმცირებს ფერის სიზუსტეს, რომ ზოგიერთ ეკრანზე უფრო მაღალი გარჩევადობა ან "
+"განახლების სიხშირე იყოს შესაძლებელი."
+
 msgid "Position"
 msgstr "თანამდებობა"
 
@@ -2622,14 +3499,9 @@ msgstr "ვერტიკალური პოზიცია"
 msgid "Apply display settings"
 msgstr "ჩვენების პარამეტრების გადატარება"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "სიკაშკაშე"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "მართვადი უკანა განათება ან DDC/CI ეკრანი ვერ აღმოჩნდა."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2742,7 +3614,6 @@ msgstr "შეერთების შეცდომა"
 msgid "Disconnected"
 msgstr "გათიშულია"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2756,6 +3627,15 @@ msgstr "წაიშალოს ეს VPN კავშირი?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "კონფიგურაციაში [Interface] მნიშვნელობა აკლია"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "კონფიგურაციაში [Peer]-ის მნიშვნელობა აკლია"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "კონფიგურაციაში [Peer] საბოლოო წერტილი არ არის"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] საბოლოო წერტილს მასპინძელი არ აქვს"
+
 msgid "Import WireGuard configuration"
 msgstr "WireGuard კონფიგურაციის იმპორტი"
 
@@ -2768,7 +3648,6 @@ msgstr "კონფიგურაცია UTF-8 ტექსტი უნდ�
 msgid "The configuration file is too large"
 msgstr "კონფიგურაციის ფაილი ძალიან დიდია"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2827,7 +3706,6 @@ msgstr "Wi-Fi ქსელი ვერ მოიძებნა"
 msgid "No wired connections"
 msgstr "კაბელური კავშირები არ არის"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} ქსელი კიდევ სიაში არ ჩანს"
@@ -2836,7 +3714,6 @@ msgstr[1] "{count} ქსელი კიდევ სიაში არ ჩა
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ავთენტიფიკაცია"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "მიერთება {network}-თან"
 
@@ -2862,7 +3739,6 @@ msgstr ""
 msgid "Connection"
 msgstr "კავშირი"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2940,7 +3816,6 @@ msgstr "დამატებითი მარშრუტები…"
 msgid "Forget this connection"
 msgstr "ამ კავშირის დასახსოვრად"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3017,14 +3892,12 @@ msgstr "მეტრიკა"
 msgid "Remove route"
 msgstr "მარშრუტის წაშლა"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} მარშრუტით {gateway} · მეტრიკა {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ამ ინტერფეისისთვის აქტიური მარშრუტები არ არის."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3040,6 +3913,17 @@ msgstr "სერტიფიკატის ან პირადი გას
 
 msgid "Cannot read certificate"
 msgstr "სერტიფიკატის წაკითხვა ვერ ხერხდება"
+
+msgid "Certificate must be PEM text"
+msgstr "სერტიფიკატი PEM ტექსტი უნდა იყოს"
+
+msgid "Certificate file is too large"
+msgstr "სერტიფიკატის ფაილი ძალიან დიდია"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"სერტიფიკატის/გასაღების იმპორტი შეუძლებელია; გამოიყენეთ 128 KiB-ზე ნაკლები "
+"PEM ფაილი"
 
 msgid "Enterprise Wi-Fi"
 msgstr "კორპორატიული Wi-Fi"
@@ -3170,6 +4054,12 @@ msgstr ""
 "წუთები თითოეული მოქმედებამდე. გასაქმისთვის დააყენეთ ნული. ცოცხალი სესია "
 "ავტომატურ შეჩერებას ატოვებს."
 
+msgid "Plugged in"
+msgstr "ქსელში ჩართვა"
+
+msgid "Battery"
+msgstr "ელემენტი"
+
 msgid "Dim backlight"
 msgstr "უკანა განათების შემცირება"
 
@@ -3184,6 +4074,18 @@ msgstr "ამ სისტემაზე ძილის რეჟიმი �
 
 msgid "Apply inactivity settings"
 msgstr "უმოქმედობის პარამეტრების გამოყენება"
+
+msgid "Checking whether this action is available…"
+msgstr "შევამოწმებთ, ხომ არ არის ხელმისაწვდომი ეს მოქმედება…"
+
+msgid "Authorization may be required"
+msgstr "შესაძლოა საჭირო იყოს ავტორიზაცია"
+
+msgid "This action is unavailable on this system"
+msgstr "ეს მოქმედება ამ სისტემაზე ხელმისაწვდომი არ არის"
+
+msgid "Session manager unavailable"
+msgstr "სესიების მენეჯერი ხელმისაწვდომი არ არის"
 
 msgid "On battery"
 msgstr "ბატარეაზე მუშაობა"
@@ -3203,6 +4105,47 @@ msgstr "არ იტენება"
 msgid "Unknown charge"
 msgstr "დამუხტვის დონე უცნობია"
 
+msgid "CPU package {package}"
+msgstr "პროცესორის პაკეტი {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} კვების ლიმიტი"
+
+msgid "Restore default"
+msgstr "ნაგულისხმების აღდგენა"
+
+msgid "Restore original"
+msgstr "ორიგინალის აღდგენა"
+
+msgid "Power limits"
+msgstr "კვების ლიმიტები"
+
+msgid "Checking device power limits…"
+msgstr "მოწყობილობის კვების ლიმიტების შემოწმება…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "ამ სისტემაში ვერ მოიძებნა რეგულირებადი კვების ლიმიტი."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"მიკროპროგრამამ ან კვების რეჟიმის ცვლილებამ შესაძლოა ეს ლიმიტები გადააჭედოს"
+
+msgid "Power limit"
+msgstr "კვების ლიმიტი"
+
+msgid "Power limit device"
+msgstr "კვების ლიმიტის მოწყობილობა"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu აპლიკაციები გრაფიკული ბარათი ენერგიის დაზოგვა მაღალი წარმადობა "
+"ჩაშენებული ცალკეული გრაფიკა prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3212,8 +4155,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "სადენიანი LAN ინტერნეტი DNS პროქსი IP მისამართი მარშრუტები"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"მოწყობილობის დამატება დაწყვილება სკანირება დაკავშირება მოწყობილობები "
+"ყურსასმენები ყურსასმენები რადიო ხმაურის ჩახშობა anc"
+
 msgid "send transfer obex sharing"
 msgstr "გაგზავნა გადაცემა OBEX გაზიარება"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "ჰაპტიკა ვიბრაცია სენსორები გეიმპადი სერვერი Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"მაუსი სენსორული პანელი trackpoint trackball გრაფიკა პლანშეტი ტუში აჩქარება "
+"ბრტყელი ადაპტირებადი კურსორი სიჩქარე ბუნებრივი გახვევა"
 
 msgid "wireguard import tunnel"
 msgstr "WireGuard იმპორტი გვირაბი"
@@ -3235,6 +4195,9 @@ msgstr "რეცხვა"
 
 msgid "vrr adaptive sync"
 msgstr "vrr ადაპტური სინქრონიზაცია"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "კონტრასტი ddc"
@@ -3260,14 +4223,14 @@ msgstr "აპლიკაციის ხმა"
 msgid "mixer stream playback"
 msgstr "მიქსერის ნაკადის დაკვრა"
 
-msgid "Battery"
-msgstr "ელემენტი"
-
 msgid "charge energy"
 msgstr "მუხტი ენერგია"
 
 msgid "saver balanced performance profile tlp"
 msgstr "ეკრანის გამორთვა ბალანსი შესრულება პროფილი tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp კვების ლიმიტი ვატი ვატი cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "დაჭერა გამორთვა შეჩერება"
@@ -3293,20 +4256,11 @@ msgstr "სტარტის მენიუ"
 msgid "boot recovery console firmware"
 msgstr "ჩართვა, აღდგენა, კონსოლი, ფირმვეარი"
 
-msgid "Web browser"
-msgstr "ვებ ბრაუზერი"
-
 msgid "internet http https"
 msgstr "ინტერნეტი HTTP HTTPS"
 
-msgid "Email"
-msgstr "ელფოსტა"
-
 msgid "mail mailto"
 msgstr "ელფოსტა ფოსტა mailto"
-
-msgid "File manager"
-msgstr "ფაილების მმართველი"
 
 msgid "files folders directory"
 msgstr "ფაილები, ფოლდერები, დირექტორია"
@@ -3314,29 +4268,14 @@ msgstr "ფაილები, ფოლდერები, დირექტ�
 msgid "editor documents"
 msgstr "რედაქტორი, დოკუმენტები"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "მომხიბვლელი, დოკუმენტები"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "გამოსახულებები"
 
 msgid "photos pictures"
 msgstr "ფოტოები, სურათები"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "მუსიკა"
-
 msgid "player audio"
 msgstr "მომხიბვლელი, აუდიო"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "ვიდეო"
 
 msgid "player movies"
 msgstr "მომხიბვლელი, ფილმები"
@@ -3355,9 +4294,6 @@ msgstr "რეგიონი თარიღი რიცხვის ფორ
 
 msgid "keyboard layout variant input"
 msgstr "კლავიატურის განლაგების ვარიანტი შეყვანა"
-
-msgid "Automatic date and time"
-msgstr "ავტომატური თარიღი და დრო"
 
 msgid "clock sntp synchronization sync"
 msgstr "საათი sntp სინქრონიზაცია sync"
@@ -3392,6 +4328,21 @@ msgstr "შესვლა ტილოები სურათები მი
 msgid "theme dark light color scheme"
 msgstr "თემა მუქი ღია ფერის სქემა"
 
+msgid "colors presets custom palette import export"
+msgstr "ფერები წინასწარი მორგებული პალიტრა იმპორტი ექსპორტი"
+
+msgid "highlight swatches"
+msgstr "გამოკვეთა ნიმუშები"
+
+msgid "effects translucent glass"
+msgstr "ეფექტები გამჭვირვალე მინა"
+
+msgid "application colors"
+msgstr "აპლიკაციის ფერები"
+
+msgid "login greeter colors"
+msgstr "შესვლა მისალმება ფერები"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "შრიფტი ტექსტი გამთლიანება მინიშნება ბუნებრივი ბალანსირებული მკვეთრი"
 
@@ -3407,65 +4358,44 @@ msgstr "სურათის მორგება"
 msgid "crop stretch tile"
 msgstr "დაჭერა გაშლა კაფელისებრი განლაგება"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"დავალების ზოლი dock მდებარეობა ავტომატური დამალვა გლობალური მენიუ UFlinux "
+"Eleven Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "ანიმაციის მიმაგრება"
+
 msgid "files apps launcher box icon hidden"
 msgstr "ფაილები აპლიკაციები გაშვება ყუთი ხატული დამალული"
-
-msgid "Show search in Start menu"
-msgstr "ძიების ჩვენება სტარტ მენიუში"
 
 msgid "launcher box hide show"
 msgstr "გამშვები საძიებო ველი დამალვა ჩვენება"
 
-msgid "Overview button"
-msgstr "მიმოხილვის ღილაკი"
-
 msgid "windows spread super tab"
 msgstr "ფანჯრები გავრცელება super tab"
-
-msgid "Show desktop button"
-msgstr "სამუშაო მაგიდის ჩვენების ღილაკი"
 
 msgid "minimize restore super d"
 msgstr "მინიმიზაცია აღდგენა super d"
 
-msgid "Running apps"
-msgstr "მუშა აპლიკაციები"
-
 msgid "current all taskbar workspaces"
 msgstr "მიმდინარე ყველა დავალების ზოლი სამუშაო მაგიდები"
-
-msgid "Include files"
-msgstr "ფაილების ჩათვლა"
 
 msgid "documents folders index"
 msgstr "დოკუმენტები საქაღალდეები ინდექსი"
 
-msgid "Include hidden files"
-msgstr "დამალული ფაილების ჩათვლა"
-
 msgid "dotfiles"
 msgstr "წერტილით დაწყებული დამალული ფაილები"
-
-msgid "Search file contents"
-msgstr "ფაილების შიგთავსის ძიება"
 
 msgid "index full text"
 msgstr "ინდექსი სრული ტექსტი"
 
-msgid "Desktops"
-msgstr "სამუშაო მაგიდები"
-
 msgid "dynamic single virtual workspaces"
 msgstr "დინამიური ერთი ვირტუალური სამუშაო მაგიდები"
 
-msgid "Open Overview from a hot corner"
-msgstr "მიმოხილვის გახსნა აქტიური კუთხიდან"
-
 msgid "overview mouse"
 msgstr "მიმოხილვა მაუსი"
-
-msgid "Hot corner"
-msgstr "ცხელი კუთხე"
 
 msgid "position top left right bottom"
 msgstr "პოზიცია ზემოთ მარცხნივ მარჯვნივ ქვემოთ"
@@ -3473,59 +4403,29 @@ msgstr "პოზიცია ზემოთ მარცხნივ მარ
 msgid "delay milliseconds"
 msgstr "დაყოვნება მილიწამები"
 
-msgid "Reduced motion"
-msgstr "შემცირებული მოძრაობა"
-
 msgid "animation accessibility software rendering"
 msgstr "ანიმაცია ხელმისაწვდომობა პროგრამული რენდერინგი"
-
-msgid "Open windows"
-msgstr "ფანჯრების გახსნა"
 
 msgid "animations"
 msgstr "ანიმაციები"
 
-msgid "Close windows"
-msgstr "ფანჯრების დახურვა"
-
-msgid "Minimize and restore"
-msgstr "მინიმიზაცია და აღდგენა"
-
-msgid "Switch desktops"
-msgstr "სამუშაო მაგიდების გადართვა"
-
 msgid "workspace animation slide"
 msgstr "სამუშაო სივრცის სლაიდის ანიმაცია"
-
-msgid "Overview"
-msgstr "მიმოხილვა"
 
 msgid "spread windows animation"
 msgstr "ფანჯრების გაშლის ანიმაცია"
 
-msgid "Shell popups"
-msgstr "შელის ამოცნობები"
-
 msgid "menu animation"
 msgstr "მენიუს ანიმაცია"
 
-msgid "Tiling flyout"
-msgstr "კაფელისებრი განლაგების ჩამოშვება"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "snap განლაგებები ფანჯრები გადათრევა ზედა ასისტენტი"
-
-msgid "Show drag indicator"
-msgstr "გადათრევის ინდიკატორის ჩვენება"
 
 msgid "window tiling guide"
 msgstr "ფანჯრის კაფელისებრი განლაგების გზამკვლევი"
 
 msgid "tiling trigger"
 msgstr "კაფელისებრი განლაგების გააქტიურება"
-
-msgid "Placement preview"
-msgstr "განთავსების წინასწარი ნახვა"
 
 msgid "snap highlight"
 msgstr "სნაპის ხაზგასმის ეფექტი"
@@ -3591,9 +4491,6 @@ msgstr "აუდიო წყარო"
 msgid "microphone recording"
 msgstr "მიკროფონის ჩანაწერი"
 
-msgid "Window previews"
-msgstr "ფანჯრების წინასწარი ნახვა"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "დასკლის მინიატურები alt tab"
 
@@ -3628,9 +4525,6 @@ msgstr "gpu ეკრანის ჩანაწერი"
 msgid "printscreen keys"
 msgstr "Print Screen კლავიშები ეკრანის ანაბეჭდი"
 
-msgid "Share this desktop"
-msgstr "ამ სამუშაო მაგიდის გაზიარება"
-
 msgid "rdp connect server"
 msgstr "rdp კავშირი სერვერთან"
 
@@ -3639,9 +4533,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin შეკავშირება სტრიმინგი"
-
-msgid "Connectivity"
-msgstr "კავშირი"
 
 msgid "rdp port web https"
 msgstr "RDP პორტი ვები HTTPS"
@@ -3666,6 +4557,13 @@ msgstr "დოკუმენტის სკანირება sane-ით"
 
 msgid "printer network share"
 msgstr "პრინტერის ქსელური გაზიარება"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu სამუშაო მაგიდა რენდერი კადრების რითმი ადაპტური mutter მყისიერი "
+"განახლების სიხშირე ლატენტურობა"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA დრაივერი"
@@ -3733,11 +4631,23 @@ msgstr "ჩანაწერის ბუფერის ასახვა შ
 msgid "Unsupported capture transform"
 msgstr "გადაღების მხარდაუჭირებელი გარდაქმნა"
 
+msgid "Cancelled"
+msgstr "გაუქმებულია"
+
 msgid "Capture timed out"
 msgstr "გადაღების დრო ამოიწურა"
 
-msgid "Start menu"
-msgstr "სტარტ მენიუ"
+msgid "Wayland disconnected"
+msgstr "Wayland კავშირი გაწყდა"
+
+msgid "All"
+msgstr "ყველა"
+
+msgid "Open containing folder"
+msgstr "შემცველი საქაღალდის გახსნა"
+
+msgid "Could not open folder"
+msgstr "საქაღალდის გახსნა ვერ მოხერხდა"
 
 msgid "Favorites"
 msgstr "რჩეულები"
@@ -3764,16 +4674,6 @@ msgstr "აპლიკაციებისა და ფაილების 
 msgid "Try again"
 msgstr "თავიდან ცდა"
 
-msgid "All"
-msgstr "ყველა"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "ფაილები"
-
-msgid "Files and folders"
-msgstr "ფაილები და საქაღალდეები"
-
 msgid "Applications and files"
 msgstr "აპლიკაციები და ფაილები"
 
@@ -3783,14 +4683,8 @@ msgstr "აპლიკაციებისა და ფაილების 
 msgid "Search applications…"
 msgstr "აპლიკაციების ძებნა…"
 
-msgid "New window"
-msgstr "ახალი ფანჯარა"
-
-msgid "Open containing folder"
-msgstr "შემცველი საქაღალდის გახსნა"
-
-msgid "Searching…"
-msgstr "ძებნა…"
+msgid "Back to favorites"
+msgstr "უკან საყვარელებში"
 
 msgid "File search unavailable"
 msgstr "ფაილების ძიება ხელმისაწვდომი არ არის"
@@ -3808,20 +4702,17 @@ msgstr "აპლიკაციების ჩატვირთვა…"
 msgid "Search results"
 msgstr "ძიების შედეგები"
 
-msgid "Back to favorites"
-msgstr "უკან საყვარელებში"
+msgid "No matching results"
+msgstr "შესაბამისი შედეგები არ მოიძებნა"
 
 msgid "No applications available"
 msgstr "ხელმისაწვდომი აპლიკაცია არ არის"
 
-msgid "No matching results"
-msgstr "შესაბამისი შედეგები არ მოიძებნა"
+msgid "Terminal is not installed"
+msgstr "ტერმინალი დაყენებული არ არის"
 
 msgid "This application is no longer available"
 msgstr "ეს აპლიკაცია აღარ არის ხელმისაწვდომი"
-
-msgid "Could not open file"
-msgstr "ფაილის გახსნა ვერ მოხერხდა"
 
 msgid "Home"
 msgstr "მთავარი"
@@ -3839,29 +4730,17 @@ msgstr "სურათები"
 msgid "Videos"
 msgstr "ვიდეოები"
 
-msgid "Could not launch application"
-msgstr "აპლიკაციის გაშვება ვერ მოხერხდა"
-
-msgid "Terminal is not installed"
-msgstr "ტერმინალი დაყენებული არ არის"
-
-msgid "Could not open folder"
-msgstr "საქაღალდის გახსნა ვერ მოხერხდა"
-
 msgid "This folder is not configured or does not exist"
 msgstr "ეს საქაღალდე დაკონფიგურირებული ან არ არსებობს"
 
-msgid "Checking whether this action is available…"
-msgstr "შევამოწმებთ, ხომ არ არის ხელმისაწვდომი ეს მოქმედება…"
+msgid "Log out?"
+msgstr "გასვლა?"
 
-msgid "Authorization may be required"
-msgstr "შესაძლოა საჭირო იყოს ავტორიზაცია"
+msgid "Restart?"
+msgstr "გადატვირთვა?"
 
-msgid "This action is unavailable on this system"
-msgstr "ეს მოქმედება ამ სისტემაზე ხელმისაწვდომი არ არის"
-
-msgid "Session manager unavailable"
-msgstr "სესიების მენეჯერი ხელმისაწვდომი არ არის"
+msgid "Shut down?"
+msgstr "გამორთვა?"
 
 msgid "Action could not be completed"
 msgstr "ოპერაცია ვერ დასრულდა"
@@ -3897,6 +4776,13 @@ msgstr "კვების მოქმედება ხელმისაწ�
 
 msgid "Welcome"
 msgstr "მოგესალმებით"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"გამოყენება: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Wi-Fi-ის პაროლი"
@@ -3936,12 +4822,6 @@ msgstr "Samsung შესაბამისი შეტყობინება
 
 msgid "No recognized device response"
 msgstr "ამოცნობილი მოწყობილობის პასუხი არ არის"
-
-msgid "Left"
-msgstr "მარცხენა"
-
-msgid "Right"
-msgstr "მარჯვენა"
 
 msgid "Case"
 msgstr "ყუთუკი"
@@ -4049,9 +4929,6 @@ msgstr "პირადი ხმის სიძლიერე"
 
 msgid "Conversation awareness"
 msgstr "საუბრის ცნობიერება"
-
-msgid "Adaptive"
-msgstr "ადაპტიური"
 
 msgid "Noise control"
 msgstr "ხმაურის მართვა"
@@ -4254,9 +5131,6 @@ msgstr "ნორმალური"
 msgid "Bass Boost"
 msgstr "ბასის ამაღლება"
 
-msgid "Flat"
-msgstr "ბრტყელი"
-
 msgid "Unknown preset"
 msgstr "უცნობი წინასწარი პარამეტრი"
 
@@ -4277,12 +5151,6 @@ msgstr "გათანგვა"
 
 msgid "Watch time"
 msgstr "საათის დრო"
-
-msgid "Model"
-msgstr "მოდელი"
-
-msgid "Manufacturer"
-msgstr "მწარმოებელი"
 
 msgid "HID++ request timed out"
 msgstr "HID++ მოთხოვნის დრო ამოიწურა"
@@ -4362,27 +5230,14 @@ msgstr "ღერძის ნიმუში"
 msgid "Input features"
 msgstr "შეტანის ფუნქციები"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Blue"
-msgstr "ლურჯი"
-
 msgid "Mint"
 msgstr "პიტნისფერი"
-
-msgid "Purple"
-msgstr "იისფერი"
 
 msgid "Amber"
 msgstr "ქარვისფერი"
 
-msgid "Red"
-msgstr "წითელი"
-
 msgid "Release"
 msgstr "გათავისუფლება"
-
-msgid "Light"
-msgstr "ღია"
 
 msgid "Firm"
 msgstr "მტკიცე"
@@ -4610,9 +5465,6 @@ msgstr "მეორე დისპლეის ცვლილება ელ
 msgid "Display event polling failed"
 msgstr "დისპლეის მოვლენების გამოკითხვა ჩავარდა"
 
-msgid "Wayland disconnected"
-msgstr "Wayland კავშირი გაწყდა"
-
 msgid "Output manager disappeared"
 msgstr "გამოსვლის მენეჯერი გაქრა"
 
@@ -4737,6 +5589,12 @@ msgstr "სიკაშკაშის მართვადი მოწყო�
 msgid "Display confirmation expired or belongs to another window"
 msgstr "დისპლეის დადასტურების ვადა გავიდა ან ის სხვა ფანჯრს ეკუთვნის"
 
+msgid "The selected mouse is no longer available"
+msgstr "არჩეული მაუსი აღარ არის ხელმისაწვდომი"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ეს პარამეტრი ამ ტიპის მოწყობილობისთვის ხელმისაწვდომი არ არის"
+
 msgid "Invalid capture state"
 msgstr "ჩაჭერის მდგომარეობა არასწორია"
 
@@ -4761,6 +5619,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "ჩატვირთვის მდგომარეობა არასწორია"
+
+msgid "Invalid system response"
+msgstr "სისტემის არასწორი პასუხი"
 
 msgid "Unknown brightness device"
 msgstr "სიკაშკაშის უცნობი მოწყობილობა"
@@ -4806,6 +5667,9 @@ msgstr "ფონის სურათი 16 მეგაპიქსელი�
 
 msgid "Wallpaper worker failed"
 msgstr "ფონის სურათის დამმუშავებელი ჩავარდა"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "ეს კომბინაცია უკვე გამოიყენება ან მიუწვდომელია."
 
 msgid "Enter the PIN shown on the device"
 msgstr "შიყვანეთ PIN, რომელსაც მოწყობილობა აჩვენებს"
@@ -4943,6 +5807,9 @@ msgstr "ჩამოტვირთვების საქაღალდე �
 msgid "Request expired"
 msgstr "მოთხოვნის ვადა გავიდა"
 
+msgid "Receiving"
+msgstr "მიღება"
+
 msgid "Pair this device first"
 msgstr "ჯერ დააწყვილეთ ეს მოწყობილობა"
 
@@ -4961,6 +5828,9 @@ msgstr "მოწყობილობამ გადაცემა არ მ
 msgid "Bluetooth turned off"
 msgstr "Bluetooth გამორთეს"
 
+msgid "Sending"
+msgstr "გაგზავნა"
+
 msgid "Invalid transfer"
 msgstr "გადაცემა არასწორია"
 
@@ -4973,17 +5843,32 @@ msgstr "ტექსტის ზომა 80%-სა და 200%-ს შორ�
 msgid "Text settings are unavailable"
 msgstr "ტექსტის მორგება მიუწვდომელია"
 
+msgid "Could not start the haptics service"
+msgstr "ჰაპტიკის სერვისის გაშვება ვერ მოხერხდა"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "გახსენით მორგება გაუღუნავ ადგილობრივ სესიაში"
+
+msgid "No haptic device connected"
+msgstr "ჰაპტიკის მოწყობილობა შეერთებული არ არის"
+
+msgid "Haptics service busy"
+msgstr "ჰაპტიკის სერვისი დაკავებულია"
+
+msgid "Invalid mouse profile identifier"
+msgstr "მაუსის პროფილის იდენტიფიკატორი არასწორია"
+
+msgid "Invalid power limit state"
+msgstr "კვების ლიმიტის მდგომარეობა არასწორია"
+
+msgid "Could not read device power limits"
+msgstr "მოწყობილობის კვების ლიმიტების წაკითხვა ვერ მოხერხდა"
+
 msgid "Invalid Settings reply"
 msgstr "პარამეტრების არასწორი პასუხი"
 
-msgid "Invalid system response"
-msgstr "სისტემის არასწორი პასუხი"
-
 msgid "Settings service is already running"
 msgstr "პარამეტრების სერვისი უკვე გაშვებულია"
-
-msgid "The connection is no longer available"
-msgstr "კავშირი აღარ არის ხელმისაწვდომი"
 
 msgid "Invalid ConnMan properties"
 msgstr "ConnMan-ის თვისებები არასწორია"
@@ -5005,6 +5890,13 @@ msgstr "სკანირებამდე ჩართეთ Wi-Fi"
 msgid "Connection disappeared"
 msgstr "კავშირი გაქრა"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan-მა უარყო {key} კავშირზე {name}. შესაძლოა, ზოგიერთი ველი უკვე "
+"გადატანილი იყოს; გადახედეთ კავშირს."
+
 msgid "Not a networking operation"
 msgstr "ეს არ არის ქსელის ოპერაცია"
 
@@ -5018,6 +5910,12 @@ msgstr "ავთენტიფიკაციის მოთხოვნი�
 msgid "Invalid desktop preferences"
 msgstr "არასწორი სამუშაო მაგიდის პარამეტრები"
 
+msgid "Invalid window rule"
+msgstr "ფანჯრის არასწორი წესი"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "კლავიატურის არასწორი ან გამეორებული სწრაფი კომბინაცია"
+
 msgid "Missing parent directory"
 msgstr "მშობელი საქაღალდე აკლია"
 
@@ -5026,6 +5924,12 @@ msgstr "მხარდაუჭერი ფონის სურათი"
 
 msgid "No connected display has a usable mode"
 msgstr "მიერთებულ ეკრანს არ აქვს გამოსაყენებელი რეჟიმი"
+
+msgid "Limited connectivity"
+msgstr "შეზღუდული კავშირი"
+
+msgid "Disconnecting…"
+msgstr "კავშირის გაწყვეტა…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan მიუწვდომელია"
@@ -5040,47 +5944,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN მიუწვდომელია"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · შეზღუდული კავშირი"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "მიერთება {name}"
 
 msgid "Audio unavailable"
 msgstr "ხმა მიუწვდომელია"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "ხმა"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ხმის სიძლიერე {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ბატარეა {percent}% · იტენება"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ბატარეა {percent}% · იცლება"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ბატარეა {percent}% · სრულად დამუხტულია"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ბატარეა {percent}% · არ იტენება"
 
 msgid "Battery level unavailable"
 msgstr "ბატარეის დონე მიუწვდომელია"
+
+msgid "Pointer speed is out of range"
+msgstr "კურსორის სიჩქარე ზღვარს გარეთაა"
+
+msgid "Scroll speed is out of range"
+msgstr "გახვევის სიჩქარე ზღვარს გარეთაა"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "გამოიყენეთ ფერი #RRGGBB ფორმატში."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "გამჭვირვალობა 0-სა და 100 პროცენტს შორის უნდა იყოს."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "ტექსტს ყველა ზედაპირზე სჭირდება მინიმუმ 4.5:1 კონტრასტი."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "აირჩიეთ თემის უნიკალური სახელი და 1 ვერსიის პალიტრა."
+
+msgid "Invalid application selection"
+msgstr "აპლიკაციის არჩევა არასწორია"
 
 msgid "Incomplete split"
 msgstr "გაყოფა არასრულია"
@@ -5226,8 +6139,14 @@ msgstr "არასწორი ეკრანის მასშტაბი,
 msgid "Choose an advertised display mode"
 msgstr "აირჩიეთ ეკრანის გამოცხადებული რეჟიმი"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR-მართვა ამ კომპოზიტორზე ხელმისაწვდომი არ არის"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR-ის ჩართვამდე გამორთეთ 6-ბიტიანი ფერი"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "მოთხოვნილი ფერის რეჟიმი ამ ეკრანზე მიუწვდომელია"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "ამ კავშირზე Adaptive-Sync-ის რეჟიმები ხელმისაწვდომი არ არის."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID უნდა შეიცავდეს 1–32 ბაიტს"
@@ -5265,6 +6184,12 @@ msgstr "VPN კავშირის სახელი 64 სიმბოლო
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN-ს ბოლო წერტილი არ არის სწორი ჰოსტის სახელი ან მისამართი"
+
+msgid "{key} is not a valid value"
+msgstr "{key} არ არის სწორი მნიშვნელობა"
+
+msgid "The configuration is missing {required}"
+msgstr "კონფიგურაციას {required} აკლია"
 
 msgid "Not a VPN action"
 msgstr "ეს არ არის VPN-მოქმედება"
@@ -5309,6 +6234,25 @@ msgstr "მოწყობილობამ გადაცემა არ მ
 msgid "The boot partition is missing"
 msgstr "ჩატვირთვის დანაწევრება აკლია"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr ""
+"მოელოდა შეერთებულ ჰაპტიკის სოკეტს, რომელიც მოთხოვნის გამომთხოვს ეკუთვნის"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "გაშვებული ბირთვი UFlinux-ის ჰაპტიკას არ იძლევა"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "UFlinux-ის ჰაპტიკის ბირთვის ინტერფეისი თავსებადი არ არის"
+
+msgid "Invalid controller connection"
+msgstr "კონტროლერის შეერთება არასწორია"
+
+msgid "Too many active haptics endpoints"
+msgstr "ჰაპტიკის ზედმეტად ბევრი აქტიური სასრული წერტილია"
+
+msgid "Cannot start the haptics worker"
+msgstr "ჰაპტიკის დამმუშავებლის გაშვება ვერ მოხერხდა"
+
 msgid "Monitor worker is unavailable"
 msgstr "მონიტორის დამმუშავებელი მიუწვდომელია"
 
@@ -5333,6 +6277,9 @@ msgstr "მონიტორის ჰარდვეილზე წვდო�
 msgid "Invalid monitor request"
 msgstr "მონიტორის მოთხოვნა არასწორია"
 
+msgid "Monitor operation failed ({status})"
+msgstr "მონიტორის ოპერაცია ჩავარდა ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "მონიტორმა არასწორი სიკაშკავის დიაპაზონი დააბრუნა"
 
@@ -5346,8 +6293,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "მონიტორი ამ ფუნქციისთვის ჩასაწერ მართულს არ ავლენს"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "მონიტორმა ჩაწერის შემდეგ {actual} დააფიქსირა"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "მნიშვნელობა მონიტორის მართვის მხარდაჭერილ დიაპაზონს სცდება"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST-ით DDC/CI-ს პასუხი არ მოსულა. შეამოწმეთ მონიტორის DDC/CI-ის "
+"პარამეტრი ან სცადეთ პირდაპირი კავშირი."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "მონიტორი გამოკავშირდა ან მისი იდენტობა შეიცვალა"
@@ -5364,11 +6321,17 @@ msgstr "პროფილი მონიტორის გამეორე�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "პროფილი შეიცავს ფუნქციას, რომლის აღდგენაც შეუძლებელია"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} მიუწვდომელია"
+
 msgid "A driver operation is already running"
 msgstr "დრაივერის ოპერაცია უკვე გაშვებულია"
 
 msgid "PC setup is not pending"
 msgstr "კომპიუტერის მორიგება არ არის მოსალოდნელი"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "გრაფიკის დრაივერის ჩატვირთვის ბირთვის ვერსიის წაკითხვა ვერ მოხერხდა"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs-ის მომზადებას x86_64-ზე root სჭირდება"
@@ -5376,11 +6339,17 @@ msgstr "NVIDIA initramfs-ის მომზადებას x86_64-ზე roo
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA-ს ბირთვი აკლია"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "ჩატვირთვის კერნელს {version} დაყენებული შესაბამისი მოდულები არ აქვს"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs-ის კონფიგურაციის გზა არასწორია"
 
 msgid "Invalid initramfs path"
 msgstr "initramfs-ის გზა არასწორია"
+
+msgid "Missing graphics driver initramfs"
+msgstr "აკლია გრაფიკის დრაივერის initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA-ს ჩატვირთვის ჩანაწერების გადანაცვლებას root სჭირდება"
@@ -5400,6 +6369,22 @@ msgstr "ჩატვირთვის მენიუს გენერატ�
 msgid "The package database is unreadable"
 msgstr "პაკეტების ბაზა წაუკითხავია"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "გრაფიკის დრაივერების გადართვას დაყენებული x86_64 სისტემა სჭირდება"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA მხარს არ უჭერს ნაპოვნი ყველა NVIDIA გრაფიკის ბარათს"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER ჯერ არ დადასტურებულა ნაპოვნი ყველა NVIDIA გრაფიკის ბარათისთვის"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"არჩეული გრაფიკის დრაივერი დროებით ხელმისაწვდომი არაა პაკეტების რეპოზიტორიიდან"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard-ის ჩატვირთვის ჩანაწერი ვერ მოიძებნა"
 
@@ -5418,6 +6403,12 @@ msgstr "ტვირთვის ჩანაწერების წაკი�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ბირთვმა ამ GPU-ს განბლოკვის შესახებ არ გააზიარა"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable}-მა უარყო ოპერაცია"
+
+msgid "{executable} timed out"
+msgstr "{executable}-ს დრო ამოეწურა"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ამ ოპერაციისთვის ავტორიზაციის წესი არ არის განსაზღვრული"
@@ -5499,6 +6490,42 @@ msgstr "სისტემის კვების დამბლოკვე�
 
 msgid "A running application is blocking this power action"
 msgstr "გაშვებული აპლიკაცია ამ კვების მოქმედებას ბლოკავს"
+
+msgid "The driver refused the power limit"
+msgstr "დრაივერმა უარი თქვა კვების ლიმიტზე"
+
+msgid "Could not read back the power limit"
+msgstr "კვების ლიმიტის ხელახლა წაკითხვა ვერ მოხერხდა"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "აპარატურამ ვერ შეინარჩუნა მოთხოვნილი კვების ლიმიტი"
+
+msgid "Power limits are busy"
+msgstr "კვების ლიმიტები დაკავებულია"
+
+msgid "This power limit is no longer available"
+msgstr "კვების ლიმიტი აღარ არის ხელმისაწვდომი"
+
+msgid "There is no original power limit to restore"
+msgstr "აღდგენადი ორიგინალური კვების ლიმიტი არ არის"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "მოთხოვნილი კვების ლიმიტი რეგულირებადი ზღვარს გარეთაა"
+
+msgid "Could not save the original power limit"
+msgstr "ორიგინალური კვების ლიმიტის შენახვა ვერ მოხერხდა"
+
+msgid "The power management tool failed"
+msgstr "კვების მართვის ინსტრუმენტი ჩავარდა"
+
+msgid "The power management tool timed out"
+msgstr "კვების მართვის ინსტრუმენტის დრო ამოიწურა"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU-ს დრაივერი ხელმისაწვდომი არ არის"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} არ არის მორგებული პრინტერი"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "ამ იმიჯიდან CUPS-ის სატესტო გვერდი აკლია"
@@ -5628,6 +6655,12 @@ msgstr "სისტემის ენერგოეფექტურობ�
 msgid "Authorization is required to change the power profile"
 msgstr "ენერგოეფექტურობის პროფილის ცვლილებისთვის ავტორიზაციაა საჭირო"
 
+msgid "Change device power limits"
+msgstr "მოწყობილობის კვების ლიმიტების შეცვლა"
+
+msgid "Authorization is required to change device power limits"
+msgstr "საჭიროა ავტორიზაცია კვების ლიმიტების ცვლილებისთვის"
+
 msgid "Configure physical power-button behavior"
 msgstr "ფიზიკური კვების ღილაკის ქცევის კონფიგურაცია"
 
@@ -5641,6 +6674,12 @@ msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
 "ადგილობრივი მომხმარებლის ანგარიშების მართვისთვის ადმინისტრატორის თანხმობაა "
 "საჭირო"
+
+msgid "Change the sign-in theme"
+msgstr "შესვლის თემის შეცვლა"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "შესვლის თემის შესაცვლელად ადმინისტრატორის დადასტურებაა საჭირო"
 
 msgid "Change the sign-in background"
 msgstr "შესვლის ეკრანის ფონის შეცვლა"
@@ -5687,6 +6726,9 @@ msgstr "ბეჭდვისა და სკანირების გაა
 msgid "Authentication is required to change printing settings"
 msgstr "ბეჭდვის პარამეტრების ცვლილებისთვის ავთენტიფიკაციაა საჭირო"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "აირჩიეთ გრაფიკის დრაივერი NVIDIA GPU-სთვის"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "გრაფიკული დრაივერის ცვლილებისთვის ავთენტიფიკაციაა საჭირო"
 
@@ -5702,633 +6744,6 @@ msgstr "Bluetooth-ის ჩართვა ან გამორთვა"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth-ის ენერგომომარაგების ცვლილებისთვის ავტორიზაციაა საჭირო"
 
-msgid "On-screen display"
-msgstr "ეკრანის ჩვენება"
-
-msgid "Built-in display"
-msgstr "ჩაშენებული ეკრანი"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "მოწყობილობის დამატება დაწყვილება სკანირება დაკავშირება მოწყობილობები ყურსასმენები ყურსასმენები რადიო ხმაურის ჩახშობა anc"
-
-msgid "Driver for the next boot"
-msgstr "დრაივერი შემდეგი ჩატვირთვისთვის"
-
-msgid "Apply driver selection"
-msgstr "დრაივერის არჩევანის გადატანა"
-
-msgid "{driver} is in use."
-msgstr "{driver} გამოიყენება."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "ნაპოვნი NVIDIA ბარათებისთვის გრაფიკის დრაივერი მიბმული არ არის."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA მხარს არ უჭერს ნაპოვნი ყველა NVIDIA გრაფიკის ბარათს."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER ჯერ არ დადასტურებულა ნაპოვნი ყველა NVIDIA გრაფიკის ბარათისთვის."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER დროებით ხელმისაწვდომი არაა პაკეტების რეპოზიტორიიდან."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER ექსპერიმენტულია. სტანდარტული ბირთვი ხელმისაწვდომია დამატებით პარამეტრებში."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER ვერსია {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "მემკვიდრეობითი NVIDIA გრაფიკა"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "აირჩიეთ გრაფიკის დრაივერი NVIDIA GPU-სთვის"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "არჩეული გრაფიკის დრაივერი დროებით ხელმისაწვდომი არაა პაკეტების რეპოზიტორიიდან"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "გრაფიკის დრაივერების გადართვას დაყენებული x86_64 სისტემა სჭირდება"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA მხარს არ უჭერს ნაპოვნი ყველა NVIDIA გრაფიკის ბარათს"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ჯერ არ დადასტურებულა ნაპოვნი ყველა NVIDIA გრაფიკის ბარათისთვის"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "გრაფიკის დრაივერის ჩატვირთვის ბირთვის ვერსიის წაკითხვა ვერ მოხერხდა"
-
-msgid "Missing graphics driver initramfs"
-msgstr "აკლია გრაფიკის დრაივერის initramfs"
-
-msgid "Mouse"
-msgstr "მაუსი"
-
-msgid "Touchpad"
-msgstr "სენსორული პანელი"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "გრაფიკის პლანშეტი"
-
-msgid "No pointing devices connected"
-msgstr "მაჩვენებელი მოწყობილობა მიერთებული არ არის"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "ადგილობრივი მაჩვენებელი მოწყობილობები ამ სესიაში ხელმისაწვდომი არ არის"
-
-msgid "Pointer"
-msgstr "კურსორი"
-
-msgid "Device default"
-msgstr "მოწყობილობის ნაგულისხმები"
-
-msgid "Acceleration profile"
-msgstr "აჩქარების პროფილი"
-
-msgid "Pointer speed"
-msgstr "კურსორის სიჩქარე"
-
-msgid "Scrolling"
-msgstr "გახვევა"
-
-msgid "Scroll speed"
-msgstr "გახვევის სიჩქარე"
-
-msgid "Natural scrolling"
-msgstr "ბუნებრივი გახვევა"
-
-msgid "Buttons and tapping"
-msgstr "ღილაკები და შეხება"
-
-msgid "Left-handed buttons"
-msgstr "მარცხენა ხელის ღილაკები"
-
-msgid "Middle-click emulation"
-msgstr "შუა კლიკის იმიტაცია"
-
-msgid "Tap to click"
-msgstr "შეეხეთ დააწკაპუნეთ"
-
-msgid "Disable while typing"
-msgstr "კრძალვას დროს გამორთვა"
-
-msgid "This setting is unavailable for this device type"
-msgstr "ეს პარამეტრი ამ ტიპის მოწყობილობისთვის ხელმისაწვდომი არ არის"
-
-msgid "Pointer speed is out of range"
-msgstr "კურსორის სიჩქარე ზღვარს გარეთაა"
-
-msgid "Scroll speed is out of range"
-msgstr "გახვევის სიჩქარე ზღვარს გარეთაა"
-
-msgid "Pointing Devices"
-msgstr "მაჩვენებელი მოწყობილობები"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "მაუსი სენსორული პანელი trackpoint trackball გრაფიკა პლანშეტი ტუში აჩქარება ბრტყელი ადაპტირებადი კურსორი სიჩქარე ბუნებრივი გახვევა"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "პროცესორის პაკეტი {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} კვების ლიმიტი"
-
-msgid "Restore default"
-msgstr "ნაგულისხმების აღდგენა"
-
-msgid "Restore original"
-msgstr "ორიგინალის აღდგენა"
-
-msgid "Could not read device power limits"
-msgstr "მოწყობილობის კვების ლიმიტების წაკითხვა ვერ მოხერხდა"
-
-msgid "Power limits"
-msgstr "კვების ლიმიტები"
-
-msgid "Checking device power limits…"
-msgstr "მოწყობილობის კვების ლიმიტების შემოწმება…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "ამ სისტემაში ვერ მოიძებნა რეგულირებადი კვების ლიმიტი."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "მიკროპროგრამამ ან კვების რეჟიმის ცვლილებამ შესაძლოა ეს ლიმიტები გადააჭედოს"
-
-msgid "Power limit"
-msgstr "კვების ლიმიტი"
-
-msgid "Power limit device"
-msgstr "კვების ლიმიტის მოწყობილობა"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp კვების ლიმიტი ვატი ვატი cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "კვების ლიმიტის მდგომარეობა არასწორია"
-
-msgid "The driver refused the power limit"
-msgstr "დრაივერმა უარი თქვა კვების ლიმიტზე"
-
-msgid "Could not read back the power limit"
-msgstr "კვების ლიმიტის ხელახლა წაკითხვა ვერ მოხერხდა"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "აპარატურამ ვერ შეინარჩუნა მოთხოვნილი კვების ლიმიტი"
-
-msgid "Power limits are busy"
-msgstr "კვების ლიმიტები დაკავებულია"
-
-msgid "This power limit is no longer available"
-msgstr "კვების ლიმიტი აღარ არის ხელმისაწვდომი"
-
-msgid "There is no original power limit to restore"
-msgstr "აღდგენადი ორიგინალური კვების ლიმიტი არ არის"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "მოთხოვნილი კვების ლიმიტი რეგულირებადი ზღვარს გარეთაა"
-
-msgid "Could not save the original power limit"
-msgstr "ორიგინალური კვების ლიმიტის შენახვა ვერ მოხერხდა"
-
-msgid "The power management tool failed"
-msgstr "კვების მართვის ინსტრუმენტი ჩავარდა"
-
-msgid "The power management tool timed out"
-msgstr "კვების მართვის ინსტრუმენტის დრო ამოიწურა"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU-ს დრაივერი ხელმისაწვდომი არ არის"
-
-msgid "Change device power limits"
-msgstr "მოწყობილობის კვების ლიმიტების შეცვლა"
-
-msgid "Authorization is required to change device power limits"
-msgstr "საჭიროა ავტორიზაცია კვების ლიმიტების ცვლილებისთვის"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "ეს მაუსი იყენებს საერთო ნაგულისხმებ პარამეტრებს, რადგან მისი გამოყოფა შეუძლებელია"
-
-msgid "The selected mouse is no longer available"
-msgstr "არჩეული მაუსი აღარ არის ხელმისაწვდომი"
-
-msgid "Invalid mouse profile identifier"
-msgstr "მაუსის პროფილის იდენტიფიკატორი არასწორია"
-
-msgid "Buttons"
-msgstr "ღილაკები"
-
-msgid "Use shared setting"
-msgstr "გაერთიანებული პარამეტრის გამოყენება"
-
-msgid "Connected mice"
-msgstr "მიერთებული მაუსები"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "ფანჯრების გადატანა სამუშაო მაგიდებს შორის Super+Ctrl+Shift+Left ან Right-ით."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "ატვირთვის პირობებში აქტიურ აპს მეტ CPU დროს ანიჭებს და იცავს ვიდეომეხსიერებას მთელ ეკრანზე მომუშავე აპებისთვის, მხარდაჭერილ GPU-ებზე."
-
-msgid "Slow"
-msgstr "ნელი"
-
-msgid "Fast"
-msgstr "სწრაფი"
-
-msgid "Show desktop"
-msgstr "სამუშაო მაგიდის ჩვენება"
-
-msgid "Minimize window"
-msgstr "ფანჯრის ჩაკეცვა"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "დააჭირეთ ახალ კომბინაციას Super, Ctrl ან Alt-თან ერთად. გასაუქმებლად დააჭირეთ Esc-ს."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "ეს კომბინაცია უკვე გამოიყენება. სცადეთ სხვა კომბინაცია."
-
-msgid "Window rules"
-msgstr "ფანჯრების წესები"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "აირჩიეთ, სად იხსნება აპები. ყოველი ახალი ფანჯრისთვის მოქმედებს პირველი დამთხვევადი წესი."
-
-msgid "New Rule"
-msgstr "ახალი წესი"
-
-msgid "Remove rule"
-msgstr "წესის წაშლა"
-
-msgid "Default position"
-msgstr "ნაგულისხმევი მდებარეობა"
-
-msgid "Centered"
-msgstr "ცენტრში"
-
-msgid "Maximized"
-msgstr "გადიდებული"
-
-msgid "Full screen"
-msgstr "მთელი ეკრანი"
-
-msgid "Always on top"
-msgstr "ყოველთვის წინა პლანზე"
-
-msgid "New Window Rule"
-msgstr "ფანჯრის ახალი წესი"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "შეიყვანეთ აპლიკაციის ID ან X11 ფანჯრის კლასი. დატოვეთ არასავალდებულო არეები ცარიელი, რომ ნებისმიერ სათაურს ან ეკრანს დაემთხვეს."
-
-msgid "Application ID"
-msgstr "აპლიკაციის ID"
-
-msgid "Title contains"
-msgstr "სათაური შეიცავს"
-
-msgid "Display connector"
-msgstr "ეკრანის კონექტორი"
-
-msgid "Open as"
-msgstr "გახსნა, როგორც"
-
-msgid "0 uses the current desktop"
-msgstr "0 იყენებს მიმდინარე სამუშაო მაგიდას"
-
-msgid "Add Rule"
-msgstr "წესის დამატება"
-
-msgid "Power saving"
-msgstr "ენერგიის დაზოგვა"
-
-msgid "High performance"
-msgstr "მაღალი წარმადობა"
-
-msgid "Graphics cards"
-msgstr "გრაფიკული ბარათები"
-
-msgid "Integrated graphics"
-msgstr "ჩაშენებული გრაფიკა"
-
-msgid "Discrete graphics"
-msgstr "ცალკეული გრაფიკა"
-
-msgid "Graphics processor"
-msgstr "გრაფიკული პროცესორი"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU-ს არჩევისთვის საჭიროა ორი ან მეტი თავსებადი გრაფიკული ბარათი. აპები ამჟამად იყენებენ სისტემის ნაგულისხმევ მნიშვნელობას."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "ზოგიერთი გრაფიკული დრაივერი ცალკეული ბარათის არჩევას არ მხარს უჭერს."
-
-msgid "Application preferences"
-msgstr "აპლიკაციების პარამეტრები"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "სრულად დახურეთ და თავიდან გახსენით აპი, რომ მისი სასურველი GPU გამოიყენოს. ზოგიერთი აპი თავად ირჩევს გრაფიკულ ბარათს."
-
-msgid "Customized"
-msgstr "მორგებული"
-
-msgid "Search applications"
-msgstr "აპლიკაციების ძიება"
-
-msgid "No matching applications"
-msgstr "დამთხვევადი აპლიკაცია არ არის"
-
-msgid "Reset to Automatic"
-msgstr "ავტომატურზე დაბრუნება"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (მომხმარებელი)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (სისტემა)"
-
-msgid "Native"
-msgstr "ადგილობრივი"
-
-msgid "System default"
-msgstr "სისტემის ნაგულისხმევი"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU მიუწვდომელია · იყენებს ავტომატურს"
-
-msgid "Specific GPU"
-msgstr "კონკრეტული GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "სტილუსის შეყვანას კომპოზიტორი მართავს."
-
-msgid "UFLinux test page"
-msgstr "UFLinux-ის ტესტური გვერდი"
-
-msgid "Teal"
-msgstr "ბირუზა"
-
-msgid "Green"
-msgstr "მწვანე"
-
-msgid "Yellow"
-msgstr "ყვითელი"
-
-msgid "Orange"
-msgstr "ნარინჯისფერი"
-
-msgid "Pink"
-msgstr "ვარდისფერი"
-
-msgid "Slate"
-msgstr "ლურჯ-ნაცრისფერი"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "თემა გადატარდა. ხელახლა გახსენით აპები და ბრაუზერი ფერების განახლებისთვის."
-
-msgid "Accent color"
-msgstr "აკცენტის ფერი"
-
-msgid "Themes"
-msgstr "თემები"
-
-msgid "Custom themes"
-msgstr "მორგებული თემები"
-
-msgid "Duplicate"
-msgstr "გამეორება"
-
-msgid "Edit"
-msgstr "ჩასწორება"
-
-msgid "Import…"
-msgstr "იმპორტი…"
-
-msgid "Export…"
-msgstr "ექსპორტი…"
-
-msgid "Delete"
-msgstr "წაშლა"
-
-msgid "Create theme"
-msgstr "თემის შექმნა"
-
-msgid "Copy"
-msgstr "კოპირება"
-
-msgid "Blur and transparency"
-msgstr "ბუნდოვანება და გამჭვირვალობა"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "მაღალი კონტრასტი დროებით გამორთავს მორგებულ ფერებსა და ბუნდოვანებას."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "აფუნდა პანელებისა და მხარდაჭერილი მართვის ელემენტების უკანა ფონი."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "მყარი ფონი გამოიყენება იქამდე, სანამ აპარატული ბუნდოვანება არ გახდება ხელმისაწვდომი."
-
-msgid "Flatpak themes"
-msgstr "Flatpak-ის თემები"
-
-msgid "Restore default theme"
-msgstr "ნაგულისხმევი თემის აღდგენა"
-
-msgid "Delete this theme?"
-msgstr "წაიშალოს ეს თემა?"
-
-msgid "The desktop will return to the default palette."
-msgstr "სამუშაო მაგიდა ნაგულისხმევ პალიტრას დაუბრუნდება."
-
-msgid "UFlinux themes"
-msgstr "UFlinux-ის თემები"
-
-msgid "Choose a local file."
-msgstr "აირჩიეთ ადგილობრივი ფაილი."
-
-msgid "Invalid theme file"
-msgstr "თემის არასწორი ფაილი"
-
-msgid "Custom theme"
-msgstr "მორგებული თემა"
-
-msgid "Dark"
-msgstr "მუქი"
-
-msgid "View"
-msgstr "ხედი"
-
-msgid "Sidebar"
-msgstr "გვერდითი ზოლი"
-
-msgid "Header bar"
-msgstr "სათაურის ზოლი"
-
-msgid "Card"
-msgstr "ბარათი"
-
-msgid "Save and apply"
-msgstr "დამახსოვრება და გადატარება"
-
-msgid "That theme name is already in use."
-msgstr "ეს თემის სახელი უკვე გამოიყენება."
-
-msgid "The theme library is full."
-msgstr "თემების ბიბლიოთეკა სავსეა."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "თემების გადატარება Flatpak აპებზე"
-
-msgid "No Flatpak apps installed."
-msgstr "Flatpak აპლიკაციები დაინსტალირებული არ არის."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "GTK 3-ის სრული სტილისთვის დააინსტალირეთ ორივე adw-gtk3 Flatpak თემა."
-
-msgid "Could not list Flatpak apps."
-msgstr "Flatpak აპლიკაციების ჩამონათვალი ვერ მოხერხდა."
-
-msgid "Sign-in theme"
-msgstr "შესვლის თემა"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "ყველასთვის მოქმედებს ადგილობრივ და Moonlight შესვლაზე. მორგებული ფერები ამ მოწყობილობაზე გადაინაწილებს."
-
-msgid "Theme"
-msgstr "თემა"
-
-msgid "Sign-in theme saved"
-msgstr "შესვლის თემა დამახსოვრდა"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "გადაათრიეთ ფანჯარა ზედა ცენტრში და გაუშვით ფილაზე. ზედა კიდის სხვა ნაწილში გადატანით ფანჯარა გაიშლება მთელ ეკრანზე."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "გადაჭედული ფანჯრების გარშემო მანძილი, ლოგიკურ პიქსელებში"
-
-msgid "Resume recording"
-msgstr "ჩანაწერის გაგრძელება"
-
-msgid "Software encoding"
-msgstr "პროგრამული კოდირება"
-
-msgid "High dynamic range (HDR)"
-msgstr "მაღალი დინამიური დიაპაზონი (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6-ბიტიანი ფერი (მხოლოდ SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "აუმცირებს ფერის სიზუსტეს, რომ ზოგიერთ ეკრანზე უფრო მაღალი გარჩევადობა ან განახლების სიხშირე იყოს შესაძლებელი."
-
-msgid "Plugged in"
-msgstr "ქსელში ჩართვა"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu აპლიკაციები გრაფიკული ბარათი ენერგიის დაზოგვა მაღალი წარმადობა ჩაშენებული ცალკეული გრაფიკა prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "ჰაპტიკა ვიბრაცია სენსორები გეიმპადი სერვერი Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "ფერები წინასწარი მორგებული პალიტრა იმპორტი ექსპორტი"
-
-msgid "highlight swatches"
-msgstr "გამოკვეთა ნიმუშები"
-
-msgid "effects translucent glass"
-msgstr "ეფექტები გამჭვირვალე მინა"
-
-msgid "application colors"
-msgstr "აპლიკაციის ფერები"
-
-msgid "login greeter colors"
-msgstr "შესვლა მისალმება ფერები"
-
-msgid "This display supports SDR output only"
-msgstr "ეს ეკრანი მხოლოდ SDR გამოსავალს მხარს უჭერს"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "ეს კომბინაცია უკვე გამოიყენება ან მიუწვდომელია."
-
-msgid "Could not start the haptics service"
-msgstr "ჰაპტიკის სერვისის გაშვება ვერ მოხერხდა"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "გახსენით მორგება გაუღუნავ ადგილობრივ სესიაში"
-
-msgid "No haptic device connected"
-msgstr "ჰაპტიკის მოწყობილობა შეერთებული არ არის"
-
-msgid "Haptics service busy"
-msgstr "ჰაპტიკის სერვისი დაკავებულია"
-
-msgid "Invalid window rule"
-msgstr "ფანჯრის არასწორი წესი"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "კლავიატურის არასწორი ან გამეორებული სწრაფი კომბინაცია"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "გამოიყენეთ ფერი #RRGGBB ფორმატში."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "ტექსტს ყველა ზედაპირზე სჭირდება მინიმუმ 4.5:1 კონტრასტი."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "აირჩიეთ თემის უნიკალური სახელი და 1 ვერსიის პალიტრა."
-
-msgid "Unknown theme or accent"
-msgstr "უცნობი თემა ან აკცენტი"
-
-msgid "Invalid application selection"
-msgstr "აპლიკაციის არჩევა არასწორია"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR-ის ჩართვამდე გამორთეთ 6-ბიტიანი ფერი"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "მოთხოვნილი ფერის რეჟიმი ამ ეკრანზე მიუწვდომელია"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "მოელოდა შეერთებულ ჰაპტიკის სოკეტს, რომელიც მოთხოვნის გამომთხოვს ეკუთვნის"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "გაშვებული ბირთვი UFlinux-ის ჰაპტიკას არ იძლევა"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "UFlinux-ის ჰაპტიკის ბირთვის ინტერფეისი თავსებადი არ არის"
-
-msgid "Invalid controller connection"
-msgstr "კონტროლერის შეერთება არასწორია"
-
-msgid "Too many active haptics endpoints"
-msgstr "ჰაპტიკის ზედმეტად ბევრი აქტიური სასრული წერტილია"
-
-msgid "Cannot start the haptics worker"
-msgstr "ჰაპტიკის დამმუშავებლის გაშვება ვერ მოხერხდა"
-
-msgid "Change the sign-in theme"
-msgstr "შესვლის თემის შეცვლა"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "შესვლის თემის შესაცვლელად ადმინისტრატორის დადასტურებაა საჭირო"
-
 msgid "Use a virtual haptic controller"
 msgstr "ვირტუალური ჰაპტიკის კონტროლერის გამოყენება"
 
@@ -6338,14 +6753,47 @@ msgstr "ვირტუალური ჰაპტიკის კონტრ�
 msgid "UFlinux Settings"
 msgstr "UFlinux-ის მორგება"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "ერთი ფანჯარა მთელი კომპიუტერისთვის: ქსელები და VPN, ეკრანები და მათი განახლების სიხშირე, აუდიო მოწყობილობები და Bluetooth-ის აპარატურა, კვების პროფილები და ჩატვირთვის ჩანაწერები, ბეჭდვა, დაშორებული სამუშაო მაგიდა და თავად სამუშაო მაგიდა."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"ერთი ფანჯარა მთელი კომპიუტერისთვის: ქსელები და VPN, ეკრანები და მათი "
+"განახლების სიხშირე, აუდიო მოწყობილობები და Bluetooth-ის აპარატურა, კვების "
+"პროფილები და ჩატვირთვის ჩანაწერები, ბეჭდვა, დაშორებული სამუშაო მაგიდა და "
+"თავად სამუშაო მაგიდა."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "ყოველ ცვლილებას UFlinux-ის მორგების სერვისი მაშინვე ატარებს, როცა ის კეთდება, ამიტომ ეკრანი აჩვენებს, თუ რას აკეთებს კომპიუტერი ახლა და არა იმას, თუ რას იზამს გადატვრთვის შემდეგ. იგივე ფანჯარა მუშაობს ინსტალაციის დროსაც, სადაც მხოლოდ იმ კითხვებს სვამს, რაც დაინსტალირებულ კომპიუტერს აღარ სჭირდება."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"ყოველ ცვლილებას UFlinux-ის მორგების სერვისი მაშინვე ატარებს, როცა ის "
+"კეთდება, ამიტომ ეკრანი აჩვენებს, თუ რას აკეთებს კომპიუტერი ახლა და არა იმას, "
+"თუ რას იზამს გადატვრთვის შემდეგ. იგივე ფანჯარა მუშაობს ინსტალაციის დროსაც, "
+"სადაც მხოლოდ იმ კითხვებს სვამს, რაც დაინსტალირებულ კომპიუტერს აღარ სჭირდება."
 
 msgid "Audio"
 msgstr "აუდიო"
 
 msgid "First release shipped with UFlinux."
 msgstr "პირველი გამოცემა, რომელიც UFlinux-თან ერთად გამოვიდა."
+
+msgid "Screen not locked"
+msgstr "ეკრანი არ დაკეტილა"
+
+msgid "Log out to end this remote session."
+msgstr "გამოდით, რომ ეს დაშორებული სესია დაასრულოთ."
+
+msgid "The lock could not be acquired."
+msgstr "საკეტის დადება ვერ მოხერხდა."
+
+#~ msgid "New Window"
+#~ msgstr "ახალი ფანჯარა"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR-მართვა ამ კომპოზიტორზე ხელმისაწვდომი არ არის"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "ეს ეკრანი მხოლოდ SDR გამოსავალს მხარს უჭერს"

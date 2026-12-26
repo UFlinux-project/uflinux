@@ -24,6 +24,9 @@ msgstr "Kërkesa e instaluesit është shumë e madhe"
 msgid "Another UFlinux installation is already running"
 msgstr "Një instalim tjetër UFlinux është tashmë në ekzekutim"
 
+msgid "Drive is in use"
+msgstr "Njësia e ruajtjes është në përdorim"
+
 msgid "Unsupported drive"
 msgstr "Njësia e ruajtjes nuk mbështetet"
 
@@ -32,9 +35,6 @@ msgstr "Njësia e ruajtjes është vetëm për lexim"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Njësia e ruajtjes përmban sisteme skedarish të montuara ose media live"
-
-msgid "Drive is in use"
-msgstr "Njësia e ruajtjes është në përdorim"
 
 msgid "Could not verify drive availability"
 msgstr "Nuk u verifikua disponueshmëria e njësive të ruajtjes"
@@ -93,6 +93,9 @@ msgstr "Duke instaluar paketat e sistemit dhe ngarkuesin e sistemit"
 
 msgid "Finishing installation"
 msgstr "Duke përfunduar instalimin"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Një sistem skedarësh instalimi nuk mund të çmontohej"
 
 msgid "Installation complete"
 msgstr "Instalimi u krye"
@@ -179,8 +182,8 @@ msgstr "Pjesëtar PReP (8 MiB) dhe sistemi i skedarëve i nisjes (1 GiB)"
 msgid "New partitions"
 msgstr "Pjesëtarë të rinj"
 
-msgid "remaining space"
-msgstr "hapësirë e mbetur"
+msgid "LVM thin pool (remaining space)"
+msgstr "Rezerva e hollë LVM (hapësira e mbetur)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Hapësira e lirë e vlerësuar pas instalimit dhe swap"
@@ -197,15 +200,17 @@ msgstr "Shpërndarja e tastierës"
 msgid "Account"
 msgstr "Llogaria"
 
+msgid "Personalize your desktop"
+msgstr "Personalizoni desktopin tuaj"
+
+msgid "Light"
+msgstr "I ndritshëm"
+
+msgid "Dark"
+msgstr "E errët"
+
 msgid "None"
 msgstr "Asnjë"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux do të shkarkojë driverin NVIDIA. Rinisni pas konfigurimit për ta "
-"përdorur. Bërthama origjinale mbetet e disponueshme në menunë e nisjes."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -305,6 +310,44 @@ msgstr "Softuer i anulluar"
 msgid "Could not install optional software"
 msgstr "Nuk u mund instalimi i softuerit opsional"
 
+msgid "Photography & Design"
+msgstr "Fotografi dhe dizajn"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft dhe VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Faqosje dhe botim"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft dhe PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animacion dhe audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft dhe LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft dhe OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D dhe fabrikim"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft dhe MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft dhe Blender"
+
+msgid "Office and Productivity"
+msgstr "Zyrë dhe produktivitet"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft dhe NoteCraft"
+
 msgid "Development"
 msgstr "Zhvillim"
 
@@ -389,6 +432,15 @@ msgstr "Fjalëkalimi"
 msgid "Repeat password"
 msgstr "Përsërit fjalëkalimin"
 
+msgid "Desktop layout"
+msgstr "Skema e desktopit"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Modaliteti i ngjyrës"
+
 msgid "No"
 msgstr "Jo"
 
@@ -455,6 +507,15 @@ msgstr "↑↓ Lëviz · ←→ Ndrysho · Enter/Hapësira Aktivizo"
 msgid "English installer · selected language will be installed"
 msgstr "Instaluesi në anglisht · gjuja e zgjedhur do të instalohet"
 
+msgid "The live session is required"
+msgstr "Kërkohet sesioni live"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui kërkon terminal interaktiv"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Përdorim: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Kërko"
@@ -489,6 +550,9 @@ msgstr "Lidhuni me një rrjet"
 msgid "Network"
 msgstr "Rrjeti"
 
+msgid "Steps"
+msgstr "Hapat"
+
 msgid "Try UFlinux"
 msgstr "Provo UFlinux"
 
@@ -498,11 +562,14 @@ msgstr "Eksploro desktopin live pa instaluar UFlinux."
 msgid "Installation details"
 msgstr "Detajet e instalimit"
 
-msgid "Steps"
-msgstr "Hapat"
-
 msgid "Return to installer"
 msgstr "Kthehu te instaluesi"
+
+msgid "Use defaults"
+msgstr "Përdor parazgjedhjet"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Modaliteti i errët me planimetrinë dhe temën UFlinux"
 
 msgid "Power"
 msgstr "Fuqia"
@@ -626,7 +693,6 @@ msgstr "I shkëputur"
 msgid "Remove"
 msgstr "Hiq"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -639,6 +705,15 @@ msgstr "Të hiqet kjo lidhje VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigurimit i mungon një vlerë [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigurimit i mungon një vlerë [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurimi nuk ka pikë fundore [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Pika fundore [Peer] nuk ka strehues"
 
 msgid "Open"
 msgstr "Hap"
@@ -655,7 +730,6 @@ msgstr "Konfigurimi duhet të jetë tekst UTF-8"
 msgid "The configuration file is too large"
 msgstr "Skedari i konfigurimit është tepër i madh"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -717,7 +791,6 @@ msgstr "Nuk u gjetën rrjete Wi-Fi"
 msgid "No wired connections"
 msgstr "Nuk ka lidhje me kabllo"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rrjet tjetër nuk është i listuar"
@@ -726,7 +799,6 @@ msgstr[1] "{count} rrjete të tjera nuk janë të listuara"
 msgid "Wi-Fi authentication"
 msgstr "Vërtetim Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Lidhu me {network}"
 
@@ -749,7 +821,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Lidhja"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -827,7 +898,6 @@ msgstr "Rruga shtesë…"
 msgid "Forget this connection"
 msgstr "Harron këtë lidhje"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,14 +972,12 @@ msgstr "Metrikë"
 msgid "Remove route"
 msgstr "Hiq rrugën"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} përmes {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nuk ka rruga aktive për këtë ndërfaqe."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -925,6 +993,17 @@ msgstr "Importo certifikatën ose çelësin privat"
 
 msgid "Cannot read certificate"
 msgstr "Certifikata nuk lexohet dot"
+
+msgid "Certificate must be PEM text"
+msgstr "Certifikata duhet të jetë tekst PEM"
+
+msgid "Certificate file is too large"
+msgstr "Skedari i certifikatës është shumë i madh"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Certifikata/çelësi nuk mund të importohet; përdorni një skedar PEM më të "
+"vogël se 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi korporativ"
@@ -1006,6 +1085,13 @@ msgstr "Aktivizoni Wi-Fi përpara skanimit"
 msgid "Connection disappeared"
 msgstr "Lidhja dështoi"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan refuzoi {key} për {name}. Fushat e mëparshme mund të jenë zbatuar "
+"tashmë; rishikoni lidhjen."
+
 msgid "Not a networking operation"
 msgstr "S'është operim rrjeti"
 
@@ -1018,6 +1104,12 @@ msgstr "Kërkohet vërtetim"
 msgid "Invalid desktop preferences"
 msgstr "Parapëlqime desktopi të pavlefshme"
 
+msgid "Invalid window rule"
+msgstr "Rregull i pavlefshëm i dritares"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Shkurtore tastiere e pavlefshme ose e përsëritur"
+
 msgid "Missing parent directory"
 msgstr "Mungon dosja amtare"
 
@@ -1029,6 +1121,9 @@ msgstr "Asnjë ekran i lidhur nuk ka mënyrë të përdorshme"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Hapësirat e dritareve duhet të jenë midis 0 dhe 128 pikselë"
+
+msgid "Incoming"
+msgstr "Atje"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Kërkimi i shërbimeve Bluetooth kërkon sdptool"
@@ -1096,6 +1191,15 @@ msgstr "Zgjidhni boot_menu menu ose hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Formësimi i nisjes është i zënë"
 
+msgid "Limited connectivity"
+msgstr "Lidhje e kufizuar"
+
+msgid "Disconnecting…"
+msgstr "Duke u shkëputur…"
+
+msgid "Unknown"
+msgstr "Nuk njihet"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nuk është i disponueshëm"
 
@@ -1109,15 +1213,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audioja nuk është e disponueshme"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · lidhshmëri e kufizuar"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Duke u lidhur me {name}"
 
@@ -1127,31 +1228,35 @@ msgstr "Audio e paarritshme"
 msgid "Sound muted"
 msgstr "Zëri"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Vëllimi {volume}%"
 
 msgid "External power"
 msgstr "Energji e jashtme"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · duke u karikuar"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · duke u shkarkuar"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · plotësisht e karikuar"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · nuk karikohet"
 
 msgid "Battery level unavailable"
 msgstr "Niveli i baterisë i paarritshëm"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ky cilësim nuk është i disponueshëm për këtë lloj pajisjeje"
+
+msgid "Pointer speed is out of range"
+msgstr "Shpejtësia e treguesit është jashtë gamës"
+
+msgid "Scroll speed is out of range"
+msgstr "Shpejtësia e lëvizjes është jashtë gamës"
 
 msgid "Incomplete split"
 msgstr "Ndarje e paplotë"
@@ -1300,8 +1405,14 @@ msgstr "Shkallë, orientim ose pozicion ekrani i pavlefshëm"
 msgid "Choose an advertised display mode"
 msgstr "Zgjidhni një mënyrë ekrani të shpallur"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Kontrolli VRR nuk është i disponueshëm në këtë përbërës"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Çaktivizoni ngjyrën 6-bit përpara se të aktivizoni HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Modaliteti i kërkuar i ngjyrave nuk është i disponueshëm në këtë ekran"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Nuk ka mënyra Adaptive-Sync të disponueshme në këtë lidhje."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID duhet të përmbajë 1–32 bajt"
@@ -1338,6 +1449,12 @@ msgstr "I vini lidhjes VPN një emër me deri në 64 karaktere"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Pika e fundit VPN s'është emër pritësi ose adresë e vlefshme"
+
+msgid "{key} is not a valid value"
+msgstr "{key} nuk është vlerë e vlefshme"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfigurimit i mungon {required}"
 
 msgid "Not a VPN action"
 msgstr "S'është veprim VPN"
@@ -1405,6 +1522,9 @@ msgstr "Qasja te hardware-i i monitorit kërkon root"
 msgid "Invalid monitor request"
 msgstr "Modalitet i pavlefshëm"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Veprimi i monitorit dësloi ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitori ktheu një gamë ndriçimi të pavlefshme"
 
@@ -1418,8 +1538,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitori nuk ofron një kontroll të shkrueshëm për këtë veçori"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitori raportoi {actual} pas shkrimit"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Vlera është jashtë gamës së mbështetur të kontrollit të monitorit"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Nuk ka përgjigje DDC/CI nëpër DisplayPort MST. Kontrolloni cilësimin DDC/CI "
+"të monitorit ose provoni një lidhje të drejtpërdrejtë."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitori u shkëput ose identiteti i tij ndryshoi"
@@ -1436,11 +1566,17 @@ msgstr "Profili përmban një veçori të dyfishuar monitori"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profili përmban një veçori që s'mund të rikthehet"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} nuk është i disponueshëm"
+
 msgid "A driver operation is already running"
 msgstr "Shërbimi i Parametrave po ekzekutohet tashmë"
 
 msgid "PC setup is not pending"
 msgstr "Përgatitja e PC-së nuk është në pritje"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Versioni i kernel-it të nisjes së drejtuesit grafik nuk u lexua"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Përgatitja e initramfs të NVIDIA kërkon root në x86_64"
@@ -1448,11 +1584,17 @@ msgstr "Përgatitja e initramfs të NVIDIA kërkon root në x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Mungon kerneli NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Kerneli i nisjes {version} nuk ka module të instaluara përkatëse"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Shërbim ose shteg i pavlefshëm për zërin"
 
 msgid "Invalid initramfs path"
 msgstr "Shërbim ose shteg i pavlefshëm për zërin"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Mungon initramfs i drejtuesit grafik"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Migrimi i hyrjeve të nisjes NVIDIA kërkon root"
@@ -1472,6 +1614,23 @@ msgstr "Gjeneruesi i menysë së nisjes nuk prodhoi asnjë hyrje"
 msgid "The package database is unreadable"
 msgstr "Baza e të dhënave të paketave është e palexueshme"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Ndërrimi i drejtuesve grafikë kërkon një sistem x86_64 të instaluar"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA nuk mbështet çdo kartë grafiku NVIDIA të zbuluar"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER ende nuk është kualifikuar për çdo kartë grafiku NVIDIA të zbuluar"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Drejtuesi grafiku i përzgjedhur është përkohësisht i papërdorshëm nga depoja "
+"e paketave"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Hyrja e nisjes NVIDIA Standard nuk u gjet"
 
@@ -1490,6 +1649,12 @@ msgstr "Hyrjet e nisjes nuk mund të lexoheshin."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kerneli nuk raportoi çkyllje për këtë GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} e refuzoi veprimin"
+
+msgid "{executable} timed out"
+msgstr "{executable} kaloi afatin kohor"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nuk është përcaktuar asnjë rregull autorizimi për këtë operacion"
@@ -1576,6 +1741,42 @@ msgstr "Nuk u mundë inspektimi i inhibitorëve të energjisë së sistemit"
 
 msgid "A running application is blocking this power action"
 msgstr "Një aplikacion që ekzekutohet po bllokon këtë veprim energjie"
+
+msgid "The driver refused the power limit"
+msgstr "Drejtuesi refuzoi kufirin e fuqisë"
+
+msgid "Could not read back the power limit"
+msgstr "Kufiri i fuqisë nuk u lexua sërish"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Hardware-i nuk e mbajti kufirin e kërkuar të fuqisë"
+
+msgid "Power limits are busy"
+msgstr "Kufijtë e fuqisë janë të zënë"
+
+msgid "This power limit is no longer available"
+msgstr "Ky kufij fuqie nuk është më i disponueshëm"
+
+msgid "There is no original power limit to restore"
+msgstr "Nuk ka kufij fuqie origjinal për të rikthyer"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Kufiri i kërkuar i fuqisë është jashtë gamës së rregullueshme"
+
+msgid "Could not save the original power limit"
+msgstr "Kufiri origjinal i fuqisë nuk u ruajt"
+
+msgid "The power management tool failed"
+msgstr "Vegla e menaxhimit të fuqisë dështoi"
+
+msgid "The power management tool timed out"
+msgstr "Vegla e menaxhimit të fuqisë mbaroi kohën"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Drejtuesi Ryzen SMU nuk është i disponueshëm"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} nuk është printer i konfiguruar"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Faqja e provës CUPS mungon në këtë imazh"
@@ -1694,110 +1895,21 @@ msgstr "Përdoruesi u hoq, por disa file mbeten në /home/.uflinux-removed/."
 msgid "Install UFlinux on this computer"
 msgstr "Instalo UFlinux në këtë kompjuter"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ky cilësim nuk është i disponueshëm për këtë lloj pajisjeje"
+msgid "A PAM/elogind login session is required"
+msgstr "Kërkohet një sesion hyrjeje PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Shpejtësia e treguesit është jashtë gamës"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Instaluesi live u mbyll papritur. Desktopi po niset."
 
-msgid "Scroll speed is out of range"
-msgstr "Shpejtësia e lëvizjes është jashtë gamës"
+#~ msgid "remaining space"
+#~ msgstr "hapësirë e mbetur"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Versioni i kernel-it të nisjes së drejtuesit grafik nuk u lexua"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux do të shkarkojë driverin NVIDIA. Rinisni pas konfigurimit për ta "
+#~ "përdorur. Bërthama origjinale mbetet e disponueshme në menunë e nisjes."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Mungon initramfs i drejtuesit grafik"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Ndërrimi i drejtuesve grafikë kërkon një sistem x86_64 të instaluar"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA nuk mbështet çdo kartë grafiku NVIDIA të zbuluar"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ende nuk është kualifikuar për çdo kartë grafiku NVIDIA të zbuluar"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Drejtuesi grafiku i përzgjedhur është përkohësisht i papërdorshëm nga depoja e paketave"
-
-msgid "The driver refused the power limit"
-msgstr "Drejtuesi refuzoi kufirin e fuqisë"
-
-msgid "Could not read back the power limit"
-msgstr "Kufiri i fuqisë nuk u lexua sërish"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Hardware-i nuk e mbajti kufirin e kërkuar të fuqisë"
-
-msgid "Power limits are busy"
-msgstr "Kufijtë e fuqisë janë të zënë"
-
-msgid "This power limit is no longer available"
-msgstr "Ky kufij fuqie nuk është më i disponueshëm"
-
-msgid "There is no original power limit to restore"
-msgstr "Nuk ka kufij fuqie origjinal për të rikthyer"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Kufiri i kërkuar i fuqisë është jashtë gamës së rregullueshme"
-
-msgid "Could not save the original power limit"
-msgstr "Kufiri origjinal i fuqisë nuk u ruajt"
-
-msgid "The power management tool failed"
-msgstr "Vegla e menaxhimit të fuqisë dështoi"
-
-msgid "The power management tool timed out"
-msgstr "Vegla e menaxhimit të fuqisë mbaroi kohën"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Drejtuesi Ryzen SMU nuk është i disponueshëm"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft dhe OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft dhe Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografi dhe dizajn"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft dhe VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Faqosje dhe botim"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft dhe PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, animacion dhe audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft dhe LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D dhe fabrikim"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft dhe MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Zyrë dhe produktivitet"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft dhe NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Rregull i pavlefshëm i dritares"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Shkurtore tastiere e pavlefshme ose e përsëritur"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Çaktivizoni ngjyrën 6-bit përpara se të aktivizoni HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Modaliteti i kërkuar i ngjyrave nuk është i disponueshëm në këtë ekran"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Kontrolli VRR nuk është i disponueshëm në këtë përbërës"

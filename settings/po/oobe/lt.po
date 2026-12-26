@@ -70,8 +70,31 @@ msgstr "Klaviatūros išdėstymas"
 msgid "Account"
 msgstr "Paskyra"
 
+msgid "Personalize your desktop"
+msgstr "Suasmeninkite darbalaukį"
+
+msgid "Light"
+msgstr "Šviesi"
+
+msgid "Dark"
+msgstr "Tamsi"
+
 msgid "None"
 msgstr "Nėra"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux atsisiųs NVIDIA tvarkyklę. Po nustatymo paleiskite sistemą iš naujo,"
+"kad ją naudotumėte. Standartinis branduolys lieka prieinamas paleidimo"
+"meniu."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Be interneto. NVIDIA tvarkyklę įdiekite vėliau „Nustatymuose“."
+
+msgid "NVIDIA graphics detected"
+msgstr "Aptikta NVIDIA grafika"
 
 msgid "Invalid user name"
 msgstr "Netinkamas naudotojo vardas"
@@ -142,6 +165,44 @@ msgstr "Praleistos programos"
 
 msgid "Could not install optional software"
 msgstr "Nepavyko įdiegti nepaprastųjų programų"
+
+msgid "Photography & Design"
+msgstr "Fotografija ir dizainas"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ir VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Maketas ir leidyba"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ir PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Vaizdo įrašai, animacija ir garsas"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ir LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ir OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD ir gamyba"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ir MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ir Blender"
+
+msgid "Office and Productivity"
+msgstr "Biuras ir produktyvumas"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ir NoteCraft"
 
 msgid "Development"
 msgstr "Programų kūrimas"
@@ -230,6 +291,15 @@ msgstr "Slaptažodis"
 msgid "Repeat password"
 msgstr "Pakartoti slaptažodį"
 
+msgid "Desktop layout"
+msgstr "Darbalaukio išdėstymas"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Spalvų režimas"
+
 msgid "Back"
 msgstr "Atgal"
 
@@ -268,6 +338,12 @@ msgid ""
 msgstr ""
 "Sąranka bus tęsiama anglų kalba. Darbalaukyje bus naudojama pasirinkta kalba."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui reikalingas interaktyvus terminalas"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Naudojimas: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Paieška"
 
@@ -285,6 +361,12 @@ msgstr "Klaviatūros išdėstymas neprieinamas"
 
 msgid "Sign in with your new account to continue."
 msgstr "Prisijunkite su nauja paskyra, kad tęstumėte."
+
+msgid "Use defaults"
+msgstr "Naudoti numatytuosius"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tamsusis režimas su UFlinux išdėstymu ir tema"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux sąranka"
@@ -433,7 +515,6 @@ msgstr "Atsijungta"
 msgid "Remove"
 msgstr "Pašalinti"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -446,6 +527,15 @@ msgstr "Pašalinti šį VPN ryšį?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigūracijoje trūksta [Interface] reikšmės"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigūracijoje trūksta [Peer] reikšmės"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigūracijoje nėra [Peer] galinio taško"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] galinis taškas neturi serverio"
 
 msgid "Open"
 msgstr "Atverti"
@@ -462,7 +552,6 @@ msgstr "Konfigūracija turi būti UTF-8 tekstas"
 msgid "The configuration file is too large"
 msgstr "Konfigūracijos failas per didelis"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -526,7 +615,6 @@ msgstr "Wi-Fi tinklų nerasta"
 msgid "No wired connections"
 msgstr "Laidinių ryšių nėra"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} tinklas daugiau sąraše neišvardytas"
@@ -536,7 +624,6 @@ msgstr[2] "{count} tinklų daugiau sąraše neišvardyta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tapatybės patvirtinimas"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Prisijungti prie {network}"
 
@@ -559,7 +646,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Ryšys"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -636,7 +722,6 @@ msgstr "Papildomos maršrutizacijos…"
 msgid "Forget this connection"
 msgstr "Pamiršti šį prisijungimą"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -711,14 +796,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Pašalinti maršrutizaciją"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} per {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Šiam sąsajai nėra aktyvių maršrutizacijų."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -734,6 +817,17 @@ msgstr "Importuoti sertifikatą ar privačių raktą"
 
 msgid "Cannot read certificate"
 msgstr "Nepavyko nuskaityti liudijimo"
+
+msgid "Certificate must be PEM text"
+msgstr "Liudijimas turi būti PEM tekstas"
+
+msgid "Certificate file is too large"
+msgstr "Liudijimo failas per didelis"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nepavyksta importuoti liudijimo / rakto; naudokite mažesnį nei 128 KiB PEM "
+"failą"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Įmonės Wi-Fi"
@@ -788,38 +882,27 @@ msgstr "Tęskite sąranką naudodami pradžioje pasirinktą naudotojo vardą"
 msgid "Choose a user name that is not already in use"
 msgstr "Pasirinkite naudotojo vardą, kuris dar nėra naudojamas"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ir OBS Studio"
+msgid "Limited connectivity"
+msgstr "Ribotas sujungiamumas"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ir Blender"
+msgid "Disconnecting…"
+msgstr "Atsijungiama…"
 
-msgid "Photography & Design"
-msgstr "Fotografija ir dizainas"
+msgid "Unknown"
+msgstr "Nežinomas"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ir VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan neprieinamas"
 
-msgid "Layout and Publishing"
-msgstr "Maketas ir leidyba"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Paslėptas tinklas nerastas. Patikrinkite jo pavadinimą, signalą ir radijo"
+"būseną, tada dar kartą suskenuokite."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ir PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN neprieinamas"
 
-msgid "Video, Animation and Audio"
-msgstr "Vaizdo įrašai, animacija ir garsas"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ir LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD ir gamyba"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ir MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Biuras ir produktyvumas"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ir NoteCraft"
+msgid "Not a networking operation"
+msgstr "Ne tinklo operacija"

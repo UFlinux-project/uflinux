@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Gluggagap skal vera millum 0 og 128 pixelar"
 
+msgid "Incoming"
+msgstr "Komandi"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Leiting eftir Bluetooth-tænastum krevur sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Vindugoymt"
 msgid "Area"
 msgstr "Øki"
 
+msgid "No audio"
+msgstr "Einki ljóð"
+
+msgid "System output"
+msgstr "Kerfisútganga"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Kerfisútganga og mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Vel orkusparnað, javnvág ella framgongd"
 
@@ -91,14 +106,78 @@ msgstr "Vel boot_menu menu ella hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Uppstartauppsetan er upptikin"
 
+msgid "Missing video bus"
+msgstr "Manglar video bus"
+
+msgid "Video pipeline timed out"
+msgstr "Tímin hjá video pipeline er farin"
+
+msgid "No video received"
+msgstr "Einki video móttiki"
+
+msgid "{program} is not installed"
+msgstr "{program} er ikki sett upp"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Manglar PipeWire keyrslu map"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Kan ikki binda at PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Kan ikki byrja upptøkara: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Upptøkutólið skrivaði einki video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Móttakari svík (úrslat {code})"
 
 msgid "Recording was interrupted"
 msgstr "Upptøkan varð avbrotin"
 
 msgid "Recorder exited before the request finished"
 msgstr "Upptøkan varð av, áðrenn biðingin varð liðug"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Óvantað svar frá upptøkutolinum: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - skíggjamynd og skíggjaupptøka\n"
+"\n"
+"Nýtsla:\n"
+"  uflinux-screencapture [options]                Vís myndatøkuvalið\n"
+"  uflinux-screencapture --screenshot [options]   Tak eina skíggjamynd\n"
+"  uflinux-screencapture --record [options]       Byrja upptøku\n"
+"\n"
+"Valmøguleikar:\n"
+"  --target screen|window|area   Vel mál fyri myndatøku (forsett: úr "
+"stillingum)\n"
+"  --delay SECONDS               Afturatøða áðrenn myndatøku (hámark 30)\n"
+"  --stop                        Støðga upptøkuna, ið er í gongd\n"
+"  --silent                      Vís ikki boð, um tað miseydnaðist\n"
+"  -h, --help                    Vís hesa hjálp\n"
+"\n"
+"Skíggjamyndir og upptøkur nýta somu mappu, sum er stillað í Stillingum.\n"
+"Stýr upptøkuni frá opysskíuni."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Skíggjatak krevur eina Wayland-setu við layer shell"
@@ -121,19 +200,26 @@ msgstr "Goymir sum MP4 tí ongin WebM hardverukodari er til taks."
 msgid "--delay needs a value"
 msgstr "--delay krevur eitt gildi"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "ógild bíðitíð: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "bíðitíðin kann í mesta lagi vera {max} sekund"
 
 msgid "--target needs a value"
 msgstr "--target krevur eitt gildi"
 
+msgid "unknown option: {option}"
+msgstr "ókent val: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target krevur --screenshot ella --record"
+
+msgid "unknown target: {target}"
+msgstr "ókent mál: {target}"
+
+msgid "Drag to select an area"
+msgstr "Drag fyri at velja eitt øki"
 
 msgid "Start Recording"
 msgstr "Byrja upptøku"
@@ -141,82 +227,14 @@ msgstr "Byrja upptøku"
 msgid "Capture"
 msgstr "Fanga"
 
+msgid "Display"
+msgstr "Skíggji"
+
 msgid "Screenshot"
 msgstr "Skjótmynd"
 
 msgid "Record"
 msgstr "Taka upptøku"
-
-msgid "Drag to select an area"
-msgstr "Drag fyri at velja eitt øki"
-
-msgid "Finding windows…"
-msgstr "Leitar eftir vindugoytum…"
-
-msgid "Cancel"
-msgstr "Avlýs"
-
-msgid "No windows available"
-msgstr "Einki vindugoymt er til"
-
-msgid "Bad GetState reply"
-msgstr "Keðiligt svar frá GetState"
-
-msgid "Screen Capture"
-msgstr "Skjótmynd av skíggi"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Tek ein skjótmynd ella taka upptøku av skígginum"
-
-msgid "No audio"
-msgstr "Einki ljóð"
-
-msgid "System output"
-msgstr "Kerfisútganga"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Kerfisútganga og mikrofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - skíggjamynd og skíggjaupptøka\n"
-"\n"
-"Nýtsla:\n"
-"  uflinux-screencapture [options]                Vís myndatøkuvalið\n"
-"  uflinux-screencapture --screenshot [options]   Tak eina skíggjamynd\n"
-"  uflinux-screencapture --record [options]       Byrja upptøku\n"
-"\n"
-"Valmøguleikar:\n"
-"  --target screen|window|area   Vel mál fyri myndatøku (forsett: úr stillingum)\n"
-"  --delay SECONDS               Afturatøða áðrenn myndatøku (hámark 30)\n"
-"  --stop                        Støðga upptøkuna, ið er í gongd\n"
-"  --silent                      Vís ikki boð, um tað miseydnaðist\n"
-"  -h, --help                    Vís hesa hjálp\n"
-"\n"
-"Skíggjamyndir og upptøkur nýta somu mappu, sum er stillað í Stillingum.\n"
-"Stýr upptøkuni frá opysskíuni."
-
-msgid "Display"
-msgstr "Skíggji"
 
 msgid "Capture options"
 msgstr "Møguleikar fyri tøku"
@@ -229,3 +247,150 @@ msgstr "Seinking (sekund)"
 
 msgid "Audio"
 msgstr "Ljóð"
+
+msgid "Cancel"
+msgstr "Avlýs"
+
+msgid "Finding windows…"
+msgstr "Leitar eftir vindugoytum…"
+
+msgid "Window discovery was interrupted"
+msgstr "Leitan eftir gluggum varð avbrotin"
+
+msgid "No windows available"
+msgstr "Einki vindugoymt er til"
+
+msgid "Bad GetState reply"
+msgstr "Keðiligt svar frá GetState"
+
+msgid "A screen recording is already running"
+msgstr "Skíggjarupptøka er longu í gongd"
+
+msgid "Missing session object"
+msgstr "Sessóns-lutur manglar"
+
+msgid "Missing display connector"
+msgstr "Manglar skjátengil"
+
+msgid "Missing stream object"
+msgstr "Istrøytmunur manglar"
+
+msgid "Capture source disappeared"
+msgstr "Upptøkukeldin hvørv"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire-istrøytmunur ikki tøkur"
+
+msgid "Missing video pipeline"
+msgstr "Manglar video-rør"
+
+msgid "Missing video output"
+msgstr "Manglar útgang fyri video"
+
+msgid "Missing crop filter"
+msgstr "Manglar skerji-filter"
+
+msgid "Missing video canvas"
+msgstr "Manglar video-lerrið"
+
+msgid "Missing crop input"
+msgstr "Manglar inntak til skerjing"
+
+msgid "Untitled window"
+msgstr "Navnaleysur gluggi"
+
+msgid "The selected window was closed"
+msgstr "Valdi gluggin varð latin aftur"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Kundi ikki koda skíggjamyndina sum WebP"
+
+msgid "Invalid window list"
+msgstr "Ógildur vinjalisti"
+
+msgid "Capture cancelled"
+msgstr "Myndatøka avlýst"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-myndir ikki tøkar"
+
+msgid "Invalid window crop"
+msgstr "Ógildur vinjalutur"
+
+msgid "Frame exceeds capture limit"
+msgstr "Myndin fer um markið for myndatøku"
+
+msgid "Invalid window stride"
+msgstr "Ógilt vindeyga trýst"
+
+msgid "Missing capture pipeline"
+msgstr "Manglar upptøku rør"
+
+msgid "Missing frame sink"
+msgstr "Manglar móttakari"
+
+msgid "No frame format"
+msgstr "Einki myndasni"
+
+msgid "No frame"
+msgstr "Einki mynd"
+
+msgid "Invalid capture region"
+msgstr "Ógilt upptøkuøki"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire mynd er stypp"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Gluggatøka er ikki tøkt á hesum samansettaranum"
+
+msgid "Window capture unavailable"
+msgstr "Gluggatøka er ikki tøkt"
+
+msgid "Screen capture unavailable"
+msgstr "Skíggjatøka er ikki tøkt"
+
+msgid "The selected screen is unavailable"
+msgstr "Valdi skíggjin er ikki tøkur"
+
+msgid "Image capture unavailable"
+msgstr "Myndatøka er ikki tøkt"
+
+msgid "Shared memory unavailable"
+msgstr "Deilda minnið er ikki tøkt"
+
+msgid "Source exceeds capture size limit"
+msgstr "Keldan er størri enn markið fyri takstødd"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Keldan er størri enn markið fyri fyrisýning við lítlari minni"
+
+msgid "Unsupported capture format"
+msgstr "Tøkusniðið verður ikki stuðlað"
+
+msgid "Capture stopped"
+msgstr "Skíggjtakið steðgaði"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Kan ikki geva pláss til takibuffer"
+
+msgid "Cannot map capture buffer"
+msgstr "Kan ikki kortleggja takibuffer"
+
+msgid "Unsupported capture transform"
+msgstr "Ummynding av tøku verður ikki stuðlað"
+
+msgid "Cancelled"
+msgstr "Avbrotið"
+
+msgid "Capture timed out"
+msgstr "Tøkan tíðaravmarkaðist"
+
+msgid "Wayland disconnected"
+msgstr "Wayland varð kvett"
+
+msgid "Screen Capture"
+msgstr "Skjótmynd av skíggi"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Tek ein skjótmynd ella taka upptøku av skígginum"

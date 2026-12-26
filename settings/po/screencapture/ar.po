@@ -16,6 +16,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "يجب أن تكون فجوات النوافذ بين 0 و128 بكسلًا"
 
+msgid "Incoming"
+msgstr "واردة"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "البحث عن خدمة بلوتوث يتطلب sdptool"
 
@@ -71,6 +74,18 @@ msgstr "نافذة"
 msgid "Area"
 msgstr "منطقة"
 
+msgid "No audio"
+msgstr "بدون صوت"
+
+msgid "System output"
+msgstr "مخرج النظام"
+
+msgid "Microphone"
+msgstr "ميكروفون"
+
+msgid "System output and microphone"
+msgstr "مخرج النظام والميكروفون"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "اختر power-saver أو balanced أو performance"
 
@@ -92,8 +107,32 @@ msgstr "اختر boot_menu إلى menu أو hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "إعداد التمهيد مشغول"
 
+msgid "Missing video bus"
+msgstr "ناقل الفيديو مفقود"
+
+msgid "Video pipeline timed out"
+msgstr "انتهت مهلة خط الفيديو"
+
+msgid "No video received"
+msgstr "لم يتم استلام فيديو"
+
+msgid "{program} is not installed"
+msgstr "{program} غير مثبت"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "دليل تشغيل PipeWire مفقود"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "لا يمكن الاتصال بـ PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "لا يمكن بدء المسجّل: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "لم يُنتج المسجّل أي فيديو"
+
+msgid "Recorder failed (exit {code})"
+msgstr "فشل المسجّل (خروج {code})"
 
 msgid "Recording was interrupted"
 msgstr "قُطع التسجيل"
@@ -101,87 +140,8 @@ msgstr "قُطع التسجيل"
 msgid "Recorder exited before the request finished"
 msgstr "انتهى المُسجِّل قبل اكتمال الطلب"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "يتطلب التقاط الشاشة جلسة Wayland مع layer shell"
-
-msgid "No screen available"
-msgstr "لا توجد شاشة متاحة"
-
-msgid "Capture failed"
-msgstr "فشل الالتقاط"
-
-msgid "Capture was interrupted"
-msgstr "قُطع الالتقاط"
-
-msgid "Screen recording"
-msgstr "تسجيل الشاشة"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "جارٍ الحفظ بصيغة MP4 لأن مشفر WebM العتادي غير متاح."
-
-msgid "--delay needs a value"
-msgstr "يتطلب --delay قيمة"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "تأخير غير صالح: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "يجب ألا يتجاوز التأخير {max} ثانية"
-
-msgid "--target needs a value"
-msgstr "يتطلب --target قيمة"
-
-msgid "--target needs --screenshot or --record"
-msgstr "يتطلب --target إما --screenshot أو --record"
-
-msgid "Start Recording"
-msgstr "بدء التسجيل"
-
-msgid "Capture"
-msgstr "التقاط"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screenshot"
-msgstr "التقط الشاشة"
-
-msgid "Record"
-msgstr "تسجيل"
-
-msgid "Drag to select an area"
-msgstr "اسحب لتحديد منطقة"
-
-msgid "Finding windows…"
-msgstr "جارٍ البحث عن النوافذ…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ألغِ"
-
-msgid "No windows available"
-msgstr "لا توجد نوافذ متاحة"
-
-msgid "Bad GetState reply"
-msgstr "استجابة GetState غير صالحة"
-
-msgid "Screen Capture"
-msgstr "التقاط الشاشة"
-
-msgid "Take a screenshot or record the screen"
-msgstr "التقط صورة للشاشة أو سجّل الشاشة"
-
-msgid "No audio"
-msgstr "بدون صوت"
-
-msgid "System output"
-msgstr "مخرج النظام"
-
-msgid "Microphone"
-msgstr "ميكروفون"
-
-msgid "System output and microphone"
-msgstr "مخرج النظام والميكروفون"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "رد غير متوقع من المسجل: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -192,7 +152,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -218,8 +179,63 @@ msgstr ""
 "تستخدم لقطات الشاشة والتسجيلات المجلد المضبوط في الإعدادات.\n"
 "تحكّم بالتسجيل من شريط المهام."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "يتطلب التقاط الشاشة جلسة Wayland مع layer shell"
+
+msgid "No screen available"
+msgstr "لا توجد شاشة متاحة"
+
+msgid "Capture failed"
+msgstr "فشل الالتقاط"
+
+msgid "Capture was interrupted"
+msgstr "قُطع الالتقاط"
+
+msgid "Screen recording"
+msgstr "تسجيل الشاشة"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "جارٍ الحفظ بصيغة MP4 لأن مشفر WebM العتادي غير متاح."
+
+msgid "--delay needs a value"
+msgstr "يتطلب --delay قيمة"
+
+msgid "invalid delay: {value}"
+msgstr "تأخير غير صالح: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "يجب ألا يتجاوز التأخير {max} ثانية"
+
+msgid "--target needs a value"
+msgstr "يتطلب --target قيمة"
+
+msgid "unknown option: {option}"
+msgstr "خيار غير معروف: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "يتطلب --target إما --screenshot أو --record"
+
+msgid "unknown target: {target}"
+msgstr "هدف غير معروف: {target}"
+
+msgid "Drag to select an area"
+msgstr "اسحب لتحديد منطقة"
+
+msgid "Start Recording"
+msgstr "بدء التسجيل"
+
+msgid "Capture"
+msgstr "التقاط"
+
 msgid "Display"
 msgstr "العرض"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screenshot"
+msgstr "التقط الشاشة"
+
+msgid "Record"
+msgstr "تسجيل"
 
 msgid "Capture options"
 msgstr "خيارات الالتقاط"
@@ -232,3 +248,151 @@ msgstr "التأخير (ثوانٍ)"
 
 msgid "Audio"
 msgstr "الصوت"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ألغِ"
+
+msgid "Finding windows…"
+msgstr "جارٍ البحث عن النوافذ…"
+
+msgid "Window discovery was interrupted"
+msgstr "توقف البحث عن النوافذ"
+
+msgid "No windows available"
+msgstr "لا توجد نوافذ متاحة"
+
+msgid "Bad GetState reply"
+msgstr "استجابة GetState غير صالحة"
+
+msgid "A screen recording is already running"
+msgstr "هناك تسجيل شاشة قيد التشغيل بالفعل"
+
+msgid "Missing session object"
+msgstr "كائن الجلسة مفقود"
+
+msgid "Missing display connector"
+msgstr "موصل الشاشة مفقود"
+
+msgid "Missing stream object"
+msgstr "كائن التدفق مفقود"
+
+msgid "Capture source disappeared"
+msgstr "اختفى مصدر الالتقاط"
+
+msgid "PipeWire stream unavailable"
+msgstr "تدفق PipeWire غير متاح"
+
+msgid "Missing video pipeline"
+msgstr "خط أنابيب الفيديو مفقود"
+
+msgid "Missing video output"
+msgstr "مخرج الفيديو مفقود"
+
+msgid "Missing crop filter"
+msgstr "مرشح الاقتصاص مفقود"
+
+msgid "Missing video canvas"
+msgstr "لوحة الفيديو مفقودة"
+
+msgid "Missing crop input"
+msgstr "إدخال الاقتصاص مفقود"
+
+msgid "Untitled window"
+msgstr "نافذة بلا عنوان"
+
+msgid "The selected window was closed"
+msgstr "أُغلقت النافذة المختارة"
+
+msgid "Could not encode WebP screenshot"
+msgstr "تعذّر ترميز لقطة الشاشة بصيغة WebP"
+
+msgid "Invalid window list"
+msgstr "قائمة نوافذ غير صالحة"
+
+msgid "Capture cancelled"
+msgstr "تم إلغاء الالتقاط"
+
+msgid "PipeWire frame unavailable"
+msgstr "إطار PipeWire غير متاح"
+
+msgid "Invalid window crop"
+msgstr "اقتصاص النافذة غير صالح"
+
+msgid "Frame exceeds capture limit"
+msgstr "يتجاوز الإطار حد الالتقاط"
+
+msgid "Invalid window stride"
+msgstr "تخطّي نافذة غير صالح"
+
+msgid "Missing capture pipeline"
+msgstr "خط الالتقاط مفقود"
+
+msgid "Missing frame sink"
+msgstr "مستقبل الإطارات مفقود"
+
+msgid "No frame format"
+msgstr "لا يوجد تنسيق إطارات"
+
+msgid "No frame"
+msgstr "لا توجد إطارات"
+
+msgid "Invalid capture region"
+msgstr "منطقة التقاط غير صالحة"
+
+msgid "Truncated PipeWire frame"
+msgstr "إطار PipeWire مبتور"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "التقاط النوافذ غير متاح على هذا المُركِّب"
+
+msgid "Window capture unavailable"
+msgstr "التقاط النوافذ غير متاح"
+
+msgid "Screen capture unavailable"
+msgstr "التقاط الشاشة غير متاح"
+
+msgid "The selected screen is unavailable"
+msgstr "الشاشة المختارة غير متاحة"
+
+msgid "Image capture unavailable"
+msgstr "التقاط الصور غير متاح"
+
+msgid "Shared memory unavailable"
+msgstr "الذاكرة المشتركة غير متاحة"
+
+msgid "Source exceeds capture size limit"
+msgstr "المصدر يتجاوز الحد الأقصى لحجم الالتقاط"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "المصدر يتجاوز حد المعاينة عند انخفاض الذاكرة"
+
+msgid "Unsupported capture format"
+msgstr "صيغة الالتقاط غير مدعومة"
+
+msgid "Capture stopped"
+msgstr "توقّف الالتقاط"
+
+msgid "Cannot allocate capture buffer"
+msgstr "تعذَّر تخصيص المخزن المؤقت للالتقاط"
+
+msgid "Cannot map capture buffer"
+msgstr "تعذَّر ربط المخزن المؤقت للالتقاط بالذاكرة"
+
+msgid "Unsupported capture transform"
+msgstr "تحويل الالتقاط غير مدعوم"
+
+msgid "Cancelled"
+msgstr "أُلغِيَ"
+
+msgid "Capture timed out"
+msgstr "انتهت مهلة الالتقاط"
+
+msgid "Wayland disconnected"
+msgstr "انقطع اتصال Wayland"
+
+msgid "Screen Capture"
+msgstr "التقاط الشاشة"
+
+msgid "Take a screenshot or record the screen"
+msgstr "التقط صورة للشاشة أو سجّل الشاشة"

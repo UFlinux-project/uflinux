@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Feladat­sor"
 
+msgid "Desktop layout"
+msgstr "Asztal elrendezése"
+
 msgid "Search box"
 msgstr "Keresőmező"
 
@@ -24,11 +27,23 @@ msgstr "Keresés ikonja"
 msgid "Hidden"
 msgstr "Rejtett"
 
+msgid "Search"
+msgstr "Keresés"
+
+msgid "Overview button"
+msgstr "Áttekintés gomb"
+
+msgid "Show desktop button"
+msgstr "Asztal megjelenítése gomb"
+
 msgid "Current desktop"
 msgstr "Jelenlegi asztal"
 
 msgid "All desktops"
 msgstr "Minden asztal"
+
+msgid "Running apps"
+msgstr "Futtatott alkalmazások"
 
 msgid "Search in Start and the taskbar"
 msgstr "Keresés az Indításban és a feladat­sorban"
@@ -40,14 +55,37 @@ msgstr ""
 "A kereséshez UFlinux Fájlok szükséges. A tartalom egyezések csak azokat a "
 "mappákat tartalmazzák, amelyeknél a tartalomindexelés engedélyezett."
 
+msgid "Show search in Start menu"
+msgstr "Keresés megjelenítése a Start menüben"
+
+msgid "Include files"
+msgstr "Fájlok belefoglalása"
+
+msgid "Include hidden files"
+msgstr "Rejtett fájlok belefoglalása"
+
+msgid "Search file contents"
+msgstr "Fájltartalom keresése"
+
 msgid "Virtual desktops"
 msgstr "Virtuális asztalok"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Ablakok áthelyezése másik munkaterületre a Super+Ctrl+Shift+Bal vagy Jobb "
+"billentyűvel."
 
 msgid "Dynamic"
 msgstr "Dinamikus"
 
 msgid "Single desktop"
 msgstr "Egyetlen asztal"
+
+msgid "Desktops"
+msgstr "Asztalok"
+
+msgid "Open Overview from a hot corner"
+msgstr "Áttekintés megnyitása egy forró sarokból"
 
 msgid "Top left"
 msgstr "Bal felső"
@@ -61,8 +99,25 @@ msgstr "Bal alsó"
 msgid "Bottom right"
 msgstr "Jobb alsó"
 
+msgid "Hot corner"
+msgstr "Forró sarok"
+
 msgid "Corner delay (ms)"
 msgstr "Sarok késleltetése (ms)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Performance"
+msgstr "Teljesítmény"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Terhelés alatt több CPU-időt biztosít az aktív alkalmazásnak, a támogatott "
+"GPU-kon pedig fenntartja a videomemóriát a teljes képernyős alkalmazásoknak."
+
+msgid "Prioritize the active app"
+msgstr "Az aktív alkalmazás prioritása"
 
 msgid "Motion"
 msgstr "Mozgás"
@@ -82,17 +137,260 @@ msgstr "Be"
 msgid "Off"
 msgstr "Ki"
 
+msgid "Reduced motion"
+msgstr "Csökkentett mozgás"
+
 msgid "Animations"
 msgstr "Animációk"
+
+msgid "Slow"
+msgstr "Lassú"
+
+msgid "Standard"
+msgstr "Szabványos"
+
+msgid "Fast"
+msgstr "Gyors"
+
+msgid "Animation speed"
+msgstr "Animációk sebessége"
+
+msgid "Open windows"
+msgstr "Ablakok megnyitása"
+
+msgid "Close windows"
+msgstr "Ablakok bezárása"
+
+msgid "Minimize and restore"
+msgstr "Kicsinyítés és visszaállítás"
+
+msgid "Switch desktops"
+msgstr "Asztalok váltása"
+
+msgid "Overview"
+msgstr "Áttekintés"
+
+msgid "Move and resize windows"
+msgstr "Ablakok mozgatása és átméretezése"
+
+msgid "Shell popups"
+msgstr "Shell felugró ablakok"
+
+msgid "Show desktop"
+msgstr "Asztal megjelenítése"
+
+msgid "Window snapping"
+msgstr "Ablakok illesztése"
+
+msgid "Minimize window"
+msgstr "Ablak minimalizálása"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Fájlok"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "Beállítások"
+
+msgid "Keyboard shortcuts"
+msgstr "Billentyűparancsok"
+
+msgid "Restore Defaults"
+msgstr "Alapértelmezések visszaállítása"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Nyomja meg az új gyorsbillentyűt a Super, Ctrl vagy Alt billentyűvel. A "
+"megszakításhoz nyomja meg az Esc billentyűt."
+
+msgid "Cancel"
+msgstr "Mégse"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr ""
+"Ez a gyorsbillentyű már használatban van. Próbáljon másik "
+"billentyűkombinációt."
+
+msgid "Window rules"
+msgstr "Ablakszabályok"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Válassza ki, hol nyíljanak meg az alkalmazások. Minden új ablakra az első "
+"egyező szabály érvényes."
+
+msgid "New Rule"
+msgstr "Új szabály"
+
+msgid "Remove rule"
+msgstr "Szabály eltávolítása"
+
+msgid "Desktop"
+msgstr "Asztali számítógép"
+
+msgid "Default position"
+msgstr "Alapértelmezett pozíció"
+
+msgid "Centered"
+msgstr "Középre igazított"
+
+msgid "Maximized"
+msgstr "Maximalizált"
+
+msgid "Full screen"
+msgstr "Teljes képernyő"
+
+msgid "Always on top"
+msgstr "Mindig felül"
+
+msgid "New Window Rule"
+msgstr "Új ablakszabály"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Adja meg az alkalmazásazonosítót vagy az X11 ablakosztályt. Ha bármilyen "
+"címmel vagy kijelzővel egyezést szeretne, hagyja üresen a nem kötelező "
+"mezőket."
+
+msgid "Application ID"
+msgstr "Alkalmazásazonosító"
+
+msgid "Title contains"
+msgstr "A cím tartalmazza"
+
+msgid "Display connector"
+msgstr "Kijelzőcsatlakozó"
+
+msgid "Open as"
+msgstr "Megnyitás mint"
+
+msgid "0 uses the current desktop"
+msgstr "A 0 az aktuális munkaterületet használja"
+
+msgid "Add Rule"
+msgstr "Szabály hozzáadása"
+
+msgid "Power saving"
+msgstr "Energiatakarékos"
+
+msgid "High performance"
+msgstr "Nagy teljesítmény"
+
+msgid "Graphics cards"
+msgstr "Grafikus kártyák"
+
+msgid "Integrated graphics"
+msgstr "Integrált grafika"
+
+msgid "Discrete graphics"
+msgstr "Diszkrét grafika"
+
+msgid "Graphics processor"
+msgstr "Grafikus processzor"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"A GPU kiválasztásához legalább két kompatibilis grafikus kártya szükséges. "
+"Az alkalmazások egyelőre a rendszer alapértelmezett beállítását használják."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr ""
+"Egyes grafikus illesztőprogramok nem támogatják az egyedi kártya "
+"kiválasztását."
+
+msgid "Application preferences"
+msgstr "Alkalmazásbeállítások"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"A kívánt GPU használatához lépjen ki teljesen az alkalmazásból, majd nyissa "
+"meg újra. Egyes alkalmazások maguk választják ki a grafikus kártyát."
+
+msgid "Customized"
+msgstr "Testreszabott"
+
+msgid "Search applications"
+msgstr "Alkalmazások keresése"
+
+msgid "No matching applications"
+msgstr "Nincs egyező alkalmazás"
+
+msgid "Reset to Automatic"
+msgstr "Visszaállítás automatikusra"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (felhasználó)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (rendszer)"
+
+msgid "Native"
+msgstr "Natív"
+
+msgid "System default"
+msgstr "Rendszer-alapértelmezés"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "A GPU nem érhető el · Automatikus használata"
+
+msgid "Specific GPU"
+msgstr "Adott GPU"
+
+msgid "Desktop rendering"
+msgstr "Megjelenítés az asztalon"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"Az UFLINUX_FRAME_SCHEDULER felülbírálja ezt a beállítást. Jelentkezzen be "
+"nélküle, hogy a saját választását használja."
+
+msgid "Adaptive (default)"
+msgstr "Alkalmazkodó (alapértelmezett)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Azonnali"
+
+msgid "Frame scheduler"
+msgstr "Képkocka-ütemező"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Használja a Mutter beépített képkocka-időzítését."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Kezdje a megjelenítést a lehető leghamarabb. Ez növelheti a bemeneti "
+"késleltetést."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Állítsa az időzítést minden kijelző frissítési frekvenciájára, és állítsa "
+"helyre a kimaradt képkockákat."
+
+msgid "Applications"
+msgstr "Alkalmazások"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA Grafikus vezérlő"
 
 msgid "Date & Time"
 msgstr "Dátum és idő"
 
 msgid "Restore system defaults"
 msgstr "Alapértelmezett rendszerbeállítások visszaállítása"
-
-msgid "Cancel"
-msgstr "Mégse"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -183,6 +481,21 @@ msgstr "Olvasás"
 msgid "Monitor information"
 msgstr "Monitorinformáció"
 
+msgid "Manufacturer"
+msgstr "Gyártó"
+
+msgid "Model"
+msgstr "Modell"
+
+msgid "Serial number"
+msgstr "Sorozatszám"
+
+msgid "Connector"
+msgstr "Csatlakozó"
+
+msgid "Device"
+msgstr "Eszköz"
+
 msgid "MCCS version"
 msgstr "MCCS-verzió"
 
@@ -200,6 +513,9 @@ msgstr "Az asztal felbontása és frissítési frekvenciája"
 
 msgid "Desktop variable refresh rate"
 msgstr "Az asztal változó frissítési frekvenciája"
+
+msgid "Unavailable on this connection"
+msgstr "Ezen a kapcsolaton nem érhető el"
 
 msgid "Desktop HDR status"
 msgstr "Az asztal HDR-állapota"
@@ -254,7 +570,6 @@ msgstr "Ez a profil egy másik monitorhoz tartozik"
 msgid "Restore monitor profile?"
 msgstr "Visszaállítja a monitorprofilt?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "A visszaállítás leállása előtt {applied} vezérlőelem alkalmazva. {error}"
@@ -280,6 +595,40 @@ msgstr "Grafikus vezérlő"
 msgid "Install the NVIDIA driver"
 msgstr "NVIDIA vezérlő telepítése"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr ""
+"Egyik grafikus illesztőprogram sincs hozzárendelve az észlelt NVIDIA "
+"kártyákhoz."
+
+msgid "{driver} is in use."
+msgstr "A(z) {driver} használatban van."
+
+msgid "Driver for the next boot"
+msgstr "Illesztőprogram a következő indításhoz"
+
+msgid "Apply driver selection"
+msgstr "Illesztőprogram-választás alkalmazása"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "A NVIDIA nem támogat minden észlelt NVIDIA grafikus kártyát."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"Az NVDRIVER még nem minősített minden észlelt NVIDIA grafikus kártyához."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "Az NVDRIVER ideiglenesen nem érhető el a csomagrepótoriumból."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"Az NVDRIVER kísérleti jellegű. Az alapszintű mag a Speciális beállításokban "
+"érhető el."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER verzió {version}"
+
 msgid "GPU unlock"
 msgstr "GPU feloldás"
 
@@ -299,6 +648,9 @@ msgstr "NVIDIA grafikus kártya"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "Támogatja az NVIDIA nyílt kernelmodulját"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Régi NVIDIA grafika"
 
 msgid "GPU unlock working"
 msgstr "A GPU feloldás működik"
@@ -328,7 +680,6 @@ msgstr "Vezérlő eltávolítása és a gyári kernelre való visszatérés"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Ebben a gépben nem érzékelhető NVIDIA grafikus kártya."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -343,7 +694,6 @@ msgstr ""
 "Észleltek NVIDIA grafikus kártyát, de nincs ehhez a számítógéphez közzétett "
 "NVIDIA vezérlő."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -363,28 +713,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "A vezérlő telepítve van. Indítsa újra a befejezéshez."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} grafikus kártyán"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} grafikus kártyán"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Az NVIDIA{version} illesztőprogram használatban van{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "A vezérlő telepítve van, de a kernelmoduljai nincsenek betöltve."
 
-#, rust-format
 msgid " version {version}"
 msgstr " {version} verzió"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " A nouveau-t használni kénytelen kártyák: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI-azonosító {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · eszköz-azonosító {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -455,6 +806,9 @@ msgstr ""
 "A bootmenü hozzáférést biztosít a helyreállításhoz, a részletes indításhoz "
 "és a firmware-beállításokhoz."
 
+msgid "Show the boot menu"
+msgstr "Jelenítse meg a bootmenüt"
+
 msgid "The menu will appear at the next restart."
 msgstr "A menü a következő újraindításkor jelenik meg."
 
@@ -464,11 +818,9 @@ msgstr "A következő újraindítás kihagyja a menüt."
 msgid "The boot entries could not be read."
 msgstr "A rendszerindítási bejegyzések nem olvashatók."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Beállítva: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -476,10 +828,91 @@ msgstr ""
 "Beállítva: {state}. A rendszer továbbra is a kerülő megoldásokkal fut: "
 "{running}; a módosítás alkalmazásához indítsa újra."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Beállítva: {state}. A rendszer a kerülő megoldásokkal fut: {running}."
+
+msgid "Mouse"
+msgstr "Egér"
+
+msgid "Touchpad"
+msgstr "Érintőpad"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "Grafikus tablet"
+
+msgid "No pointing devices connected"
+msgstr "Nincs csatlakoztatva mutatóeszköz"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "A helyi mutatóeszközök ebben a munkamenetben nem érhetők el"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "A tollbemenetet a kompozitor kezeli."
+
+msgid "Connected mice"
+msgstr "Csatlakoztatott egerek"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"Ez az egér a közös alapértelmezett beállításokat használja, mert nem "
+"különíthető el."
+
+msgid "Pointer"
+msgstr "Mutató"
+
+msgid "Scrolling"
+msgstr "Görgetés"
+
+msgid "Buttons and tapping"
+msgstr "Gombok és koppintás"
+
+msgid "Buttons"
+msgstr "Gombok"
+
+msgid "Flat"
+msgstr "Lapos"
+
+msgid "Adaptive"
+msgstr "Adaptív"
+
+msgid "Device default"
+msgstr "Eszköz alapértelmezése"
+
+msgid "Acceleration profile"
+msgstr "Gyorsulási profil"
+
+msgid "Pointer speed"
+msgstr "Mutató sebessége"
+
+msgid "Scroll speed"
+msgstr "Görgetési sebesség"
+
+msgid "Natural scrolling"
+msgstr "Természetes görgetés"
+
+msgid "Left-handed buttons"
+msgstr "Balkezes gombok"
+
+msgid "Middle-click emulation"
+msgstr "Középső kattintás emulálása"
+
+msgid "Tap to click"
+msgstr "Koppintson a kattintáshoz"
+
+msgid "Disable while typing"
+msgstr "Letiltás gépelés közben"
+
+msgid "Use shared setting"
+msgstr "Közös beállítás használata"
 
 msgid "Internet"
 msgstr "Internet"
@@ -490,6 +923,34 @@ msgstr "Fájlok és dokumentumok"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "Adathordozó"
+
+msgid "Web browser"
+msgstr "Webböngésző"
+
+msgid "Email"
+msgstr "E-mail"
+
+msgid "File manager"
+msgstr "Fájlkezelő"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Szöveg"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Lemezképek"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Zene"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Videó"
 
 msgid "No application installed"
 msgstr "Nincs telepített alkalmazás"
@@ -546,7 +1007,6 @@ msgstr "Hálózati és tartalékkiszolgálók"
 msgid "No time server is currently configured."
 msgstr "Jelenleg nincs beállítva időkiszolgáló."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -555,6 +1015,9 @@ msgstr ""
 "{servers}\n"
 "A ConnMan először a csatlakoztatott hálózat által közzétett kiszolgálókat "
 "használja, majd a beállított tartaléklistát."
+
+msgid "Automatic date and time"
+msgstr "Automatikus dátum és idő"
 
 msgid "Time zone"
 msgstr "Időzóna"
@@ -580,6 +1043,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "Helyi idő"
+
+msgid "Hour"
+msgstr "Óra"
+
+msgid "Minute"
+msgstr "Perc"
+
+msgid "Second"
+msgstr "Másodperc"
 
 msgid "Set date and time"
 msgstr "Dátum és idő beállítása"
@@ -608,6 +1080,9 @@ msgstr "Mozaik"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "Stílus"
+
+msgid "Window previews"
+msgstr "Ablakelőnézetek"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Miniatűrök megjelenítése a feladatlistán és a(z) Alt+Tab-ban."
@@ -692,7 +1167,6 @@ msgstr "nincs beállítva nyomtató"
 msgid "1 printer is configured"
 msgstr "1 nyomtató van beállítva"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} nyomtató van beállítva"
 
@@ -702,11 +1176,9 @@ msgstr "nincs észlelve szkenner"
 msgid "1 scanner detected"
 msgstr "1 szkenner észlelve"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} szkenner észlelve"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "A nyomtatás be van kapcsolva, {printers}, {scanners}."
 
@@ -745,6 +1217,9 @@ msgstr " · nem fogad feladatokat"
 msgid "Print test page"
 msgstr "Tesztlap nyomtatása"
 
+msgid "UFLinux test page"
+msgstr "UFLinux tesztoldal"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Szüneteltetés"
@@ -760,7 +1235,6 @@ msgstr "Alapértelmezettként beállítás"
 msgid "Remove"
 msgstr "Eltávolítás"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -854,6 +1328,13 @@ msgstr "Cím szükséges"
 msgid "The address cannot contain spaces"
 msgstr "A cím nem tartalmazhat szóközöket"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"A címnek ipp://, https://, socket://, lpd://, smb://, dnssd:// vagy hp: "
+"kezdődnie kell"
+
 msgid "Desktop sharing"
 msgstr "Asztal megosztása"
 
@@ -897,7 +1378,6 @@ msgstr "Státusz frissítése"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "A Moonlight nem adott párosító PIN-kódot."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -920,7 +1400,6 @@ msgstr "A Moonlight ki van kapcsolva"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Telepítse az uflinux-rds-moonlight csomagot a Moonlight használatához."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Párosítási kérelem ettől: {client}"
 
@@ -930,14 +1409,12 @@ msgstr "A Moonlight-ban megjelenő PIN-kód"
 msgid "Enter client PIN"
 msgstr "Enter kliens PIN-kódja"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "A {client} ügyfél visszavonása"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "A Távoli asztal szolgáltatás nincs telepítve erre a rendszerre."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "A távoli asztal be van kapcsolva, és a(z) {port} porton fogad kapcsolatokat."
@@ -945,6 +1422,9 @@ msgstr ""
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "A távoli asztal ki van kapcsolva."
+
+msgid "Share this desktop"
+msgstr "Ezen asztali környezet megosztása"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1042,7 +1522,6 @@ msgstr "RemoteFX engedélyezése"
 msgid "Hardware acceleration"
 msgstr "Hardveres gyorsítás"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Hardveres kódoló észlelve: {device}."
 
@@ -1084,7 +1563,6 @@ msgstr "Munkamenet befejezése"
 msgid "Native client"
 msgstr "Natív kliens"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · kapcsolódva {since} óta"
 
@@ -1178,7 +1656,6 @@ msgstr "Háttérszoftver"
 msgid "GPU screen recorder"
 msgstr "GPU-s képernyőrögzítő"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr "{state} — {formats} képformátum, {codecs} kodek, {containers} konténer"
@@ -1201,9 +1678,6 @@ msgstr "A rögzítő ellenőrzése…"
 msgid "Refresh"
 msgstr "Frissít"
 
-msgid "Keyboard shortcuts"
-msgstr "Billentyűparancsok"
-
 msgid "Open the capture tool"
 msgstr "Rögzítőeszköz megnyitása"
 
@@ -1219,12 +1693,9 @@ msgstr "A szöveg automatikus igazítása a kijelzőhöz"
 msgid "Align letters to pixels for small text"
 msgstr "A betűk pixelre igazítása kis szövegnél"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Szöveg"
-
 msgid "Some applications need to be reopened to show changes."
-msgstr "Egyes alkalmazásokat újra meg kell nyitni a módosítások megjelenítéséhez."
+msgstr ""
+"Egyes alkalmazásokat újra meg kell nyitni a módosítások megjelenítéséhez."
 
 msgid "Natural"
 msgstr "Természetes"
@@ -1252,8 +1723,290 @@ msgstr "Szöveg előnézete"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Árvíztűrő tükörfúrógép."
 
-msgid "Window snapping"
-msgstr "Ablakok illesztése"
+msgid "Blue"
+msgstr "Kék"
+
+msgid "Teal"
+msgstr "Türkiz"
+
+msgid "Green"
+msgstr "Zöld"
+
+msgid "Yellow"
+msgstr "Sárga"
+
+msgid "Orange"
+msgstr "Narancssárga"
+
+msgid "Red"
+msgstr "Piros"
+
+msgid "Pink"
+msgstr "Rózsaszín"
+
+msgid "Purple"
+msgstr "Lila"
+
+msgid "Slate"
+msgstr "Palaszürke"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"A téma alkalmazva. A színek frissítéséhez indítsa újra az alkalmazásokat és "
+"a böngészőt."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Visszavonás"
+
+msgid "Accent color"
+msgstr "Kiemelőszín"
+
+msgid "Themes"
+msgstr "Témák"
+
+msgid "Custom themes"
+msgstr "Egyéni témák"
+
+msgid "Duplicate"
+msgstr "Másolat készítése"
+
+msgid "Edit"
+msgstr "Szerkesztés"
+
+msgid "Import…"
+msgstr "Importálás…"
+
+msgid "Export…"
+msgstr "Exportálás…"
+
+msgid "Delete"
+msgstr "Törlés"
+
+msgid "Create theme"
+msgstr "Téma létrehozása"
+
+msgid "Copy"
+msgstr "Másolás"
+
+msgid "Blur and transparency"
+msgstr "Elmosás és átlátszóság"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr ""
+"A magas kontraszt ideiglenesen letiltja az egyéni színeket és az elmosást."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Ez a téma mindig tömör hátteret használ."
+
+msgid "This theme always uses transparency."
+msgstr "Ez a téma mindig átlátszóságot használ."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Lágyítja a panelek és támogatott vezérlők mögötti hátteret."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr ""
+"Az egyenletes hátterek hardveres elmosás elérhetőségéig használatban "
+"maradnak."
+
+msgid "Flatpak themes"
+msgstr "Flatpak-témák"
+
+msgid "Restore default theme"
+msgstr "Alapértelmezett téma visszaállítása"
+
+msgid "Delete this theme?"
+msgstr "Törli ezt a témát?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Az asztal visszaáll az alapértelmezett palettára."
+
+msgid "UFlinux themes"
+msgstr "UFlinux-témák"
+
+msgid "Choose a local file."
+msgstr "Válasszon helyi fájlt."
+
+msgid "Invalid theme file"
+msgstr "Érvénytelen témafájl"
+
+msgid "Custom theme"
+msgstr "Egyéni téma"
+
+msgid "Name"
+msgstr "Név"
+
+msgid "Follow system"
+msgstr "Rendszer követése"
+
+msgid "Always on"
+msgstr "Mindig bekapcsolva"
+
+msgid "Always off"
+msgstr "Mindig kikapcsolva"
+
+msgid "Transparency"
+msgstr "Átlátszóság"
+
+msgid "Light"
+msgstr "Világos"
+
+msgid "Dark"
+msgstr "Sötét"
+
+msgid "Window"
+msgstr "Ablak"
+
+msgid "View"
+msgstr "Nézet"
+
+msgid "Sidebar"
+msgstr "Oldalsáv"
+
+msgid "Header bar"
+msgstr "Fejlécsor"
+
+msgid "Card"
+msgstr "Kártya"
+
+msgid "Window transparency (%)"
+msgstr "Ablak átlátszósága (%)"
+
+msgid "Window background"
+msgstr "Ablak háttér"
+
+msgid "Main content"
+msgstr "Fő tartalom"
+
+msgid "Sidebar transparency (%)"
+msgstr "Oldalsáv átlátszósága (%)"
+
+msgid "Header bars"
+msgstr "Fejlécsávok"
+
+msgid "Cards"
+msgstr "Kártyák"
+
+msgid "Dialogs"
+msgstr "Párbeszédablakok"
+
+msgid "Buttons and inputs"
+msgstr "Gombok és beviteli mezők"
+
+msgid "Desktop transparency (%)"
+msgstr "Asztal átlátszósága (%)"
+
+msgid "Start menu"
+msgstr "Indítómenü"
+
+msgid "Quick settings"
+msgstr "Gyors beállítások"
+
+msgid "Menus and popovers"
+msgstr "Menük és felugrók"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "Értesítések"
+
+msgid "Volume and brightness"
+msgstr "Hangerő és fényerő"
+
+msgid "Overview and snap layouts"
+msgstr "Áttekintés és illesztési elrendezések"
+
+msgid "Lock and sign-in cards"
+msgstr "Zár és bejelentkezési kártyák"
+
+msgid "Reset transparency levels"
+msgstr "Átlátszósági szintek alaphelyzetbe"
+
+msgid "Save and apply"
+msgstr "Mentés és alkalmazás"
+
+msgid "That theme name is already in use."
+msgstr "Ez a témanév már használatban van."
+
+msgid "The theme library is full."
+msgstr "A témakönyvtár megtelt."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Témák alkalmazása Flatpak-alkalmazásokra"
+
+msgid "No Flatpak apps installed."
+msgstr "Nincsenek telepített Flatpak-alkalmazások."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "A teljes GTK 3 stílushoz telepítse mindkét adw-gtk3 Flatpak-témát."
+
+msgid "Could not list Flatpak apps."
+msgstr "A Flatpak-alkalmazások listája nem jeleníthető meg."
+
+msgid "Sign-in theme"
+msgstr "Bejelentkezési téma"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Mindenkinél érvényes a helyi és a Moonlight-bejelentkezésre. Az egyéni "
+"színek másolatban erre az eszközre kerülnek."
+
+msgid "Theme"
+msgstr "Téma"
+
+msgid "Sign-in theme saved"
+msgstr "Bejelentkezési téma mentve"
+
+msgid "Desktop layout applied"
+msgstr "Az asztal elrendezése alkalmazva"
+
+msgid "Bottom"
+msgstr "Alul"
+
+msgid "Left"
+msgstr "Balra"
+
+msgid "Right"
+msgstr "Jobbra"
+
+msgid "Top"
+msgstr "Felül"
+
+msgid "Dock position"
+msgstr "Dokk helye"
+
+msgid "Taskbar position"
+msgstr "Tálca helye"
+
+msgid "Automatically hide dock"
+msgstr "a dokk automatikus elrejtése"
+
+msgid "Global menu"
+msgstr "Globális menü"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Támogatott alkalmazásmenük megjelenítése a felső panelen"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Húzzon egy ablakot felül középre, majd engedje el egy mozaik fölött. A "
+"maximalizáláshoz húzza a felső szegély másik részére."
+
+msgid "Tiling flyout"
+msgstr "Csempézés lenyíló"
+
+msgid "Show drag indicator"
+msgstr "Húzás jelző megjelenítése"
+
+msgid "Placement preview"
+msgstr "Elhelyezési előnézet"
+
+msgid "Enable keyboard shortcut"
+msgstr "Billentyűparancs engedélyezése"
 
 msgid "Low"
 msgstr "Alacsony"
@@ -1272,14 +2025,14 @@ msgstr "Aktiválási érzékenység"
 msgid "Window gaps"
 msgstr "Ablakok közti hézagok"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Hézag az illesztett ablakok körül, logikai képpontban"
+
 msgid "Layouts"
 msgstr "Elrendezések"
 
 msgid "New Layout"
 msgstr "Új elrendezés"
-
-msgid "Restore Defaults"
-msgstr "Alapértelmezések visszaállítása"
 
 msgid "Restore default layouts and settings?"
 msgstr "Visszaállítja az alapértelmezett elrendezéseket és beállításokat?"
@@ -1291,7 +2044,9 @@ msgstr "Ez eltávolítja az egyedi elrendezéseit."
 msgid "Restore"
 msgstr "Visszaállítás"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout} megjelenítése"
+
 msgid "{layout} options"
 msgstr "{layout} beállításai"
 
@@ -1303,6 +2058,12 @@ msgstr "Mozgatás későbbre"
 
 msgid "Delete layout?"
 msgstr "Törli az elrendezést?"
+
+msgid "Tile {number}"
+msgstr "{number}. csempe"
+
+msgid "Divider {number}"
+msgstr "Elválasztó {number}"
 
 msgid "Edit Layout"
 msgstr "Elrendezés szerkesztése"
@@ -1323,10 +2084,6 @@ msgstr "Csempe vagy szétválasztó"
 
 msgid "Divider position in percent"
 msgstr "Szétválasztó pozíciója százalékban"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Visszavonás"
 
 msgid "Merge"
 msgstr "Egyesítés"
@@ -1371,9 +2128,6 @@ msgstr "Felhasználói fiókok elrejtése a bejelentkezési képernyőn"
 
 msgid "Administrator"
 msgstr "Rendszergazda"
-
-msgid "Standard"
-msgstr "Szabványos"
 
 msgid "No local profile"
 msgstr "Nincs helyi profil"
@@ -1481,7 +2235,6 @@ msgstr "A jelszavak nem egyeznek."
 msgid "The current password is too long."
 msgstr "A jelenlegi jelszó túl hosszú."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1494,7 +2247,6 @@ msgstr "Törli véglegesen ezeket a fájlokat?"
 msgid "Delete Files"
 msgstr "Fájlok törlése"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "A rendszergazda visszaállíthatja a fájlokat innen: {path}."
 
@@ -1531,13 +2283,18 @@ msgstr "Próbáljon meg más keresést."
 msgid "This setting is unavailable on this device."
 msgstr "Ez a beállítás nem érhető el ezen az eszközön."
 
+msgid "Connectivity"
+msgstr "Kapcsolódás"
+
+msgid "Personalization"
+msgstr "Személyre szabás"
+
+msgid "System"
+msgstr "Rendszer"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "Alkalmaz"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "Beállítások"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1545,6 +2302,9 @@ msgstr "Beállítások keresése"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Az ablakhézagoknak 0 és 128 képpont között kell lenniük"
+
+msgid "Incoming"
+msgstr "Befelé"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "A Bluetooth-szolgáltatások keresése az sdptool eszközt igényli"
@@ -1603,9 +2363,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Képernyő"
-
-msgid "Window"
-msgstr "Ablak"
 
 msgid "Area"
 msgstr "Terület"
@@ -1741,6 +2498,9 @@ msgstr "Ez a számítógép"
 msgid "Recycle Bin"
 msgstr "Lomtár"
 
+msgid "Unknown theme or accent"
+msgstr "Ismeretlen téma vagy kiemelőszín"
+
 msgid "Text Document"
 msgstr "Szövegdokumentum"
 
@@ -1828,7 +2588,6 @@ msgstr "Nem érhető el felhasználói D-Bus munkamenet"
 msgid "Applications could not be loaded"
 msgstr "Az alkalmazások nem tölthetők be"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "A Beállítások nem nyitható meg: {error}"
 
@@ -1871,12 +2630,20 @@ msgstr "Megjelenítés a fájlokban"
 msgid "Move to Trash"
 msgstr "Áthelyezés a Kukába"
 
+msgid "More"
+msgstr "Több"
+
+msgid "Missing panel name"
+msgstr "Hiányzik a panel neve"
+
+msgid "Unknown panel: {panel}"
+msgstr "Ismeretlen panel: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Az asztali környezet leáll"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "Értesítések"
+msgid "UFlinux Desktop"
+msgstr "UFlinux asztal"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1901,16 +2668,84 @@ msgstr "Összecsukás"
 msgid "Mute banners from this app"
 msgstr "Ez az alkalmazás felugró ablakainak némítása"
 
+msgid "On-screen display"
+msgstr "Képernyőmegjelenítés"
+
+msgid "Built-in display"
+msgstr "Beépített kijelző"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Hang"
+
+msgid "Volume"
+msgstr "Hangerő"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Fényerő"
+
 msgid "Search apps and files"
 msgstr "Alkalmazások és fájlok keresése"
 
 msgid "Search apps"
 msgstr "Alkalmazások keresése"
 
+msgid "Rename folder"
+msgstr "Mappa átnevezése"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "Vissza"
+
+msgid "Show applications"
+msgstr "Alkalmazások megjelenítése"
+
+msgid "New window"
+msgstr "Új ablak"
+
+msgid "Unpin from taskbar"
+msgstr "Kitűzés eltávolítása a tálcáról"
+
+msgid "Pin to taskbar"
+msgstr "Kitűzés a tálcára"
+
+msgid "Remove from folder"
+msgstr "Eltávolítás a mappából"
+
+msgid "Remove folder"
+msgstr "Mappa eltávolítása"
+
+msgid "Folder"
+msgstr "Mappa"
+
+msgid "Files and folders"
+msgstr "Fájlok és mappák"
+
+msgid "Could not open file"
+msgstr "A fájl nem nyitható meg"
+
+msgid "Searching…"
+msgstr "Keresés…"
+
+msgid "No results"
+msgstr "Nincs találat"
+
+msgid "Close"
+msgstr "Bezárás"
+
+msgid "The application layout changed on disk"
+msgstr "Az alkalmazáselrendezés megváltozott a lemezen"
+
+msgid "Could not save application layout"
+msgstr "Az alkalmazáselrendezés nem menthető"
+
+msgid "Application layout writer stopped"
+msgstr "Az alkalmazáselrendezés-író leállt"
+
 msgid "Show 1 hidden icon"
 msgstr "1 rejtett ikon megjelenítése"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} rejtett ikon megjelenítése"
 
@@ -1920,26 +2755,19 @@ msgstr "Nem sikerült menteni a feladatsor indítóit"
 msgid "Application unavailable"
 msgstr "Az alkalmazás nem érhető el"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "A(z) {id} nem található. A rögzítés feloldásához kattintson jobb gombbal az "
 "ikonjára."
 
+msgid "Could not launch application"
+msgstr "Az alkalmazás nem indítható"
+
 msgid "Close window"
 msgstr "Ablak bezárása"
 
-msgid "New Window"
-msgstr "Új ablak"
-
 msgid "Activate"
 msgstr "Aktiválás"
-
-msgid "Unpin from taskbar"
-msgstr "Kitűzés eltávolítása a tálcáról"
-
-msgid "Pin to taskbar"
-msgstr "Kitűzés a tálcára"
 
 msgid "Close all windows"
 msgstr "Minden ablak bezárása"
@@ -1953,14 +2781,17 @@ msgstr "Indítás"
 msgid "Search (Super+S)"
 msgstr "Keresés (Super+S)"
 
-msgid "Search"
-msgstr "Keresés"
-
 msgid "Overview (Super+Tab)"
 msgstr "Áttekintés (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Asztal megjelenítése (Super+D)"
+
+msgid "Activities"
+msgstr "Tevékenységek"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux dokk"
 
 msgid "Hidden icons"
 msgstr "Rejtett ikonok"
@@ -1971,7 +2802,6 @@ msgstr "Bluetooth ki"
 msgid "Bluetooth on"
 msgstr "Bluetooth be"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} kapcsolódva"
 
@@ -1988,14 +2818,26 @@ msgstr "Előző ablak"
 msgid "Next window"
 msgstr "Következő ablak"
 
-msgid "Stop recording"
-msgstr "Felvétel leállítása"
+msgid "Close {title}"
+msgstr "{title} bezárása"
+
+msgid "Preview of {title}"
+msgstr "A(z) {title} előnézete"
 
 msgid "Pause recording"
 msgstr "Felvétel szüneteltetése"
 
+msgid "Stop recording"
+msgstr "Felvétel leállítása"
+
+msgid "Resume recording"
+msgstr "Felvétel folytatása"
+
 msgid "Starting…"
 msgstr "Indítás…"
+
+msgid "Software encoding"
+msgstr "Szoftveres kódolás"
 
 msgid "Capture worker stopped"
 msgstr "A rögzítés háttérfolyamata leállt"
@@ -2022,6 +2864,12 @@ msgstr "Betöltés…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Mutatóeszközök"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "Ki­jel­zők"
@@ -2033,10 +2881,6 @@ msgstr "Hang"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "Energiagazdálkodás"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Performance"
-msgstr "Teljesítmény"
 
 msgid "Default Applications"
 msgstr "Alapértelmezett alkalmazások"
@@ -2051,9 +2895,6 @@ msgstr "Felhasználók"
 msgid "Appearance"
 msgstr "Megjelenés"
 
-msgid "Desktop"
-msgstr "Asztali számítógép"
-
 msgid "Window Tiling"
 msgstr "Ablakok csempézése"
 
@@ -2064,9 +2905,6 @@ msgstr "Képernyőrögzítés"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "Távoli asztal"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA Grafikus vezérlő"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -2107,9 +2945,11 @@ msgstr ""
 "A beállítások szolgáltatás nem tudott elindulni. Ellenőrizze a munkamenet D-"
 "Bus kapcsolatát és a szolgáltatás csomagját."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Az asztali hitelesítési ügynök nem indítható el: {error}"
+
+msgid "The connection is no longer available"
+msgstr "A kapcsolat már nem érhető el"
 
 msgid "Loading settings…"
 msgstr "Beállítások betöltése…"
@@ -2172,6 +3012,48 @@ msgstr "Részben lefordítva · Angol visszaesés"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "A(z) UFlinux angol nyelvet használ, ahol a fordítás nem érhető el"
 
+msgid "Invalid window list"
+msgstr "Érvénytelen ablaklista"
+
+msgid "Capture cancelled"
+msgstr "Képernyőkép készítése megszakítva"
+
+msgid "Missing session object"
+msgstr "Munkamenet-objektum hiányzik"
+
+msgid "Missing stream object"
+msgstr "Folyam-objektum hiányzik"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-képkocka nem érhető el"
+
+msgid "Invalid window crop"
+msgstr "Érvénytelen ablak kivágás"
+
+msgid "Frame exceeds capture limit"
+msgstr "A képkocka meghaladja a rögzítési korlátot"
+
+msgid "Invalid window stride"
+msgstr "Érvénytelen ablaklépés"
+
+msgid "Missing capture pipeline"
+msgstr "Kimentési folyamat hiányzik"
+
+msgid "Missing frame sink"
+msgstr "Képkocka-cél hiányzik"
+
+msgid "No frame format"
+msgstr "Nincs képkocka-formátum"
+
+msgid "No frame"
+msgstr "Nincs képkocka"
+
+msgid "Invalid capture region"
+msgstr "Érvénytelen rögzítési tartomány"
+
+msgid "Truncated PipeWire frame"
+msgstr "A PipeWire képkocka csonka"
+
 msgid "Output"
 msgstr "Kimenet"
 
@@ -2205,9 +3087,6 @@ msgstr "Kimeneti hangerő"
 msgid "Device profiles"
 msgstr "Eszközprofilok"
 
-msgid "Applications"
-msgstr "Alkalmazások"
-
 msgid "Applications using this device will appear here."
 msgstr ""
 "Azokat az alkalmazásokat, amelyek ezt az eszközt használják, itt látja."
@@ -2215,8 +3094,8 @@ msgstr ""
 msgid "Mute application"
 msgstr "Alkalmazás némítása"
 
-msgid "Volume"
-msgstr "Hangerő"
+msgid "Mute"
+msgstr "Némítás"
 
 msgid "Balance (left → right)"
 msgstr "Egyensúly (bal → jobb)"
@@ -2229,10 +3108,6 @@ msgstr "Bemeneti eszköz kiválasztása"
 
 msgid "Choose output device"
 msgstr "Kimeneti eszköz kiválasztása"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "Vissza"
 
 msgid "(selected)"
 msgstr "(kiválasztva)"
@@ -2267,11 +3142,9 @@ msgstr "Rádió kikapcsolva · ellenőrizze a repülőgép módot"
 msgid "No devices connected"
 msgstr "Nincs csatlakoztatott eszköz"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Csatlakoztatva · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} eszköz csatlakoztatva"
@@ -2286,7 +3159,6 @@ msgstr "Fogadás leállítása"
 msgid "Receive Files"
 msgstr "Fájlok fogadása"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Párosítás a(z) {device}-val"
 
@@ -2364,12 +3236,8 @@ msgstr "Cím és előnézet"
 msgid "Show"
 msgstr "Megjelenítés"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Eszköz modul · {module}"
-
-msgid "Name"
-msgstr "Név"
 
 msgid "Rename"
 msgstr "Átnevezés"
@@ -2383,14 +3251,14 @@ msgstr "Eszköz megbízhatónak jelölése"
 msgid "Forget Device…"
 msgstr "Eszköz elfelejtése…"
 
-msgid "Forget Device?"
-msgstr "Eszköz elfelejtése?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Ez eltávolítja a párosítást és a mentett beállításokat. Újra párosítania "
 "kell."
+
+msgid "Forget Device?"
+msgstr "Eszköz elfelejtése?"
 
 msgid "Forget Device"
 msgstr "Eszköz elfelejtése"
@@ -2398,18 +3266,15 @@ msgstr "Eszköz elfelejtése"
 msgid "Send via Bluetooth"
 msgstr "Küldés a(z) Bluetooth-val"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Válasszon párosított eszközt {count} fájlhoz"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Kapcsolja be a(z) Bluetooth-t, és először párosítson egy eszközt."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · töltés"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2427,9 +3292,6 @@ msgstr "Alapértelmezett beállítása"
 
 msgid "Unmute"
 msgstr "Némítás feloldása"
-
-msgid "Mute"
-msgstr "Némítás"
 
 msgid "Refresh live readings"
 msgstr "Élő mérések frissítése"
@@ -2470,7 +3332,6 @@ msgstr "Párosítás"
 msgid "Presets"
 msgstr "Előbeállítások"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Utolsó kapcsolat · {time}"
 
@@ -2576,6 +3437,11 @@ msgstr ""
 "előbeállítás a lejátszás megnyitásakor lép életbe. A kapcsolati előbeállítás "
 "a megfelelő utolsó áramlás bezárásakor tér vissza."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Ez a felbontás és frissítési frekvencia csak egy frissítési módot tesz "
+"lehetővé."
+
 msgid "Display layout"
 msgstr "Megjelenítési elrendezés"
 
@@ -2623,6 +3489,27 @@ msgstr "Tájolás"
 msgid "Variable refresh rate"
 msgstr "Változó frissítési ráta"
 
+msgid "High dynamic range (HDR)"
+msgstr "Nagy dinamikatartomány (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"HDR-mód nem érhető el. Ha a DisplayPort MST engedélyezve van, próbálja az "
+"SST-t."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Ehhez a kapcsolathoz nem érhető el HDR-mód."
+
+msgid "6-bit color (SDR only)"
+msgstr "6 bites szín (csak SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Csökkenti a színpontosságot, hogy egyes kijelzőkön nagyobb felbontás vagy "
+"frissítési gyakoriság legyen használható."
+
 msgid "Position"
 msgstr "Pozíció"
 
@@ -2635,14 +3522,9 @@ msgstr "Függőleges pozíció"
 msgid "Apply display settings"
 msgstr "Megjelenítési beállítások alkalmazása"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Fényerő"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Nem található vezérelhető háttérvilágítású vagy DDC/CI kijelző."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2760,7 +3642,6 @@ msgstr "Kapcsolódás meghiúsult"
 msgid "Disconnected"
 msgstr "Kapcsolat bontva"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2774,6 +3655,15 @@ msgstr "Eltávolítja ezt a VPN-kapcsolatot?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "A konfigurációból hiányzik egy [Interface] érték"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "A konfigurációból hiányzik egy [Peer] érték"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "A konfigurációból hiányzik a [Peer] végpont"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "A [Peer] végpontnak nincs gazdagépe"
+
 msgid "Import WireGuard configuration"
 msgstr "WireGuard-konfiguráció importálása"
 
@@ -2786,7 +3676,6 @@ msgstr "A konfigurációnak UTF-8 kódolású szövegnek kell lennie"
 msgid "The configuration file is too large"
 msgstr "A konfigurációs fájl túl nagy"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2845,7 +3734,6 @@ msgstr "Nem található Wi-Fi hálózat"
 msgid "No wired connections"
 msgstr "Nincsenek vezetékes kapcsolatok"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} további hálózat nem szerepel a listán"
@@ -2854,7 +3742,6 @@ msgstr[1] "{count} további hálózat nem szerepel a listán"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi hitelesítés"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Csatlakozás a(z) {network} hálózathoz"
 
@@ -2880,7 +3767,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Kapcsolat"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2957,7 +3843,6 @@ msgstr "További útvonalak…"
 msgid "Forget this connection"
 msgstr "Ez a kapcsolat elfelejtése"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3035,14 +3920,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Útvonal eltávolítása"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} a {gateway} keresztül · metrika: {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nincs aktív útvonal ehhez a felülethez."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3058,6 +3941,17 @@ msgstr "Tanúsítvány vagy privát kulcs importálása"
 
 msgid "Cannot read certificate"
 msgstr "A tanúsítvány nem olvasható"
+
+msgid "Certificate must be PEM text"
+msgstr "A tanúsítványnak PEM-szövegnek kell lennie"
+
+msgid "Certificate file is too large"
+msgstr "A tanúsítványfájl túl nagy"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"A tanúsítvány/kulcs nem importálható; használjon 128 KiB-nál kisebb "
+"PEM-fájlt"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Vállalati Wi-Fi"
@@ -3190,6 +4084,12 @@ msgstr ""
 "Percenkénti műveletek. Zérusra állítva letiltja. Az élő munkamenet kihagyja "
 "az automatikus szüneteltetést."
 
+msgid "Plugged in"
+msgstr "Csatlakoztatva"
+
+msgid "Battery"
+msgstr "Akkumulátor"
+
 msgid "Dim backlight"
 msgstr "Háttérvilágítás tompítása"
 
@@ -3204,6 +4104,18 @@ msgstr "A felfüggesztés nem érhető el ezen a rendszeren."
 
 msgid "Apply inactivity settings"
 msgstr "A tehetetlenség beállításainak alkalmazása"
+
+msgid "Checking whether this action is available…"
+msgstr "Ellenőrzés, hogy ez a művelet elérhető-e…"
+
+msgid "Authorization may be required"
+msgstr "A művelethez jogosultságra lehet szükség"
+
+msgid "This action is unavailable on this system"
+msgstr "Ez a művelet nem érhető el ezen a rendszeren"
+
+msgid "Session manager unavailable"
+msgstr "A munkamenetkezelő nem érhető el"
 
 msgid "On battery"
 msgstr "Akkumulátorral"
@@ -3223,6 +4135,48 @@ msgstr "Nem tölt"
 msgid "Unknown charge"
 msgstr "Ismeretlen töltöttség"
 
+msgid "CPU package {package}"
+msgstr "CPU foglalat {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} teljesítménykorlát"
+
+msgid "Restore default"
+msgstr "Alapértelmezés visszaállítása"
+
+msgid "Restore original"
+msgstr "Eredeti visszaállítása"
+
+msgid "Power limits"
+msgstr "Teljesítménykorlátok"
+
+msgid "Checking device power limits…"
+msgstr "Eszköz teljesítménykorlátjainak ellenőrzése…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "Ezen a rendszeren nem találók állítható teljesítménykorlátok."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"A firmware vagy a energiagazdálkodási mód váltása visszaállíthatja ezeket a "
+"korlátokat."
+
+msgid "Power limit"
+msgstr "Teljesítménykorlát"
+
+msgid "Power limit device"
+msgstr "Teljesítménykorlát-eszköz"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu alkalmazások grafikus kártya vezérlő energiatakarékos nagy teljesítmény "
+"integrált diszkrét grafika prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3232,8 +4186,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "vezetékkel lan internet dns proxy ip cím útvonalak"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"eszköz hozzáadása párosítás keresés csatlakoztatás eszközök fejhallgató "
+"fülhallgató rádió zajszűrés anc"
+
 msgid "send transfer obex sharing"
 msgstr "küldés átvitel obex megosztás"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "tapintási rezgés érzékelők gamepad kiszolgáló Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"egér érintőpad trackpoint trackball grafika tablet toll gyorsulás lapos "
+"adaptív mutató sebesség természetes görgetés"
 
 msgid "wireguard import tunnel"
 msgstr "wireguard import alagút"
@@ -3255,6 +4226,9 @@ msgstr "forgatás elforgatás"
 
 msgid "vrr adaptive sync"
 msgstr "vrr adaptív szinkronizálás"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "háttérfény ddc"
@@ -3280,14 +4254,14 @@ msgstr "Alkalmazási hangerő"
 msgid "mixer stream playback"
 msgstr "keverő áramlás lejátszás"
 
-msgid "Battery"
-msgstr "Akkumulátor"
-
 msgid "charge energy"
 msgstr "töltés energia"
 
 msgid "saver balanced performance profile tlp"
 msgstr "kímélő kiegyensúlyozott teljesítmény profil tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp teljesítménykorlát watt watt cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "nyomás leállítás felfüggesztés"
@@ -3313,20 +4287,11 @@ msgstr "Indítási menü"
 msgid "boot recovery console firmware"
 msgstr "indítás helyreállítás konzol firmware"
 
-msgid "Web browser"
-msgstr "Webböngésző"
-
 msgid "internet http https"
 msgstr "internet http https"
 
-msgid "Email"
-msgstr "E-mail"
-
 msgid "mail mailto"
 msgstr "levél mailto"
-
-msgid "File manager"
-msgstr "Fájlkezelő"
 
 msgid "files folders directory"
 msgstr "fájlok mappák könyvtár"
@@ -3334,29 +4299,14 @@ msgstr "fájlok mappák könyvtár"
 msgid "editor documents"
 msgstr "szerkesztő dokumentumok"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "nézegető dokumentumok"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Lemezképek"
 
 msgid "photos pictures"
 msgstr "fotók képek"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Zene"
-
 msgid "player audio"
 msgstr "lejátszó hang"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Videó"
 
 msgid "player movies"
 msgstr "lejátszó filmek"
@@ -3375,9 +4325,6 @@ msgstr "terület dátum szám formátum pénznem"
 
 msgid "keyboard layout variant input"
 msgstr "billentyűzet elrendezés változat bevitel"
-
-msgid "Automatic date and time"
-msgstr "Automatikus dátum és idő"
 
 msgid "clock sntp synchronization sync"
 msgstr "óra sntp szinkronizálás szinkron"
@@ -3413,6 +4360,21 @@ msgstr "bejelentkezés háttérképek képek üdvözlőképernyő"
 msgid "theme dark light color scheme"
 msgstr "téma sötét világos színvilág"
 
+msgid "colors presets custom palette import export"
+msgstr "színek előbeállítások egyéni paletta importálás exportálás"
+
+msgid "highlight swatches"
+msgstr "kiemelés színminták"
+
+msgid "effects translucent glass"
+msgstr "effektusok áttetsző üveg"
+
+msgid "application colors"
+msgstr "alkalmazás színei"
+
+msgid "login greeter colors"
+msgstr "bejelentkezési képernyő színei"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "betű szöveg simítás hinting természetes kiegyensúlyozott éles"
 
@@ -3428,65 +4390,44 @@ msgstr "Kép illesztése"
 msgid "crop stretch tile"
 msgstr "vágás nyújtás csempézés"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"feladatsor dokk helye automatikus elrejtés globális menü UFlinux Eleven Gate "
+"GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "animáció illesztés"
+
 msgid "files apps launcher box icon hidden"
 msgstr "fájlok alkalmazások indító mező ikon rejtett"
-
-msgid "Show search in Start menu"
-msgstr "Keresés megjelenítése a Start menüben"
 
 msgid "launcher box hide show"
 msgstr "indító keresőmező elrejtés megjelenítés"
 
-msgid "Overview button"
-msgstr "Áttekintés gomb"
-
 msgid "windows spread super tab"
 msgstr "ablakok szétterjesztés super tab"
-
-msgid "Show desktop button"
-msgstr "Asztal megjelenítése gomb"
 
 msgid "minimize restore super d"
 msgstr "kicsinyítés visszaállítás super d"
 
-msgid "Running apps"
-msgstr "Futtatott alkalmazások"
-
 msgid "current all taskbar workspaces"
 msgstr "jelenlegi minden feladat­sor munkaterületek"
-
-msgid "Include files"
-msgstr "Fájlok belefoglalása"
 
 msgid "documents folders index"
 msgstr "dokumentumok mappák index"
 
-msgid "Include hidden files"
-msgstr "Rejtett fájlok belefoglalása"
-
 msgid "dotfiles"
 msgstr "pontfájlok"
-
-msgid "Search file contents"
-msgstr "Fájltartalom keresése"
 
 msgid "index full text"
 msgstr "index teljes szöveg"
 
-msgid "Desktops"
-msgstr "Asztalok"
-
 msgid "dynamic single virtual workspaces"
 msgstr "dinamikus egyetlen virtuális munkaterületek"
 
-msgid "Open Overview from a hot corner"
-msgstr "Áttekintés megnyitása egy forró sarokból"
-
 msgid "overview mouse"
 msgstr "áttekintés egér"
-
-msgid "Hot corner"
-msgstr "Forró sarok"
 
 msgid "position top left right bottom"
 msgstr "pozíció bal felső jobb alsó"
@@ -3494,59 +4435,29 @@ msgstr "pozíció bal felső jobb alsó"
 msgid "delay milliseconds"
 msgstr "késleltetés milliszekundum"
 
-msgid "Reduced motion"
-msgstr "Csökkentett mozgás"
-
 msgid "animation accessibility software rendering"
 msgstr "animáció hozzáférhetőség szoftveres renderelés"
-
-msgid "Open windows"
-msgstr "Ablakok megnyitása"
 
 msgid "animations"
 msgstr "animációk"
 
-msgid "Close windows"
-msgstr "Ablakok bezárása"
-
-msgid "Minimize and restore"
-msgstr "Kicsinyítés és visszaállítás"
-
-msgid "Switch desktops"
-msgstr "Asztalok váltása"
-
 msgid "workspace animation slide"
 msgstr "munkatér csúszás animáció"
-
-msgid "Overview"
-msgstr "Áttekintés"
 
 msgid "spread windows animation"
 msgstr "ablakok szétterjesztés animáció"
 
-msgid "Shell popups"
-msgstr "Shell felugró ablakok"
-
 msgid "menu animation"
 msgstr "menü animáció"
 
-msgid "Tiling flyout"
-msgstr "Csempézés lenyíló"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "snap elrendezések ablakok húzás tetején asszisztens"
-
-msgid "Show drag indicator"
-msgstr "Húzás jelző megjelenítése"
 
 msgid "window tiling guide"
 msgstr "ablak csempézés útmutató"
 
 msgid "tiling trigger"
 msgstr "csempézés kiváltó"
-
-msgid "Placement preview"
-msgstr "Elhelyezési előnézet"
 
 msgid "snap highlight"
 msgstr "snap kiemelés"
@@ -3612,9 +4523,6 @@ msgstr "Hangforrás"
 msgid "microphone recording"
 msgstr "mikrofon felvétel"
 
-msgid "Window previews"
-msgstr "Ablakelőnézetek"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "feladatpanel kisnézetek alt tab"
 
@@ -3649,9 +4557,6 @@ msgstr "gpu képernyőfelvétel"
 msgid "printscreen keys"
 msgstr "printscreen billentyűk"
 
-msgid "Share this desktop"
-msgstr "Ezen asztali környezet megosztása"
-
 msgid "rdp connect server"
 msgstr "rdp kapcsolat szerver"
 
@@ -3660,9 +4565,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin párosítás streaming"
-
-msgid "Connectivity"
-msgstr "Kapcsolódás"
 
 msgid "rdp port web https"
 msgstr "rdp port web https"
@@ -3687,6 +4589,13 @@ msgstr "dokumentum szkennelés sane"
 
 msgid "printer network share"
 msgstr "hálózati nyomtató megosztás"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu asztali megjelenítés képkockaütemezés adaptív mutter azonnali frissítési "
+"frekvencia késleltetés"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA illesztőprogram"
@@ -3754,11 +4663,23 @@ msgstr "Nem sikerült a rögzítési puffert leképezni"
 msgid "Unsupported capture transform"
 msgstr "Nem támogatott rögzítési transzformáció"
 
+msgid "Cancelled"
+msgstr "Megszakítva"
+
 msgid "Capture timed out"
 msgstr "A rögzítés túllépte az időkorlátot"
 
-msgid "Start menu"
-msgstr "Indítómenü"
+msgid "Wayland disconnected"
+msgstr "A Wayland-kapcsolat megszakadt"
+
+msgid "All"
+msgstr "Összes"
+
+msgid "Open containing folder"
+msgstr "Tartalmazó mappa megnyitása"
+
+msgid "Could not open folder"
+msgstr "A mappa nem nyitható meg"
 
 msgid "Favorites"
 msgstr "Kedvencek"
@@ -3785,16 +4706,6 @@ msgstr "Alkalmazások és fájlok keresése"
 msgid "Try again"
 msgstr "Próbálja újra"
 
-msgid "All"
-msgstr "Összes"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Fájlok"
-
-msgid "Files and folders"
-msgstr "Fájlok és mappák"
-
 msgid "Applications and files"
 msgstr "Alkalmazások és fájlok"
 
@@ -3804,14 +4715,8 @@ msgstr "Alkalmazások és fájlok keresése…"
 msgid "Search applications…"
 msgstr "Alkalmazások keresése…"
 
-msgid "New window"
-msgstr "Új ablak"
-
-msgid "Open containing folder"
-msgstr "Tartalmazó mappa megnyitása"
-
-msgid "Searching…"
-msgstr "Keresés…"
+msgid "Back to favorites"
+msgstr "Vissza a kedvencekhez"
 
 msgid "File search unavailable"
 msgstr "A fájlkeresés nem érhető el"
@@ -3830,20 +4735,17 @@ msgstr "Alkalmazások betöltése…"
 msgid "Search results"
 msgstr "Keresési eredmények"
 
-msgid "Back to favorites"
-msgstr "Vissza a kedvencekhez"
+msgid "No matching results"
+msgstr "Nincs megfelelő találat"
 
 msgid "No applications available"
 msgstr "Nincs elérhető alkalmazás"
 
-msgid "No matching results"
-msgstr "Nincs megfelelő találat"
+msgid "Terminal is not installed"
+msgstr "A terminál nincs telepítve"
 
 msgid "This application is no longer available"
 msgstr "Ez az alkalmazás már nem érhető el"
-
-msgid "Could not open file"
-msgstr "A fájl nem nyitható meg"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Home"
@@ -3862,29 +4764,17 @@ msgstr "Képek"
 msgid "Videos"
 msgstr "Videók"
 
-msgid "Could not launch application"
-msgstr "Az alkalmazás nem indítható"
-
-msgid "Terminal is not installed"
-msgstr "A terminál nincs telepítve"
-
-msgid "Could not open folder"
-msgstr "A mappa nem nyitható meg"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Ez a mappa nincs beállítva, vagy nem létezik"
 
-msgid "Checking whether this action is available…"
-msgstr "Ellenőrzés, hogy ez a művelet elérhető-e…"
+msgid "Log out?"
+msgstr "Kijelentkezés?"
 
-msgid "Authorization may be required"
-msgstr "A művelethez jogosultságra lehet szükség"
+msgid "Restart?"
+msgstr "Újraindítás?"
 
-msgid "This action is unavailable on this system"
-msgstr "Ez a művelet nem érhető el ezen a rendszeren"
-
-msgid "Session manager unavailable"
-msgstr "A munkamenetkezelő nem érhető el"
+msgid "Shut down?"
+msgstr "Leállítás?"
 
 msgid "Action could not be completed"
 msgstr "A művelet nem fejezhető be"
@@ -3920,6 +4810,13 @@ msgstr "Az energiagazdálkodási művelet nem érhető el"
 
 msgid "Welcome"
 msgstr "Üdvözlünk"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Használat: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Wi-Fi-jelszó"
@@ -3959,12 +4856,6 @@ msgstr "Nincs megfelelő Samsung-üzenet"
 
 msgid "No recognized device response"
 msgstr "Nincs felismert eszközválasz"
-
-msgid "Left"
-msgstr "Balra"
-
-msgid "Right"
-msgstr "Jobbra"
 
 msgid "Case"
 msgstr "Tok"
@@ -4072,9 +4963,6 @@ msgstr "Személyre szabott hangerő"
 
 msgid "Conversation awareness"
 msgstr "Társalgás érzékelése"
-
-msgid "Adaptive"
-msgstr "Adaptív"
 
 msgid "Noise control"
 msgstr "Zajkezelés"
@@ -4277,9 +5165,6 @@ msgstr "Normál"
 msgid "Bass Boost"
 msgstr "Basszus emelése"
 
-msgid "Flat"
-msgstr "Lapos"
-
 msgid "Unknown preset"
 msgstr "Ismeretlen előbeállítás"
 
@@ -4300,12 +5185,6 @@ msgstr "Szinkronizálás"
 
 msgid "Watch time"
 msgstr "Az óra ideje"
-
-msgid "Model"
-msgstr "Modell"
-
-msgid "Manufacturer"
-msgstr "Gyártó"
 
 msgid "HID++ request timed out"
 msgstr "A HID++ kérés túllépte az időkorlátot"
@@ -4385,26 +5264,14 @@ msgstr "Tengyminta"
 msgid "Input features"
 msgstr "Beviteli lehetőségek"
 
-msgid "Blue"
-msgstr "Kék"
-
 msgid "Mint"
 msgstr "Mentazöld"
-
-msgid "Purple"
-msgstr "Lila"
 
 msgid "Amber"
 msgstr "Borostyán"
 
-msgid "Red"
-msgstr "Piros"
-
 msgid "Release"
 msgstr "Engedje el"
-
-msgid "Light"
-msgstr "Világos"
 
 msgid "Firm"
 msgstr "Szilárd"
@@ -4631,9 +5498,6 @@ msgstr "Egy másik kijelzőmódosítás függőben van"
 msgid "Display event polling failed"
 msgstr "A kijelzőesemények lekérdezése nem sikerült"
 
-msgid "Wayland disconnected"
-msgstr "A Wayland-kapcsolat megszakadt"
-
 msgid "Output manager disappeared"
 msgstr "A kimenetkezelő eltűnt"
 
@@ -4760,6 +5624,12 @@ msgstr "Nincs szabályozható fényerejű eszköz"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "A kijelző megerősítése lejárt vagy egy másik ablakhoz tartozik"
 
+msgid "The selected mouse is no longer available"
+msgstr "A kiválasztott egér már nem érhető el"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ez a beállítás nem érhető el ezen eszköztípusnál"
+
 msgid "Invalid capture state"
 msgstr "Érvénytelen rögzítési állapot"
 
@@ -4784,6 +5654,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "Érvénytelen rendszerindítási állapot"
+
+msgid "Invalid system response"
+msgstr "A rendszer válasza érvénytelen"
 
 msgid "Unknown brightness device"
 msgstr "Ismeretlen fényerőeszköz"
@@ -4829,6 +5702,9 @@ msgstr "A háttérkép túllépi a 16 megapixeles memóriakorlátot"
 
 msgid "Wallpaper worker failed"
 msgstr "A háttérkép háttérfolyamata meghibásodott"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Ez a gyorsbillentyű már használatban van vagy nem érhető el."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Adja meg az eszközön megjelenő PIN-kódot"
@@ -4966,6 +5842,9 @@ msgstr "Érvénytelen Letöltések könyvtár"
 msgid "Request expired"
 msgstr "A kérés lejárt"
 
+msgid "Receiving"
+msgstr "Fogadás"
+
 msgid "Pair this device first"
 msgstr "Először párosítsa ezt az eszközt"
 
@@ -4984,6 +5863,9 @@ msgstr "Az eszköz nem fogadta el az átvitelt"
 msgid "Bluetooth turned off"
 msgstr "A Bluetooth kikapcsolt"
 
+msgid "Sending"
+msgstr "Küldés"
+
 msgid "Invalid transfer"
 msgstr "Érvénytelen átvitel"
 
@@ -4996,17 +5878,32 @@ msgstr "A szövegméretnek 80% és 200% között kell lennie"
 msgid "Text settings are unavailable"
 msgstr "A szövegbeállítások nem érhetők el"
 
+msgid "Could not start the haptics service"
+msgstr "A haptikus szolgáltatás nem indítható el"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Nyissa meg a Beállításokat egy feloldott helyi munkamenetben"
+
+msgid "No haptic device connected"
+msgstr "Nincs csatlakoztatva haptikus eszköz"
+
+msgid "Haptics service busy"
+msgstr "A haptikus szolgáltatás foglalt"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Érvénytelen egérprofil-azonosító"
+
+msgid "Invalid power limit state"
+msgstr "Érvénytelen teljesítménykorlát-állapot"
+
+msgid "Could not read device power limits"
+msgstr "Nem sikerült beolvasni az eszköz teljesítménykorlátjait"
+
 msgid "Invalid Settings reply"
 msgstr "Érvénytelen válasz a Beállításoktól"
 
-msgid "Invalid system response"
-msgstr "A rendszer válasza érvénytelen"
-
 msgid "Settings service is already running"
 msgstr "A Beállítások szolgáltatás már fut"
-
-msgid "The connection is no longer available"
-msgstr "A kapcsolat már nem érhető el"
 
 msgid "Invalid ConnMan properties"
 msgstr "Érvénytelen ConnMan tulajdonságok"
@@ -5028,6 +5925,13 @@ msgstr "A keresés előtt kapcsolja be a Wi-Fi-t"
 msgid "Connection disappeared"
 msgstr "A kapcsolat eltűnt"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"A ConnMan elutasította a(z) {key} értéket ennél: {name}. A korábbi mezők már "
+"érvénybe léphettek; ellenőrizze a kapcsolatot."
+
 msgid "Not a networking operation"
 msgstr "Nem hálózati művelet"
 
@@ -5041,6 +5945,12 @@ msgstr "A hitelesítési kérés lejárt"
 msgid "Invalid desktop preferences"
 msgstr "Érvénytelen asztali beállítások"
 
+msgid "Invalid window rule"
+msgstr "Érvénytelen ablakszabály"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Érvénytelen vagy ismétlődő gyorsbillentyű"
+
 msgid "Missing parent directory"
 msgstr "Hiányzik a szülőkönyvtár"
 
@@ -5049,6 +5959,12 @@ msgstr "Nem támogatott háttérkép"
 
 msgid "No connected display has a usable mode"
 msgstr "Egyik csatlakozott megjelenítőnek sincs használható módja"
+
+msgid "Limited connectivity"
+msgstr "Korlátozott kapcsolódás"
+
+msgid "Disconnecting…"
+msgstr "Kapcsolat bontása…"
 
 msgid "ConnMan unavailable"
 msgstr "A ConnMan nem érhető el"
@@ -5063,47 +5979,58 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "A VPN nem érhető el"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · korlátozott kapcsolat"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kapcsolódás: {name}"
 
 msgid "Audio unavailable"
 msgstr "A hang nem érhető el"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Hang"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hangerő {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akkumulátor {percent}% · töltés"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akkumulátor {percent}% · merülés"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akkumulátor {percent}% · teljesen feltöltve"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akkumulátor {percent}% · nem töltődik"
 
 msgid "Battery level unavailable"
 msgstr "Az akkumulátor szintje nem érhető el"
+
+msgid "Pointer speed is out of range"
+msgstr "A mutató sebessége nincs a tartományban"
+
+msgid "Scroll speed is out of range"
+msgstr "A görgetési sebesség nincs a tartományban"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "#RRGGBB formátumú színt használjon."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Az átlátszóságnak 0 és 100 százalék között kell lennie."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr ""
+"A szöveg kontrasztjának minden felületen legalább 4.5:1 értékűnek kell "
+"lennie."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Válasszon egyedi témanevet és 1-es verziójú palettát."
+
+msgid "Invalid application selection"
+msgstr "Érvénytelen alkalmazásválasztás"
 
 msgid "Incomplete split"
 msgstr "Hiányos felosztás"
@@ -5250,8 +6177,14 @@ msgstr "Érvénytelen kijelzőméretezés, tájolás vagy pozíció"
 msgid "Choose an advertised display mode"
 msgstr "Válasszon meghirdetett megjelenítési módot"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "A VRR-vezérlés nem érhető el ezen a kompozitoron"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "A HDR engedélyezése előtt kapcsolja ki a 6 bites színt"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "A kért színmód nem érhető el ezen a kijelzőn"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ehhez a kapcsolathoz nem érhetők el Adaptive-Sync módok."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Az SSID-nek 1–32 bájtot kell tartalmaznia"
@@ -5289,6 +6222,12 @@ msgstr "Adjon a VPN-kapcsolatnak legfeljebb 64 karakteres nevet"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "A VPN-végpont nem érvényes gépnév vagy cím"
+
+msgid "{key} is not a valid value"
+msgstr "A(z) {key} nem érvényes érték"
+
+msgid "The configuration is missing {required}"
+msgstr "A konfigurációból hiányzik a(z) {required}"
 
 msgid "Not a VPN action"
 msgstr "Nem VPN-művelet"
@@ -5338,6 +6277,24 @@ msgstr "Az eszköz nem fogadta el az átvitelt"
 msgid "The boot partition is missing"
 msgstr "A rendszerindító partíció hiányzik"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "A hívó tulajdonában lévő, csatlakoztatott haptikus foglalat szükséges"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "A futó kernel nem biztosít UFlinux-haptikát"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Nem kompatibilis UFlinux haptikus kernel-interfész"
+
+msgid "Invalid controller connection"
+msgstr "Érvénytelen vezérlőcsatlakozás"
+
+msgid "Too many active haptics endpoints"
+msgstr "Túl sok aktív haptikus végpont"
+
+msgid "Cannot start the haptics worker"
+msgstr "A haptikus munkafolyamat nem indítható el"
+
 msgid "Monitor worker is unavailable"
 msgstr "A monitor háttérfolyamata nem érhető el"
 
@@ -5362,6 +6319,9 @@ msgstr "A monitorhardver-eléréshez root szükséges"
 msgid "Invalid monitor request"
 msgstr "Érvénytelen monitor kérés"
 
+msgid "Monitor operation failed ({status})"
+msgstr "A monitor művelete sikertelen ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "A monitor érvénytelen fényerőtartományt adott vissza"
 
@@ -5375,8 +6335,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "A monitor nem biztosít írható vezérlőt ehhez a funkcióhoz"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "A monitor írás után ezt jelentette: {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Az érték a támogatott monitorvezérlési tartományon kívül van"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"A DisplayPort MST-n keresztül nincs DDC/CI-válasz. Ellenőrizze a monitor "
+"DDC/CI-beállítását, vagy próbáljon közvetlen kapcsolatot."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "A monitor leválasztásra került, vagy megváltozott az azonosítója"
@@ -5393,11 +6363,17 @@ msgstr "A profil ismétlődő monitorfunkciót tartalmaz"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "A profil olyan funkciót tartalmaz, amely nem állítható vissza"
 
+msgid "VCP {code} is unavailable"
+msgstr "A VCP {code} nem érhető el"
+
 msgid "A driver operation is already running"
 msgstr "Egy meghajtó művelet már fut"
 
 msgid "PC setup is not pending"
 msgstr "Nincs függőben lévő PC-beállítás"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nem sikerült beolvasni a grafikus illesztőprogram boot-mag verzióját"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Az NVIDIA initramfs előkészítéséhez root szükséges x86_64-en"
@@ -5405,11 +6381,19 @@ msgstr "Az NVIDIA initramfs előkészítéséhez root szükséges x86_64-en"
 msgid "The NVIDIA kernel is missing"
 msgstr "Hiányzik az NVIDIA kernel"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"A(z) {version} rendszerindító kernelhez nincsenek megfelelő telepített "
+"modulok"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Érvénytelen mkinitfs konfigurációs útvonal"
 
 msgid "Invalid initramfs path"
 msgstr "Érvénytelen initramfs útvonal"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Hiányzik a grafikus illesztőprogram initramfs-e"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Az NVIDIA rendszerindító bejegyzések áttelepítéséhez root szükséges"
@@ -5428,6 +6412,24 @@ msgstr "A rendszerindító menü készítője nem hozott létre bejegyzést"
 
 msgid "The package database is unreadable"
 msgstr "A csomagadatbázis olvashatatlan"
+
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"A grafikus illesztőprogramok váltásához telepített x86_64 rendszer szükséges"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "A NVIDIA nem támogat minden észlelt NVIDIA grafikus kártyát"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"Az NVDRIVER még nem minősített minden észlelt NVIDIA grafikus kártyához"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"A kiválasztott grafikus illesztőprogram ideiglenesen nem érhető el a "
+"csomagrepótoriumból"
 
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Az NVIDIA Standard rendszerindító bejegyzés nem található"
@@ -5448,6 +6450,12 @@ msgstr "A rendszerindítási bejegyzések nem olvashatók."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "A kernel nem jelentett feloldást ehhez a GPU-hoz"
+
+msgid "{executable} rejected the operation"
+msgstr "A(z) {executable} elutasította a műveletet"
+
+msgid "{executable} timed out"
+msgstr "A(z) {executable} túllépte az időkorlátot"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ehhez a művelethez nincs megadva jogosultsági szabály"
@@ -5531,6 +6539,42 @@ msgstr "A rendszer energia-gátlói nem ellenőrizhetők"
 
 msgid "A running application is blocking this power action"
 msgstr "Egy futó alkalmazás blokkolja ezt az energiagazdálkodási műveletet"
+
+msgid "The driver refused the power limit"
+msgstr "Az illesztőprogram elutasította a teljesítménykorlátot"
+
+msgid "Could not read back the power limit"
+msgstr "Nem sikerült visszaolvasni a teljesítménykorlátot"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "A hardver nem tartotta meg a kért teljesítménykorlátot"
+
+msgid "Power limits are busy"
+msgstr "A teljesítménykorlátok foglaltak"
+
+msgid "This power limit is no longer available"
+msgstr "Ez a teljesítménykorlát már nem érhető el"
+
+msgid "There is no original power limit to restore"
+msgstr "Nincs visszaállítandó eredeti teljesítménykorlát"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "A kért teljesítménykorlát az állítható tartományon kívül esik"
+
+msgid "Could not save the original power limit"
+msgstr "Nem sikerült menteni az eredeti teljesítménykorlátot"
+
+msgid "The power management tool failed"
+msgstr "Az energiagazdálkodási eszköz hibázott"
+
+msgid "The power management tool timed out"
+msgstr "Az energiagazdálkodási eszköz időtúllépés miatt leállt"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "A Ryzen SMU illesztőprogram nem érhető el"
+
+msgid "{name} is not a configured printer"
+msgstr "A(z) {name} nincs beállított nyomtatóként konfigurálva"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "A CUPS tesztlap hiányzik ebből a lemezképből"
@@ -5663,6 +6707,12 @@ msgstr "A rendszer teljesítményprofiljának kiválasztása"
 msgid "Authorization is required to change the power profile"
 msgstr "A teljesítményprofil módosításához jogosultság szükséges"
 
+msgid "Change device power limits"
+msgstr "Eszköz teljesítménykorlátjainak módosítása"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Hitelesítés szükséges a teljesítménykorlátok módosításához"
+
 msgid "Configure physical power-button behavior"
 msgstr "A fizikai távgomb viselkedésének beállítása"
 
@@ -5675,6 +6725,13 @@ msgstr "Helyi felhasználói fiókok kezelése"
 msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
 "A helyi felhasználói fiókok kezeléséhez rendszergazdai jóváhagyás szükséges"
+
+msgid "Change the sign-in theme"
+msgstr "Bejelentkezési téma módosítása"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr ""
+"A bejelentkezési téma módosításához rendszergazdai jóváhagyás szükséges"
 
 msgid "Change the sign-in background"
 msgstr "Bejelentkezési háttér módosítása"
@@ -5723,6 +6780,9 @@ msgstr "Nyomtatás és szkennelés engedélyezése, nyomtatók kezelése"
 msgid "Authentication is required to change printing settings"
 msgstr "A nyomtatási beállítások módosításához hitelesítés szükséges"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "Válasszon grafikus illesztőprogramot egy NVIDIA GPU-hoz"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "A grafikus vezérlő módosításához hitelesítés szükséges"
 
@@ -5738,633 +6798,6 @@ msgstr "A(z) Bluetooth be- vagy kikapcsolása"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "A(z) Bluetooth áramellátásának módosításához engedély szükséges"
 
-msgid "On-screen display"
-msgstr "Képernyőmegjelenítés"
-
-msgid "Built-in display"
-msgstr "Beépített kijelző"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "eszköz hozzáadása párosítás keresés csatlakoztatás eszközök fejhallgató fülhallgató rádió zajszűrés anc"
-
-msgid "Driver for the next boot"
-msgstr "Illesztőprogram a következő indításhoz"
-
-msgid "Apply driver selection"
-msgstr "Illesztőprogram-választás alkalmazása"
-
-msgid "{driver} is in use."
-msgstr "A(z) {driver} használatban van."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Egyik grafikus illesztőprogram sincs hozzárendelve az észlelt NVIDIA kártyákhoz."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "A NVIDIA nem támogat minden észlelt NVIDIA grafikus kártyát."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "Az NVDRIVER még nem minősített minden észlelt NVIDIA grafikus kártyához."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "Az NVDRIVER ideiglenesen nem érhető el a csomagrepótoriumból."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "Az NVDRIVER kísérleti jellegű. Az alapszintű mag a Speciális beállításokban érhető el."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER verzió {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Régi NVIDIA grafika"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "Válasszon grafikus illesztőprogramot egy NVIDIA GPU-hoz"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "A kiválasztott grafikus illesztőprogram ideiglenesen nem érhető el a csomagrepótoriumból"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "A grafikus illesztőprogramok váltásához telepített x86_64 rendszer szükséges"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "A NVIDIA nem támogat minden észlelt NVIDIA grafikus kártyát"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "Az NVDRIVER még nem minősített minden észlelt NVIDIA grafikus kártyához"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nem sikerült beolvasni a grafikus illesztőprogram boot-mag verzióját"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Hiányzik a grafikus illesztőprogram initramfs-e"
-
-msgid "Mouse"
-msgstr "Egér"
-
-msgid "Touchpad"
-msgstr "Érintőpad"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "Grafikus tablet"
-
-msgid "No pointing devices connected"
-msgstr "Nincs csatlakoztatva mutatóeszköz"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "A helyi mutatóeszközök ebben a munkamenetben nem érhetők el"
-
-msgid "Pointer"
-msgstr "Mutató"
-
-msgid "Device default"
-msgstr "Eszköz alapértelmezése"
-
-msgid "Acceleration profile"
-msgstr "Gyorsulási profil"
-
-msgid "Pointer speed"
-msgstr "Mutató sebessége"
-
-msgid "Scrolling"
-msgstr "Görgetés"
-
-msgid "Scroll speed"
-msgstr "Görgetési sebesség"
-
-msgid "Natural scrolling"
-msgstr "Természetes görgetés"
-
-msgid "Buttons and tapping"
-msgstr "Gombok és koppintás"
-
-msgid "Left-handed buttons"
-msgstr "Balkezes gombok"
-
-msgid "Middle-click emulation"
-msgstr "Középső kattintás emulálása"
-
-msgid "Tap to click"
-msgstr "Koppintson a kattintáshoz"
-
-msgid "Disable while typing"
-msgstr "Letiltás gépelés közben"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Ez a beállítás nem érhető el ezen eszköztípusnál"
-
-msgid "Pointer speed is out of range"
-msgstr "A mutató sebessége nincs a tartományban"
-
-msgid "Scroll speed is out of range"
-msgstr "A görgetési sebesség nincs a tartományban"
-
-msgid "Pointing Devices"
-msgstr "Mutatóeszközök"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "egér érintőpad trackpoint trackball grafika tablet toll gyorsulás lapos adaptív mutató sebesség természetes görgetés"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU foglalat {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} teljesítménykorlát"
-
-msgid "Restore default"
-msgstr "Alapértelmezés visszaállítása"
-
-msgid "Restore original"
-msgstr "Eredeti visszaállítása"
-
-msgid "Could not read device power limits"
-msgstr "Nem sikerült beolvasni az eszköz teljesítménykorlátjait"
-
-msgid "Power limits"
-msgstr "Teljesítménykorlátok"
-
-msgid "Checking device power limits…"
-msgstr "Eszköz teljesítménykorlátjainak ellenőrzése…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "Ezen a rendszeren nem találók állítható teljesítménykorlátok."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "A firmware vagy a energiagazdálkodási mód váltása visszaállíthatja ezeket a korlátokat."
-
-msgid "Power limit"
-msgstr "Teljesítménykorlát"
-
-msgid "Power limit device"
-msgstr "Teljesítménykorlát-eszköz"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp teljesítménykorlát watt watt cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "Érvénytelen teljesítménykorlát-állapot"
-
-msgid "The driver refused the power limit"
-msgstr "Az illesztőprogram elutasította a teljesítménykorlátot"
-
-msgid "Could not read back the power limit"
-msgstr "Nem sikerült visszaolvasni a teljesítménykorlátot"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "A hardver nem tartotta meg a kért teljesítménykorlátot"
-
-msgid "Power limits are busy"
-msgstr "A teljesítménykorlátok foglaltak"
-
-msgid "This power limit is no longer available"
-msgstr "Ez a teljesítménykorlát már nem érhető el"
-
-msgid "There is no original power limit to restore"
-msgstr "Nincs visszaállítandó eredeti teljesítménykorlát"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "A kért teljesítménykorlát az állítható tartományon kívül esik"
-
-msgid "Could not save the original power limit"
-msgstr "Nem sikerült menteni az eredeti teljesítménykorlátot"
-
-msgid "The power management tool failed"
-msgstr "Az energiagazdálkodási eszköz hibázott"
-
-msgid "The power management tool timed out"
-msgstr "Az energiagazdálkodási eszköz időtúllépés miatt leállt"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "A Ryzen SMU illesztőprogram nem érhető el"
-
-msgid "Change device power limits"
-msgstr "Eszköz teljesítménykorlátjainak módosítása"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Hitelesítés szükséges a teljesítménykorlátok módosításához"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "Ez az egér a közös alapértelmezett beállításokat használja, mert nem különíthető el."
-
-msgid "The selected mouse is no longer available"
-msgstr "A kiválasztott egér már nem érhető el"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Érvénytelen egérprofil-azonosító"
-
-msgid "Buttons"
-msgstr "Gombok"
-
-msgid "Use shared setting"
-msgstr "Közös beállítás használata"
-
-msgid "Connected mice"
-msgstr "Csatlakoztatott egerek"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Ablakok áthelyezése másik munkaterületre a Super+Ctrl+Shift+Bal vagy Jobb billentyűvel."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Terhelés alatt több CPU-időt biztosít az aktív alkalmazásnak, a támogatott GPU-kon pedig fenntartja a videomemóriát a teljes képernyős alkalmazásoknak."
-
-msgid "Slow"
-msgstr "Lassú"
-
-msgid "Fast"
-msgstr "Gyors"
-
-msgid "Show desktop"
-msgstr "Asztal megjelenítése"
-
-msgid "Minimize window"
-msgstr "Ablak minimalizálása"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Nyomja meg az új gyorsbillentyűt a Super, Ctrl vagy Alt billentyűvel. A megszakításhoz nyomja meg az Esc billentyűt."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Ez a gyorsbillentyű már használatban van. Próbáljon másik billentyűkombinációt."
-
-msgid "Window rules"
-msgstr "Ablakszabályok"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Válassza ki, hol nyíljanak meg az alkalmazások. Minden új ablakra az első egyező szabály érvényes."
-
-msgid "New Rule"
-msgstr "Új szabály"
-
-msgid "Remove rule"
-msgstr "Szabály eltávolítása"
-
-msgid "Default position"
-msgstr "Alapértelmezett pozíció"
-
-msgid "Centered"
-msgstr "Középre igazított"
-
-msgid "Maximized"
-msgstr "Maximalizált"
-
-msgid "Full screen"
-msgstr "Teljes képernyő"
-
-msgid "Always on top"
-msgstr "Mindig felül"
-
-msgid "New Window Rule"
-msgstr "Új ablakszabály"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Adja meg az alkalmazásazonosítót vagy az X11 ablakosztályt. Ha bármilyen címmel vagy kijelzővel egyezést szeretne, hagyja üresen a nem kötelező mezőket."
-
-msgid "Application ID"
-msgstr "Alkalmazásazonosító"
-
-msgid "Title contains"
-msgstr "A cím tartalmazza"
-
-msgid "Display connector"
-msgstr "Kijelzőcsatlakozó"
-
-msgid "Open as"
-msgstr "Megnyitás mint"
-
-msgid "0 uses the current desktop"
-msgstr "A 0 az aktuális munkaterületet használja"
-
-msgid "Add Rule"
-msgstr "Szabály hozzáadása"
-
-msgid "Power saving"
-msgstr "Energiatakarékos"
-
-msgid "High performance"
-msgstr "Nagy teljesítmény"
-
-msgid "Graphics cards"
-msgstr "Grafikus kártyák"
-
-msgid "Integrated graphics"
-msgstr "Integrált grafika"
-
-msgid "Discrete graphics"
-msgstr "Diszkrét grafika"
-
-msgid "Graphics processor"
-msgstr "Grafikus processzor"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "A GPU kiválasztásához legalább két kompatibilis grafikus kártya szükséges. Az alkalmazások egyelőre a rendszer alapértelmezett beállítását használják."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Egyes grafikus illesztőprogramok nem támogatják az egyedi kártya kiválasztását."
-
-msgid "Application preferences"
-msgstr "Alkalmazásbeállítások"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "A kívánt GPU használatához lépjen ki teljesen az alkalmazásból, majd nyissa meg újra. Egyes alkalmazások maguk választják ki a grafikus kártyát."
-
-msgid "Customized"
-msgstr "Testreszabott"
-
-msgid "Search applications"
-msgstr "Alkalmazások keresése"
-
-msgid "No matching applications"
-msgstr "Nincs egyező alkalmazás"
-
-msgid "Reset to Automatic"
-msgstr "Visszaállítás automatikusra"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (felhasználó)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (rendszer)"
-
-msgid "Native"
-msgstr "Natív"
-
-msgid "System default"
-msgstr "Rendszer-alapértelmezés"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "A GPU nem érhető el · Automatikus használata"
-
-msgid "Specific GPU"
-msgstr "Adott GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "A tollbemenetet a kompozitor kezeli."
-
-msgid "UFLinux test page"
-msgstr "UFLinux tesztoldal"
-
-msgid "Teal"
-msgstr "Türkiz"
-
-msgid "Green"
-msgstr "Zöld"
-
-msgid "Yellow"
-msgstr "Sárga"
-
-msgid "Orange"
-msgstr "Narancssárga"
-
-msgid "Pink"
-msgstr "Rózsaszín"
-
-msgid "Slate"
-msgstr "Palaszürke"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "A téma alkalmazva. A színek frissítéséhez indítsa újra az alkalmazásokat és a böngészőt."
-
-msgid "Accent color"
-msgstr "Kiemelőszín"
-
-msgid "Themes"
-msgstr "Témák"
-
-msgid "Custom themes"
-msgstr "Egyéni témák"
-
-msgid "Duplicate"
-msgstr "Másolat készítése"
-
-msgid "Edit"
-msgstr "Szerkesztés"
-
-msgid "Import…"
-msgstr "Importálás…"
-
-msgid "Export…"
-msgstr "Exportálás…"
-
-msgid "Delete"
-msgstr "Törlés"
-
-msgid "Create theme"
-msgstr "Téma létrehozása"
-
-msgid "Copy"
-msgstr "Másolás"
-
-msgid "Blur and transparency"
-msgstr "Elmosás és átlátszóság"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "A magas kontraszt ideiglenesen letiltja az egyéni színeket és az elmosást."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Lágyítja a panelek és támogatott vezérlők mögötti hátteret."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Az egyenletes hátterek hardveres elmosás elérhetőségéig használatban maradnak."
-
-msgid "Flatpak themes"
-msgstr "Flatpak-témák"
-
-msgid "Restore default theme"
-msgstr "Alapértelmezett téma visszaállítása"
-
-msgid "Delete this theme?"
-msgstr "Törli ezt a témát?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Az asztal visszaáll az alapértelmezett palettára."
-
-msgid "UFlinux themes"
-msgstr "UFlinux-témák"
-
-msgid "Choose a local file."
-msgstr "Válasszon helyi fájlt."
-
-msgid "Invalid theme file"
-msgstr "Érvénytelen témafájl"
-
-msgid "Custom theme"
-msgstr "Egyéni téma"
-
-msgid "Dark"
-msgstr "Sötét"
-
-msgid "View"
-msgstr "Nézet"
-
-msgid "Sidebar"
-msgstr "Oldalsáv"
-
-msgid "Header bar"
-msgstr "Fejlécsor"
-
-msgid "Card"
-msgstr "Kártya"
-
-msgid "Save and apply"
-msgstr "Mentés és alkalmazás"
-
-msgid "That theme name is already in use."
-msgstr "Ez a témanév már használatban van."
-
-msgid "The theme library is full."
-msgstr "A témakönyvtár megtelt."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Témák alkalmazása Flatpak-alkalmazásokra"
-
-msgid "No Flatpak apps installed."
-msgstr "Nincsenek telepített Flatpak-alkalmazások."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "A teljes GTK 3 stílushoz telepítse mindkét adw-gtk3 Flatpak-témát."
-
-msgid "Could not list Flatpak apps."
-msgstr "A Flatpak-alkalmazások listája nem jeleníthető meg."
-
-msgid "Sign-in theme"
-msgstr "Bejelentkezési téma"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "Mindenkinél érvényes a helyi és a Moonlight-bejelentkezésre. Az egyéni színek másolatban erre az eszközre kerülnek."
-
-msgid "Theme"
-msgstr "Téma"
-
-msgid "Sign-in theme saved"
-msgstr "Bejelentkezési téma mentve"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Húzzon egy ablakot felül középre, majd engedje el egy mozaik fölött. A maximalizáláshoz húzza a felső szegély másik részére."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Hézag az illesztett ablakok körül, logikai képpontban"
-
-msgid "Resume recording"
-msgstr "Felvétel folytatása"
-
-msgid "Software encoding"
-msgstr "Szoftveres kódolás"
-
-msgid "High dynamic range (HDR)"
-msgstr "Nagy dinamikatartomány (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6 bites szín (csak SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Csökkenti a színpontosságot, hogy egyes kijelzőkön nagyobb felbontás vagy frissítési gyakoriság legyen használható."
-
-msgid "Plugged in"
-msgstr "Csatlakoztatva"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu alkalmazások grafikus kártya vezérlő energiatakarékos nagy teljesítmény integrált diszkrét grafika prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "tapintási rezgés érzékelők gamepad kiszolgáló Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "színek előbeállítások egyéni paletta importálás exportálás"
-
-msgid "highlight swatches"
-msgstr "kiemelés színminták"
-
-msgid "effects translucent glass"
-msgstr "effektusok áttetsző üveg"
-
-msgid "application colors"
-msgstr "alkalmazás színei"
-
-msgid "login greeter colors"
-msgstr "bejelentkezési képernyő színei"
-
-msgid "This display supports SDR output only"
-msgstr "Ez a kijelző csak SDR-kimenetet támogat"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Ez a gyorsbillentyű már használatban van vagy nem érhető el."
-
-msgid "Could not start the haptics service"
-msgstr "A haptikus szolgáltatás nem indítható el"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Nyissa meg a Beállításokat egy feloldott helyi munkamenetben"
-
-msgid "No haptic device connected"
-msgstr "Nincs csatlakoztatva haptikus eszköz"
-
-msgid "Haptics service busy"
-msgstr "A haptikus szolgáltatás foglalt"
-
-msgid "Invalid window rule"
-msgstr "Érvénytelen ablakszabály"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Érvénytelen vagy ismétlődő gyorsbillentyű"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "#RRGGBB formátumú színt használjon."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "A szöveg kontrasztjának minden felületen legalább 4.5:1 értékűnek kell lennie."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Válasszon egyedi témanevet és 1-es verziójú palettát."
-
-msgid "Unknown theme or accent"
-msgstr "Ismeretlen téma vagy kiemelőszín"
-
-msgid "Invalid application selection"
-msgstr "Érvénytelen alkalmazásválasztás"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "A HDR engedélyezése előtt kapcsolja ki a 6 bites színt"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "A kért színmód nem érhető el ezen a kijelzőn"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "A hívó tulajdonában lévő, csatlakoztatott haptikus foglalat szükséges"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "A futó kernel nem biztosít UFlinux-haptikát"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Nem kompatibilis UFlinux haptikus kernel-interfész"
-
-msgid "Invalid controller connection"
-msgstr "Érvénytelen vezérlőcsatlakozás"
-
-msgid "Too many active haptics endpoints"
-msgstr "Túl sok aktív haptikus végpont"
-
-msgid "Cannot start the haptics worker"
-msgstr "A haptikus munkafolyamat nem indítható el"
-
-msgid "Change the sign-in theme"
-msgstr "Bejelentkezési téma módosítása"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "A bejelentkezési téma módosításához rendszergazdai jóváhagyás szükséges"
-
 msgid "Use a virtual haptic controller"
 msgstr "Virtuális haptikus vezérlő használata"
 
@@ -6374,14 +6807,47 @@ msgstr "Virtuális haptikus vezérlő létrehozásához jogosultság szükséges
 msgid "UFlinux Settings"
 msgstr "UFlinux beállítások"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Egy ablak az egész géphez: hálózatok és VPN-ek, kijelzők és frissítési gyakoriságuk, hangeszközök és Bluetooth-hardver, energiagazdálkodási profilok és rendszerindítási bejegyzések, nyomtatás, távoli asztal és maga az asztal."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Egy ablak az egész géphez: hálózatok és VPN-ek, kijelzők és frissítési "
+"gyakoriságuk, hangeszközök és Bluetooth-hardver, energiagazdálkodási "
+"profilok és rendszerindítási bejegyzések, nyomtatás, távoli asztal és maga "
+"az asztal."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Az UFlinux beállítási szolgáltatás minden módosítást azonnal alkalmaz, így a képernyő azt mutatja, amit a gép éppen tesz, nem pedig azt, amit újraindítás után tenni fog. Ugyanez az ablak a telepítőben is fut, ahol csak olyan kérdéseket tesz fel, amelyeket egy telepített gépnek nem kell feltennie."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Az UFlinux beállítási szolgáltatás minden módosítást azonnal alkalmaz, így a "
+"képernyő azt mutatja, amit a gép éppen tesz, nem pedig azt, amit újraindítás "
+"után tenni fog. Ugyanez az ablak a telepítőben is fut, ahol csak olyan "
+"kérdéseket tesz fel, amelyeket egy telepített gépnek nem kell feltennie."
 
 msgid "Audio"
 msgstr "Hang"
 
 msgid "First release shipped with UFlinux."
 msgstr "Az első kiadás, amely UFlinuxsal együtt jelent meg."
+
+msgid "Screen not locked"
+msgstr "A képernyő nincs zárolva"
+
+msgid "Log out to end this remote session."
+msgstr "Jelentkezzen ki a távoli munkamenet befejezéséhez."
+
+msgid "The lock could not be acquired."
+msgstr "A zárolást nem sikerült megszerezni."
+
+#~ msgid "New Window"
+#~ msgstr "Új ablak"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "A VRR-vezérlés nem érhető el ezen a kompozitoron"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Ez a kijelző csak SDR-kimenetet támogat"

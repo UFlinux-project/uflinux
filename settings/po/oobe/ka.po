@@ -66,8 +66,32 @@ msgstr "კლავიატურის განლაგება"
 msgid "Account"
 msgstr "ანგარიში"
 
+msgid "Personalize your desktop"
+msgstr "მოარგეთ თქვენი სამუშაო მაგიდა"
+
+msgid "Light"
+msgstr "ღია"
+
+msgid "Dark"
+msgstr "მუქი"
+
 msgid "None"
 msgstr "არცერთი"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux ჩამოიტვირთავს NVIDIA დრაივერს. გადატვირთეთ დაყენების შემდეგ მისი"
+"გამოყენებისთვის. სტანდარტული ბირთვი რჩება ხელმისაწვდომი ჩატვირთვის მენიუში."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr ""
+"ოფლაინ რეჟიმშია. NVIDIA დრაივერი შეგიძლიათ დააყენოთ მოგვიანებით"
+"პარამეტრებში."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA გრაფიკა გამოვლინდა"
 
 msgid "Invalid user name"
 msgstr "მომხმარებლის სახელი არასწორია"
@@ -137,6 +161,44 @@ msgstr "გამოტოვებული პროგრამები"
 
 msgid "Could not install optional software"
 msgstr "არასავალდებულო პროგრამების დაყენება ვერ მოხერხდა"
+
+msgid "Photography & Design"
+msgstr "ფოტოგრაფია და დიზაინი"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft და VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "განლაგება და გამომცემლობა"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft და PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ვიდეო, ანიმაცია და აუდიო"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft და LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft და OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD და წარმოება"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft და MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft და Blender"
+
+msgid "Office and Productivity"
+msgstr "ოფისი და პროდუქტიულობა"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft და NoteCraft"
 
 msgid "Development"
 msgstr "შემუშავება"
@@ -224,6 +286,15 @@ msgstr "პაროლი"
 msgid "Repeat password"
 msgstr "პაროლის გამეორება"
 
+msgid "Desktop layout"
+msgstr "სამუშაო მაგიდის განლაგება"
+
+msgid "Theme"
+msgstr "თემა"
+
+msgid "Color mode"
+msgstr "ფერის რეჟიმი"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "უკან"
@@ -264,6 +335,12 @@ msgstr ""
 "კონფიგურაცია გაგრძელდება ინგლისურ ენაზე. თქვენი სამუშაო მაგიდა გამოიყენებს "
 "არჩეულ ენას."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui-ს სჭირდება ინტერაქტიული ტერმინალი"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "გამოყენება: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "ძიება"
 
@@ -281,6 +358,12 @@ msgstr "კლავიატურის განლაგება ხელ�
 
 msgid "Sign in with your new account to continue."
 msgstr "შეიყვანეთ თქვენი ახალი ანგარიში გასაგრძელებლად."
+
+msgid "Use defaults"
+msgstr "ნაგულისხმევების გამოყენება"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "მუქი რეჟიმი UFlinux-ის განლაგებითა და თემით"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux-ის მორგება"
@@ -427,7 +510,6 @@ msgstr "გათიშულია"
 msgid "Remove"
 msgstr "წაშლა"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -440,6 +522,15 @@ msgstr "წაიშალოს ეს VPN კავშირი?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "კონფიგურაციაში აკლია [Interface] მნიშვნელობა"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "კონფიგურაციაში [Peer]-ის მნიშვნელობა აკლია"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "კონფიგურაციაში [Peer] საბოლოო წერტილი არ არის"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] საბოლოო წერტილს მასპინძელი არ აქვს"
 
 msgid "Open"
 msgstr "გახსნა"
@@ -456,7 +547,6 @@ msgstr "კონფიგურაცია უნდა იყოს UTF-8 ტ
 msgid "The configuration file is too large"
 msgstr "კონფიგურაციის ფაილი ზედმეტად დიდია"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -521,7 +611,6 @@ msgstr "Wi-Fi ქსელი ვერ მოიძებნა"
 msgid "No wired connections"
 msgstr "კაბელური კავშირები არ არის"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} ქსელი კიდევ სიაში არ ჩანს"
@@ -530,7 +619,6 @@ msgstr[1] "{count} ქსელი კიდევ სიაში არ ჩა
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ავთენტიფიკაცია"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "მიერთება {network}-თან"
 
@@ -553,7 +641,6 @@ msgstr ""
 msgid "Connection"
 msgstr "კავშირი"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -630,7 +717,6 @@ msgstr "დამატებითი მარშრუტები…"
 msgid "Forget this connection"
 msgstr "ამ კავშირის დასახსოვრად"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -705,14 +791,12 @@ msgstr "მეტრიკა"
 msgid "Remove route"
 msgstr "მარშრუტის წაშლა"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} მარშრუტით {gateway} · მეტრიკა {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ამ ინტერფეისისთვის აქტიური მარშრუტები არ არის."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -728,6 +812,17 @@ msgstr "სერტიფიკატის ან პირადი გას
 
 msgid "Cannot read certificate"
 msgstr "სერტიფიკატის წაკითხვა ვერ ხერხდება"
+
+msgid "Certificate must be PEM text"
+msgstr "სერტიფიკატი PEM ტექსტი უნდა იყოს"
+
+msgid "Certificate file is too large"
+msgstr "სერტიფიკატის ფაილი ძალიან დიდია"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"სერტიფიკატის/გასაღების იმპორტი შეუძლებელია; გამოიყენეთ 128 KiB-ზე ნაკლები "
+"PEM ფაილი"
 
 msgid "Enterprise Wi-Fi"
 msgstr "კორპორატიული Wi-Fi"
@@ -782,38 +877,27 @@ msgstr "გააგრძელეთ მორგება საწყის�
 msgid "Choose a user name that is not already in use"
 msgstr "აირჩიეთ მომხმარებლის სახელი, რომელიც ჯერ არ გამოიყენება"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft და OBS Studio"
+msgid "Limited connectivity"
+msgstr "შეზღუდული კავშირი"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft და Blender"
+msgid "Disconnecting…"
+msgstr "კავშირის გაწყვეტა…"
 
-msgid "Photography & Design"
-msgstr "ფოტოგრაფია და დიზაინი"
+msgid "Unknown"
+msgstr "უცნობი"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft და VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan მიუწვდომელია"
 
-msgid "Layout and Publishing"
-msgstr "განლაგება და გამომცემლობა"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"დამალული ქსელი ვერ მოიძებნა. შეამოწმეთ მისი სახელი, სიგნალი და რადიოს"
+"მდგომარეობა, შემდეგ კვლავ დაასკანირეთ."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft და PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN მიუწვდომელია"
 
-msgid "Video, Animation and Audio"
-msgstr "ვიდეო, ანიმაცია და აუდიო"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft და LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD და წარმოება"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft და MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ოფისი და პროდუქტიულობა"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft და NoteCraft"
+msgid "Not a networking operation"
+msgstr "ეს არ არის ქსელის ოპერაცია"

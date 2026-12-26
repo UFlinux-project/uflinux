@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "بۆشایی پەنجەرەکان دەبێت لە نێوان 0 و 128 پیکسڵ بێت"
 
+msgid "Incoming"
+msgstr "دلۆنە"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "گەڕان بۆ خزمەتگوزاری بلوتوس sdptool دەوێت"
 
@@ -70,6 +73,18 @@ msgstr "پەنجەرە"
 msgid "Area"
 msgstr "ناوچە"
 
+msgid "No audio"
+msgstr "هیچ دەنگێک نییە"
+
+msgid "System output"
+msgstr "دەرچوونی سیستەم"
+
+msgid "Microphone"
+msgstr "مایکرۆفۆن"
+
+msgid "System output and microphone"
+msgstr "دەرچوونی سیستەم و مایکرۆفۆن"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "پاشەکەوتکردنی وزە، هاوسەنگ یان کارایی هەڵبژێرە"
 
@@ -91,14 +106,79 @@ msgstr "بۆ boot_menu، menu یان hidden هەڵبژێرە"
 msgid "Boot configuration has not been read yet"
 msgstr "ڕێکخستنی بووت سەرقاڵە"
 
+msgid "Missing video bus"
+msgstr "شەمەندەفەری ڤیدیۆ ونە"
+
+msgid "Video pipeline timed out"
+msgstr "کاتی بۆری ڤیدیۆ تەواو بوو"
+
+msgid "No video received"
+msgstr "ڤیدیۆ وەرنەگیراوە"
+
+msgid "{program} is not installed"
+msgstr "{program} دامەزراو نییە"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "پێڕستی کارکردنی PipeWire ونە"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "پەیوەندی بە PipeWireدا ناکرێت: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "دەستپێکردنی تۆمارکەر ناکرێت: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "تۆمارکەر هیچ ڤیدیۆیەکی تۆمار نەکرد"
+
+msgid "Recorder failed (exit {code})"
+msgstr "تۆمارکەر سەرکەوتوو نەبوو (دەرچوون {code})"
 
 msgid "Recording was interrupted"
 msgstr "تۆمارکردن پچڕێنرا"
 
 msgid "Recorder exited before the request finished"
 msgstr "تۆمارکەر پێش ئەوەی داواکارییەکە تەواو ببێت، دەرچوو"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "وەڵامی چاوەڕواننەکراوی تۆمارکەر: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - وێنەی شاشە و تۆمارکردنی شاشە\n"
+"\n"
+"بەکارهێنان:\n"
+"  uflinux-screencapture [options]                هەڵبژێری گرتن نیشان بدە\n"
+"  uflinux-screencapture --screenshot [options]   وێنەیەکی شاشە بگرە\n"
+"  uflinux-screencapture --record [options]       دەستبکە بە تۆمارکردن\n"
+"\n"
+"هەڵبژاردنەکان:\n"
+"  --target screen|window|area   ئامانجی گرتن دیاری بکە (بنەڕەت: لە "
+"ڕێکخستنەکان)\n"
+"  --delay SECONDS               درەنگکەوتنی زیادە پێش گرتن (زۆرترین 30)\n"
+"  --stop                        تۆمارکردنە چالاکەکە بوەستێنە\n"
+"  --silent                      لە کاتی سەرنەکەوتندا ئاگادارکردنەوە نیشان "
+"مەدە\n"
+"  -h, --help                    ئەم یارمەتیە نیشان بدە\n"
+"\n"
+"وێنەکانی شاشە و تۆمارکردنەکان بۆ فۆڵدەری ڕێکخراوەکە لە ڕێکخستنەکان دەچن.\n"
+"تۆمارکردن لە باری ئەرکەوە کۆنترۆڵ بکە."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "گرتنی شاشە پێویستی بە دانیشتنی Wayland هەیە لەگەڵ layer shell"
@@ -121,19 +201,26 @@ msgstr "پاشەکەوتکردن وەک MP4 چونکە هیچ کۆدەرێکی �
 msgid "--delay needs a value"
 msgstr "--delay پێویستی بە بەهایەک هەیە"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "دواکەوتنێکی نادروستە: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "دواکەوتن دەبێت زۆرترین {max} چرکە بێت"
 
 msgid "--target needs a value"
 msgstr "--target پێویستی بە بەهایەک هەیە"
 
+msgid "unknown option: {option}"
+msgstr "هەڵبژاردەی نەناسراو: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target پێویستی بە --screenshot یان --record هەیە"
+
+msgid "unknown target: {target}"
+msgstr "ئامانجی نەناسراو: {target}"
+
+msgid "Drag to select an area"
+msgstr "بکێشە بۆ هەڵبژاردنی ناوچەیەک"
 
 msgid "Start Recording"
 msgstr "دەستپێکردنی تۆمارکردن"
@@ -141,82 +228,14 @@ msgstr "دەستپێکردنی تۆمارکردن"
 msgid "Capture"
 msgstr "گرتن"
 
+msgid "Display"
+msgstr "پیشاندان"
+
 msgid "Screenshot"
 msgstr "وێنەی شاشە"
 
 msgid "Record"
 msgstr "تۆمارکردن"
-
-msgid "Drag to select an area"
-msgstr "بکێشە بۆ هەڵبژاردنی ناوچەیەک"
-
-msgid "Finding windows…"
-msgstr "گەڕان بەدوای پەنجەرەکان…"
-
-msgid "Cancel"
-msgstr "هه‌ڵوه‌شاندنه‌وه‌"
-
-msgid "No windows available"
-msgstr "هیچ پەنجەرەیەک بەردەست نییە"
-
-msgid "Bad GetState reply"
-msgstr "وەڵامی خراپی GetState"
-
-msgid "Screen Capture"
-msgstr "گرتنی شاشە"
-
-msgid "Take a screenshot or record the screen"
-msgstr "وێنەیەکی شاشە وەربگرە یان شاشەکە تۆمار بکە"
-
-msgid "No audio"
-msgstr "هیچ دەنگێک نییە"
-
-msgid "System output"
-msgstr "دەرچوونی سیستەم"
-
-msgid "Microphone"
-msgstr "مایکرۆفۆن"
-
-msgid "System output and microphone"
-msgstr "دەرچوونی سیستەم و مایکرۆفۆن"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - وێنەی شاشە و تۆمارکردنی شاشە\n"
-"\n"
-"بەکارهێنان:\n"
-"  uflinux-screencapture [options]                هەڵبژێری گرتن نیشان بدە\n"
-"  uflinux-screencapture --screenshot [options]   وێنەیەکی شاشە بگرە\n"
-"  uflinux-screencapture --record [options]       دەستبکە بە تۆمارکردن\n"
-"\n"
-"هەڵبژاردنەکان:\n"
-"  --target screen|window|area   ئامانجی گرتن دیاری بکە (بنەڕەت: لە ڕێکخستنەکان)\n"
-"  --delay SECONDS               درەنگکەوتنی زیادە پێش گرتن (زۆرترین 30)\n"
-"  --stop                        تۆمارکردنە چالاکەکە بوەستێنە\n"
-"  --silent                      لە کاتی سەرنەکەوتندا ئاگادارکردنەوە نیشان مەدە\n"
-"  -h, --help                    ئەم یارمەتیە نیشان بدە\n"
-"\n"
-"وێنەکانی شاشە و تۆمارکردنەکان بۆ فۆڵدەری ڕێکخراوەکە لە ڕێکخستنەکان دەچن.\n"
-"تۆمارکردن لە باری ئەرکەوە کۆنترۆڵ بکە."
-
-msgid "Display"
-msgstr "پیشاندان"
 
 msgid "Capture options"
 msgstr "هەڵبژاردنەکانی گرتن"
@@ -229,3 +248,150 @@ msgstr "درەنگکەوتن (چرکە)"
 
 msgid "Audio"
 msgstr "دەنگ"
+
+msgid "Cancel"
+msgstr "هه‌ڵوه‌شاندنه‌وه‌"
+
+msgid "Finding windows…"
+msgstr "گەڕان بەدوای پەنجەرەکان…"
+
+msgid "Window discovery was interrupted"
+msgstr "دۆزینەوەی پەنجەرەکان پچڕا"
+
+msgid "No windows available"
+msgstr "هیچ پەنجەرەیەک بەردەست نییە"
+
+msgid "Bad GetState reply"
+msgstr "وەڵامی خراپی GetState"
+
+msgid "A screen recording is already running"
+msgstr "تۆمارکردنێکی شاشە پێشتر دەستی پێکردووە"
+
+msgid "Missing session object"
+msgstr "ەینارەی نوەچوێی نیۑە"
+
+msgid "Missing display connector"
+msgstr "پەیوەستکەری پیشاندەر ونە"
+
+msgid "Missing stream object"
+msgstr "ەینارەی رۆێگێی نیۑە"
+
+msgid "Capture source disappeared"
+msgstr "سەرچاوەی گرتن ون بوو"
+
+msgid "PipeWire stream unavailable"
+msgstr "جریانی PipeWire بەردەست نییە"
+
+msgid "Missing video pipeline"
+msgstr "هێڵی ڤیدیۆ ونە"
+
+msgid "Missing video output"
+msgstr "دەرچووی ڤیدیۆ ونە"
+
+msgid "Missing crop filter"
+msgstr "فلتەری بڕین ونە"
+
+msgid "Missing video canvas"
+msgstr "کانوای ڤیدیۆ ونە"
+
+msgid "Missing crop input"
+msgstr "داهاتی بڕین ونە"
+
+msgid "Untitled window"
+msgstr "پەنجەرەی بێ ناونیشان"
+
+msgid "The selected window was closed"
+msgstr "پەنجەرەی هەڵبژێردراو داخرا"
+
+msgid "Could not encode WebP screenshot"
+msgstr "نەتوانرا وێنەی شاشە بە فۆرماتی WebP کۆد بکرێت"
+
+msgid "Invalid window list"
+msgstr "لێستیەک دورگەی نەوەستوورتوون"
+
+msgid "Capture cancelled"
+msgstr "گرتنی شاشە هێلێورا هاتوو"
+
+msgid "PipeWire frame unavailable"
+msgstr "چوارچێوەی PipeWire بەردست نیۑە"
+
+msgid "Invalid window crop"
+msgstr "بەشەی ناکایی دورگە"
+
+msgid "Frame exceeds capture limit"
+msgstr "چوارچێوە لۅستەی گرتنیر دەباریذەنەزووتە"
+
+msgid "Invalid window stride"
+msgstr "هەڵەی پەنجەرە"
+
+msgid "Missing capture pipeline"
+msgstr "بۆری گرتن ونە"
+
+msgid "Missing frame sink"
+msgstr "وەرگری چوارچێوە ونە"
+
+msgid "No frame format"
+msgstr "هیچ شێوازی چوارچێوە"
+
+msgid "No frame"
+msgstr "هیچ چوارچێوە"
+
+msgid "Invalid capture region"
+msgstr "ناوچەی گرتن هەڵەیە"
+
+msgid "Truncated PipeWire frame"
+msgstr "چوارچێوەی PipeWire پڕکراوە"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "گرتنی پەنجەرە لەم پێکهێنەرەدا بەردەست نییە"
+
+msgid "Window capture unavailable"
+msgstr "گرتنی پەنجەرە بەردەست نییە"
+
+msgid "Screen capture unavailable"
+msgstr "گرتنی شاشە بەردەست نییە"
+
+msgid "The selected screen is unavailable"
+msgstr "شاشەی هەڵبژێردراو بەردەست نییە"
+
+msgid "Image capture unavailable"
+msgstr "گرتنی وێنە بەردەست نییە"
+
+msgid "Shared memory unavailable"
+msgstr "بیرگەی هاوبەش بەردەست نییە"
+
+msgid "Source exceeds capture size limit"
+msgstr "سەرچاوە سنووری قەبارەی گرتن دەبەزێنێت"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "سەرچاوە سنووری پێشبینینی بیرگەی کەم دەبەزێنێت"
+
+msgid "Unsupported capture format"
+msgstr "فۆرماتی گرتن پشتگیری ناکرێت"
+
+msgid "Capture stopped"
+msgstr "گرتن وەستا"
+
+msgid "Cannot allocate capture buffer"
+msgstr "ناتوانرێت بافێری گرتن دابەزێنرێت"
+
+msgid "Cannot map capture buffer"
+msgstr "ناتوانرێت بافێری گرتن نەخشە بکرێت"
+
+msgid "Unsupported capture transform"
+msgstr "گۆڕانی گرتن پشتگیری ناکرێت"
+
+msgid "Cancelled"
+msgstr "هەڵوەشێنراوەتەوە"
+
+msgid "Capture timed out"
+msgstr "کاتی گرتن تەواو بوو"
+
+msgid "Wayland disconnected"
+msgstr "پەیوەندی Wayland پچڕا"
+
+msgid "Screen Capture"
+msgstr "گرتنی شاشە"
+
+msgid "Take a screenshot or record the screen"
+msgstr "وێنەیەکی شاشە وەربگرە یان شاشەکە تۆمار بکە"

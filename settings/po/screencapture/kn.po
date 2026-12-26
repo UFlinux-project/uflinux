@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ಕಿಟಕಿ ಅಂತರ 0 ರಿಂದ 128 ಪಿಕ್ಸೆಲ್‌ಗಳ ನಡುವೆ ಇರಬೇಕು"
 
+msgid "Incoming"
+msgstr "ಒಳಬರುವ"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth ಸೇವೆಗಳ ಹುಡುಕಾಟಕ್ಕೆ sdptool ಬೇಕು"
 
@@ -70,6 +73,18 @@ msgstr "ವಿಂಡೋ"
 msgid "Area"
 msgstr "ಪ್ರದೇಶ"
 
+msgid "No audio"
+msgstr "ಆಡಿಯೊ ಇಲ್ಲ"
+
+msgid "System output"
+msgstr "ಸಿಸ್ಟಂ ಔಟ್‌ಪುಟ್"
+
+msgid "Microphone"
+msgstr "ಮೈಕ್ರೊಫೋನ್"
+
+msgid "System output and microphone"
+msgstr "ಸಿಸ್ಟಂ ಔಟ್‌ಪುಟ್ ಮತ್ತು ಮೈಕ್ರೊಫೋನ್"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "ವಿದ್ಯುತ್ ಉಳಿತಾಯ, ಸಮತೋಲನ ಅಥವಾ ಕಾರ್ಯಕ್ಷಮತೆಯನ್ನು ಆಯ್ಕೆಮಾಡಿ"
 
@@ -91,14 +106,85 @@ msgstr "boot_menu ಗೆ menu ಅಥವಾ hidden ಆಯ್ಕೆಮಾಡಿ"
 msgid "Boot configuration has not been read yet"
 msgstr "ಬೂಟ್ ವಿನ್ಯಾಸ ಕಾರ್ಯನಿರತವಾಗಿದೆ"
 
+msgid "Missing video bus"
+msgstr "ವಿಡಿಯೋ ಬಸ್ ಇಲ್ಲ"
+
+msgid "Video pipeline timed out"
+msgstr "ವಿಡಿಯೋ ಪೈಪ್‌ಲೈನ್ ಸಮಯ ಮುಗಿದಿದೆ"
+
+msgid "No video received"
+msgstr "ವಿಡಿಯೋ ಸ್ವೀಕರಿಸಲಾಗಿಲ್ಲ"
+
+msgid "{program} is not installed"
+msgstr "{program} ಸ್ಥಾಪಿಸಲಾಗಿಲ್ಲ"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire ರನ್‌ಟೈಮ್ ಡೈರೆಕ್ಟರಿ ಇಲ್ಲ"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire ಗೆ ಸಂಪರ್ಕಿಸಲಾಗಲಿಲ್ಲ: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "ರೆಕಾರ್ಡರ್ ಆರಂಭಿಸಲಾಗಲಿಲ್ಲ: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "ರೆಕಾರ್ಡರ್ ಯಾವ ವೀಡಿಯೊವನ್ನೂ ಬರೆಯಲಿಲ್ಲ"
+
+msgid "Recorder failed (exit {code})"
+msgstr "ರೆಕಾರ್ಡರ್ ವಿಫಲವಾಗಿದೆ (ನಿರ್ಗಮನ {code})"
 
 msgid "Recording was interrupted"
 msgstr "ರೆಕಾರ್ಡಿಂಗ್ ಅಡಚಣೆಗೊಳಗಾಗಿದೆ"
 
 msgid "Recorder exited before the request finished"
 msgstr "ಅನುಮೋದನೆ ಪೂರ್ಣಗೊಳ್ಳುವ ಮೊದಲೇ ರೆಕಾರ್ಡರ್ ನಿಲ್ಲಿಸಲಾಗಿದೆ"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ರೆಕಾರ್ಡರ್‌ನ ಅನಿರೀಕ್ಷಿತ ಉತ್ತರ: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಮತ್ತು ಸ್ಕ್ರೀನ್ ರೆಕಾರ್ಡಿಂಗ್\n"
+"\n"
+"ಬಳಕೆ:\n"
+"                                                   uflinux-screencapture "
+"[options]                ಕ್ಯಾಪ್ಚರ್ ಆಯ್ಕೆಯನ್ನು ತೋರಿಸಿ\n"
+"                                                   uflinux-screencapture --"
+"screenshot [options]   ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದುಕೊಳ್ಳಿ\n"
+"                                                   uflinux-screencapture --"
+"record [options]       ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ\n"
+"\n"
+"ಆಯ್ಕೆಗಳು:\n"
+"                                   --target screen|window|area   ಕ್ಯಾಪ್ಚರ್ ಗುರಿ "
+"ಆಯ್ಕೆಮಾಡಿ (ಡೀಫಾಲ್ಟ್: ಸಿದ್ಧತೆಗಳಿಂದ)\n"
+"                                   --delay SECONDS               ಕ್ಯಾಪ್ಚರ್‌ಗೂ "
+"ಮುನ್ನ ಹೆಚ್ಚುವರಿ ವಿಳಂಬ (ಗರಿಷ್ಠ 30)\n"
+"                                   --stop                        ಸಕ್ರಿಯ "
+"ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ\n"
+"                                   --silent                      ವಿಫಲವಾದಾಗ "
+"ಅಧಿಸೂಚನೆ ತೋರಿಸಬೇಡಿ\n"
+"                                   -h, --help                    ಈ ಸಹಾಯ "
+"ತೋರಿಸಿ\n"
+"\n"
+"ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಸಿದ್ಧತೆಗಳಲ್ಲಿ ಹೊಂದಿಸಿದ ಫೋಲ್ಡರ್ ಬಳಸುತ್ತವೆ.\n"
+"ಟಾಸ್ಕ್‌ಬಾರ್‌ನಿಂದ ರೆಕಾರ್ಡಿಂಗ್ ನಿಯಂತ್ರಿಸಿ."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "ತೆರೆ ಸೆರೆಹಿಡಿಯಲು ಲೇಯರ್ ಶೆಲ್ ಇರುವ Wayland ಸೆಷನ್ ಅಗತ್ಯವಿದೆ"
@@ -122,19 +208,26 @@ msgstr "WebM ಹಾರ್ಡ್‌ವೇರ್ ಎನ್‌ಕೋಡರ್ ಲ�
 msgid "--delay needs a value"
 msgstr "--delay ಗೆ ಮೌಲ್ಯ ಅಗತ್ಯ"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "ಅಮಾನ್ಯ ವಿಳಂಬ: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "ವಿಳಂಬವು ಗರಿಷ್ಠ {max} ಸೆಕೆಂಡುಗಳಷ್ಟಿರಬೇಕು"
 
 msgid "--target needs a value"
 msgstr "--target ಗೆ ಮೌಲ್ಯ ಅಗತ್ಯ"
 
+msgid "unknown option: {option}"
+msgstr "ತಿಳಿಯದ ಆಯ್ಕೆ: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target ಗೆ --screenshot ಅಥವಾ --record ಅಗತ್ಯ"
+
+msgid "unknown target: {target}"
+msgstr "ತಿಳಿಯದ ಗುರಿ: {target}"
+
+msgid "Drag to select an area"
+msgstr "ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಎಳೆಯಿರಿ"
 
 msgid "Start Recording"
 msgstr "ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ"
@@ -143,83 +236,14 @@ msgstr "ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ"
 msgid "Capture"
 msgstr "ಸೆರೆಹಿಡಿ"
 
+msgid "Display"
+msgstr "ಪ್ರದರ್ಶಕ"
+
 msgid "Screenshot"
 msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್"
 
 msgid "Record"
 msgstr "ರೆಕಾರ್ಡ್ ಮಾಡಿ"
-
-msgid "Drag to select an area"
-msgstr "ಪ್ರದೇಶವನ್ನು ಆಯ್ಕೆ ಮಾಡಲು ಎಳೆಯಿರಿ"
-
-msgid "Finding windows…"
-msgstr "ವಿಂಡೋಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ರದ್ದು ಮಾಡು"
-
-msgid "No windows available"
-msgstr "ಯಾವುದೇ ವಿಂಡೋಗಳು ಲಭ್ಯವಿಲ್ಲ"
-
-msgid "Bad GetState reply"
-msgstr "GetState ನಿಂದ ಅಮಾನ್ಯ ಪ್ರತಿಕ್ರಿಯೆ"
-
-msgid "Screen Capture"
-msgstr "ತೆರೆ ಸೆರೆಹಿಡಿಯುವಿಕೆ"
-
-msgid "Take a screenshot or record the screen"
-msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದುಕೊಳ್ಳಿ ಅಥವಾ ತೆರೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ"
-
-msgid "No audio"
-msgstr "ಆಡಿಯೊ ಇಲ್ಲ"
-
-msgid "System output"
-msgstr "ಸಿಸ್ಟಂ ಔಟ್‌ಪುಟ್"
-
-msgid "Microphone"
-msgstr "ಮೈಕ್ರೊಫೋನ್"
-
-msgid "System output and microphone"
-msgstr "ಸಿಸ್ಟಂ ಔಟ್‌ಪುಟ್ ಮತ್ತು ಮೈಕ್ರೊಫೋನ್"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಮತ್ತು ಸ್ಕ್ರೀನ್ ರೆಕಾರ್ಡಿಂಗ್\n"
-"\n"
-"ಬಳಕೆ:\n"
-"                                                   uflinux-screencapture [options]                ಕ್ಯಾಪ್ಚರ್ ಆಯ್ಕೆಯನ್ನು ತೋರಿಸಿ\n"
-"                                                   uflinux-screencapture --screenshot [options]   ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದುಕೊಳ್ಳಿ\n"
-"                                                   uflinux-screencapture --record [options]       ರೆಕಾರ್ಡಿಂಗ್ ಪ್ರಾರಂಭಿಸಿ\n"
-"\n"
-"ಆಯ್ಕೆಗಳು:\n"
-"                                   --target screen|window|area   ಕ್ಯಾಪ್ಚರ್ ಗುರಿ ಆಯ್ಕೆಮಾಡಿ (ಡೀಫಾಲ್ಟ್: ಸಿದ್ಧತೆಗಳಿಂದ)\n"
-"                                   --delay SECONDS               ಕ್ಯಾಪ್ಚರ್‌ಗೂ ಮುನ್ನ ಹೆಚ್ಚುವರಿ ವಿಳಂಬ (ಗರಿಷ್ಠ 30)\n"
-"                                   --stop                        ಸಕ್ರಿಯ ರೆಕಾರ್ಡಿಂಗ್ ನಿಲ್ಲಿಸಿ\n"
-"                                   --silent                      ವಿಫಲವಾದಾಗ ಅಧಿಸೂಚನೆ ತೋರಿಸಬೇಡಿ\n"
-"                                   -h, --help                    ಈ ಸಹಾಯ ತೋರಿಸಿ\n"
-"\n"
-"ಸ್ಕ್ರೀನ್‌ಶಾಟ್‌ಗಳು ಮತ್ತು ರೆಕಾರ್ಡಿಂಗ್‌ಗಳು ಸಿದ್ಧತೆಗಳಲ್ಲಿ ಹೊಂದಿಸಿದ ಫೋಲ್ಡರ್ ಬಳಸುತ್ತವೆ.\n"
-"ಟಾಸ್ಕ್‌ಬಾರ್‌ನಿಂದ ರೆಕಾರ್ಡಿಂಗ್ ನಿಯಂತ್ರಿಸಿ."
-
-msgid "Display"
-msgstr "ಪ್ರದರ್ಶಕ"
 
 msgid "Capture options"
 msgstr "ಕ್ಯಾಪ್ಚರ್ ಆಯ್ಕೆಗಳು"
@@ -232,3 +256,151 @@ msgstr "ವಿಳಂಬ (ಸೆಕೆಂಡುಗಳು)"
 
 msgid "Audio"
 msgstr "ಆಡಿಯೊ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ರದ್ದು ಮಾಡು"
+
+msgid "Finding windows…"
+msgstr "ವಿಂಡೋಗಳನ್ನು ಹುಡುಕಲಾಗುತ್ತಿದೆ…"
+
+msgid "Window discovery was interrupted"
+msgstr "ವಿಂಡೋ ಅನ್ವೇಷಣೆ ಅಡಚಣೆಗೊಂಡಿದೆ"
+
+msgid "No windows available"
+msgstr "ಯಾವುದೇ ವಿಂಡೋಗಳು ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Bad GetState reply"
+msgstr "GetState ನಿಂದ ಅಮಾನ್ಯ ಪ್ರತಿಕ್ರಿಯೆ"
+
+msgid "A screen recording is already running"
+msgstr "ಸ್ಕ್ರೀನ್ ರೆಕಾರ್ಡಿಂಗ್ ಈಗಾಗಲೇ ಚಾಲನೆಯಲ್ಲಿದೆ"
+
+msgid "Missing session object"
+msgstr "ಸೆಷನ್ ವಸ್ತು ಇಲ್ಲ"
+
+msgid "Missing display connector"
+msgstr "ಪ್ರದರ್ಶನ ಕನೆಕ್ಟರ್ ಇಲ್ಲ"
+
+msgid "Missing stream object"
+msgstr "ಪ್ರವಾಹ ವಸ್ತು ಇಲ್ಲ"
+
+msgid "Capture source disappeared"
+msgstr "ಸೆರೆ ಮೂಲವು ಕಾಣೆಯಾಗಿದೆ"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire ಸ್ಟ್ರೀಮ್ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Missing video pipeline"
+msgstr "ವೀಡಿಯೊ ಪೈಪ್‌ಲೈನ್ ಇಲ್ಲ"
+
+msgid "Missing video output"
+msgstr "ವೀಡಿಯೊ ಔಟ್‌ಪುಟ್ ಇಲ್ಲ"
+
+msgid "Missing crop filter"
+msgstr "ಕ್ರಾಪ್ ಫಿಲ್ಟರ್ ಇಲ್ಲ"
+
+msgid "Missing video canvas"
+msgstr "ವೀಡಿಯೊ ಕ್ಯಾನ್ವಾಸ್ ಇಲ್ಲ"
+
+msgid "Missing crop input"
+msgstr "ಕ್ರಾಪ್ ಇನ್‌ಪುಟ್ ಇಲ್ಲ"
+
+msgid "Untitled window"
+msgstr "ಶೀರ್ಷಿಕೆಯಿಲ್ಲದ ವಿಂಡೋ"
+
+msgid "The selected window was closed"
+msgstr "ಆಯ್ಕೆ ಮಾಡಿದ ವಿಂಡೋ ಮುಚ್ಚಲಾಗಿದೆ"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ಅನ್ನು ಎನ್‌ಕೋಡ್ ಮಾಡಲು ಸಾಧ್ಯವಾಗಲಿಲ್ಲ"
+
+msgid "Invalid window list"
+msgstr "ಸರಿಯವರಾದ ಕರ್ಜಿರಿ ಪಟ್ಟಿ"
+
+msgid "Capture cancelled"
+msgstr "ಫ್ಲಾಶ್ ರದ್ದು"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire ಫ್ರೇಮ್ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Invalid window crop"
+msgstr "ಅಮಾನ್ಯ ಕಿಟಕಿ ಕ್ರಾಪ್"
+
+msgid "Frame exceeds capture limit"
+msgstr "ಫ್ರೇಮ್ ಕ್ಯಾಪ್ಚರ್ ಮಿತಿ ಮೀರಿದೆ"
+
+msgid "Invalid window stride"
+msgstr "ಅಮಾನ್ಯ ವಿಂಡೋ ಸ್ಟ್ರೈಡ್"
+
+msgid "Missing capture pipeline"
+msgstr "ಕ್ಯಾಪ್ಚರ್ ಪೈಪ್‌ಲೈನ್ ಇಲ್ಲ"
+
+msgid "Missing frame sink"
+msgstr "ಫ್ರೇಮ್ ಸಿಂಕ್ ಇಲ್ಲ"
+
+msgid "No frame format"
+msgstr "ಫ್ರೇಮ್ ಫಾರ್ಮ್ಯಾಟ್ ಇಲ್ಲ"
+
+msgid "No frame"
+msgstr "ಫ್ರೇಮ್ ಇಲ್ಲ"
+
+msgid "Invalid capture region"
+msgstr "ಅಮಾನ್ಯ ಕ್ಯಾಪ್ಚರ್ ಪ್ರದೇಶ"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire ಫ್ರೇಮ್ ಕತ್ತರಿಸಲಾಗಿದೆ"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "ಈ ಕಂಪೋಸಿಟರ್‌ನಲ್ಲಿ ವಿಂಡೋ ಸೆರೆ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Window capture unavailable"
+msgstr "ವಿಂಡೋ ಸೆರೆ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Screen capture unavailable"
+msgstr "ತೆರೆ ಸೆರೆ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "The selected screen is unavailable"
+msgstr "ಆಯ್ಕೆ ಮಾಡಿದ ತೆರೆ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Image capture unavailable"
+msgstr "ಚಿತ್ರ ಸೆರೆ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Shared memory unavailable"
+msgstr "ಹಂಚಿದ ಮೆಮೊರಿ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Source exceeds capture size limit"
+msgstr "ಮೂಲವು ಸೆರೆ ಗಾತ್ರದ ಮಿತಿ ಮೀರಿದೆ"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "ಮೂಲವು ಕಡಿಮೆ ಮೆಮೊರಿ ಮುನ್ನೋಟ ಮಿತಿ ಮೀರಿದೆ"
+
+msgid "Unsupported capture format"
+msgstr "ಬೆಂಬಲಿತವಲ್ಲದ ಸೆರೆ ಫಾರ್ಮ್ಯಾಟ್"
+
+msgid "Capture stopped"
+msgstr "ಸೆರೆಹಿಡಿಯುವಿಕೆ ನಿಲ್ಲಿಸಲಾಗಿದೆ"
+
+msgid "Cannot allocate capture buffer"
+msgstr "ಸೆರೆ ಬಫರ್ ಅನ್ನು ಮೀಸಲಾಗಿಸಲಾಗಲಿಲ್ಲ"
+
+msgid "Cannot map capture buffer"
+msgstr "ಸೆರೆ ಬಫರ್ ಅನ್ನು ಮ್ಯಾಪ್ ಮಾಡಲಾಗಲಿಲ್ಲ"
+
+msgid "Unsupported capture transform"
+msgstr "ಬೆಂಬಲಿತವಲ್ಲದ ಸೆರೆ ರೂಪಾಂತರ"
+
+msgid "Cancelled"
+msgstr "ರದ್ದುಗೊಳಿಸಲಾಗಿದೆ"
+
+msgid "Capture timed out"
+msgstr "ಸೆರೆಗೆ ಸಮಯ ಮೀರಿದೆ"
+
+msgid "Wayland disconnected"
+msgstr "Wayland ಸಂಪರ್ಕ ಕಡಿತಗೊಂಡಿದೆ"
+
+msgid "Screen Capture"
+msgstr "ತೆರೆ ಸೆರೆಹಿಡಿಯುವಿಕೆ"
+
+msgid "Take a screenshot or record the screen"
+msgstr "ಸ್ಕ್ರೀನ್‌ಶಾಟ್ ತೆಗೆದುಕೊಳ್ಳಿ ಅಥವಾ ತೆರೆಯನ್ನು ರೆಕಾರ್ಡ್ ಮಾಡಿ"

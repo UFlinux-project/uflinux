@@ -69,8 +69,30 @@ msgstr "Layout ng Keyboard"
 msgid "Account"
 msgstr "Account"
 
+msgid "Personalize your desktop"
+msgstr "I-personalize ang desktop mo"
+
+msgid "Light"
+msgstr "Magaan"
+
+msgid "Dark"
+msgstr "Madilim"
+
 msgid "None"
 msgstr "Wala"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"I-download ng UFLinux ang NVIDIA driver. I-restart pagkatapos ng setup upang"
+"gamitin ito. Mananatiling available ang stock kernel sa boot menu."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Offline. I-install ang NVIDIA driver mamaya sa Settings."
+
+msgid "NVIDIA graphics detected"
+msgstr "Natukoy ang NVIDIA graphics"
 
 msgid "Invalid user name"
 msgstr "Hindi wastong pangalan ng user"
@@ -141,6 +163,44 @@ msgstr "Nalaktawang software"
 
 msgid "Could not install optional software"
 msgstr "Hindi ma-install ang optional na software"
+
+msgid "Photography & Design"
+msgstr "Potograpiya at Disenyo"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft at VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Layout at Paglalathala"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft at PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, Animasyon at Audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft at LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft at OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD at Paggawa"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft at MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft at Blender"
+
+msgid "Office and Productivity"
+msgstr "Opisina at Produktibidad"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft at NoteCraft"
 
 msgid "Development"
 msgstr "Pagpapaunlad"
@@ -226,6 +286,15 @@ msgstr "Password"
 msgid "Repeat password"
 msgstr "Ulitin ang password"
 
+msgid "Desktop layout"
+msgstr "Layout ng desktop"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Mode ng kulay"
+
 msgid "Back"
 msgstr "Bumalik"
 
@@ -267,6 +336,12 @@ msgstr ""
 "Magpapatuloy ang setup sa Ingles. Gagamitin ng iyong desktop ang napili mong "
 "wika."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "Nangangailangan ang uflinux-installer-tui ng interactive na terminal"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Paggamit: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Hanapin"
 
@@ -284,6 +359,12 @@ msgstr "Hindi available ang keyboard layout"
 
 msgid "Sign in with your new account to continue."
 msgstr "Mag-sign in gamit ang iyong bagong account upang magpatuloy."
+
+msgid "Use defaults"
+msgstr "Gamitin ang default"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Dark mode na may layout at tema ng UFlinux"
 
 msgid "UFlinux Setup"
 msgstr "Pag-set up ng UFlinux"
@@ -428,7 +509,6 @@ msgstr "Hindi nakonekta"
 msgid "Remove"
 msgstr "Alisin"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -441,6 +521,15 @@ msgstr "Alisin ang koneksyong VPN na ito?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Walang value para sa [Interface] sa configuration"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Kulang ang [Peer] na value sa configuration"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Walang [Peer] Endpoint ang configuration"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Walang host ang [Peer] Endpoint"
 
 msgid "Open"
 msgstr "Buksan"
@@ -457,7 +546,6 @@ msgstr "Dapat UTF-8 text ang configuration"
 msgid "The configuration file is too large"
 msgstr "Masyadong malaki ang configuration file"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -522,7 +610,6 @@ msgstr "Walang natagpuang Wi-Fi networks"
 msgid "No wired connections"
 msgstr "Walang wired connection"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} pang network ang hindi nakalista"
@@ -531,7 +618,6 @@ msgstr[1] "{count} pang network ang hindi nakalista"
 msgid "Wi-Fi authentication"
 msgstr "Pagpapatunay sa Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Kumonekta sa {network}"
 
@@ -554,7 +640,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Koneksyon"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -631,7 +716,6 @@ msgstr "Mga karagdagang ruta…"
 msgid "Forget this connection"
 msgstr "Kalimutan ang koneksyong ito"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -706,14 +790,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Alisin ang ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} sa pamamagitan ng {gateway} · metriko {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Walang aktibong ruta para sa interface na ito."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -729,6 +811,17 @@ msgstr "I-import ang certificate o private key"
 
 msgid "Cannot read certificate"
 msgstr "Hindi mabasa ang sertipiko"
+
+msgid "Certificate must be PEM text"
+msgstr "Kailangang text na PEM ang sertipiko"
+
+msgid "Certificate file is too large"
+msgstr "Masyadong malaki ang file ng sertipiko"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Hindi ma-import ang certificate/key; gumamit ng PEM file na mas maliit sa "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi para sa organisasyon"
@@ -783,38 +876,27 @@ msgstr "Ituloy ang setup gamit ang orihinal na pangalan ng user"
 msgid "Choose a user name that is not already in use"
 msgstr "Pumili ng pangalan ng user na hindi pa ginagamit"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft at OBS Studio"
+msgid "Limited connectivity"
+msgstr "Limitadong koneksyon"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft at Blender"
+msgid "Disconnecting…"
+msgstr "Dinidiskonekta…"
 
-msgid "Photography & Design"
-msgstr "Potograpiya at Disenyo"
+msgid "Unknown"
+msgstr "Hindi alam"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft at VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "Hindi available ang ConnMan"
 
-msgid "Layout and Publishing"
-msgstr "Layout at Paglalathala"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Walang natagpuang hidden network. Suriin ang pangalan, signal at kalagayan"
+"ng radio, tapos muling mag-scan."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft at PDFCraft"
+msgid "VPN is unavailable"
+msgstr "Hindi available ang VPN"
 
-msgid "Video, Animation and Audio"
-msgstr "Video, Animasyon at Audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft at LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD at Paggawa"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft at MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Opisina at Produktibidad"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft at NoteCraft"
+msgid "Not a networking operation"
+msgstr "Hindi ito networking operation"

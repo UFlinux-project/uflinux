@@ -53,7 +53,9 @@ msgstr "{path} debe estar respaldado por un dispositivo de bloque"
 
 msgid ""
 "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
-msgstr "BIOS en GPT requiere una partición de arranque BIOS dedicada de al menos 1 MiB"
+msgstr ""
+"BIOS en GPT requiere una partición de arranque BIOS dedicada de al menos 1 "
+"MiB"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
 msgstr "BIOS en MBR requiere al menos 1 MiB antes de la primera partición"
@@ -61,29 +63,37 @@ msgstr "BIOS en MBR requiere al menos 1 MiB antes de la primera partición"
 msgid ""
 "/boot must be a directly attached EFI system partition with the EFI "
 "partition type"
-msgstr "/boot debe ser una partición de sistema EFI conectada directamente con el tipo de partición EFI"
+msgstr ""
+"/boot debe ser una partición de sistema EFI conectada directamente con el "
+"tipo de partición EFI"
 
 msgid "Run this installer with doas from the live session"
 msgstr "Ejecute este instalador con doas desde la sesión en vivo"
 
 msgid "OEM installation defers personal settings to first boot"
-msgstr "La instalación OEM aplaza la configuración personal hasta el primer arranque"
+msgstr ""
+"La instalación OEM aplaza la configuración personal hasta el primer arranque"
 
 msgid "Choose a normal user name other than root, live, or greetd"
 msgstr "Elija un nombre de usuario normal distinto de root, live o greetd"
+
+msgid "Choose a user name that is not already in use"
+msgstr "Elija un nombre de usuario que aún no esté en uso"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Invalid hostname"
 msgstr "El nombre del host no es válido"
 
 msgid "Refusing to use a live system directory as the installation root"
-msgstr "Se niega a usar un directorio del sistema en vivo como raíz de instalación"
+msgstr ""
+"Se niega a usar un directorio del sistema en vivo como raíz de instalación"
 
 msgid "/boot must be a separate filesystem"
 msgstr "/boot debe ser un sistema de archivos separado"
 
 msgid "Target root must be empty apart from home, boot and lost+found"
-msgstr "La raíz de destino debe estar vacía, excepto por home, boot y lost+found"
+msgstr ""
+"La raíz de destino debe estar vacía, excepto por home, boot y lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
@@ -106,7 +116,9 @@ msgstr "--boot-disk es obligatorio para instalaciones BIOS y PowerPC"
 msgid ""
 "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
 "outside this installer"
-msgstr "Inicie el ISO {arch} a través de UEFI; la instalación de U-Boot específica de la placa está fuera de este instalador"
+msgstr ""
+"Inicie el ISO {arch} a través de UEFI; la instalación de U-Boot específica "
+"de la placa está fuera de este instalador"
 
 msgid "--boot-disk must identify a whole block device"
 msgstr "--boot-disk debe identificar un dispositivo de bloque completo"
@@ -115,7 +127,9 @@ msgid "--boot-disk must identify a whole disk, not a partition"
 msgstr "--boot-disk debe identificar un disco completo, no una partición"
 
 msgid "Refusing to write a bootloader to a disk containing mounted live media"
-msgstr "Se niega a escribir un cargador de arranque en un disco que contenga medios en vivo montados"
+msgstr ""
+"Se niega a escribir un cargador de arranque en un disco que contenga medios "
+"en vivo montados"
 
 msgid "The boot filesystem is not on --boot-disk"
 msgstr "El sistema de archivos de arranque no está en --boot-disk"
@@ -124,7 +138,9 @@ msgid "PowerPC requires an existing PReP boot partition"
 msgstr "PowerPC requiere una partición de arranque PReP existente"
 
 msgid "Cannot inspect the BIOS boot disk partition table"
-msgstr "No se puede inspeccionar la tabla de particiones del disco de arranque de la BIOS"
+msgstr ""
+"No se puede inspeccionar la tabla de particiones del disco de arranque de la "
+"BIOS"
 
 msgid "BIOS /boot must be FAT32"
 msgstr "La BIOS /boot debe ser FAT32"
@@ -139,7 +155,8 @@ msgid "Unexpected NVIDIA GPU unlock default"
 msgstr "Valor predeterminado inesperado para el desbloqueo de GPU NVIDIA"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
-msgstr "Las variables UEFI no están disponibles; inicie el instalador en modo UEFI"
+msgstr ""
+"Las variables UEFI no están disponibles; inicie el instalador en modo UEFI"
 
 msgid "Signed installation media repository is unavailable"
 msgstr "El repositorio de medios de instalación firmados no está disponible"
@@ -156,13 +173,18 @@ msgstr "Falta el initramfs de NVIDIA"
 msgid ""
 "Could not transfer saved network settings. Set up your connection in "
 "Settings."
-msgstr "No se pudo transferir la configuración de red guardada. Configura la conexión en Configuración."
+msgstr ""
+"No se pudo transferir la configuración de red guardada. Configura la "
+"conexión en Configuración."
 
 msgid "Live account contamination detected; do not boot this installation"
-msgstr "Se ha detectado una cuenta de la sesión en vivo en el sistema instalado. No arranque este sistema."
+msgstr ""
+"Se ha detectado una cuenta de la sesión en vivo en el sistema instalado. No "
+"arranque este sistema."
 
 msgid "Installed kernel modules are missing; cannot build initramfs"
-msgstr "Faltan los módulos del kernel instalados; no se puede construir initramfs"
+msgstr ""
+"Faltan los módulos del kernel instalados; no se puede construir initramfs"
 
 msgid "Skipped software"
 msgstr "Software omitido"
@@ -186,7 +208,9 @@ msgid "Mount point of the installation root."
 msgstr "Punto de montaje de la raíz de la instalación."
 
 msgid "Let the owner complete setup on first boot."
-msgstr "Deje que la persona propietaria complete la configuración en el primer arranque."
+msgstr ""
+"Deje que la persona propietaria complete la configuración en el primer "
+"arranque."
 
 msgid "User name for the new account."
 msgstr "Nombre de usuario para la nueva cuenta."
@@ -204,13 +228,18 @@ msgid "Print the installation plan and exit."
 msgstr "Imprimir el plan de instalación y salir."
 
 msgid "Download a software suite after installing from media. May be repeated."
-msgstr "Descargar una suite de software después de instalar desde los medios. Se puede repetir."
+msgstr ""
+"Descargar una suite de software después de instalar desde los medios. Se "
+"puede repetir."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
-msgstr "Sin conexión. Instala el controlador NVIDIA más tarde en Configuración."
+msgstr ""
+"Sin conexión. Instala el controlador NVIDIA más tarde en Configuración."
 
 msgid "Saved network settings and credentials will be copied to this computer."
-msgstr "La configuración y las credenciales de red guardadas se copiarán a este equipo."
+msgstr ""
+"La configuración y las credenciales de red guardadas se copiarán a este "
+"equipo."
 
 #, python-brace-format
 msgid ""
@@ -242,7 +271,9 @@ msgid "Another UFLinux installation is already running"
 msgstr "Ya se está ejecutando otra instalación de UFLinux"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
-msgstr "Instalación completada. Desmonta los sistemas de archivos de destino antes de reiniciar."
+msgstr ""
+"Instalación completada. Desmonta los sistemas de archivos de destino antes "
+"de reiniciar."
 
 msgid "Unsupported software suite"
 msgstr "Suite de software no compatible"

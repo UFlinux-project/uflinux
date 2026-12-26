@@ -24,6 +24,9 @@ msgstr "སྒྲིག་སྦྱོར་ཆས་ཀྱི་ཞུ་བ་
 msgid "Another UFlinux installation is already running"
 msgstr "UFlinux ངོན་སྒྲིག་གཞན་པ་ཡང་བཟུང་བཞིན་ཡོད།"
 
+msgid "Drive is in use"
+msgstr "དྲྭ་སྒྲོམ་བཀོལ་བཞིན་ཡོད།"
+
 msgid "Unsupported drive"
 msgstr "དྲྭ་སྒྲོམ་རྒྱབ་སྐྱོར་མི་ཐུབ།"
 
@@ -32,9 +35,6 @@ msgstr "དྲྭ་སྒྲོམ་ནི་ཀློག་པའི་ཁོ
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "དྲྭ་སྒྲོམ་ནང་བཞག་པའི་ཡིག་རྟགས་མ་ལག་ངམ་འཚོ་བའི་སྨྱན་གཟུགས་ཡོད།"
-
-msgid "Drive is in use"
-msgstr "དྲྭ་སྒྲོམ་བཀོལ་བཞིན་ཡོད།"
 
 msgid "Could not verify drive availability"
 msgstr "དྲྭ་སྒྲོམ་བཀོལ་ཆོག་པའི་རྣམ་པ་ར་སྤྲོད་བྱེད་མ་ཐུབ།"
@@ -92,6 +92,9 @@ msgstr "ཥམ་སྒྲིག་ཁུག་མ་དང་འགོ་ཚུ
 
 msgid "Finishing installation"
 msgstr "སྒྲིག་སྦྱོར་མཇུག་སྒྲིལ་བ།"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "སྒྲིག་འཇུག་ཡིག་ཆ་ར་བ་ཞིག་ཕྱིར་འདེགས་མ་ཐུབ།"
 
 msgid "Installation complete"
 msgstr "སྒྲིག་སྦྱོར་ཚར་ཟིན།"
@@ -176,8 +179,8 @@ msgstr "PReP བགོས་ཁུལ (8 MiB) སྟེང་boot་ཡིག་
 msgid "New partitions"
 msgstr "བགོས་ཁུལ་གསར་པ།"
 
-msgid "remaining space"
-msgstr "ཆ་ཤས་ལུས་པ"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM་ཕྲ་མོའི་ཆུ་མཛོད། (ལྷག་མའི་སྟོང་ཆ)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "སྒྲིག་སྦྱོར་དང་སྤོ་འགྲོའི་རྗེས་ལུས་པའི་ཆ་ཉར་གྱི་ཚད་བརྟག་དཔག"
@@ -194,18 +197,24 @@ msgstr "ཁཱིཡ྄བོརད྄ ཅཱདཝཱང"
 msgid "Account"
 msgstr "བཀོད་ཐོ།"
 
+msgid "Personalize your desktop"
+msgstr "ཁྱེད་ཀྱི་མདུན་ངོས་རང་དགོངས་སུ་སྒྲིག་རོགས།"
+
+msgid "Light"
+msgstr "སྣུམ་མ"
+
+msgid "Dark"
+msgstr "མུན་པོ"
+
 msgid "None"
 msgstr "མེད་པ"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
 msgstr ""
-"UFLinux ཡིས་ NVIDIA སྒུལ་བྱེད་ཕབ་ལེན་བྱེད། དེ་སྤྱོད་པར་སྒྲིག་ཚར་རྗེས་སླར་འགོ་འཛུགས་དགོས། སྔོན་སྒྲིག་སྙིང་"
-"ལག་འགོ་འཛུགས་འདེམས་ཐོ་ནས་སྤྱོད་ཆོག"
-
-msgid "UFlinux will download the NVIDIA driver and boot its kernel by default. The stock kernel stays available in the boot menu."
-msgstr "UFlinux ཀྱིས་སྔོན་སྒྲིག་བཞིན NVIDIA འཁོར་ལོ་མར་ཕབ་བྱེད་ཅིང་དེའི kernel ལ་འགོ་འཛུགས། ཐོན་ཁུངས་ཀྱི kernel ནི་འགོ་འཛུགས་མེནུའུ་ནང་སྔར་བཞིན་ཡོད།"
+"UFlinux ཀྱིས་སྔོན་སྒྲིག་བཞིན NVIDIA འཁོར་ལོ་མར་ཕབ་བྱེད་ཅིང་དེའི kernel ལ་འགོ་འཛུགས། ཐོན་ཁུངས་ཀྱི "
+"kernel ནི་འགོ་འཛུགས་མེནུའུ་ནང་སྔར་བཞིན་ཡོད།"
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "offline། NVIDIA driver་ནི་རྗེས་སུ Settings ངིང་བཀོལ་སྤྱོད་བྱོས"
@@ -261,8 +270,12 @@ msgstr "Network་བེད་སྤྱོད་བྱེད་མི་ཐུ�
 msgid "Connection failed. Try again."
 msgstr "Connection་ཕམ་སོང་། ཡང་བསྐྱར་ཚོད་ལྟ་བྱོས།"
 
-msgid "UFlinux installs from this media. Software suites and NVIDIA drivers require internet access."
-msgstr "UFlinux འདི་གའི་སྨྱན་གཟུགས་ནས་སྒྲིག་འགོད་བྱེད། མཉེན་ཆས་ཚོགས་པ་དང་NVIDIA འཁོར་ལོ་ཚོར་དྲ་རྒྱའི་འབྲེལ་མཐུད་དགོས།"
+msgid ""
+"UFlinux installs from this media. Software suites and NVIDIA drivers require "
+"internet access."
+msgstr ""
+"UFlinux འདི་གའི་སྨྱན་གཟུགས་ནས་སྒྲིག་འགོད་བྱེད། མཉེན་ཆས་ཚོགས་པ་དང་NVIDIA འཁོར་ལོ་ཚོར་དྲ་རྒྱའི་འབྲེལ་"
+"མཐུད་དགོས།"
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
@@ -288,6 +301,44 @@ msgstr "software་མ་འགྲོ་བར་འཇོག་ཟིན།"
 
 msgid "Could not install optional software"
 msgstr "ཀོ་ཐེ་བྱེད་ཆོག་པའི་software་སྒྲིག་སྦྱོར་བྱེད་མ་ཐུབ།"
+
+msgid "Photography & Design"
+msgstr "པར་ལེན་དང་བཟོ་བཀོད"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft དང་ VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "བཀོད་སྒྲིག་དང་པར་སྐྲུན"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft དང་ PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "བརྙན་རིས། འགུལ་རིས་དང་སྒྲ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft དང་ LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft དང་ OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD དང་བཟོ་སྐྲུན"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft དང་ MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft དང་ Blender"
+
+msgid "Office and Productivity"
+msgstr "ཡིག་ཚང་དང་ཐོན་ནུས"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft དང་ NoteCraft"
 
 msgid "Development"
 msgstr "ཞིབ་འཇུག་གསར་སྤེལ།"
@@ -373,6 +424,15 @@ msgstr "སྒོ་ཀོད་ཚིག"
 msgid "Repeat password"
 msgstr "སྒོ་ཀོད་ཚིག་བསྐྱར་འབྲི།"
 
+msgid "Desktop layout"
+msgstr "སྟེགས་ངོས་བཀོད་སྒྲིག"
+
+msgid "Theme"
+msgstr "གཟུགས་བྱད"
+
+msgid "Color mode"
+msgstr "ཁ་དོག་རྣམ་པ།"
+
 msgid "No"
 msgstr "རྒྱུན་མེད།"
 
@@ -439,6 +499,15 @@ msgstr "↑↓ ཚོད་འཛིན · ←→ ཀྱང་བསྒྱུར
 msgid "English installer · selected language will be installed"
 msgstr "༄ཾག྄ལིས྄ སྒྲིག་སྦྱོར་ཆས · ཁྱོད་ཀྱིས་འདེམས་པའི་སྐད་བརྡ་སྒྲིག་སྦྱོར་བྱ་རྒྱུ།"
 
+msgid "The live session is required"
+msgstr "ཐད་ཀར་ནང་འཛུལ་སྐབས་དགོས།"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui ལས་སྣོན་འབྲེལ་གཏོགས་མཐའ་སྣེ་དགོས།"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "བཀོལ་སྤྱོད། uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "འཚོལ་བཤེར"
@@ -471,6 +540,9 @@ msgstr "ཨདྲ་རྒྱ་དང་སྦྲེལ།"
 msgid "Network"
 msgstr "དྲ་བ"
 
+msgid "Steps"
+msgstr "གོ་རིམ"
+
 msgid "Try UFlinux"
 msgstr "UFlinux ཚོད་ལྟ་རོགས"
 
@@ -480,11 +552,14 @@ msgstr "UFlinux མ་སྒྲིག་པར་འཚོ་བའི་མད�
 msgid "Installation details"
 msgstr "སྒྲིག་སྦྱོར་གྱི་ཞིབ་ཕྲའི་གནས་ཚུལ།"
 
-msgid "Steps"
-msgstr "གོ་རིམ"
-
 msgid "Return to installer"
 msgstr "སྒྲིག་སྦྱོར་བྱེད་ཆས་ལ་ཕྱིར་འགྲོ།"
+
+msgid "Use defaults"
+msgstr "སྔོན་སྒྲིག་བཀོལ།"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux་སྒྲིག་གཞི་དང་གཟུགས་བྱད་བཅས་དང་བཅས་པའི་མུན་པོའི་རྣམ་པ།"
 
 msgid "Power"
 msgstr "གློག་ནུས"
@@ -606,7 +681,6 @@ msgstr "མཐུད་པ་ཁ་བྲལ།"
 msgid "Remove"
 msgstr "འདོར་བ"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -619,6 +693,15 @@ msgstr "VPN སྦྲེལ་མཐུད་འདི་འདོར་བཞ�
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "སྒྲིག་འགོད་དུ་[Interface] ཐང་ཆ་ཞིག་མེད"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "སྒྲིག་འགོད་ནང་[Peer]་གི་ཐང་ཆ་ཞིག་མེད"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "སྒྲིག་འགོད་ནང་[Peer]་མཐའ་འབྲེལ་མེད།"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer]་མཐའ་འབྲེལ་ལ་ཧོསཏ་མེད།"
 
 msgid "Open"
 msgstr "ཁ་ཕྱེ།"
@@ -635,7 +718,6 @@ msgstr "སྒྲིག་འགོད་ནི་UTF-8 ཡི་གེ་ཡི
 msgid "The configuration file is too large"
 msgstr "སྒྲིག་འགོད་ཡིག་ཆ་ཧ་ཅང་ཆེ"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -698,7 +780,6 @@ msgstr "Wi-Fi་དྲ་རྒྱ་མ་རྙེད།"
 msgid "No wired connections"
 msgstr "ངོགས་འབྲེལ་མཐུད་མེད།"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "དྲ་རྒྱ་ཐོ་གཞུང་དུ་མ་བཀོད་པ་དྲ་རྒྱ་{count} ཡོད།"
@@ -706,7 +787,6 @@ msgstr[0] "དྲ་རྒྱ་ཐོ་གཞུང་དུ་མ་བཀོ
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi་ངོས་འཛིན།"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}ལ་འབྲེལ་མཐུད་བྱོས།"
 
@@ -727,7 +807,6 @@ msgstr "སྒོ་འབྱེད་དྲ་རྒྱའི་ཆེད་ད
 msgid "Connection"
 msgstr "འབྲེལ་མཐུད་"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -803,7 +882,6 @@ msgstr "འཕར་མའི་ལམ་ཐིག…"
 msgid "Forget this connection"
 msgstr "དབངས་སྦྲེལ་འདི་བརྗེད་དང་"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -878,14 +956,12 @@ msgstr "ཚད་གཞི"
 msgid "Remove route"
 msgstr "ལམ་ཐིག་བསུབ་པ།"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} ལ་ {gateway} བརྒྱུད་ནས། · ཚད་གྲངས་ {metric}"
 
 msgid "No active routes for this interface."
 msgstr "མཐུད་ཁ་འདིར་སྤྱོད་བཞིན་པའི་ལམ་མེད།"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -901,6 +977,17 @@ msgstr "དྷྲིལ་བཤེར་ཡིག་ཆ་ངམ་གསང་
 
 msgid "Cannot read certificate"
 msgstr "ལག་ཁྱེར་ཀློག་མི་ཐུབ"
+
+msgid "Certificate must be PEM text"
+msgstr "དྷྲིལ་བཤེར་འཛིན་ཡིག་ནི་PEM་ཡི་གེ་ཡིན་དགོས།"
+
+msgid "Certificate file is too large"
+msgstr "དྷྲིལ་བཤེར་འཛིན་ཡིག་གི་ཡིག་ཆ་ཧ་ཅང་ཆེ།"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"དྷྲིལ་བཤེར་འཛིན་ཡིག/ལྡེ་མིག་ནང་འདྲེན་བྱེད་མི་ཐུབ། 128 KiB ལས་ཆུང་བའི་ PEM "
+"ཡིག་ཆ་བཀོལ།"
 
 msgid "Enterprise Wi-Fi"
 msgstr "ࠨུས་ལག་རྩལ Wi-Fi"
@@ -982,6 +1069,13 @@ msgstr "འཚོལ་བཤེར་གོང་ Wi-Fi བརྒྱབ་ར�
 msgid "Connection disappeared"
 msgstr "མཐུད་མཐུད་ཕམ་པ།"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan་གིས་{name}་ལ་{key}་ཕྱིར་འཐེན་བྱས། "
+"སྔོན་གྱི་སྒྲོམ་གཞི་ཁག་སྔོན་ནས་བཀོལ་ཟིན་སྲིད། མཐུད་མ་དེ་ཞིབ་བཤེར་གནང་།"
+
 msgid "Not a networking operation"
 msgstr "དྲ་ལམ་གྱི་བཀོལ་སྤྱོད་མིན"
 
@@ -994,6 +1088,12 @@ msgstr "དཔང་དངོས་ར་སྤྲོད་བྱ་དགོས
 msgid "Invalid desktop preferences"
 msgstr "བྲི་སྟེགས་སྤྱོད་སྟངས་ནོར་བ"
 
+msgid "Invalid window rule"
+msgstr "སྒེའུ་ཁུང་གི་སྒྲིག་སྲོལ་ནོར་བ"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "མཐུད་ལྡེའི་མྱུར་སྦྱོར་ནོར་བ་ཡང་ན་ཚར་གཉིས"
+
 msgid "Missing parent directory"
 msgstr "ཕ་ཡིག་སྣོད་ཆད་ཡོད"
 
@@ -1005,6 +1105,9 @@ msgstr "མཉམ་སྦྲེལ་མངོན་འཆར་གང་ལའ
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "སྒྲོམ་གྱི་ཐག་རིང་ཚད་ 0 ནས་ 128 པིཀ་སེལ་བར་ཡིན་དགོས"
+
+msgid "Incoming"
+msgstr "འབྲོར་བ།"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth ཞབས་ཞུ་འཚོལ་བར་ sdptool དགོ"
@@ -1072,6 +1175,15 @@ msgstr "boot_menu ལ་ menu ཡང་ན་ hidden འདེམས"
 msgid "Boot configuration has not been read yet"
 msgstr "འགོ་འཛུགས་སྒྲིག་འགོད་ལས་ཀ་བྱེད་བཞིན་ཡོད"
 
+msgid "Limited connectivity"
+msgstr "དྲ་འབྲེལ་ཆ་ཤས་ཙམ།"
+
+msgid "Disconnecting…"
+msgstr "མཐུད་མ་གཅོད་བཞིན།…"
+
+msgid "Unknown"
+msgstr "མི་ཤེས།"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ཐོབ་མི་འདུག"
 
@@ -1085,15 +1197,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "སྒྲ་ཐོབ་མི་འདུག"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} ·་འབྲེལ་མཐུད་ཆུང"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} ལ་འབྲེལ་བཞིན་པ།"
 
@@ -1103,31 +1212,35 @@ msgstr "སྒྲ་མི་རྙེད།"
 msgid "Sound muted"
 msgstr "་སྒྲ།"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "སྒྲ་ཚད་ {volume}%"
 
 msgid "External power"
 msgstr "ཕྱི་རོལ་གྱི་ནུས་ཤུགས།"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "བཀག་སྟོབས {percent}% · སྐུད་འཇུག་བཞིན"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "བཀག་སྟོབས {percent}% · འབྲིལ་བཞིན"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "བཀག་སྟོབས {percent}% · གང་ཟེར་སྐུད་ཟིན"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "བཀག་སྟོབས {percent}% · སྐུད་མི་འཇུག"
 
 msgid "Battery level unavailable"
 msgstr "བཀག་སྟོབས་རིམ་པ་མི་རྙེད།"
+
+msgid "This setting is unavailable for this device type"
+msgstr "འདིའི་སྒྲིག་མི་འདི་ཆས་རིགས་ལ་མི་རྙེད།"
+
+msgid "Pointer speed is out of range"
+msgstr "སྟོན་མཁན་མགྱོགས་ཚད་ཁྱོན་ལས་འདས།"
+
+msgid "Scroll speed is out of range"
+msgstr "འཁོར་འགྲོ་མགྱོགས་ཚད་ཁྱོན་ལས་འདས།"
 
 msgid "Incomplete split"
 msgstr "ཆ་བགོ་ཧྲིལ་པོ་མེད"
@@ -1276,8 +1389,14 @@ msgstr "འཆར་ཡུལ་གྱི་ཚད་ཆུང་ཆེ། ཕ�
 msgid "Choose an advertised display mode"
 msgstr "བསྒྲགས་ཡོད་པའི་འཆར་ཡུལ་མོད་ཅིག་འདེམས"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "compositor འདི་ཐོག་VRR ཚད་འཛིན་འཐོབ་མེད"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR ཁ་ཕྱེ་བའི་སྔོན་ལ་ 6-bit ཁ་དོག་ཁ་རྒྱག"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "ཞུས་པའི་ཁ་དོག་གི་རྣམ་པ་མངོན་འཆར་འདི་ཐོག་ཐོབ་མི་འདུག"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "མཐུད་མ་འདིའི་སྟེང་Adaptive-Sync་རྣམ་པ་གང་ཡང་ཐོབ་མི་འདུག"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID ནང་bytes 1–32 ཡོད་དགོས"
@@ -1314,6 +1433,12 @@ msgstr "VPN སྦྲེལ་མཐུད་ལ་ཚར་ 64 ཙམ་གྱ�
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN མཇུག་མཚམས་ནི་བདེན་པའི་host མིང་ཡང་ན་ཁ་བྱང་མིན"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ནི་ནུས་ལྡན་གྲངས་ཐང་མིན།"
+
+msgid "The configuration is missing {required}"
+msgstr "སྒྲིག་འགོད་ནང་{required}་མེད།"
 
 msgid "Not a VPN action"
 msgstr "VPN བྱ་སྤྱོད་མིན"
@@ -1381,6 +1506,9 @@ msgstr "གཟིགས་ཆས་ཀྱི་སྲ་ཆས་ལ་འཛུ
 msgid "Invalid monitor request"
 msgstr "རྣམ་པ་ནོར་བ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "བརྙན་ངོས་བཀོལ་སྤྱོད་འཐུགས་པ ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "གཟིགས་ཆས་ཀྱིས་ནོར་བའི་འོད་ཚད་ཁྱབ་རྒྱ་ཞིག་ལོག་སྤྲོད"
 
@@ -1392,8 +1520,18 @@ msgstr "འོད་གཟིགས་ཀྱིས་ནུས་པའི་ཐ
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "གཟིགས་ཆས་ཀྱིས་ཁྱད་ཆོས་འདིར་འབྲི་ཆོག་པའི་ཚད་འཛིན་ཅིག་མི་སྤྲོད"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "བརྙན་ངོས་ཀྱིས་འབྲི་བ་བྱས་རྗེས་{actual}་ཞིབ་འགོད་བྱས།"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "ཚད་གྲངས་སྐྱོར་ཡོད་པའི་གཟིགས་ཆས་ཚད་འཛིན་ཁྱབ་རྒྱའི་ཕྱི་རོལ་དུ་ཡོད"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST་བརྒྱུད་DDC/CI་ལན་མེད། "
+"བརྙན་ངོས་ཀྱི་DDC/CI་སྒྲིག་སྟངས་ཞིབ་བཤེར་བྱོས། ཡང་ན་ཐད་ཀར་མཐུད་མ་ཞིག་བྱོས།"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "བརྙན་ངོས་མཐུད་ཁ་ཆད་པའམ་དེའི་ངོ་སྤྲོད་བཅོས་སོང"
@@ -1410,11 +1548,17 @@ msgstr "སྤྱོད་རྣམ་ནང་གཟིགས་ཆས་ཁྱ
 msgid "The profile contains a feature that cannot be restored"
 msgstr "སྤྱོད་རྣམ་ནང་སོར་ཆུད་མི་ཐུབ་པའི་ཁྱད་ཆོས་ཤིག་ཡོད"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} འཐོབ་མི་འདུག"
+
 msgid "A driver operation is already running"
 msgstr "སྒྲིག་འགོད་ཞབས་ཞུ་གོང་ནས་འཁོར་བཞིན་ཡོད"
 
 msgid "PC setup is not pending"
 msgstr "PC སྒྲིག་འགོད་སྒུག་བཞིན་མེད"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "པར་རིས་འགུལ་ཆས་ཀྱི་འགོ་འཛུགས་ནང་ཆོད་རྣམ་གྲངས་ཀློག་མ་ཐུབ།"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 ལ་ NVIDIA initramfs གྲ་སྒྲིག་བྱེད་པར་root དགོས"
@@ -1422,11 +1566,17 @@ msgstr "x86_64 ལ་ NVIDIA initramfs གྲ་སྒྲིག་བྱེད�
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA kernel མེད"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "འགོ་འཛུགས་ཀར་ནེལ་{version}་ལ་མཐུན་པའི་སྒྲིག་འཇུག་བྱས་པའི་ཆ་ཚན་མེད།"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "རྫས་ཀྱི་ཞབས་ཞུ་ཡང་ན་ལམ་ཡིག་ནོར་བ"
 
 msgid "Invalid initramfs path"
 msgstr "རྫས་ཀྱི་ཞབས་ཞུ་ཡང་ན་ལམ་ཡིག་ནོར་བ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "པར་རིས་འགུལ་ཆས་ initramfs གཡས་པ།"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA འགོ་འཛུགས་ཐོ་གྲངས་སྤོ་བར་root དགོས"
@@ -1446,6 +1596,20 @@ msgstr "འགོ་འཛུགས་དཀར་ཆག་བཟོ་མཁན
 msgid "The package database is unreadable"
 msgstr "ཐོ་གཞུང་གཞི་གྲངས་ཀློག་ཐབས་མེད།"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "པར་རིས་འགུལ་ཆས་བསྒྱུར་བར་སྒྲིག་པའི་ x86_64་རྒྱུན་དགོས།"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA-ས་འཚོལ་བའི་NVIDIA པར་རིས་ཀརྡ་རེ་རེ་མི་རྒྱབ།"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER ད་དུང་འཚོལ་བའི་NVIDIA པར་རིས་ཀརྡ་རེ་རེར་ཆོག་མཆན་མ་ཐོབ།"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "འདེམས་པའི་པར་རིས་འགུལ་ཆས་ཐུན་མོང་དུ་མི་རྙེད།"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard འགོ་འཛུགས་ཐོ་གྲངས་རྙེད་མ་ཐུབ"
 
@@ -1463,6 +1627,12 @@ msgstr "འགོ་འཛུགས་ཐོ་གཞུང་ཀློག་མ
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ནིཨུཀླེར་གྱིས་ GPU འདིའི་སྒོ་ཕྱེ་གསལ་བསྒྲགས་མ་བྱས"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ཀྱིས་བཀོལ་སྤྱོད་དེ་ཕྱིར་བསལ།"
+
+msgid "{executable} timed out"
+msgstr "{executable} ཀྱི་དུས་ཚོད་ཟད་སོང་།"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "བྱ་སྤྱོད་འདིའི་ཆེད་དུ་ཆོག་མཆན་སྒྲིག་གཞི་ངོས་འཛིན་བྱས་མེད"
@@ -1546,6 +1716,42 @@ msgstr "སྟེགས་མའི་ནུས་པའི་བཀག་འག
 
 msgid "A running application is blocking this power action"
 msgstr "འཁོར་བཞིན་པའི་སྤྱོད་ཡོན་ཞིག་གིས་ནུས་པའི་བྱ་སྤྱོད་འདི་བཀག་ཡོད"
+
+msgid "The driver refused the power limit"
+msgstr "འགུལ་ཆས་ཀྱིས་ནུས་མཐའ་འགགས།"
+
+msgid "Could not read back the power limit"
+msgstr "ནུས་མཐའ་ཕྱིར་ཀློག་མ་ཐུབ།"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "སྲ་ཆས་ཀྱིས་ཞུས་པའི་ནུས་མཐའ་མ་བཟུང་།"
+
+msgid "Power limits are busy"
+msgstr "ནུས་མཐའ་འགྲོ་བཞིན།"
+
+msgid "This power limit is no longer available"
+msgstr "འདིའི་ནུས་མཐའ་མི་རྙེད།"
+
+msgid "There is no original power limit to restore"
+msgstr "སོར་ཆུད་བྱ་རྒྱུའི་ཐོག་མའི་ནུས་མཐའ་མེད།"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "ཞུས་པའི་ནུས་མཐའ་སྒྲིག་རུང་ཁྱོན་ལས་འདས།"
+
+msgid "Could not save the original power limit"
+msgstr "ཐོག་མའི་ནུས་མཐའ་འདེབས་མ་ཐུབ།"
+
+msgid "The power management tool failed"
+msgstr "ནུས་པ་དོ་དམ་ཆས་ནོར།"
+
+msgid "The power management tool timed out"
+msgstr "ནུས་དོ་དམ་ཆས་དུས་ཚོད་ཟད།"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU འགུལ་ཆས་མི་རྙེད།"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ནི་བཀོད་སྒྲིག་བྱས་པའི་པར་འཕྲུལ་མིན།"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "པར་རིས་འདིའི་ནང་ CUPS ཚོད་ལྟ་དཔེ་ངོས་མེད"
@@ -1652,110 +1858,21 @@ msgstr "སྤྱོད་མཁན་འདོར་ཟིན་ཀྱང་ཡ
 msgid "Install UFlinux on this computer"
 msgstr "གློག་ཀླད་འདིར་ UFlinux སྒྲིག་སྦྱོར།"
 
-msgid "This setting is unavailable for this device type"
-msgstr "འདིའི་སྒྲིག་མི་འདི་ཆས་རིགས་ལ་མི་རྙེད།"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind་ནང་འཛུལ་སྐབས་ཞིག་དགོས།"
 
-msgid "Pointer speed is out of range"
-msgstr "སྟོན་མཁན་མགྱོགས་ཚད་ཁྱོན་ལས་འདས།"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "ཐད་ཀར་སྒྲིག་འཇུག་པ་མ་འདོད་པར་ཕྱིར་ཐོན། མདུན་ངོས་འགོ་འཛུགས་བཞིན།"
 
-msgid "Scroll speed is out of range"
-msgstr "འཁོར་འགྲོ་མགྱོགས་ཚད་ཁྱོན་ལས་འདས།"
+#~ msgid "remaining space"
+#~ msgstr "ཆ་ཤས་ལུས་པ"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "པར་རིས་འགུལ་ཆས་ཀྱི་འགོ་འཛུགས་ནང་ཆོད་རྣམ་གྲངས་ཀློག་མ་ཐུབ།"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux ཡིས་ NVIDIA སྒུལ་བྱེད་ཕབ་ལེན་བྱེད། དེ་སྤྱོད་པར་སྒྲིག་ཚར་རྗེས་སླར་འགོ་འཛུགས་དགོས། སྔོན་སྒྲིག་"
+#~ "སྙིང་ལག་འགོ་འཛུགས་འདེམས་ཐོ་ནས་སྤྱོད་ཆོག"
 
-msgid "Missing graphics driver initramfs"
-msgstr "པར་རིས་འགུལ་ཆས་ initramfs གཡས་པ།"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "པར་རིས་འགུལ་ཆས་བསྒྱུར་བར་སྒྲིག་པའི་ x86_64་རྒྱུན་དགོས།"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA-ས་འཚོལ་བའི་NVIDIA པར་རིས་ཀརྡ་རེ་རེ་མི་རྒྱབ།"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ད་དུང་འཚོལ་བའི་NVIDIA པར་རིས་ཀརྡ་རེ་རེར་ཆོག་མཆན་མ་ཐོབ།"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "འདེམས་པའི་པར་རིས་འགུལ་ཆས་ཐུན་མོང་དུ་མི་རྙེད།"
-
-msgid "The driver refused the power limit"
-msgstr "འགུལ་ཆས་ཀྱིས་ནུས་མཐའ་འགགས།"
-
-msgid "Could not read back the power limit"
-msgstr "ནུས་མཐའ་ཕྱིར་ཀློག་མ་ཐུབ།"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "སྲ་ཆས་ཀྱིས་ཞུས་པའི་ནུས་མཐའ་མ་བཟུང་།"
-
-msgid "Power limits are busy"
-msgstr "ནུས་མཐའ་འགྲོ་བཞིན།"
-
-msgid "This power limit is no longer available"
-msgstr "འདིའི་ནུས་མཐའ་མི་རྙེད།"
-
-msgid "There is no original power limit to restore"
-msgstr "སོར་ཆུད་བྱ་རྒྱུའི་ཐོག་མའི་ནུས་མཐའ་མེད།"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "ཞུས་པའི་ནུས་མཐའ་སྒྲིག་རུང་ཁྱོན་ལས་འདས།"
-
-msgid "Could not save the original power limit"
-msgstr "ཐོག་མའི་ནུས་མཐའ་འདེབས་མ་ཐུབ།"
-
-msgid "The power management tool failed"
-msgstr "ནུས་པ་དོ་དམ་ཆས་ནོར།"
-
-msgid "The power management tool timed out"
-msgstr "ནུས་དོ་དམ་ཆས་དུས་ཚོད་ཟད།"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU འགུལ་ཆས་མི་རྙེད།"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft དང་ OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft དང་ Blender"
-
-msgid "Photography & Design"
-msgstr "པར་ལེན་དང་བཟོ་བཀོད"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft དང་ VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "བཀོད་སྒྲིག་དང་པར་སྐྲུན"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft དང་ PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "བརྙན་རིས། འགུལ་རིས་དང་སྒྲ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft དང་ LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD དང་བཟོ་སྐྲུན"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft དང་ MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ཡིག་ཚང་དང་ཐོན་ནུས"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft དང་ NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "སྒེའུ་ཁུང་གི་སྒྲིག་སྲོལ་ནོར་བ"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "མཐུད་ལྡེའི་མྱུར་སྦྱོར་ནོར་བ་ཡང་ན་ཚར་གཉིས"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR ཁ་ཕྱེ་བའི་སྔོན་ལ་ 6-bit ཁ་དོག་ཁ་རྒྱག"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "ཞུས་པའི་ཁ་དོག་གི་རྣམ་པ་མངོན་འཆར་འདི་ཐོག་ཐོབ་མི་འདུག"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "compositor འདི་ཐོག་VRR ཚད་འཛིན་འཐོབ་མེད"

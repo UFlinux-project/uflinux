@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "كۆزنەك ئارىلىقى 0 دىن 128 پېكسىلغىچە بولۇشى كېرەك"
 
+msgid "Incoming"
+msgstr "كىرىۋاتقان"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth مۇلاگىمىتى ئىزدەش sdptool تەلەپ قىلىدۇ"
 
@@ -70,6 +73,18 @@ msgstr "دېڭگەك"
 msgid "Area"
 msgstr "رايون"
 
+msgid "No audio"
+msgstr "ئاۋاز يوق"
+
+msgid "System output"
+msgstr "سىستېما چىقىرىشى"
+
+msgid "Microphone"
+msgstr "مىكروفون"
+
+msgid "System output and microphone"
+msgstr "سىستېما چىقىرىشى ۋە مىكروفون"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver، balanced ياكى performance نى تاللاڭ"
 
@@ -91,14 +106,79 @@ msgstr "boot_menu ئۈچۈن menu ياكى hidden نى تاللاڭ"
 msgid "Boot configuration has not been read yet"
 msgstr "قوزغىتىش سەپلىمىسى ئالدىراش"
 
+msgid "Missing video bus"
+msgstr "ۋىدېئو ئاپتوبۇسى كەم"
+
+msgid "Video pipeline timed out"
+msgstr "ۋىدېئو قۇۋۇرى ۋاقتى تۈگىدى"
+
+msgid "No video received"
+msgstr "ۋىدېئو قوبۇل قىلىنمىدى"
+
+msgid "{program} is not installed"
+msgstr "{program} ئورنىتىلمىغان"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire ئىشلەش مۇندىرىجاتى كەم"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire غا ئۇلانمىدى: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "PipeWire خاتىرىلىگۈچنى قوزغىغىلى بولمىدى: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "خاتىرىلىگۈچ ھېچقانداق ۋىدىئو يازمىدى"
+
+msgid "Recorder failed (exit {code})"
+msgstr "PipeWire خاتىرىلىگۈچ مەغلۇپ (چىقىش {code})"
 
 msgid "Recording was interrupted"
 msgstr "ئېكران يازدۇرۇش بۆلۈندى"
 
 msgid "Recorder exited before the request finished"
 msgstr "تەلەپ تاماملىنىشتىن بۇرۇن خاتىرىلىگۈچ چىقىپ كەتتى"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "كاتتۇرغۇچنىڭ كۈتۈلمىگەن جاۋابى: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ئېكران كۆرۈنۈشى ۋە ئېكران يازدۇرۇش\n"
+"\n"
+"ئىشلىتىش:\n"
+"  uflinux-screencapture [options]                تۇتۇش تاللىغۇچنى كۆرسىتىدۇ\n"
+"  uflinux-screencapture --screenshot [options]   ئېكران كۆرۈنۈشى تارتىدۇ\n"
+"  uflinux-screencapture --record [options]       يازدۇرۇشنى باشلايدۇ\n"
+"\n"
+"تاللانمىلار:\n"
+"  --target screen|window|area   تۇتۇش نىشانىنى تاللاڭ (كۆڭۈلدىكى: "
+"تەڭشەكتىن)\n"
+"  --delay SECONDS               تۇتۇشتىن بۇرۇنقى قوشۇمچە كېچىكىش (ئەڭ كۆپ "
+"30)\n"
+"  --stop                        ئاكتىپ يازدۇرۇشنى توختىتىدۇ\n"
+"  --silent                      مەغلۇپ بولغاندا ئۇقتۇرۇش كۆرسەتمەيدۇ\n"
+"  -h, --help                    بۇ ياردەمنى كۆرسىتىدۇ\n"
+"\n"
+"ئېكران كۆرۈنۈشلىرى ۋە يازدۇرۇشلار تەڭشەكتە بېكىتىلگەن قىسقۇچنى ئىشلىتىدۇ.\n"
+"يازدۇرۇشنى ۋەزىپە تاختىسىدىن تىزگىنلەڭ."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "ئېكران تۇتۇش ئۈچۈن layer shell بار Wayland سېسسىيەسى كېرەك"
@@ -122,19 +202,26 @@ msgstr "WebM قاتتىق دېتال كودلاشچىسى يوق بولغاچق�
 msgid "--delay needs a value"
 msgstr "--delay نىڭ قىممىتى كېرەك"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "كېچىكىش ئىناۋەتسىز: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "كېچىكىش ئەڭ كۆپ بولغاندا {max} سېكۇنت بولۇشى كېرەك"
 
 msgid "--target needs a value"
 msgstr "--target نىڭ قىممىتى كېرەك"
 
+msgid "unknown option: {option}"
+msgstr "نامەلۇم تاللاش: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target نىڭ --screenshot ياكى --record كېرەك"
+
+msgid "unknown target: {target}"
+msgstr "نامەلۇم نىشان: {target}"
+
+msgid "Drag to select an area"
+msgstr "رايوننى تاللاش ئۈچۈن سۆرەڭ"
 
 msgid "Start Recording"
 msgstr "خاتىرىلەشنى باشلاش"
@@ -143,85 +230,15 @@ msgstr "خاتىرىلەشنى باشلاش"
 msgid "Capture"
 msgstr "تۇت"
 
+msgid "Display"
+msgstr "كۆرسەتكۈچ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "ئېكران كۆرۈنۈشى"
 
 msgid "Record"
 msgstr "خاتىرىلەش"
-
-msgid "Drag to select an area"
-msgstr "رايوننى تاللاش ئۈچۈن سۆرەڭ"
-
-msgid "Finding windows…"
-msgstr "دېڭگەكلەر ئىزدەنماقتا…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ۋاز كەچ"
-
-msgid "No windows available"
-msgstr "دېڭگەك يوق"
-
-msgid "Bad GetState reply"
-msgstr "GetState ئىناۋەتسىز جاۋاب قايتۇردى"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "ئېكران تۇت"
-
-msgid "Take a screenshot or record the screen"
-msgstr "ئېكران كۆرۈنۈشىنى تۇتۇڭ ياكى ئېكراننى خاتىرىلەڭ"
-
-msgid "No audio"
-msgstr "ئاۋاز يوق"
-
-msgid "System output"
-msgstr "سىستېما چىقىرىشى"
-
-msgid "Microphone"
-msgstr "مىكروفون"
-
-msgid "System output and microphone"
-msgstr "سىستېما چىقىرىشى ۋە مىكروفون"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ئېكران كۆرۈنۈشى ۋە ئېكران يازدۇرۇش\n"
-"\n"
-"ئىشلىتىش:\n"
-"  uflinux-screencapture [options]                تۇتۇش تاللىغۇچنى كۆرسىتىدۇ\n"
-"  uflinux-screencapture --screenshot [options]   ئېكران كۆرۈنۈشى تارتىدۇ\n"
-"  uflinux-screencapture --record [options]       يازدۇرۇشنى باشلايدۇ\n"
-"\n"
-"تاللانمىلار:\n"
-"  --target screen|window|area   تۇتۇش نىشانىنى تاللاڭ (كۆڭۈلدىكى: تەڭشەكتىن)\n"
-"  --delay SECONDS               تۇتۇشتىن بۇرۇنقى قوشۇمچە كېچىكىش (ئەڭ كۆپ 30)\n"
-"  --stop                        ئاكتىپ يازدۇرۇشنى توختىتىدۇ\n"
-"  --silent                      مەغلۇپ بولغاندا ئۇقتۇرۇش كۆرسەتمەيدۇ\n"
-"  -h, --help                    بۇ ياردەمنى كۆرسىتىدۇ\n"
-"\n"
-"ئېكران كۆرۈنۈشلىرى ۋە يازدۇرۇشلار تەڭشەكتە بېكىتىلگەن قىسقۇچنى ئىشلىتىدۇ.\n"
-"يازدۇرۇشنى ۋەزىپە تاختىسىدىن تىزگىنلەڭ."
-
-msgid "Display"
-msgstr "كۆرسەتكۈچ"
 
 msgid "Capture options"
 msgstr "تۇتۇش تاللانمىلىرى"
@@ -234,3 +251,152 @@ msgstr "كېچىكىش (سېكۇنت)"
 
 msgid "Audio"
 msgstr "ئاۋدىيو"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ۋاز كەچ"
+
+msgid "Finding windows…"
+msgstr "دېڭگەكلەر ئىزدەنماقتا…"
+
+msgid "Window discovery was interrupted"
+msgstr "دېڭگەك بايقاش توختىتىلدى"
+
+msgid "No windows available"
+msgstr "دېڭگەك يوق"
+
+msgid "Bad GetState reply"
+msgstr "GetState ئىناۋەتسىز جاۋاب قايتۇردى"
+
+msgid "A screen recording is already running"
+msgstr "ئېكران يازدۇرۇش ئاللىبۇرۇن ئىجرا بولۇۋاتىدۇ"
+
+msgid "Missing session object"
+msgstr "مەزكۇر ئوبيېكت يوق"
+
+msgid "Missing display connector"
+msgstr "كۆرسەتكۈچ ئۇلىغۇچى كەم"
+
+msgid "Missing stream object"
+msgstr "ئېقىم ئوبيېكتى يوق"
+
+msgid "Capture source disappeared"
+msgstr "تۇتۇش مەنبىسى يوقاپ كەتتى"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire ئېقىمى قوللىنىشقا بولمايدۇ"
+
+msgid "Missing video pipeline"
+msgstr "ۋىدېئو قۇۋۇرى كەم"
+
+msgid "Missing video output"
+msgstr "ۋىدېئو چىقىرىشى كەم"
+
+msgid "Missing crop filter"
+msgstr "كەسۈش سۈزگۈچى كەم"
+
+msgid "Missing video canvas"
+msgstr "ۋىدېئو پەشە كەم"
+
+msgid "Missing crop input"
+msgstr "كەسۈش كىرىشى كەم"
+
+msgid "Untitled window"
+msgstr "نامسىز دېڭگەك"
+
+msgid "The selected window was closed"
+msgstr "تاللانغان كۆزنەك تاقالدى"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP ئېكران كۆرۈنۈشىنى كودلاش مۇمكىن بولمىدى"
+
+msgid "Invalid window list"
+msgstr "ك٦ىرېپ تىزىمى ئارىمىس"
+
+msgid "Capture cancelled"
+msgstr "ئېكران سۈرىتى تاقانلاندى"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire كاندۇقى قوللىنىشقا بولمايدۇ"
+
+msgid "Invalid window crop"
+msgstr "ئېكران كەسپى ئىناۋەتسىز"
+
+msgid "Frame exceeds capture limit"
+msgstr "كاندۇق ئېلىش چەكلىمىسىدىن ئېشىپ كەتتى"
+
+msgid "Invalid window stride"
+msgstr "كۆزنەك قەدىمى ئىناۋەتسىز"
+
+msgid "Missing capture pipeline"
+msgstr "تۇتۇش قۇۋۇرى كەم"
+
+msgid "Missing frame sink"
+msgstr "كادىر قوبۇل قىلغۇچى كەم"
+
+msgid "No frame format"
+msgstr "ھېچقانداق كادىر فورمىسى يوق"
+
+msgid "No frame"
+msgstr "ھېچقانداق كادىر يوق"
+
+msgid "Invalid capture region"
+msgstr "تۇتۇش رايونى ئىناۋەتسىز"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire كادىر كېسىلگەن"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "بۇ بىرىكتۈرگۈچتە كۆزنەك تۇتۇشقا بولمايدۇ"
+
+msgid "Window capture unavailable"
+msgstr "كۆزنەك تۇتۇشقا بولمايدۇ"
+
+msgid "Screen capture unavailable"
+msgstr "ئېكران تۇتۇشقا بولمايدۇ"
+
+msgid "The selected screen is unavailable"
+msgstr "تاللانغان ئېكراننى ئىشلەتكىلى بولمايدۇ"
+
+msgid "Image capture unavailable"
+msgstr "رەسىم تۇتۇشقا بولمايدۇ"
+
+msgid "Shared memory unavailable"
+msgstr "ئورتاق ساقلىغۇچنى ئىشلەتكىلى بولمايدۇ"
+
+msgid "Source exceeds capture size limit"
+msgstr "مەنبە تۇتۇش چوڭلۇقى چەكلىمىسىدىن ئېشىپ كەتتى"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "مەنبە تۆۋەن ئەسلەكلىك ئالدىن كۆرۈش چەكلىمىسىدىن ئېشىپ كەتتى"
+
+msgid "Unsupported capture format"
+msgstr "قوللاشقا بولمايدىغان تۇتۇش فورماتى"
+
+msgid "Capture stopped"
+msgstr "تۇتۇش توختىتىلدى"
+
+msgid "Cannot allocate capture buffer"
+msgstr "تۇتۇش بۇفېرىغا بوشلۇق ئاجرىتىلمىدى"
+
+msgid "Cannot map capture buffer"
+msgstr "تۇتۇش بۇفېرىنى خەرىتىگە ماسلاشتۇرغىلى بولمىدى"
+
+msgid "Unsupported capture transform"
+msgstr "قوللاشقا بولمايدىغان تۇتۇش ئالماشتۇرۇشى"
+
+msgid "Cancelled"
+msgstr "ئەمەلدىن قالدۇرۇلدى"
+
+msgid "Capture timed out"
+msgstr "تۇتۇش ۋاقتى تۈگىدى"
+
+msgid "Wayland disconnected"
+msgstr "Wayland ئۈزۈلدى"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "ئېكران تۇت"
+
+msgid "Take a screenshot or record the screen"
+msgstr "ئېكران كۆرۈنۈشىنى تۇتۇڭ ياكى ئېكراننى خاتىرىلەڭ"

@@ -67,8 +67,30 @@ msgstr "Klaviatuuripaigutus"
 msgid "Account"
 msgstr "Konto"
 
+msgid "Personalize your desktop"
+msgstr "Kohanda oma töölaud"
+
+msgid "Light"
+msgstr "Hele"
+
+msgid "Dark"
+msgstr "Tume"
+
 msgid "None"
 msgstr "Puudub"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux laeb alla NVIDIA draiveri. Taaskäivita pärast seadistamist, et seda"
+"kasutada. Toodetud tuum jääb saadavaks käivitlusmenüüs."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Võrguühendus puudub. Paigaldage NVIDIA draiver hiljem seadetes."
+
+msgid "NVIDIA graphics detected"
+msgstr "Tuvastati NVIDIA graafika"
 
 msgid "Invalid user name"
 msgstr "Vigane kasutajanimi"
@@ -138,6 +160,44 @@ msgstr "Vahele jäetud tarkvara"
 
 msgid "Could not install optional software"
 msgstr "Valikulist tarkvara ei saanud paigaldada"
+
+msgid "Photography & Design"
+msgstr "Fotograafia & disain"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ja VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Paigutus ja kirjastamine"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ja PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animatsioon ja heli"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ja LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ja OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D-CAD ja tootmine"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ja MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ja Blender"
+
+msgid "Office and Productivity"
+msgstr "Kontoritarkvara ja produktiivsus"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ja NoteCraft"
 
 msgid "Development"
 msgstr "Arendus"
@@ -225,6 +285,15 @@ msgstr "Parool"
 msgid "Repeat password"
 msgstr "Korda parooli"
 
+msgid "Desktop layout"
+msgstr "Töölaua paigutus"
+
+msgid "Theme"
+msgstr "Teema"
+
+msgid "Color mode"
+msgstr "Värvirežiim"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Tagasi"
@@ -265,6 +334,12 @@ msgid ""
 msgstr ""
 "Seadistamine jätkub inglise keeles. Teie töölaua keeleks on valitud keel."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui vajab interaktiivset terminali"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Kasutamine: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Otsi"
 
@@ -282,6 +357,12 @@ msgstr "Klaviatuurilahendus ei ole saadaval"
 
 msgid "Sign in with your new account to continue."
 msgstr "Jätkamiseks logi sisse uue kontoga."
+
+msgid "Use defaults"
+msgstr "Kasuta vaiikväärtusi"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tume režiim UFlinuxi paigutuse ja teemaga"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux seadistamine"
@@ -425,7 +506,6 @@ msgstr "Ühendus katkestatud"
 msgid "Remove"
 msgstr "Eemalda"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -438,6 +518,15 @@ msgstr "Eemalda see VPN-ühendus?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Seadistusest puudub [Interface] väärtus"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfiguratsioonist puudub [Peer] väärtus"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfiguratsioonis puudub [Peer] lõpp-punkt"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] lõpp-punktil puudub host"
 
 msgid "Open"
 msgstr "Ava"
@@ -454,7 +543,6 @@ msgstr "Seadistus peab olema UTF-8 tekst"
 msgid "The configuration file is too large"
 msgstr "Seadistusfail on liiga suur"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -519,7 +607,6 @@ msgstr "Wi-Fi võrgu ei leitud"
 msgid "No wired connections"
 msgstr "Ühendusi pole"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Veel {count} võrk ei ole nimekirjas"
@@ -528,7 +615,6 @@ msgstr[1] "Veel {count} võrku ei ole nimekirjas"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentimine"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Ühendu võrguga {network}"
 
@@ -549,7 +635,6 @@ msgstr "Ava võrgu jaoks jäta parool tühjaks. Täpne võrgu nimi on nõutav."
 msgid "Connection"
 msgstr "Ühendus"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -626,7 +711,6 @@ msgstr "Lisarooted…"
 msgid "Forget this connection"
 msgstr "Unusta see ühendus"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -701,14 +785,12 @@ msgstr "Mõõdik"
 msgid "Remove route"
 msgstr "Eemalda marsruut"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · meeter {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Selle liidesel pole aktiivseid marsruute."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -724,6 +806,16 @@ msgstr "Impordi sertifikaat või privaatne võti"
 
 msgid "Cannot read certificate"
 msgstr "Sertificaati ei saa lugeda"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikaat peab olema PEM-tekst"
+
+msgid "Certificate file is too large"
+msgstr "Sertifikaadifail on liiga suur"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Sertifikaati/võtit ei saa importida; kasutage alla 128 KiB suurust PEM-faili"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Ettevõtte Wi-Fi"
@@ -778,38 +870,27 @@ msgstr "Jätka seadistamist algse kasutajanimega"
 msgid "Choose a user name that is not already in use"
 msgstr "Valige kasutajanimi, mida pole veel kasutusel"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ja OBS Studio"
+msgid "Limited connectivity"
+msgstr "Piiratud ühenduvus"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ja Blender"
+msgid "Disconnecting…"
+msgstr "Ühenduse katkestamine…"
 
-msgid "Photography & Design"
-msgstr "Fotograafia & disain"
+msgid "Unknown"
+msgstr "Tundmatu"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ja VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan pole saadaval"
 
-msgid "Layout and Publishing"
-msgstr "Paigutus ja kirjastamine"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Peidetud võrku ei leitud. Kontrolli selle nime, signaali ja raadio olekut,"
+"seejärel otsi uuesti."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ja PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN pole saadaval"
 
-msgid "Video, Animation and Audio"
-msgstr "Video, animatsioon ja heli"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ja LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D-CAD ja tootmine"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ja MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Kontoritarkvara ja produktiivsus"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ja NoteCraft"
+msgid "Not a networking operation"
+msgstr "Ei ole võrgutehing"

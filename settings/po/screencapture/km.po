@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "គម្លាតបង្អួចត្រូវតែចន្លោះពី 0 ដល់ 128 ភីកសែល"
 
+msgid "Incoming"
+msgstr "កំពុងចូល"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "ការស្វែងរកសេវា Bluetooth ត្រូវការ sdptool"
 
@@ -69,6 +72,18 @@ msgstr "បង្អួច"
 msgid "Area"
 msgstr "តំបន់"
 
+msgid "No audio"
+msgstr "គ្មានសំឡេង"
+
+msgid "System output"
+msgstr "ទិន្នផលប្រព័ន្ធ"
+
+msgid "Microphone"
+msgstr "មីក្រូហ្វូន"
+
+msgid "System output and microphone"
+msgstr "ទិន្នផលប្រព័ន្ធ និងមីក្រូហ្វូន"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "ជ្រើសរើស ការសំចៃថាមពល សមតុល្យ ឬប្រសិទ្ធភាព"
 
@@ -90,14 +105,85 @@ msgstr "ជ្រើសរើស boot_menu ជា menu ឬ hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "ការកំណត់ចាប់ផ្ដើមប្រព័ន្ធកំពុងមមាញឹក"
 
+msgid "Missing video bus"
+msgstr "ខ្វះខាតរថយន្តវីដេអូ"
+
+msgid "Video pipeline timed out"
+msgstr "ពេលវេលាបំពង់វីដេអូបានផុត"
+
+msgid "No video received"
+msgstr "គ្មានវីដេអូដែលទទួលបាន"
+
+msgid "{program} is not installed"
+msgstr "មិនបានដំឡើង {program} ទេ"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "ខ្វះខាតថតដំណើរការ PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "មិនអាចភ្ជាប់ទៅ PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "មិនអាចចាប់ផ្តើមកត់ត្រា: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "កម្មវិធីថតមិនបានសរសេរវីដេអូអ្វីទេ"
+
+msgid "Recorder failed (exit {code})"
+msgstr "ការកត់ត្រាបរាជ័យ (ចេញ {code})"
 
 msgid "Recording was interrupted"
 msgstr "ការថតអេក្រង់ត្រូវបានផ្តាច់"
 
 msgid "Recorder exited before the request finished"
 msgstr "កម្មវិធីថតបានចាកចេញមុនពេលសំណើបញ្ចប់"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ការឆ្លើយតបពីកម្មវិធីថតដែលមិនបានរំពឹងទុក: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - រូបភាពអេក្រង់ និងការថតអេក្រង់\n"
+"\n"
+"ការប្រើប្រាស់:\n"
+"                                                   uflinux-screencapture "
+"[options]                បើកជម្រើសការថត\n"
+"                                                   uflinux-screencapture --"
+"screenshot [options]   ថតរូបភាពអេក្រង់\n"
+"                                                   uflinux-screencapture --"
+"record [options]       ចាប់ផ្ដើមការថត\n"
+"\n"
+"ជម្រើស:\n"
+"                                   --target screen|window|area   "
+"ជ្រើសរើសគោលដៅថត (លំនាំដើម ពីការកំណត់)\n"
+"                                   --delay SECONDS               "
+"ការពន្យារបន្ថែមមុនថត (អតិបរមា 30)\n"
+"                                   --stop                        "
+"ឈប់ថតដែលកំពុងដំណើរការ\n"
+"                                   --silent                      "
+"មិនបង្ហាញការជូនដំណឹងពេលបរាជ័យ\n"
+"                                   -h, --help                    "
+"បង្ហាញជំនួយនេះ\n"
+"\n"
+"រូបភាពអេក្រង់ និងការថត ប្រើស្រោមឯកសារដែលកំណត់ក្នុង ការកំណត់។\n"
+"គ្រប់គ្រងការថតពីរបារភារកិច្ច។"
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "ការថតអេក្រង់ត្រូវការសេសសិន Wayland ដែលមាន layer shell"
@@ -120,19 +206,26 @@ msgstr "កំពុងរក្សាទុកជា MP4 ព្រោះមិ�
 msgid "--delay needs a value"
 msgstr "--delay ត្រូវការតម្លៃ"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "ការពន្យារពេលមិនត្រឹមត្រូវ៖ {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "ការពន្យារពេលត្រូវមិនលើសពី {max} វិនាទី"
 
 msgid "--target needs a value"
 msgstr "--target ត្រូវការតម្លៃ"
 
+msgid "unknown option: {option}"
+msgstr "ជម្រើសមិនស្គាល់: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target ត្រូវការ --screenshot ឬ --record"
+
+msgid "unknown target: {target}"
+msgstr "គោលដៅមិនស្គាល់: {target}"
+
+msgid "Drag to select an area"
+msgstr "អូសដើម្បីជ្រើសរើសតំបន់"
 
 msgid "Start Recording"
 msgstr "ចាប់ផ្តើមថត"
@@ -140,83 +233,14 @@ msgstr "ចាប់ផ្តើមថត"
 msgid "Capture"
 msgstr "ថត"
 
+msgid "Display"
+msgstr "អេក្រង់"
+
 msgid "Screenshot"
 msgstr "ស្គ្រីនស្កត់"
 
 msgid "Record"
 msgstr "ថត"
-
-msgid "Drag to select an area"
-msgstr "អូសដើម្បីជ្រើសរើសតំបន់"
-
-msgid "Finding windows…"
-msgstr "កំពុងរកបង្អួច…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "បោះបង់"
-
-msgid "No windows available"
-msgstr "គ្មានបង្អួចអាចប្រើបាន"
-
-msgid "Bad GetState reply"
-msgstr "ការឆ្លើយតប GetState មិនត្រឹមត្រូវ"
-
-msgid "Screen Capture"
-msgstr "ថតអេក្រង់"
-
-msgid "Take a screenshot or record the screen"
-msgstr "ថតស្គ្រីនស្កត់ ឬថតអេក្រង់"
-
-msgid "No audio"
-msgstr "គ្មានសំឡេង"
-
-msgid "System output"
-msgstr "ទិន្នផលប្រព័ន្ធ"
-
-msgid "Microphone"
-msgstr "មីក្រូហ្វូន"
-
-msgid "System output and microphone"
-msgstr "ទិន្នផលប្រព័ន្ធ និងមីក្រូហ្វូន"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - រូបភាពអេក្រង់ និងការថតអេក្រង់\n"
-"\n"
-"ការប្រើប្រាស់:\n"
-"                                                   uflinux-screencapture [options]                បើកជម្រើសការថត\n"
-"                                                   uflinux-screencapture --screenshot [options]   ថតរូបភាពអេក្រង់\n"
-"                                                   uflinux-screencapture --record [options]       ចាប់ផ្ដើមការថត\n"
-"\n"
-"ជម្រើស:\n"
-"                                   --target screen|window|area   ជ្រើសរើសគោលដៅថត (លំនាំដើម ពីការកំណត់)\n"
-"                                   --delay SECONDS               ការពន្យារបន្ថែមមុនថត (អតិបរមា 30)\n"
-"                                   --stop                        ឈប់ថតដែលកំពុងដំណើរការ\n"
-"                                   --silent                      មិនបង្ហាញការជូនដំណឹងពេលបរាជ័យ\n"
-"                                   -h, --help                    បង្ហាញជំនួយនេះ\n"
-"\n"
-"រូបភាពអេក្រង់ និងការថត ប្រើស្រោមឯកសារដែលកំណត់ក្នុង ការកំណត់។\n"
-"គ្រប់គ្រងការថតពីរបារភារកិច្ច។"
-
-msgid "Display"
-msgstr "អេក្រង់"
 
 msgid "Capture options"
 msgstr "ជម្រើសការថត"
@@ -229,3 +253,151 @@ msgstr "ការពន្យារ (វិនាទី)"
 
 msgid "Audio"
 msgstr "សំឡេង"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "បោះបង់"
+
+msgid "Finding windows…"
+msgstr "កំពុងរកបង្អួច…"
+
+msgid "Window discovery was interrupted"
+msgstr "ការរកឃើញបង្អួចត្រូវបានរំខាន"
+
+msgid "No windows available"
+msgstr "គ្មានបង្អួចអាចប្រើបាន"
+
+msgid "Bad GetState reply"
+msgstr "ការឆ្លើយតប GetState មិនត្រឹមត្រូវ"
+
+msgid "A screen recording is already running"
+msgstr "ការថតអេក្រង់កំពុងដំណើរការរួចហើយ"
+
+msgid "Missing session object"
+msgstr "ខ្វះ@វត្ថុសម័យ"
+
+msgid "Missing display connector"
+msgstr "ខ្វះចំណុចភ្ជាប់អេក្រង់"
+
+msgid "Missing stream object"
+msgstr "ខ្វះ@វត្ថុលំហូរ"
+
+msgid "Capture source disappeared"
+msgstr "ប្រភពចាប់រូបភាពបានបាត់"
+
+msgid "PipeWire stream unavailable"
+msgstr "ស្ទ្រីម PipeWire មិនអាចប្រើបានទេ"
+
+msgid "Missing video pipeline"
+msgstr "ខ្វះខាតបំពង់វីដេអូ"
+
+msgid "Missing video output"
+msgstr "ខ្វះលទ្ធផលវីដេអូ"
+
+msgid "Missing crop filter"
+msgstr "ខ្វះតម្រងកាត់ចេញ"
+
+msgid "Missing video canvas"
+msgstr "ខ្វះក្រណាត់វីដេអូ"
+
+msgid "Missing crop input"
+msgstr "ខ្វះធាតុបញ្ចូលកាត់ចេញ"
+
+msgid "Untitled window"
+msgstr "បង្អួចគ្មានចំណងជើង"
+
+msgid "The selected window was closed"
+msgstr "បង្អួចដែលបានជ្រើសត្រូវបានបិទ"
+
+msgid "Could not encode WebP screenshot"
+msgstr "មិនអាចកូដកម្មរូបថតអេក្រង់ WebP បានទេ"
+
+msgid "Invalid window list"
+msgstr "បញ្ជីបង្អួចមិនត្រឹមត្រូវ"
+
+msgid "Capture cancelled"
+msgstr "ការចាប់យត្រូវបានបោះបង់"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire ក្របខ័ណ្ឌ@មិន@មាន"
+
+msgid "Invalid window crop"
+msgstr "ការកាត់@បង្អួច@មិន@ត្រឹម"
+
+msgid "Frame exceeds capture limit"
+msgstr "ក្របខ័ណ្ឌលើសដែនកំណត់ការចាប់យក"
+
+msgid "Invalid window stride"
+msgstr "ជ្រុងបង្អុលបង្ហាញមិនត្រឹមត្រូវ"
+
+msgid "Missing capture pipeline"
+msgstr "ខ្វះខាតបំពង់ចាប់រូបភាព"
+
+msgid "Missing frame sink"
+msgstr "ខ្វះខាតគោលដៅក្របខ័ណ្ឌ"
+
+msgid "No frame format"
+msgstr "គ្មានទម្រង់ក្របខ័ណ្ឌ"
+
+msgid "No frame"
+msgstr "គ្មានក្របខ័ណ្ឌ"
+
+msgid "Invalid capture region"
+msgstr "តំបន់កំណត់មិនត្រឹមត្រូវ"
+
+msgid "Truncated PipeWire frame"
+msgstr "ក្របខ័ណ្ឌ PipeWire ត្រូវកាត់"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "ការថតបង្អួចមិនអាចប្រើបានលើកម្មវិធីរៀបចំស្រទាប់នេះទេ"
+
+msgid "Window capture unavailable"
+msgstr "ការថតបង្អួចមិនអាចប្រើបានទេ"
+
+msgid "Screen capture unavailable"
+msgstr "ការថតអេក្រង់មិនអាចប្រើបានទេ"
+
+msgid "The selected screen is unavailable"
+msgstr "អេក្រង់ដែលបានជ្រើសមិនអាចប្រើបានទេ"
+
+msgid "Image capture unavailable"
+msgstr "ការថតរូបភាពមិនអាចប្រើបានទេ"
+
+msgid "Shared memory unavailable"
+msgstr "អង្គចងចាំរួមមិនអាចប្រើបានទេ"
+
+msgid "Source exceeds capture size limit"
+msgstr "ប្រភពលើសដែនកំណត់ទំហំថត"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "ប្រភពលើសដែនកំណត់ការមើលជាមុនសម្រាប់មេម៉ូរីតិច"
+
+msgid "Unsupported capture format"
+msgstr "ទម្រង់ថតមិនត្រូវបានគាំទ្រ"
+
+msgid "Capture stopped"
+msgstr "ការថតត្រូវបានបញ្ឈប់"
+
+msgid "Cannot allocate capture buffer"
+msgstr "មិនអាចប្រកាន់កន្លែងសម្រាប់ buffer ថតបានទេ"
+
+msgid "Cannot map capture buffer"
+msgstr "មិនអាចផ្គូផ្គង buffer ថតបានទេ"
+
+msgid "Unsupported capture transform"
+msgstr "ការបម្លែងថតមិនត្រូវបានគាំទ្រ"
+
+msgid "Cancelled"
+msgstr "បានលុបចោល"
+
+msgid "Capture timed out"
+msgstr "ការថតបានហួសពេល"
+
+msgid "Wayland disconnected"
+msgstr "Wayland ត្រូវបានផ្តាច់ការតភ្ជាប់"
+
+msgid "Screen Capture"
+msgstr "ថតអេក្រង់"
+
+msgid "Take a screenshot or record the screen"
+msgstr "ថតស្គ្រីនស្កត់ ឬថតអេក្រង់"

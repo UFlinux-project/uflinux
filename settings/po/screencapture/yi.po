@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "פֿענצטער־צעטן מוזן זײַן צווישן 0 און 128 פּיקסעלן"
 
+msgid "Incoming"
+msgstr "געקומענע"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "זוכן Bluetooth דינסטן דאַרף sdptool"
 
@@ -69,6 +72,18 @@ msgstr "פֿענצטער"
 msgid "Area"
 msgstr "געביט"
 
+msgid "No audio"
+msgstr "נישט קיין אוידיאָ"
+
+msgid "System output"
+msgstr "סיסטעם־אויסגאַנג"
+
+msgid "Microphone"
+msgstr "מיקראָפֿאָן"
+
+msgid "System output and microphone"
+msgstr "סיסטעם־אויסגאַנג און מיקראָפֿאָן"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "קלײַבט power-saver, balanced אָדער performance"
 
@@ -90,8 +105,32 @@ msgstr "קלײַבט boot_menu menu אָדער hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "די boot־קאָנפֿיגוראַציע איז באַשעפֿטיקט"
 
+msgid "Missing video bus"
+msgstr "אַ ווידעאָ־בוס פֿעלט"
+
+msgid "Video pipeline timed out"
+msgstr "דער ווידעאָ קאנאַל צײַט איז אויסגעלאָפֿן"
+
+msgid "No video received"
+msgstr "קײן ווידעאָ נישט באקומען"
+
+msgid "{program} is not installed"
+msgstr "{program} איז נישט אינשטאַלירט"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "אַן PipeWire לויף־טײַט פֿאַרצײכניש פֿעלט"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "קען זיך נישט פֿאַרבינדן מיט PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "קען נישט אָנהייבן דעם רעקאָרדער: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "דער אַפּילעקסירער האָט נישט געשריבן קיין ווידעא"
+
+msgid "Recorder failed (exit {code})"
+msgstr "דער רעקאָרדער איז נישט געלונגען (אַרויסגאַנג {code})"
 
 msgid "Recording was interrupted"
 msgstr "די רעקאָרדירונג איז אָפּגעריסן געוואָרן"
@@ -100,6 +139,47 @@ msgid "Recorder exited before the request finished"
 msgstr ""
 "דער אַפּיליקאַציע פֿאַר אַפּילעקסירונג איז אַרויסגעגאַנגען פֿאַרמיר דעם פֿאָרלאָנג האָט זיך "
 "פֿאַרענדיקט"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "אומערוטער ענטפֿער פֿון רעקאָרדירער: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - סקרין־שאָט און סקרין־רעקאָרדירונג\n"
+"\n"
+"באַניץ:\n"
+"  uflinux-screencapture [options]                ווייזן דעם כאַפּ־אויסקלײַבער\n"
+"  uflinux-screencapture --screenshot [options]   מאַכן אַ סקרין־שאָט\n"
+"  uflinux-screencapture --record [options]       אָנהייבן אַ רעקאָרדירונג\n"
+"\n"
+"אָפּציעס:\n"
+"  --target screen|window|area   קלײַבט אויס אַ כאַפּ־ציל (סטאַנדאַרט: פֿון "
+"איינשטעלונגען)\n"
+"  --delay SECONDS               מער פֿאַרשפּעטיקונג איידער כאַפּן (מאַקס 30)\n"
+"  --stop                        אָפּשטעלט די אַקטיווע רעקאָרדירונג\n"
+"  --silent                      ווייזט נישט אַ מעלדונג בײַ אַ טעות\n"
+"  -h, --help                    ווייזט דעם הילף\n"
+"\n"
+"סקרין־שאָטס און רעקאָרדירונגען נוצן דעם פֿאָלדער װאָס איז באַשטימט אין "
+"איינשטעלונגען.\n"
+"באַדינט די רעקאָרדירונג פֿון דער טאַסקבאַר."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "שרין־אַפּילעקסירונג דאַרף אַ Wayland־סעסיע מיט אַ layer shell"
@@ -122,19 +202,26 @@ msgstr "שפּאָרן ווי MP4 ווײַל קיין WebM האַרדווער ע
 msgid "--delay needs a value"
 msgstr "--delay ברויכט אַ ווערט"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "אומגילטיקע פֿאַרשפּעטונג: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "די פֿאַרשפּעטונג מוז זײַן העכסטנס {max} סעקונדעס"
 
 msgid "--target needs a value"
 msgstr "--target ברויכט אַ ווערט"
 
+msgid "unknown option: {option}"
+msgstr "אומבאַקאַנטע אָפּציע: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target ברויכט --screenshot אָדער --record"
+
+msgid "unknown target: {target}"
+msgstr "אומבאַקאַנטער ציל: {target}"
+
+msgid "Drag to select an area"
+msgstr "ציען צו וויילן אַ געביט"
 
 msgid "Start Recording"
 msgstr "אָנהייבן אַפּילעקסירונג"
@@ -142,83 +229,14 @@ msgstr "אָנהייבן אַפּילעקסירונג"
 msgid "Capture"
 msgstr "אַפּילעקסירן"
 
+msgid "Display"
+msgstr "אַנצייג"
+
 msgid "Screenshot"
 msgstr "שרין־שעס"
 
 msgid "Record"
 msgstr "אַפּילעקסירן"
-
-msgid "Drag to select an area"
-msgstr "ציען צו וויילן אַ געביט"
-
-msgid "Finding windows…"
-msgstr "זוכן פֿענצטערס…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "רוף אָפּ"
-
-msgid "No windows available"
-msgstr "קיין פֿענצטערס נישט פֿאַרמאָגן"
-
-msgid "Bad GetState reply"
-msgstr "שטאַרקע GetState אַנטוואָרט"
-
-msgid "Screen Capture"
-msgstr "שרין־אַפּילעקסירונג"
-
-msgid "Take a screenshot or record the screen"
-msgstr "נעמען אַ שרין־שעס אָדער אַפּילעקסירן דעם שרין"
-
-msgid "No audio"
-msgstr "נישט קיין אוידיאָ"
-
-msgid "System output"
-msgstr "סיסטעם־אויסגאַנג"
-
-msgid "Microphone"
-msgstr "מיקראָפֿאָן"
-
-msgid "System output and microphone"
-msgstr "סיסטעם־אויסגאַנג און מיקראָפֿאָן"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - סקרין־שאָט און סקרין־רעקאָרדירונג\n"
-"\n"
-"באַניץ:\n"
-"  uflinux-screencapture [options]                ווייזן דעם כאַפּ־אויסקלײַבער\n"
-"  uflinux-screencapture --screenshot [options]   מאַכן אַ סקרין־שאָט\n"
-"  uflinux-screencapture --record [options]       אָנהייבן אַ רעקאָרדירונג\n"
-"\n"
-"אָפּציעס:\n"
-"  --target screen|window|area   קלײַבט אויס אַ כאַפּ־ציל (סטאַנדאַרט: פֿון איינשטעלונגען)\n"
-"  --delay SECONDS               מער פֿאַרשפּעטיקונג איידער כאַפּן (מאַקס 30)\n"
-"  --stop                        אָפּשטעלט די אַקטיווע רעקאָרדירונג\n"
-"  --silent                      ווייזט נישט אַ מעלדונג בײַ אַ טעות\n"
-"  -h, --help                    ווייזט דעם הילף\n"
-"\n"
-"סקרין־שאָטס און רעקאָרדירונגען נוצן דעם פֿאָלדער װאָס איז באַשטימט אין איינשטעלונגען.\n"
-"באַדינט די רעקאָרדירונג פֿון דער טאַסקבאַר."
-
-msgid "Display"
-msgstr "אַנצייג"
 
 msgid "Capture options"
 msgstr "כאַפּ־אָפּציעס"
@@ -231,3 +249,151 @@ msgstr "פֿאַרשפּעטיקונג (סקונדעס)"
 
 msgid "Audio"
 msgstr "אוידיאָ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "רוף אָפּ"
+
+msgid "Finding windows…"
+msgstr "זוכן פֿענצטערס…"
+
+msgid "Window discovery was interrupted"
+msgstr "די פֿענצטער־זוכונג איז אונטערבראָכן"
+
+msgid "No windows available"
+msgstr "קיין פֿענצטערס נישט פֿאַרמאָגן"
+
+msgid "Bad GetState reply"
+msgstr "שטאַרקע GetState אַנטוואָרט"
+
+msgid "A screen recording is already running"
+msgstr "אַ סקרין־רעקאָרדירונג לויפט שוין"
+
+msgid "Missing session object"
+msgstr "אָביעקט פֿון זיצונג פֿעלט"
+
+msgid "Missing display connector"
+msgstr "אַ סקרין־קאָנעקטאָר פֿעלט"
+
+msgid "Missing stream object"
+msgstr "אָביעקט פֿון שטראָם פֿעלט"
+
+msgid "Capture source disappeared"
+msgstr "דער איבערנאַם־מקור איז נישט מער דאָ"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire־שטראָם איז נישט פֿאַראַן"
+
+msgid "Missing video pipeline"
+msgstr "אַ ווידעאָ־קאנאַל פֿעלט"
+
+msgid "Missing video output"
+msgstr "אַ ווידעאָ־אויסגאַב פֿעלט"
+
+msgid "Missing crop filter"
+msgstr "אַ קאַפּ־פֿילטער פֿעלט"
+
+msgid "Missing video canvas"
+msgstr "אַ ווידעאָ־קאנװאַס פֿעלט"
+
+msgid "Missing crop input"
+msgstr "אַ קאַפּ־איינגאַנג פֿעלט"
+
+msgid "Untitled window"
+msgstr "אָן טיטל פֿענצטער"
+
+msgid "The selected window was closed"
+msgstr "דאָס געקלײַבעטע פֿענצטער איז צוגעמאַכט געוואָרן"
+
+msgid "Could not encode WebP screenshot"
+msgstr "האָט נישט געקאָנט קאָדירן דעם WebP סקרין־שאָט"
+
+msgid "Invalid window list"
+msgstr "אויסער שנירעשניש איזט געלטערער"
+
+msgid "Capture cancelled"
+msgstr "אַנולירט די סקרינשאָט"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire פֿרעם נישט פֿאַראַן"
+
+msgid "Invalid window crop"
+msgstr "פֿענצטער־שניט איז נישט גילטיק"
+
+msgid "Frame exceeds capture limit"
+msgstr "דער פֿרעם איבערשטײַגט דעם שאַפֿן־גרענעץ"
+
+msgid "Invalid window stride"
+msgstr "פֿענצטער שפּריט איז אומגילטיק"
+
+msgid "Missing capture pipeline"
+msgstr "אַן איבערנאַמע קאנאל פֿעלט"
+
+msgid "Missing frame sink"
+msgstr "אַ פֿרעם־ציילער פֿעלט"
+
+msgid "No frame format"
+msgstr "קײן פֿרעם־פֿאָרמאַט"
+
+msgid "No frame"
+msgstr "קײן פֿרעם"
+
+msgid "Invalid capture region"
+msgstr "אַן איבערנאַמע געגנט איז אומגילטיק"
+
+msgid "Truncated PipeWire frame"
+msgstr "אַן אָפּגעשנײַטענער PipeWire פֿרעם"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "פֿענצטער־כאַפּן איז נישט פֿאַראַן אויף דעם קאָמפּאָזיטאָר"
+
+msgid "Window capture unavailable"
+msgstr "פֿענצטער־כאַפּן איז נישט פֿאַראַן"
+
+msgid "Screen capture unavailable"
+msgstr "שרעם־כאַפּן איז נישט פֿאַראַן"
+
+msgid "The selected screen is unavailable"
+msgstr "דער געקלײַבעטער שרעם איז נישט פֿאַראַן"
+
+msgid "Image capture unavailable"
+msgstr "בילד־כאַפּן איז נישט פֿאַראַן"
+
+msgid "Shared memory unavailable"
+msgstr "געטיילטער זפּיכער איז נישט פֿאַראַן"
+
+msgid "Source exceeds capture size limit"
+msgstr "דער מקור איז גרעסער ווי דער כאַפּ־גרייס־גרענעץ"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "דער מקור איז גרעסער ווי דער פּריוויו־גרענעץ פֿאַר ווייניק זכּרון"
+
+msgid "Unsupported capture format"
+msgstr "אַ נישט־געשטיצטער כאַפּ־פֿאָרמאַט"
+
+msgid "Capture stopped"
+msgstr "די אַפּילעקסירונג האָט זיך אָפּגעשטעלט"
+
+msgid "Cannot allocate capture buffer"
+msgstr "מען קען נישט צוטיילן דעם כאַפּ־באַפער"
+
+msgid "Cannot map capture buffer"
+msgstr "מען קען נישט מאַפּן דעם כאַפּ־באַפער"
+
+msgid "Unsupported capture transform"
+msgstr "אַ נישט־געשטיצטע כאַפּ־טראַנספֿאָרמאַציע"
+
+msgid "Cancelled"
+msgstr "אָפּגעזאָגט"
+
+msgid "Capture timed out"
+msgstr "כאַפּן איז געוואָרן צײַט־אויס"
+
+msgid "Wayland disconnected"
+msgstr "Wayland איז אָפּגעריסן"
+
+msgid "Screen Capture"
+msgstr "שרין־אַפּילעקסירונג"
+
+msgid "Take a screenshot or record the screen"
+msgstr "נעמען אַ שרין־שעס אָדער אַפּילעקסירן דעם שרין"

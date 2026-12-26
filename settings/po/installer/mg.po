@@ -24,6 +24,9 @@ msgstr "Lehibe loatra ny fangatahana installer"
 msgid "Another UFlinux installation is already running"
 msgstr "Efa mandeha ny UFlinux fametrahana hafa"
 
+msgid "Drive is in use"
+msgstr "Ny drive dia ampiasaina"
+
 msgid "Unsupported drive"
 msgstr "Drive tsy tohanana"
 
@@ -32,9 +35,6 @@ msgstr "Ny drive dia famakiana ihany"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Ny drive dia misy rafitra rakitra napetraka na media live"
-
-msgid "Drive is in use"
-msgstr "Ny drive dia ampiasaina"
 
 msgid "Could not verify drive availability"
 msgstr "Tsy azo hamarinina ny fisian'ny drive"
@@ -93,6 +93,9 @@ msgstr "Mametraka pakety rafitra sy bootloader"
 
 msgid "Finishing installation"
 msgstr "Manamarina ny fametrahana"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Tsy azo nalavitra ny rafitra rakitra fametrahana"
 
 msgid "Installation complete"
 msgstr "Vita ny fametrahana"
@@ -178,8 +181,8 @@ msgstr "PReP fizarana (8 MiB) sy rafitra rakitra fanombohana (1 GiB)"
 msgid "New partitions"
 msgstr "Fizarana vaovao"
 
-msgid "remaining space"
-msgstr "Toerana sisa"
+msgid "LVM thin pool (remaining space)"
+msgstr "Fonon-drano manify LVM (toerana sisa)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Toerana malalaka tombanana aorian'ny fametrahana sy swap"
@@ -197,16 +200,17 @@ msgstr "Fandaminana ny fafan-teny"
 msgid "Account"
 msgstr "Kaonty"
 
+msgid "Personalize your desktop"
+msgstr "Ataoro ho ananao ny desktop"
+
+msgid "Light"
+msgstr "Mazava"
+
+msgid "Dark"
+msgstr "Maizina"
+
 msgid "None"
 msgstr "Tsy misy"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"Ny UFLinux dia hamakafaka ny driver NVIDIA. Avereno ny fampidirana aorian'ny "
-"fametrahana mba hampiasana azy. Ny kernel stock dia mbola azo ampiasaina "
-"amin'ny menio fambolena."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -306,6 +310,44 @@ msgstr "Rindranasa nesorina"
 msgid "Could not install optional software"
 msgstr "Tsy afaka nametraka rindranasa safidy"
 
+msgid "Photography & Design"
+msgstr "Fakana sary sy Endrika"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft sy VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Fandaminana sy Famoahana"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft sy PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Horonan-tsary, Fanovana endrika sy Feo"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft sy LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft sy OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD sy Fanamboarana"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft sy MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft sy Blender"
+
+msgid "Office and Productivity"
+msgstr "Birao sy Fahombiazana"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft sy NoteCraft"
+
 msgid "Development"
 msgstr "Fampandrosoana"
 
@@ -390,6 +432,15 @@ msgstr "Tenimiafina"
 msgid "Repeat password"
 msgstr "avereno ny tenimiafina"
 
+msgid "Desktop layout"
+msgstr "Fandaminana ny desktop"
+
+msgid "Theme"
+msgstr "Lohahevitra"
+
+msgid "Color mode"
+msgstr "Fomba loko"
+
 msgid "No"
 msgstr "Tsia"
 
@@ -456,6 +507,15 @@ msgstr "↑↓ Mihetsika · ←→ Manova · Enter/Espace Hamelona"
 msgid "English installer · selected language will be installed"
 msgstr "Mpampetraka anglisy · hapetraka ny fiteny voafidy"
 
+msgid "The live session is required"
+msgstr "Ilaina ny sesiona mivantana"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "Mila terminaly azo mifampiasa ny uflinux-installer-tui"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Fampiasana: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Karohy"
@@ -488,6 +548,9 @@ msgstr "Ampifandraiso amin'ny tambajotra"
 msgid "Network"
 msgstr "Tambajotra"
 
+msgid "Steps"
+msgstr "Dingana"
+
 msgid "Try UFlinux"
 msgstr "Andramo UFlinux"
 
@@ -497,11 +560,14 @@ msgstr "Diniho ny desktop mavitrika tsy mametraka UFlinux."
 msgid "Installation details"
 msgstr "Detaly ny fametrahana"
 
-msgid "Steps"
-msgstr "Dingana"
-
 msgid "Return to installer"
 msgstr "Miverena amin'ny installer"
+
+msgid "Use defaults"
+msgstr "Ampiasao ny mahazatra"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Fomba maizina amin'ny fandaminana sy lohahevitra UFlinux"
 
 msgid "Power"
 msgstr "Herinaratra"
@@ -624,7 +690,6 @@ msgstr "Tsy mifandray"
 msgid "Remove"
 msgstr "Esory"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -637,6 +702,15 @@ msgstr "Esory ny fifandraisana VPN ity?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Tsy manana sandry [Interface] ny firafetana"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Tsy misy ny sandan'ny [Peer] ao amin'ny fandrindrana"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Tsy manana endpoint [Peer] ny fandrindrana"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Tsy manana mpampiantrano ny endpoint [Peer]"
 
 msgid "Open"
 msgstr "Sokafy"
@@ -653,7 +727,6 @@ msgstr "Tokony ho lahatsoratra UTF-8 ny firafetana"
 msgid "The configuration file is too large"
 msgstr "Lehibe loatra ny rakitry ny firafetana"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -717,7 +790,6 @@ msgstr "Tsy misy tambajotra Wi-Fi hita"
 msgid "No wired connections"
 msgstr "Tsy misy fifandraisana tariby"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} tambajotra hafa tsy voalaza"
@@ -726,7 +798,6 @@ msgstr[1] "{count} tambajotra hafa tsy voalaza"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi fanamarinana"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Mifandray amin'ny {network}"
 
@@ -749,7 +820,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Fifandraisana"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -827,7 +897,6 @@ msgstr "Lalana fanampiny…"
 msgid "Forget this connection"
 msgstr "Hadino ity fifandraisana ity"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,14 +971,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Esory lalana"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} amin'ny alalan'ny {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Tsy misy lalana mavitrika ho an'ity interface ity."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -925,6 +992,17 @@ msgstr "Ampidiro ny certificat na ny fanalahidy manokana"
 
 msgid "Cannot read certificate"
 msgstr "Tsy azo vakina ny certificat"
+
+msgid "Certificate must be PEM text"
+msgstr "Tokony ho lahatsoratra PEM ny certificat"
+
+msgid "Certificate file is too large"
+msgstr "Lehibe loatra ny rakitr'ilay certificat"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Tsy azo ampidirana ny certificat sy ny fanalahidy; ampiasao rakitra PEM kely "
+"kokoa noho 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi orinasa"
@@ -1007,6 +1085,13 @@ msgstr "Arehoy aloha ny Wi-Fi vao hamaky"
 msgid "Connection disappeared"
 msgstr "Tsy nahomby ny fifandraisana"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Nolavin'ny ConnMan ny {key} ho an'ny {name}. Mety efa nampiharina ny saha "
+"taloha; jerena ny fifandraisana."
+
 msgid "Not a networking operation"
 msgstr "Tsy asa tambajotra"
 
@@ -1019,6 +1104,12 @@ msgstr "Mila fanamarinana"
 msgid "Invalid desktop preferences"
 msgstr "Tsy mety ny safidy ambony latabatra"
 
+msgid "Invalid window rule"
+msgstr "Fitsipik'ny varavarankely tsy mety"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Lakile fohy klavier tsy mety na averimberina"
+
 msgid "Missing parent directory"
 msgstr "Tsy misy ny rakitra rayeny"
 
@@ -1030,6 +1121,9 @@ msgstr "Tsy misy fampisehoana mifandray manana fomba azo ampiasaina"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Tokony ho anelanelan'ny 0 sy 128 pikosela ny elanelan'ny varavarankely"
+
+msgid "Incoming"
+msgstr "Fidirana"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Mila sdptool ny fikarohana serivisy Bluetooth"
@@ -1097,6 +1191,15 @@ msgstr "Safidio menu na hidden ho an'ny boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Bebola ny fanamboarana ny fombohana"
 
+msgid "Limited connectivity"
+msgstr "Fifandraisana voafetra"
+
+msgid "Disconnecting…"
+msgstr "Manapitra ny fifandraisana…"
+
+msgid "Unknown"
+msgstr "Tsy fantatra"
+
 msgid "ConnMan unavailable"
 msgstr "Tsy azo Wolf"
 
@@ -1110,15 +1213,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Tsy azo ampiasaina ny feo"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · fifandraisana voafetra"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Mifandray amin'ny {name}"
 
@@ -1128,31 +1228,35 @@ msgstr "Tsy azo ny feo"
 msgid "Sound muted"
 msgstr "Feo"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hamafin'ny feo {volume}%"
 
 msgid "External power"
 msgstr "Herinaratra ivelany"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · mandeha"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · miala"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · feno"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · tsy mandeha"
 
 msgid "Battery level unavailable"
 msgstr "Tsy azo ny ambaratongan'ny bateratra"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Tsy azo amin'ity karazana fitaovana ity ny fanamboarana"
+
+msgid "Pointer speed is out of range"
+msgstr "Ilao amin'ny filaminana ny hafaingan'ny toro-dalana"
+
+msgid "Scroll speed is out of range"
+msgstr "Ilao amin'ny filaminana ny hafainganam-pandehan'ny fihodinana"
 
 msgid "Incomplete split"
 msgstr "Tsy feno ny fizarana"
@@ -1302,8 +1406,14 @@ msgstr "Tsy mety ny habe, ny fahodinana na ny toerana ny efetra"
 msgid "Choose an advertised display mode"
 msgstr "Safidio ny fomba efetra voalaza"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Tsy azo ny fanaraha-maso VRR amin'ity compositor ity"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Atsaharo ny loko 6-bit alohan'ny hampandehanana ny HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Tsy azo amin'ity efijery ity ny fomba loko nangatahana"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Tsy misy fomba Adaptive-Sync azo amin'ity fifandraisana ity."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Tokony ho 1–32 okite ny SSID"
@@ -1340,6 +1450,12 @@ msgstr "Omeo anarana 64 litera farafahakeliny ny fifandraisana VPN"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Tsy anarana orinasa na adiresy mety ny faritan'ny VPN"
+
+msgid "{key} is not a valid value"
+msgstr "Tsy sanda mety ny {key}"
+
+msgid "The configuration is missing {required}"
+msgstr "Tsy misy ny {required} ao amin'ny fandrindrana"
 
 msgid "Not a VPN action"
 msgstr "Tsy hetsika VPN"
@@ -1407,6 +1523,9 @@ msgstr "Mila root ny fahazoana ny fitaovan'ny monito"
 msgid "Invalid monitor request"
 msgstr "Tsy mety ny fomba fiasa"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Tsy nahomby ny asa natao tamin'ny ecran ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Namerina sisin'ny fahazavana tsy mety ny monito"
 
@@ -1422,8 +1541,18 @@ msgstr ""
 "Tsy mampiseho fanaraha-maso azo soratana ho an'ity fahaiza-manao ity ny "
 "monito"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Nilazan'ny ecran ny {actual} taorian'ny soratra"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Iilan'ny sisin'ny fanaraha-mason'ny monito raisina ny sanda"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Tsy misy valiny DDC/CI amin'ny alalan'ny DisplayPort MST. Jereo ny "
+"fanandriana DDC/CI an'ny ecran na andramo fifandraisana mivantana."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Nisaraka ny monito na iova ny maha-azy"
@@ -1440,11 +1569,17 @@ msgstr "Misy fahaiza-manaon'ny monito vera ny profily"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Misy fahaiza-manao tsy azo averina ny profily"
 
+msgid "VCP {code} is unavailable"
+msgstr "Tsy azo ny VCP {code}"
+
 msgid "A driver operation is already running"
 msgstr "Mandeha ny serivisy fanamboarana"
 
 msgid "PC setup is not pending"
 msgstr "Tsy miandry ny fanomanana ny PC"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Tsy azo vakina ny dikan'ny kernel bootin'ny mpamily graphic"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Mila root amin'ny x86_64 ny fanomanana ny NVIDIA initramfs"
@@ -1452,11 +1587,19 @@ msgstr "Mila root amin'ny x86_64 ny fanomanana ny NVIDIA initramfs"
 msgid "The NVIDIA kernel is missing"
 msgstr "Tsy misy ny kernel NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Tsy manana modiolin'ny kernel voametatra mifanaraka ny kernel fidirana "
+"{version}"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Serivisy na lalan'ny singa tsy mety"
 
 msgid "Invalid initramfs path"
 msgstr "Serivisy na lalan'ny singa tsy mety"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Tsy mety ny initramfs an'ny mpamily graphic"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Mila root ny famindran'ny rakitry ny fombohana NVIDIA"
@@ -1476,6 +1619,23 @@ msgstr "Tsy niteraka rakitra ny mpamorona ny menu fombohana"
 msgid "The package database is unreadable"
 msgstr "Tsy azo vakina ny fototry ny takelaka"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Milà rafitra x86_64 efa napetraka ny fanovana ny mpamily graphic"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "Tsy manohana ny karatra graphic NVIDIA rehetra hita ny NVIDIA"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"Tsy mbola voamarina ho an'ny karatra graphic NVIDIA rehetra hita ny NVDRIVER"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Tsy azo mandra-pahakony ny mpamily graphic voafidy avy amin'ny tahiry "
+"fefipaketra"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Tsy hita ny rakitra fombohana NVIDIA Standard"
 
@@ -1493,6 +1653,12 @@ msgstr "Tsy azo vakina ny safidy fidirana."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Tsy nampandre ny fanafahana ho an'ity GPU ity ny kernel"
+
+msgid "{executable} rejected the operation"
+msgstr "Nolavina ny asa ny {executable}"
+
+msgid "{executable} timed out"
+msgstr "Lany fotoana ny {executable}"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Tsy misy fitsipika fanoloran-tena voafaritra ho an'ity asa ity"
@@ -1579,6 +1745,42 @@ msgstr "Tsy afaka nandinika ny sakana herinan'ny rafitra"
 
 msgid "A running application is blocking this power action"
 msgstr "Mangaro ity hetsika herina ity ny rindrambaiko mandeha"
+
+msgid "The driver refused the power limit"
+msgstr "Nandà ny famaranana herina ny mpamily"
+
+msgid "Could not read back the power limit"
+msgstr "Tsy azo vakina indray ny famaranana herina"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Tsy naharitra ny famaranana herina ny fitaovana"
+
+msgid "Power limits are busy"
+msgstr "Vonina ny famaranana herina"
+
+msgid "This power limit is no longer available"
+msgstr "Tsy azo intsony ny famaranana herina"
+
+msgid "There is no original power limit to restore"
+msgstr "Tsy misy famaranana herina teo aloha haverina"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Ilao amin'ny filaminana azo ovana ny famaranana herina"
+
+msgid "Could not save the original power limit"
+msgstr "Tsy azo voatahiry ny famaranana herina teo aloha"
+
+msgid "The power management tool failed"
+msgstr "Tsy nahomby ny fitaovana fanaraha-maso ny herina"
+
+msgid "The power management tool timed out"
+msgstr "Lany fotoana ny fitaovana fanaraha-maso ny herina"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Tsy azo ny mpamily Ryzen SMU"
+
+msgid "{name} is not a configured printer"
+msgstr "Tsy mpamindatra voafandrindra ny {name}"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Tsy misy ny pejy fitsapanan'i CUPS ao amin'ity sary ity"
@@ -1696,110 +1898,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Apetraho UFlinux amin'ity solosaina ity"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Tsy azo amin'ity karazana fitaovana ity ny fanamboarana"
+msgid "A PAM/elogind login session is required"
+msgstr "Ilaina ny sesiona fidirana PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Ilao amin'ny filaminana ny hafaingan'ny toro-dalana"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Niala tampoka ny mpampiditra mivantana. Manomboka ny desktop."
 
-msgid "Scroll speed is out of range"
-msgstr "Ilao amin'ny filaminana ny hafainganam-pandehan'ny fihodinana"
+#~ msgid "remaining space"
+#~ msgstr "Toerana sisa"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Tsy azo vakina ny dikan'ny kernel bootin'ny mpamily graphic"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "Ny UFLinux dia hamakafaka ny driver NVIDIA. Avereno ny fampidirana "
+#~ "aorian'ny fametrahana mba hampiasana azy. Ny kernel stock dia mbola azo "
+#~ "ampiasaina amin'ny menio fambolena."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Tsy mety ny initramfs an'ny mpamily graphic"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Milà rafitra x86_64 efa napetraka ny fanovana ny mpamily graphic"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "Tsy manohana ny karatra graphic NVIDIA rehetra hita ny NVIDIA"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "Tsy mbola voamarina ho an'ny karatra graphic NVIDIA rehetra hita ny NVDRIVER"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Tsy azo mandra-pahakony ny mpamily graphic voafidy avy amin'ny tahiry fefipaketra"
-
-msgid "The driver refused the power limit"
-msgstr "Nandà ny famaranana herina ny mpamily"
-
-msgid "Could not read back the power limit"
-msgstr "Tsy azo vakina indray ny famaranana herina"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Tsy naharitra ny famaranana herina ny fitaovana"
-
-msgid "Power limits are busy"
-msgstr "Vonina ny famaranana herina"
-
-msgid "This power limit is no longer available"
-msgstr "Tsy azo intsony ny famaranana herina"
-
-msgid "There is no original power limit to restore"
-msgstr "Tsy misy famaranana herina teo aloha haverina"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Ilao amin'ny filaminana azo ovana ny famaranana herina"
-
-msgid "Could not save the original power limit"
-msgstr "Tsy azo voatahiry ny famaranana herina teo aloha"
-
-msgid "The power management tool failed"
-msgstr "Tsy nahomby ny fitaovana fanaraha-maso ny herina"
-
-msgid "The power management tool timed out"
-msgstr "Lany fotoana ny fitaovana fanaraha-maso ny herina"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Tsy azo ny mpamily Ryzen SMU"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft sy OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft sy Blender"
-
-msgid "Photography & Design"
-msgstr "Fakana sary sy Endrika"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft sy VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Fandaminana sy Famoahana"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft sy PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Horonan-tsary, Fanovana endrika sy Feo"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft sy LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD sy Fanamboarana"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft sy MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Birao sy Fahombiazana"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft sy NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Fitsipik'ny varavarankely tsy mety"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Lakile fohy klavier tsy mety na averimberina"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Atsaharo ny loko 6-bit alohan'ny hampandehanana ny HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Tsy azo amin'ity efijery ity ny fomba loko nangatahana"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Tsy azo ny fanaraha-maso VRR amin'ity compositor ity"

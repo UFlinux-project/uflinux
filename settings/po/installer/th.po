@@ -24,6 +24,9 @@ msgstr "คำขอตัวติดตั้งมีขนาดใหญ่
 msgid "Another UFlinux installation is already running"
 msgstr "การติดตั้ง UFlinux อื่นกำลังทำงานอยู่แล้ว"
 
+msgid "Drive is in use"
+msgstr "ไดรฟ์กำลังถูกใช้งาน"
+
 msgid "Unsupported drive"
 msgstr "ไดรฟ์ที่ไม่รองรับ"
 
@@ -32,9 +35,6 @@ msgstr "ไดรฟ์เป็นแบบอ่านอย่างเดี
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "ไดรฟ์มีระบบไฟล์ที่ติดตั้งไว้แล้วหรือมีสื่อแบบ Live"
-
-msgid "Drive is in use"
-msgstr "ไดรฟ์กำลังถูกใช้งาน"
 
 msgid "Could not verify drive availability"
 msgstr "ไม่สามารถตรวจสอบความพร้อมใช้งานของไดรฟ์ได้"
@@ -92,6 +92,9 @@ msgstr "กำลังติดตั้งแพ็กเกจระบบแ
 
 msgid "Finishing installation"
 msgstr "กำลังดำเนินการติดตั้งให้เสร็จสิ้น"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "ถอดการเชื่อมต่อไฟล์ซิสเต็มของการติดตั้งไม่ได้"
 
 msgid "Installation complete"
 msgstr "ติดตั้งเสร็จสมบูรณ์"
@@ -176,8 +179,8 @@ msgstr "พาร์ติชัน PReP (8 MiB) และระบบไฟล�
 msgid "New partitions"
 msgstr "พาร์ติชันใหม่"
 
-msgid "remaining space"
-msgstr "พื้นที่ว่างที่เหลือ"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM thin pool (พื้นที่เหลือ)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "พื้นที่ว่างโดยประมาณหลังการติดตั้งและสวอป"
@@ -195,15 +198,17 @@ msgstr "เลย์เอาต์แป้นพิมพ์"
 msgid "Account"
 msgstr "บัญชี"
 
+msgid "Personalize your desktop"
+msgstr "ปรับแต่งเดสก์ท็อปของคุณ"
+
+msgid "Light"
+msgstr "สว่าง"
+
+msgid "Dark"
+msgstr "มืด"
+
 msgid "None"
 msgstr "ไม่มี"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux จะดาวน์โหลดไดรเวอร์ NVIDIA เริ่มต้นระบบใหม่หลังการตั้งค่าเพื่อใช้งาน "
-"เคอร์เนลเดิมยังคงพร้อมใช้งานในเมนูการบูต"
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -293,6 +298,44 @@ msgstr "ซอฟต์แวร์ที่ข้าม"
 msgid "Could not install optional software"
 msgstr "ไม่สามารถติดตั้งซอฟต์แวร์เสริมได้"
 
+msgid "Photography & Design"
+msgstr "ภาพถ่ายและการออกแบบ"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft และ VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "การจัดหน้าและการจัดพิมพ์"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft และ PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "วิดีโอ แอนิเมชัน และเสียง"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft และ LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft และ OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD และการผลิต"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft และ MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft และ Blender"
+
+msgid "Office and Productivity"
+msgstr "สำนักงานและประสิทธิภาพการทำงาน"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft และ NoteCraft"
+
 msgid "Development"
 msgstr "การพัฒนา"
 
@@ -379,6 +422,15 @@ msgstr "รหัสผ่าน"
 msgid "Repeat password"
 msgstr "กรอกรหัสผ่านอีกครั้ง"
 
+msgid "Desktop layout"
+msgstr "เลย์เอาต์เดสก์ท็อป"
+
+msgid "Theme"
+msgstr "ธีม"
+
+msgid "Color mode"
+msgstr "โหมดสี"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "ไม่"
@@ -448,6 +500,15 @@ msgstr "↑↓ เลื่อน · ←→ เปลี่ยน · Enter/Space
 msgid "English installer · selected language will be installed"
 msgstr "ตัวติดตั้งภาษาอังกฤษ · ภาษาที่เลือกจะถูกติดตั้ง"
 
+msgid "The live session is required"
+msgstr "ต้องใช้เซสชันไลฟ์"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui ต้องใช้เทอร์มินัลแบบโต้ตอบ"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "การใช้งาน: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "ค้นหา"
@@ -480,6 +541,9 @@ msgstr "เชื่อมต่อเครือข่าย"
 msgid "Network"
 msgstr "เครือข่าย"
 
+msgid "Steps"
+msgstr "ขั้นตอน"
+
 msgid "Try UFlinux"
 msgstr "ลองใช้ UFlinux"
 
@@ -489,11 +553,14 @@ msgstr "สำรวจเดสก์ท็อปแบบ Live โดยไม
 msgid "Installation details"
 msgstr "รายละเอียดการติดตั้ง"
 
-msgid "Steps"
-msgstr "ขั้นตอน"
-
 msgid "Return to installer"
 msgstr "กลับไปยังโปรแกรมติดตั้ง"
+
+msgid "Use defaults"
+msgstr "ใช้ค่าเริ่มต้น"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "โหมดมืดพร้อมเลย์เอาต์และธีม UFlinux"
 
 msgid "Power"
 msgstr "พลังงาน"
@@ -616,7 +683,6 @@ msgstr "การเชื่อมต่อถูกตัด"
 msgid "Remove"
 msgstr "ลบออก"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -628,6 +694,15 @@ msgstr "ลบการเชื่อมต่อ VPN นี้?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "ไม่มีค่า [Interface] ในการกำหนดค่า"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "การกำหนดค่าขาดค่า [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ไม่มี [Peer] Endpoint ในการกำหนดค่า"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint ไม่มีโฮสต์"
 
 msgid "Open"
 msgstr "เปิด"
@@ -644,7 +719,6 @@ msgstr "การกำหนดค่าต้องเป็นข้อคว
 msgid "The configuration file is too large"
 msgstr "ไฟล์การกำหนดค่ามีขนาดใหญ่เกินไป"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -705,7 +779,6 @@ msgstr "ไม่พบเครือข่าย Wi-Fi"
 msgid "No wired connections"
 msgstr "ไม่มีการเชื่อมต่อแบบมีสาย"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "เครือข่ายอีก {count} เครือข่ายไม่อยู่ในรายการ"
@@ -713,7 +786,6 @@ msgstr[0] "เครือข่ายอีก {count} เครือข่า
 msgid "Wi-Fi authentication"
 msgstr "การยืนยันตัวตน Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "เชื่อมต่อกับ {network}"
 
@@ -734,7 +806,6 @@ msgstr "เว้นรหัสผ่านว่างไว้สำหรั
 msgid "Connection"
 msgstr "การเชื่อมต่อ"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -810,7 +881,6 @@ msgstr "เส้นทางเพิ่มเติม…"
 msgid "Forget this connection"
 msgstr "ลืมการเชื่อมต่อนี้"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -885,14 +955,12 @@ msgstr "เมตริก"
 msgid "Remove route"
 msgstr "ลบเส้นทางออก"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} ผ่าน {gateway} · เมตริก {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ไม่มีเส้นทางที่ใช้งานอยู่สำหรับอินเทอร์เฟซนี้"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -908,6 +976,15 @@ msgstr "นำเข้าใบรับรองหรือคีย์ส่
 
 msgid "Cannot read certificate"
 msgstr "อ่านใบรับรองไม่ได้"
+
+msgid "Certificate must be PEM text"
+msgstr "ใบรับรองต้องเป็นข้อความ PEM"
+
+msgid "Certificate file is too large"
+msgstr "ไฟล์ใบรับรองใหญ่เกินไป"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "นำเข้าใบรับรอง/คีย์ไม่ได้ ใช้ไฟล์ PEM ที่เล็กกว่า 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "องค์กร Wi-Fi"
@@ -988,6 +1065,13 @@ msgstr "เปิด Wi-Fi ก่อนสแกน"
 msgid "Connection disappeared"
 msgstr "เชื่อมต่อไม่สำเร็จ"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ปฏิเสธ {key} ของ {name} ช่องก่อนหน้านี้อาจใช้ไปแล้ว "
+"ตรวจการเชื่อมต่ออีกครั้ง"
+
 msgid "Not a networking operation"
 msgstr "ไม่ใช่การดำเนินงานด้านเครือข่าย"
 
@@ -1000,6 +1084,12 @@ msgstr "ต้องมีการยืนยันตัวตน"
 msgid "Invalid desktop preferences"
 msgstr "ค่ากำหนดเดสก์ท็อปไม่ถูกต้อง"
 
+msgid "Invalid window rule"
+msgstr "กฎหน้าต่างไม่ถูกต้อง"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "คีย์ลัดคีย์บอร์ดไม่ถูกต้องหรือซ้ำกัน"
+
 msgid "Missing parent directory"
 msgstr "ไม่มีโฟลเดอร์แม่"
 
@@ -1011,6 +1101,9 @@ msgstr "ไม่มีจอภาพที่เชื่อมต่อใด
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ช่องว่างระหว่างหน้าต่างต้องอยู่ระหว่าง 0 ถึง 128 พิกเซล"
+
+msgid "Incoming"
+msgstr "ขาเข้า"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "การหาบริการ Bluetooth ต้องใช้ sdptool"
@@ -1078,6 +1171,15 @@ msgstr "เลือก boot_menu เป็น menu หรือ hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "การตั้งค่าการบูตกำลังถูกใช้งาน"
 
+msgid "Limited connectivity"
+msgstr "การเชื่อมต่อจำกัด"
+
+msgid "Disconnecting…"
+msgstr "กำลังตัดการเชื่อมต่อ…"
+
+msgid "Unknown"
+msgstr "ไม่ทราบ"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ไม่พร้อมใช้งาน"
 
@@ -1089,15 +1191,12 @@ msgstr "ไม่พบเครือข่ายที่ซ่อนอยู
 msgid "VPN is unavailable"
 msgstr "เสียงไม่พร้อมใช้งาน"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · การเชื่อมต่อจำกัด"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "กำลังเชื่อมต่อกับ {name}"
 
@@ -1107,31 +1206,35 @@ msgstr "ไม่มีเสียงใช้งาน"
 msgid "Sound muted"
 msgstr "เสียง"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ระดับเสียง {volume}%"
 
 msgid "External power"
 msgstr "ไฟภายนอก"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "แบตเตอรี่ {percent}% · กำลังชาร์จ"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "แบตเตอรี่ {percent}% · กำลังคายประจุ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "แบตเตอรี่ {percent}% · ชาร์จเต็ม"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "แบตเตอรี่ {percent}% · ไม่ได้ชาร์จ"
 
 msgid "Battery level unavailable"
 msgstr "ไม่พบระดับแบตเตอรี่"
+
+msgid "This setting is unavailable for this device type"
+msgstr "การตั้งค่านี้ใช้งานไม่ได้กับอุปกรณ์ประเภทนี้"
+
+msgid "Pointer speed is out of range"
+msgstr "ความเร็วตัวชี้ย่านอกขอบเขต"
+
+msgid "Scroll speed is out of range"
+msgstr "ความเร็วการเลื่อนย่านอกขอบเขต"
 
 msgid "Incomplete split"
 msgstr "การแบ่งไม่ครบถ้วน"
@@ -1280,8 +1383,14 @@ msgstr "อัตราส่วนการขยาย ทิศทาง ห�
 msgid "Choose an advertised display mode"
 msgstr "เลือกโหมดหน้าจอที่ประกาศไว้"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "การควบคุม VRR ไม่พร้อมใช้งานบนคอมโพสิตเตอร์นี้"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "ปิดสี 6 บิตก่อนเปิดใช้ HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "ไม่มีโหมดสีที่ร้องขอบนจอแสดงผลนี้"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "ไม่มีโหมด Adaptive-Sync สำหรับการเชื่อมต่อนี้"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID ต้องมีความยาว 1–32 ไบต์"
@@ -1318,6 +1427,12 @@ msgstr "ตั้งชื่อการเชื่อมต่อ VPN ได�
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "จุดปลายทาง VPN ไม่ใช่ชื่อโฮสต์หรือแอดเดรสที่ถูกต้อง"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ไม่ใช่ค่าที่ถูกต้อง"
+
+msgid "The configuration is missing {required}"
+msgstr "การกำหนดค่าขาด {required}"
 
 msgid "Not a VPN action"
 msgstr "ไม่ใช่การกระทำของ VPN"
@@ -1385,6 +1500,9 @@ msgstr "การเข้าถึงฮาร์ดแวร์จอภาพ
 msgid "Invalid monitor request"
 msgstr "โหมดไม่ถูกต้อง"
 
+msgid "Monitor operation failed ({status})"
+msgstr "การทำงานจอภาพล้มเหลว ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "จอภาพส่งช่วงความสว่างที่ไม่ถูกต้องกลับมา"
 
@@ -1396,8 +1514,18 @@ msgstr "จอภาพไม่ส่งรายการความสาม
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "จอภาพไม่มีตัวควบคุมที่เขียนได้สำหรับคุณสมบัตินี้"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "จอภาพรายงาน {actual} หลังเขียนค่า"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "ค่าอยู่นอกช่วงการควบคุมจอภาพที่รองรับ"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"ไม่มีการตอบสนอง DDC/CI ผ่าน DisplayPort MST ตรวจการตั้งค่า DDC/CI ของจอภาพ "
+"หรือลองเชื่อมต่อโดยตรง"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "จอภาพถูกตัดการเชื่อมต่อหรือตัวตนเปลี่ยนไป"
@@ -1414,11 +1542,17 @@ msgstr "โปรไฟล์มีคุณสมบัติจอภาพซ
 msgid "The profile contains a feature that cannot be restored"
 msgstr "โปรไฟล์มีคุณสมบัติที่กู้คืนไม่ได้"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ไม่พร้อมใช้งาน"
+
 msgid "A driver operation is already running"
 msgstr "บริการการตั้งค่าทำงานอยู่แล้ว"
 
 msgid "PC setup is not pending"
 msgstr "ไม่มีการตั้งค่าพีซีค้างอยู่"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "อ่านเวอร์ชันคอร์เนลบูตของไดรเวอร์กราฟิกไม่ได้"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "การเตรียม initramfs ของ NVIDIA ต้องใช้ root บน x86_64"
@@ -1426,11 +1560,17 @@ msgstr "การเตรียม initramfs ของ NVIDIA ต้องใ�
 msgid "The NVIDIA kernel is missing"
 msgstr "ไม่มีเคอร์เนลของ NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "เคอร์เนลบูต {version} ไม่มีโมดูลที่ติดตั้งไว้ที่ตรงกัน"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "บริการหรือเส้นทางของรายการไม่ถูกต้อง"
 
 msgid "Invalid initramfs path"
 msgstr "บริการหรือเส้นทางของรายการไม่ถูกต้อง"
+
+msgid "Missing graphics driver initramfs"
+msgstr "ขาด initramfs ของไดรเวอร์กราฟิก"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "การย้ายรายการบูต NVIDIA ต้องใช้ root"
@@ -1450,6 +1590,20 @@ msgstr "ตัวสร้างเมนูบูตไม่สร้างร
 msgid "The package database is unreadable"
 msgstr "ฐานข้อมูลแพ็กเกจอ่านไม่ได้"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "การเปลี่ยนไดรเวอร์กราฟิกต้องใช้ระบบ x86_64 ที่ติดตั้งแล้ว"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ไม่รองรับการ์ดกราฟิก NVIDIA ทุกใบที่ตรวจพบ"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER ยังไม่ได้รับการรับรองสำหรับการ์ดกราฟิก NVIDIA ทุกใบที่ตรวจพบ"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "ไดรเวอร์กราฟิกที่เลือกไม่พร้อมใช้งานชั่วคราวจากที่เก็บแพ็กเกจ"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "ไม่พบรายการบูต NVIDIA Standard"
 
@@ -1467,6 +1621,12 @@ msgstr "อ่านรายการบูตไม่ได้"
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "คอร์เนลไม่ได้รายงานการปลดล็อกสำหรับ GPU นี้"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ปฏิเสธการดำเนินการ"
+
+msgid "{executable} timed out"
+msgstr "{executable} หมดเวลา"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ยังไม่ได้กำหนดกฎการอนุญาตสำหรับการทำงานนี้"
@@ -1550,6 +1710,42 @@ msgstr "ไม่สามารถตรวจสอบตัวขัดขว
 
 msgid "A running application is blocking this power action"
 msgstr "แอปที่กำลังรันอยู่บล็อกการกระทำด้านพลังงานนี้"
+
+msgid "The driver refused the power limit"
+msgstr "ไดรเวอร์ปฏิเสธขีดจำกัดกำลังไฟ"
+
+msgid "Could not read back the power limit"
+msgstr "อ่านขีดจำกัดกำลังไฟย้อนกลับไม่ได้"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "ฮาร์ดแวร์ไม่คงขีดจำกัดกำลังไฟที่ขอ"
+
+msgid "Power limits are busy"
+msgstr "ขีดจำกัดกำลังไฟกำลังถูกใช้งาน"
+
+msgid "This power limit is no longer available"
+msgstr "ขีดจำกัดกำลังไฟนี้ไม่พร้อมใช้งานอีกต่อไป"
+
+msgid "There is no original power limit to restore"
+msgstr "ไม่มีขีดจำกัดกำลังไฟเดิมให้คืนค่า"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "ขีดจำกัดกำลังไฟที่อยู่นอกขอบเขตที่ปรับได้"
+
+msgid "Could not save the original power limit"
+msgstr "บันทึกขีดจำกัดกำลังไฟเดิมไม่ได้"
+
+msgid "The power management tool failed"
+msgstr "เครื่องมือจัดการพลังงานล้มเหลว"
+
+msgid "The power management tool timed out"
+msgstr "เครื่องมือจัดการพลังงานหมดเวลา"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "ไดรเวอร์ Ryzen SMU ไม่พร้อมใช้งาน"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ไม่ใช่เครื่องพิมพ์ที่ตั้งค่าไว้"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "ไม่มีหน้าทดสอบของ CUPS ในอิมเมจนี้"
@@ -1656,110 +1852,21 @@ msgstr "ลบผู้ใช้แล้ว แต่ยังมีไฟล�
 msgid "Install UFlinux on this computer"
 msgstr "ติดตั้ง UFlinux บนคอมพิวเตอร์เครื่องนี้"
 
-msgid "This setting is unavailable for this device type"
-msgstr "การตั้งค่านี้ใช้งานไม่ได้กับอุปกรณ์ประเภทนี้"
+msgid "A PAM/elogind login session is required"
+msgstr "ต้องมีเซสชันเข้าสู่ระบบ PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "ความเร็วตัวชี้ย่านอกขอบเขต"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "ตัวติดตั้งแบบไลฟ์ออกอย่างไม่คาดคิด กำลังเริ่มเดสก์ท็อป"
 
-msgid "Scroll speed is out of range"
-msgstr "ความเร็วการเลื่อนย่านอกขอบเขต"
+#~ msgid "remaining space"
+#~ msgstr "พื้นที่ว่างที่เหลือ"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "อ่านเวอร์ชันคอร์เนลบูตของไดรเวอร์กราฟิกไม่ได้"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux จะดาวน์โหลดไดรเวอร์ NVIDIA เริ่มต้นระบบใหม่หลังการตั้งค่าเพื่อใช้งาน "
+#~ "เคอร์เนลเดิมยังคงพร้อมใช้งานในเมนูการบูต"
 
-msgid "Missing graphics driver initramfs"
-msgstr "ขาด initramfs ของไดรเวอร์กราฟิก"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "การเปลี่ยนไดรเวอร์กราฟิกต้องใช้ระบบ x86_64 ที่ติดตั้งแล้ว"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ไม่รองรับการ์ดกราฟิก NVIDIA ทุกใบที่ตรวจพบ"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ยังไม่ได้รับการรับรองสำหรับการ์ดกราฟิก NVIDIA ทุกใบที่ตรวจพบ"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "ไดรเวอร์กราฟิกที่เลือกไม่พร้อมใช้งานชั่วคราวจากที่เก็บแพ็กเกจ"
-
-msgid "The driver refused the power limit"
-msgstr "ไดรเวอร์ปฏิเสธขีดจำกัดกำลังไฟ"
-
-msgid "Could not read back the power limit"
-msgstr "อ่านขีดจำกัดกำลังไฟย้อนกลับไม่ได้"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "ฮาร์ดแวร์ไม่คงขีดจำกัดกำลังไฟที่ขอ"
-
-msgid "Power limits are busy"
-msgstr "ขีดจำกัดกำลังไฟกำลังถูกใช้งาน"
-
-msgid "This power limit is no longer available"
-msgstr "ขีดจำกัดกำลังไฟนี้ไม่พร้อมใช้งานอีกต่อไป"
-
-msgid "There is no original power limit to restore"
-msgstr "ไม่มีขีดจำกัดกำลังไฟเดิมให้คืนค่า"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "ขีดจำกัดกำลังไฟที่อยู่นอกขอบเขตที่ปรับได้"
-
-msgid "Could not save the original power limit"
-msgstr "บันทึกขีดจำกัดกำลังไฟเดิมไม่ได้"
-
-msgid "The power management tool failed"
-msgstr "เครื่องมือจัดการพลังงานล้มเหลว"
-
-msgid "The power management tool timed out"
-msgstr "เครื่องมือจัดการพลังงานหมดเวลา"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "ไดรเวอร์ Ryzen SMU ไม่พร้อมใช้งาน"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft และ OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft และ Blender"
-
-msgid "Photography & Design"
-msgstr "ภาพถ่ายและการออกแบบ"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft และ VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "การจัดหน้าและการจัดพิมพ์"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft และ PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "วิดีโอ แอนิเมชัน และเสียง"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft และ LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD และการผลิต"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft และ MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "สำนักงานและประสิทธิภาพการทำงาน"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft และ NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "กฎหน้าต่างไม่ถูกต้อง"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "คีย์ลัดคีย์บอร์ดไม่ถูกต้องหรือซ้ำกัน"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "ปิดสี 6 บิตก่อนเปิดใช้ HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "ไม่มีโหมดสีที่ร้องขอบนจอแสดงผลนี้"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "การควบคุม VRR ไม่พร้อมใช้งานบนคอมโพสิตเตอร์นี้"

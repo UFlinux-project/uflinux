@@ -24,6 +24,9 @@ msgstr "설치 프로그램 요청이 너무 큽니다"
 msgid "Another UFlinux installation is already running"
 msgstr "다른 UFlinux 설치가 이미 실행 중입니다"
 
+msgid "Drive is in use"
+msgstr "드라이브가 사용 중입니다"
+
 msgid "Unsupported drive"
 msgstr "지원되지 않는 드라이브"
 
@@ -32,9 +35,6 @@ msgstr "드라이브가 읽기 전용입니다"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "드라이브에 마운트된 파일 시스템 또는 라이브 미디어가 포함되어 있습니다"
-
-msgid "Drive is in use"
-msgstr "드라이브가 사용 중입니다"
 
 msgid "Could not verify drive availability"
 msgstr "드라이브 사용 가능 여부를 확인할 수 없습니다"
@@ -92,6 +92,9 @@ msgstr "시스템 패키지 및 부트로더 설치 중"
 
 msgid "Finishing installation"
 msgstr "설치 마무리 중"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "설치 파일 시스템을 마운트 해제할 수 없습니다"
 
 msgid "Installation complete"
 msgstr "설치 완료"
@@ -175,8 +178,8 @@ msgstr "PReP 파티션 (8 MiB) 및 부팅 파일시스템 (1 GiB)"
 msgid "New partitions"
 msgstr "새 파티션"
 
-msgid "remaining space"
-msgstr "남은 공간"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM 씬 풀(남은 공간)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "설치 및 스왑 후 예상 사용 가능 공간"
@@ -193,15 +196,17 @@ msgstr "키보드 레이아웃"
 msgid "Account"
 msgstr "계정"
 
+msgid "Personalize your desktop"
+msgstr "데스크톱 개인 설정"
+
+msgid "Light"
+msgstr "밝게"
+
+msgid "Dark"
+msgstr "어둡게"
+
 msgid "None"
 msgstr "없음"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux는 NVIDIA 드라이버를 다운로드합니다. 설정 후 재시작하여 사용하십시오. "
-"기본 커널은 부팅 메뉴에서 계속 사용할 수 있습니다."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -296,6 +301,44 @@ msgstr "건너뛴 소프트웨어"
 msgid "Could not install optional software"
 msgstr "선택 소프트웨어를 설치할 수 없습니다"
 
+msgid "Photography & Design"
+msgstr "사진 및 디자인"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft 및 VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "레이아웃 및 출판"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft 및 PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "비디오, 애니메이션 및 오디오"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft 및 LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft 및 OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD 및 제작"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft 및 MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft 및 Blender"
+
+msgid "Office and Productivity"
+msgstr "오피스 및 생산성"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft 및 NoteCraft"
+
 msgid "Development"
 msgstr "개발"
 
@@ -382,6 +425,15 @@ msgstr "비밀번호"
 msgid "Repeat password"
 msgstr "비밀번호 반복 입력"
 
+msgid "Desktop layout"
+msgstr "바탕화면 레이아웃"
+
+msgid "Theme"
+msgstr "테마"
+
+msgid "Color mode"
+msgstr "색상 모드"
+
 msgid "No"
 msgstr "아니오"
 
@@ -449,6 +501,15 @@ msgstr "↑↓ 이동 · ←→ 변경 · Enter/Space 실행"
 msgid "English installer · selected language will be installed"
 msgstr "영어 설치 프로그램 · 선택한 언어가 설치됩니다"
 
+msgid "The live session is required"
+msgstr "라이브 세션이 필요합니다"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui는 대화형 터미널이 필요합니다"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "사용법: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "검색"
 
@@ -480,6 +541,9 @@ msgstr "네트워크에 연결"
 msgid "Network"
 msgstr "네트워크"
 
+msgid "Steps"
+msgstr "단계"
+
 msgid "Try UFlinux"
 msgstr "UFlinux 사용해 보기"
 
@@ -489,11 +553,14 @@ msgstr "UFlinux을(를) 설치하지 않고 라이브 데스크톱을 탐색합�
 msgid "Installation details"
 msgstr "설치 세부 정보"
 
-msgid "Steps"
-msgstr "단계"
-
 msgid "Return to installer"
 msgstr "설치 프로그램으로 돌아가기"
+
+msgid "Use defaults"
+msgstr "기본값 사용"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux 레이아웃과 테마를 적용한 다크 모드"
 
 msgid "Power"
 msgstr "전원"
@@ -617,7 +684,6 @@ msgstr "연결 끊김"
 msgid "Remove"
 msgstr "제거"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -630,6 +696,15 @@ msgstr "이 VPN 연결을 제거하시겠습니까?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "설정에 [Interface] 값이 없습니다"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "구성에 [Peer] 값이 없습니다"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "구성에 [Peer] Endpoint가 없습니다"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint에 호스트가 없습니다"
 
 msgid "Open"
 msgstr "열기"
@@ -646,7 +721,6 @@ msgstr "설정은 UTF-8 텍스트여야 합니다"
 msgid "The configuration file is too large"
 msgstr "설정 파일이 너무 큽니다"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -709,7 +783,6 @@ msgstr "Wi-Fi 네트워크를 찾을 수 없음"
 msgid "No wired connections"
 msgstr "유선 연결 없음"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
@@ -717,7 +790,6 @@ msgstr[0] "나머지 네트워크 {count}개가 목록에 없습니다"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 인증"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}에 연결"
 
@@ -740,7 +812,6 @@ msgstr ""
 msgid "Connection"
 msgstr "연결"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -815,7 +886,6 @@ msgstr "추가 경로…"
 msgid "Forget this connection"
 msgstr "이 연결 잊기"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -890,14 +960,12 @@ msgstr "메트릭"
 msgid "Remove route"
 msgstr "경로 제거"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{gateway}을(를) 통해 {destination}/{prefix} · 메트릭 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "이 인터페이스에 활성 경로가 없습니다."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -913,6 +981,15 @@ msgstr "인증서 또는 개인 키 가져오기"
 
 msgid "Cannot read certificate"
 msgstr "인증서를 읽을 수 없습니다"
+
+msgid "Certificate must be PEM text"
+msgstr "인증서는 PEM 텍스트여야 합니다"
+
+msgid "Certificate file is too large"
+msgstr "인증서 파일이 너무 큽니다"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "인증서/키를 가져올 수 없습니다. 128KiB 미만 PEM 파일을 사용하세요"
 
 msgid "Enterprise Wi-Fi"
 msgstr "엔터프라이즈 Wi-Fi"
@@ -994,6 +1071,11 @@ msgstr "검색 전에 Wi-Fi를 켜십시오"
 msgid "Connection disappeared"
 msgstr "연결 실패"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr "ConnMan이 {name}의 {key}을(를) 거부했습니다. 이전 항목이 이미 적용되었을 수 있습니다. 연결을 확인하세요."
+
 msgid "Not a networking operation"
 msgstr "네트워크 작업이 아닙니다"
 
@@ -1006,6 +1088,12 @@ msgstr "인증 필요"
 msgid "Invalid desktop preferences"
 msgstr "바탕화면 설정이 올바르지 않습니다"
 
+msgid "Invalid window rule"
+msgstr "올바르지 않은 창 규칙"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "올바르지 않거나 중복된 키보드 단축키"
+
 msgid "Missing parent directory"
 msgstr "상위 폴더가 없습니다"
 
@@ -1017,6 +1105,9 @@ msgstr "연결된 디스플레이에 사용 가능한 모드가 없습니다"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "창 간격은 0에서 128픽셀 사이여야 합니다"
+
+msgid "Incoming"
+msgstr "수신"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth 서비스 검색에는 sdptool이 필요합니다"
@@ -1084,6 +1175,15 @@ msgstr "boot_menu에 menu 또는 hidden을 선택하십시오"
 msgid "Boot configuration has not been read yet"
 msgstr "부팅 설정이 사용 중입니다"
 
+msgid "Limited connectivity"
+msgstr "제한된 연결"
+
+msgid "Disconnecting…"
+msgstr "연결 해제 중…"
+
+msgid "Unknown"
+msgstr "알 수 없음"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf를 사용할 수 없음"
 
@@ -1097,15 +1197,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "소리를 사용할 수 없습니다"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 연결 제한됨"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}에 연결 중"
 
@@ -1115,31 +1212,35 @@ msgstr "오디오를 사용할 수 없음"
 msgid "Sound muted"
 msgstr "소리"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "음량 {volume}%"
 
 msgid "External power"
 msgstr "외부 전원"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "배터리 {percent}% · 충전 중"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "배터리 {percent}% · 방전 중"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "배터리 {percent}% · 완전히 충전됨"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "배터리 {percent}% · 충전되지 않음"
 
 msgid "Battery level unavailable"
 msgstr "배터리 수준을 알 수 없음"
+
+msgid "This setting is unavailable for this device type"
+msgstr "이 설정은 이 장치 유형에서 사용할 수 없습니다"
+
+msgid "Pointer speed is out of range"
+msgstr "포인터 속도가 범위 밖입니다"
+
+msgid "Scroll speed is out of range"
+msgstr "스크롤 속도가 범위 밖입니다"
 
 msgid "Incomplete split"
 msgstr "분할이 불완전합니다"
@@ -1288,8 +1389,14 @@ msgstr "디스플레이 배율, 방향 또는 위치가 올바르지 않습니�
 msgid "Choose an advertised display mode"
 msgstr "사용 가능한 디스플레이 모드를 선택하십시오"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "이 합성기에서는 VRR 제어를 사용할 수 없습니다"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR을 활성화하기 전에 6비트 색상을 끄세요"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "요청한 색상 모드는 이 디스플레이에서 사용할 수 없습니다"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "이 연결에서는 Adaptive-Sync 모드를 사용할 수 없습니다."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID는 1–32바이트여야 합니다"
@@ -1326,6 +1433,12 @@ msgstr "VPN 연결 이름을 64자 이내로 입력하십시오"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN 엔드포인트가 올바른 호스트 이름이나 주소가 아닙니다"
+
+msgid "{key} is not a valid value"
+msgstr "{key}은(는) 올바른 값이 아닙니다"
+
+msgid "The configuration is missing {required}"
+msgstr "구성에 {required}이(가) 없습니다"
 
 msgid "Not a VPN action"
 msgstr "VPN 동작이 아닙니다"
@@ -1393,6 +1506,9 @@ msgstr "모니터 하드웨어에 접근하려면 root 권한이 필요합니다
 msgid "Invalid monitor request"
 msgstr "모드가 잘못되었습니다"
 
+msgid "Monitor operation failed ({status})"
+msgstr "모니터 작업 실패({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "모니터가 잘못된 밝기 범위를 반환했습니다"
 
@@ -1406,8 +1522,17 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "이 기능에 쓸 수 있는 모니터 제어가 없습니다"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "기록 후 모니터에서 {actual}(을)를 보고했습니다"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "값이 지원되는 모니터 제어 범위를 벗어났습니다"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST에서 DDC/CI 응답이 없습니다. 모니터의 DDC/CI 설정을 확인하거나 직접 연결을 시도하세요."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "모니터 연결이 해제되었거나 식별자가 변경되었습니다"
@@ -1424,11 +1549,17 @@ msgstr "프로파일에 중복된 모니터 기능이 있습니다"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "프로파일에 복원할 수 없는 기능이 있습니다"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code}을(를) 사용할 수 없습니다"
+
 msgid "A driver operation is already running"
 msgstr "설정 서비스가 이미 실행 중입니다"
 
 msgid "PC setup is not pending"
 msgstr "PC 설정이 대기 중이 아닙니다"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "그래픽 드라이버 부팅 커널 버전을 읽을 수 없습니다"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs를 준비하려면 x86_64에서 root 권한이 필요합니다"
@@ -1436,11 +1567,17 @@ msgstr "NVIDIA initramfs를 준비하려면 x86_64에서 root 권한이 필요�
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA 커널이 없습니다"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "부팅 커널 {version}과(와) 일치하는 설치된 모듈이 없습니다"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "잘못된 항목 서비스 또는 경로"
 
 msgid "Invalid initramfs path"
 msgstr "잘못된 항목 서비스 또는 경로"
+
+msgid "Missing graphics driver initramfs"
+msgstr "그래픽 드라이버 initramfs 없음"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA 부팅 항목을 옮기려면 root 권한이 필요합니다"
@@ -1460,6 +1597,22 @@ msgstr "부팅 메뉴 생성기가 항목을 만들지 않았습니다"
 msgid "The package database is unreadable"
 msgstr "패키지 데이터베이스를 읽을 수 없음"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "그래픽 드라이버 전환에는 설치된 x86_64 시스템이 필요합니다"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA는 감지된 모든 NVIDIA 그래픽 카드를 지원하지 않습니다"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER는 감지된 모든 NVIDIA 그래픽 카드에 대해 아직 인증되지 않았습니다"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"선택한 그래픽 드라이버는 패키지 저장소에서 일시적으로 사용할 수 없습니다"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard 부팅 항목을 찾을 수 없습니다"
 
@@ -1477,6 +1630,12 @@ msgstr "부팅 항목을 읽을 수 없습니다."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "커널이 이 GPU의 잠금 해제를 보고하지 않았습니다"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable}이(가) 작업을 거부했습니다"
+
+msgid "{executable} timed out"
+msgstr "{executable} 시간이 초과되었습니다"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "이 작업에 대한 인증 규칙이 정의되지 않았습니다"
@@ -1564,6 +1723,42 @@ msgstr "시스템 전원 억제제를 확인할 수 없습니다"
 
 msgid "A running application is blocking this power action"
 msgstr "실행 중인 애플리케이션이 이 전원 동작을 차단하고 있습니다"
+
+msgid "The driver refused the power limit"
+msgstr "드라이버가 전력 제한을 거부했습니다"
+
+msgid "Could not read back the power limit"
+msgstr "전력 제한을 다시 읽을 수 없습니다"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "하드웨어가 요청한 전력 제한을 유지하지 않았습니다"
+
+msgid "Power limits are busy"
+msgstr "전력 제한이 사용 중입니다"
+
+msgid "This power limit is no longer available"
+msgstr "이 전력 제한은 더 이상 사용할 수 없습니다"
+
+msgid "There is no original power limit to restore"
+msgstr "복원할 원본 전력 제한이 없습니다"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "요청한 전력 제한이 조정 가능한 범위 밖입니다"
+
+msgid "Could not save the original power limit"
+msgstr "원본 전력 제한을 저장할 수 없습니다"
+
+msgid "The power management tool failed"
+msgstr "전원 관리 도구 실패"
+
+msgid "The power management tool timed out"
+msgstr "전원 관리 도구 시간 초과"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU 드라이버를 사용할 수 없습니다"
+
+msgid "{name} is not a configured printer"
+msgstr "{name}은(는) 설정된 프린터가 아닙니다"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "이 이미지에 CUPS 테스트 페이지가 없습니다"
@@ -1674,110 +1869,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "이 컴퓨터에 UFlinux 설치"
 
-msgid "This setting is unavailable for this device type"
-msgstr "이 설정은 이 장치 유형에서 사용할 수 없습니다"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind 로그인 세션이 필요합니다"
 
-msgid "Pointer speed is out of range"
-msgstr "포인터 속도가 범위 밖입니다"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "라이브 설치 프로그램이 예기치 않게 종료되었습니다. 데스크톱을 시작합니다."
 
-msgid "Scroll speed is out of range"
-msgstr "스크롤 속도가 범위 밖입니다"
+#~ msgid "remaining space"
+#~ msgstr "남은 공간"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "그래픽 드라이버 부팅 커널 버전을 읽을 수 없습니다"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux는 NVIDIA 드라이버를 다운로드합니다. 설정 후 재시작하여 사용하십시"
+#~ "오. 기본 커널은 부팅 메뉴에서 계속 사용할 수 있습니다."
 
-msgid "Missing graphics driver initramfs"
-msgstr "그래픽 드라이버 initramfs 없음"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "그래픽 드라이버 전환에는 설치된 x86_64 시스템이 필요합니다"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA는 감지된 모든 NVIDIA 그래픽 카드를 지원하지 않습니다"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER는 감지된 모든 NVIDIA 그래픽 카드에 대해 아직 인증되지 않았습니다"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "선택한 그래픽 드라이버는 패키지 저장소에서 일시적으로 사용할 수 없습니다"
-
-msgid "The driver refused the power limit"
-msgstr "드라이버가 전력 제한을 거부했습니다"
-
-msgid "Could not read back the power limit"
-msgstr "전력 제한을 다시 읽을 수 없습니다"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "하드웨어가 요청한 전력 제한을 유지하지 않았습니다"
-
-msgid "Power limits are busy"
-msgstr "전력 제한이 사용 중입니다"
-
-msgid "This power limit is no longer available"
-msgstr "이 전력 제한은 더 이상 사용할 수 없습니다"
-
-msgid "There is no original power limit to restore"
-msgstr "복원할 원본 전력 제한이 없습니다"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "요청한 전력 제한이 조정 가능한 범위 밖입니다"
-
-msgid "Could not save the original power limit"
-msgstr "원본 전력 제한을 저장할 수 없습니다"
-
-msgid "The power management tool failed"
-msgstr "전원 관리 도구 실패"
-
-msgid "The power management tool timed out"
-msgstr "전원 관리 도구 시간 초과"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU 드라이버를 사용할 수 없습니다"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft 및 OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft 및 Blender"
-
-msgid "Photography & Design"
-msgstr "사진 및 디자인"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft 및 VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "레이아웃 및 출판"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft 및 PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "비디오, 애니메이션 및 오디오"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft 및 LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD 및 제작"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft 및 MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "오피스 및 생산성"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft 및 NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "올바르지 않은 창 규칙"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "올바르지 않거나 중복된 키보드 단축키"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR을 활성화하기 전에 6비트 색상을 끄세요"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "요청한 색상 모드는 이 디스플레이에서 사용할 수 없습니다"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "이 합성기에서는 VRR 제어를 사용할 수 없습니다"

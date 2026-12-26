@@ -24,6 +24,9 @@ msgstr "安装程序请求过大"
 msgid "Another UFlinux installation is already running"
 msgstr "另一个 UFlinux 安装程序已在运行"
 
+msgid "Drive is in use"
+msgstr "驱动器正在使用中"
+
 msgid "Unsupported drive"
 msgstr "不支持的驱动器"
 
@@ -32,9 +35,6 @@ msgstr "驱动器为只读"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "驱动器包含已挂载的文件系统或 Live 介质"
-
-msgid "Drive is in use"
-msgstr "驱动器正在使用中"
 
 msgid "Could not verify drive availability"
 msgstr "无法验证驱动器可用性"
@@ -92,6 +92,9 @@ msgstr "正在安装系统包和引导加载程序"
 
 msgid "Finishing installation"
 msgstr "正在完成安装"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "无法卸载一个安装文件系统"
 
 msgid "Installation complete"
 msgstr "安装完成"
@@ -175,8 +178,8 @@ msgstr "PReP 分区 (8 MiB) 和引导文件系统 (1 GiB)"
 msgid "New partitions"
 msgstr "新分区"
 
-msgid "remaining space"
-msgstr "剩余空间"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM 精简池（剩余空间）"
 
 msgid "Estimated free space after installation and swap"
 msgstr "安装和交换空间后的预估可用空间"
@@ -193,15 +196,17 @@ msgstr "键盘布局"
 msgid "Account"
 msgstr "账户"
 
+msgid "Personalize your desktop"
+msgstr "个性化您的桌面"
+
+msgid "Light"
+msgstr "浅色"
+
+msgid "Dark"
+msgstr "深色"
+
 msgid "None"
 msgstr "无"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux 将下载 NVIDIA 驱动程序。设置后重启以使用它。默认内核在启动菜单中仍然"
-"可用。"
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -290,6 +295,44 @@ msgstr "已跳过的软件"
 msgid "Could not install optional software"
 msgstr "无法安装可选软件"
 
+msgid "Photography & Design"
+msgstr "摄影与设计"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft、LightCraft 和 VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "排版与出版"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft、FigCraft 和 PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "视频、动画和音频"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft 和 LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft 和 OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD 与制造"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft 和 MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft 和 Blender"
+
+msgid "Office and Productivity"
+msgstr "办公与效率"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft、GridCraft、DeckCraft 和 NoteCraft"
+
 msgid "Development"
 msgstr "开发"
 
@@ -376,6 +419,15 @@ msgstr "密码"
 msgid "Repeat password"
 msgstr "重复密码"
 
+msgid "Desktop layout"
+msgstr "桌面布局"
+
+msgid "Theme"
+msgstr "主题"
+
+msgid "Color mode"
+msgstr "色彩模式"
+
 msgid "No"
 msgstr "否"
 
@@ -442,6 +494,15 @@ msgstr "↑↓ 移动 · ←→ 更改 · Enter/Space 激活"
 msgid "English installer · selected language will be installed"
 msgstr "英文安装程序 · 所选语言将被安装"
 
+msgid "The live session is required"
+msgstr "需要实时会话"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui 需要交互式终端"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "用法：uflinux-installer-tui"
+
 msgid "Search"
 msgstr "搜索"
 
@@ -473,6 +534,9 @@ msgstr "连接到网络"
 msgid "Network"
 msgstr "网络"
 
+msgid "Steps"
+msgstr "步骤"
+
 msgid "Try UFlinux"
 msgstr "试用 UFlinux"
 
@@ -482,11 +546,14 @@ msgstr "在不安装 UFlinux 的情况下探索实时桌面。"
 msgid "Installation details"
 msgstr "安装详情"
 
-msgid "Steps"
-msgstr "步骤"
-
 msgid "Return to installer"
 msgstr "返回安装程序"
+
+msgid "Use defaults"
+msgstr "使用默认值"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "采用 UFlinux 布局和主题的深色模式"
 
 msgid "Power"
 msgstr "电源"
@@ -609,7 +676,6 @@ msgstr "已断开连接"
 msgid "Remove"
 msgstr "移除"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -621,6 +687,15 @@ msgstr "移除该 VPN 连接?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "配置缺少 [Interface] 值"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "配置中缺少 [Peer] 值"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "配置中没有 [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint 没有主机"
 
 msgid "Open"
 msgstr "打开"
@@ -637,7 +712,6 @@ msgstr "配置必须是 UTF-8 文本"
 msgid "The configuration file is too large"
 msgstr "配置文件过大"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -698,7 +772,6 @@ msgstr "未找到 Wi-Fi 网络"
 msgid "No wired connections"
 msgstr "没有有线连接"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "另有 {count} 个网络未列出"
@@ -706,7 +779,6 @@ msgstr[0] "另有 {count} 个网络未列出"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身份验证"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "连接到 {network}"
 
@@ -727,7 +799,6 @@ msgstr "对于开放网络，请留空密码。需要准确的网络名称。"
 msgid "Connection"
 msgstr "连接"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -802,7 +873,6 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘记此连接"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -873,14 +943,12 @@ msgstr "跃点数"
 msgid "Remove route"
 msgstr "移除路由"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} 经由 {gateway} · 度量 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "此接口没有活动路由。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -896,6 +964,15 @@ msgstr "导入证书或私钥"
 
 msgid "Cannot read certificate"
 msgstr "无法读取证书"
+
+msgid "Certificate must be PEM text"
+msgstr "证书必须是 PEM 文本"
+
+msgid "Certificate file is too large"
+msgstr "证书文件太大"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "无法导入证书/密钥；请使用小于 128 KiB 的 PEM 文件"
 
 msgid "Enterprise Wi-Fi"
 msgstr "企业 Wi-Fi"
@@ -975,6 +1052,11 @@ msgstr "扫描前请先开启 Wi-Fi"
 msgid "Connection disappeared"
 msgstr "连接失败"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr "ConnMan 拒绝了 {name} 的 {key}。之前的字段可能已经应用；请检查该连接。"
+
 msgid "Not a networking operation"
 msgstr "这不是网络操作"
 
@@ -987,6 +1069,12 @@ msgstr "需要认证"
 msgid "Invalid desktop preferences"
 msgstr "桌面首选项无效"
 
+msgid "Invalid window rule"
+msgstr "窗口规则无效"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "键盘快捷键无效或重复"
+
 msgid "Missing parent directory"
 msgstr "缺少上级文件夹"
 
@@ -998,6 +1086,9 @@ msgstr "已连接的显示器均无可用模式"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "窗口间距必须在 0 到 128 像素之间"
+
+msgid "Incoming"
+msgstr "传入中"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "查找蓝牙服务需要 sdptool"
@@ -1065,6 +1156,15 @@ msgstr "请为 boot_menu 选择 menu 或 hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "启动配置正忙"
 
+msgid "Limited connectivity"
+msgstr "连接受限"
+
+msgid "Disconnecting…"
+msgstr "正在断开连接…"
+
+msgid "Unknown"
+msgstr "未知"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf 不可用"
 
@@ -1076,15 +1176,12 @@ msgstr "未找到隐藏网络。请确认其名称、信号和无线电状态，
 msgid "VPN is unavailable"
 msgstr "音频不可用"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 连接受限"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "正在连接到 {name}"
 
@@ -1094,31 +1191,35 @@ msgstr "音频不可用"
 msgid "Sound muted"
 msgstr "声音"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
 msgid "External power"
 msgstr "外部电源"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "电池 {percent}% · 正在充电"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "电池 {percent}% · 正在放电"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "电池 {percent}% · 已充满"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "电池 {percent}% · 未在充电"
 
 msgid "Battery level unavailable"
 msgstr "无法获取电池电量"
+
+msgid "This setting is unavailable for this device type"
+msgstr "该设备类型不支持此设置"
+
+msgid "Pointer speed is out of range"
+msgstr "指针速度超出范围"
+
+msgid "Scroll speed is out of range"
+msgstr "滚动速度超出范围"
 
 msgid "Incomplete split"
 msgstr "拆分不完整"
@@ -1267,8 +1368,14 @@ msgstr "显示器的缩放、方向或位置无效"
 msgid "Choose an advertised display mode"
 msgstr "请选择一个已宣告的显示模式"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "此合成器不支持 VRR 控制"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "启用 HDR 前请关闭 6 位颜色"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "此显示器不支持请求的颜色模式"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "此连接上没有可用的 Adaptive-Sync 模式。"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID 必须包含 1–32 字节"
@@ -1305,6 +1412,12 @@ msgstr "请为 VPN 连接指定不超过 64 个字符的名称"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN 端点不是有效的主机名或地址"
+
+msgid "{key} is not a valid value"
+msgstr "{key} 不是有效值"
+
+msgid "The configuration is missing {required}"
+msgstr "配置中缺少 {required}"
 
 msgid "Not a VPN action"
 msgstr "这不是 VPN 操作"
@@ -1372,6 +1485,9 @@ msgstr "访问显示器硬件需要 root 权限"
 msgid "Invalid monitor request"
 msgstr "模式无效"
 
+msgid "Monitor operation failed ({status})"
+msgstr "显示器操作失败（{status}）"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "显示器返回了无效的亮度范围"
 
@@ -1383,8 +1499,16 @@ msgstr "显示器未返回完整的能力列表。将直接检查常用控制项
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "显示器未为此功能提供可写入的控制项"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "写入后显示器报告了 {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "数值超出支持的显示器控制范围"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr "DisplayPort MST 上没有 DDC/CI 响应。请检查显示器的 DDC/CI 设置或尝试直接连接。"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "显示器已断开或其标识已改变"
@@ -1401,11 +1525,17 @@ msgstr "配置文件中包含重复的显示器功能"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "配置文件中包含无法还原的功能"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} 不可用"
+
 msgid "A driver operation is already running"
 msgstr "设置服务已在运行"
 
 msgid "PC setup is not pending"
 msgstr "没有待处理的电脑设置"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "无法读取图形驱动的启动内核版本"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "在 x86_64 上准备 NVIDIA initramfs 需要 root 权限"
@@ -1413,11 +1543,17 @@ msgstr "在 x86_64 上准备 NVIDIA initramfs 需要 root 权限"
 msgid "The NVIDIA kernel is missing"
 msgstr "缺少 NVIDIA 内核"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "启动内核 {version} 没有匹配的已安装模块"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "项目服务或路径无效"
 
 msgid "Invalid initramfs path"
 msgstr "项目服务或路径无效"
+
+msgid "Missing graphics driver initramfs"
+msgstr "缺少图形驱动的 initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "迁移 NVIDIA 启动项需要 root 权限"
@@ -1437,6 +1573,20 @@ msgstr "启动菜单生成器未生成任何条目"
 msgid "The package database is unreadable"
 msgstr "软件包数据库无法读取"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "切换图形驱动需要已安装的 x86_64 系统"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA 驱动并非支持所有检测到的 NVIDIA 显卡"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER 尚未针对所有检测到的 NVIDIA 显卡通过验证"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "所选图形驱动在软件包仓库中暂时不可用"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "找不到 NVIDIA Standard 启动项"
 
@@ -1454,6 +1604,12 @@ msgstr "无法读取启动项。"
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "内核未报告此 GPU 已解锁"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} 拒绝了此操作"
+
+msgid "{executable} timed out"
+msgstr "{executable} 已超时"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "此操作未定义授权规则"
@@ -1537,6 +1693,42 @@ msgstr "无法检查系统电源抑制器"
 
 msgid "A running application is blocking this power action"
 msgstr "正在运行的应用程序阻止了此电源操作"
+
+msgid "The driver refused the power limit"
+msgstr "驱动拒绝了该功率上限"
+
+msgid "Could not read back the power limit"
+msgstr "无法回读功率上限"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "硬件未保持所请求的功率上限"
+
+msgid "Power limits are busy"
+msgstr "功率上限正忙"
+
+msgid "This power limit is no longer available"
+msgstr "该功率上限已不可用"
+
+msgid "There is no original power limit to restore"
+msgstr "没有可恢复的原始功率上限"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "所请求的功率上限超出可调整范围"
+
+msgid "Could not save the original power limit"
+msgstr "无法保存原始功率上限"
+
+msgid "The power management tool failed"
+msgstr "电源管理工具执行失败"
+
+msgid "The power management tool timed out"
+msgstr "电源管理工具超时"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU 驱动不可用"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} 不是已配置的打印机"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "此镜像中缺少 CUPS 测试页"
@@ -1643,110 +1835,21 @@ msgstr "用户已移除，但 /home/.uflinux-removed/ 中仍有一些文件。"
 msgid "Install UFlinux on this computer"
 msgstr "在此计算机上安装 UFlinux"
 
-msgid "This setting is unavailable for this device type"
-msgstr "该设备类型不支持此设置"
+msgid "A PAM/elogind login session is required"
+msgstr "需要 PAM/elogind 登录会话"
 
-msgid "Pointer speed is out of range"
-msgstr "指针速度超出范围"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "实时安装程序意外退出。正在启动桌面。"
 
-msgid "Scroll speed is out of range"
-msgstr "滚动速度超出范围"
+#~ msgid "remaining space"
+#~ msgstr "剩余空间"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "无法读取图形驱动的启动内核版本"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux 将下载 NVIDIA 驱动程序。设置后重启以使用它。默认内核在启动菜单中仍"
+#~ "然可用。"
 
-msgid "Missing graphics driver initramfs"
-msgstr "缺少图形驱动的 initramfs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "切换图形驱动需要已安装的 x86_64 系统"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA 驱动并非支持所有检测到的 NVIDIA 显卡"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER 尚未针对所有检测到的 NVIDIA 显卡通过验证"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "所选图形驱动在软件包仓库中暂时不可用"
-
-msgid "The driver refused the power limit"
-msgstr "驱动拒绝了该功率上限"
-
-msgid "Could not read back the power limit"
-msgstr "无法回读功率上限"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "硬件未保持所请求的功率上限"
-
-msgid "Power limits are busy"
-msgstr "功率上限正忙"
-
-msgid "This power limit is no longer available"
-msgstr "该功率上限已不可用"
-
-msgid "There is no original power limit to restore"
-msgstr "没有可恢复的原始功率上限"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "所请求的功率上限超出可调整范围"
-
-msgid "Could not save the original power limit"
-msgstr "无法保存原始功率上限"
-
-msgid "The power management tool failed"
-msgstr "电源管理工具执行失败"
-
-msgid "The power management tool timed out"
-msgstr "电源管理工具超时"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU 驱动不可用"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft 和 OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft 和 Blender"
-
-msgid "Photography & Design"
-msgstr "摄影与设计"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft、LightCraft 和 VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "排版与出版"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft、FigCraft 和 PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "视频、动画和音频"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft 和 LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD 与制造"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft 和 MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "办公与效率"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft、GridCraft、DeckCraft 和 NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "窗口规则无效"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "键盘快捷键无效或重复"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "启用 HDR 前请关闭 6 位颜色"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "此显示器不支持请求的颜色模式"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "此合成器不支持 VRR 控制"

@@ -24,6 +24,9 @@ msgstr "Instalero-petado tro granda"
 msgid "Another UFlinux installation is already running"
 msgstr "Altra UFlinux instalado jam esas en kurso"
 
+msgid "Drive is in use"
+msgstr "Disko esas uzata"
+
 msgid "Unsupported drive"
 msgstr "Neapogita disko"
 
@@ -32,9 +35,6 @@ msgstr "Disko esas nur-legebla"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Disko kontenas montita filesistemi o viva medio"
-
-msgid "Drive is in use"
-msgstr "Disko esas uzata"
 
 msgid "Could not verify drive availability"
 msgstr "Ne povis verificar la disponebleso dil disk"
@@ -92,6 +92,9 @@ msgstr "Instalante sistem-paketi e boot-chargilo"
 
 msgid "Finishing installation"
 msgstr "Finante la instalado"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Ne povis desmontar un instalado-dosiersistemo"
 
 msgid "Installation complete"
 msgstr "Instalado kompleta"
@@ -176,8 +179,8 @@ msgstr "PReP particiono (8 MiB) e boot-filesistemo (1 GiB)"
 msgid "New partitions"
 msgstr "Nova particioni"
 
-msgid "remaining space"
-msgstr "restanta spaco"
+msgid "LVM thin pool (remaining space)"
+msgstr "Thin-poolo di LVM (restanta spaco)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Estimata libera spaco pos instalado e swap"
@@ -194,15 +197,17 @@ msgstr "Klavolado"
 msgid "Account"
 msgstr "Konto"
 
+msgid "Personalize your desktop"
+msgstr "Personalizez vua deskto"
+
+msgid "Light"
+msgstr "Klara"
+
+msgid "Dark"
+msgstr "Obskura"
+
 msgid "None"
 msgstr "Nula"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux elŝutos la NVIDIA-stirilon. Rekomencu post agordo por uzi ĝin. La "
-"norma kernelo restas disponebla en la ŝargomenuo."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -299,6 +304,44 @@ msgstr "Saltita programaro"
 msgid "Could not install optional software"
 msgstr "Ne povis instalar opcionala programaro"
 
+msgid "Photography & Design"
+msgstr "Fotografio & Dezajno"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft e VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Aranjo e eldonado"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft e PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animaciono e sono"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft e LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft e OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD e fabrikado"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft e MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft e Blender"
+
+msgid "Office and Productivity"
+msgstr "Ofico e produktiveso"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft e NoteCraft"
+
 msgid "Development"
 msgstr "Developo"
 
@@ -383,6 +426,15 @@ msgstr "Pasvorto"
 msgid "Repeat password"
 msgstr "Repetar pasvorto"
 
+msgid "Desktop layout"
+msgstr "Layouto dil laborpordo"
+
+msgid "Theme"
+msgstr "Temo"
+
+msgid "Color mode"
+msgstr "Koloro-modo"
+
 msgid "No"
 msgstr "Ne"
 
@@ -449,6 +501,15 @@ msgstr "↑↓ Movar · ←→ Chanjar · Enter/Spaco Aktivizar"
 msgid "English installer · selected language will be installed"
 msgstr "Angla instalilo · la selektita linguo esus instalata"
 
+msgid "The live session is required"
+msgstr "La live-sesiono esas requirema"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui postulas terminalo interaktiva"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Uzo: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Serchez"
@@ -481,6 +542,9 @@ msgstr "Konektar a reto"
 msgid "Network"
 msgstr "Reto"
 
+msgid "Steps"
+msgstr "Pasi"
+
 msgid "Try UFlinux"
 msgstr "Provezar UFlinux"
 
@@ -490,11 +554,14 @@ msgstr "Exploratez la viva skribotabulo sen instalar UFlinux."
 msgid "Installation details"
 msgstr "Detali pri la instalado"
 
-msgid "Steps"
-msgstr "Pasi"
-
 msgid "Return to installer"
 msgstr "Retroirar a la instalilo"
+
+msgid "Use defaults"
+msgstr "Uzar la defaŭltaji"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Obskura modo kun la UFlinux-layouto e temo"
 
 msgid "Power"
 msgstr "Potenco"
@@ -616,7 +683,6 @@ msgstr "Dekonektita"
 msgid "Remove"
 msgstr "Forigez"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -629,6 +695,15 @@ msgstr "Forigar ca VPN-konekto?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "La konfiguraco havas nula valoro [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Mankas [Peer]-valoro en la konfiguro"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "La konfiguro ne havas finopunto [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "La finopunto [Peer] ne havas hosto"
 
 msgid "Open"
 msgstr "Ferar"
@@ -645,7 +720,6 @@ msgstr "La konfiguraco mustas esar teksto UTF-8"
 msgid "The configuration file is too large"
 msgstr "La dosiero di konfiguraco esas tro granda"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -708,7 +782,6 @@ msgstr "Nula Wi-Fi-reti trovita"
 msgid "No wired connections"
 msgstr "Nula kabla konekti"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} plua reto ne esas listigita"
@@ -717,7 +790,6 @@ msgstr[1] "{count} plua reti ne esas listigita"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-autentikado"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Konektar a {network}"
 
@@ -739,7 +811,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Konekto"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -816,7 +887,6 @@ msgstr "Adiciona ruti…"
 msgid "Forget this connection"
 msgstr "Forgetar ca konekto"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -891,14 +961,12 @@ msgstr "Metriko"
 msgid "Remove route"
 msgstr "Forigar ruto"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · metriko {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nula aktiva routi por ca interfaco."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -914,6 +982,15 @@ msgstr "Importar atestilo o privata kleo"
 
 msgid "Cannot read certificate"
 msgstr "Ne povas lektar la atestilo"
+
+msgid "Certificate must be PEM text"
+msgstr "La atestilo mustas esar texto PEM"
+
+msgid "Certificate file is too large"
+msgstr "La atestilo-dosiero esas tro granda"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "Ne povas importar la atestilo/kluvo; uzez PEM-dosiero min kam 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Entrepriza Wi-Fi"
@@ -997,6 +1074,13 @@ msgstr "Aktivez Wi-Fi ante skanado"
 msgid "Connection disappeared"
 msgstr "Konekto mizeskabis"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan refuzis {key} por {name}. La antea campi forsan ja es aplikita; "
+"kontrolez la konekto."
+
 msgid "Not a networking operation"
 msgstr "Ne reto-operaco"
 
@@ -1009,6 +1093,12 @@ msgstr "Autentikigo necesa"
 msgid "Invalid desktop preferences"
 msgstr "Nevalida desktop-preferi"
 
+msgid "Invalid window rule"
+msgstr "Nevalida fenestro-regula"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Nevalida o duplicata klavaturala shorcorto"
+
 msgid "Missing parent directory"
 msgstr "Mankanta gepatra dosieruyo"
 
@@ -1020,6 +1110,9 @@ msgstr "Nula konektita ekranizi havas uzebla modo"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Fenestro-intervali devas esar inter 0 e 128 pikseli"
+
+msgid "Incoming"
+msgstr "Venanta"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "La serchado di Bluetooth-serviadi postulas sdptool"
@@ -1087,6 +1180,15 @@ msgstr "Selektez menu o hidden por boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Boot-konfigurado esas okupata"
 
+msgid "Limited connectivity"
+msgstr "Limitigita konekteso"
+
+msgid "Disconnecting…"
+msgstr "Dekonektante…"
+
+msgid "Unknown"
+msgstr "Nekonocata"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ne-disponebla"
 
@@ -1100,15 +1202,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audio ne es disponebla"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · limitigita konekteso"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Konektas a {name}"
 
@@ -1118,31 +1217,35 @@ msgstr "Sono ne disponeblas"
 msgid "Sound muted"
 msgstr "Sono"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volumo {volume}%"
 
 msgid "External power"
 msgstr "Extera potentofonto"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterio {percent}% · sub charjado"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterio {percent}% · descharjante"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterio {percent}% · plene charjita"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterio {percent}% · ne charjantas"
 
 msgid "Battery level unavailable"
 msgstr "Nivelo di baterio ne disponeblas"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ca agordo ne esas disponebla por ca tipo di aparato"
+
+msgid "Pointer speed is out of range"
+msgstr "La rapideso dil indikilo esas exter intervalo"
+
+msgid "Scroll speed is out of range"
+msgstr "La rapideso di rolado esas exter intervalo"
 
 msgid "Incomplete split"
 msgstr "Divido nekompleta"
@@ -1291,8 +1394,14 @@ msgstr "Nevalida skalo, orientizo o poziciono di ekrano"
 msgid "Choose an advertised display mode"
 msgstr "Selektez anuncata ekrano-modo"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR-kontrolo ne esas disponebla sur ca kompozilo"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Desaktivigez la 6-bita koloro ante aktivigar HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "La petata koloro-modo ne esas disponebla sur ca monitoro"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Nula Adaptive-Sync modi esas disponebla sur ca konekto."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID devas kontener 1–32 bayti"
@@ -1329,6 +1438,12 @@ msgstr "Donez a la VPN-konekto nomo til 64 karakteri"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "La VPN-extremitato ne esas valid hosto-nomo o adreso"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ne esas valida valoro"
+
+msgid "The configuration is missing {required}"
+msgstr "Mankas {required} en la konfiguro"
 
 msgid "Not a VPN action"
 msgstr "Ne VPN-ago"
@@ -1396,6 +1511,9 @@ msgstr "Adiro a monitor-hardware postulas root"
 msgid "Invalid monitor request"
 msgstr "Modo nevalida"
 
+msgid "Monitor operation failed ({status})"
+msgstr "La monitoro-opero faliis ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "La monitoro retrodonis nevalida lumizeso-intervalo"
 
@@ -1409,8 +1527,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "La monitoro ne expozas skribebla kontrolo por ca funkcionalo"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "La monitoro raportis {actual} pos la skribado"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Valoro esas exter la suportata monitoro-kontrolo-intervalo"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Nula DDC/CI respondo per DisplayPort MST. Kontrolez la DDC/CI-agordo dil "
+"monitoro o probiez direkta konekto."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "La monitoro deskonektis o sua identeso changesis"
@@ -1427,11 +1555,17 @@ msgstr "La profilo kontenas duopigita monitoro-funcionalo"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "La profilo kontenas funcionalo qua ne esas restaurebla"
 
+msgid "VCP {code} is unavailable"
+msgstr "La VCP {code} ne esas disponebla"
+
 msgid "A driver operation is already running"
 msgstr "Agordado-servilo ja kuras"
 
 msgid "PC setup is not pending"
 msgstr "PC-preparado ne esas pendanta"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "On ne povis lektar la versiono dil boot-kerneso dil grafikala pilotilo"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Preparado di NVIDIA-initramfs postulas root sur x86_64"
@@ -1439,11 +1573,17 @@ msgstr "Preparado di NVIDIA-initramfs postulas root sur x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA-kernelo mankas"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "La lanso-kerno {version} ne havas kongruanta instalita moduli"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Nevalida servado o percorso di elemento"
 
 msgid "Invalid initramfs path"
 msgstr "Nevalida servado o percorso di elemento"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Mankas la initramfs dil grafikala pilotilo"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Transito di NVIDIA-boot-eniri postulas root"
@@ -1463,6 +1603,23 @@ msgstr "La boot-menuojenatoro produktis nula eniri"
 msgid "The package database is unreadable"
 msgstr "La paketodatabazo esas nelegebla"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Chanjar la grafikala pilotili postulas instalita x86_64-sistemo"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ne suportas omuna detektita NVIDIA-grafikala karti"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER ankore esas kvalifikita por omuna detektita NVIDIA-grafikala karti"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"La elektita grafikala pilotilo esas tempale ne-disponiva de la paketo-"
+"repozitorio"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "La NVIDIA Standard boot-eneiro ne trovesis"
 
@@ -1480,6 +1637,12 @@ msgstr "La boot-entradi ne povis esar lektita."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "La kerno ne raportis desklovizo por ca GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} refuzis l'operaco"
+
+msgid "{executable} timed out"
+msgstr "{executable} expiradis"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nula autorizo-regulo esas definita por ca operaco"
@@ -1566,6 +1729,42 @@ msgstr "Ne eblas inspektar la energio-inhibitori dil sistemo"
 
 msgid "A running application is blocking this power action"
 msgstr "Kuranta aplikajo blokizas ca energio-ago"
+
+msgid "The driver refused the power limit"
+msgstr "La pilotilo refuzis la potenco-limito"
+
+msgid "Could not read back the power limit"
+msgstr "On ne povis rilektar la potenco-limito"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "La hardvaro ne konservis la petita potenco-limito"
+
+msgid "Power limits are busy"
+msgstr "La potenco-limiti esas okupata"
+
+msgid "This power limit is no longer available"
+msgstr "Ca potenco-limito ne plus esas disponebla"
+
+msgid "There is no original power limit to restore"
+msgstr "Ne esas originala potenco-limito por restarigar"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "La petita potenco-limito esas exter l'ajustebla intervalo"
+
+msgid "Could not save the original power limit"
+msgstr "On ne povis konservar la originala potenco-limito"
+
+msgid "The power management tool failed"
+msgstr "La instrumento di energio-gestado faliis"
+
+msgid "The power management tool timed out"
+msgstr "La instrumento di energio-gestado tempolimitizis"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "La pilotilo Ryzen SMU ne esas disponebla"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ne esas imprimilo konfigurita"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "La CUPS test-pagino mankas en ca imajo"
@@ -1679,110 +1878,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Instalez UFlinux sur ca komputero"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ca agordo ne esas disponebla por ca tipo di aparato"
+msgid "A PAM/elogind login session is required"
+msgstr "Sesiono di eniro PAM/elogind esas requirema"
 
-msgid "Pointer speed is out of range"
-msgstr "La rapideso dil indikilo esas exter intervalo"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"La instalero dil live-sistemo ekstiris nefacata. Komenco dil laborotablo."
 
-msgid "Scroll speed is out of range"
-msgstr "La rapideso di rolado esas exter intervalo"
+#~ msgid "remaining space"
+#~ msgstr "restanta spaco"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "On ne povis lektar la versiono dil boot-kerneso dil grafikala pilotilo"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux elŝutos la NVIDIA-stirilon. Rekomencu post agordo por uzi ĝin. La "
+#~ "norma kernelo restas disponebla en la ŝargomenuo."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Mankas la initramfs dil grafikala pilotilo"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Chanjar la grafikala pilotili postulas instalita x86_64-sistemo"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ne suportas omuna detektita NVIDIA-grafikala karti"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ankore esas kvalifikita por omuna detektita NVIDIA-grafikala karti"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "La elektita grafikala pilotilo esas tempale ne-disponiva de la paketo-repozitorio"
-
-msgid "The driver refused the power limit"
-msgstr "La pilotilo refuzis la potenco-limito"
-
-msgid "Could not read back the power limit"
-msgstr "On ne povis rilektar la potenco-limito"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "La hardvaro ne konservis la petita potenco-limito"
-
-msgid "Power limits are busy"
-msgstr "La potenco-limiti esas okupata"
-
-msgid "This power limit is no longer available"
-msgstr "Ca potenco-limito ne plus esas disponebla"
-
-msgid "There is no original power limit to restore"
-msgstr "Ne esas originala potenco-limito por restarigar"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "La petita potenco-limito esas exter l'ajustebla intervalo"
-
-msgid "Could not save the original power limit"
-msgstr "On ne povis konservar la originala potenco-limito"
-
-msgid "The power management tool failed"
-msgstr "La instrumento di energio-gestado faliis"
-
-msgid "The power management tool timed out"
-msgstr "La instrumento di energio-gestado tempolimitizis"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "La pilotilo Ryzen SMU ne esas disponebla"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft e OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft e Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografio & Dezajno"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft e VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Aranjo e eldonado"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft e PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, animaciono e sono"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft e LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD e fabrikado"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft e MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Ofico e produktiveso"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft e NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Nevalida fenestro-regula"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Nevalida o duplicata klavaturala shorcorto"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Desaktivigez la 6-bita koloro ante aktivigar HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "La petata koloro-modo ne esas disponebla sur ca monitoro"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR-kontrolo ne esas disponebla sur ca kompozilo"

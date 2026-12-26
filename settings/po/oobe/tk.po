@@ -66,8 +66,30 @@ msgstr "Klaviatura düzümi"
 msgid "Account"
 msgstr "Hasap"
 
+msgid "Personalize your desktop"
+msgstr "Iş stolyňyzy şahsylandyryň"
+
+msgid "Light"
+msgstr "Açyk"
+
+msgid "Dark"
+msgstr "Garaňky"
+
 msgid "None"
 msgstr "Ýok"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux NVIDIA driverini göçürip alar. Ony ulanmak üçin gurulmadan soň"
+"gaýtadan başladyp. Standart ýadro ýüklenme menýusynda elýeterli galýar."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Offline. NVIDIA sürüjüsini soňra Sazlamalarda ornaşdyryň."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA grafika anyklandy"
 
 msgid "Invalid user name"
 msgstr "Nädogry ulanyjy ady"
@@ -137,6 +159,44 @@ msgstr "Öňe geçirilen programmalary"
 
 msgid "Could not install optional software"
 msgstr "Ihtiyary programmalary ornaşdyryp bolmady"
+
+msgid "Photography & Design"
+msgstr "Fotosurat we dizaýn"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft we VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Sahypa düzümi we neşir"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft we PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Wideo, animasiýa we ses"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft we LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft we OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD we önümçilik"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft we MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft we Blender"
+
+msgid "Office and Productivity"
+msgstr "Ofis we öndürijilik"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft we NoteCraft"
 
 msgid "Development"
 msgstr "Ösüş"
@@ -223,6 +283,15 @@ msgstr "Parol"
 msgid "Repeat password"
 msgstr "Paroly gaýtalap ýazyň"
 
+msgid "Desktop layout"
+msgstr "Iş stoly düzümi"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Reňk tertibi"
+
 msgid "Back"
 msgstr "Yza"
 
@@ -261,6 +330,12 @@ msgid ""
 msgstr ""
 "Gurluşyk iňlis dilinde dowam etdiriler. Iş stoluňyz saýlanan dili ulanar."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui interaktiw terminal talap edýär"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Ulanylyşy: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Gözlemek"
 
@@ -278,6 +353,12 @@ msgstr "Klawiatura düzülüşi elýeterli däl"
 
 msgid "Sign in with your new account to continue."
 msgstr "Dowam etmek üçin täze hasabyňyz bilen girip çykyň."
+
+msgid "Use defaults"
+msgstr "Stand bahalary ulanyň"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux düzümi we temasy bilen garaňky tertip"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Gurulşygy"
@@ -421,7 +502,6 @@ msgstr "Aýryldy"
 msgid "Remove"
 msgstr "Çykar"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -434,6 +514,15 @@ msgstr "Bu VPN birikmesi aýrylsynmy?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Sazlamada [Interface] bahasy ýok"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Sazlamada bir [Peer] bahasy ýok"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Sazlamada [Peer] Endpoint ýok"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint bahasynda serwer ýok"
 
 msgid "Open"
 msgstr "Aç"
@@ -450,7 +539,6 @@ msgstr "Sazlama UTF-8 tekst görnüşinde bolmaly"
 msgid "The configuration file is too large"
 msgstr "Sazlama faýly örän uly"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -515,7 +603,6 @@ msgstr "Wi-Fi şebekeleri tapylyp bilmedi"
 msgid "No wired connections"
 msgstr "Simli birleşmeler ýok"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ýene {count} tor sanawda görkezilmedi"
@@ -524,7 +611,6 @@ msgstr[1] "Ýene {count} tor sanawda görkezilmedi"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tassyklamasy"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-a birleş"
 
@@ -545,7 +631,6 @@ msgstr "Açyk şebeka üçin paroly boş goýuň. Doly şebeka ady talap edilý�
 msgid "Connection"
 msgstr "Birikme"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -622,7 +707,6 @@ msgstr "Goşmaça marşrutlar…"
 msgid "Forget this connection"
 msgstr "Bu baglanyşygy ýatdan çykaryň"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -697,14 +781,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Marşrudy aýyrmak"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} arkaly · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Bu interfeýs üçin işjeň marşrutlar ýok."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -720,6 +802,16 @@ msgstr "Sertifikat ýa-da hususy açary import etmek"
 
 msgid "Cannot read certificate"
 msgstr "Sertifikat okalmaýar"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikat PEM teksti bolmaly"
+
+msgid "Certificate file is too large"
+msgstr "Sertifikat faýly gaty uly"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Sertifikat/açary import edip bolmady; 128 KiB-den kiçi PEM faýly ulanyň"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Korporatiw Wi-Fi"
@@ -774,38 +866,27 @@ msgstr "Gurluşygy ilkinji ulanyjy ady bilen dowam ediň"
 msgid "Choose a user name that is not already in use"
 msgstr "Eýýäm ulanylýan bolmadyk ulanyjy adyny saýlaň"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft we OBS Studio"
+msgid "Limited connectivity"
+msgstr "Çäkli birikme"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft we Blender"
+msgid "Disconnecting…"
+msgstr "Birikme kesilýär…"
 
-msgid "Photography & Design"
-msgstr "Fotosurat we dizaýn"
+msgid "Unknown"
+msgstr "Natanyş"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft we VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan elýeterli däl"
 
-msgid "Layout and Publishing"
-msgstr "Sahypa düzümi we neşir"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Gizlin şebeka tapylyp bilmedi. Onuň adyny, signaly we radio ýagdaýyny"
+"barlaň, soňra täzeden gözläň."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft we PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN elýeterli däl"
 
-msgid "Video, Animation and Audio"
-msgstr "Wideo, animasiýa we ses"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft we LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD we önümçilik"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft we MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Ofis we öndürijilik"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft we NoteCraft"
+msgid "Not a networking operation"
+msgstr "Bu tor amaly däl"

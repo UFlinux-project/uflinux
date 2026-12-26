@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "I spazis tra barcons a scugnin jessi tra 0 e 128 pixel"
 
+msgid "Incoming"
+msgstr "In intrade"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "La ricercje dai servizis Bluetooth e domande sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Finestre"
 msgid "Area"
 msgstr "Aree"
 
+msgid "No audio"
+msgstr "Nissun audio"
+
+msgid "System output"
+msgstr "Uscite dal sisteme"
+
+msgid "Microphone"
+msgstr "Microfon"
+
+msgid "System output and microphone"
+msgstr "Uscite dal sisteme e microfon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Sielç sparagni di energjie, bilanciat o prestazions"
 
@@ -91,14 +106,79 @@ msgstr "Sielç boot_menu menu o hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "La configurazion di aviament e je ocupade"
 
+msgid "Missing video bus"
+msgstr "Mancje il bus video"
+
+msgid "Video pipeline timed out"
+msgstr "Il condote video al à scjadût il timp"
+
+msgid "No video received"
+msgstr "Nissun video rivât"
+
+msgid "{program} is not installed"
+msgstr "{program} nol è instalât"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Mancje la cartele di esecuzion di PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Il no è posibile conetisi al PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Il no è posibile scomençâ il regstradôr: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Il registradôr nol à scrit nissun video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Il regstradôr al à fallît (jusite {code})"
 
 msgid "Recording was interrupted"
 msgstr "La registrazion e je interote"
 
 msgid "Recorder exited before the request finished"
 msgstr "Il registradôr al è finît prime che la domande e fos completade"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Rispueste inesperade dal registradôr: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - videadis e regjistrazion dal schermi\n"
+"\n"
+"Doprâ:\n"
+"  uflinux-screencapture [options]                Mostre il seletôr di "
+"acuisizion\n"
+"  uflinux-screencapture --screenshot [options]   Fâs une videadis\n"
+"  uflinux-screencapture --record [options]       Scomence une regjistrazion\n"
+"\n"
+"Opzions:\n"
+"  --target screen|window|area   Sielç il miradi de acuisizion (predefinît: "
+"des impostazions)\n"
+"  --delay SECONDS               Ritard extra prime de acuisizion (max 30)\n"
+"  --stop                        Ferme la regjistrazion ative\n"
+"  --silent                      No mostre nissune notifiche in câs di erôr\n"
+"  -h, --help                    Mostre chest judizi\n"
+"\n"
+"Videadis e regjistrazions a doprin la cartele configurade tes Impostazions.\n"
+"Controle la regjistrazion de bar di jutori."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "La cature dal scherm e domande une session Wayland cun layer shell"
@@ -123,19 +203,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay al à bisugne di un valôr"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "ritart no valit: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "il ritart al à di jessi al massim di {max} seconts"
 
 msgid "--target needs a value"
 msgstr "--target al à bisugne di un valôr"
 
+msgid "unknown option: {option}"
+msgstr "opzion no cognossude: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target al à bisugne di --screenshot o --record"
+
+msgid "unknown target: {target}"
+msgstr "destinazion no cognossude: {target}"
+
+msgid "Drag to select an area"
+msgstr "Strissine par selezionâ une aree"
 
 msgid "Start Recording"
 msgstr "Inziâ la registrazion"
@@ -144,84 +231,15 @@ msgstr "Inziâ la registrazion"
 msgid "Capture"
 msgstr "Acuisìs"
 
+msgid "Display"
+msgstr "Visôr"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Schermade"
 
 msgid "Record"
 msgstr "Regjistrâ"
-
-msgid "Drag to select an area"
-msgstr "Strissine par selezionâ une aree"
-
-msgid "Finding windows…"
-msgstr "Cjantant lis finistris…"
-
-msgid "Cancel"
-msgstr "Anule"
-
-msgid "No windows available"
-msgstr "Nissune finistre disponibile"
-
-msgid "Bad GetState reply"
-msgstr "Risposte GetState male"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Cature dal schermi"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Fâ une schermade o regjistrâ il schermi"
-
-msgid "No audio"
-msgstr "Nissun audio"
-
-msgid "System output"
-msgstr "Uscite dal sisteme"
-
-msgid "Microphone"
-msgstr "Microfon"
-
-msgid "System output and microphone"
-msgstr "Uscite dal sisteme e microfon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - videadis e regjistrazion dal schermi\n"
-"\n"
-"Doprâ:\n"
-"  uflinux-screencapture [options]                Mostre il seletôr di acuisizion\n"
-"  uflinux-screencapture --screenshot [options]   Fâs une videadis\n"
-"  uflinux-screencapture --record [options]       Scomence une regjistrazion\n"
-"\n"
-"Opzions:\n"
-"  --target screen|window|area   Sielç il miradi de acuisizion (predefinît: des impostazions)\n"
-"  --delay SECONDS               Ritard extra prime de acuisizion (max 30)\n"
-"  --stop                        Ferme la regjistrazion ative\n"
-"  --silent                      No mostre nissune notifiche in câs di erôr\n"
-"  -h, --help                    Mostre chest judizi\n"
-"\n"
-"Videadis e regjistrazions a doprin la cartele configurade tes Impostazions.\n"
-"Controle la regjistrazion de bar di jutori."
-
-msgid "Display"
-msgstr "Visôr"
 
 msgid "Capture options"
 msgstr "Opzions di acuisizion"
@@ -234,3 +252,151 @@ msgstr "Ritard (seconts)"
 
 msgid "Audio"
 msgstr "Audio"
+
+msgid "Cancel"
+msgstr "Anule"
+
+msgid "Finding windows…"
+msgstr "Cjantant lis finistris…"
+
+msgid "Window discovery was interrupted"
+msgstr "Il rilevament dai barcons al è stât interot"
+
+msgid "No windows available"
+msgstr "Nissune finistre disponibile"
+
+msgid "Bad GetState reply"
+msgstr "Risposte GetState male"
+
+msgid "A screen recording is already running"
+msgstr "Une regjistrazion dal scherm e je za in esecuzion"
+
+msgid "Missing session object"
+msgstr "Ogjet di session mancjant"
+
+msgid "Missing display connector"
+msgstr "Mancje il conetôr dal visôr"
+
+msgid "Missing stream object"
+msgstr "Ogjet di flus mancjant"
+
+msgid "Capture source disappeared"
+msgstr "La sorzinte di acuisizion e je sparide"
+
+msgid "PipeWire stream unavailable"
+msgstr "Flus PipeWire no disponibil"
+
+msgid "Missing video pipeline"
+msgstr "Mancje il condote video"
+
+msgid "Missing video output"
+msgstr "Mancje la jessude video"
+
+msgid "Missing crop filter"
+msgstr "Mancje il filtri di taiament"
+
+msgid "Missing video canvas"
+msgstr "Mancje il canvas video"
+
+msgid "Missing crop input"
+msgstr "Mancje il input di taiament"
+
+msgid "Untitled window"
+msgstr "Barcon cence titul"
+
+msgid "The selected window was closed"
+msgstr "Il barcon selezionât al è stât sierât"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Impussibil codificâ il videadis WebP"
+
+msgid "Invalid window list"
+msgstr "Liste di barcons no valide"
+
+msgid "Capture cancelled"
+msgstr "Cjamade anulade"
+
+msgid "PipeWire frame unavailable"
+msgstr "Fotogramme di PipeWire no disponibil"
+
+msgid "Invalid window crop"
+msgstr "Tajament di barcon no valit"
+
+msgid "Frame exceeds capture limit"
+msgstr "Fotogramme oltre il limit di cjamate"
+
+msgid "Invalid window stride"
+msgstr "Pas di barcon invalid"
+
+msgid "Missing capture pipeline"
+msgstr "Mancje il condote di capture"
+
+msgid "Missing frame sink"
+msgstr "Mancje il ricetôr dai fotogrames"
+
+msgid "No frame format"
+msgstr "Nissun formât di fotogram"
+
+msgid "No frame"
+msgstr "Nissun fotogram"
+
+msgid "Invalid capture region"
+msgstr "Areis di capture no valide"
+
+msgid "Truncated PipeWire frame"
+msgstr "Fotogram PipeWire taiât"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "La cjadade des finestris no je disponibile su chest compositor"
+
+msgid "Window capture unavailable"
+msgstr "La cjadade des finestris no je disponibile"
+
+msgid "Screen capture unavailable"
+msgstr "La cature dal schermi no je disponibile"
+
+msgid "The selected screen is unavailable"
+msgstr "Il schermi selezionât nol è disponibil"
+
+msgid "Image capture unavailable"
+msgstr "La cjadade des imagjins no je disponibile"
+
+msgid "Shared memory unavailable"
+msgstr "La memorie condivise no je disponibile"
+
+msgid "Source exceeds capture size limit"
+msgstr "La sorgentine e passe il limit de misure di cjature"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "La sorgentine e passe il limit de anteprime con pouce memorie"
+
+msgid "Unsupported capture format"
+msgstr "Format di cjadade no supuartât"
+
+msgid "Capture stopped"
+msgstr "Cature fermade"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Impussibil assegnâ il buffer di cjature"
+
+msgid "Cannot map capture buffer"
+msgstr "Impussibil mapeâ il buffer di cjature"
+
+msgid "Unsupported capture transform"
+msgstr "Trasformazion di cjadade no supuartade"
+
+msgid "Cancelled"
+msgstr "Anulât"
+
+msgid "Capture timed out"
+msgstr "La cjadade e je scjadude"
+
+msgid "Wayland disconnected"
+msgstr "Wayland al è disconetût"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Cature dal schermi"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Fâ une schermade o regjistrâ il schermi"

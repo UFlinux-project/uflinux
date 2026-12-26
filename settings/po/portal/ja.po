@@ -10,6 +10,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 
 msgid "Deny Access"
 msgstr "アクセスを拒否"
@@ -38,12 +39,35 @@ msgstr "キャンセル"
 msgid "Open"
 msgstr "開く(_O)"
 
-#, rust-format
 msgid "Select an application to open the file \"%{filename}\""
 msgstr "“%{filename}”を開くアプリケーションを選択してください。"
 
 msgid "Select an application to open"
 msgstr "開くアプリケーションを選択"
+
+msgid "Share a screenshot?"
+msgstr "スクリーンショットを共有しますか?"
+
+msgid ""
+"The app will receive an image of your primary display, including any visible "
+"windows."
+msgstr ""
+"アプリは主ディスプレイの画像を受け取ります。表示中のウィンドウも含まれます。"
+
+msgid "Share Screenshot"
+msgstr "スクリーンショットを共有"
+
+msgid "Pick a Color"
+msgstr "色を選択"
+
+msgid "Select a pixel to share its color."
+msgstr "ピクセルを選択すると、その色が共有されます。"
+
+msgid "Allow global shortcuts?"
+msgstr "グローバルショートカットを許可しますか?"
+
+msgid "Allow"
+msgstr "許可"
 
 msgid "Create Web Application"
 msgstr "Web アプリケーションを作成"
@@ -51,11 +75,9 @@ msgstr "Web アプリケーションを作成"
 msgid "Create Application"
 msgstr "Web アプリケーションを作成"
 
-#, rust-format
 msgid "%{app_id} wants to create a web application."
 msgstr "%{app_id} がウェブアプリケーションを作成しようとしています。"
 
-#, rust-format
 msgid "%{app_id} wants to create an application."
 msgstr "%{app_id} がアプリケーションを作成しようとしています。"
 
@@ -64,6 +86,27 @@ msgstr "作成(_R)"
 
 msgid "Name"
 msgstr "名前"
+
+msgid "Share Your Screen"
+msgstr "画面を共有"
+
+msgid "An application"
+msgstr "アプリケーション"
+
+msgid "Choose what to share."
+msgstr "共有する内容を選択してください。"
+
+msgid "Remember this selection"
+msgstr "この選択を記憶"
+
+msgid "Share"
+msgstr "共有"
+
+msgid "Untitled Window"
+msgstr "無題のウィンドウ"
+
+msgid "New Virtual Display"
+msgstr "新しい仮想ディスプレイ"
 
 msgid "Unknown device"
 msgstr "未知のデバイス"
@@ -77,15 +120,8 @@ msgstr "USB アクセスを許可"
 msgid "_Allow"
 msgstr "許可(_A)"
 
-#, rust-format
 msgid "%{app_id} wants to access the following USB devices"
 msgstr "%{app_id} が以下の USB デバイスにアクセスしようとしています"
 
-msgid "The app will receive an image of your primary display, including any visible windows."
-msgstr "アプリは主ディスプレイの画像を受け取ります。表示中のウィンドウも含まれます。"
-
-msgid "Pick a Color"
-msgstr "色を選択"
-
-msgid "Select a pixel to share its color."
-msgstr "ピクセルを選択すると、その色が共有されます。"
+msgid "Serial number: {serial}"
+msgstr "シリアル番号: {serial}"

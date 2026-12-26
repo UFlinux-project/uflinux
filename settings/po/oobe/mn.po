@@ -68,8 +68,31 @@ msgstr "Гарын байрлал"
 msgid "Account"
 msgstr "Тооцооны данс"
 
+msgid "Personalize your desktop"
+msgstr "Ажлын ширээгээ өөртөө тохируул"
+
+msgid "Light"
+msgstr "Гэрэлт"
+
+msgid "Dark"
+msgstr "Харанхуй"
+
 msgid "None"
 msgstr "Алга (none)"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux нь NVIDIA драйверыг татаж авна. Ашиглахын тулд тохируулгын дараа"
+"дахин эхлүүлнэ. Анхны kernel нь эхлэлтийн цэсэнд байх боломжтой хэвээр"
+"байна."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Офлайн. NVIDIA драйверыг хожим Тохиргоонд суулгана."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA график илрүүлэгдсэн"
 
 msgid "Invalid user name"
 msgstr "Хүчингүй хэрэглэгчийн нэр"
@@ -139,6 +162,45 @@ msgstr "Өнгөрүүлсэн програм хангамж"
 
 msgid "Could not install optional software"
 msgstr "Сонголтоор суулгах боломжтой програм хангамжийг суулгаж чадсангүй"
+
+msgid "Photography & Design"
+msgstr "Зураг авалт болон дизайн"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft болон VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Байрлал болон хэвлэн нийтлэл"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft болон PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Видео, анимаци болон аудио"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft болон LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr ""
+"FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft болон OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD болон үйлдвэрлэл"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft болон MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft болон Blender"
+
+msgid "Office and Productivity"
+msgstr "Оффис болон бүтээмж"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft болон NoteCraft"
 
 msgid "Development"
 msgstr "Хөгжүүлэлт"
@@ -225,6 +287,15 @@ msgstr "Нууц үг"
 msgid "Repeat password"
 msgstr "Нууц үгийг дахин бич"
 
+msgid "Desktop layout"
+msgstr "Десктопын зохион байгуулалт"
+
+msgid "Theme"
+msgstr "Загвар"
+
+msgid "Color mode"
+msgstr "Өнгөний горим"
+
 msgid "Back"
 msgstr "Буцах"
 
@@ -263,6 +334,12 @@ msgid ""
 msgstr ""
 "Тохиргоо англи хэлээр үргэлжлэнэ. Таны ажлын самбар сонгосон хэлийг ашиглана."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui интерактив терминал шаарддаг"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Хэрэглээ: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Хайх"
@@ -281,6 +358,12 @@ msgstr "Гарын товчны зохион байгуулалт байхгүй
 
 msgid "Sign in with your new account to continue."
 msgstr "Үргэлжлүүлэхийн тулд шинэ дансаараа нэвтэрнэ үү."
+
+msgid "Use defaults"
+msgstr "Анхдагч утга ашиглах"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux зохион байгуулалт, загвартай харанхуй горим"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Суурилуулалт"
@@ -425,7 +508,6 @@ msgstr "Салсан"
 msgid "Remove"
 msgstr "Устга"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -438,6 +520,15 @@ msgstr "Энэ VPN холболтыг устгах уу?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "[Interface] утга тохиргоонд байхгүй"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Тохиргоонд [Peer] утга дутуу байна"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Тохиргоонд [Peer] төгсгөлийн цэг байхгүй"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] төгсгөлийн цэгт хост байхгүй"
 
 msgid "Open"
 msgstr "Нээх"
@@ -454,7 +545,6 @@ msgstr "Тохиргоо UTF-8 текст байх ёстой"
 msgid "The configuration file is too large"
 msgstr "Тохиргооны файл хэтэрхий том"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -519,7 +609,6 @@ msgstr "Wi-Fi сүлжээ олдоогүй"
 msgid "No wired connections"
 msgstr "Утасны холболт байхгүй"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Өөр {count} сүлжээ жагсаалтад ораагүй"
@@ -528,7 +617,6 @@ msgstr[1] "Өөр {count} сүлжээ жагсаалтад ораагүй"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi баталгаажуулалт"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-тэй холбогдох"
 
@@ -551,7 +639,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Холболт"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -629,7 +716,6 @@ msgstr "Нэмэлт замууд…"
 msgid "Forget this connection"
 msgstr "Энэ холболтыг март"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -704,14 +790,12 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Замыг устгах"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway}-ээр · метрик {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Энэ интерфейсийн хувьд идэвхтэй зам байхгүй."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -727,6 +811,16 @@ msgstr "Гэрчилгээ эсвэл хувийн түлхүүр импортл
 
 msgid "Cannot read certificate"
 msgstr "Гэрчилгээг унших боломжгүй"
+
+msgid "Certificate must be PEM text"
+msgstr "Гэрчилгээ PEM текст байх ёстой"
+
+msgid "Certificate file is too large"
+msgstr "Гэрчилгээний файл хэтэрхий том"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Гэрчилгээ/түлхүүрийг импортлож чадахгүй; 128 KiB-ээс бага PEM файл ашигла"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Аж ахуйн нэгж Wi-Fi"
@@ -781,38 +875,27 @@ msgstr "Анхны хэрэглэгчийн нэрээр тохиргоог үр
 msgid "Choose a user name that is not already in use"
 msgstr "Аль хэдийн ашиглагдаж байхгүй хэрэглэгчийн нэрийг сонгох"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft болон OBS Studio"
+msgid "Limited connectivity"
+msgstr "Хязгаарлагдмал холболт"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft болон Blender"
+msgid "Disconnecting…"
+msgstr "Гарч байна…"
 
-msgid "Photography & Design"
-msgstr "Зураг авалт болон дизайн"
+msgid "Unknown"
+msgstr "Үл мэдэгдэх"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft болон VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan боломжгүй"
 
-msgid "Layout and Publishing"
-msgstr "Байрлал болон хэвлэн нийтлэл"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Нууц сүлжээ олдсонгүй. Нэр, дохио, радионы төлөвийг шалгаад дахин скан хийнэ"
+"үү."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft болон PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN боломжгүй"
 
-msgid "Video, Animation and Audio"
-msgstr "Видео, анимаци болон аудио"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft болон LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD болон үйлдвэрлэл"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft болон MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Оффис болон бүтээмж"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft болон NoteCraft"
+msgid "Not a networking operation"
+msgstr "Сүлжээний үйлдэл биш"

@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "دنده بار"
 
+msgid "Desktop layout"
+msgstr "د ډیسکټاپ ترتیب"
+
 msgid "Search box"
 msgstr "د لټون کاسټه"
 
@@ -24,11 +27,23 @@ msgstr "د لټون نښه"
 msgid "Hidden"
 msgstr "پټ"
 
+msgid "Search"
+msgstr "پلټون"
+
+msgid "Overview button"
+msgstr "د لنډیز تڼۍ"
+
+msgid "Show desktop button"
+msgstr "د سرپاڼې ښودلو تڼۍ"
+
 msgid "Current desktop"
 msgstr "اوسنۍ سرپاڼه"
 
 msgid "All desktops"
 msgstr "ټولې سرپاڼې"
+
+msgid "Running apps"
+msgstr "فعال اپلیکیشنونه"
 
 msgid "Search in Start and the taskbar"
 msgstr "په پیل او دنده بار کې لټون"
@@ -40,14 +55,35 @@ msgstr ""
 "لټون د UFlinux دوتنو ته اړتیا لري. د محتوا مطابقتونه هغو فولډرونو ته محدود "
 "دي چې د محتوا انډیکس فعال وي."
 
+msgid "Show search in Start menu"
+msgstr "په پیل مینو کې لټون وښایه"
+
+msgid "Include files"
+msgstr "دوتنې شاملې کړئ"
+
+msgid "Include hidden files"
+msgstr "پټې دوتنې شاملې کړئ"
+
+msgid "Search file contents"
+msgstr "د دوتنو محتوا لټون"
+
 msgid "Virtual desktops"
 msgstr "مجازي سرپاڼې"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr "کړکۍ د Super+Ctrl+Shift+Left یا Right په وسیله د سرپاڼو ترمنځ ولېږدوئ."
 
 msgid "Dynamic"
 msgstr "ډاینامیک"
 
 msgid "Single desktop"
 msgstr "یوه سرپاڼه"
+
+msgid "Desktops"
+msgstr "سرپاڼې"
+
+msgid "Open Overview from a hot corner"
+msgstr "د ګرم کونج څخه لنډیز خلاص کړئ"
 
 msgid "Top left"
 msgstr "پورته کیڼ"
@@ -61,8 +97,24 @@ msgstr "لاندې کیڼ"
 msgid "Bottom right"
 msgstr "لاندې ښي"
 
+msgid "Hot corner"
+msgstr "ګرم کونج"
+
 msgid "Corner delay (ms)"
 msgstr "د کونج تاخیر (ms)"
+
+msgid "Performance"
+msgstr "فعالیت"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"د بار پر مهال فعال اپلیکیشن ته د CPU ډېر وخت ورکوي او په ملاتړ شویو GPU ګانو "
+"کې د بشپړ‌سکرین اپلیکیشنونو لپاره ویډیو حافظه ساتي."
+
+msgid "Prioritize the active app"
+msgstr "فعال اپلیکیشن ته لومړیتیا"
 
 msgid "Motion"
 msgstr "حرکت"
@@ -79,18 +131,251 @@ msgstr "پر"
 msgid "Off"
 msgstr "غیر فعال"
 
+msgid "Reduced motion"
+msgstr "کمو شوی حرکت"
+
 msgid "Animations"
 msgstr "انیمیشنونه"
+
+msgid "Slow"
+msgstr "ورو"
+
+msgid "Standard"
+msgstr "معیاري"
+
+msgid "Fast"
+msgstr "چټک"
+
+msgid "Animation speed"
+msgstr "د انیمیشن سرعت"
+
+msgid "Open windows"
+msgstr "خلاص شوي کړکۍ"
+
+msgid "Close windows"
+msgstr "بندول شوي کړکۍ"
+
+msgid "Minimize and restore"
+msgstr "کم کول او بیا رغول"
+
+msgid "Switch desktops"
+msgstr "د ډیسکټاپونو بدلول"
+
+msgid "Overview"
+msgstr "لنډیز"
+
+msgid "Move and resize windows"
+msgstr "کړکۍ ولېږدوئ او اندازه یې بدله کړئ"
+
+msgid "Shell popups"
+msgstr "د شل پاپ اپونه"
+
+msgid "Show desktop"
+msgstr "ډیسکټاپ وښایاست"
+
+msgid "Window snapping"
+msgstr "د کړکۍ نښلول"
+
+msgid "Minimize window"
+msgstr "کړکۍ کوچنۍ کړئ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "دوتنې"
+
+msgid "Settings"
+msgstr "تنظیمات"
+
+msgid "Keyboard shortcuts"
+msgstr "د کیبورډ لنډمهاله کلیدونه"
+
+msgid "Restore Defaults"
+msgstr "ډیفالټونه بیرته راولي"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr "له Super، Ctrl یا Alt سره نوی لنډلار ووهئ. د لغوه کولو لپاره Esc ووهئ."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "بندول"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "دا لنډلار لا دمخه کارول کېږي. بل ترکیب وازمویئ."
+
+msgid "Window rules"
+msgstr "د کړکیو قواعد"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"وټاکئ چې اپلیکیشنونه چېرته پرانیستل شي. د هرې نوې کړکۍ لپاره لومړې "
+"سمون‌خوړونکې قاعده پلي کېږي."
+
+msgid "New Rule"
+msgstr "نوې قاعده"
+
+msgid "Remove rule"
+msgstr "قاعده لرې کړئ"
+
+msgid "Desktop"
+msgstr "سرپاڼه"
+
+msgid "Default position"
+msgstr "تلواله موقعیت"
+
+msgid "Centered"
+msgstr "منځ ته"
+
+msgid "Maximized"
+msgstr "لوی شوی"
+
+msgid "Full screen"
+msgstr "بشپړ سکرین"
+
+msgid "Always on top"
+msgstr "تل په سر کې"
+
+msgid "New Window Rule"
+msgstr "د کړکۍ نوې قاعده"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"د اپلیکیشن ID یا د X11 کړکۍ ټولګی ولیکئ. اختياري تش ځایونه پرېږدئ چې هر "
+"عنوان یا ښودنه ومني."
+
+msgid "Application ID"
+msgstr "د اپلیکیشن ID"
+
+msgid "Title contains"
+msgstr "عنوان پکې وي"
+
+msgid "Display connector"
+msgstr "د ښودنې نښلونکی"
+
+msgid "Open as"
+msgstr "داسې پرانیزه"
+
+msgid "0 uses the current desktop"
+msgstr "0 اوسنۍ سرپاڼه کاروي"
+
+msgid "Add Rule"
+msgstr "قاعده ورزیات کړئ"
+
+msgid "Power saving"
+msgstr "د بریښنا سپمول"
+
+msgid "High performance"
+msgstr "لوړ فعالیت"
+
+msgid "Graphics cards"
+msgstr "ګرافیکي کارتونه"
+
+msgid "Integrated graphics"
+msgstr "مدغم ګرافیکونه"
+
+msgid "Discrete graphics"
+msgstr "جلا ګرافیکونه"
+
+msgid "Graphics processor"
+msgstr "ګرافیک پروسیسر"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"د GPU ټاکلو لپاره دوه یا ډېر سم ګرافیک کارتونه اړین دي. اپلیکیشنونه اوس د "
+"سیسټم ډیفالټ کاروي."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "ځینې ګرافیک چلوونکي د یوه ځانګړي کارت ټاکلو ملاتړ نه کوي."
+
+msgid "Application preferences"
+msgstr "د اپلیکیشن غوره‌توبونه"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"د خپلې غوره GPU کارولو لپاره اپلیکیشن په بشپړ ډول وتړئ او بیا یې پرانیزئ. "
+"ځینې اپلیکیشنونه خپل ګرافیک کارت پخپله ټاکي."
+
+msgid "Customized"
+msgstr "تنظیم شوی"
+
+msgid "Search applications"
+msgstr "د اپلیکیشنونو لټون"
+
+msgid "No matching applications"
+msgstr "سمون‌خوړونکي اپلیکیشنونه نشته"
+
+msgid "Reset to Automatic"
+msgstr "اتوماتیک ته بېرته وګرځوئ"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (کارونکی)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (سیسټم)"
+
+msgid "Native"
+msgstr "اصلي"
+
+msgid "System default"
+msgstr "د سیسټم تلواله"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU نشته · اتوماتیک کارول کېږي"
+
+msgid "Specific GPU"
+msgstr "ځانګړی GPU"
+
+msgid "Desktop rendering"
+msgstr "د میزکار ښودنه"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER دا غوره‌کړنه لغوه کوي. خپل انتخاب کارولو لپاره ورنه "
+"ننوځئ."
+
+msgid "Adaptive (default)"
+msgstr "انعطاف منونکی (تلکه)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "سمدلاڅ"
+
+msgid "Frame scheduler"
+msgstr "د چوکاټ وخت‌کوونکی"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "د Mutter د ننوتلی چوکاټ وټاکنه وکاروئ."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr "رندر هر څومره ژر چې کېږي پیل کړئ. دا د ننوت ځنډ زیوالی شي."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"د هرې ځای وړاندې کولو د تازه کولو له کچې سره وټاکه او له لاسه ورکړل شویو "
+"چوکاټونو څخه بېرته راوځې."
+
+msgid "Applications"
+msgstr "اپلیکیشنونه"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA ګرافیک"
 
 msgid "Date & Time"
 msgstr "نېټه او وخت"
 
 msgid "Restore system defaults"
 msgstr "د سیستم ډیفالټونه بیرته راولي"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "بندول"
 
 msgid "Apply"
 msgstr "تطبیق کړه"
@@ -175,6 +460,21 @@ msgstr "ولولئ"
 msgid "Monitor information"
 msgstr "د ښودونکي معلومات"
 
+msgid "Manufacturer"
+msgstr "جوړونکی"
+
+msgid "Model"
+msgstr "ماډل"
+
+msgid "Serial number"
+msgstr "لړیزه شمېره"
+
+msgid "Connector"
+msgstr "نښلونکی"
+
+msgid "Device"
+msgstr "وسیله"
+
 msgid "MCCS version"
 msgstr "د MCCS نسخه"
 
@@ -192,6 +492,9 @@ msgstr "د مېزپاڼې تفکیک او تازه کېدو کچه"
 
 msgid "Desktop variable refresh rate"
 msgstr "د مېزپاڼې بدلېدونکې تازه کېدو کچه"
+
+msgid "Unavailable on this connection"
+msgstr "په دې اړیکې کې شتون نلري"
 
 msgid "Desktop HDR status"
 msgstr "د مېزپاڼې HDR حالت"
@@ -244,7 +547,6 @@ msgstr "دا پروفایل د بل ښودونکي لپاره دی"
 msgid "Restore monitor profile?"
 msgstr "د ښودونکي پروفایل بیا رغول شي؟"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "د بېرته راګرځولو تر درېدو مخکې {applied} کنټرولونه پلي شول. {error}"
 
@@ -269,6 +571,35 @@ msgstr "د ګرافیک ډرایور"
 msgid "Install the NVIDIA driver"
 msgstr "د NVIDIA ډرایور نصب کړئ"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "کشف شوي NVIDIA کارتونه هيڅ د گرافیک چلوونکی نه لري."
+
+msgid "{driver} is in use."
+msgstr "{driver} په کارونه کې دی."
+
+msgid "Driver for the next boot"
+msgstr "د راتلونکي بوت لپاره چلوونکی"
+
+msgid "Apply driver selection"
+msgstr "د چلوونکي ټاونه پلي کړئ"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA د کشف شویو ټولو NVIDIA گرافیک کارتونه نه پیاوړي کوي."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr "NVDRIVER لا د کشف شویو هر NVIDIA گرافیک کارت لپاره وړ نه دی ګرځیدلی."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER د بستې له زېخ ځایه لنډمهاله شتون نلري."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr "NVDRIVER ازموينېز دی. معیاري کرنل په پرمختللیو غوره‌کوونکو کې شته."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER نسخه {version}"
+
 msgid "GPU unlock"
 msgstr "د GPU بندش خلاصول"
 
@@ -286,6 +617,9 @@ msgstr "د NVIDIA ګرافیک کارت"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "د NVIDIA پرانیستی کرنل ماډل ملاتړ کوي"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "میراثي NVIDIA گرافیک"
 
 msgid "GPU unlock working"
 msgstr "د GPU خلاصول کار کوي"
@@ -315,7 +649,6 @@ msgstr "ډرایور لرې کړئ او بېرته اصلي کرنل ته راس
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "په دې ماشین کې هیڅ NVIDIA ګرافیک کارت ونه موندل شو."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -330,7 +663,6 @@ msgstr ""
 "د NVIDIA ګرافیک کارت وموندل شو، خو د دې کمپیوټر لپاره هیڅ NVIDIA ډرایور خپور "
 "شوی نه دی."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -350,28 +682,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ډرایور نصب شوی دی. د پای ته رسولو لپاره بیا پیل کړئ."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " پر {count} ګرافیک کارت"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " پر {count} ګرافیک کارتونو"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "د NVIDIA چلوونکی{version} کارول کېږي{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "ډرایور نصب شوی دی خو د کرنل ماډلونه یې بار شوي نه دي."
 
-#, rust-format
 msgid " version {version}"
 msgstr " نسخه {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " هغه کارتونه چې باید په nouveau پاتې شي: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "د PCI پېژندنه {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · د وسیلې پېژندنه {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -440,6 +773,9 @@ msgid ""
 msgstr ""
 "د بوټ مینو د بیا رغونې، تفصیلي پیل او د فرمور تنظیماتو ته لاسرسی برابروي."
 
+msgid "Show the boot menu"
+msgstr "د بوټ مینو وښایه"
+
 msgid "The menu will appear at the next restart."
 msgstr "مینو به په راتلونکي بیا پیل کې ښکاره شي."
 
@@ -449,11 +785,9 @@ msgstr "راتلونکی بیا پیل به له مینو پرته وي."
 msgid "The boot entries could not be read."
 msgstr "د بوټ ننوتنې ونه لوستل شوې."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "تنظیم شو: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -461,10 +795,89 @@ msgstr ""
 "تنظیم شو: {state}. سیسټم لا هم د {running} کاري لارو سره چلېږي؛ د بدلون پلي "
 "کولو لپاره یې بیاچالان کړئ."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "تنظیم شو: {state}. سیسټم د {running} کاري لارو سره چلېږي."
+
+msgid "Mouse"
+msgstr "موږک"
+
+msgid "Touchpad"
+msgstr "ټچ‌پېډ"
+
+msgid "Trackpoint"
+msgstr "ټراک‌پوینټ"
+
+msgid "Trackball"
+msgstr "ټراک‌بال"
+
+msgid "Graphics Tablet"
+msgstr "گرافیک ټوکرنه"
+
+msgid "No pointing devices connected"
+msgstr "هیڅ اشاره کوونکې وسیله نه ده نښلېدلې"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "په دې ناسته کې ځايي اشاره کوونکې وسیلې شتون نلري"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "د قلم ننوتنه د کمپوزیټر له خوا اداره کېږي."
+
+msgid "Connected mice"
+msgstr "نښلول شوي موږکونه"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr "دا موږک د ډیفالټ تنظیمونو کاروي ځکه چې جلا پېژندنه یې نه کېږي."
+
+msgid "Pointer"
+msgstr "اشاره‌ګر"
+
+msgid "Scrolling"
+msgstr "سکرول"
+
+msgid "Buttons and tapping"
+msgstr "تڼۍ او ټکول"
+
+msgid "Buttons"
+msgstr "تڼۍ"
+
+msgid "Flat"
+msgstr "هوار"
+
+msgid "Adaptive"
+msgstr "تطبیقي"
+
+msgid "Device default"
+msgstr "د وسیلې ډیفالټ"
+
+msgid "Acceleration profile"
+msgstr "د ګړندیتوب پروفایل"
+
+msgid "Pointer speed"
+msgstr "د اشاره‌ګر چټکتیا"
+
+msgid "Scroll speed"
+msgstr "د سکرول چټکتیا"
+
+msgid "Natural scrolling"
+msgstr "طبیعي سکرول"
+
+msgid "Left-handed buttons"
+msgstr "کیڼ لاسي تڼۍ"
+
+msgid "Middle-click emulation"
+msgstr "منځنی کلیک نقل"
+
+msgid "Tap to click"
+msgstr "د کلیک لپاره ټک کړئ"
+
+msgid "Disable while typing"
+msgstr "د ټایپ پر مهال غیر فعال"
+
+msgid "Use shared setting"
+msgstr "ګډ تنظیم وکاروئ"
 
 msgid "Internet"
 msgstr "انټرنیټ"
@@ -475,6 +888,33 @@ msgstr "فایلونه او اسناد"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "رسنۍ"
+
+msgid "Web browser"
+msgstr "وېب براوزر"
+
+msgid "Email"
+msgstr "برېښنالیک"
+
+msgid "File manager"
+msgstr "د فایل مدیر"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "ليکنه"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Images"
+msgstr "انځورونه"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "ټنګټکور"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "وېډيو"
 
 msgid "No application installed"
 msgstr "هیڅ اپلیکیشن نه دی نصب شوی"
@@ -531,7 +971,6 @@ msgstr "شبکه او بدیل پالنګرونه"
 msgid "No time server is currently configured."
 msgstr "اوس مهال د وخت هېڅ سرور نه دی تنظیم شوی."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -540,6 +979,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan لومړی د نښلول شوې شبکې اعلان شوي سرورونه کاروي، او وروسته خپله تنظیم "
 "شوې بدیله لېست."
+
+msgid "Automatic date and time"
+msgstr "اتوماتیک نېټه او وخت"
 
 msgid "Time zone"
 msgstr "د وخت زون"
@@ -565,6 +1007,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "محلي وخت"
+
+msgid "Hour"
+msgstr "ساعت"
+
+msgid "Minute"
+msgstr "دقیقه"
+
+msgid "Second"
+msgstr "ثانیه"
 
 msgid "Set date and time"
 msgstr "نېټه او وخت ټاکئ"
@@ -592,6 +1043,9 @@ msgstr "ټایل کول"
 
 msgid "Style"
 msgstr "سټایل"
+
+msgid "Window previews"
+msgstr "د وینډو مخکتنې"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "په ټاسکبار او په Alt+Tab کې کوچني انځورونه وښایاست."
@@ -674,7 +1128,6 @@ msgstr "هیڅ چاپګر نه دی تنظیم شوی"
 msgid "1 printer is configured"
 msgstr "1 چاپګر تنظیم شوی دی"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} چاپګرونه تنظیم شوي دي"
 
@@ -684,11 +1137,9 @@ msgstr "هیڅ سکینر ونه موندل شو"
 msgid "1 scanner detected"
 msgstr "1 سکینر وموندل شو"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} سکینرونه وموندل شول"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "چاپ فعال دی، {printers}، {scanners}."
 
@@ -726,6 +1177,9 @@ msgstr " · د کارونو منل نه کوي"
 msgid "Print test page"
 msgstr "د ازموینې پاڼه چاپ کړئ"
 
+msgid "UFLinux test page"
+msgstr "د UFLinux ازموینې پاڼه"
+
 msgid "Pause"
 msgstr "ودرول"
 
@@ -739,7 +1193,6 @@ msgstr "ډیفالټ کړئ"
 msgid "Remove"
 msgstr "ړنګول"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -829,6 +1282,13 @@ msgstr "پته اړینه ده"
 msgid "The address cannot contain spaces"
 msgstr "پته کې فاصلې نشي کېدای"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"پته باید په ipp://، https://، socket://، lpd://، smb://، dnssd:// یا hp: پیل "
+"شي"
+
 msgid "Desktop sharing"
 msgstr "د ډیسکټاپ شریکول"
 
@@ -871,7 +1331,6 @@ msgstr "د حالت تازه کول"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight د جوړېدا PIN ونه لېږه."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -894,7 +1353,6 @@ msgstr "Moonlight غیر فعال دی"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "د Moonlight د کارونې لپاره uflinux-rds-moonlight نصب کړئ."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "له {client} څخه د جوړې غوښتنه"
 
@@ -904,19 +1362,20 @@ msgstr "PIN په Moonlight کې ښودل شوی"
 msgid "Enter client PIN"
 msgstr "د کلاینټ PIN دننه کړئ"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "د {client} مراجع لاسرسی لغوه کول"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "د لرې ډیسکټاپ خدمت په دې سیسټم کې نصب شوی نه دی."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "لرې ډیسکتاپ فعال دی او پر {port} درشل اړیکې مني."
 
 msgid "Remote Desktop is off."
 msgstr "لیرې ډیسکټاپ غیر فعال دی."
+
+msgid "Share this desktop"
+msgstr "دا ډیسکټاپ شریک کړه"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1012,7 +1471,6 @@ msgstr "د RemoteFX اجازه ورکړئ"
 msgid "Hardware acceleration"
 msgstr "د هارډویر چټکتیا"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "سخت‌افزايي کوډر وموندل شو: {device}."
 
@@ -1052,7 +1510,6 @@ msgstr "سیشن پای ته ورسوه"
 msgid "Native client"
 msgstr "اصلي پیرودونکی"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · نښلول شوی {since}"
 
@@ -1140,7 +1597,6 @@ msgstr "بیک انډ"
 msgid "GPU screen recorder"
 msgstr "د GPU پردې ثبتوونکی"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1162,9 +1618,6 @@ msgstr "د ریکارډر پلټنه کیږي…"
 msgid "Refresh"
 msgstr "تازه کړئ"
 
-msgid "Keyboard shortcuts"
-msgstr "د کیبورډ لنډمهاله کلیدونه"
-
 msgid "Open the capture tool"
 msgstr "د نیولو آله پرانیزئ"
 
@@ -1179,10 +1632,6 @@ msgstr "متن په اتوماتيک ډول د ښودنې سره برابرېږ�
 
 msgid "Align letters to pixels for small text"
 msgstr "د کوچني متن توري له پېکسلونو سره برابرېږي"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "ليکنه"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "د بدلونونو د لیدلو لپاره ځینې کاریالونه باید بیا پرانیستل شي."
@@ -1213,8 +1662,284 @@ msgstr "د متن مخکتنه"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "ژر نسواري ثعلب د ټټر سپي له پاسه ټوپ وهي."
 
-msgid "Window snapping"
-msgstr "د کړکۍ نښلول"
+msgid "Blue"
+msgstr "شنه"
+
+msgid "Teal"
+msgstr "زرغون آبي"
+
+msgid "Green"
+msgstr "شنه"
+
+msgid "Yellow"
+msgstr "زېړ"
+
+msgid "Orange"
+msgstr "نارنجي"
+
+msgid "Red"
+msgstr "سور"
+
+msgid "Pink"
+msgstr "ګلابي"
+
+msgid "Purple"
+msgstr "بنفش"
+
+msgid "Slate"
+msgstr "سلیټ"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"بڼه پلي شوه. د رنګونو تازه کولو لپاره اپلیکیشنونه او ویب لټونکی بیا پرانیزئ."
+
+msgid "Undo"
+msgstr "بېرته واخله"
+
+msgid "Accent color"
+msgstr "د ټینګار رنګ"
+
+msgid "Themes"
+msgstr "بڼې"
+
+msgid "Custom themes"
+msgstr "د خوښې بڼې"
+
+msgid "Duplicate"
+msgstr "دوه‌ګونی کول"
+
+msgid "Edit"
+msgstr "سمول"
+
+msgid "Import…"
+msgstr "وارد کړئ…"
+
+msgid "Export…"
+msgstr "صادر کړئ…"
+
+msgid "Delete"
+msgstr "ړنګول"
+
+msgid "Create theme"
+msgstr "نوې بڼه جوړه کړئ"
+
+msgid "Copy"
+msgstr "کاپي کول"
+
+msgid "Blur and transparency"
+msgstr "تتول او شفافیت"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "لوړ توپیر لنډمهاله توګه د خوښې رنګونه او تتول بندوي."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "دا بڼه تل رڼ پس‌بنسټ کاروي."
+
+msgid "This theme always uses transparency."
+msgstr "دا بڼه تل شفافیت کاروي."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "د تختو او ملاتړ شویو کنټرولونو تر شا شالید نرموي."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "تر هغه چې د هارډویر تتول شتون نلري، یو‌رنګه شالیدونه کارول کېږي."
+
+msgid "Flatpak themes"
+msgstr "د Flatpak بڼې"
+
+msgid "Restore default theme"
+msgstr "تلواله بڼه بېرته راوګرځوئ"
+
+msgid "Delete this theme?"
+msgstr "دا بڼه ړنګه کړئ؟"
+
+msgid "The desktop will return to the default palette."
+msgstr "ډیسکټاپ به بېرته تلواله رنګ‌ټولګې ته وګرځي."
+
+msgid "UFlinux themes"
+msgstr "د UFlinux بڼې"
+
+msgid "Choose a local file."
+msgstr "یوه ځايي دوتنه وټاکئ."
+
+msgid "Invalid theme file"
+msgstr "د بڼې ناسم فایل"
+
+msgid "Custom theme"
+msgstr "د خوښې بڼه"
+
+msgid "Name"
+msgstr "نوم"
+
+msgid "Follow system"
+msgstr "سیسټم تعقیب کړئ"
+
+msgid "Always on"
+msgstr "تل روان"
+
+msgid "Always off"
+msgstr "تل بند"
+
+msgid "Transparency"
+msgstr "شفافیت"
+
+msgid "Light"
+msgstr "روښانه"
+
+msgid "Dark"
+msgstr "تیاره"
+
+msgid "Window"
+msgstr "کونډه"
+
+msgid "View"
+msgstr "لید"
+
+msgid "Sidebar"
+msgstr "څنګپټه"
+
+msgid "Header bar"
+msgstr "سرلیک پټه"
+
+msgid "Card"
+msgstr "کارت"
+
+msgid "Window transparency (%)"
+msgstr "د کړکۍ شفافیت (%)"
+
+msgid "Window background"
+msgstr "د کړکۍ پس‌بنسټ"
+
+msgid "Main content"
+msgstr "اصلي منځپانګه"
+
+msgid "Sidebar transparency (%)"
+msgstr "د څنګ پټې شفافیت (%)"
+
+msgid "Header bars"
+msgstr "سرلیک پټې"
+
+msgid "Cards"
+msgstr "کارتونه"
+
+msgid "Dialogs"
+msgstr "ډیالوګونه"
+
+msgid "Buttons and inputs"
+msgstr "تڼۍ او ننوتل"
+
+msgid "Desktop transparency (%)"
+msgstr "د ډیسکټاپ شفافیت (%)"
+
+msgid "Start menu"
+msgstr "د پیل مینو"
+
+msgid "Quick settings"
+msgstr "چټک تنظیمات"
+
+msgid "Menus and popovers"
+msgstr "مینوګانې او پاپ اوورونه"
+
+msgid "Notifications"
+msgstr "خبرتیاوې"
+
+msgid "Volume and brightness"
+msgstr "د غږ کچه او روښانتیا"
+
+msgid "Overview and snap layouts"
+msgstr "لنډیز او د نښلولو ترتیبونه"
+
+msgid "Lock and sign-in cards"
+msgstr "د قلف او ننوتلو کارتونه"
+
+msgid "Reset transparency levels"
+msgstr "د شفافیت کچې بیا وټاکئ"
+
+msgid "Save and apply"
+msgstr "خوندي او پلي کړئ"
+
+msgid "That theme name is already in use."
+msgstr "دا د بڼې نوم لا دمخه کارول کېږي."
+
+msgid "The theme library is full."
+msgstr "د بڼو کتابتون ډک دی."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "د Flatpak اپلیکیشنونو ته بڼې پلي کړئ"
+
+msgid "No Flatpak apps installed."
+msgstr "هیڅ Flatpak اپلیکیشن نه دی نصب شوی."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "د GTK 3 بشپړ ډول لپاره دواړه adw-gtk3 Flatpak بڼې نصب کړئ."
+
+msgid "Could not list Flatpak apps."
+msgstr "د Flatpak اپلیکیشنونه لېست نه شول."
+
+msgid "Sign-in theme"
+msgstr "د ننوتلو بڼه"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"د ټولو لپاره پر ځايي او Moonlight ننوتلو پلي کېږي. د خوښې رنګونه دې وسیلې ته "
+"کاپي کېږي."
+
+msgid "Theme"
+msgstr "بڼه"
+
+msgid "Sign-in theme saved"
+msgstr "د ننوتلو بڼه خوندي شوه"
+
+msgid "Desktop layout applied"
+msgstr "د ډیسکټاپ ترتیب پلي شو"
+
+msgid "Bottom"
+msgstr "لاندې"
+
+msgid "Left"
+msgstr "کیڼ"
+
+msgid "Right"
+msgstr "ښي"
+
+msgid "Top"
+msgstr "پورته"
+
+msgid "Dock position"
+msgstr "د ډاک موقعیت"
+
+msgid "Taskbar position"
+msgstr "د دنده بار موقعیت"
+
+msgid "Automatically hide dock"
+msgstr "داک په اتوماتیک ډول پټ کړئ"
+
+msgid "Global menu"
+msgstr "نړیوال مینو"
+
+msgid "Show supported application menus in the top panel"
+msgstr "د ملاتړ شویو اپلیکیشنونو مینوګانې په پورتنۍ پټه کې وښایئ"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"کړکۍ پورته منځ ته راکاږئ او پر ټایل یې خوشې کړئ. د لویولو لپاره یې د پاسنۍ "
+"څنډې بلې برخې ته راکاږئ."
+
+msgid "Tiling flyout"
+msgstr "د ټایل کولو فلای آوټ"
+
+msgid "Show drag indicator"
+msgstr "د کشولو شاخص ښودل"
+
+msgid "Placement preview"
+msgstr "د ځای پرځای کولو مخکتنه"
+
+msgid "Enable keyboard shortcut"
+msgstr "د تېلګامې د بڼې لنډ لار فعالول"
 
 msgid "Low"
 msgstr "ټیټ"
@@ -1233,14 +1958,14 @@ msgstr "د فعالولو حساسیت"
 msgid "Window gaps"
 msgstr "د کړکیو تشې"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "د نښلول شویو کړکیو شاوخوا تشه، په منطقي پکسلونو کې"
+
 msgid "Layouts"
 msgstr "ترتیبات"
 
 msgid "New Layout"
 msgstr "نوی ترتیب"
-
-msgid "Restore Defaults"
-msgstr "ډیفالټونه بیرته راولي"
 
 msgid "Restore default layouts and settings?"
 msgstr "آیا ډیفالټ ترتیبات او تنظیمات بیرته راوګرځول شي؟"
@@ -1251,7 +1976,9 @@ msgstr "دا به ستاسو ځانګړي ترتیبونه له منځه یوس�
 msgid "Restore"
 msgstr "بیرته راوګرځوه"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "ښودل {layout}"
+
 msgid "{layout} options"
 msgstr "د {layout} انتخابونه"
 
@@ -1263,6 +1990,12 @@ msgstr "وروسته یې کړئ"
 
 msgid "Delete layout?"
 msgstr "ترتیب ړنګ کړئ?"
+
+msgid "Tile {number}"
+msgstr "ټایل {number}"
+
+msgid "Divider {number}"
+msgstr "جلاکوونکی {number}"
 
 msgid "Edit Layout"
 msgstr "بڼه سمول"
@@ -1283,9 +2016,6 @@ msgstr "ټایل یا جلا کوونکی"
 
 msgid "Divider position in percent"
 msgstr "د جلا کوونکي موقعیت په سلنه کې"
-
-msgid "Undo"
-msgstr "بېرته واخله"
 
 msgid "Merge"
 msgstr "یوځای کړه"
@@ -1329,9 +2059,6 @@ msgstr "د ننوتلو پر پرده د کارونکو حسابونه پټ کړ
 
 msgid "Administrator"
 msgstr "مدیر"
-
-msgid "Standard"
-msgstr "معیاري"
 
 msgid "No local profile"
 msgstr "ځایی پروفایل نشته"
@@ -1435,7 +2162,6 @@ msgstr "پاسورډونه سره سمون نه لري."
 msgid "The current password is too long."
 msgstr "اوسنی پاسورډ ډېر اوږد دی."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1448,7 +2174,6 @@ msgstr "دا دوتنې د تل لپاره ړنګ شي؟"
 msgid "Delete Files"
 msgstr "دوتنې ړنګ کړئ"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "مدیر کولای شي دوتنې له {path} څخه بېرته ترلاسه کړي."
 
@@ -1485,17 +2210,26 @@ msgstr "بله لټون وکړئ."
 msgid "This setting is unavailable on this device."
 msgstr "دا تنظیمات په دې وسیله کې شتون نه لري."
 
+msgid "Connectivity"
+msgstr "نښلونکتیا"
+
+msgid "Personalization"
+msgstr "شخصي کول"
+
+msgid "System"
+msgstr "سیستم"
+
 msgid "Applying…"
 msgstr "تطبیق کړه"
-
-msgid "Settings"
-msgstr "تنظیمات"
 
 msgid "Search settings"
 msgstr "د لټون تنظیمات"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "د کړکۍ واټنونه باید د 0 او 128 پکسلونو ترمنځ وي"
+
+msgid "Incoming"
+msgstr "راتلونکی"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "د Bluetooth خدمتونو لټون sdptool غواړي"
@@ -1553,9 +2287,6 @@ msgstr "WebP"
 
 msgid "Screen"
 msgstr "سکرین"
-
-msgid "Window"
-msgstr "کونډه"
 
 msgid "Area"
 msgstr "سیمه"
@@ -1688,6 +2419,9 @@ msgstr "دا کمپیوټر"
 msgid "Recycle Bin"
 msgstr "خځلنۍ"
 
+msgid "Unknown theme or accent"
+msgstr "ناپېژندلې بڼه یا ټینګار رنګ"
+
 msgid "Text Document"
 msgstr "متني سند"
 
@@ -1775,7 +2509,6 @@ msgstr "د کارونکي D-Bus سیشن نشته"
 msgid "Applications could not be loaded"
 msgstr "اپلیکیشنونه نشو پورته کېدای"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "تنظیمات پرانیستل نه شول: {error}"
 
@@ -1812,11 +2545,20 @@ msgstr "په دوتنو کې وښایه"
 msgid "Move to Trash"
 msgstr "په ټراش کې یې لیږدوه"
 
+msgid "More"
+msgstr "نور"
+
+msgid "Missing panel name"
+msgstr "د پینل نوم نشته"
+
+msgid "Unknown panel: {panel}"
+msgstr "ناپېژندل شوې پټه: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "سرپاڼه بندېږي"
 
-msgid "Notifications"
-msgstr "خبرتیاوې"
+msgid "UFlinux Desktop"
+msgstr "UFlinux ډیسکټاپ"
 
 msgid "Do Not Disturb"
 msgstr "مه ګډوډوه"
@@ -1839,16 +2581,81 @@ msgstr "راټولول"
 msgid "Mute banners from this app"
 msgstr "د دې اپ له بینرونو څخه غږ بند کړه"
 
+msgid "On-screen display"
+msgstr "په پرده باندې ښودنه"
+
+msgid "Built-in display"
+msgstr "رڼ شوی پرده"
+
+msgid "Sound muted"
+msgstr "غږ"
+
+msgid "Volume"
+msgstr "د غږ کچه"
+
+msgid "Brightness"
+msgstr "روښانتیا"
+
 msgid "Search apps and files"
 msgstr "د اپلیکیشنونو او فایلونو لټون"
 
 msgid "Search apps"
 msgstr "د اپلیکیشنونو لټون"
 
+msgid "Rename folder"
+msgstr "د فولډر نوم بدل کړئ"
+
+msgid "Back"
+msgstr "شاته"
+
+msgid "Show applications"
+msgstr "اپلیکیشنونه وښایئ"
+
+msgid "New window"
+msgstr "نوی کړکۍ"
+
+msgid "Unpin from taskbar"
+msgstr "له ټاسک بار څخه جلا کړئ"
+
+msgid "Pin to taskbar"
+msgstr "په ټاسک بار کې ټینګ کړئ"
+
+msgid "Remove from folder"
+msgstr "له فولډر څخه لرې کړئ"
+
+msgid "Remove folder"
+msgstr "فولډر لرې کړئ"
+
+msgid "Folder"
+msgstr "فولډر"
+
+msgid "Files and folders"
+msgstr "فایلونه او فولډرونه"
+
+msgid "Could not open file"
+msgstr "دوتنه نه شي پرانیستل کېدای"
+
+msgid "Searching…"
+msgstr "لټون کېږي…"
+
+msgid "No results"
+msgstr "هیڅ پایلې نشته"
+
+msgid "Close"
+msgstr "وتړل"
+
+msgid "The application layout changed on disk"
+msgstr "د اپلیکیشن ترتیب پر ډیسک بدله شوې ده"
+
+msgid "Could not save application layout"
+msgstr "د اپلیکیشن ترتیب خوندي نه شوه"
+
+msgid "Application layout writer stopped"
+msgstr "د اپلیکیشن د ترتیب لیکونکی ودرېد"
+
 msgid "Show 1 hidden icon"
 msgstr "۱ پټ آیکون وښیئ"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} پټې نښې وښیئ"
 
@@ -1858,24 +2665,17 @@ msgstr "د ټاسکبار لانچرونه نشو خوندي کیدلی"
 msgid "Application unavailable"
 msgstr "اپلېکېشن شتون نه لري"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} ونه موندل شو. د نښان د لرې کولو لپاره یې پر نښه ښي کلیک وکړئ."
+
+msgid "Could not launch application"
+msgstr "اپلیکیشن نشو پیل کېدای"
 
 msgid "Close window"
 msgstr "کړکۍ وتړه"
 
-msgid "New Window"
-msgstr "نوې کړکۍ"
-
 msgid "Activate"
 msgstr "فعالول"
-
-msgid "Unpin from taskbar"
-msgstr "له ټاسک بار څخه جلا کړئ"
-
-msgid "Pin to taskbar"
-msgstr "په ټاسک بار کې ټینګ کړئ"
 
 msgid "Close all windows"
 msgstr "ټولې کړکۍ وتړه"
@@ -1889,14 +2689,17 @@ msgstr "پیل"
 msgid "Search (Super+S)"
 msgstr "پلټون (Super+S)"
 
-msgid "Search"
-msgstr "پلټون"
-
 msgid "Overview (Super+Tab)"
 msgstr "لنډیز (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "ډیسکټاپ وښایه (Super+D)"
+
+msgid "Activities"
+msgstr "فعالیتونه"
+
+msgid "UFlinux Dock"
+msgstr "د UFlinux ډاک"
 
 msgid "Hidden icons"
 msgstr "پټ آیکونونه"
@@ -1907,7 +2710,6 @@ msgstr "Bluetooth بند"
 msgid "Bluetooth on"
 msgstr "Bluetooth پر"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} نښلول شوي"
 
@@ -1923,14 +2725,26 @@ msgstr "پخوانۍ کړکۍ"
 msgid "Next window"
 msgstr "بله کړکۍ"
 
-msgid "Stop recording"
-msgstr "د ثبتولو بندول"
+msgid "Close {title}"
+msgstr "{title} وتړئ"
+
+msgid "Preview of {title}"
+msgstr "د {title} مخکتنه"
 
 msgid "Pause recording"
 msgstr "د ثبتولو وقفه کول"
 
+msgid "Stop recording"
+msgstr "د ثبتولو بندول"
+
+msgid "Resume recording"
+msgstr "ثبت بېرته پیل کړئ"
+
 msgid "Starting…"
 msgstr "پیل کیږي…"
+
+msgid "Software encoding"
+msgstr "د سافټویر کوډیزه کول"
 
 msgid "Capture worker stopped"
 msgstr "د نیولو کاري پروسه ودرېده"
@@ -1956,6 +2770,12 @@ msgstr "ډاونلوډ کېږي…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "اشاره کوونکې وسیلې"
+
 msgid "Displays"
 msgstr "ښودنې"
 
@@ -1964,9 +2784,6 @@ msgstr "غږ"
 
 msgid "Power"
 msgstr "بریښنا"
-
-msgid "Performance"
-msgstr "فعالیت"
 
 msgid "Default Applications"
 msgstr "ډیفالټ اپلیکیشنونه"
@@ -1980,9 +2797,6 @@ msgstr "کارونکي"
 msgid "Appearance"
 msgstr "بڼه"
 
-msgid "Desktop"
-msgstr "سرپاڼه"
-
 msgid "Window Tiling"
 msgstr "د کړکیو تختې کول"
 
@@ -1991,9 +2805,6 @@ msgstr "د سکرین نیول"
 
 msgid "Remote Desktop"
 msgstr "لیرې ډیسکټاپ"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA ګرافیک"
 
 msgid "About"
 msgstr "د اړوندو معلوماتو په اړه"
@@ -2030,9 +2841,11 @@ msgid ""
 "package."
 msgstr "د تنظیماتو خدمت پیل کیدلی نه شو. د سیشن D-Bus او د خدمت بسته وګورئ."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "د ډیسکتاپ د اجازې استازی پیل نه شو: {error}"
+
+msgid "The connection is no longer available"
+msgstr "اړیکه نور شتون نلري"
 
 msgid "Loading settings…"
 msgstr "د تنظیماتو بارول…"
@@ -2094,6 +2907,48 @@ msgstr "جزوي ژباړل شوی · د انګلیسي بدیل"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux به انګلیسي وکاروي چېرې چې ژباړې نه وي شته"
 
+msgid "Invalid window list"
+msgstr "د کږکښە نادورست لیسٽ"
+
+msgid "Capture cancelled"
+msgstr "نیول لغوه شول"
+
+msgid "Missing session object"
+msgstr "د ناستې شی نشته"
+
+msgid "Missing stream object"
+msgstr "د جریات شی نشته"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire چوکاټ شتون نلري"
+
+msgid "Invalid window crop"
+msgstr "د کړکۍ پرې کول ناسم دي"
+
+msgid "Frame exceeds capture limit"
+msgstr "چوکاټ د نیولو له حد څخه اوړي"
+
+msgid "Invalid window stride"
+msgstr "د کړکۍ ګام ناسم دی"
+
+msgid "Missing capture pipeline"
+msgstr "د نیولو پایپ‌لاین نشته"
+
+msgid "Missing frame sink"
+msgstr "د چوکاټ اخیستونکی نشته"
+
+msgid "No frame format"
+msgstr "هیڅ د چوکاټ بڼه نشته"
+
+msgid "No frame"
+msgstr "هیڅ چوکاټ نشته"
+
+msgid "Invalid capture region"
+msgstr "د نیولو سیمه ناسمه ده"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire چوکاټ پرې شوی"
+
 msgid "Output"
 msgstr "وتنه"
 
@@ -2127,17 +2982,14 @@ msgstr "د وتنې غږ"
 msgid "Device profiles"
 msgstr "د وسیلې پروفایلونه"
 
-msgid "Applications"
-msgstr "اپلیکیشنونه"
-
 msgid "Applications using this device will appear here."
 msgstr "هغه اپلیکیشنونه چې دا وسیله کاروي، به دلته ښکاره شي."
 
 msgid "Mute application"
 msgstr "د اپلیکیشن بې غږه کول"
 
-msgid "Volume"
-msgstr "د غږ کچه"
+msgid "Mute"
+msgstr "غلی کول"
 
 msgid "Balance (left → right)"
 msgstr "توازن (کیڼ → ښي)"
@@ -2150,9 +3002,6 @@ msgstr "د ننوتلو وسیله غوره کړئ"
 
 msgid "Choose output device"
 msgstr "د وتلو وسیله غوره کړئ"
-
-msgid "Back"
-msgstr "شاته"
 
 msgid "(selected)"
 msgstr "(ټاکل شوې)"
@@ -2187,11 +3036,9 @@ msgstr "راډیو بند · د الوتکې حالت وګوره"
 msgid "No devices connected"
 msgstr "هیڅ وسایل نه دي نښلول شوي"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "نښلول شوي · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} وسیله نښلول شوې"
@@ -2206,7 +3053,6 @@ msgstr "ترلاسه کول بند کړه"
 msgid "Receive Files"
 msgstr "فایلونه ترلاسه کړه"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "له {device} سره جوړه کول"
 
@@ -2280,12 +3126,8 @@ msgstr "سرلیک او پیش‌ښودنه"
 msgid "Show"
 msgstr "وښایه"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "د وسیلې ماډل · {module}"
-
-msgid "Name"
-msgstr "نوم"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Rename"
@@ -2300,13 +3142,13 @@ msgstr "پر وسیله باور کول"
 msgid "Forget Device…"
 msgstr "وسیله هیره کړه…"
 
-msgid "Forget Device?"
-msgstr "وسیله هېره کړه؟"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "دا جوړه کول او خوندي شوي ترجیحات لرې کوي. بیا به اړتیا ولرئ چې جوړه کړئ."
+
+msgid "Forget Device?"
+msgstr "وسیله هېره کړه؟"
 
 msgid "Forget Device"
 msgstr "وسیله هېره کړه"
@@ -2314,18 +3156,15 @@ msgstr "وسیله هېره کړه"
 msgid "Send via Bluetooth"
 msgstr "د Bluetooth له لارې ولېږه"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "د {count} دوتنو لپاره جوړه شوې وسیله وټاکئ"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bluetooth فعال کړئ او لومړی یوه وسیله جوړه کړئ."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · چارج کېږي"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2343,9 +3182,6 @@ msgstr "ډیفالټ تنظیم کړئ"
 
 msgid "Unmute"
 msgstr "غليتوب لغوه کول"
-
-msgid "Mute"
-msgstr "غلی کول"
 
 msgid "Refresh live readings"
 msgstr "ژوندي لوستنې تازه کړئ"
@@ -2386,7 +3222,6 @@ msgstr "جوړه کول"
 msgid "Presets"
 msgstr "مخکیني تنظیمات"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "وروستی پیوستون · {time}"
 
@@ -2491,6 +3326,9 @@ msgstr ""
 "هغه وخت تطبیقېږي چې پلې بیک پرانیستل شي. د نښلونې پریسیټ بیرته راګرځي کله چې "
 "وروستی سمون لرونکی سټریم وتړل شي."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr "دا ریزولوشن او د تازه کولو کچه یوازې د تازه کولو یو حالت اجازه کوي."
+
 msgid "Display layout"
 msgstr "د ښودنې ترتیب"
 
@@ -2536,6 +3374,25 @@ msgstr "لوري"
 msgid "Variable refresh rate"
 msgstr "د تازه کولو بدلېدونکی نرخ"
 
+msgid "High dynamic range (HDR)"
+msgstr "لوړ متحرک حد (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr "د HDR حالت شتون نه لري. که DisplayPort MST فعال وي، SST وازمویئ."
+
+msgid "No HDR mode is available on this connection."
+msgstr "په دې پیوستون کې د HDR حالت نشته."
+
+msgid "6-bit color (SDR only)"
+msgstr "6-بټه رنګ (یوازې SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"په ځینو ښودونکو کې د لوړې ریزولوشن یا د تازه کولو د لوړې کچې د فعالولو لپاره "
+"د رنګ کره‌والی کموي."
+
 msgid "Position"
 msgstr "موقعیت"
 
@@ -2548,13 +3405,9 @@ msgstr "عمودي موقعیت"
 msgid "Apply display settings"
 msgstr "د ښودنې ترتیبات پلي کړه"
 
-msgid "Brightness"
-msgstr "روښانتیا"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "هیڅ د کنټرول وړ شالید رڼا یا DDC/CI څرګندون نه وموندل شو."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2667,7 +3520,6 @@ msgstr "نښلون ناکام شو"
 msgid "Disconnected"
 msgstr "جلا شوی"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2681,6 +3533,15 @@ msgstr "دا VPN اړیکه ړنګ کړئ?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "په تنظیماتو کې د [Interface] ارزښت نشته"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "په جوړښت کې د [Peer] ارزښت نشته"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "په جوړښت کې [Peer] Endpoint نشته"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "د [Peer] Endpoint کوربه نلري"
+
 msgid "Import WireGuard configuration"
 msgstr "د WireGuard تنظیمات وارد کړئ"
 
@@ -2693,7 +3554,6 @@ msgstr "تنظیمات باید د UTF-8 متن وي"
 msgid "The configuration file is too large"
 msgstr "د تنظیماتو دوتنه ډېره لویه ده"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2749,7 +3609,6 @@ msgstr "هیڅ Wi-Fi شبکې ونه موندل شوې"
 msgid "No wired connections"
 msgstr "هیڅ تار لرونکي اړیکې نشته"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} بله شبکه په لیست کې نشته"
@@ -2758,7 +3617,6 @@ msgstr[1] "{count} نورې شبکې په لیست کې نشته"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi تصدیق"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "له {network} سره ونښلوه"
 
@@ -2782,7 +3640,6 @@ msgstr "د خلاصې شبکې لپاره پاسورډ خالي پرېږده. د
 msgid "Connection"
 msgstr "اړیکه"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2858,7 +3715,6 @@ msgstr "اضافي لارې…"
 msgid "Forget this connection"
 msgstr "دا نښلونه هېر کړئ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2933,14 +3789,12 @@ msgstr "میټریک"
 msgid "Remove route"
 msgstr "لاره لرې کړئ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} د {gateway} له لارې · میټریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "د دې انټرفیس لپاره هیڅ فعالې لارې نشته."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2956,6 +3810,15 @@ msgstr "سند یا خصوصي کیلي وارد کړئ"
 
 msgid "Cannot read certificate"
 msgstr "سند نه شي لوستل کېدای"
+
+msgid "Certificate must be PEM text"
+msgstr "سند باید د PEM متن وي"
+
+msgid "Certificate file is too large"
+msgstr "د سند فایل ډېر لوی دی"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "سند/کیلي واردېدای نشي؛ له 128 KiB څخه کوچنی PEM فایل وکاروئ"
 
 msgid "Enterprise Wi-Fi"
 msgstr "انټرپرایز Wi-Fi"
@@ -3081,6 +3944,12 @@ msgstr ""
 "د هر عمل ترسره کیدو ته دقیقې. د غیرفعال کولو لپاره صفر وټاکئ. د ژوندۍ سیشن "
 "اتوماتیک suspend پرېږدي."
 
+msgid "Plugged in"
+msgstr "برېښنا ته نښتی"
+
+msgid "Battery"
+msgstr "بیټرۍ"
+
 msgid "Dim backlight"
 msgstr "د شاتنۍ رڼا تیارول"
 
@@ -3095,6 +3964,18 @@ msgstr "په دې سیستم کې سسپنډ نشته."
 
 msgid "Apply inactivity settings"
 msgstr "د بې فعالیت تنظیمات پلي کړئ"
+
+msgid "Checking whether this action is available…"
+msgstr "کتل کېږي چې آیا دا عمل موجود دی…"
+
+msgid "Authorization may be required"
+msgstr "ممکن اجازه ته اړتیا وي"
+
+msgid "This action is unavailable on this system"
+msgstr "دا عمل په دې سیستم کې نشته"
+
+msgid "Session manager unavailable"
+msgstr "د سیشن مدیر نشته"
 
 msgid "On battery"
 msgstr "پر بیټرۍ"
@@ -3114,6 +3995,46 @@ msgstr "چارج نه کول"
 msgid "Unknown charge"
 msgstr "نامعلوم چارج"
 
+msgid "CPU package {package}"
+msgstr "د CPU بستې {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "د {device} ځواک حد"
+
+msgid "Restore default"
+msgstr "ډیفالټ بېرته راوستل"
+
+msgid "Restore original"
+msgstr "اصلي بېرته راوستل"
+
+msgid "Power limits"
+msgstr "د ځواک حدونه"
+
+msgid "Checking device power limits…"
+msgstr "د وسیلې د ځواک حدونه پلټل کیږي…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "پدې سیسټم کې د تنظیم وړ د ځواک حدونه ونه موندل شول."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr "فیرموییر یا د ځواک د حالت بدلون دا حدونه بیا تنظیمولی شي."
+
+msgid "Power limit"
+msgstr "د ځواک حد"
+
+msgid "Power limit device"
+msgstr "د ځواک د حد وسیله"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu اپلیکیشنونه ګرافیک کارت بریښنا سپمول لوړ فعالیت مدغم جلا ګرافیکونه prime "
+"offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3122,8 +4043,23 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "وایرډ LAN انټرنیټ DNS پروکسي IP پته مسیرې"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr "زیل ورسېږئ جوړه سکېن ونښلوئ وسیلې غوږنیس غوږنیس راډیو د شور لغوه anc"
+
 msgid "send transfer obex sharing"
 msgstr "لېږل لېږد OBEX شریکول"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "هپټیکونه خوځښت حسګرونه لوبه‌پېډ سرور Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"موږک ټچ‌پېډ trackpoint trackball گرافیک ټوکرنه قلم ګړندیتوب هموار ځان‌ګاند "
+"اشاره‌ګر چټکتیا طبیعي سکرول"
 
 msgid "wireguard import tunnel"
 msgstr "WireGuard واردول ټنل"
@@ -3145,6 +4081,9 @@ msgstr "څرخېدل څرخول"
 
 msgid "vrr adaptive sync"
 msgstr "vrr اداپټیو سینک"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "د شاتني رڼا ddc"
@@ -3170,14 +4109,14 @@ msgstr "د اپلیکیشن حجم"
 msgid "mixer stream playback"
 msgstr "د میکسر سټریم بیا تولید"
 
-msgid "Battery"
-msgstr "بیټرۍ"
-
 msgid "charge energy"
 msgstr "د چارج انرژي"
 
 msgid "saver balanced performance profile tlp"
 msgstr "سیور متوازن فعالیت پروفایل tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp د ځواک حد واټ واټ cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "فشار ورکړئ: بندول، ځنډول"
@@ -3201,20 +4140,11 @@ msgstr "د پیل مینو"
 msgid "boot recovery console firmware"
 msgstr "بوټ، بیا رغونه، کنسول، فرمور"
 
-msgid "Web browser"
-msgstr "وېب براوزر"
-
 msgid "internet http https"
 msgstr "انټرنېټ http https"
 
-msgid "Email"
-msgstr "برېښنالیک"
-
 msgid "mail mailto"
 msgstr "پوسته، mailto"
-
-msgid "File manager"
-msgstr "د فایل مدیر"
 
 msgid "files folders directory"
 msgstr "فایلونه، فولډرونه، ډایرکټوري"
@@ -3222,28 +4152,14 @@ msgstr "فایلونه، فولډرونه، ډایرکټوري"
 msgid "editor documents"
 msgstr "د ایډیټر اسناد"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "د لیدونکي اسناد"
-
-msgid "Images"
-msgstr "انځورونه"
 
 msgid "photos pictures"
 msgstr "عکسونه او انځورونه"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "ټنګټکور"
-
 msgid "player audio"
 msgstr "د پلیر غږ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "وېډيو"
 
 msgid "player movies"
 msgstr "د پلیر فلمونه"
@@ -3262,9 +4178,6 @@ msgstr "سیمه، نېټه، د شمېرې بڼه، اسعار"
 
 msgid "keyboard layout variant input"
 msgstr "د کیبورډ ترتیب بدلون، ننوتنه"
-
-msgid "Automatic date and time"
-msgstr "اتوماتیک نېټه او وخت"
 
 msgid "clock sntp synchronization sync"
 msgstr "ساعت Sntp همغږي sync"
@@ -3296,6 +4209,21 @@ msgstr "ننوتل پس منظرې انځورونه د ننوتلو پرده"
 msgid "theme dark light color scheme"
 msgstr "تیم تور روښانه د رنګونو طرحه"
 
+msgid "colors presets custom palette import export"
+msgstr "رنګونه چمتوکړنې خپله رنګ‌ټولګه واردول صادرول"
+
+msgid "highlight swatches"
+msgstr "ټینګار رنګ‌نمونې"
+
+msgid "effects translucent glass"
+msgstr "اغېزې نیمه‌شفاف ښیښه"
+
+msgid "application colors"
+msgstr "اپلیکیشن رنګونه"
+
+msgid "login greeter colors"
+msgstr "ننوتل ښه‌راغلاست رنګونه"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "لیکبڼه متن نرمول هینټنګ طبیعي متوازن تېز"
 
@@ -3311,65 +4239,44 @@ msgstr "د انځور فټ کول"
 msgid "crop stretch tile"
 msgstr "پرې کول کشول ټایل کول"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"دنده بار، د ډاک موقعیت، اتوماتیک پټول، نړیوال مینو، UFlinux Eleven Gate "
+"GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "انیمېشن، نښلول"
+
 msgid "files apps launcher box icon hidden"
 msgstr "دوتنې اپلیکیشنونه لانچر کاسټه نښه پټه"
-
-msgid "Show search in Start menu"
-msgstr "په پیل مینو کې لټون وښایه"
 
 msgid "launcher box hide show"
 msgstr "پېلوونکی د لټون بکس پټول ښودل"
 
-msgid "Overview button"
-msgstr "د لنډیز تڼۍ"
-
 msgid "windows spread super tab"
 msgstr "کړکۍ پراخول super tab"
-
-msgid "Show desktop button"
-msgstr "د سرپاڼې ښودلو تڼۍ"
 
 msgid "minimize restore super d"
 msgstr "کم کول بیا رغول super d"
 
-msgid "Running apps"
-msgstr "فعال اپلیکیشنونه"
-
 msgid "current all taskbar workspaces"
 msgstr "اوسنۍ ټولې دنده بار کارپاڼې"
-
-msgid "Include files"
-msgstr "دوتنې شاملې کړئ"
 
 msgid "documents folders index"
 msgstr "اسناد فولډرونه انډیکس"
 
-msgid "Include hidden files"
-msgstr "پټې دوتنې شاملې کړئ"
-
 msgid "dotfiles"
 msgstr "نقطه دوتنې"
-
-msgid "Search file contents"
-msgstr "د دوتنو محتوا لټون"
 
 msgid "index full text"
 msgstr "بشپړ متن انډیکس"
 
-msgid "Desktops"
-msgstr "سرپاڼې"
-
 msgid "dynamic single virtual workspaces"
 msgstr "ډاینامیک یوه مجازي کارپاڼې"
 
-msgid "Open Overview from a hot corner"
-msgstr "د ګرم کونج څخه لنډیز خلاص کړئ"
-
 msgid "overview mouse"
 msgstr "لنډیز ماوس"
-
-msgid "Hot corner"
-msgstr "ګرم کونج"
 
 msgid "position top left right bottom"
 msgstr "موقعیت پورته کیڼ ښي لاندې"
@@ -3377,59 +4284,29 @@ msgstr "موقعیت پورته کیڼ ښي لاندې"
 msgid "delay milliseconds"
 msgstr "تاخیر میلی ثانیې"
 
-msgid "Reduced motion"
-msgstr "کمو شوی حرکت"
-
 msgid "animation accessibility software rendering"
 msgstr "د انیمیشن لاسرسی سافټویر رینډرینګ"
-
-msgid "Open windows"
-msgstr "خلاص شوي کړکۍ"
 
 msgid "animations"
 msgstr "انیمیشنونه"
 
-msgid "Close windows"
-msgstr "بندول شوي کړکۍ"
-
-msgid "Minimize and restore"
-msgstr "کم کول او بیا رغول"
-
-msgid "Switch desktops"
-msgstr "د ډیسکټاپونو بدلول"
-
 msgid "workspace animation slide"
 msgstr "د کار ځای انیمیشن سلائیډ"
-
-msgid "Overview"
-msgstr "لنډیز"
 
 msgid "spread windows animation"
 msgstr "د کړکیو خپریدل انیمیشن"
 
-msgid "Shell popups"
-msgstr "د شل پاپ اپونه"
-
 msgid "menu animation"
 msgstr "د مینو انیمیشن"
 
-msgid "Tiling flyout"
-msgstr "د ټایل کولو فلای آوټ"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "سنپ ترتیبات کړکۍ کشول پورته مرستندوی"
-
-msgid "Show drag indicator"
-msgstr "د کشولو شاخص ښودل"
 
 msgid "window tiling guide"
 msgstr "د کړکۍ د ټایلونو د ځای پرځای کولو لارښود"
 
 msgid "tiling trigger"
 msgstr "د ټایلونو فعالوونکی"
-
-msgid "Placement preview"
-msgstr "د ځای پرځای کولو مخکتنه"
 
 msgid "snap highlight"
 msgstr "د سنپ روښانه کول"
@@ -3494,9 +4371,6 @@ msgstr "د غږ سرچینه"
 msgid "microphone recording"
 msgstr "د مایکروفون ثبت"
 
-msgid "Window previews"
-msgstr "د وینډو مخکتنې"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "د ټاسکبار کوچني انځورونه alt tab"
 
@@ -3530,9 +4404,6 @@ msgstr "د GPU سکرین ریکارډر"
 msgid "printscreen keys"
 msgstr "د پرینټ سکرین تڼۍ"
 
-msgid "Share this desktop"
-msgstr "دا ډیسکټاپ شریک کړه"
-
 msgid "rdp connect server"
 msgstr "د RDP سرور سره نښلول"
 
@@ -3541,9 +4412,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "د ګیم اسټریم پین جوړه کول او اسټریمینګ"
-
-msgid "Connectivity"
-msgstr "نښلونکتیا"
 
 msgid "rdp port web https"
 msgstr "د RDP پورټ وېب https"
@@ -3568,6 +4436,13 @@ msgstr "سند اسکن کړه، sane"
 
 msgid "printer network share"
 msgstr "پرینټر، شبکه، شریکول"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu، د میزکار ښودنه، د چوکاټونو وخت‌سمون، تطبيقي، Mutter، سمدستي، د تازه "
+"کولو کچه، ځنډ"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA ډرایور"
@@ -3635,11 +4510,23 @@ msgstr "د ثبت بفر نقشه‌کول نه شي کېدای"
 msgid "Unsupported capture transform"
 msgstr "د ثبت بې ملاتړه اړول"
 
+msgid "Cancelled"
+msgstr "لغوه شو"
+
 msgid "Capture timed out"
 msgstr "د ثبت وخت پای ته ورسېد"
 
-msgid "Start menu"
-msgstr "د پیل مینو"
+msgid "Wayland disconnected"
+msgstr "د Wayland اړیکه پرې شوه"
+
+msgid "All"
+msgstr "ټول"
+
+msgid "Open containing folder"
+msgstr "موجود فولډر خلاص کړئ"
+
+msgid "Could not open folder"
+msgstr "فولډر نشو خلاصېدای"
 
 msgid "Favorites"
 msgstr "خوښې شوې توکي"
@@ -3665,16 +4552,6 @@ msgstr "د اپلیکیشنونو او فایلونو لټون"
 msgid "Try again"
 msgstr "بیا هڅه وکړئ"
 
-msgid "All"
-msgstr "ټول"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "دوتنې"
-
-msgid "Files and folders"
-msgstr "فایلونه او فولډرونه"
-
 msgid "Applications and files"
 msgstr "اپلیکیشنونه او فایلونه"
 
@@ -3684,14 +4561,8 @@ msgstr "د اپلیکیشنونو او فایلونو لټون…"
 msgid "Search applications…"
 msgstr "د اپلیکیشنونو لټون…"
 
-msgid "New window"
-msgstr "نوی کړکۍ"
-
-msgid "Open containing folder"
-msgstr "موجود فولډر خلاص کړئ"
-
-msgid "Searching…"
-msgstr "لټون کېږي…"
+msgid "Back to favorites"
+msgstr "محبوبو ته بیرته"
 
 msgid "File search unavailable"
 msgstr "د فایلونو لټون نه شته"
@@ -3709,20 +4580,17 @@ msgstr "اپلیکیشنونه پورته کېږي…"
 msgid "Search results"
 msgstr "لټون پاېلې"
 
-msgid "Back to favorites"
-msgstr "محبوبو ته بیرته"
+msgid "No matching results"
+msgstr "هیڅ ورته پایلې نشته"
 
 msgid "No applications available"
 msgstr "هیڅ اپلیکیشن شتون نلري"
 
-msgid "No matching results"
-msgstr "هیڅ ورته پایلې نشته"
+msgid "Terminal is not installed"
+msgstr "ټرمینل نصب نه دی"
 
 msgid "This application is no longer available"
 msgstr "دا اپلیکیشن نور شتون نلري"
-
-msgid "Could not open file"
-msgstr "دوتنه نه شي پرانیستل کېدای"
 
 msgid "Home"
 msgstr "کور"
@@ -3740,29 +4608,17 @@ msgstr "انځورونه"
 msgid "Videos"
 msgstr "ویډیوګانې"
 
-msgid "Could not launch application"
-msgstr "اپلیکیشن نشو پیل کېدای"
-
-msgid "Terminal is not installed"
-msgstr "ټرمینل نصب نه دی"
-
-msgid "Could not open folder"
-msgstr "فولډر نشو خلاصېدای"
-
 msgid "This folder is not configured or does not exist"
 msgstr "دا فولډر تنظیم نه دی شوی یا شتون نه لري"
 
-msgid "Checking whether this action is available…"
-msgstr "کتل کېږي چې آیا دا عمل موجود دی…"
+msgid "Log out?"
+msgstr "لاسلیک ووځو؟"
 
-msgid "Authorization may be required"
-msgstr "ممکن اجازه ته اړتیا وي"
+msgid "Restart?"
+msgstr "بیا پیل شي؟"
 
-msgid "This action is unavailable on this system"
-msgstr "دا عمل په دې سیستم کې نشته"
-
-msgid "Session manager unavailable"
-msgstr "د سیشن مدیر نشته"
+msgid "Shut down?"
+msgstr "بند شي؟"
 
 msgid "Action could not be completed"
 msgstr "عمل نشو بشپړېدای"
@@ -3796,6 +4652,13 @@ msgstr "د بریښنا کړنه شتون نلري"
 
 msgid "Welcome"
 msgstr "ښه راغلاست"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"کارول: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "د Wi-Fi پاسورډ"
@@ -3835,12 +4698,6 @@ msgstr "د Samsung سمون‌لرونکی پیغام نشته"
 
 msgid "No recognized device response"
 msgstr "د وسیلې پېژندل شوی ځواب نشته"
-
-msgid "Left"
-msgstr "کیڼ"
-
-msgid "Right"
-msgstr "ښي"
 
 msgid "Case"
 msgstr "قاپ"
@@ -3946,9 +4803,6 @@ msgstr "شخصي غږ والوم"
 
 msgid "Conversation awareness"
 msgstr "د خبرو آگهي"
-
-msgid "Adaptive"
-msgstr "تطبیقي"
 
 msgid "Noise control"
 msgstr "د شور کنټرول"
@@ -4148,9 +5002,6 @@ msgstr "اصلي"
 msgid "Bass Boost"
 msgstr "باس زیاتول"
 
-msgid "Flat"
-msgstr "هوار"
-
 msgid "Unknown preset"
 msgstr "نامعلوم پیش‌تنظیم"
 
@@ -4171,12 +5022,6 @@ msgstr "همغږي"
 
 msgid "Watch time"
 msgstr "د ساعت وخت"
-
-msgid "Model"
-msgstr "ماډل"
-
-msgid "Manufacturer"
-msgstr "جوړونکی"
 
 msgid "HID++ request timed out"
 msgstr "د HID++ غوښتنې وخت پای ته ورسېد"
@@ -4256,26 +5101,14 @@ msgstr "د محور نمونه"
 msgid "Input features"
 msgstr "د ننوتلو ځانګړنې"
 
-msgid "Blue"
-msgstr "شنه"
-
 msgid "Mint"
 msgstr "پودینه"
-
-msgid "Purple"
-msgstr "بنفش"
 
 msgid "Amber"
 msgstr "کهربايي"
 
-msgid "Red"
-msgstr "سور"
-
 msgid "Release"
 msgstr "خپریول"
-
-msgid "Light"
-msgstr "روښانه"
 
 msgid "Firm"
 msgstr "کلک"
@@ -4502,9 +5335,6 @@ msgstr "د نندارې بل بدلون په تمه دی"
 msgid "Display event polling failed"
 msgstr "د نندارې پېښو کتنه ناکامه شوه"
 
-msgid "Wayland disconnected"
-msgstr "د Wayland اړیکه پرې شوه"
-
 msgid "Output manager disappeared"
 msgstr "د وتلو مدیر ورکه شو"
 
@@ -4628,6 +5458,12 @@ msgstr "د رڼا د کنټرول وړ وسیله نشته"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "د نندارې د تایید موده پای ته ورسېده یا دا د بلې کړکۍ ده"
 
+msgid "The selected mouse is no longer available"
+msgstr "ټاکلی موږک نور شتون نلري"
+
+msgid "This setting is unavailable for this device type"
+msgstr "دا تنظیم د دې وسیلې ډول لپاره شتون نلري"
+
 msgid "Invalid capture state"
 msgstr "د ثبت ناسم حالت"
 
@@ -4651,6 +5487,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "د بوټ ناسم حالت"
+
+msgid "Invalid system response"
+msgstr "د سیسټم ناسم ځواب"
 
 msgid "Unknown brightness device"
 msgstr "د رڼا نامعلومه وسیله"
@@ -4696,6 +5535,9 @@ msgstr "وال‌پیپر د 16 مېګاپکسل د حافظې له حد څخه 
 
 msgid "Wallpaper worker failed"
 msgstr "د وال‌پیپر کاري پروسه ناکامه شوه"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "دا لنډلار لا دمخه کارول کېږي یا شتون نه لري."
 
 msgid "Enter the PIN shown on the device"
 msgstr "هغه PIN ولیک چې په وسیله ښکاري"
@@ -4832,6 +5674,9 @@ msgstr "د ډاونلوډونو ناسم فولډر"
 msgid "Request expired"
 msgstr "د غوښتنې موده تېره شوه"
 
+msgid "Receiving"
+msgstr "ترلاسه کول"
+
 msgid "Pair this device first"
 msgstr "لومړی دا وسیله جوړه کړئ"
 
@@ -4850,6 +5695,9 @@ msgstr "وسیله لېږد ونه مانه"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth بند شو"
 
+msgid "Sending"
+msgstr "لېږل"
+
 msgid "Invalid transfer"
 msgstr "لېږد ناسم دی"
 
@@ -4862,17 +5710,32 @@ msgstr "د متن کچ باید د 80% او 200% ترمنځ وي"
 msgid "Text settings are unavailable"
 msgstr "د متن امستنې شتون نه لري"
 
+msgid "Could not start the haptics service"
+msgstr "د هپټیک خدمت پیل نه شو"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "ترتیبات په خلاصې ځايي ناستې کې پرانیزئ"
+
+msgid "No haptic device connected"
+msgstr "هپټیک وسیله نښتې نه ده"
+
+msgid "Haptics service busy"
+msgstr "د هپټیک خدمت بوخت دی"
+
+msgid "Invalid mouse profile identifier"
+msgstr "د موږک د پروفایل ناسم پېژندنه"
+
+msgid "Invalid power limit state"
+msgstr "د ځواک د حد ناسم حالت"
+
+msgid "Could not read device power limits"
+msgstr "د وسیلې د ځواک حدونه نه شو لوستل"
+
 msgid "Invalid Settings reply"
 msgstr "د Settings ناسم ځواب"
 
-msgid "Invalid system response"
-msgstr "د سیسټم ناسم ځواب"
-
 msgid "Settings service is already running"
 msgstr "د تنظیماتو خدمت لا دمخه روان دی"
-
-msgid "The connection is no longer available"
-msgstr "اړیکه نور شتون نلري"
 
 msgid "Invalid ConnMan properties"
 msgstr "د ConnMan ناسمې ځانګړنې"
@@ -4892,6 +5755,13 @@ msgstr "له سکین مخکې Wi-Fi چالان کړئ"
 msgid "Connection disappeared"
 msgstr "اړیکه ورکه شوه"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan د {name} لپاره {key} رد کړ. پخواني ډګرونه ښايي لا پلي شوي وي؛ "
+"پیوستون وګورئ."
+
 msgid "Not a networking operation"
 msgstr "دا د شبکې عملیات نه دی"
 
@@ -4904,6 +5774,12 @@ msgstr "د تصدیق د غوښتنې موده تېره شوه"
 msgid "Invalid desktop preferences"
 msgstr "د ډیسکټاپ ناسمې غوره‌توبونه"
 
+msgid "Invalid window rule"
+msgstr "د کړکۍ ناسمه قاعده"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "ناسم یا تکراري کیبورډ لنډلار"
+
 msgid "Missing parent directory"
 msgstr "اصلي فولډر نشته"
 
@@ -4912,6 +5788,12 @@ msgstr "ملاتړ نه شوی د وال‌پېپر انځور"
 
 msgid "No connected display has a usable mode"
 msgstr "هیڅ نښلېدلی ښودونکی کارېدونکی حالت نلري"
+
+msgid "Limited connectivity"
+msgstr "محدوده نښلونکتیا"
+
+msgid "Disconnecting…"
+msgstr "اړیکه پرې کېږي…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan شتون نه لري"
@@ -4926,46 +5808,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN شتون نه لري"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · محدود اړیکه"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "له {name} سره نښلېږي"
 
 msgid "Audio unavailable"
 msgstr "غږ شتون نلري"
 
-msgid "Sound muted"
-msgstr "غږ"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "د غږ کچه {volume}٪"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "بیټرۍ {percent}٪ · په چارج کېدو"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "بیټرۍ {percent}٪ · په خاليېدو"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "بیټرۍ {percent}٪ · په بشپړ ډول چارج شوې"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "بیټرۍ {percent}٪ · نه چارج کیږي"
 
 msgid "Battery level unavailable"
 msgstr "د بیټرۍ کچه شتون نلري"
+
+msgid "Pointer speed is out of range"
+msgstr "د اشاره‌ګر چټکتیا له حد بهر ده"
+
+msgid "Scroll speed is out of range"
+msgstr "د سکرول چټکتیا له حد بهر ده"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "د #RRGGBB بڼې رنګ وکاروئ."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "شفافیت باید د 0 او 100 سلنې ترمنځ وي."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "متن په هره سطحه کې لږ تر لږه د 4.5:1 توپیر ته اړتیا لري."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "د بڼې بې ساری نوم او د 1 نسخې رنګ‌ټولګه وټاکئ."
+
+msgid "Invalid application selection"
+msgstr "د اپلیکیشن ناسمه ټاکنه"
 
 msgid "Incomplete split"
 msgstr "نیمګړی وېش"
@@ -5111,8 +6003,14 @@ msgstr "د ښودونکي ناسمه کچه، لوری یا ځای"
 msgid "Choose an advertised display mode"
 msgstr "اعلان شوی د ښودونکي حالت وټاکئ"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "په دې کمپوزیټر کې VRR کنټرول شتون نلري"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "د HDR فعالولو مخکې 6-بټه رنګ بند کړئ"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "غوښتل شوی رنګ حالت په دې ښودونکي کې نشته"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "په دې پیوستون کې د Adaptive-Sync حالتونه نشته."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID باید 1–32 بایټه ولري"
@@ -5149,6 +6047,12 @@ msgstr "د VPN اړیکې ته تر 64 تورو نوم ورکړئ"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "د VPN پای ځای سم میشته نوم یا پته نه دی"
+
+msgid "{key} is not a valid value"
+msgstr "{key} سم ارزښت نه دی"
+
+msgid "The configuration is missing {required}"
+msgstr "په جوړښت کې {required} نشته"
 
 msgid "Not a VPN action"
 msgstr "دا د VPN کړنه نه ده"
@@ -5192,6 +6096,24 @@ msgstr "وسیله لېږد ونه مانه"
 msgid "The boot partition is missing"
 msgstr "د بوټ برخه ورکه ده"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "تمه کېده چې د غوښتونکي ملکیت لرونکی او نښتی هپټیک ساکټ وي"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "چلېدونکی کرنل د UFlinux هپټیک نه برابروي"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "د UFlinux هپټیک د کرنل ناساز انټرفېس"
+
+msgid "Invalid controller connection"
+msgstr "د کنټرولر ناسم اتصال"
+
+msgid "Too many active haptics endpoints"
+msgstr "ډېر فعال هپټیک پای‌ټکي"
+
+msgid "Cannot start the haptics worker"
+msgstr "د هپټیک کارکوونکی نه شي پیل کېدای"
+
 msgid "Monitor worker is unavailable"
 msgstr "د څارونکي کاري‌رونده شتون نه لري"
 
@@ -5216,6 +6138,9 @@ msgstr "د څارونکي سخت‌افزايي لاسرسي ته root پکار 
 msgid "Invalid monitor request"
 msgstr "د څارونکي ناسمه غوښتنه"
 
+msgid "Monitor operation failed ({status})"
+msgstr "د ښودونکي کړنه ناکامه شوه ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "څارونکي د روڼوالي ناسمه لړه ورکړه"
 
@@ -5229,8 +6154,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "څارونکی د دې ځانګړنې لپاره د لیکلو وړ کنټرول نه ورکوي"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "ښودونکي له لیکلو وروسته {actual} راپور کړ"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "ارزښت د ملاتړ شوي څارونکي کنټرول له لړې بهر دی"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"د DisplayPort MST له لارې د DDC/CI ځواب نشته. د ښودونکي د DDC/CI ترتیب وګورئ "
+"یا مستقیم پیوستون وازمویئ."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "څارونکی جلا شو یا پېژندنه یې بدله شوه"
@@ -5247,11 +6182,17 @@ msgstr "پروفایل تکراري د څارونکي ځانګړنه لري"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "پروفایل داسې ځانګړنه لري چې بېرته نه شي راوستلی"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} شتون نه لري"
+
 msgid "A driver operation is already running"
 msgstr "د ډرایور یوه عملیه لا دمخه روانه ده"
 
 msgid "PC setup is not pending"
 msgstr "د PC برابرول ځنډول شوي نه دي"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "د گرافیک چلوونکي د بوت کرنل نسخه نه شو لوستل"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "په x86_64 کې د NVIDIA initramfs برابرولو ته root پکار دی"
@@ -5259,11 +6200,17 @@ msgstr "په x86_64 کې د NVIDIA initramfs برابرولو ته root پکار
 msgid "The NVIDIA kernel is missing"
 msgstr "د NVIDIA کرنل نشته"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "د بوټ کرنل {version} سره سم نصب شوي ماډلونه نشته"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "د mkinitfs د ترتیب ناسمه لار"
 
 msgid "Invalid initramfs path"
 msgstr "د initramfs ناسمه لار"
+
+msgid "Missing graphics driver initramfs"
+msgstr "د گرافیک چلوونکی initramfs ورک شوی"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "د NVIDIA بوټ‌ننوتنو لېږدولو ته root پکار دی"
@@ -5283,6 +6230,20 @@ msgstr "د بوټ‌مینو جوړونکي هیڅ ننوتنه نه ده جوړ
 msgid "The package database is unreadable"
 msgstr "د بستو ډیټابیس د لوستلو وړ نه دی"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "د گرافیک د چلوونکو بدلول د نصب شوي x86_64 سیسټم غواړي"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA د کشف شویو ټولو NVIDIA گرافیک کارتونه نه پیاوړي کوي"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER لا د کشف شویو هر NVIDIA گرافیک کارت لپاره وړ نه دی ګرځیدلی"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "ټاکلی گرافیک چلوونکی د بستې له زېخ ځایه لنډمهاله شتون نلري"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "د NVIDIA Standard بوټ‌ننوتنه ونه موندل شوه"
 
@@ -5300,6 +6261,12 @@ msgstr "د بوټ ننوتنې ونه لوستل شوې."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "کرنله د دې GPU لپاره قلاتړی راپور نه کړ"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} کړنه رد کړه"
+
+msgid "{executable} timed out"
+msgstr "د {executable} وخت پای ته ورسېد"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "د دې عملیاتو لپاره د واکمنولو قانون نه دی ټاکل شوی"
@@ -5379,6 +6346,42 @@ msgstr "نشو کولای د سیسټم د بریښنا مخنیوونکي وڅ�
 
 msgid "A running application is blocking this power action"
 msgstr "روان پلي‌کړن د دې بریښنا کړنه بندوي"
+
+msgid "The driver refused the power limit"
+msgstr "چلوونکي د ځواک حد رد کړ"
+
+msgid "Could not read back the power limit"
+msgstr "د ځواک حد بیا نه شو لوستل"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "هاردوییر غوښتل شوی د ځواک حد ونه نیوه"
+
+msgid "Power limits are busy"
+msgstr "د ځواک حدونه بوخت دي"
+
+msgid "This power limit is no longer available"
+msgstr "دا د ځواک حد نور شتون نلري"
+
+msgid "There is no original power limit to restore"
+msgstr "د بېرته راوستلو لپاره اصلي د ځواک حد نشته"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "غوښتل شوی د ځواک د تنظیم وړ حد څخه بهر دی"
+
+msgid "Could not save the original power limit"
+msgstr "اصلي د ځواک حد نه شو خوندي کول"
+
+msgid "The power management tool failed"
+msgstr "د ځواک د مدیریت وسیله ناکامه شوه"
+
+msgid "The power management tool timed out"
+msgstr "د ځواک د مدیریت وسیله وخت پای ته ورسېده"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "د Ryzen SMU چلوونکی شتون نلري"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} تنظیم شوی چاپګر نه دی"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "د CUPS ازموینې پاڼه په دې انځور کې نشته"
@@ -5499,6 +6502,12 @@ msgstr "د سیستم د بریښنا پروفایل غوره کړئ"
 msgid "Authorization is required to change the power profile"
 msgstr "د بریښنا پروفایل د بدلولو لپاره اجازه ته اړتیا ده"
 
+msgid "Change device power limits"
+msgstr "د وسیلې د ځواک حدونه بدلول"
+
+msgid "Authorization is required to change device power limits"
+msgstr "د ځواک د حدونو بدلولو لپاره اجازه اړینه ده"
+
 msgid "Configure physical power-button behavior"
 msgstr "د فزیکي بریښنا-تڼۍ چلند تنظیم کړئ"
 
@@ -5510,6 +6519,12 @@ msgstr "د ځایی کارونکو حسابونه اداره کړئ"
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr "د ځایی کارونکو د حسابونو د مدیریت لپاره د مدیر تایید ته اړتیا ده"
+
+msgid "Change the sign-in theme"
+msgstr "د ننوتلو بڼه بدله کړئ"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "د ننوتلو بڼې بدلولو لپاره د مدیر تایید ته اړتیا ده"
 
 msgid "Change the sign-in background"
 msgstr "د ننوتلو پس منظر بدل کړئ"
@@ -5555,6 +6570,9 @@ msgstr "د چاپ او سکن کول فعال کړئ او پرنټرونه مد�
 msgid "Authentication is required to change printing settings"
 msgstr "د چاپ تنظیماتو بدلولو لپاره تصدیق ته اړتیا ده"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "د NVIDIA GPU لپاره د گرافیک چلوونکی وټاکئ"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "د ګرافیک ډرایور بدلولو لپاره تصدیق ته اړتیا ده"
 
@@ -5570,633 +6588,6 @@ msgstr "Bluetooth فعال یا غیرفعال کړئ"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "د Bluetooth بریښنا بدلولو لپاره اجازه ته اړتیا ده"
 
-msgid "On-screen display"
-msgstr "په پرده باندې ښودنه"
-
-msgid "Built-in display"
-msgstr "رڼ شوی پرده"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "زیل ورسېږئ جوړه سکېن ونښلوئ وسیلې غوږنیس غوږنیس راډیو د شور لغوه anc"
-
-msgid "Driver for the next boot"
-msgstr "د راتلونکي بوت لپاره چلوونکی"
-
-msgid "Apply driver selection"
-msgstr "د چلوونکي ټاونه پلي کړئ"
-
-msgid "{driver} is in use."
-msgstr "{driver} په کارونه کې دی."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "کشف شوي NVIDIA کارتونه هيڅ د گرافیک چلوونکی نه لري."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA د کشف شویو ټولو NVIDIA گرافیک کارتونه نه پیاوړي کوي."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER لا د کشف شویو هر NVIDIA گرافیک کارت لپاره وړ نه دی ګرځیدلی."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER د بستې له زېخ ځایه لنډمهاله شتون نلري."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER ازموينېز دی. معیاري کرنل په پرمختللیو غوره‌کوونکو کې شته."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER نسخه {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "میراثي NVIDIA گرافیک"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "د NVIDIA GPU لپاره د گرافیک چلوونکی وټاکئ"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "ټاکلی گرافیک چلوونکی د بستې له زېخ ځایه لنډمهاله شتون نلري"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "د گرافیک د چلوونکو بدلول د نصب شوي x86_64 سیسټم غواړي"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA د کشف شویو ټولو NVIDIA گرافیک کارتونه نه پیاوړي کوي"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER لا د کشف شویو هر NVIDIA گرافیک کارت لپاره وړ نه دی ګرځیدلی"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "د گرافیک چلوونکي د بوت کرنل نسخه نه شو لوستل"
-
-msgid "Missing graphics driver initramfs"
-msgstr "د گرافیک چلوونکی initramfs ورک شوی"
-
-msgid "Mouse"
-msgstr "موږک"
-
-msgid "Touchpad"
-msgstr "ټچ‌پېډ"
-
-msgid "Trackpoint"
-msgstr "ټراک‌پوینټ"
-
-msgid "Trackball"
-msgstr "ټراک‌بال"
-
-msgid "Graphics Tablet"
-msgstr "گرافیک ټوکرنه"
-
-msgid "No pointing devices connected"
-msgstr "هیڅ اشاره کوونکې وسیله نه ده نښلېدلې"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "په دې ناسته کې ځايي اشاره کوونکې وسیلې شتون نلري"
-
-msgid "Pointer"
-msgstr "اشاره‌ګر"
-
-msgid "Device default"
-msgstr "د وسیلې ډیفالټ"
-
-msgid "Acceleration profile"
-msgstr "د ګړندیتوب پروفایل"
-
-msgid "Pointer speed"
-msgstr "د اشاره‌ګر چټکتیا"
-
-msgid "Scrolling"
-msgstr "سکرول"
-
-msgid "Scroll speed"
-msgstr "د سکرول چټکتیا"
-
-msgid "Natural scrolling"
-msgstr "طبیعي سکرول"
-
-msgid "Buttons and tapping"
-msgstr "تڼۍ او ټکول"
-
-msgid "Left-handed buttons"
-msgstr "کیڼ لاسي تڼۍ"
-
-msgid "Middle-click emulation"
-msgstr "منځنی کلیک نقل"
-
-msgid "Tap to click"
-msgstr "د کلیک لپاره ټک کړئ"
-
-msgid "Disable while typing"
-msgstr "د ټایپ پر مهال غیر فعال"
-
-msgid "This setting is unavailable for this device type"
-msgstr "دا تنظیم د دې وسیلې ډول لپاره شتون نلري"
-
-msgid "Pointer speed is out of range"
-msgstr "د اشاره‌ګر چټکتیا له حد بهر ده"
-
-msgid "Scroll speed is out of range"
-msgstr "د سکرول چټکتیا له حد بهر ده"
-
-msgid "Pointing Devices"
-msgstr "اشاره کوونکې وسیلې"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "موږک ټچ‌پېډ trackpoint trackball گرافیک ټوکرنه قلم ګړندیتوب هموار ځان‌ګاند اشاره‌ګر چټکتیا طبیعي سکرول"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "د CPU بستې {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "د {device} ځواک حد"
-
-msgid "Restore default"
-msgstr "ډیفالټ بېرته راوستل"
-
-msgid "Restore original"
-msgstr "اصلي بېرته راوستل"
-
-msgid "Could not read device power limits"
-msgstr "د وسیلې د ځواک حدونه نه شو لوستل"
-
-msgid "Power limits"
-msgstr "د ځواک حدونه"
-
-msgid "Checking device power limits…"
-msgstr "د وسیلې د ځواک حدونه پلټل کیږي…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "پدې سیسټم کې د تنظیم وړ د ځواک حدونه ونه موندل شول."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "فیرموییر یا د ځواک د حالت بدلون دا حدونه بیا تنظیمولی شي."
-
-msgid "Power limit"
-msgstr "د ځواک حد"
-
-msgid "Power limit device"
-msgstr "د ځواک د حد وسیله"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp د ځواک حد واټ واټ cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "د ځواک د حد ناسم حالت"
-
-msgid "The driver refused the power limit"
-msgstr "چلوونکي د ځواک حد رد کړ"
-
-msgid "Could not read back the power limit"
-msgstr "د ځواک حد بیا نه شو لوستل"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "هاردوییر غوښتل شوی د ځواک حد ونه نیوه"
-
-msgid "Power limits are busy"
-msgstr "د ځواک حدونه بوخت دي"
-
-msgid "This power limit is no longer available"
-msgstr "دا د ځواک حد نور شتون نلري"
-
-msgid "There is no original power limit to restore"
-msgstr "د بېرته راوستلو لپاره اصلي د ځواک حد نشته"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "غوښتل شوی د ځواک د تنظیم وړ حد څخه بهر دی"
-
-msgid "Could not save the original power limit"
-msgstr "اصلي د ځواک حد نه شو خوندي کول"
-
-msgid "The power management tool failed"
-msgstr "د ځواک د مدیریت وسیله ناکامه شوه"
-
-msgid "The power management tool timed out"
-msgstr "د ځواک د مدیریت وسیله وخت پای ته ورسېده"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "د Ryzen SMU چلوونکی شتون نلري"
-
-msgid "Change device power limits"
-msgstr "د وسیلې د ځواک حدونه بدلول"
-
-msgid "Authorization is required to change device power limits"
-msgstr "د ځواک د حدونو بدلولو لپاره اجازه اړینه ده"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "دا موږک د ډیفالټ تنظیمونو کاروي ځکه چې جلا پېژندنه یې نه کېږي."
-
-msgid "The selected mouse is no longer available"
-msgstr "ټاکلی موږک نور شتون نلري"
-
-msgid "Invalid mouse profile identifier"
-msgstr "د موږک د پروفایل ناسم پېژندنه"
-
-msgid "Buttons"
-msgstr "تڼۍ"
-
-msgid "Use shared setting"
-msgstr "ګډ تنظیم وکاروئ"
-
-msgid "Connected mice"
-msgstr "نښلول شوي موږکونه"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "کړکۍ د Super+Ctrl+Shift+Left یا Right په وسیله د سرپاڼو ترمنځ ولېږدوئ."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "د بار پر مهال فعال اپلیکیشن ته د CPU ډېر وخت ورکوي او په ملاتړ شویو GPU ګانو کې د بشپړ‌سکرین اپلیکیشنونو لپاره ویډیو حافظه ساتي."
-
-msgid "Slow"
-msgstr "ورو"
-
-msgid "Fast"
-msgstr "چټک"
-
-msgid "Show desktop"
-msgstr "ډیسکټاپ وښایاست"
-
-msgid "Minimize window"
-msgstr "کړکۍ کوچنۍ کړئ"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "له Super، Ctrl یا Alt سره نوی لنډلار ووهئ. د لغوه کولو لپاره Esc ووهئ."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "دا لنډلار لا دمخه کارول کېږي. بل ترکیب وازمویئ."
-
-msgid "Window rules"
-msgstr "د کړکیو قواعد"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "وټاکئ چې اپلیکیشنونه چېرته پرانیستل شي. د هرې نوې کړکۍ لپاره لومړې سمون‌خوړونکې قاعده پلي کېږي."
-
-msgid "New Rule"
-msgstr "نوې قاعده"
-
-msgid "Remove rule"
-msgstr "قاعده لرې کړئ"
-
-msgid "Default position"
-msgstr "تلواله موقعیت"
-
-msgid "Centered"
-msgstr "منځ ته"
-
-msgid "Maximized"
-msgstr "لوی شوی"
-
-msgid "Full screen"
-msgstr "بشپړ سکرین"
-
-msgid "Always on top"
-msgstr "تل په سر کې"
-
-msgid "New Window Rule"
-msgstr "د کړکۍ نوې قاعده"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "د اپلیکیشن ID یا د X11 کړکۍ ټولګی ولیکئ. اختياري تش ځایونه پرېږدئ چې هر عنوان یا ښودنه ومني."
-
-msgid "Application ID"
-msgstr "د اپلیکیشن ID"
-
-msgid "Title contains"
-msgstr "عنوان پکې وي"
-
-msgid "Display connector"
-msgstr "د ښودنې نښلونکی"
-
-msgid "Open as"
-msgstr "داسې پرانیزه"
-
-msgid "0 uses the current desktop"
-msgstr "0 اوسنۍ سرپاڼه کاروي"
-
-msgid "Add Rule"
-msgstr "قاعده ورزیات کړئ"
-
-msgid "Power saving"
-msgstr "د بریښنا سپمول"
-
-msgid "High performance"
-msgstr "لوړ فعالیت"
-
-msgid "Graphics cards"
-msgstr "ګرافیکي کارتونه"
-
-msgid "Integrated graphics"
-msgstr "مدغم ګرافیکونه"
-
-msgid "Discrete graphics"
-msgstr "جلا ګرافیکونه"
-
-msgid "Graphics processor"
-msgstr "ګرافیک پروسیسر"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "د GPU ټاکلو لپاره دوه یا ډېر سم ګرافیک کارتونه اړین دي. اپلیکیشنونه اوس د سیسټم ډیفالټ کاروي."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "ځینې ګرافیک چلوونکي د یوه ځانګړي کارت ټاکلو ملاتړ نه کوي."
-
-msgid "Application preferences"
-msgstr "د اپلیکیشن غوره‌توبونه"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "د خپلې غوره GPU کارولو لپاره اپلیکیشن په بشپړ ډول وتړئ او بیا یې پرانیزئ. ځینې اپلیکیشنونه خپل ګرافیک کارت پخپله ټاکي."
-
-msgid "Customized"
-msgstr "تنظیم شوی"
-
-msgid "Search applications"
-msgstr "د اپلیکیشنونو لټون"
-
-msgid "No matching applications"
-msgstr "سمون‌خوړونکي اپلیکیشنونه نشته"
-
-msgid "Reset to Automatic"
-msgstr "اتوماتیک ته بېرته وګرځوئ"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (کارونکی)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (سیسټم)"
-
-msgid "Native"
-msgstr "اصلي"
-
-msgid "System default"
-msgstr "د سیسټم تلواله"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU نشته · اتوماتیک کارول کېږي"
-
-msgid "Specific GPU"
-msgstr "ځانګړی GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "د قلم ننوتنه د کمپوزیټر له خوا اداره کېږي."
-
-msgid "UFLinux test page"
-msgstr "د UFLinux ازموینې پاڼه"
-
-msgid "Teal"
-msgstr "زرغون آبي"
-
-msgid "Green"
-msgstr "شنه"
-
-msgid "Yellow"
-msgstr "زېړ"
-
-msgid "Orange"
-msgstr "نارنجي"
-
-msgid "Pink"
-msgstr "ګلابي"
-
-msgid "Slate"
-msgstr "سلیټ"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "بڼه پلي شوه. د رنګونو تازه کولو لپاره اپلیکیشنونه او ویب لټونکی بیا پرانیزئ."
-
-msgid "Accent color"
-msgstr "د ټینګار رنګ"
-
-msgid "Themes"
-msgstr "بڼې"
-
-msgid "Custom themes"
-msgstr "د خوښې بڼې"
-
-msgid "Duplicate"
-msgstr "دوه‌ګونی کول"
-
-msgid "Edit"
-msgstr "سمول"
-
-msgid "Import…"
-msgstr "وارد کړئ…"
-
-msgid "Export…"
-msgstr "صادر کړئ…"
-
-msgid "Delete"
-msgstr "ړنګول"
-
-msgid "Create theme"
-msgstr "نوې بڼه جوړه کړئ"
-
-msgid "Copy"
-msgstr "کاپي کول"
-
-msgid "Blur and transparency"
-msgstr "تتول او شفافیت"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "لوړ توپیر لنډمهاله توګه د خوښې رنګونه او تتول بندوي."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "د تختو او ملاتړ شویو کنټرولونو تر شا شالید نرموي."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "تر هغه چې د هارډویر تتول شتون نلري، یو‌رنګه شالیدونه کارول کېږي."
-
-msgid "Flatpak themes"
-msgstr "د Flatpak بڼې"
-
-msgid "Restore default theme"
-msgstr "تلواله بڼه بېرته راوګرځوئ"
-
-msgid "Delete this theme?"
-msgstr "دا بڼه ړنګه کړئ؟"
-
-msgid "The desktop will return to the default palette."
-msgstr "ډیسکټاپ به بېرته تلواله رنګ‌ټولګې ته وګرځي."
-
-msgid "UFlinux themes"
-msgstr "د UFlinux بڼې"
-
-msgid "Choose a local file."
-msgstr "یوه ځايي دوتنه وټاکئ."
-
-msgid "Invalid theme file"
-msgstr "د بڼې ناسم فایل"
-
-msgid "Custom theme"
-msgstr "د خوښې بڼه"
-
-msgid "Dark"
-msgstr "تیاره"
-
-msgid "View"
-msgstr "لید"
-
-msgid "Sidebar"
-msgstr "څنګپټه"
-
-msgid "Header bar"
-msgstr "سرلیک پټه"
-
-msgid "Card"
-msgstr "کارت"
-
-msgid "Save and apply"
-msgstr "خوندي او پلي کړئ"
-
-msgid "That theme name is already in use."
-msgstr "دا د بڼې نوم لا دمخه کارول کېږي."
-
-msgid "The theme library is full."
-msgstr "د بڼو کتابتون ډک دی."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "د Flatpak اپلیکیشنونو ته بڼې پلي کړئ"
-
-msgid "No Flatpak apps installed."
-msgstr "هیڅ Flatpak اپلیکیشن نه دی نصب شوی."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "د GTK 3 بشپړ ډول لپاره دواړه adw-gtk3 Flatpak بڼې نصب کړئ."
-
-msgid "Could not list Flatpak apps."
-msgstr "د Flatpak اپلیکیشنونه لېست نه شول."
-
-msgid "Sign-in theme"
-msgstr "د ننوتلو بڼه"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "د ټولو لپاره پر ځايي او Moonlight ننوتلو پلي کېږي. د خوښې رنګونه دې وسیلې ته کاپي کېږي."
-
-msgid "Theme"
-msgstr "بڼه"
-
-msgid "Sign-in theme saved"
-msgstr "د ننوتلو بڼه خوندي شوه"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "کړکۍ پورته منځ ته راکاږئ او پر ټایل یې خوشې کړئ. د لویولو لپاره یې د پاسنۍ څنډې بلې برخې ته راکاږئ."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "د نښلول شویو کړکیو شاوخوا تشه، په منطقي پکسلونو کې"
-
-msgid "Resume recording"
-msgstr "ثبت بېرته پیل کړئ"
-
-msgid "Software encoding"
-msgstr "د سافټویر کوډیزه کول"
-
-msgid "High dynamic range (HDR)"
-msgstr "لوړ متحرک حد (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6-بټه رنګ (یوازې SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "په ځینو ښودونکو کې د لوړې ریزولوشن یا د تازه کولو د لوړې کچې د فعالولو لپاره د رنګ کره‌والی کموي."
-
-msgid "Plugged in"
-msgstr "برېښنا ته نښتی"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu اپلیکیشنونه ګرافیک کارت بریښنا سپمول لوړ فعالیت مدغم جلا ګرافیکونه prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "هپټیکونه خوځښت حسګرونه لوبه‌پېډ سرور Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "رنګونه چمتوکړنې خپله رنګ‌ټولګه واردول صادرول"
-
-msgid "highlight swatches"
-msgstr "ټینګار رنګ‌نمونې"
-
-msgid "effects translucent glass"
-msgstr "اغېزې نیمه‌شفاف ښیښه"
-
-msgid "application colors"
-msgstr "اپلیکیشن رنګونه"
-
-msgid "login greeter colors"
-msgstr "ننوتل ښه‌راغلاست رنګونه"
-
-msgid "This display supports SDR output only"
-msgstr "دا ښودونکی یوازې د SDR وتۍ ملاتړ کوي"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "دا لنډلار لا دمخه کارول کېږي یا شتون نه لري."
-
-msgid "Could not start the haptics service"
-msgstr "د هپټیک خدمت پیل نه شو"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "ترتیبات په خلاصې ځايي ناستې کې پرانیزئ"
-
-msgid "No haptic device connected"
-msgstr "هپټیک وسیله نښتې نه ده"
-
-msgid "Haptics service busy"
-msgstr "د هپټیک خدمت بوخت دی"
-
-msgid "Invalid window rule"
-msgstr "د کړکۍ ناسمه قاعده"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "ناسم یا تکراري کیبورډ لنډلار"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "د #RRGGBB بڼې رنګ وکاروئ."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "متن په هره سطحه کې لږ تر لږه د 4.5:1 توپیر ته اړتیا لري."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "د بڼې بې ساری نوم او د 1 نسخې رنګ‌ټولګه وټاکئ."
-
-msgid "Unknown theme or accent"
-msgstr "ناپېژندلې بڼه یا ټینګار رنګ"
-
-msgid "Invalid application selection"
-msgstr "د اپلیکیشن ناسمه ټاکنه"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "د HDR فعالولو مخکې 6-بټه رنګ بند کړئ"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "غوښتل شوی رنګ حالت په دې ښودونکي کې نشته"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "تمه کېده چې د غوښتونکي ملکیت لرونکی او نښتی هپټیک ساکټ وي"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "چلېدونکی کرنل د UFlinux هپټیک نه برابروي"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "د UFlinux هپټیک د کرنل ناساز انټرفېس"
-
-msgid "Invalid controller connection"
-msgstr "د کنټرولر ناسم اتصال"
-
-msgid "Too many active haptics endpoints"
-msgstr "ډېر فعال هپټیک پای‌ټکي"
-
-msgid "Cannot start the haptics worker"
-msgstr "د هپټیک کارکوونکی نه شي پیل کېدای"
-
-msgid "Change the sign-in theme"
-msgstr "د ننوتلو بڼه بدله کړئ"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "د ننوتلو بڼې بدلولو لپاره د مدیر تایید ته اړتیا ده"
-
 msgid "Use a virtual haptic controller"
 msgstr "مجازی هپټیک کنټرولر وکاروئ"
 
@@ -6206,14 +6597,46 @@ msgstr "د مجازی هپټیک کنټرولر جوړولو لپاره اجاز
 msgid "UFlinux Settings"
 msgstr "د UFlinux ترتیبات"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "د ټول ماشین لپاره یوه کړکۍ: شبکې او VPN ګانې، ښودونکي او د هغوی د تازه کولو کچې، غږیز وسایل او Bluetooth هارډویر، د بریښنا پروفایلونه او د بوټ ننوتنې، چاپ، لرې ډیسکټاپ او پخپله ډیسکټاپ."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"د ټول ماشین لپاره یوه کړکۍ: شبکې او VPN ګانې، ښودونکي او د هغوی د تازه کولو "
+"کچې، غږیز وسایل او Bluetooth هارډویر، د بریښنا پروفایلونه او د بوټ ننوتنې، "
+"چاپ، لرې ډیسکټاپ او پخپله ډیسکټاپ."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "د UFlinux ترتیباتو خدمت هر بدلون سمدلاسه پلي کوي، نو سکرین هغه څه ښيي چې ماشین اوس کوي، نه هغه څه چې له بیا‌پیل وروسته به یې وکړي. همدا کړکۍ د نصب پر مهال هم چلېږي؛ هلته یوازې هغه پوښتنې کوي چې نصب شوی ماشین یې پوښتلو ته اړتیا نه لري."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"د UFlinux ترتیباتو خدمت هر بدلون سمدلاسه پلي کوي، نو سکرین هغه څه ښيي چې "
+"ماشین اوس کوي، نه هغه څه چې له بیا‌پیل وروسته به یې وکړي. همدا کړکۍ د نصب پر "
+"مهال هم چلېږي؛ هلته یوازې هغه پوښتنې کوي چې نصب شوی ماشین یې پوښتلو ته اړتیا "
+"نه لري."
 
 msgid "Audio"
 msgstr "غږیز"
 
 msgid "First release shipped with UFlinux."
 msgstr "لومړۍ نسخه چې د UFlinux سره خپره شوه."
+
+msgid "Screen not locked"
+msgstr "سکرین قلف شوی نه دی"
+
+msgid "Log out to end this remote session."
+msgstr "د دې لرې ناستې پای ته رسولو لپاره ووځئ."
+
+msgid "The lock could not be acquired."
+msgstr "قلف ترلاسه نه شو."
+
+#~ msgid "New Window"
+#~ msgstr "نوې کړکۍ"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "په دې کمپوزیټر کې VRR کنټرول شتون نلري"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "دا ښودونکی یوازې د SDR وتۍ ملاتړ کوي"

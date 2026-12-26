@@ -24,6 +24,9 @@ msgstr "Daxwaza sazkirinê pir mezin e"
 msgid "Another UFlinux installation is already running"
 msgstr "Sazkirineke din UFlinux jixwe dimeşe"
 
+msgid "Drive is in use"
+msgstr "Dîsk tê bikaranîn"
+
 msgid "Unsupported drive"
 msgstr "Dîskê piştgirî nekirî"
 
@@ -32,9 +35,6 @@ msgstr "Dîsk tenê ji bo xwendinê ye"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Dîsk pergalên pelan ên sazkirî an medyaya live dihewîne"
-
-msgid "Drive is in use"
-msgstr "Dîsk tê bikaranîn"
 
 msgid "Could not verify drive availability"
 msgstr "Nekarî berdestbûna dîskê piştrast bike"
@@ -92,6 +92,9 @@ msgstr "Sazkirina pakêtên sîstemê û bootloader"
 
 msgid "Finishing installation"
 msgstr "Temamkirina sazkirinê"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Pergala pelan a sazkirinê nekarî were veqetandin"
 
 msgid "Installation complete"
 msgstr "Sazkirin qediya"
@@ -175,8 +178,8 @@ msgstr "PReP parçe (8 MiB) û pergala pelan a boot (1 GiB)"
 msgid "New partitions"
 msgstr "Parçeyên nû"
 
-msgid "remaining space"
-msgstr "cihê mayî"
+msgid "LVM thin pool (remaining space)"
+msgstr "Hewza tenik a LVM (cihê mayî)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Cihê vala yê texmînkirî piştî sazkirin û swap"
@@ -194,15 +197,17 @@ msgstr "Rêzkirina klavyeyê"
 msgid "Account"
 msgstr "Hesab"
 
+msgid "Personalize your desktop"
+msgstr "Maseya xwe kesane bike"
+
+msgid "Light"
+msgstr "Ronî"
+
+msgid "Dark"
+msgstr "Tarî"
+
 msgid "None"
 msgstr "Tiştek tune"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux driverê NVIDIA dakêşe. Piştî sazkirinê ji bo bikaranînê restart "
-"bike. Kernela stok di menuya boot de dimîne."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -300,6 +305,44 @@ msgstr "Nermalav hate paşguhkirin"
 msgid "Could not install optional software"
 msgstr "Nekarî nermalava vebijarkî saz bike"
 
+msgid "Photography & Design"
+msgstr "Wênekêşî û sêwirandin"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft û VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Rêzkirin û weşan"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft û PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Vîdyo, anîmasyon û deng"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft û LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft û OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD a 3D û çêkirin"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft û MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft û Blender"
+
+msgid "Office and Productivity"
+msgstr "Ofîs û berhemdarî"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft û NoteCraft"
+
 msgid "Development"
 msgstr "Pêşxistin"
 
@@ -384,6 +427,15 @@ msgstr "Şîfre"
 msgid "Repeat password"
 msgstr "Şîfreyê dubare bike"
 
+msgid "Desktop layout"
+msgstr "Rêxistina maseyê"
+
+msgid "Theme"
+msgstr "Şêwaz"
+
+msgid "Color mode"
+msgstr "Moda rengan"
+
 msgid "No"
 msgstr "Na"
 
@@ -450,6 +502,15 @@ msgstr "↑↓ Bicihve · ←→ Guherîne · Enter/Belavker Çalak bike"
 msgid "English installer · selected language will be installed"
 msgstr "Sazkerê îngilîzî · zimanê hilbijartî dê were sazkirin"
 
+msgid "The live session is required"
+msgstr "Sesiona zindî pêwîst e"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui termînalek interaktîf dixwaze"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Bikaranîn: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Lêgerîn"
 
@@ -482,6 +543,9 @@ msgstr "Bi torê ve girêde"
 msgid "Network"
 msgstr "Tor"
 
+msgid "Steps"
+msgstr "Gav"
+
 msgid "Try UFlinux"
 msgstr "UFlinux biceribîne"
 
@@ -491,11 +555,14 @@ msgstr "Maseya xebatê ya zindî bêyî sazkirina UFlinux bigere."
 msgid "Installation details"
 msgstr "Hûrgiliyên sazkirinê"
 
-msgid "Steps"
-msgstr "Gav"
-
 msgid "Return to installer"
 msgstr "Vegero ser sazkerekê"
+
+msgid "Use defaults"
+msgstr "Standardan bi kar bîne"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Moda tarî bi rêzkirin û şêwaza UFlinux"
 
 msgid "Power"
 msgstr "Hêz"
@@ -620,7 +687,6 @@ msgstr "Jêgirêdayî"
 msgid "Remove"
 msgstr "Rake"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -633,6 +699,15 @@ msgstr "Vî girêdana VPN rake?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Di veavakirinê de nirxekî [Interface] kêm e"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Di veavakirinê de nirxekî [Peer] tune"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Di veavakirinê de xala dawî ya [Peer] tune ye"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Xala dawî ya [Peer] hîst tune ye"
 
 msgid "Open"
 msgstr "Vekir"
@@ -649,7 +724,6 @@ msgstr "Veavakirin divê nivîsa UTF-8 be"
 msgid "The configuration file is too large"
 msgstr "Pelê veavakirinê pir mezin e"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -714,7 +788,6 @@ msgstr "Ti torên Wi-Fi nehatin dîtin"
 msgid "No wired connections"
 msgstr "Ti girêdanên têlî tune"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} tora din nehatiye lîstekirin"
@@ -723,7 +796,6 @@ msgstr[1] "{count} torên din nehatiye lîstekirin"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi piştrastkirina nasnameyê"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Bi {network} ve girêdibe"
 
@@ -744,7 +816,6 @@ msgstr "Ji bo tora vekirî şîfre vala bihêle. Navê rastîn ê torê pêwîst
 msgid "Connection"
 msgstr "پەیوەندی"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -821,7 +892,6 @@ msgstr "Rêyên zêde…"
 msgid "Forget this connection"
 msgstr "Vê girêdanê ji bîr bike"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -896,14 +966,12 @@ msgstr "مێتریک"
 msgid "Remove route"
 msgstr "Rê rake"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} bi rêya {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ji bo vê navrûyê tu rêyên çalak tune."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -919,6 +987,17 @@ msgstr "Sertîfîkayê an kilîda taybet împorte bike"
 
 msgid "Cannot read certificate"
 msgstr "Bawername nayê xwendin"
+
+msgid "Certificate must be PEM text"
+msgstr "Divê sertîfîka nivîsa PEM be"
+
+msgid "Certificate file is too large"
+msgstr "Pelê sertîfîkayê pir mezin e"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Sertîfîka/kilît nayê împortkirin; pelekî PEM yê ji 128 KiBî biçûktir bi kar "
+"bîne"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi ya Karsaziyê"
@@ -1000,6 +1079,13 @@ msgstr "Berî scanê Wi-Fi veke"
 msgid "Connection disappeared"
 msgstr "Girêdan têk çû"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ji bo {name} {key} red kir. Dibe ku qadên berê jixwe hatibin "
+"sepandin; girêdanê kontrol bike."
+
 msgid "Not a networking operation"
 msgstr "Ne operasyoneke torê ye"
 
@@ -1012,6 +1098,12 @@ msgstr "Pêwîstiya Piştrastkirinê Heye"
 msgid "Invalid desktop preferences"
 msgstr "Vebijarkên rûpeleta kar ne derbasdar in"
 
+msgid "Invalid window rule"
+msgstr "Rêzika pencereyê ya nederbasdar"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Kurtenivîşa klavyeyê ya nederbasdar an dupare"
+
 msgid "Missing parent directory"
 msgstr "Peldanka jorîn kêm e"
 
@@ -1023,6 +1115,9 @@ msgstr "Di dîmenên girêdayî de moda bikarhêner tune ye"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Divê valahiyên pencreyan di navbera 0 û 128 piksel de bin"
+
+msgid "Incoming"
+msgstr "Tê"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Lêgerîna karûbarên Bluetooth sdptool dixwaze"
@@ -1090,6 +1185,15 @@ msgstr "Ji boot_menu re menu an hidden hilbijêre"
 msgid "Boot configuration has not been read yet"
 msgstr "Veavakirina bootê mijûl e"
 
+msgid "Limited connectivity"
+msgstr "Girêdana sînorkirî"
+
+msgid "Disconnecting…"
+msgstr "Girêdan tê birîn…"
+
+msgid "Unknown"
+msgstr "Nenas"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ne berdest e"
 
@@ -1103,15 +1207,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Deng ne berdest e"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · girêdana sînorkirî"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Tê girêdan bi {name} re"
 
@@ -1121,31 +1222,35 @@ msgstr "Deng tune ye"
 msgid "Sound muted"
 msgstr "Deng"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ئاستی دەنگ {volume}%"
 
 msgid "External power"
 msgstr "Hêza derveyî"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pîl {percent}% · tê barkirin"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pîl {percent}% · vala dibe"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pîl {percent}% · bi temamî barkirî"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pîl {percent}% · nayê barkirin"
 
 msgid "Battery level unavailable"
 msgstr "Asta bateriyê tune ye"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ev mîheng ji bo vî cureyê amûrê ne amade ye"
+
+msgid "Pointer speed is out of range"
+msgstr "Leza nîşanderê derveyî rêjeyê ye"
+
+msgid "Scroll speed is out of range"
+msgstr "Leza bişkokirinê derveyî rêjeyê ye"
 
 msgid "Incomplete split"
 msgstr "Dabeşandina ne temam"
@@ -1294,8 +1399,14 @@ msgstr "Pîvan, alî an cihê dîmenê ne derbasdar e"
 msgid "Choose an advertised display mode"
 msgstr "Moda dîmenê ya hatî ragihandin hilbijêre"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Kontrola VRR li ser vê composerê tune ye"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Beriya vekirina HDR rengê 6-bit bigire"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Moda rengê xwestî li ser vê dîmenderê ne berdest e"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Li vê girêdanê tu modên Adaptive-Sync tune ne."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Divê SSID 1–32 byte hebe"
@@ -1332,6 +1443,12 @@ msgstr "Ji girêdana VPN re navek herî zêde 64 tîp bide"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Xala dawî ya VPN ne navê host an adreseke derbasdar e"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ne nirxeke derbasdar e"
+
+msgid "The configuration is missing {required}"
+msgstr "Di veavakirinê de {required} tune ye"
 
 msgid "Not a VPN action"
 msgstr "Ne çalakiyeke VPN e"
@@ -1399,6 +1516,9 @@ msgstr "Ji bo gihîna amûrên monitorê root pêwîst e"
 msgid "Invalid monitor request"
 msgstr "Mod nederbasdar e"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Xebata monîtorê bi ser neket ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor rêjeya ronahiya ne derbasdar vegerand"
 
@@ -1412,8 +1532,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor ji bo vê taybetmendiyê kontrola nivîsbar nîşan nade"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monîtor piştî nivîsandinê {actual} ragihand"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Nirx ji derveyî rêjeya piştgirî ya kontrola monitorê ye"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Li ser DisplayPort MST tu bersiva DDC/CI tune. Mîhenga DDC/CI yê monîtorê "
+"kontrol bike an girêdaneke rasterast ceribîne."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitor hate qetandin an nasnameya wê guheriya"
@@ -1430,11 +1560,17 @@ msgstr "Profîl taybetmendiya monitorê ya ducar dihewîne"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profîl taybetmendiyek ku nayê vegerandin dihewîne"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ne berdest e"
+
 msgid "A driver operation is already running"
 msgstr "Karûbarê mîhengan jixwe dimeşe"
 
 msgid "PC setup is not pending"
 msgstr "Sazkirina PCê li bendê nîne"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Xwendina guhertoya kernela bootê ya serkereşê grafîkê nekarî"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Ji bo amadekirina initramfs ya NVIDIA li ser x86_64 root pêwîst e"
@@ -1442,11 +1578,17 @@ msgstr "Ji bo amadekirina initramfs ya NVIDIA li ser x86_64 root pêwîst e"
 msgid "The NVIDIA kernel is missing"
 msgstr "Kernela NVIDIA kêm e"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Ji kernela bootê {version} re modulên sazkirî yên lihevhatî tune ne"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Xizmet an jî rêça babetê nederbasdar e"
 
 msgid "Invalid initramfs path"
 msgstr "Xizmet an jî rêça babetê nederbasdar e"
+
+msgid "Missing graphics driver initramfs"
+msgstr "initramfsê serkereşê grafîkê wenda ye"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Ji bo koçandina rêzikên bootê yên NVIDIA root pêwîst e"
@@ -1466,6 +1608,24 @@ msgstr "Afanderê menuya bootê tu rêzik hilberandine"
 msgid "The package database is unreadable"
 msgstr "Daneyên pakêtê nayên xwendin"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Guherandina serkereşên grafîkê pergaleke sazkirî ya x86_64 dixwaze"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr ""
+"NVIDIA ji bo hemû kartên grafîkê yên NVIDIA yên tespîtkirî piştgirî nake"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER hîn ji bo hemû kartên grafîkê yên NVIDIA yên tespîtkirî nehatiye "
+"pejirandin"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Serkereşê grafîkê yê hilbijartî ji bo demkî ji depoya pakêjan ne amade ye"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Rêzika bootê ya NVIDIA Standard nehat dîtin"
 
@@ -1484,6 +1644,12 @@ msgstr "Nekarî tomarên bootê bixwîne."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kernel ji bo vê GPU vekirin ragihand"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} xebitandin red kir"
+
+msgid "{executable} timed out"
+msgstr "{executable} dema xwe derbas kir"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ji bo vê operasyonê tu rêzika destûrê nehatiye diyarkirin"
@@ -1570,6 +1736,42 @@ msgstr "Nekarî astengkerên hêzê yê pergalê kontrol bike"
 
 msgid "A running application is blocking this power action"
 msgstr "Sepantek ku dimeşe vê çalakiya hêzê asteng dike"
+
+msgid "The driver refused the power limit"
+msgstr "Serkereş sînorê hêzê red kir"
+
+msgid "Could not read back the power limit"
+msgstr "Vexwendina sînorê hêzê nekarî"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Amûr sînorê hêzê yê xwestî nahêle"
+
+msgid "Power limits are busy"
+msgstr "Sînorên hêzê mijûl in"
+
+msgid "This power limit is no longer available"
+msgstr "Ev sînorê hêzê êdî ne amade ye"
+
+msgid "There is no original power limit to restore"
+msgstr "Ji bo vegerandinê sînorekî hêzê yê resen tune ye"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Sînorê hêzê yê xwestî derveyî rêjeya guhertinê ye"
+
+msgid "Could not save the original power limit"
+msgstr "Sînorê hêzê yê resen nehate tomarkirin"
+
+msgid "The power management tool failed"
+msgstr "Amûra birêvebirina hêzê serneket"
+
+msgid "The power management tool timed out"
+msgstr "Demjimêra amûra birêvebirina hêzê qediya"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Serkereşê Ryzen SMU ne amade ye"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} çapkereke veavakirî nîne"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Rûpela ceribandinê ya CUPS di vê wêneyê de kêm e"
@@ -1681,110 +1883,21 @@ msgstr "Bikarhêner hate rakirin, lê hin pel li /home/.uflinux-removed/ man."
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux li ser vê kompûterê saz bike"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ev mîheng ji bo vî cureyê amûrê ne amade ye"
+msgid "A PAM/elogind login session is required"
+msgstr "Sesioneke têketinê ya PAM/elogind pêwîst e"
 
-msgid "Pointer speed is out of range"
-msgstr "Leza nîşanderê derveyî rêjeyê ye"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Sazkerê zindî bi neçaverêî derket. Rûmase tê destpêkirin."
 
-msgid "Scroll speed is out of range"
-msgstr "Leza bişkokirinê derveyî rêjeyê ye"
+#~ msgid "remaining space"
+#~ msgstr "cihê mayî"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Xwendina guhertoya kernela bootê ya serkereşê grafîkê nekarî"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux driverê NVIDIA dakêşe. Piştî sazkirinê ji bo bikaranînê restart "
+#~ "bike. Kernela stok di menuya boot de dimîne."
 
-msgid "Missing graphics driver initramfs"
-msgstr "initramfsê serkereşê grafîkê wenda ye"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Guherandina serkereşên grafîkê pergaleke sazkirî ya x86_64 dixwaze"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ji bo hemû kartên grafîkê yên NVIDIA yên tespîtkirî piştgirî nake"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER hîn ji bo hemû kartên grafîkê yên NVIDIA yên tespîtkirî nehatiye pejirandin"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Serkereşê grafîkê yê hilbijartî ji bo demkî ji depoya pakêjan ne amade ye"
-
-msgid "The driver refused the power limit"
-msgstr "Serkereş sînorê hêzê red kir"
-
-msgid "Could not read back the power limit"
-msgstr "Vexwendina sînorê hêzê nekarî"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Amûr sînorê hêzê yê xwestî nahêle"
-
-msgid "Power limits are busy"
-msgstr "Sînorên hêzê mijûl in"
-
-msgid "This power limit is no longer available"
-msgstr "Ev sînorê hêzê êdî ne amade ye"
-
-msgid "There is no original power limit to restore"
-msgstr "Ji bo vegerandinê sînorekî hêzê yê resen tune ye"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Sînorê hêzê yê xwestî derveyî rêjeya guhertinê ye"
-
-msgid "Could not save the original power limit"
-msgstr "Sînorê hêzê yê resen nehate tomarkirin"
-
-msgid "The power management tool failed"
-msgstr "Amûra birêvebirina hêzê serneket"
-
-msgid "The power management tool timed out"
-msgstr "Demjimêra amûra birêvebirina hêzê qediya"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Serkereşê Ryzen SMU ne amade ye"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft û OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft û Blender"
-
-msgid "Photography & Design"
-msgstr "Wênekêşî û sêwirandin"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft û VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Rêzkirin û weşan"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft û PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Vîdyo, anîmasyon û deng"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft û LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD a 3D û çêkirin"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft û MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Ofîs û berhemdarî"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft û NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Rêzika pencereyê ya nederbasdar"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Kurtenivîşa klavyeyê ya nederbasdar an dupare"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Beriya vekirina HDR rengê 6-bit bigire"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Moda rengê xwestî li ser vê dîmenderê ne berdest e"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Kontrola VRR li ser vê composerê tune ye"

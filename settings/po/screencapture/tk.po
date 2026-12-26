@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Penjire aralyklary 0 bilen 128 piksel aralygynda bolmaly"
 
+msgid "Incoming"
+msgstr "Gelýän"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth hyzmatlaryny gözlemek sdptool talap edýär"
 
@@ -69,6 +72,18 @@ msgstr "Penjire"
 msgid "Area"
 msgstr "Meýdan"
 
+msgid "No audio"
+msgstr "Ses ýok"
+
+msgid "System output"
+msgstr "Ulgam çykyşy"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Ulgam çykyşy we mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "kuwwat tygşytlaýjy, deňleşdirilen ýa-da öndürijilik saýlaň"
 
@@ -90,14 +105,80 @@ msgstr "boot_menu üçin menu ýa-da hidden saýlaň"
 msgid "Boot configuration has not been read yet"
 msgstr "Ýükleniş sazlamagy işlenýär"
 
+msgid "Missing video bus"
+msgstr "Video ýolagçy ýok"
+
+msgid "Video pipeline timed out"
+msgstr "Video kanaly wagty geçdi"
+
+msgid "No video received"
+msgstr "Video alynmady"
+
+msgid "{program} is not installed"
+msgstr "{program} gurlanok"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire işleýiş katalogy ýok"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire birikip bolmady: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "PipeWire ýazgyç başlap bolmady: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Ýazgyç hiç hili wideo ýazmady"
+
+msgid "Recorder failed (exit {code})"
+msgstr "PipeWire ýazgyç şowsuz (çykyş {code})"
 
 msgid "Recording was interrupted"
 msgstr "Ýazgy kesildi"
 
 msgid "Recorder exited before the request finished"
 msgstr "Ýazgyçy talap tamamlanmazdan öň çykyş etdi"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Ýazyjynyň garaşylmadyk jogaby: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ekran suraty we ekran ýazgysy\n"
+"\n"
+"Ulanylyşy:\n"
+"  uflinux-screencapture [options]                Surata alyş saýlawlaryny "
+"görkez\n"
+"  uflinux-screencapture --screenshot [options]   Ekranyň suratyny al\n"
+"  uflinux-screencapture --record [options]       Ýazga başla\n"
+"\n"
+"Saýlawlar:\n"
+"  --target screen|window|area   Surata alynjak ýeri saýla (belleneni: "
+"sazlamalardan)\n"
+"  --delay SECONDS               Surata almazdan öň goşmaça garaş (iň köp "
+"30)\n"
+"  --stop                        Işjeň ýazgy sakla\n"
+"  --silent                      Şowsuzlykda habarnama görkezme\n"
+"  -h, --help                    Bu kömegi görkez\n"
+"\n"
+"Ekran suratlary we ýazgylar Sazlamalarda görkezilen bukjada saklanýar.\n"
+"Ýazgyny wepaýkadan dolandyryň."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Ekran suraty üçin layer shell goldawly Wayland sessiýasy gerek"
@@ -121,19 +202,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay üçin baha gerek"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "nädogry gijikdirme: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "gijikdirme iň köp {max} sekunt bolmaly"
 
 msgid "--target needs a value"
 msgstr "--target üçin baha gerek"
 
+msgid "unknown option: {option}"
+msgstr "näbelli saýlaw: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target üçin --screenshot ýa-da --record gerek"
+
+msgid "unknown target: {target}"
+msgstr "näbelli nyşana: {target}"
+
+msgid "Drag to select an area"
+msgstr "Meýdany saýlamak üçin süýräň"
 
 msgid "Start Recording"
 msgstr "Ýazgyny başlat"
@@ -141,83 +229,14 @@ msgstr "Ýazgyny başlat"
 msgid "Capture"
 msgstr "Surat almak"
 
+msgid "Display"
+msgstr "Ekran"
+
 msgid "Screenshot"
 msgstr "Ekran suraty"
 
 msgid "Record"
 msgstr "Ýazgy"
-
-msgid "Drag to select an area"
-msgstr "Meýdany saýlamak üçin süýräň"
-
-msgid "Finding windows…"
-msgstr "Penjireler gözlenýär…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Ybtal"
-
-msgid "No windows available"
-msgstr "Elýeterli penjire ýok"
-
-msgid "Bad GetState reply"
-msgstr "GetState jogaby ýalňyş"
-
-msgid "Screen Capture"
-msgstr "Ekran suraty"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Ekran suratyny alyň ýa-da ekrany ýazyň"
-
-msgid "No audio"
-msgstr "Ses ýok"
-
-msgid "System output"
-msgstr "Ulgam çykyşy"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Ulgam çykyşy we mikrofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ekran suraty we ekran ýazgysy\n"
-"\n"
-"Ulanylyşy:\n"
-"  uflinux-screencapture [options]                Surata alyş saýlawlaryny görkez\n"
-"  uflinux-screencapture --screenshot [options]   Ekranyň suratyny al\n"
-"  uflinux-screencapture --record [options]       Ýazga başla\n"
-"\n"
-"Saýlawlar:\n"
-"  --target screen|window|area   Surata alynjak ýeri saýla (belleneni: sazlamalardan)\n"
-"  --delay SECONDS               Surata almazdan öň goşmaça garaş (iň köp 30)\n"
-"  --stop                        Işjeň ýazgy sakla\n"
-"  --silent                      Şowsuzlykda habarnama görkezme\n"
-"  -h, --help                    Bu kömegi görkez\n"
-"\n"
-"Ekran suratlary we ýazgylar Sazlamalarda görkezilen bukjada saklanýar.\n"
-"Ýazgyny wepaýkadan dolandyryň."
-
-msgid "Display"
-msgstr "Ekran"
 
 msgid "Capture options"
 msgstr "Surata almak sazlamalary"
@@ -230,3 +249,151 @@ msgstr "Garaşma (sekunt)"
 
 msgid "Audio"
 msgstr "Ses"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Ybtal"
+
+msgid "Finding windows…"
+msgstr "Penjireler gözlenýär…"
+
+msgid "Window discovery was interrupted"
+msgstr "Penjireleri tapmak bölündi"
+
+msgid "No windows available"
+msgstr "Elýeterli penjire ýok"
+
+msgid "Bad GetState reply"
+msgstr "GetState jogaby ýalňyş"
+
+msgid "A screen recording is already running"
+msgstr "Ekran ýazgysy eýýäm işleýär"
+
+msgid "Missing session object"
+msgstr "Sessiýa obýekti ýok"
+
+msgid "Missing display connector"
+msgstr "Ekran birikdirijisi ýok"
+
+msgid "Missing stream object"
+msgstr "Akym obýekti ýok"
+
+msgid "Capture source disappeared"
+msgstr "Surat alyş çeşmesi ýitdi"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire akymy elýeterli däl"
+
+msgid "Missing video pipeline"
+msgstr "Wideo kanaly ýok"
+
+msgid "Missing video output"
+msgstr "Wideo çykyşy ýok"
+
+msgid "Missing crop filter"
+msgstr "Kesiş süzgüji ýok"
+
+msgid "Missing video canvas"
+msgstr "Wideo ýüzüki ýok"
+
+msgid "Missing crop input"
+msgstr "Kesiş girişi ýok"
+
+msgid "Untitled window"
+msgstr "Adsyz penjire"
+
+msgid "The selected window was closed"
+msgstr "Saýlanan penjire ýapyldy"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Ekran suraty WebP görnüşinde kodlap bolmady"
+
+msgid "Invalid window list"
+msgstr "Pencire siyahisi nädogry"
+
+msgid "Capture cancelled"
+msgstr "Ekran suraty ýatyryldy"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire kadry elýeterli däl"
+
+msgid "Invalid window crop"
+msgstr "Pencere kesigi nädogry"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadr ekrany almagyň çäginden geçýär"
+
+msgid "Invalid window stride"
+msgstr "Pencere ädimi nädogry"
+
+msgid "Missing capture pipeline"
+msgstr "Alyş kanaly ýok"
+
+msgid "Missing frame sink"
+msgstr "Kadr alyjy ýok"
+
+msgid "No frame format"
+msgstr "Kadr formaty ýok"
+
+msgid "No frame"
+msgstr "Kadr ýok"
+
+msgid "Invalid capture region"
+msgstr "Alyş sebiti nädogry"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire kadry kesilen"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Bu kompozitorda penjire suraty elýeterli däl"
+
+msgid "Window capture unavailable"
+msgstr "Penjire suraty elýeterli däl"
+
+msgid "Screen capture unavailable"
+msgstr "Ekran suraty elýeterli däl"
+
+msgid "The selected screen is unavailable"
+msgstr "Saýlanan ekran elýeterli däl"
+
+msgid "Image capture unavailable"
+msgstr "Surat alyş elýeterli däl"
+
+msgid "Shared memory unavailable"
+msgstr "Paýlaşylan ýat elýeterli däl"
+
+msgid "Source exceeds capture size limit"
+msgstr "Çeşmäniň ölçegi surata düşüriş çäginden geçýär"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Çeşme az ýatly deslapky syn çäginden geçýär"
+
+msgid "Unsupported capture format"
+msgstr "Goldaw berilmeýän surat formaty"
+
+msgid "Capture stopped"
+msgstr "Surat alyş duruzuldy"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Surata düşüriş buferini bölüp bolmady"
+
+msgid "Cannot map capture buffer"
+msgstr "Surata düşüriş buferini karta geçirip bolmady"
+
+msgid "Unsupported capture transform"
+msgstr "Goldaw berilmeýän surat öwrülişi"
+
+msgid "Cancelled"
+msgstr "Ýatyryldy"
+
+msgid "Capture timed out"
+msgstr "Surat almaga wagt ýetmedi"
+
+msgid "Wayland disconnected"
+msgstr "Wayland birikmesi kesildi"
+
+msgid "Screen Capture"
+msgstr "Ekran suraty"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Ekran suratyny alyň ýa-da ekrany ýazyň"

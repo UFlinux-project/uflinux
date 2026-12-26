@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "창 간격은 0에서 128픽셀 사이여야 합니다"
 
+msgid "Incoming"
+msgstr "수신"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth 서비스 검색에는 sdptool이 필요합니다"
 
@@ -70,6 +73,18 @@ msgstr "창"
 msgid "Area"
 msgstr "영역"
 
+msgid "No audio"
+msgstr "오디오 없음"
+
+msgid "System output"
+msgstr "시스템 출력"
+
+msgid "Microphone"
+msgstr "마이크"
+
+msgid "System output and microphone"
+msgstr "시스템 출력 및 마이크"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "절전, 균형, 성능을 선택하십시오"
 
@@ -91,14 +106,85 @@ msgstr "boot_menu에 menu 또는 hidden을 선택하십시오"
 msgid "Boot configuration has not been read yet"
 msgstr "부팅 설정이 사용 중입니다"
 
+msgid "Missing video bus"
+msgstr "비디오 버스가 없습니다"
+
+msgid "Video pipeline timed out"
+msgstr "비디오 파이프라인 시간 초과"
+
+msgid "No video received"
+msgstr "수신된 비디오가 없습니다"
+
+msgid "{program} is not installed"
+msgstr "{program}이(가) 설치되어 있지 않습니다"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire 런타임 디렉터리가 없습니다"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire에 연결할 수 없습니다: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "녹화기를 시작할 수 없습니다: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "녹화기가 동영상을 기록하지 않았습니다"
+
+msgid "Recorder failed (exit {code})"
+msgstr "녹화기 실패 (종료 코드 {code})"
 
 msgid "Recording was interrupted"
 msgstr "녹화가 중단되었습니다"
 
 msgid "Recorder exited before the request finished"
 msgstr "요청이 완료되기 전에 녹화기가 종료되었습니다"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "예기치 않은 녹화기 응답: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - 화면 캡처 및 화면 녹화\n"
+"\n"
+"사용법:\n"
+"                                                   uflinux-screencapture "
+"[options]                캡처 선택 창 표시\n"
+"                                                   uflinux-screencapture --"
+"screenshot [options]   화면 캡처 실행\n"
+"                                                   uflinux-screencapture --"
+"record [options]       녹화 시작\n"
+"\n"
+"옵션:\n"
+"                                   --target screen|window|area   캡처 대상 선"
+"택 (기본값: 설정)\n"
+"                                   --delay SECONDS               캡처 전 추"
+"가 지연 (최대 30)\n"
+"                                   --stop                        진행 중인 녹"
+"화 중지\n"
+"                                   --silent                      실패했을 때 "
+"알림을 표시하지 않음\n"
+"                                   -h, --help                    이 도움말 표"
+"시\n"
+"\n"
+"화면 캡처와 녹화는 설정에서 지정한 폴더에 저장됩니다.\n"
+"작업 표시줄에서 녹화를 제어하세요."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "화면 캡처에는 레이어 셸이 있는 Wayland 세션이 필요합니다"
@@ -122,19 +208,26 @@ msgstr "WebM 하드웨어 인코더가 사용되지 않아 MP4로 저장합니�
 msgid "--delay needs a value"
 msgstr "--delay에는 값이 필요합니다"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "잘못된 지연: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "지연은 최대 {max}초여야 합니다"
 
 msgid "--target needs a value"
 msgstr "--target에는 값이 필요합니다"
 
+msgid "unknown option: {option}"
+msgstr "알 수 없는 옵션: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target에는 --screenshot 또는 --record가 필요합니다"
+
+msgid "unknown target: {target}"
+msgstr "알 수 없는 대상: {target}"
+
+msgid "Drag to select an area"
+msgstr "드래그하여 영역 선택"
 
 msgid "Start Recording"
 msgstr "녹화 시작"
@@ -143,85 +236,15 @@ msgstr "녹화 시작"
 msgid "Capture"
 msgstr "스크린샷 찍기"
 
+msgid "Display"
+msgstr "디스플레이"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "스크린샷"
 
 msgid "Record"
 msgstr "녹화"
-
-msgid "Drag to select an area"
-msgstr "드래그하여 영역 선택"
-
-msgid "Finding windows…"
-msgstr "창을 찾는 중…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "취소"
-
-msgid "No windows available"
-msgstr "사용 가능한 창이 없습니다"
-
-msgid "Bad GetState reply"
-msgstr "잘못된 GetState 응답"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "스크린샷 찍음"
-
-msgid "Take a screenshot or record the screen"
-msgstr "스크린샷 찍기 또는 화면 녹화"
-
-msgid "No audio"
-msgstr "오디오 없음"
-
-msgid "System output"
-msgstr "시스템 출력"
-
-msgid "Microphone"
-msgstr "마이크"
-
-msgid "System output and microphone"
-msgstr "시스템 출력 및 마이크"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - 화면 캡처 및 화면 녹화\n"
-"\n"
-"사용법:\n"
-"                                                   uflinux-screencapture [options]                캡처 선택 창 표시\n"
-"                                                   uflinux-screencapture --screenshot [options]   화면 캡처 실행\n"
-"                                                   uflinux-screencapture --record [options]       녹화 시작\n"
-"\n"
-"옵션:\n"
-"                                   --target screen|window|area   캡처 대상 선택 (기본값: 설정)\n"
-"                                   --delay SECONDS               캡처 전 추가 지연 (최대 30)\n"
-"                                   --stop                        진행 중인 녹화 중지\n"
-"                                   --silent                      실패했을 때 알림을 표시하지 않음\n"
-"                                   -h, --help                    이 도움말 표시\n"
-"\n"
-"화면 캡처와 녹화는 설정에서 지정한 폴더에 저장됩니다.\n"
-"작업 표시줄에서 녹화를 제어하세요."
-
-msgid "Display"
-msgstr "디스플레이"
 
 msgid "Capture options"
 msgstr "캡처 옵션"
@@ -234,3 +257,152 @@ msgstr "지연 (초)"
 
 msgid "Audio"
 msgstr "오디오"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "취소"
+
+msgid "Finding windows…"
+msgstr "창을 찾는 중…"
+
+msgid "Window discovery was interrupted"
+msgstr "창 검색이 중단되었습니다"
+
+msgid "No windows available"
+msgstr "사용 가능한 창이 없습니다"
+
+msgid "Bad GetState reply"
+msgstr "잘못된 GetState 응답"
+
+msgid "A screen recording is already running"
+msgstr "화면 녹화가 이미 실행 중입니다"
+
+msgid "Missing session object"
+msgstr "세션 개체가 없습니다"
+
+msgid "Missing display connector"
+msgstr "디스플레이 커넥터가 없습니다"
+
+msgid "Missing stream object"
+msgstr "스트림 개체가 없습니다"
+
+msgid "Capture source disappeared"
+msgstr "캡처 소스가 사라졌습니다"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire 스트림을 사용할 수 없음"
+
+msgid "Missing video pipeline"
+msgstr "비디오 파이프라인이 없습니다"
+
+msgid "Missing video output"
+msgstr "비디오 출력이 없습니다"
+
+msgid "Missing crop filter"
+msgstr "크롭 필터가 없습니다"
+
+msgid "Missing video canvas"
+msgstr "비디오 캔버스가 없습니다"
+
+msgid "Missing crop input"
+msgstr "크롭 입력이 없습니다"
+
+msgid "Untitled window"
+msgstr "제목 없는 창"
+
+msgid "The selected window was closed"
+msgstr "선택한 창이 닫혔습니다"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP 스크린샷을 인코딩할 수 없습니다"
+
+msgid "Invalid window list"
+msgstr "창 목록이 잘못되었습니다"
+
+msgid "Capture cancelled"
+msgstr "캡처를 취소했습니다"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire 프레임을 사용할 수 없습니다"
+
+msgid "Invalid window crop"
+msgstr "창 잘라내기가 잘못되었습니다"
+
+msgid "Frame exceeds capture limit"
+msgstr "프레임이 캡처 한도를 초과했습니다"
+
+msgid "Invalid window stride"
+msgstr "창 스트라이드가 잘못되었습니다"
+
+msgid "Missing capture pipeline"
+msgstr "캡처 파이프라인이 없습니다"
+
+msgid "Missing frame sink"
+msgstr "프레임 싱크가 없습니다"
+
+msgid "No frame format"
+msgstr "프레임 형식이 없습니다"
+
+msgid "No frame"
+msgstr "프레임이 없습니다"
+
+msgid "Invalid capture region"
+msgstr "캡처 영역이 잘못되었습니다"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire 프레임이 잘렸습니다"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "이 합성 관리자에서는 창 캡처를 사용할 수 없습니다"
+
+msgid "Window capture unavailable"
+msgstr "창 캡처를 사용할 수 없음"
+
+msgid "Screen capture unavailable"
+msgstr "화면 캡처를 사용할 수 없음"
+
+msgid "The selected screen is unavailable"
+msgstr "선택한 디스플레이를 사용할 수 없음"
+
+msgid "Image capture unavailable"
+msgstr "이미지 캡처를 사용할 수 없음"
+
+msgid "Shared memory unavailable"
+msgstr "공유 메모리를 사용할 수 없음"
+
+msgid "Source exceeds capture size limit"
+msgstr "소스가 캡처 크기 제한을 초과했습니다"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "소스가 저메모리 미리보기 제한을 초과했습니다"
+
+msgid "Unsupported capture format"
+msgstr "지원되지 않는 캡처 형식"
+
+msgid "Capture stopped"
+msgstr "캡처 중지됨"
+
+msgid "Cannot allocate capture buffer"
+msgstr "캡처 버퍼를 할당할 수 없습니다"
+
+msgid "Cannot map capture buffer"
+msgstr "캡처 버퍼를 매핑할 수 없습니다"
+
+msgid "Unsupported capture transform"
+msgstr "지원되지 않는 캡처 변환"
+
+msgid "Cancelled"
+msgstr "취소함"
+
+msgid "Capture timed out"
+msgstr "캡처 시간이 초과되었습니다"
+
+msgid "Wayland disconnected"
+msgstr "Wayland 연결이 끊어졌습니다"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "스크린샷 찍음"
+
+msgid "Take a screenshot or record the screen"
+msgstr "스크린샷 찍기 또는 화면 녹화"

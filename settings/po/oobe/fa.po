@@ -68,8 +68,31 @@ msgstr "چیدمان صفحه‌کلید"
 msgid "Account"
 msgstr "حساب کاربری"
 
+msgid "Personalize your desktop"
+msgstr "میز کار خود را شخصی‌سازی کنید"
+
+msgid "Light"
+msgstr "روشن"
+
+msgid "Dark"
+msgstr "تیره"
+
 msgid "None"
 msgstr "هیچ‌کدام"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux درایور NVIDIA را دانلود خواهد کرد. پس از راه‌اندازی برای استفاده از"
+"آن، سیستم را راه‌اندازی مجدد کنید. هسته پیش‌فرض همچنان در منوی بوت در دسترس"
+"خواهد بود."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "آفلاین. درایور NVIDIA را بعداً در تنظیمات نصب کنید."
+
+msgid "NVIDIA graphics detected"
+msgstr "گرافیک NVIDIA شناسایی شد"
 
 msgid "Invalid user name"
 msgstr "نام کاربری نامعتبر است"
@@ -140,6 +163,44 @@ msgstr "نرم‌افزارهای ردشده"
 
 msgid "Could not install optional software"
 msgstr "امکان نصب نرم‌افزارهای اختیاری وجود ندارد"
+
+msgid "Photography & Design"
+msgstr "عکاسی & طراحی"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft و VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "صفحه‌آرایی و نشر"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft و PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ویدیو، پویانمایی و صدا"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft و LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft و OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD سه‌بعدی و ساخت"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft و MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft و Blender"
+
+msgid "Office and Productivity"
+msgstr "اداری و بهره‌وری"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft و NoteCraft"
 
 msgid "Development"
 msgstr "توسعه"
@@ -228,6 +289,15 @@ msgstr "گذرواژه"
 msgid "Repeat password"
 msgstr "تکرار گذرواژه"
 
+msgid "Desktop layout"
+msgstr "چیدمان میز کار"
+
+msgid "Theme"
+msgstr "پوسته"
+
+msgid "Color mode"
+msgstr "حالت رنگ"
+
 msgid "Back"
 msgstr "بازگشت"
 
@@ -267,6 +337,12 @@ msgstr ""
 "راه‌اندازی به زبان انگلیسی ادامه می‌یابد. میزکار شما از زبان انتخاب‌شده استفاده "
 "خواهد کرد."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui به یک پایانهٔ تعاملی نیاز دارد"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "استفاده: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "جست‌وجو"
@@ -285,6 +361,12 @@ msgstr "چیدمان صفحه‌کلید در دسترس نیست"
 
 msgid "Sign in with your new account to continue."
 msgstr "برای ادامه، با حساب تازهٔ خود وارد شوید."
+
+msgid "Use defaults"
+msgstr "استفاده از پیش‌فرض‌ها"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "حالت تیره با چیدمان و پوستهٔ UFlinux"
 
 msgid "UFlinux Setup"
 msgstr "راه‌اندازی UFlinux"
@@ -432,7 +514,6 @@ msgstr "قطع شده"
 msgid "Remove"
 msgstr "برداشتن"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -445,6 +526,15 @@ msgstr "این اتصال VPN حذف شود?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "یک مقدار [Interface] در پیکربندی وجود ندارد"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "یک مقدار [Peer] در پیکربندی وجود ندارد"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "پیکربندی نقطهٔ پایانی [Peer] ندارد"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "نقطهٔ پایانی [Peer] میزبان ندارد"
 
 msgid "Open"
 msgstr "گشودن"
@@ -461,7 +551,6 @@ msgstr "پیکربندی باید متن UTF-8 باشد"
 msgid "The configuration file is too large"
 msgstr "پروندهٔ پیکربندی بیش از حد بزرگ است"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -525,7 +614,6 @@ msgstr "هیچ شبکهٔ Wi-Fi پیدا نشد"
 msgid "No wired connections"
 msgstr "اتصال سیمی وجود ندارد"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} شبکهٔ دیگر فهرست نشده است"
@@ -534,7 +622,6 @@ msgstr[1] "{count} شبکهٔ دیگر فهرست نشده است"
 msgid "Wi-Fi authentication"
 msgstr "احراز هویت Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "اتصال به {network}"
 
@@ -555,7 +642,6 @@ msgstr "برای شبکه باز، گذرواژه را خالی بگذارید. 
 msgid "Connection"
 msgstr "اتصال"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -632,7 +718,6 @@ msgstr "مسیرهای اضافی…"
 msgid "Forget this connection"
 msgstr "فراموش کردن این اتصال"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -707,14 +792,12 @@ msgstr "متریک"
 msgid "Remove route"
 msgstr "برداشتن مسیر"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} از طریق {gateway} · متریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "مسیر فعالی برای این رابط وجود ندارد."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -730,6 +813,15 @@ msgstr "استوراج گواهی یا کلید خصوصی"
 
 msgid "Cannot read certificate"
 msgstr "گواهی خوانده نمی‌شود"
+
+msgid "Certificate must be PEM text"
+msgstr "گواهی باید متن PEM باشد"
+
+msgid "Certificate file is too large"
+msgstr "فایل گواهی بیش از حد بزرگ است"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "گواهی/کلید وارد نشد؛ از یک فایل PEM کوچک‌تر از 128 KiB استفاده کنید"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi سازمانی"
@@ -783,38 +875,27 @@ msgstr "راه‌اندازی را با نام کاربری اولیه ادام�
 msgid "Choose a user name that is not already in use"
 msgstr "نام کاربری‌ای انتخاب کنید که قبلاً استفاده نشده باشد"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft و OBS Studio"
+msgid "Limited connectivity"
+msgstr "اتصال محدود"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft و Blender"
+msgid "Disconnecting…"
+msgstr "در حال قطع اتصال…"
 
-msgid "Photography & Design"
-msgstr "عکاسی & طراحی"
+msgid "Unknown"
+msgstr "نامشخص"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft و VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan در دسترس نیست"
 
-msgid "Layout and Publishing"
-msgstr "صفحه‌آرایی و نشر"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"شبکه پنهان یافت نشد. نام، سیگنال و وضعیت رادیوی آن را بررسی کنید و دوباره"
+"پویش کنید."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft و PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN در دسترس نیست"
 
-msgid "Video, Animation and Audio"
-msgstr "ویدیو، پویانمایی و صدا"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft و LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD سه‌بعدی و ساخت"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft و MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "اداری و بهره‌وری"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft و NoteCraft"
+msgid "Not a networking operation"
+msgstr "این یک عملیات شبکه نیست"

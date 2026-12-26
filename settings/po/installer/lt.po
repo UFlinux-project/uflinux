@@ -26,6 +26,9 @@ msgstr "Diegimo prašymas per didelis"
 msgid "Another UFlinux installation is already running"
 msgstr "Jau vyksta kita UFlinux diegimo sesija"
 
+msgid "Drive is in use"
+msgstr "Diskas yra naudojamas"
+
 msgid "Unsupported drive"
 msgstr "Nepalaikomas diskas"
 
@@ -34,9 +37,6 @@ msgstr "Diskas yra tik skaitymui"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Diske yra prijungtos failų sistemos arba gyvosios terpės"
-
-msgid "Drive is in use"
-msgstr "Diskas yra naudojamas"
 
 msgid "Could not verify drive availability"
 msgstr "Nepavyko patikrinti disko prieinamumo"
@@ -95,6 +95,9 @@ msgstr "Sistemos paketų ir įkrovimo programos diegimas"
 
 msgid "Finishing installation"
 msgstr "Diegimo užbaigimas"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Nepavyko atjungti diegimo failų sistemos"
 
 msgid "Installation complete"
 msgstr "Diegimas baigtas"
@@ -183,8 +186,8 @@ msgstr "PReP skiltis (8 MiB) ir paleidimo failų sistema (1 GiB)"
 msgid "New partitions"
 msgstr "Naujos skiltys"
 
-msgid "remaining space"
-msgstr "likusi vieta"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM plonasis telkinys (likusi vieta)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Apie laisvą vietą po diegimo ir mainų"
@@ -202,15 +205,17 @@ msgstr "Klaviatūros išdėstymas"
 msgid "Account"
 msgstr "Paskyra"
 
+msgid "Personalize your desktop"
+msgstr "Suasmeninkite darbalaukį"
+
+msgid "Light"
+msgstr "Šviesi"
+
+msgid "Dark"
+msgstr "Tamsi"
+
 msgid "None"
 msgstr "Nėra"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux atsisiųs NVIDIA tvarkyklę. Po nustatymo paleiskite sistemą iš naujo, "
-"kad ją naudotumėte. Standartinis branduolys lieka prieinamas paleidimo meniu."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -309,6 +314,44 @@ msgstr "Praleistos programos"
 msgid "Could not install optional software"
 msgstr "Nepavyko įdiegti nepaprastųjų programų"
 
+msgid "Photography & Design"
+msgstr "Fotografija ir dizainas"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ir VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Maketas ir leidyba"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ir PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Vaizdo įrašai, animacija ir garsas"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ir LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ir OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD ir gamyba"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ir MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ir Blender"
+
+msgid "Office and Productivity"
+msgstr "Biuras ir produktyvumas"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ir NoteCraft"
+
 msgid "Development"
 msgstr "Programų kūrimas"
 
@@ -395,6 +438,15 @@ msgstr "Slaptažodis"
 msgid "Repeat password"
 msgstr "Pakartoti slaptažodį"
 
+msgid "Desktop layout"
+msgstr "Darbalaukio išdėstymas"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Spalvų režimas"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Ne"
@@ -463,6 +515,15 @@ msgstr "↑↓ Perkelti · ←→ Keisti · Enter/Tarpas Aktyvuoti"
 msgid "English installer · selected language will be installed"
 msgstr "Angliškas diegiklis · bus įdiegta pasirinkta kalba"
 
+msgid "The live session is required"
+msgstr "Reikalingas tiesioginis seansas"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui reikalingas interaktyvus terminalas"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Naudojimas: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Paieška"
 
@@ -494,6 +555,9 @@ msgstr "Prisijungti prie tinklo"
 msgid "Network"
 msgstr "Tinklas"
 
+msgid "Steps"
+msgstr "Veiksmai"
+
 msgid "Try UFlinux"
 msgstr "Išbandyti UFlinux"
 
@@ -503,11 +567,14 @@ msgstr "Naršykite gyvą darbalaukį neįdiegę UFlinux."
 msgid "Installation details"
 msgstr "Diegimo informacija"
 
-msgid "Steps"
-msgstr "Veiksmai"
-
 msgid "Return to installer"
 msgstr "Grįžti į diegimo programą"
+
+msgid "Use defaults"
+msgstr "Naudoti numatytuosius"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tamsusis režimas su UFlinux išdėstymu ir tema"
 
 msgid "Power"
 msgstr "Energija"
@@ -631,7 +698,6 @@ msgstr "Atsijungta"
 msgid "Remove"
 msgstr "Pašalinti"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -644,6 +710,15 @@ msgstr "Pašalinti šį VPN ryšį?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigūracijoje trūksta [Interface] reikšmės"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigūracijoje trūksta [Peer] reikšmės"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigūracijoje nėra [Peer] galinio taško"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] galinis taškas neturi serverio"
 
 msgid "Open"
 msgstr "Atverti"
@@ -660,7 +735,6 @@ msgstr "Konfigūracija turi būti UTF-8 tekstas"
 msgid "The configuration file is too large"
 msgstr "Konfigūracijos failas per didelis"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -724,7 +798,6 @@ msgstr "Wi-Fi tinklų nerasta"
 msgid "No wired connections"
 msgstr "Laidinių ryšių nėra"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} tinklas daugiau sąraše neišvardytas"
@@ -734,7 +807,6 @@ msgstr[2] "{count} tinklų daugiau sąraše neišvardyta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tapatybės patvirtinimas"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Prisijungti prie {network}"
 
@@ -757,7 +829,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Ryšys"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -834,7 +905,6 @@ msgstr "Papildomos maršrutizacijos…"
 msgid "Forget this connection"
 msgstr "Pamiršti šį prisijungimą"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -909,14 +979,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Pašalinti maršrutizaciją"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} per {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Šiam sąsajai nėra aktyvių maršrutizacijų."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -932,6 +1000,17 @@ msgstr "Importuoti sertifikatą ar privačių raktą"
 
 msgid "Cannot read certificate"
 msgstr "Nepavyko nuskaityti liudijimo"
+
+msgid "Certificate must be PEM text"
+msgstr "Liudijimas turi būti PEM tekstas"
+
+msgid "Certificate file is too large"
+msgstr "Liudijimo failas per didelis"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nepavyksta importuoti liudijimo / rakto; naudokite mažesnį nei 128 KiB PEM "
+"failą"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Įmonės Wi-Fi"
@@ -1014,6 +1093,13 @@ msgstr "Prieš skenuodami įjunkite Wi-Fi"
 msgid "Connection disappeared"
 msgstr "Prisijungti nepavyko"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan atmetė {name} lauko {key} reikšmę. Ankstesni laukai jau galėjo būti "
+"pritaikyti; peržiūrėkite ryšį."
+
 msgid "Not a networking operation"
 msgstr "Ne tinklo operacija"
 
@@ -1026,6 +1112,12 @@ msgstr "Reikia patvirtinti tapatybę"
 msgid "Invalid desktop preferences"
 msgstr "Netinkami darbalaukio nustatymai"
 
+msgid "Invalid window rule"
+msgstr "Netinkama lango taisyklė"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Netinkamas arba pasikartojantis klaviatūros spartusis klavišas"
+
 msgid "Missing parent directory"
 msgstr "Trūksta tėvinio aplanko"
 
@@ -1037,6 +1129,9 @@ msgstr "Nė vienas prijungtas ekranas neturi naudojamino režimo"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Tarpai tarp langų turi būti nuo 0 iki 128 pikselių"
+
+msgid "Incoming"
+msgstr "Įeinantys"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth paslaugų paieškai reikia sdptool"
@@ -1104,6 +1199,15 @@ msgstr "Parametre boot_menu pasirinkite menu arba hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Paleidimo konfigūracija užimta"
 
+msgid "Limited connectivity"
+msgstr "Ribotas sujungiamumas"
+
+msgid "Disconnecting…"
+msgstr "Atsijungiama…"
+
+msgid "Unknown"
+msgstr "Nežinomas"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nepasiekiamas"
 
@@ -1117,15 +1221,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Garsas neprieinamas"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · apribotas ryšys"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Jungiama prie {name}"
 
@@ -1135,31 +1236,35 @@ msgstr "Garsas neprieinamas"
 msgid "Sound muted"
 msgstr "Garsas"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Garsumas {volume}%"
 
 msgid "External power"
 msgstr "Išorinis maitinimas"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterija {percent}% · įkraunama"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterija {percent}% · iškraunama"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterija {percent}% · pilnai įkrauta"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterija {percent}% · nekraunama"
 
 msgid "Battery level unavailable"
 msgstr "Baterijos lygis neprieinamas"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Šis nustatymas neprieinamas šio tipo įrenginiui"
+
+msgid "Pointer speed is out of range"
+msgstr "Rodiklio greitis neįeina į diapazoną"
+
+msgid "Scroll speed is out of range"
+msgstr "Slinkimo greitis neįeina į diapazoną"
 
 msgid "Incomplete split"
 msgstr "Nepilnas padalijimas"
@@ -1310,8 +1415,14 @@ msgstr "Netinkamas ekrano mastelis, orientacija arba padėtis"
 msgid "Choose an advertised display mode"
 msgstr "Pasirinkite skelbiamą ekrano režimą"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR valdiklis šiame kompozitoriuje nepasiekiamas"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Prieš įjungdami HDR išjunkite 6 bitų spalvą"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Šiame ekrane prašytas spalvų režimas nepasiekiamas"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Šiame ryšyje nėra galimų Adaptive-Sync režimų."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID turi būti 1–32 baitų ilgio"
@@ -1348,6 +1459,12 @@ msgstr "VPN prijungties pavadinimas turi būti ne ilgesnis kaip 64 simboliai"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN pabaigos taškas nėra tinkamas serverio vardas arba adresas"
+
+msgid "{key} is not a valid value"
+msgstr "{key} nėra tinkama reikšmė"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfigūracijoje trūksta {required}"
 
 msgid "Not a VPN action"
 msgstr "Ne VPN veiksmas"
@@ -1415,6 +1532,9 @@ msgstr "Prieigai prie monitoriaus aparatinės įrangos reikia root"
 msgid "Invalid monitor request"
 msgstr "Netinkamas režimas"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitoriaus operacija nepavyko ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitorius grąžino netinkamą ryškumo diapazoną"
 
@@ -1428,8 +1548,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitorius neturi šiai funkcijai rašomo valdiklio"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Po įrašymo monitorius nurodė {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Reikšmė viršija palaikomą monitoriaus valdiklio diapazoną"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Per DisplayPort MST negautas DDC/CI atsakas. Patikrinkite monitoriaus DDC/CI "
+"nustatymą arba bandykite tiesiogiai prijungti."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitorius atjungtas arba jo tapatybė pasikeitė"
@@ -1446,11 +1576,17 @@ msgstr "Profilis turi pasikartojančią monitoriaus funkciją"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profilis turi funkciją, kurios negalima atkurti"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} nepasiekiamas"
+
 msgid "A driver operation is already running"
 msgstr "Nustatymų tarnyba jau veikia"
 
 msgid "PC setup is not pending"
 msgstr "Kompiuterio sąranka nėra laukiama"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nepavyko nuskaityti grafikos tvarkyklės paleidimo branduolio versijos"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs ruošimui reikia root sistemoje x86_64"
@@ -1458,11 +1594,17 @@ msgstr "NVIDIA initramfs ruošimui reikia root sistemoje x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Trūksta NVIDIA branduolio"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Paleidimo branduoliui {version} nėra atitinkamų įdiegtų modulių"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Netinkama elemento tarnyba arba kelias"
 
 msgid "Invalid initramfs path"
 msgstr "Netinkama elemento tarnyba arba kelias"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Trūksta grafikos tvarkyklės initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA paleidimo įrašams perkelti reikia root"
@@ -1482,6 +1624,21 @@ msgstr "Paleidimo meniu generatorius nesukūrė jokių įrašų"
 msgid "The package database is unreadable"
 msgstr "Paketų duomenų bazė neįskaitoma"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Grafikos tvarkyklių keitimui reikia įdiegtos x86_64 sistemos"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA nepalaiko visų aptiktų NVIDIA grafikos kortelių"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER dar nequalifikuotas nė vienai aptiktai NVIDIA grafikos kortelei"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Pasirinkta grafikos tvarkyklė laikinai neprieinama iš paketų saugyklos"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nepavyko rasti NVIDIA Standard paleidimo įrašo"
 
@@ -1500,6 +1657,12 @@ msgstr "Nepavyko nuskaityti įkėlimo įrašų."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Branduolys nepranešė apie šio GPU atrakinimą"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} atmetė operaciją"
+
+msgid "{executable} timed out"
+msgstr "{executable} baigėsi skirtas laikas"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Šiam veiksmui neapibrėžta leidimo taisyklė"
@@ -1587,6 +1750,42 @@ msgstr "Nepavyko apžiūrėti sistemos maitinimo inhibitorių"
 
 msgid "A running application is blocking this power action"
 msgstr "Veikianti programa blokuoja šį maitinimo veiksmą"
+
+msgid "The driver refused the power limit"
+msgstr "Tvarkyklė atmetė galios limitą"
+
+msgid "Could not read back the power limit"
+msgstr "Nepavyko perskaityti galios limito"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Aparatinė įranga išlaikė prašomo galios limito"
+
+msgid "Power limits are busy"
+msgstr "Galios limitai užimti"
+
+msgid "This power limit is no longer available"
+msgstr "Šis galios limitas nebeprieinamas"
+
+msgid "There is no original power limit to restore"
+msgstr "Nėra pradinio galios limito atkūrimui"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Prašomas galios limitas yra už reguliuojamo diapazono ribų"
+
+msgid "Could not save the original power limit"
+msgstr "Nepavyko išsaugoti pradinio galios limito"
+
+msgid "The power management tool failed"
+msgstr "Energijos valdymo įrankis nepavyko"
+
+msgid "The power management tool timed out"
+msgstr "Energijos valdymo įrankio laikas baigėsi"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU tvarkyklė neprieinama"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} nėra sukonfigūruotas spausdintuvas"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Šiame atvaizde nėra CUPS bandomojo puslapio"
@@ -1705,110 +1904,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Įdiegti UFlinux šiame kompiuteryje"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Šis nustatymas neprieinamas šio tipo įrenginiui"
+msgid "A PAM/elogind login session is required"
+msgstr "Reikalingas PAM/elogind prisijungimo seansas"
 
-msgid "Pointer speed is out of range"
-msgstr "Rodiklio greitis neįeina į diapazoną"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Tiesioginis diegimo programa netikėtai išsijungė. Paleidžiamas darbalaukis."
 
-msgid "Scroll speed is out of range"
-msgstr "Slinkimo greitis neįeina į diapazoną"
+#~ msgid "remaining space"
+#~ msgstr "likusi vieta"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nepavyko nuskaityti grafikos tvarkyklės paleidimo branduolio versijos"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux atsisiųs NVIDIA tvarkyklę. Po nustatymo paleiskite sistemą iš "
+#~ "naujo, kad ją naudotumėte. Standartinis branduolys lieka prieinamas "
+#~ "paleidimo meniu."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Trūksta grafikos tvarkyklės initramfs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafikos tvarkyklių keitimui reikia įdiegtos x86_64 sistemos"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA nepalaiko visų aptiktų NVIDIA grafikos kortelių"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER dar nequalifikuotas nė vienai aptiktai NVIDIA grafikos kortelei"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Pasirinkta grafikos tvarkyklė laikinai neprieinama iš paketų saugyklos"
-
-msgid "The driver refused the power limit"
-msgstr "Tvarkyklė atmetė galios limitą"
-
-msgid "Could not read back the power limit"
-msgstr "Nepavyko perskaityti galios limito"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Aparatinė įranga išlaikė prašomo galios limito"
-
-msgid "Power limits are busy"
-msgstr "Galios limitai užimti"
-
-msgid "This power limit is no longer available"
-msgstr "Šis galios limitas nebeprieinamas"
-
-msgid "There is no original power limit to restore"
-msgstr "Nėra pradinio galios limito atkūrimui"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Prašomas galios limitas yra už reguliuojamo diapazono ribų"
-
-msgid "Could not save the original power limit"
-msgstr "Nepavyko išsaugoti pradinio galios limito"
-
-msgid "The power management tool failed"
-msgstr "Energijos valdymo įrankis nepavyko"
-
-msgid "The power management tool timed out"
-msgstr "Energijos valdymo įrankio laikas baigėsi"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU tvarkyklė neprieinama"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ir OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ir Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografija ir dizainas"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ir VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Maketas ir leidyba"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ir PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Vaizdo įrašai, animacija ir garsas"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ir LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD ir gamyba"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ir MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Biuras ir produktyvumas"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ir NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Netinkama lango taisyklė"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Netinkamas arba pasikartojantis klaviatūros spartusis klavišas"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Prieš įjungdami HDR išjunkite 6 bitų spalvą"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Šiame ekrane prašytas spalvų režimas nepasiekiamas"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR valdiklis šiame kompozitoriuje nepasiekiamas"

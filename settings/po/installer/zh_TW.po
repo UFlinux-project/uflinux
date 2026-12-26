@@ -24,6 +24,9 @@ msgstr "安裝程式收到的要求超過大小限制"
 msgid "Another UFlinux installation is already running"
 msgstr "另一個 UFlinux 安裝程式已在執行"
 
+msgid "Drive is in use"
+msgstr "磁碟使用中"
+
 msgid "Unsupported drive"
 msgstr "不支援的磁碟"
 
@@ -32,9 +35,6 @@ msgstr "磁碟為唯讀"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "磁碟上有已掛載的檔案系統或 Live 媒體"
-
-msgid "Drive is in use"
-msgstr "磁碟使用中"
 
 msgid "Could not verify drive availability"
 msgstr "無法確認磁碟是否可用"
@@ -92,6 +92,9 @@ msgstr "正在安裝系統套件和開機載入程式"
 
 msgid "Finishing installation"
 msgstr "正在完成安裝"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "無法卸載一個安裝檔案系統"
 
 msgid "Installation complete"
 msgstr "安裝完成"
@@ -174,8 +177,8 @@ msgstr "PReP 分割區 (8 MiB) 和開機檔案系統 (1 GiB)"
 msgid "New partitions"
 msgstr "新分割區"
 
-msgid "remaining space"
-msgstr "剩餘空間"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM 精簡配置池（剩餘空間）"
 
 msgid "Estimated free space after installation and swap"
 msgstr "安裝並配置交換空間後的預估可用空間"
@@ -192,15 +195,17 @@ msgstr "鍵盤配置"
 msgid "Account"
 msgstr "帳號"
 
+msgid "Personalize your desktop"
+msgstr "個人化您的桌面"
+
+msgid "Light"
+msgstr "淺色"
+
+msgid "Dark"
+msgstr "深色"
+
 msgid "None"
 msgstr "無"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux 將下載 NVIDIA 驅動程式。設定完成後重新啟動以使用它。預設核心仍可在開"
-"機選單中使用。"
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -289,6 +294,44 @@ msgstr "已略過的軟體"
 msgid "Could not install optional software"
 msgstr "無法安裝選用軟體"
 
+msgid "Photography & Design"
+msgstr "攝影與設計"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft、LightCraft 和 VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "排版與出版"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft、FigCraft 和 PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "影片、動畫與音訊"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft 和 LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft 和 OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD 與製造"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft 和 MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft 和 Blender"
+
+msgid "Office and Productivity"
+msgstr "辦公與生產力"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft、GridCraft、DeckCraft 和 NoteCraft"
+
 msgid "Development"
 msgstr "開發"
 
@@ -373,6 +416,15 @@ msgstr "密碼"
 msgid "Repeat password"
 msgstr "再次輸入密碼"
 
+msgid "Desktop layout"
+msgstr "桌面版面"
+
+msgid "Theme"
+msgstr "主題"
+
+msgid "Color mode"
+msgstr "色彩模式"
+
 msgid "No"
 msgstr "否"
 
@@ -439,6 +491,15 @@ msgstr "↑↓ 移動 · ←→ 變更 · Enter/Space 執行"
 msgid "English installer · selected language will be installed"
 msgstr "英文安裝介面 · 系統會安裝您選擇的語言"
 
+msgid "The live session is required"
+msgstr "需要即時工作階段"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui 需要互動式終端機"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "用法：uflinux-installer-tui"
+
 msgid "Search"
 msgstr "搜尋"
 
@@ -470,6 +531,9 @@ msgstr "連線到網路"
 msgid "Network"
 msgstr "網路"
 
+msgid "Steps"
+msgstr "步驟"
+
 msgid "Try UFlinux"
 msgstr "試用 UFlinux"
 
@@ -479,11 +543,14 @@ msgstr "不安裝 UFlinux，直接試用 Live 桌面。"
 msgid "Installation details"
 msgstr "安裝詳細資料"
 
-msgid "Steps"
-msgstr "步驟"
-
 msgid "Return to installer"
 msgstr "返回安裝程式"
+
+msgid "Use defaults"
+msgstr "使用預設值"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "採用 UFlinux 版面與主題的深色模式"
 
 msgid "Power"
 msgstr "電源"
@@ -603,7 +670,6 @@ msgstr "已中斷連線"
 msgid "Remove"
 msgstr "移除"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -615,6 +681,15 @@ msgstr "移除這個 VPN 連線?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "設定缺少 [Interface] 值"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "設定中缺少 [Peer] 值"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "設定中沒有 [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint 沒有主機"
 
 msgid "Open"
 msgstr "開啟"
@@ -631,7 +706,6 @@ msgstr "設定必須是 UTF-8 文字"
 msgid "The configuration file is too large"
 msgstr "設定檔太大"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -692,7 +766,6 @@ msgstr "未找到 Wi-Fi 網路"
 msgid "No wired connections"
 msgstr "沒有有線連線"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "另有 {count} 個網路未列入清單"
@@ -700,7 +773,6 @@ msgstr[0] "另有 {count} 個網路未列入清單"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 身分驗證"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "連線到 {network}"
 
@@ -721,7 +793,6 @@ msgstr "若是開放網路，請將密碼欄位留空。網路名稱必須完全
 msgid "Connection"
 msgstr "連線"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -796,7 +867,6 @@ msgstr "附加路由…"
 msgid "Forget this connection"
 msgstr "忘記此連線"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -868,14 +938,12 @@ msgstr "躍點數"
 msgid "Remove route"
 msgstr "移除路由"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} 經由 {gateway} · 度量 {metric}"
 
 msgid "No active routes for this interface."
 msgstr "此介面沒有活動路由。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -891,6 +959,15 @@ msgstr "匯入憑證或私鑰"
 
 msgid "Cannot read certificate"
 msgstr "無法讀取憑證"
+
+msgid "Certificate must be PEM text"
+msgstr "憑證必須是 PEM 文字"
+
+msgid "Certificate file is too large"
+msgstr "憑證檔案太大"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "無法匯入憑證/金鑰；請使用小於 128 KiB 的 PEM 檔案"
 
 msgid "Enterprise Wi-Fi"
 msgstr "企業 Wi-Fi"
@@ -970,6 +1047,11 @@ msgstr "掃描前請先開啟 Wi-Fi"
 msgid "Connection disappeared"
 msgstr "連線失敗"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr "ConnMan 拒絕了 {name} 的 {key}。先前的欄位可能已套用；請檢查連線。"
+
 msgid "Not a networking operation"
 msgstr "這不是網路作業"
 
@@ -982,6 +1064,12 @@ msgstr "需要驗證身分"
 msgid "Invalid desktop preferences"
 msgstr "桌面偏好設定無效"
 
+msgid "Invalid window rule"
+msgstr "視窗規則無效"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "鍵盤快捷鍵無效或重複"
+
 msgid "Missing parent directory"
 msgstr "缺少上層資料夾"
 
@@ -993,6 +1081,9 @@ msgstr "已連線的顯示器皆無可用模式"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "視窗間距必須介於 0 到 128 像素之間"
+
+msgid "Incoming"
+msgstr "傳入中"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "尋找藍牙服務需要 sdptool"
@@ -1060,6 +1151,15 @@ msgstr "請為 boot_menu 選擇 menu 或 hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "開機設定值忙碌中"
 
+msgid "Limited connectivity"
+msgstr "連線受限"
+
+msgid "Disconnecting…"
+msgstr "正在斷開連接…"
+
+msgid "Unknown"
+msgstr "未知"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf 無法使用"
 
@@ -1071,15 +1171,12 @@ msgstr "找不到隱藏網路。請確認其名稱、訊號與無線電狀態，
 msgid "VPN is unavailable"
 msgstr "音訊無法使用"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 連線受限"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "正在連線到 {name}"
 
@@ -1089,31 +1186,35 @@ msgstr "音訊無法使用"
 msgid "Sound muted"
 msgstr "音效"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
 msgid "External power"
 msgstr "外部電源"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "電池 {percent}% · 正在充電"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "電池 {percent}% · 正在放電"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "電池 {percent}% · 已充飽"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "電池 {percent}% · 未在充電"
 
 msgid "Battery level unavailable"
 msgstr "無法取得電量"
+
+msgid "This setting is unavailable for this device type"
+msgstr "此裝置類型不支援此設定"
+
+msgid "Pointer speed is out of range"
+msgstr "指標速度超出範圍"
+
+msgid "Scroll speed is out of range"
+msgstr "捲動速度超出範圍"
 
 msgid "Incomplete split"
 msgstr "分割不完整"
@@ -1262,8 +1363,14 @@ msgstr "顯示器的縮放、方向或位置無效"
 msgid "Choose an advertised display mode"
 msgstr "請選擇一個已公告的顯示模式"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "這個合成器無法使用 VRR 控制"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "啟用 HDR 前請先關閉 6 位元色彩"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "此顯示器無法使用要求的色彩模式"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "此連線沒有可用的 Adaptive-Sync 模式。"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID 必須包含 1–32 位元組"
@@ -1300,6 +1407,12 @@ msgstr "請為 VPN 連線指定不超過 64 個字元的名稱"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN 端點不是有效的主機名稱或位址"
+
+msgid "{key} is not a valid value"
+msgstr "{key} 不是有效值"
+
+msgid "The configuration is missing {required}"
+msgstr "設定中缺少 {required}"
 
 msgid "Not a VPN action"
 msgstr "這不是 VPN 動作"
@@ -1367,6 +1480,9 @@ msgstr "存取顯示器硬體需要 root"
 msgid "Invalid monitor request"
 msgstr "模式無效"
 
+msgid "Monitor operation failed ({status})"
+msgstr "監視器操作失敗（{status}）"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "顯示器傳回無效的亮度範圍"
 
@@ -1378,8 +1494,16 @@ msgstr "顯示器未回傳完整的功能清單。將直接檢查常用控制項
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "顯示器未提供這個功能可寫入的控制項"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "寫入後監視器回報 {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "數值超出支援的顯示器控制範圍"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr "DisplayPort MST 上沒有 DDC/CI 回應。請檢查監視器的 DDC/CI 設定或嘗試直接連線。"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "監視器已斷開或身分識別已變更"
@@ -1396,11 +1520,17 @@ msgstr "設定檔包含重複的顯示器功能"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "設定檔包含無法還原的功能"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} 無法使用"
+
 msgid "A driver operation is already running"
 msgstr "設定值服務已在執行"
 
 msgid "PC setup is not pending"
 msgstr "沒有待處理的電腦設定"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "無法讀取圖形驅動程式的啟動核心版本"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "在 x86_64 上準備 NVIDIA initramfs 需要 root"
@@ -1408,11 +1538,17 @@ msgstr "在 x86_64 上準備 NVIDIA initramfs 需要 root"
 msgid "The NVIDIA kernel is missing"
 msgstr "缺少 NVIDIA 核心"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "開機核心 {version} 沒有相符的已安裝模組"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "項目服務或路徑無效"
 
 msgid "Invalid initramfs path"
 msgstr "項目服務或路徑無效"
+
+msgid "Missing graphics driver initramfs"
+msgstr "缺少圖形驅動程式的 initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "移轉 NVIDIA 開機項目需要 root"
@@ -1432,6 +1568,20 @@ msgstr "開機選單產生器未產生任何項目"
 msgid "The package database is unreadable"
 msgstr "軟體套件資料庫無法讀取"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "切換圖形驅動程式需要已安裝的 x86_64 系統"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA 驅動程式並非支援所有偵測到的 NVIDIA 顯示卡"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER 尚未針對所有偵測到的 NVIDIA 顯示卡通過驗證"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "所選圖形驅動程式在套件倉庫中暫時無法使用"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "找不到 NVIDIA Standard 開機項目"
 
@@ -1449,6 +1599,12 @@ msgstr "無法讀取開機項目。"
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "核心未回報此 GPU 已解鎖"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} 拒絕了此操作"
+
+msgid "{executable} timed out"
+msgstr "{executable} 已逾時"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "此操作未定義授權規則"
@@ -1532,6 +1688,42 @@ msgstr "無法檢查系統的電源限制"
 
 msgid "A running application is blocking this power action"
 msgstr "執行中的應用程式封鎖了這個電源動作"
+
+msgid "The driver refused the power limit"
+msgstr "驅動程式拒絕此功率上限"
+
+msgid "Could not read back the power limit"
+msgstr "無法回讀功率上限"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "硬體未保留所要求的功率上限"
+
+msgid "Power limits are busy"
+msgstr "功率上限忙碌中"
+
+msgid "This power limit is no longer available"
+msgstr "此功率上限已無法使用"
+
+msgid "There is no original power limit to restore"
+msgstr "沒有可回復的原始功率上限"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "所要求的功率上限超出可調整範圍"
+
+msgid "Could not save the original power limit"
+msgstr "無法儲存原始功率上限"
+
+msgid "The power management tool failed"
+msgstr "電源管理工具執行失敗"
+
+msgid "The power management tool timed out"
+msgstr "電源管理工具逾時"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU 驅動程式無法使用"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} 不是已設定的印表機"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "這個映像缺少 CUPS 測試頁"
@@ -1638,110 +1830,21 @@ msgstr "已移除使用者，但 /home/.uflinux-removed/ 中仍有部分檔案�
 msgid "Install UFlinux on this computer"
 msgstr "在此電腦上安裝 UFlinux"
 
-msgid "This setting is unavailable for this device type"
-msgstr "此裝置類型不支援此設定"
+msgid "A PAM/elogind login session is required"
+msgstr "需要 PAM/elogind 登入工作階段"
 
-msgid "Pointer speed is out of range"
-msgstr "指標速度超出範圍"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "即時安裝程式異常結束。正在啟動桌面。"
 
-msgid "Scroll speed is out of range"
-msgstr "捲動速度超出範圍"
+#~ msgid "remaining space"
+#~ msgstr "剩餘空間"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "無法讀取圖形驅動程式的啟動核心版本"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux 將下載 NVIDIA 驅動程式。設定完成後重新啟動以使用它。預設核心仍可在"
+#~ "開機選單中使用。"
 
-msgid "Missing graphics driver initramfs"
-msgstr "缺少圖形驅動程式的 initramfs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "切換圖形驅動程式需要已安裝的 x86_64 系統"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA 驅動程式並非支援所有偵測到的 NVIDIA 顯示卡"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER 尚未針對所有偵測到的 NVIDIA 顯示卡通過驗證"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "所選圖形驅動程式在套件倉庫中暫時無法使用"
-
-msgid "The driver refused the power limit"
-msgstr "驅動程式拒絕此功率上限"
-
-msgid "Could not read back the power limit"
-msgstr "無法回讀功率上限"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "硬體未保留所要求的功率上限"
-
-msgid "Power limits are busy"
-msgstr "功率上限忙碌中"
-
-msgid "This power limit is no longer available"
-msgstr "此功率上限已無法使用"
-
-msgid "There is no original power limit to restore"
-msgstr "沒有可回復的原始功率上限"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "所要求的功率上限超出可調整範圍"
-
-msgid "Could not save the original power limit"
-msgstr "無法儲存原始功率上限"
-
-msgid "The power management tool failed"
-msgstr "電源管理工具執行失敗"
-
-msgid "The power management tool timed out"
-msgstr "電源管理工具逾時"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU 驅動程式無法使用"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft 和 OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft 和 Blender"
-
-msgid "Photography & Design"
-msgstr "攝影與設計"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft、LightCraft 和 VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "排版與出版"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft、FigCraft 和 PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "影片、動畫與音訊"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft 和 LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD 與製造"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft 和 MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "辦公與生產力"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft、GridCraft、DeckCraft 和 NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "視窗規則無效"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "鍵盤快捷鍵無效或重複"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "啟用 HDR 前請先關閉 6 位元色彩"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "此顯示器無法使用要求的色彩模式"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "這個合成器無法使用 VRR 控制"

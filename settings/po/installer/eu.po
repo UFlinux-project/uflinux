@@ -24,6 +24,9 @@ msgstr "Instalatzailearen eskaera handiegia da"
 msgid "Another UFlinux installation is already running"
 msgstr "Beste UFlinux instalazio bat dagoeneko martxan dago"
 
+msgid "Drive is in use"
+msgstr "Unitatea erabileran dago"
+
 msgid "Unsupported drive"
 msgstr "Euskaraz ez den unitatea"
 
@@ -32,9 +35,6 @@ msgstr "Unitatea irakurtzeko soilik da"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Unitateak muntatutako fitxategi-sistemak edo bizi-medioak ditu"
-
-msgid "Drive is in use"
-msgstr "Unitatea erabileran dago"
 
 msgid "Could not verify drive availability"
 msgstr "Ezin izan da unitatearen eskuragarritasuna egiaztatu"
@@ -92,6 +92,9 @@ msgstr "Sistemaren paketeak eta kargagailua instalatzen"
 
 msgid "Finishing installation"
 msgstr "Instalazioa amaitzen"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Ezin izan da instalazioko fitxategi-sistema bat desmuntatu"
 
 msgid "Installation complete"
 msgstr "Instalazioa osatu da"
@@ -180,8 +183,8 @@ msgstr "PReP partizioa (8 MiB) eta abiarazte biltegiratze-sistema (1 GiB)"
 msgid "New partitions"
 msgstr "Partizio berriak"
 
-msgid "remaining space"
-msgstr "gainerako espazioa"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM pool mehea (geratzen den espazioa)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Instalazioaren eta trukatzearen ondorengo aske-espazio estimatua"
@@ -199,16 +202,17 @@ msgstr "Teklatu-disposizioa"
 msgid "Account"
 msgstr "Kontua"
 
+msgid "Personalize your desktop"
+msgstr "Pertsonalizatu zure mahaigaina"
+
+msgid "Light"
+msgstr "Argia"
+
+msgid "Dark"
+msgstr "Iluna"
+
 msgid "None"
 msgstr "Bat ere ez"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinuxek NVIDIA gidaria deskargatuko du. Berrabiarazi konfigurazioaren "
-"ondoren erabiltzeko. Nukleo estandarra abiarazte-menuan eskuragarri geratzen "
-"da."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -307,6 +311,44 @@ msgstr "Gehiegindako softwarea"
 msgid "Could not install optional software"
 msgstr "Ezin izan da aukerako softwarea instalatu"
 
+msgid "Photography & Design"
+msgstr "Argazkigintza & Diseinua"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft eta VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Maketazioa eta Argitalpena"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft eta PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Bideoa, Animazioa eta Audioa"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft eta LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft eta OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD eta Fabrikazioa"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft eta MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft eta Blender"
+
+msgid "Office and Productivity"
+msgstr "Bulegoa eta Produktibitatea"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft eta NoteCraft"
+
 msgid "Development"
 msgstr "Garapena"
 
@@ -393,6 +435,15 @@ msgstr "Pasahitza"
 msgid "Repeat password"
 msgstr "Errepikatu pasahitza"
 
+msgid "Desktop layout"
+msgstr "Mahaigainaren diseinua"
+
+msgid "Theme"
+msgstr "Gaia"
+
+msgid "Color mode"
+msgstr "Kolore-modua"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Ez"
@@ -462,6 +513,15 @@ msgstr "↑↓ Mugitu · ←→ Aldatu · Enter/Zuriunea Aktibatu"
 msgid "English installer · selected language will be installed"
 msgstr "Ingelesezko instalatzailea · hautatutako hizkuntza instalatuko da"
 
+msgid "The live session is required"
+msgstr "Bizi-saioa behar da"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui-k terminal interaktiboa behar du"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Erabilera: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Bilatu"
@@ -495,6 +555,9 @@ msgstr "Konektatu sare batera"
 msgid "Network"
 msgstr "Sarea"
 
+msgid "Steps"
+msgstr "Ukituak"
+
 msgid "Try UFlinux"
 msgstr "Saiatu UFlinux"
 
@@ -504,11 +567,14 @@ msgstr "Arakatu live mahaigainea UFlinux instalatu gabe."
 msgid "Installation details"
 msgstr "Instalazio-xehetasunak"
 
-msgid "Steps"
-msgstr "Ukituak"
-
 msgid "Return to installer"
 msgstr "Itzuli instalatzailera"
+
+msgid "Use defaults"
+msgstr "Erabili lehenetsiak"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Modu iluna UFlinuxen diseinuarekin eta gaiarekin"
 
 msgid "Power"
 msgstr "Energia"
@@ -633,7 +699,6 @@ msgstr "Deskonektatuta"
 msgid "Remove"
 msgstr "Kendu"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -646,6 +711,15 @@ msgstr "Kendu VPN konexio hau?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigurazioan [Interface] balioa falta da"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigurazioak [Peer] balio bat falta du"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurazioak ez du [Peer] amaiera-punturik"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] amaiera-puntuak ez du ostatalarik"
 
 msgid "Open"
 msgstr "Ireki"
@@ -662,7 +736,6 @@ msgstr "Konfigurazioak UTF-8 testua izan behar du"
 msgid "The configuration file is too large"
 msgstr "Konfigurazio-fitxategia handiegia da"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -727,7 +800,6 @@ msgstr "Ez da Wi-Fi sare bat ere aurkitu"
 msgid "No wired connections"
 msgstr "Ez dago kablezko konektaketarik"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} sare gehiago ez dago zerrendatuta"
@@ -736,7 +808,6 @@ msgstr[1] "{count} sare gehiago ez daude zerrendatuta"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikazioa"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Konektatu {network}-ra"
 
@@ -758,7 +829,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Konexioa"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -836,7 +906,6 @@ msgstr "Bide gehigarriak…"
 msgid "Forget this connection"
 msgstr "Ahaztu konektatze hau"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -912,14 +981,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Kendu bidea"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} bidez · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ez dago bide aktiborik interfaze honetarako."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -935,6 +1002,17 @@ msgstr "Inportatu ziurtagiria edo gako pribatua"
 
 msgid "Cannot read certificate"
 msgstr "Ezin da ziurtagiria irakurri"
+
+msgid "Certificate must be PEM text"
+msgstr "Ziurtagiriak PEM testua izan behar du"
+
+msgid "Certificate file is too large"
+msgstr "Ziurtagiriaren fitxategia handiegia da"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Ezin izan da ziurtagiria/gakoa inportatu; erabili 128 KiB baino txikiagoa "
+"den PEM fitxategia"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Enpresako Wi-Fi"
@@ -1018,6 +1096,13 @@ msgstr "Piztu Wi-Fi bilatu aurretik"
 msgid "Connection disappeared"
 msgstr "Konexioak huts egin du"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan-ek {key} baztertu du {name}(e)ntzat. Aurreko eremuak jada aplikatuta "
+"egon daitezke; berrikusi konexioa."
+
 msgid "Not a networking operation"
 msgstr "Ez da sare-eragiketa bat"
 
@@ -1030,6 +1115,12 @@ msgstr "Autentifikazioa behar da"
 msgid "Invalid desktop preferences"
 msgstr "Mahaigaineko hobespen baliogabeak"
 
+msgid "Invalid window rule"
+msgstr "Leiho-arau baliogabea"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Teklatuko lasterbide baliogabea edo bikoitza"
+
 msgid "Missing parent directory"
 msgstr "Guraso-karpeta falta da"
 
@@ -1041,6 +1132,9 @@ msgstr "Konektatutako pantaila batek ere ez du erabilgarri den modurik"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Leihoen arteko tarteek 0 eta 128 pixel artekoak izan behar dute"
+
+msgid "Incoming"
+msgstr "Sartzen"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth zerbitzu bilaketak sdptool behar du"
@@ -1108,6 +1202,15 @@ msgstr "Aukeratu menu edo hidden boot_menu-rako"
 msgid "Boot configuration has not been read yet"
 msgstr "Abio-konfigurazioa okupatuta dago"
 
+msgid "Limited connectivity"
+msgstr "Konektibitate mugatua"
+
+msgid "Disconnecting…"
+msgstr "Deskonektatzen…"
+
+msgid "Unknown"
+msgstr "Ezezaguna"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ez dago erabilgarri"
 
@@ -1121,15 +1224,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Soinua ez dago erabilgarri"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · konektibitate mugatua"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}(e)ra konektatzen"
 
@@ -1139,31 +1239,35 @@ msgstr "Audioa ez dago erabilgarri"
 msgid "Sound muted"
 msgstr "Soinua"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Bolumena {volume}%"
 
 msgid "External power"
 msgstr "Kanpoko energia"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · kargatzen"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · deskargatzen"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · guztiz kargatuta"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · ez da kargatzen"
 
 msgid "Battery level unavailable"
 msgstr "Bateria maila ez dago erabilgarri"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ezarpen hau ez dago erabilgarri gailu mota honentzat"
+
+msgid "Pointer speed is out of range"
+msgstr "Kurtsorearen abiadura tarteaz kanpo dago"
+
+msgid "Scroll speed is out of range"
+msgstr "Korritze-abiadura tarteaz kanpo dago"
 
 msgid "Incomplete split"
 msgstr "Zatiketa osatu gabea"
@@ -1313,8 +1417,14 @@ msgstr "Pantailaren eskala, orientazio edo posizio baliogabea"
 msgid "Choose an advertised display mode"
 msgstr "Aukeratu iragarritako pantaila-modu bat"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR kontrola ez dago erabilgarri konposatzaile honetan"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Desaktibatu 6 biteko kolorea HDR gaitu aurretik"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Eskatutako kolore-modua ez dago pantaila honetan erabilgarri"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ez dago Adaptive-Sync modurik erabilgarri konexio honetan."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSIDak 1–32 byte izan behar ditu"
@@ -1352,6 +1462,12 @@ msgstr "Eman gehienez 64 karaktereko izena VPN konexioari"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN amaiera-puntua ez da ostalari-izen edo helbide baliozkoa"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ez da balio baliozko bat"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfigurazioak {required} falta du"
 
 msgid "Not a VPN action"
 msgstr "Ez da VPN-ekintza bat"
@@ -1419,6 +1535,9 @@ msgstr "Monitorearen hardwarera sartzeko root behar da"
 msgid "Invalid monitor request"
 msgstr "Modu baliogabea"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitoreko eragiketak huts egin du ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitoreak distira-tarte baliogabea itzuli du"
 
@@ -1432,8 +1551,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitoreak ez du eginbide honetarako kontrol idazgarririk eskaintzen"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitoreak {actual} jakinarazi du idatzi ondoren"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Balioa monitorearen kontrol-tarte onartutik kanpo dago"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Ez dago DDC/CI erantzunik DisplayPort MST bidez. Egiaztatu monitorearen "
+"DDC/CI ezarpena edo saiatu konekzio zuzen batez."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitorea deskonektatu da edo bere identitatea aldatu da"
@@ -1450,11 +1579,18 @@ msgstr "Profilak monitore-eginbide bikoiztua du"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profilak leheneratu ezin den eginbide bat du"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ez dago erabilgarri"
+
 msgid "A driver operation is already running"
 msgstr "Ezarpenen zerbitzua dagoeneko martxan dago"
 
 msgid "PC setup is not pending"
 msgstr "Ordenagailuaren konfigurazioa ez dago egiteke"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"Ezin izan da grafikoen kontrolagailuaren abiarazte kernel bertsioa irakurri"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs prestatzeak root behar du x86_64-n"
@@ -1462,11 +1598,18 @@ msgstr "NVIDIA initramfs prestatzeak root behar du x86_64-n"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA nukleoa falta da"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"{version} abio-kernelak ez du bat datorren kernel-modulurik instalatuta"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Elementuaren zerbitzu edo bidea baliogabea da"
 
 msgid "Invalid initramfs path"
 msgstr "Elementuaren zerbitzu edo bidea baliogabea da"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Grafiko-kontrolagailuaren initramfs falta da"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA abio-sarrerak migratzeko root behar da"
@@ -1486,6 +1629,25 @@ msgstr "Abio-menuaren sortzaileak ez du sarrerarik sortu"
 msgid "The package database is unreadable"
 msgstr "Paketeen datu-basea irakurtezina da"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Grafiko-kontrolagailuak aldatzeak x86_64 sistema instalatua eskatzen du"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA-k ez du detektatutako NVIDIA grafiko-txartel guztia onartzen"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER oraindik ez da ziurtatu detektatutako NVIDIA grafiko-txartel "
+"guztietarako"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Hautatutako kontrolatzaile grafikoa aldi baterako erabilgarri ez dago "
+"paketen biltegian"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Ezin izan da NVIDIA Standard abio-sarrera aurkitu"
 
@@ -1503,6 +1665,12 @@ msgstr "Ezin izan dira abioko sarrerak irakurri."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kernelak ez zuen GPU honen desblokeorik jakinarazi"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable}-k eragiketa baztertu du"
+
+msgid "{executable} timed out"
+msgstr "{executable}-k denbora-muga gainditu du"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ez da baimen-araurik zehaztu eragiketa honetarako"
@@ -1590,6 +1758,42 @@ msgstr "Ezin dira sistemaren energia-inhibidoreak aztertu"
 
 msgid "A running application is blocking this power action"
 msgstr "Abian dagoen aplikazio batek energia-ekintza hau blokeatzen du"
+
+msgid "The driver refused the power limit"
+msgstr "Kontrolagailuak potentzia-muga baztertu du"
+
+msgid "Could not read back the power limit"
+msgstr "Ezin izan da potentzia-muga berriro irakurri"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Hardwareak ez du eskatutako potentzia-muga mantendu"
+
+msgid "Power limits are busy"
+msgstr "Potentzia-mugak lanean daude"
+
+msgid "This power limit is no longer available"
+msgstr "Potentzia-muga hau jada ez dago erabilgarri"
+
+msgid "There is no original power limit to restore"
+msgstr "Ez dago leheneratzeko jatorrizko potentzia-mugarik"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Eskatutako potentzia-muga tarte doigarritik kanpo dago"
+
+msgid "Could not save the original power limit"
+msgstr "Ezin izan da jatorrizko potentzia-muga gorde"
+
+msgid "The power management tool failed"
+msgstr "Energia-kudeaketa tresiak huts egin du"
+
+msgid "The power management tool timed out"
+msgstr "Energia-kudeaketa tresiak denbora-muga gainditu du"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU kontrolagailua ez dago erabilgarri"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ez da konfiguratutako inprimagailua"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "CUPS probako orria falta da irudi honetan"
@@ -1710,110 +1914,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Instalatu UFlinux ordenagailu honetan"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ezarpen hau ez dago erabilgarri gailu mota honentzat"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind saio bat behar da"
 
-msgid "Pointer speed is out of range"
-msgstr "Kurtsorearen abiadura tarteaz kanpo dago"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Bizi-instalatzailea ustekabean itxi da. Mahaigaina abiarazten."
 
-msgid "Scroll speed is out of range"
-msgstr "Korritze-abiadura tarteaz kanpo dago"
+#~ msgid "remaining space"
+#~ msgstr "gainerako espazioa"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Ezin izan da grafikoen kontrolagailuaren abiarazte kernel bertsioa irakurri"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinuxek NVIDIA gidaria deskargatuko du. Berrabiarazi konfigurazioaren "
+#~ "ondoren erabiltzeko. Nukleo estandarra abiarazte-menuan eskuragarri "
+#~ "geratzen da."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Grafiko-kontrolagailuaren initramfs falta da"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafiko-kontrolagailuak aldatzeak x86_64 sistema instalatua eskatzen du"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA-k ez du detektatutako NVIDIA grafiko-txartel guztia onartzen"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER oraindik ez da ziurtatu detektatutako NVIDIA grafiko-txartel guztietarako"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Hautatutako kontrolatzaile grafikoa aldi baterako erabilgarri ez dago paketen biltegian"
-
-msgid "The driver refused the power limit"
-msgstr "Kontrolagailuak potentzia-muga baztertu du"
-
-msgid "Could not read back the power limit"
-msgstr "Ezin izan da potentzia-muga berriro irakurri"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Hardwareak ez du eskatutako potentzia-muga mantendu"
-
-msgid "Power limits are busy"
-msgstr "Potentzia-mugak lanean daude"
-
-msgid "This power limit is no longer available"
-msgstr "Potentzia-muga hau jada ez dago erabilgarri"
-
-msgid "There is no original power limit to restore"
-msgstr "Ez dago leheneratzeko jatorrizko potentzia-mugarik"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Eskatutako potentzia-muga tarte doigarritik kanpo dago"
-
-msgid "Could not save the original power limit"
-msgstr "Ezin izan da jatorrizko potentzia-muga gorde"
-
-msgid "The power management tool failed"
-msgstr "Energia-kudeaketa tresiak huts egin du"
-
-msgid "The power management tool timed out"
-msgstr "Energia-kudeaketa tresiak denbora-muga gainditu du"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU kontrolagailua ez dago erabilgarri"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft eta OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft eta Blender"
-
-msgid "Photography & Design"
-msgstr "Argazkigintza & Diseinua"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft eta VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Maketazioa eta Argitalpena"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft eta PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Bideoa, Animazioa eta Audioa"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft eta LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD eta Fabrikazioa"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft eta MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Bulegoa eta Produktibitatea"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft eta NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Leiho-arau baliogabea"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Teklatuko lasterbide baliogabea edo bikoitza"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Desaktibatu 6 biteko kolorea HDR gaitu aurretik"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Eskatutako kolore-modua ez dago pantaila honetan erabilgarri"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR kontrola ez dago erabilgarri konposatzaile honetan"

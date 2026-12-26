@@ -68,8 +68,30 @@ msgstr "कुञ्जीपाटी लेआउट"
 msgid "Account"
 msgstr "खाता"
 
+msgid "Personalize your desktop"
+msgstr "अपनो डेस्कटप व्यक्तिगत बनाउनुहोस्"
+
+msgid "Light"
+msgstr "उज्यालो"
+
+msgid "Dark"
+msgstr "गाढा"
+
 msgid "None"
 msgstr "कुनै पनि होइन"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux ले NVIDIA ड्राइभर डाउनलोड गर्नेछ। यसलाई प्रयोग गर्न सेटअप पछि"
+"रिस्टार्ट गर्नुहोस्। स्टक कर्नेल बूट मेनुमा उपलब्ध रहन्छ।"
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "अफलाइन। NVIDIA ड्राइभर पछि सेटिङबाट स्थापना गर्नुहोस्।"
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA ग्राफिक्स भेटियो"
 
 msgid "Invalid user name"
 msgstr "अमान्य प्रयोगकर्ता नाम"
@@ -137,6 +159,44 @@ msgstr "छुट्टा पार गरिएको सफ्टवेयर
 
 msgid "Could not install optional software"
 msgstr "वैकल्पिक सफ्टवेयर स्थापना गर्न सकिएन"
+
+msgid "Photography & Design"
+msgstr "फोटोग्राफी & डिजाइन"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft र VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "लेआउट र प्रकाशन"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft र PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "भिडियो, एनिमेसन र अडियो"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft र LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft र OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "त्रिआयामी CAD र निर्माण"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft र MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft र Blender"
+
+msgid "Office and Productivity"
+msgstr "कार्यालय र उत्पादकता"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft र NoteCraft"
 
 msgid "Development"
 msgstr "विकास"
@@ -224,6 +284,15 @@ msgstr "पासवर्ड"
 msgid "Repeat password"
 msgstr "पासवर्ड दोहोर्नुहोस्"
 
+msgid "Desktop layout"
+msgstr "डेस्कटप लेआउट"
+
+msgid "Theme"
+msgstr "थिम"
+
+msgid "Color mode"
+msgstr "रङ मोड"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "पछाडि"
@@ -262,6 +331,12 @@ msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
 msgstr "सेटअप अङ्ग्रेजीमा जारी रहनेछ। डेस्कटपमा तपाईंले छानेको भाषा प्रयोग हुनेछ।"
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui लाई अन्तरक्रियात्मक टर्मिनल चाहिन्छ"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "प्रयोग: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "खोजी गर्नुहोस्"
 
@@ -279,6 +354,12 @@ msgstr "कीबोर्ड लेआउट उपलब्ध छैन"
 
 msgid "Sign in with your new account to continue."
 msgstr "अघि बढ्न नयाँ खाताबाट लग इन गर्नुहोस्।"
+
+msgid "Use defaults"
+msgstr "डिफाल्ट प्रयोग गर्नुहोस्"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux लेआउट र थिमसहित गाढा मोड"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux सेटअप"
@@ -423,7 +504,6 @@ msgstr "विच्छेदित"
 msgid "Remove"
 msgstr "हटाउने"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -436,6 +516,15 @@ msgstr "यो VPN जडान हटाउने?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "कन्फिगरेसनमा [Interface] मान छैन"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "कन्फिगरेसनमा [Peer] मान छैन"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "कन्फिगरेसनमा [Peer] एन्डपोइन्ट छैन"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] एन्डपोइन्टमा होस्ट छैन"
 
 msgid "Open"
 msgstr "खोल्नुहोस्"
@@ -452,7 +541,6 @@ msgstr "कन्फिगरेसन UTF-8 पाठ हुनुपर्छ"
 msgid "The configuration file is too large"
 msgstr "कन्फिगरेसन फाइल धेरै ठूलो छ"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -516,7 +604,6 @@ msgstr "कुनै Wi-Fi नेटवर्कहरू फेला परे
 msgid "No wired connections"
 msgstr "कुनै तारबद्ध जडानहरू छैनन्"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "अरू {count} नेटवर्क सूचीमा छैन"
@@ -525,7 +612,6 @@ msgstr[1] "अरू {count} नेटवर्कहरू सूचीमा �
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi प्रमाणीकरण"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} मा जडान गर्नुहोस्"
 
@@ -546,7 +632,6 @@ msgstr "खुला नेटवर्कका लागि पासवर्
 msgid "Connection"
 msgstr "जडान"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -621,7 +706,6 @@ msgstr "अतिरिक्त मार्गहरू…"
 msgid "Forget this connection"
 msgstr "यो कनेक्सन बिर्सनुहोस्"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -696,14 +780,12 @@ msgstr "मेट्रिक"
 msgid "Remove route"
 msgstr "मार्ग हटाउनुहोस्"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} मार्फत · मेट्रिक {metric}"
 
 msgid "No active routes for this interface."
 msgstr "यो इन्टरफेसका लागि कुनै सक्रिय मार्गहरू छैनन्।"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -719,6 +801,17 @@ msgstr "प्रमाणपत्र वा निजी कुञ्जी �
 
 msgid "Cannot read certificate"
 msgstr "प्रमाणपत्र पढ्न सकिएन"
+
+msgid "Certificate must be PEM text"
+msgstr "प्रमाणपत्र PEM पाठ हुनुपर्छ"
+
+msgid "Certificate file is too large"
+msgstr "प्रमाणपत्र फाइल धेरै ठूलो छ"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"प्रमाणपत्र/कुञ्जी आयात गर्न सकिएन; 128 KiB भन्दा सानो PEM फाइल प्रयोग "
+"गर्नुहोस्"
 
 msgid "Enterprise Wi-Fi"
 msgstr "उद्यम Wi-Fi"
@@ -773,38 +866,27 @@ msgstr "मूल प्रयोगकर्ता नामसहित से
 msgid "Choose a user name that is not already in use"
 msgstr "पहिले नै प्रयोगमा नभएको प्रयोगकर्ता नाम छान्नुहोस्"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft र OBS Studio"
+msgid "Limited connectivity"
+msgstr "सीमित कनेक्टिभिटी"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft र Blender"
+msgid "Disconnecting…"
+msgstr "जडान तोडिँदैछ…"
 
-msgid "Photography & Design"
-msgstr "फोटोग्राफी & डिजाइन"
+msgid "Unknown"
+msgstr "अज्ञात"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft र VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan अनुपलब्ध"
 
-msgid "Layout and Publishing"
-msgstr "लेआउट र प्रकाशन"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"लुकेको नेटवर्क फेला परेन। यसको नाम, संकेत र रेडियो अवस्था जाँच्नुहोस्,"
+"त्यसपछि फेरि स्क्यान गर्नुहोस्।"
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft र PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN अनुपलब्ध"
 
-msgid "Video, Animation and Audio"
-msgstr "भिडियो, एनिमेसन र अडियो"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft र LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "त्रिआयामी CAD र निर्माण"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft र MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "कार्यालय र उत्पादकता"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft र NoteCraft"
+msgid "Not a networking operation"
+msgstr "सञ्जालन कार्य होइन"

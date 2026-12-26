@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Pəncərə aralıqları 0 ilə 128 piksel arasında olmalıdır"
 
+msgid "Incoming"
+msgstr "Gələn"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth xidmət axtarışı üçün sdptool lazımdır"
 
@@ -70,6 +73,18 @@ msgstr "Pəncərə"
 msgid "Area"
 msgstr "Sahə"
 
+msgid "No audio"
+msgstr "Səs yoxdur"
+
+msgid "System output"
+msgstr "Sistem çıxışı"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Sistem çıxışı və mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver, balanced və ya performance seçin"
 
@@ -91,8 +106,32 @@ msgstr "boot_menu üçün menu və ya hidden seçin"
 msgid "Boot configuration has not been read yet"
 msgstr "Yükləmə konfiqurasiyası məşğuldur"
 
+msgid "Missing video bus"
+msgstr "Vídeo magistralı çatışmır"
+
+msgid "Video pipeline timed out"
+msgstr "Vídeo kanalının vaxtı bitdi"
+
+msgid "No video received"
+msgstr "Vídeo alınmadı"
+
+msgid "{program} is not installed"
+msgstr "{program} quraşdırılmayıb"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire icra qovluğu çatışmır"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire-ə qoşulmaq mümkün deyil: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Qeydedicini başlatmaq mümkün deyil: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Qeydə alıcı heç bir video yazmadı"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Qeydedici uğursuz oldu (çıxış {code})"
 
 msgid "Recording was interrupted"
 msgstr "Video yazılışı yarımda kəsildi"
@@ -100,85 +139,8 @@ msgstr "Video yazılışı yarımda kəsildi"
 msgid "Recorder exited before the request finished"
 msgstr "Yazıcı, tələb bitməzdən əvvəl dayandı"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "Ekran çəkilişi üçün layer shell-i olan Wayland sessiyası tələb olunur"
-
-msgid "No screen available"
-msgstr "Ekran mövcud deyil"
-
-msgid "Capture failed"
-msgstr "Çəkiliş alınmadı"
-
-msgid "Capture was interrupted"
-msgstr "Çəkiliş yarımda kəsildi"
-
-msgid "Screen recording"
-msgstr "Ekran qeydi"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "WebM aparat kodlayıcısı mövcud olmadığı üçün MP4 kimi saxlanılır."
-
-msgid "--delay needs a value"
-msgstr "--delay üçün dəyər tələb olunur"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "yaramaz gecikmə: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "gecikmə ən çoxu {max} saniyə olmalıdır"
-
-msgid "--target needs a value"
-msgstr "--target üçün dəyər tələb olunur"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target üçün --screenshot və ya --record tələb olunur"
-
-msgid "Start Recording"
-msgstr "Yazımı Başlat"
-
-msgid "Capture"
-msgstr "Yaxala"
-
-msgid "Screenshot"
-msgstr "Ekran görüntüsü"
-
-msgid "Record"
-msgstr "Yaz"
-
-msgid "Drag to select an area"
-msgstr "Sahə seçmək üçün sürükləyin"
-
-msgid "Finding windows…"
-msgstr "Pəncərələr axtarılır…"
-
-msgid "Cancel"
-msgstr "Ləğv et"
-
-msgid "No windows available"
-msgstr "Mövcud pəncərə yoxdur"
-
-msgid "Bad GetState reply"
-msgstr "GetState cavabı səhvdir"
-
-msgid "Screen Capture"
-msgstr "Ekran Yaxalama"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Ekran görüntüsü götürün və ya ekranı yazın"
-
-msgid "No audio"
-msgstr "Səs yoxdur"
-
-msgid "System output"
-msgstr "Sistem çıxışı"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Sistem çıxışı və mikrofon"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Qeydedicinin gözlənilməz cavabı: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -189,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -212,11 +175,66 @@ msgstr ""
 "  --silent                      Uğursuzluqda bildiriş göstərmə\n"
 "  -h, --help                    Bu köməyi göstər\n"
 "\n"
-"Ekran görüntüləri və qeydlər Ayarlarda təyin olunmuş qovluqdan istifadə edir.\n"
+"Ekran görüntüləri və qeydlər Ayarlarda təyin olunmuş qovluqdan istifadə "
+"edir.\n"
 "Qeydi tapşırıq panelindən idarə edin."
+
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "Ekran çəkilişi üçün layer shell-i olan Wayland sessiyası tələb olunur"
+
+msgid "No screen available"
+msgstr "Ekran mövcud deyil"
+
+msgid "Capture failed"
+msgstr "Çəkiliş alınmadı"
+
+msgid "Capture was interrupted"
+msgstr "Çəkiliş yarımda kəsildi"
+
+msgid "Screen recording"
+msgstr "Ekran qeydi"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "WebM aparat kodlayıcısı mövcud olmadığı üçün MP4 kimi saxlanılır."
+
+msgid "--delay needs a value"
+msgstr "--delay üçün dəyər tələb olunur"
+
+msgid "invalid delay: {value}"
+msgstr "yaramaz gecikmə: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "gecikmə ən çoxu {max} saniyə olmalıdır"
+
+msgid "--target needs a value"
+msgstr "--target üçün dəyər tələb olunur"
+
+msgid "unknown option: {option}"
+msgstr "naməlum seçim: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target üçün --screenshot və ya --record tələb olunur"
+
+msgid "unknown target: {target}"
+msgstr "naməlum hədəf: {target}"
+
+msgid "Drag to select an area"
+msgstr "Sahə seçmək üçün sürükləyin"
+
+msgid "Start Recording"
+msgstr "Yazımı Başlat"
+
+msgid "Capture"
+msgstr "Yaxala"
 
 msgid "Display"
 msgstr "Ekran"
+
+msgid "Screenshot"
+msgstr "Ekran görüntüsü"
+
+msgid "Record"
+msgstr "Yaz"
 
 msgid "Capture options"
 msgstr "Çəkiliş seçimləri"
@@ -229,3 +247,150 @@ msgstr "Gecikmə (saniyə)"
 
 msgid "Audio"
 msgstr "Səs"
+
+msgid "Cancel"
+msgstr "Ləğv et"
+
+msgid "Finding windows…"
+msgstr "Pəncərələr axtarılır…"
+
+msgid "Window discovery was interrupted"
+msgstr "Pəncərə aşkarlanması kəsildi"
+
+msgid "No windows available"
+msgstr "Mövcud pəncərə yoxdur"
+
+msgid "Bad GetState reply"
+msgstr "GetState cavabı səhvdir"
+
+msgid "A screen recording is already running"
+msgstr "Ekran qeydi artıq icra olunur"
+
+msgid "Missing session object"
+msgstr "Sessiya obyekti çatışmır"
+
+msgid "Missing display connector"
+msgstr "Ekran konnektoru çatışmır"
+
+msgid "Missing stream object"
+msgstr "Cərəyan obyekti çatışmır"
+
+msgid "Capture source disappeared"
+msgstr "Çəkiliş mənbəyi yoxa çıxdı"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire cərəyanı əlçatan deyil"
+
+msgid "Missing video pipeline"
+msgstr "Video kanalı çatışmır"
+
+msgid "Missing video output"
+msgstr "Video çıxışı çatışmır"
+
+msgid "Missing crop filter"
+msgstr "Kəsmə filtri çatışmır"
+
+msgid "Missing video canvas"
+msgstr "Video kətanı çatışmır"
+
+msgid "Missing crop input"
+msgstr "Kəsmə girişi çatışmır"
+
+msgid "Untitled window"
+msgstr "Adsız pencere"
+
+msgid "The selected window was closed"
+msgstr "Seçilmiş pəncərə bağlandı"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Ekran görüntüsü WebP kimi kodlaşdırıla bilmədi"
+
+msgid "Invalid window list"
+msgstr "Pəncər siyahısı yanlışdır"
+
+msgid "Capture cancelled"
+msgstr "Şəkil götürmə ləğv edildi"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire kadri əlçatan deyil"
+
+msgid "Invalid window crop"
+msgstr "Pəncərə kəsiyi yanlışdır"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadr çəkmə həddini aşıb"
+
+msgid "Invalid window stride"
+msgstr "Pəncərə addımı yanlışıdır"
+
+msgid "Missing capture pipeline"
+msgstr "Tuta kanal çatışmır"
+
+msgid "Missing frame sink"
+msgstr "Kadr qəbuledicisi çatışmır"
+
+msgid "No frame format"
+msgstr "Kadr formatı yoxdur"
+
+msgid "No frame"
+msgstr "Kadr yoxdur"
+
+msgid "Invalid capture region"
+msgstr "Tutma sahəsi yanlışıdır"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire kadrı kəsilib"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Bu kompozitorda pəncərə çəkilişi mövcud deyil"
+
+msgid "Window capture unavailable"
+msgstr "Pəncərə çəkilişi mövcud deyil"
+
+msgid "Screen capture unavailable"
+msgstr "Ekran çəkilişi mövcud deyil"
+
+msgid "The selected screen is unavailable"
+msgstr "Seçilmiş ekran mövcud deyil"
+
+msgid "Image capture unavailable"
+msgstr "Şəkil çəkilişi mövcud deyil"
+
+msgid "Shared memory unavailable"
+msgstr "Paylaşılan yaddaş mövcud deyil"
+
+msgid "Source exceeds capture size limit"
+msgstr "Mənbə çəkiliş ölçüsü limitini aşıır"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Mənbə aşağı yaddaşda önizləmə limitini aşıır"
+
+msgid "Unsupported capture format"
+msgstr "Dəstəklənməyən çəkiliş formatı"
+
+msgid "Capture stopped"
+msgstr "Çəkiliş dayandırıldı"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Çəkiliş buferi ayrıla bilmir"
+
+msgid "Cannot map capture buffer"
+msgstr "Çəkiliş buferi yaddaşa xəritələnə bilmir"
+
+msgid "Unsupported capture transform"
+msgstr "Dəstəklənməyən çəkiliş çevrilməsi"
+
+msgid "Cancelled"
+msgstr "Ləğv edildi"
+
+msgid "Capture timed out"
+msgstr "Çəkilişin vaxtı bitdi"
+
+msgid "Wayland disconnected"
+msgstr "Wayland bağlantısı kəsildi"
+
+msgid "Screen Capture"
+msgstr "Ekran Yaxalama"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Ekran görüntüsü götürün və ya ekranı yazın"

@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ช่องว่างระหว่างหน้าต่างต้องอยู่ระหว่าง 0 ถึง 128 พิกเซล"
 
+msgid "Incoming"
+msgstr "ขาเข้า"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "การหาบริการ Bluetooth ต้องใช้ sdptool"
 
@@ -70,6 +73,18 @@ msgstr "หน้าต่าง"
 msgid "Area"
 msgstr "พื้นที่"
 
+msgid "No audio"
+msgstr "ไม่มีเสียง"
+
+msgid "System output"
+msgstr "เอาต์พุตของระบบ"
+
+msgid "Microphone"
+msgstr "ไมโครโฟน"
+
+msgid "System output and microphone"
+msgstr "เอาต์พุตของระบบและไมโครโฟน"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "เลือกประหยัดพลังงาน สมดุล หรือประสิทธิภาพ"
 
@@ -91,8 +106,32 @@ msgstr "เลือก boot_menu เป็น menu หรือ hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "การตั้งค่าการบูตกำลังถูกใช้งาน"
 
+msgid "Missing video bus"
+msgstr "ไม่มีบัสวิดีโอ"
+
+msgid "Video pipeline timed out"
+msgstr "ไปป์ไลน์วิดีโอหมดเวลา"
+
+msgid "No video received"
+msgstr "ไม่ได้รับวิดีโอ"
+
+msgid "{program} is not installed"
+msgstr "ไม่ได้ติดตั้ง {program}"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "ไม่พบไดเรกทอรีเวลาทำงานของ PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "เชื่อมต่อ PipeWire ไม่ได้: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "เริ่มบันทึกไม่ได้: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "โปรแกรมบันทึกไม่ได้เขียนวิดีโอใดๆ"
+
+msgid "Recorder failed (exit {code})"
+msgstr "การบันทึกผิดพลาด (ออก {code})"
 
 msgid "Recording was interrupted"
 msgstr "การบันทึกถูกขัดจังหวะ"
@@ -100,90 +139,8 @@ msgstr "การบันทึกถูกขัดจังหวะ"
 msgid "Recorder exited before the request finished"
 msgstr "โปรแกรมบันทึกออกก่อนที่คำขอจะเสร็จสิ้น"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "การจับภาพหน้าจอต้องใช้เซสชัน Wayland ที่มี layer shell"
-
-msgid "No screen available"
-msgstr "ไม่มีหน้าจอพร้อมใช้งาน"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture failed"
-msgstr "จับภาพไม่สำเร็จ"
-
-msgid "Capture was interrupted"
-msgstr "การจับภาพถูกขัดจังหวะ"
-
-msgid "Screen recording"
-msgstr "การบันทึกหน้าจอ"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "กำลังบันทึกเป็น MP4 เนื่องจากไม่มีตัวเข้ารหัสฮาร์ดแวร์ WebM"
-
-msgid "--delay needs a value"
-msgstr "--delay ต้องการค่า"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "ระยะเวลาหน่วงไม่ถูกต้อง: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "ระยะเวลาหน่วงต้องไม่เกิน {max} วินาที"
-
-msgid "--target needs a value"
-msgstr "--target ต้องการค่า"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target ต้องการ --screenshot หรือ --record"
-
-msgid "Start Recording"
-msgstr "เริ่มบันทึก"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture"
-msgstr "จับภาพ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screenshot"
-msgstr "ภาพหน้าจอ"
-
-msgid "Record"
-msgstr "บันทึก"
-
-msgid "Drag to select an area"
-msgstr "ลากเพื่อเลือกพื้นที่"
-
-msgid "Finding windows…"
-msgstr "กำลังค้นหาหน้าต่าง…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ยกเลิก"
-
-msgid "No windows available"
-msgstr "ไม่มีหน้าต่างพร้อมใช้งาน"
-
-msgid "Bad GetState reply"
-msgstr "การตอบกลับ GetState ไม่ถูกต้อง"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "จับภาพหน้าจอ"
-
-msgid "Take a screenshot or record the screen"
-msgstr "ถ่ายภาพหน้าจอหรือบันทึกหน้าจอ"
-
-msgid "No audio"
-msgstr "ไม่มีเสียง"
-
-msgid "System output"
-msgstr "เอาต์พุตของระบบ"
-
-msgid "Microphone"
-msgstr "ไมโครโฟน"
-
-msgid "System output and microphone"
-msgstr "เอาต์พุตของระบบและไมโครโฟน"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "การตอบกลับจากเครื่องบันทึกที่ไม่คาดคิด: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -194,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -220,8 +178,65 @@ msgstr ""
 "ภาพหน้าจอและวิดีโอที่บันทึกจะใช้โฟลเดอร์ที่ตั้งไว้ในการตั้งค่า\n"
 "ควบคุมการบันทึกจากแถบงาน"
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "การจับภาพหน้าจอต้องใช้เซสชัน Wayland ที่มี layer shell"
+
+msgid "No screen available"
+msgstr "ไม่มีหน้าจอพร้อมใช้งาน"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture failed"
+msgstr "จับภาพไม่สำเร็จ"
+
+msgid "Capture was interrupted"
+msgstr "การจับภาพถูกขัดจังหวะ"
+
+msgid "Screen recording"
+msgstr "การบันทึกหน้าจอ"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "กำลังบันทึกเป็น MP4 เนื่องจากไม่มีตัวเข้ารหัสฮาร์ดแวร์ WebM"
+
+msgid "--delay needs a value"
+msgstr "--delay ต้องการค่า"
+
+msgid "invalid delay: {value}"
+msgstr "ระยะเวลาหน่วงไม่ถูกต้อง: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "ระยะเวลาหน่วงต้องไม่เกิน {max} วินาที"
+
+msgid "--target needs a value"
+msgstr "--target ต้องการค่า"
+
+msgid "unknown option: {option}"
+msgstr "ไม่รู้จักตัวเลือก: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target ต้องการ --screenshot หรือ --record"
+
+msgid "unknown target: {target}"
+msgstr "ไม่รู้จักเป้าหมาย: {target}"
+
+msgid "Drag to select an area"
+msgstr "ลากเพื่อเลือกพื้นที่"
+
+msgid "Start Recording"
+msgstr "เริ่มบันทึก"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture"
+msgstr "จับภาพ"
+
 msgid "Display"
 msgstr "ดิสเพลย์"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screenshot"
+msgstr "ภาพหน้าจอ"
+
+msgid "Record"
+msgstr "บันทึก"
 
 msgid "Capture options"
 msgstr "ตัวเลือกการจับภาพ"
@@ -234,3 +249,152 @@ msgstr "หน่วงเวลา (วินาที)"
 
 msgid "Audio"
 msgstr "เสียง"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ยกเลิก"
+
+msgid "Finding windows…"
+msgstr "กำลังค้นหาหน้าต่าง…"
+
+msgid "Window discovery was interrupted"
+msgstr "การค้นหาหน้าต่างถูกขัดจังหวะ"
+
+msgid "No windows available"
+msgstr "ไม่มีหน้าต่างพร้อมใช้งาน"
+
+msgid "Bad GetState reply"
+msgstr "การตอบกลับ GetState ไม่ถูกต้อง"
+
+msgid "A screen recording is already running"
+msgstr "มีการบันทึกหน้าจอกำลังทำงานอยู่แล้ว"
+
+msgid "Missing session object"
+msgstr "ไม่พบอ็อบเจกต์เซสชัน"
+
+msgid "Missing display connector"
+msgstr "ไม่พบตัวเชื่อมต่อดิสเพลย์"
+
+msgid "Missing stream object"
+msgstr "ไม่พบอ็อบเจกต์สตรีม"
+
+msgid "Capture source disappeared"
+msgstr "แหล่งจับภาพหายไป"
+
+msgid "PipeWire stream unavailable"
+msgstr "สตรีม PipeWire ไม่พร้อมใช้งาน"
+
+msgid "Missing video pipeline"
+msgstr "ไม่พบไปป์ไลน์วิดีโอ"
+
+msgid "Missing video output"
+msgstr "ไม่พบเอาต์พุตวิดีโอ"
+
+msgid "Missing crop filter"
+msgstr "ไม่พบฟิลเตอร์ครอป"
+
+msgid "Missing video canvas"
+msgstr "ไม่พบแคนวาสวิดีโอ"
+
+msgid "Missing crop input"
+msgstr "ไม่พบอินพุตครอป"
+
+msgid "Untitled window"
+msgstr "หน้าต่างไม่มีชื่อ"
+
+msgid "The selected window was closed"
+msgstr "หน้าต่างที่เลือกถูกปิดไปแล้ว"
+
+msgid "Could not encode WebP screenshot"
+msgstr "เข้ารหัสภาพหน้าจอ WebP ไม่ได้"
+
+msgid "Invalid window list"
+msgstr "รายการหน้าต่างไม่ต่าง"
+
+msgid "Capture cancelled"
+msgstr "จับภาพยกเลิกแล้ว"
+
+msgid "PipeWire frame unavailable"
+msgstr "ไม่พบเฟรม PipeWire"
+
+msgid "Invalid window crop"
+msgstr "การตัดขอบหน้าต่างไม่ถูกต้อง"
+
+msgid "Frame exceeds capture limit"
+msgstr "เฟรมเกินขีดจำกัดการจับภาพ"
+
+msgid "Invalid window stride"
+msgstr "ระยะแถวของหน้าต่างไม่ถูกต้อง"
+
+msgid "Missing capture pipeline"
+msgstr "ไม่พบไปป์ไลน์การจับภาพ"
+
+msgid "Missing frame sink"
+msgstr "ไม่พบปลายทางเฟรม"
+
+msgid "No frame format"
+msgstr "ไม่มีรูปแบบเฟรม"
+
+msgid "No frame"
+msgstr "ไม่มีเฟรม"
+
+msgid "Invalid capture region"
+msgstr "พื้นที่จับภาพไม่ถูกต้อง"
+
+msgid "Truncated PipeWire frame"
+msgstr "เฟรม PipeWire ถูกตัดสั้น"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "ไม่สามารถใช้การจับภาพหน้าต่างบนคอมโพเซอร์นี้ได้"
+
+msgid "Window capture unavailable"
+msgstr "ไม่สามารถใช้การจับภาพหน้าต่างได้"
+
+msgid "Screen capture unavailable"
+msgstr "ไม่สามารถใช้การจับภาพหน้าจอได้"
+
+msgid "The selected screen is unavailable"
+msgstr "ไม่สามารถใช้หน้าจอที่เลือกได้"
+
+msgid "Image capture unavailable"
+msgstr "ไม่สามารถใช้การจับภาพรูปภาพได้"
+
+msgid "Shared memory unavailable"
+msgstr "ไม่สามารถใช้หน่วยความจำร่วมได้"
+
+msgid "Source exceeds capture size limit"
+msgstr "แหล่งที่มาเกินขีดจำกัดขนาดการจับภาพ"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "แหล่งที่มาเกินขีดจำกัดภาพตัวอย่างเมื่อหน่วยความจำต่ำ"
+
+msgid "Unsupported capture format"
+msgstr "รูปแบบการจับภาพไม่ได้รับการสนับสนุน"
+
+msgid "Capture stopped"
+msgstr "การจับภาพหยุดทำงานแล้ว"
+
+msgid "Cannot allocate capture buffer"
+msgstr "ไม่สามารถจองหน่วยความจำชั่วคราวสำหรับการจับภาพได้"
+
+msgid "Cannot map capture buffer"
+msgstr "ไม่สามารถแมปหน่วยความจำชั่วคราวสำหรับการจับภาพได้"
+
+msgid "Unsupported capture transform"
+msgstr "การแปลงการจับภาพไม่ได้รับการสนับสนุน"
+
+msgid "Cancelled"
+msgstr "ยกเลิกแล้ว"
+
+msgid "Capture timed out"
+msgstr "การจับภาพหมดเวลา"
+
+msgid "Wayland disconnected"
+msgstr "ตัดการเชื่อมต่อ Wayland แล้ว"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "จับภาพหน้าจอ"
+
+msgid "Take a screenshot or record the screen"
+msgstr "ถ่ายภาพหน้าจอหรือบันทึกหน้าจอ"

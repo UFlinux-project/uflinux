@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Цонхны завсар 0-ээс 128 пикселийн хооронд байх ёстой"
 
+msgid "Incoming"
+msgstr "Орох"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth үйлчилгээ хайхад sdptool шаардагдана"
 
@@ -70,6 +73,18 @@ msgstr "Цонхно"
 msgid "Area"
 msgstr "Талбай"
 
+msgid "No audio"
+msgstr "Аудиогүй"
+
+msgid "System output"
+msgstr "Системийн гаралт"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "System output and microphone"
+msgstr "Системийн гаралт болон микрофон"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Тэжээл хэмнэх, тэнцвэртэй, гүйцэтгэл сонгоно уу"
 
@@ -91,14 +106,79 @@ msgstr "boot_menu menu эсвэл hidden сонгоно уу"
 msgid "Boot configuration has not been read yet"
 msgstr "Ачаалах тохиргоо завгүй байна"
 
+msgid "Missing video bus"
+msgstr "Видеоны зам алга"
+
+msgid "Video pipeline timed out"
+msgstr "Видеоны сувгийн хугацаа дуусав"
+
+msgid "No video received"
+msgstr "Видео хүлээгээгүй"
+
+msgid "{program} is not installed"
+msgstr "{program} суугаагүй байна"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire ажиллах лавлах алга"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire- холбогдож чадсангүй: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Bичигч эхлүүлж чадсангүй: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Бичлэгийн програм ямар ч видео бичээгүй"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Бичигч амжилтгүй (галцлах {code})"
 
 msgid "Recording was interrupted"
 msgstr "Бичлэг тасарлаа"
 
 msgid "Recorder exited before the request finished"
 msgstr "Хүсэлт дуусахаас өмнө бичлэгч дууссан"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Бичлэгийн программын хүлээгдээгүй хариу: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - дэлгэцийн зураг болон дэлгэцийн бичлэг\n"
+"\n"
+"Хэрэглээ:\n"
+"  uflinux-screencapture [options]                Авалтын сонгогчыг харуулах\n"
+"  uflinux-screencapture --screenshot [options]   Дэлгэцийн зураг авах\n"
+"  uflinux-screencapture --record [options]       Бичлэг эхлүүлэх\n"
+"\n"
+"Сонголтууд:\n"
+"  --target screen|window|area   Авалтын зорилтыг сонгох (өгөгдмөл: "
+"тохиргооноос)\n"
+"  --delay SECONDS               Авалтаас өмнөх нэмэлт хоцрогдол (хамгийн "
+"ихдээ 30)\n"
+"  --stop                        Идэвхтэй бичлэгийг зогсоох\n"
+"  --silent                      Амжилтгүй болвол мэдэгдэл харуулахгүй\n"
+"  -h, --help                    Энэ тусламжийг харуулах\n"
+"\n"
+"Дэлгэцийн зургууд болон бичлэгүүд Тохиргоонд заасан лавлахыг ашигладаг.\n"
+"Бичлэгийг даалгаврын самбарнаас удирдана уу."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Дэлгэц авахад layer shell бүхий Wayland сессия шаардлагатай"
@@ -121,19 +201,26 @@ msgstr "WebM аппаратны кодчлагч байхгүй тул MP4 хэ�
 msgid "--delay needs a value"
 msgstr "--delay утга шаардлагатай"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "буруу хоцрогдол: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "хоцрогдол хамгийн ихдээ {max} секунд байх ёстой"
 
 msgid "--target needs a value"
 msgstr "--target утга шаардлагатай"
 
+msgid "unknown option: {option}"
+msgstr "үл мэдэгдэх сонголт: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target --screenshot эсвэл --record шаардлагатай"
+
+msgid "unknown target: {target}"
+msgstr "үл мэдэгдэх зорилт: {target}"
+
+msgid "Drag to select an area"
+msgstr "Талбай сонгохын тулд чир"
 
 msgid "Start Recording"
 msgstr "Бичлэгийг эхлүүлэх"
@@ -141,83 +228,14 @@ msgstr "Бичлэгийг эхлүүлэх"
 msgid "Capture"
 msgstr "Авах"
 
+msgid "Display"
+msgstr "Дэлгэц"
+
 msgid "Screenshot"
 msgstr "Дэлгэцийн зураг"
 
 msgid "Record"
 msgstr "Бичлэх"
-
-msgid "Drag to select an area"
-msgstr "Талбай сонгохын тулд чир"
-
-msgid "Finding windows…"
-msgstr "Цонхнуудыг олож байна…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Таслан зогсоох"
-
-msgid "No windows available"
-msgstr "Цонх байхгүй байна"
-
-msgid "Bad GetState reply"
-msgstr "GetState хариу буруу байна"
-
-msgid "Screen Capture"
-msgstr "Дэлгэцийн зураг авалт"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Дэлгэцийн зураг авах эсвэл дэлгэцийг бичлэх"
-
-msgid "No audio"
-msgstr "Аудиогүй"
-
-msgid "System output"
-msgstr "Системийн гаралт"
-
-msgid "Microphone"
-msgstr "Микрофон"
-
-msgid "System output and microphone"
-msgstr "Системийн гаралт болон микрофон"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - дэлгэцийн зураг болон дэлгэцийн бичлэг\n"
-"\n"
-"Хэрэглээ:\n"
-"  uflinux-screencapture [options]                Авалтын сонгогчыг харуулах\n"
-"  uflinux-screencapture --screenshot [options]   Дэлгэцийн зураг авах\n"
-"  uflinux-screencapture --record [options]       Бичлэг эхлүүлэх\n"
-"\n"
-"Сонголтууд:\n"
-"  --target screen|window|area   Авалтын зорилтыг сонгох (өгөгдмөл: тохиргооноос)\n"
-"  --delay SECONDS               Авалтаас өмнөх нэмэлт хоцрогдол (хамгийн ихдээ 30)\n"
-"  --stop                        Идэвхтэй бичлэгийг зогсоох\n"
-"  --silent                      Амжилтгүй болвол мэдэгдэл харуулахгүй\n"
-"  -h, --help                    Энэ тусламжийг харуулах\n"
-"\n"
-"Дэлгэцийн зургууд болон бичлэгүүд Тохиргоонд заасан лавлахыг ашигладаг.\n"
-"Бичлэгийг даалгаврын самбарнаас удирдана уу."
-
-msgid "Display"
-msgstr "Дэлгэц"
 
 msgid "Capture options"
 msgstr "Авалтын сонголтууд"
@@ -230,3 +248,152 @@ msgstr "Хоцрогдол (секунд)"
 
 msgid "Audio"
 msgstr "Аудио"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Таслан зогсоох"
+
+msgid "Finding windows…"
+msgstr "Цонхнуудыг олож байна…"
+
+msgid "Window discovery was interrupted"
+msgstr "Цонхны олборлолт зогссон"
+
+msgid "No windows available"
+msgstr "Цонх байхгүй байна"
+
+msgid "Bad GetState reply"
+msgstr "GetState хариу буруу байна"
+
+msgid "A screen recording is already running"
+msgstr "Дэлгэцийн бичлэг аль хэдийн хийгдэж байна"
+
+msgid "Missing session object"
+msgstr "Сессийн объект алга"
+
+msgid "Missing display connector"
+msgstr "Дэлгэцийн холболт алга"
+
+msgid "Missing stream object"
+msgstr "Урсгалын объект алга"
+
+msgid "Capture source disappeared"
+msgstr "Авалтын эх үүсвэр алга боллоо"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire урсгал боломжгүй"
+
+msgid "Missing video pipeline"
+msgstr "Видео сувгийн хоолой алга"
+
+msgid "Missing video output"
+msgstr "Видео гаралт алга"
+
+msgid "Missing crop filter"
+msgstr "Тайрах шүүлтүүр алга"
+
+msgid "Missing video canvas"
+msgstr "Видеоны боос алга"
+
+msgid "Missing crop input"
+msgstr "Тайрах оролт алга"
+
+msgid "Untitled window"
+msgstr "Нэргүй цонх"
+
+msgid "The selected window was closed"
+msgstr "Сонгосон цонх хаагдсан"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP дэлгэцийн зургийг кодлож чадсангүй"
+
+msgid "Invalid window list"
+msgstr "Цонсны жагсаалт буруу"
+
+msgid "Capture cancelled"
+msgstr "Дэлгэцийн зураг авахыг цуцаллаа"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire кадр боломжгүй"
+
+msgid "Invalid window crop"
+msgstr "Цонсны хэсэг буруу"
+
+msgid "Frame exceeds capture limit"
+msgstr "Кадр хязгаараас хэтэрсэн"
+
+msgid "Invalid window stride"
+msgstr "Цонхны алдаа буруу"
+
+msgid "Missing capture pipeline"
+msgstr "Авсан сувгийн хоолой алга"
+
+msgid "Missing frame sink"
+msgstr "Кадр хүлээн авах суурь алга"
+
+msgid "No frame format"
+msgstr "Кадрны формат байхгүй"
+
+msgid "No frame"
+msgstr "Кадр байхгүй"
+
+msgid "Invalid capture region"
+msgstr "Авалтын бүс буруу"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire кадр тасалдсан"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Энэ нэгтгэгчид цонхны зураг авалт боломжгүй"
+
+msgid "Window capture unavailable"
+msgstr "Цонхны зураг авалт боломжгүй"
+
+msgid "Screen capture unavailable"
+msgstr "Дэлгэцийн зураг авалт боломжгүй"
+
+msgid "The selected screen is unavailable"
+msgstr "Сонгосон дэлгэц боломжгүй"
+
+msgid "Image capture unavailable"
+msgstr "Зургийн зураг авалт боломжгүй"
+
+msgid "Shared memory unavailable"
+msgstr "Хуваалцсан санах ой боломжгүй"
+
+msgid "Source exceeds capture size limit"
+msgstr "Эх сурвалж авах хэмжээний хязгаараас хэтэрч байна"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr ""
+"Эх сурвалж бага санах ойны урьдчилсан харагдацын хязгаараас хэтэрч байна"
+
+msgid "Unsupported capture format"
+msgstr "Дэмждэггүй зураг авалтын формат"
+
+msgid "Capture stopped"
+msgstr "Авалт зогслоо"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Авах бафферыг хуваарилах боломжгүй"
+
+msgid "Cannot map capture buffer"
+msgstr "Авах бафферыг холбох боломжгүй"
+
+msgid "Unsupported capture transform"
+msgstr "Дэмждэггүй зураг авалтын хувиргалт"
+
+msgid "Cancelled"
+msgstr "Цуцлагдсан"
+
+msgid "Capture timed out"
+msgstr "Зураг авалт хугацаагаар тасарлаа"
+
+msgid "Wayland disconnected"
+msgstr "Wayland тасарлаа"
+
+msgid "Screen Capture"
+msgstr "Дэлгэцийн зураг авалт"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Дэлгэцийн зураг авах эсвэл дэлгэцийг бичлэх"

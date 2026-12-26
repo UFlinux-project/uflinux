@@ -25,6 +25,9 @@ msgstr "Запит інсталятора занадто великий"
 msgid "Another UFlinux installation is already running"
 msgstr "Інша інсталяція UFlinux вже виконується"
 
+msgid "Drive is in use"
+msgstr "Диск використовується"
+
 msgid "Unsupported drive"
 msgstr "Непідтримуваний диск"
 
@@ -33,9 +36,6 @@ msgstr "Диск доступний лише для читання"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Диск містить підключені файлові системи або носій Live"
-
-msgid "Drive is in use"
-msgstr "Диск використовується"
 
 msgid "Could not verify drive availability"
 msgstr "Не вдалося перевірити доступність диска"
@@ -93,6 +93,9 @@ msgstr "Встановлення системних пакетів і заван
 
 msgid "Finishing installation"
 msgstr "Завершення інсталяції"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Не вдалося демонтувати файлову систему встановлення"
 
 msgid "Installation complete"
 msgstr "Інсталяцію завершено"
@@ -181,8 +184,8 @@ msgstr "Розділ PReP (8 МБ) та файлова система заван
 msgid "New partitions"
 msgstr "Нові розділи"
 
-msgid "remaining space"
-msgstr "залишок місця"
+msgid "LVM thin pool (remaining space)"
+msgstr "Тонкий пул LVM (залишок місця)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Оцінений вільний простір після встановлення та файлу підміни"
@@ -200,16 +203,17 @@ msgstr "Розкладка клавіатури"
 msgid "Account"
 msgstr "Обліковий запис"
 
+msgid "Personalize your desktop"
+msgstr "Персоналізуйте робочий стіл"
+
+msgid "Light"
+msgstr "Світла"
+
+msgid "Dark"
+msgstr "Темна"
+
 msgid "None"
 msgstr "Немає"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux завантажить драйвер NVIDIA. Перезавантажте систему після "
-"налаштування, щоб використовувати його. Стандартне ядро залишається "
-"доступним у меню завантаження."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -308,6 +312,44 @@ msgstr "Пропущене програмне забезпечення"
 msgid "Could not install optional software"
 msgstr "Не вдалося встановити додаткове програмне забезпечення"
 
+msgid "Photography & Design"
+msgstr "Фотографія та дизайн"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft та VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Верстка та публікації"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft та PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Відео, анімація та аудіо"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft та LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft та OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD і виробництво"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft та MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft та Blender"
+
+msgid "Office and Productivity"
+msgstr "Офіс і продуктивність"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft та NoteCraft"
+
 msgid "Development"
 msgstr "Розвиток"
 
@@ -394,6 +436,15 @@ msgstr "Пароль"
 msgid "Repeat password"
 msgstr "Повторіть пароль"
 
+msgid "Desktop layout"
+msgstr "Компоновка стільниці"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Color mode"
+msgstr "Режим кольору"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Ні"
@@ -463,6 +514,15 @@ msgstr "↑↓ Перемістити · ←→ Змінити · Enter/Проб
 msgid "English installer · selected language will be installed"
 msgstr "Інсталятор англійською · вибрана мова буде встановлена"
 
+msgid "The live session is required"
+msgstr "Потрібен живий сеанс"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui потребує інтерактивного термінала"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Використання: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Пошук"
@@ -497,6 +557,9 @@ msgstr "Підключитися до мережі"
 msgid "Network"
 msgstr "Мережа"
 
+msgid "Steps"
+msgstr "Кроки"
+
 msgid "Try UFlinux"
 msgstr "Спробувати UFlinux"
 
@@ -506,11 +569,14 @@ msgstr "Досліджуйте робочий стіл живої системи
 msgid "Installation details"
 msgstr "Деталі встановлення"
 
-msgid "Steps"
-msgstr "Кроки"
-
 msgid "Return to installer"
 msgstr "Повернутися до програми встановлення"
+
+msgid "Use defaults"
+msgstr "Використовувати типові"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Темний режим із компонуванням і темою UFlinux"
 
 msgid "Power"
 msgstr "Живлення"
@@ -634,7 +700,6 @@ msgstr "Відключено"
 msgid "Remove"
 msgstr "Вилучити"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -647,6 +712,15 @@ msgstr "Вилучити це VPN-з'єднання?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "У конфігурації немає значення [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "У конфігурації відсутнє значення [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "У конфігурації немає [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "У [Peer] Endpoint немає вузла"
 
 msgid "Open"
 msgstr "Відкрити"
@@ -663,7 +737,6 @@ msgstr "Конфігурація має бути текстом UTF-8"
 msgid "The configuration file is too large"
 msgstr "Файл конфігурації завеликий"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -727,7 +800,6 @@ msgstr "Не знайдено мереж Wi-Fi"
 msgid "No wired connections"
 msgstr "Немає дротових з’єднань"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ще {count} мережу не показано в списку"
@@ -737,7 +809,6 @@ msgstr[2] "Ще {count} мереж не показано в списку"
 msgid "Wi-Fi authentication"
 msgstr "Автентифікація Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Підключитися до {network}"
 
@@ -760,7 +831,6 @@ msgstr ""
 msgid "Connection"
 msgstr "З'єднання"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -838,7 +908,6 @@ msgstr "Додаткові маршрути…"
 msgid "Forget this connection"
 msgstr "Забути це з'єднання"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -913,14 +982,12 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Вилучити маршрут"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} через {gateway} · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Немає активних маршрутів для цього інтерфейсу."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -936,6 +1003,17 @@ msgstr "Імпортувати сертифікат або приватний к
 
 msgid "Cannot read certificate"
 msgstr "Не вдалося прочитати сертифікат"
+
+msgid "Certificate must be PEM text"
+msgstr "Сертифікат має бути текстом PEM"
+
+msgid "Certificate file is too large"
+msgstr "Файл сертифіката завеликий"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Не вдалося імпортувати сертифікат/ключ; використайте файл PEM розміром менше "
+"128 КіБ"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоративний Wi-Fi"
@@ -1018,6 +1096,13 @@ msgstr "Увімкніть Wi-Fi перед пошуком"
 msgid "Connection disappeared"
 msgstr "Не вдалось з'єднатись"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan відхилив {key} для {name}. Попередні поля вже могли бути "
+"застосовані; перевірте з'єднання."
+
 msgid "Not a networking operation"
 msgstr "Це не мережева операція"
 
@@ -1030,6 +1115,12 @@ msgstr "Потрібна автентифікація"
 msgid "Invalid desktop preferences"
 msgstr "Некоректні параметри стільниці"
 
+msgid "Invalid window rule"
+msgstr "Некоректне правило вікон"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Некоректна або повторювана комбінація клавіш"
+
 msgid "Missing parent directory"
 msgstr "Відсутня батьківська тека"
 
@@ -1041,6 +1132,9 @@ msgstr "Жоден підключений дисплей не має прида�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Проміжки між вікнами мають бути від 0 до 128 пікселів"
+
+msgid "Incoming"
+msgstr "Вхідні"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Для пошуку служб Bluetooth потрібен sdptool"
@@ -1108,6 +1202,15 @@ msgstr "Виберіть для boot_menu значення menu або hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Конфігурація завантаження зайнята"
 
+msgid "Limited connectivity"
+msgstr "Обмежене з'єднання"
+
+msgid "Disconnecting…"
+msgstr "Від'єднання…"
+
+msgid "Unknown"
+msgstr "Невідомий"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf недоступний"
 
@@ -1121,15 +1224,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Аудіо недоступне"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · обмежене з'єднання"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "З'єднання з {name}"
 
@@ -1139,31 +1239,35 @@ msgstr "Звук недоступний"
 msgid "Sound muted"
 msgstr "Звук"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Гучність {volume}%"
 
 msgid "External power"
 msgstr "Зовнішнє живлення"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарея {percent}% · заряджається"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарея {percent}% · розряджається"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарея {percent}% · повністю заряджена"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарея {percent}% · не заряджається"
 
 msgid "Battery level unavailable"
 msgstr "Рівень заряду недоступний"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Цей параметр недоступний для цього типу пристрою"
+
+msgid "Pointer speed is out of range"
+msgstr "Швидкість курсора поза діапазоном"
+
+msgid "Scroll speed is out of range"
+msgstr "Швидкість прокручування поза діапазоном"
 
 msgid "Incomplete split"
 msgstr "Неповне розділення"
@@ -1312,8 +1416,14 @@ msgstr "Некоректний масштаб, орієнтація або ро�
 msgid "Choose an advertised display mode"
 msgstr "Виберіть доступний режим дисплея"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Керування VRR недоступне на цьому композиторі"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Вимкніть 6-бітний колір перед увімкненням HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Запитаний режим кольору недоступний на цьому дисплеї"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "У цьому з'єднанні недоступні режими Adaptive-Sync."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID має містити 1–32 байти"
@@ -1350,6 +1460,12 @@ msgstr "Дайте з'єднанню VPN назву до 64 символів"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Точка з'єднання VPN не є коректним іменем хоста чи адресою"
+
+msgid "{key} is not a valid value"
+msgstr "{key} — некоректне значення"
+
+msgid "The configuration is missing {required}"
+msgstr "У конфігурації відсутнє {required}"
 
 msgid "Not a VPN action"
 msgstr "Це не дія VPN"
@@ -1418,6 +1534,9 @@ msgstr "Для доступу до апаратних засобів моніт�
 msgid "Invalid monitor request"
 msgstr "Некоректний режим"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Не вдалося виконати дію з монітором ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монітор повернув некоректний діапазон яскравості"
 
@@ -1432,8 +1551,18 @@ msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
 "Монітор не надає придатного для запису елемента керування для цієї функції"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Монітор повідомив {actual} після запису"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Значення поза підтримуваним діапазоном керування монітора"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Монітор не відповідає через DDC/CI з DisplayPort MST. Перевірте налаштування "
+"DDC/CI монітора або спробуйте пряме з'єднання."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Монітор від'єднано або його ідентифікатор змінився"
@@ -1450,11 +1579,17 @@ msgstr "Профіль містить дублікат функції моніт
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профіль містить функцію, яку неможливо відновити"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} недоступний"
+
 msgid "A driver operation is already running"
 msgstr "Служба параметрів уже працює"
 
 msgid "PC setup is not pending"
 msgstr "Налаштування ПК не очікує на завершення"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Не вдалося прочитати версію завантажувального ядра драйвера графіки"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Для підготовки initramfs NVIDIA на x86_64 потрібен root"
@@ -1462,11 +1597,18 @@ msgstr "Для підготовки initramfs NVIDIA на x86_64 потрібе�
 msgid "The NVIDIA kernel is missing"
 msgstr "Відсутнє ядро NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Для завантажувального ядра {version} немає відповідних встановлених модулів"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Некоректна служба або шлях елемента"
 
 msgid "Invalid initramfs path"
 msgstr "Некоректна служба або шлях елемента"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Відсутній initramfs драйвера графіки"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Для перенесення записів завантаження NVIDIA потрібен root"
@@ -1486,6 +1628,20 @@ msgstr "Генератор меню завантаження не створив
 msgid "The package database is unreadable"
 msgstr "База даних пакунків недоступна для читання"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Перемикання драйверів графіки потребує встановленої системи x86_64"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA підтримує не всі виявлені відеокарти NVIDIA"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER ще не кваліфікований для всіх виявлених відеокарт NVIDIA"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Вибраний драйвер графіки тимчасово недоступний у репозиторії пакунків"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Не вдалося знайти запис завантаження NVIDIA Standard"
 
@@ -1503,6 +1659,12 @@ msgstr "Не вдалося прочитати записи завантажен
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Ядро не повідомило про розблокування для цього GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} відхилив дію"
+
+msgid "{executable} timed out"
+msgstr "Час очікування {executable} вичерпано"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Для цієї дії не визначено правила авторизації"
@@ -1590,6 +1752,42 @@ msgstr "Не вдалося перевірити інгібітори живле
 
 msgid "A running application is blocking this power action"
 msgstr "Запущена програма блокує цю дію живлення"
+
+msgid "The driver refused the power limit"
+msgstr "Драйвер відхилив ліміт потужності"
+
+msgid "Could not read back the power limit"
+msgstr "Не вдалося повторно прочитати ліміт потужності"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Пристрій не зберіг заданий ліміт потужності"
+
+msgid "Power limits are busy"
+msgstr "Ліміти потужності зайняті"
+
+msgid "This power limit is no longer available"
+msgstr "Цей ліміт потужності більше недоступний"
+
+msgid "There is no original power limit to restore"
+msgstr "Початковий ліміт потужності для відновлення відсутній"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Заданий ліміт потужності поза регульованим діапазоном"
+
+msgid "Could not save the original power limit"
+msgstr "Не вдалося зберегти початковий ліміт потужності"
+
+msgid "The power management tool failed"
+msgstr "Засіб керування живленням зазнав невдачі"
+
+msgid "The power management tool timed out"
+msgstr "Час очікування засобу керування живленням вичерпано"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Драйвер Ryzen SMU недоступний"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} не є налаштованим принтером"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Тестова сторінка CUPS відсутня в цьому образі"
@@ -1708,110 +1906,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Встановити UFlinux на цей комп’ютер"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Цей параметр недоступний для цього типу пристрою"
+msgid "A PAM/elogind login session is required"
+msgstr "Потрібна сесія входу PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Швидкість курсора поза діапазоном"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Live-встановлювач неочікувано завершив роботу. Запускається стільниця."
 
-msgid "Scroll speed is out of range"
-msgstr "Швидкість прокручування поза діапазоном"
+#~ msgid "remaining space"
+#~ msgstr "залишок місця"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Не вдалося прочитати версію завантажувального ядра драйвера графіки"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux завантажить драйвер NVIDIA. Перезавантажте систему після "
+#~ "налаштування, щоб використовувати його. Стандартне ядро залишається "
+#~ "доступним у меню завантаження."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Відсутній initramfs драйвера графіки"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Перемикання драйверів графіки потребує встановленої системи x86_64"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA підтримує не всі виявлені відеокарти NVIDIA"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ще не кваліфікований для всіх виявлених відеокарт NVIDIA"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Вибраний драйвер графіки тимчасово недоступний у репозиторії пакунків"
-
-msgid "The driver refused the power limit"
-msgstr "Драйвер відхилив ліміт потужності"
-
-msgid "Could not read back the power limit"
-msgstr "Не вдалося повторно прочитати ліміт потужності"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Пристрій не зберіг заданий ліміт потужності"
-
-msgid "Power limits are busy"
-msgstr "Ліміти потужності зайняті"
-
-msgid "This power limit is no longer available"
-msgstr "Цей ліміт потужності більше недоступний"
-
-msgid "There is no original power limit to restore"
-msgstr "Початковий ліміт потужності для відновлення відсутній"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Заданий ліміт потужності поза регульованим діапазоном"
-
-msgid "Could not save the original power limit"
-msgstr "Не вдалося зберегти початковий ліміт потужності"
-
-msgid "The power management tool failed"
-msgstr "Засіб керування живленням зазнав невдачі"
-
-msgid "The power management tool timed out"
-msgstr "Час очікування засобу керування живленням вичерпано"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Драйвер Ryzen SMU недоступний"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft та OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft та Blender"
-
-msgid "Photography & Design"
-msgstr "Фотографія та дизайн"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft та VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Верстка та публікації"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft та PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Відео, анімація та аудіо"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft та LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD і виробництво"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft та MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Офіс і продуктивність"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft та NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Некоректне правило вікон"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Некоректна або повторювана комбінація клавіш"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Вимкніть 6-бітний колір перед увімкненням HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Запитаний режим кольору недоступний на цьому дисплеї"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Керування VRR недоступне на цьому композиторі"

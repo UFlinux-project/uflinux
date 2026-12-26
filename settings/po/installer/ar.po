@@ -25,6 +25,9 @@ msgstr "طلب المثبّت كبير جداً"
 msgid "Another UFlinux installation is already running"
 msgstr "تعمل بالفعل عملية تثبيت أخرى لـ UFlinux"
 
+msgid "Drive is in use"
+msgstr "وحدة التخزين قيد الاستخدام"
+
 msgid "Unsupported drive"
 msgstr "وحدة تخزين غير مدعومة"
 
@@ -33,9 +36,6 @@ msgstr "وحدة التخزين للقراءة فقط"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "تحتوي وحدة التخزين على أنظمة ملفات مُركَّبة أو وسائط تشغيل مباشر"
-
-msgid "Drive is in use"
-msgstr "وحدة التخزين قيد الاستخدام"
 
 msgid "Could not verify drive availability"
 msgstr "تعذّر التحقق من توفّر وحدة التخزين"
@@ -93,6 +93,9 @@ msgstr "جارٍ تثبيت حزم النظام ومُحمِّل الإقلاع"
 
 msgid "Finishing installation"
 msgstr "جارٍ إنهاء التثبيت"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "تعذّر إلغاء تحميل نظام ملفات التثبيت"
 
 msgid "Installation complete"
 msgstr "اكتمل التثبيت"
@@ -180,8 +183,8 @@ msgstr "قطاع PReP (8 MiB) ونظام ملفات الإقلاع (1 GiB)"
 msgid "New partitions"
 msgstr "قطاعات جديدة"
 
-msgid "remaining space"
-msgstr "المساحة المتبقية"
+msgid "LVM thin pool (remaining space)"
+msgstr "تجمع LVM الرقيق (المساحة المتبقية)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "المساحة الحرة المقدرة بعد التثبيت والتبديل"
@@ -198,15 +201,17 @@ msgstr "تخطيط لوحة المفاتيح"
 msgid "Account"
 msgstr "الحساب"
 
+msgid "Personalize your desktop"
+msgstr "خصّص سطح مكتبك"
+
+msgid "Light"
+msgstr "فاتح"
+
+msgid "Dark"
+msgstr "داكن"
+
 msgid "None"
 msgstr "لا شيء"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"سيقوم UFLinux بتنزيل برنامج تشغيل NVIDIA. أعد التشغيل بعد الإعداد لاستخدامه. "
-"تظل النواة الأصلية متاحة في قائمة الإقلاع."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -302,6 +307,44 @@ msgstr "البرمجيات المتخطاة"
 msgid "Could not install optional software"
 msgstr "تعذّر تثبيت البرمجيات الاختيارية"
 
+msgid "Photography & Design"
+msgstr "التصوير الفوتوغرافي والتصميم"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft وVectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "التخطيط والنشر"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft وPDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "الفيديو والتحريك والصوت"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft وLoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft وOBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD ثلاثي الأبعاد والتصنيع"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft وMaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft وBlender"
+
+msgid "Office and Productivity"
+msgstr "المكتب والإنتاجية"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft وNoteCraft"
+
 msgid "Development"
 msgstr "التطوير"
 
@@ -388,6 +431,15 @@ msgstr "كلمة السر"
 msgid "Repeat password"
 msgstr "أعد كتابة كلمة السر"
 
+msgid "Desktop layout"
+msgstr "تخطيط سطح المكتب"
+
+msgid "Theme"
+msgstr "السمة"
+
+msgid "Color mode"
+msgstr "وضع الألوان"
+
 msgid "No"
 msgstr "لا"
 
@@ -457,6 +509,15 @@ msgstr "↑↓ التحرك · ←→ التغيير · Enter/Space التفعي
 msgid "English installer · selected language will be installed"
 msgstr "مثبّت باللغة الإنجليزية · سيتم تثبيت اللغة المختارة"
 
+msgid "The live session is required"
+msgstr "الجلسة الحية مطلوبة"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "يتطلب uflinux-installer-tui طرفية تفاعلية"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "الاستخدام: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "بحث"
 
@@ -488,6 +549,9 @@ msgstr "الاتصال بشبكة"
 msgid "Network"
 msgstr "الشبكة"
 
+msgid "Steps"
+msgstr "الخطوات"
+
 msgid "Try UFlinux"
 msgstr "جرّب UFlinux"
 
@@ -497,11 +561,14 @@ msgstr "استكشف سطح المكتب الحي دون تثبيت UFlinux."
 msgid "Installation details"
 msgstr "تفاصيل التثبيت"
 
-msgid "Steps"
-msgstr "الخطوات"
-
 msgid "Return to installer"
 msgstr "العودة إلى برنامج التثبيت"
+
+msgid "Use defaults"
+msgstr "استخدام الافتراضيات"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "الوضع الداكن مع تخطيط وسمة UFlinux"
 
 msgid "Power"
 msgstr "الطاقة"
@@ -623,7 +690,6 @@ msgstr "غير متصل"
 msgid "Remove"
 msgstr "أزل"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -636,6 +702,15 @@ msgstr "أزل اتصال VPN هذا?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "ينقص الإعداد قيمة [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "تفتقد الإعدادات قيمة [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "لا يحتوي الإعداد على نقطة نهاية [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "ليس لدى نقطة النهاية [Peer] مضيف"
 
 msgid "Open"
 msgstr "افتح"
@@ -652,7 +727,6 @@ msgstr "يجب أن يكون الإعداد نصًا بترميز UTF-8"
 msgid "The configuration file is too large"
 msgstr "ملف الإعداد كبير جدًا"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -713,7 +787,6 @@ msgstr "لم يتم العثور على شبكات Wi-Fi"
 msgid "No wired connections"
 msgstr "لا توجد اتصالات سلكية"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} شبكة إضافية غير مُدرجة"
@@ -726,7 +799,6 @@ msgstr[5] "{count} شبكة إضافية غير مُدرجة"
 msgid "Wi-Fi authentication"
 msgstr "مصادقة Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "الاتصال بـ {network}"
 
@@ -747,7 +819,6 @@ msgstr "اترك كلمة المرور فارغة للشبكة المفتوحة.
 msgid "Connection"
 msgstr "الاتصال"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -822,7 +893,6 @@ msgstr "مسارات إضافية…"
 msgid "Forget this connection"
 msgstr "نسيان هذا الاتصال"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -897,14 +967,12 @@ msgstr "المقياس"
 msgid "Remove route"
 msgstr "إزالة المسار"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} عبر {gateway} · المعيار {metric}"
 
 msgid "No active routes for this interface."
 msgstr "لا توجد مسارات نشطة لهذا الواجهة."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -920,6 +988,15 @@ msgstr "استيراد شهادة أو مفتاح خاص"
 
 msgid "Cannot read certificate"
 msgstr "تعذر قراءة الشهادة"
+
+msgid "Certificate must be PEM text"
+msgstr "يجب أن تكون الشهادة نصًا بصيغة PEM"
+
+msgid "Certificate file is too large"
+msgstr "ملف الشهادة كبير جدًا"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "تعذر استيراد الشهادة/المفتاح؛ استخدم ملف PEM أصغر من 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi للمؤسسات"
@@ -1001,6 +1078,13 @@ msgstr "شغّل Wi-Fi قبل البحث"
 msgid "Connection disappeared"
 msgstr "فشل الاتصال"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"رفض ConnMan ‏{key} لـ{name}. قد تكون الحقول السابقة قد طُبقت بالفعل؛ راجع "
+"الاتصال."
+
 msgid "Not a networking operation"
 msgstr "ليست عملية شبكات"
 
@@ -1013,6 +1097,12 @@ msgstr "الاستيثاق مطلوب"
 msgid "Invalid desktop preferences"
 msgstr "تفضيلات سطح المكتب غير صالحة"
 
+msgid "Invalid window rule"
+msgstr "قاعدة نافذة غير صالحة"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "اختصار لوحة مفاتيح غير صالح أو مكرر"
+
 msgid "Missing parent directory"
 msgstr "المجلد الأب مفقود"
 
@@ -1024,6 +1114,9 @@ msgstr "لا يوجد عرض متصل له وضع قابل للاستخدام"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "يجب أن تكون فجوات النوافذ بين 0 و128 بكسلًا"
+
+msgid "Incoming"
+msgstr "واردة"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "البحث عن خدمة بلوتوث يتطلب sdptool"
@@ -1091,6 +1184,15 @@ msgstr "اختر boot_menu إلى menu أو hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "إعداد التمهيد مشغول"
 
+msgid "Limited connectivity"
+msgstr "اتصال محدود"
+
+msgid "Disconnecting…"
+msgstr "جارٍ قطع الاتصال…"
+
+msgid "Unknown"
+msgstr "غير معروف"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf غير متاح"
 
@@ -1104,15 +1206,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "الصوت غير متاح"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · اتصال محدود"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "جارٍ الاتصال بـ {name}"
 
@@ -1122,31 +1221,35 @@ msgstr "الصوت غير متاح"
 msgid "Sound muted"
 msgstr "الصوت"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "مستوى الصوت {volume}٪"
 
 msgid "External power"
 msgstr "طاقة خارجية"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "البطارية {percent}٪ · قيد الشحن"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "البطارية {percent}٪ · قيد التفريغ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "البطارية {percent}٪ · مشحونة بالكامل"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "البطارية {percent}٪ · لا تشحن"
 
 msgid "Battery level unavailable"
 msgstr "مستوى البطارية غير متاح"
+
+msgid "This setting is unavailable for this device type"
+msgstr "هذا الإعداد غير متاح لنوع الجهاز هذا"
+
+msgid "Pointer speed is out of range"
+msgstr "سرعة المؤشر خارج النطاق"
+
+msgid "Scroll speed is out of range"
+msgstr "سرعة التمرير خارج النطاق"
 
 msgid "Incomplete split"
 msgstr "تقسيم غير مكتمل"
@@ -1295,8 +1398,14 @@ msgstr "مقياس العرض أو الاتجاه أو الموضع غير صا�
 msgid "Choose an advertised display mode"
 msgstr "اختر وضع عرض مُعلن"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "التحكم في VRR غير متاح على هذا المُركِّب"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "أوقف لون 6 بت قبل تفعيل HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "وضع الألوان المطلوب غير متاح على هذا العرض"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "لا تتوفر أوضاع Adaptive-Sync على هذا الاتصال."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "يجب أن يحتوي SSID على 1–32 بايتًا"
@@ -1333,6 +1442,12 @@ msgstr "امنح اتصال VPN اسمًا حتى 64 حرفًا"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "نقطة نهاية VPN ليست اسم مضيف أو عنوانًا صالحًا"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ليست قيمة صالحة"
+
+msgid "The configuration is missing {required}"
+msgstr "تفتقد الإعدادات {required}"
 
 msgid "Not a VPN action"
 msgstr "ليس إجراء VPN"
@@ -1400,6 +1515,9 @@ msgstr "الوصول إلى عتاد الشاشة يتطلب صلاحيات root
 msgid "Invalid monitor request"
 msgstr "الوضع غير صالح"
 
+msgid "Monitor operation failed ({status})"
+msgstr "فشلت عملية الشاشة ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "أعادت الشاشة نطاق سطوع غير صالح"
 
@@ -1411,8 +1529,18 @@ msgstr "لم يُرجع الشاشة قائمة كاملة بالقدرات. ت�
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "لا توفّر الشاشة عنصر تحكم قابل للكتابة لهذه الميزة"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "أبلغت الشاشة عن {actual} بعد الكتابة"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "القيمة خارج نطاق تحكم الشاشة المدعوم"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"لا يوجد رد من DDC/CI عبر DisplayPort MST. تحقق من إعداد DDC/CI في الشاشة أو "
+"جرّب اتصالًا مباشرًا."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "انقطع اتصال الشاشة أو تغيّر تعريفها"
@@ -1429,11 +1557,17 @@ msgstr "يحتوي الملف الشخصي على ميزة شاشة مكررة"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "يحتوي الملف الشخصي على ميزة لا يمكن استعادتها"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP ‏{code} غير متاح"
+
 msgid "A driver operation is already running"
 msgstr "خدمة الإعدادات قيد التشغيل بالفعل"
 
 msgid "PC setup is not pending"
 msgstr "إعداد PC غير معلّق"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "تعذّرت قراءة إصدار نواة إقلاع سائق الرسوميات"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "يتطلب تجهيز initramfs لـ NVIDIA صلاحيات root على x86_64"
@@ -1441,11 +1575,17 @@ msgstr "يتطلب تجهيز initramfs لـ NVIDIA صلاحيات root على x
 msgid "The NVIDIA kernel is missing"
 msgstr "نواة NVIDIA مفقودة"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "لا تحتوي نواة الإقلاع {version} على وحدات مثبتة مطابقة"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "خدمة العنصر أو مساره غير صالحة"
 
 msgid "Invalid initramfs path"
 msgstr "خدمة العنصر أو مساره غير صالحة"
+
+msgid "Missing graphics driver initramfs"
+msgstr "initramfs لسائق الرسوميات مفقود"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "يتطلب ترحيل مدخلات التمهيد في NVIDIA صلاحيات root"
@@ -1465,6 +1605,20 @@ msgstr "لم يُنتج مولّد قائمة التمهيد أي مدخلات"
 msgid "The package database is unreadable"
 msgstr "قاعدة بيانات الحزم غير مقروءة"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "يتطلب تبديل سائقي الرسوميات نظام x86_64 مثبّتًا"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "لا يدعم NVIDIA كل بطاقة رسومات NVIDIA مكتشفة"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "لم يتم اعتماد NVDRIVER لكل بطاقة رسومات NVIDIA مكتشفة بعد"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "سائق الرسوميات المختار غير متاح مؤقتًا من مستودع الحزم"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "تعذّر العثور على مدخل التمهيد NVIDIA Standard"
 
@@ -1482,6 +1636,12 @@ msgstr "تعذّرت قراءة مدخلات الإقلاع."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "لم يُبلغ النواة عن فك قفل لهذه المعالجة"
+
+msgid "{executable} rejected the operation"
+msgstr "رفض {executable} العملية"
+
+msgid "{executable} timed out"
+msgstr "انتهت مهلة {executable}"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "لا توجد قاعدة تفويض محددة لهذه العملية"
@@ -1567,6 +1727,42 @@ msgstr "تعذر فحص مثبطات طاقة النظام"
 
 msgid "A running application is blocking this power action"
 msgstr "تطبيق قيد التشغيل يمنع إجراء الطاقة هذا"
+
+msgid "The driver refused the power limit"
+msgstr "رفض السائق حد الطاقة"
+
+msgid "Could not read back the power limit"
+msgstr "تعذّرت قراءة حد الطاقة مرة أخرى"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "لم يحتفظ العتاد حد الطاقة المطلوب"
+
+msgid "Power limits are busy"
+msgstr "حدود الطاقة مشغولة"
+
+msgid "This power limit is no longer available"
+msgstr "لم يعد حد الطاقة هذا متاحًا"
+
+msgid "There is no original power limit to restore"
+msgstr "لا يوجد حد طاقة أصلي لاستعادته"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "حد الطاقة المطلوب خارج النطاق القابل للتعديل"
+
+msgid "Could not save the original power limit"
+msgstr "تعذّر حفظ حد الطاقة الأصلي"
+
+msgid "The power management tool failed"
+msgstr "فشلت أداة إدارة الطاقة"
+
+msgid "The power management tool timed out"
+msgstr "انتهت مهلة أداة إدارة الطاقة"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "سائق Ryzen SMU غير متاح"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ليست طابعة مُهيَّأة"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "صفحة اختبار CUPS مفقودة من هذه الصورة"
@@ -1674,110 +1870,21 @@ msgstr "أُزيل المستخدم، لكن بقيت بعض الملفات في
 msgid "Install UFlinux on this computer"
 msgstr "ثبت UFlinux على هذا الحاسوب"
 
-msgid "This setting is unavailable for this device type"
-msgstr "هذا الإعداد غير متاح لنوع الجهاز هذا"
+msgid "A PAM/elogind login session is required"
+msgstr "يلزم توفر جلسة تسجيل دخول PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "سرعة المؤشر خارج النطاق"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "أُغلق المثبّت الحيّ على نحو غير متوقع. جارٍ بدء سطح المكتب."
 
-msgid "Scroll speed is out of range"
-msgstr "سرعة التمرير خارج النطاق"
+#~ msgid "remaining space"
+#~ msgstr "المساحة المتبقية"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "تعذّرت قراءة إصدار نواة إقلاع سائق الرسوميات"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "سيقوم UFLinux بتنزيل برنامج تشغيل NVIDIA. أعد التشغيل بعد الإعداد "
+#~ "لاستخدامه. تظل النواة الأصلية متاحة في قائمة الإقلاع."
 
-msgid "Missing graphics driver initramfs"
-msgstr "initramfs لسائق الرسوميات مفقود"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "يتطلب تبديل سائقي الرسوميات نظام x86_64 مثبّتًا"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "لا يدعم NVIDIA كل بطاقة رسومات NVIDIA مكتشفة"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "لم يتم اعتماد NVDRIVER لكل بطاقة رسومات NVIDIA مكتشفة بعد"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "سائق الرسوميات المختار غير متاح مؤقتًا من مستودع الحزم"
-
-msgid "The driver refused the power limit"
-msgstr "رفض السائق حد الطاقة"
-
-msgid "Could not read back the power limit"
-msgstr "تعذّرت قراءة حد الطاقة مرة أخرى"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "لم يحتفظ العتاد حد الطاقة المطلوب"
-
-msgid "Power limits are busy"
-msgstr "حدود الطاقة مشغولة"
-
-msgid "This power limit is no longer available"
-msgstr "لم يعد حد الطاقة هذا متاحًا"
-
-msgid "There is no original power limit to restore"
-msgstr "لا يوجد حد طاقة أصلي لاستعادته"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "حد الطاقة المطلوب خارج النطاق القابل للتعديل"
-
-msgid "Could not save the original power limit"
-msgstr "تعذّر حفظ حد الطاقة الأصلي"
-
-msgid "The power management tool failed"
-msgstr "فشلت أداة إدارة الطاقة"
-
-msgid "The power management tool timed out"
-msgstr "انتهت مهلة أداة إدارة الطاقة"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "سائق Ryzen SMU غير متاح"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft وOBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft وBlender"
-
-msgid "Photography & Design"
-msgstr "التصوير الفوتوغرافي والتصميم"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft وVectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "التخطيط والنشر"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft وPDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "الفيديو والتحريك والصوت"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft وLoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD ثلاثي الأبعاد والتصنيع"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft وMaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "المكتب والإنتاجية"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft وNoteCraft"
-
-msgid "Invalid window rule"
-msgstr "قاعدة نافذة غير صالحة"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "اختصار لوحة مفاتيح غير صالح أو مكرر"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "أوقف لون 6 بت قبل تفعيل HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "وضع الألوان المطلوب غير متاح على هذا العرض"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "التحكم في VRR غير متاح على هذا المُركِّب"

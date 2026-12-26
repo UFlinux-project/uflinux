@@ -24,6 +24,9 @@ msgstr "ইনস্টলার অনুরোধটি খুব বড়"
 msgid "Another UFlinux installation is already running"
 msgstr "আরেকটি UFlinux ইনস্টলেশন ইতিমধ্যে চলছে"
 
+msgid "Drive is in use"
+msgstr "ড্রাইভটি ব্যবহৃত হচ্ছে"
+
 msgid "Unsupported drive"
 msgstr "অসমর্থিত ড্রাইভ"
 
@@ -32,9 +35,6 @@ msgstr "ড্রাইভটি রিড-অনলি"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "ড্রাইভে মাউন্ট করা ফাইলসিস্টেম বা লাইভ মিডিয়া রয়েছে"
-
-msgid "Drive is in use"
-msgstr "ড্রাইভটি ব্যবহৃত হচ্ছে"
 
 msgid "Could not verify drive availability"
 msgstr "ড্রাইভের উপলব্ধতা যাচাই করা যায়নি"
@@ -92,6 +92,9 @@ msgstr "সিস্টেম প্যাকেজ এবং বুটলোড
 
 msgid "Finishing installation"
 msgstr "ইনস্টলেশন শেষ করা হচ্ছে"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "ইনস্টলেশনের ফাইলসিস্টেম আনমাউন্ট করা যায়নি"
 
 msgid "Installation complete"
 msgstr "ইনস্টলেশন সম্পন্ন"
@@ -177,8 +180,8 @@ msgstr "PReP পার্টিশন (8 MiB) এবং বুট ফাইল�
 msgid "New partitions"
 msgstr "নতুন পার্টিশন"
 
-msgid "remaining space"
-msgstr "অবশিষ্ট স্থান"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM থিন পুল (অবশিষ্ট জায়গা)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "ইনস্টলেশন এবং সোয়াপের পরে আনুমানিক খালি স্থান"
@@ -196,18 +199,24 @@ msgstr "কীবোর্ড লেআউট"
 msgid "Account"
 msgstr "অ্যাকাউন্ট"
 
+msgid "Personalize your desktop"
+msgstr "আপনার ডেস্কটপ নিজের মতো করুন"
+
+msgid "Light"
+msgstr "হালকা"
+
+msgid "Dark"
+msgstr "গাঢ়"
+
 msgid "None"
 msgstr "কোনোটিই নয়"
 
 msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr "UFLinux NVIDIA ড্রাইভার ডাউনলোড করবে। এটি ব্যবহার করতে সেটআপের পরে রিস্টার্ট করুন। স্টক কার্নেল বুট মেনুতে উপলব্ধ থাকবে।"
-
-msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
 "stock kernel stays available in the boot menu."
-msgstr "UFlinux ডিফল্টভাবে NVIDIA ড্রাইভার ডাউনলোড করবে এবং এর কার্নেল বুট করবে। স্টক কার্নেল বুট মেনুতে উপলব্ধ থাকবে।"
+msgstr ""
+"UFlinux ডিফল্টভাবে NVIDIA ড্রাইভার ডাউনলোড করবে এবং এর কার্নেল বুট করবে। স্টক "
+"কার্নেল বুট মেনুতে উপলব্ধ থাকবে।"
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
 msgstr "অফলাইন। পরে সেটিংসে NVIDIA ড্রাইভার ইনস্টল করুন।"
@@ -242,7 +251,8 @@ msgstr "সেভ করা নেটওয়ার্ক সেটিংস �
 msgid ""
 "Could not transfer saved network settings. Set up your connection in "
 "Settings."
-msgstr "সেভ করা নেটওয়ার্ক সেটিংস স্থানান্তর করা যায়নি। সেটিংসে আপনার সংযোগ সেটআপ করুন।"
+msgstr ""
+"সেভ করা নেটওয়ার্ক সেটিংস স্থানান্তর করা যায়নি। সেটিংসে আপনার সংযোগ সেটআপ করুন।"
 
 msgid "OEM installation"
 msgstr "ওএমআই ইনস্টলেশন"
@@ -250,7 +260,9 @@ msgstr "ওএমআই ইনস্টলেশন"
 msgid ""
 "Install UFlinux now. The owner will set up their account, language and apps "
 "on first boot."
-msgstr "এখনই UFlinux ইনস্টল করুন। মালিক প্রথম বুটে তাদের অ্যাকাউন্ট, ভাষা এবং অ্যাপ সেটআপ করবেন।"
+msgstr ""
+"এখনই UFlinux ইনস্টল করুন। মালিক প্রথম বুটে তাদের অ্যাকাউন্ট, ভাষা এবং অ্যাপ সেটআপ "
+"করবেন।"
 
 msgid "Shut Down"
 msgstr "শাট ডাউন"
@@ -264,12 +276,16 @@ msgstr "সংযোগ ব্যর্থ হয়েছে। আবার �
 msgid ""
 "UFlinux installs from this media. Software suites and NVIDIA drivers require "
 "internet access."
-msgstr "UFlinux এই মিডিয়া থেকে ইনস্টল হয়। সফটওয়্যার স্যুট এবং NVIDIA ড্রাইভারের জন্য ইন্টারনেট অ্যাক্সেস প্রয়োজন।"
+msgstr ""
+"UFlinux এই মিডিয়া থেকে ইনস্টল হয়। সফটওয়্যার স্যুট এবং NVIDIA ড্রাইভারের জন্য "
+"ইন্টারনেট অ্যাক্সেস প্রয়োজন।"
 
 msgid ""
 "No internet connection. Connect to download optional software or continue "
 "offline."
-msgstr "ইন্টারনেট সংযোগ নেই। ঐচ্ছিক সফটওয়্যার ডাউনলোড করতে সংযোগ করুন অথবা অফলাইনে চালিয়ে যান।"
+msgstr ""
+"ইন্টারনেট সংযোগ নেই। ঐচ্ছিক সফটওয়্যার ডাউনলোড করতে সংযোগ করুন অথবা অফলাইনে "
+"চালিয়ে যান।"
 
 msgid "Check again"
 msgstr "আবার পরীক্ষা করুন"
@@ -288,6 +304,44 @@ msgstr "বাতিল করা সফটওয়্যার"
 
 msgid "Could not install optional software"
 msgstr "ঐচ্ছিক সফটওয়্যার ইনস্টল করা যায়নি"
+
+msgid "Photography & Design"
+msgstr "ফটোগ্রাফি ও ডিজাইন"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ও VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "বিন্যাস ও প্রকাশনা"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ও PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ভিডিও, অ্যানিমেশন ও অডিও"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ও LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ও OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD ও নির্মাণ"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ও MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ও Blender"
+
+msgid "Office and Productivity"
+msgstr "অফিস ও উৎপাদনশীলতা"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ও NoteCraft"
 
 msgid "Development"
 msgstr "ডেভেলপমেন্ট"
@@ -375,6 +429,15 @@ msgstr "পাসওয়ার্ড"
 msgid "Repeat password"
 msgstr "পাসওয়ার্ড পুনরায় লিখুন"
 
+msgid "Desktop layout"
+msgstr "ডেস্কটপ লেআউট"
+
+msgid "Theme"
+msgstr "থিম"
+
+msgid "Color mode"
+msgstr "রঙের মোড"
+
 msgid "No"
 msgstr "না"
 
@@ -443,6 +506,15 @@ msgstr "↑↓ সরান · ←→ পরিবর্তন করুন · E
 msgid "English installer · selected language will be installed"
 msgstr "ইংরেজি ইনস্টলার · নির্বাচিত ভাষা ইনস্টল হবে"
 
+msgid "The live session is required"
+msgstr "লাইভ সেশন প্রয়োজন"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui-এর জন্য ইন্টারঅ্যাক্টিভ টার্মিনাল প্রয়োজন"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "ব্যবহার: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "অনুসন্ধান"
@@ -475,6 +547,9 @@ msgstr "একটি নেটওয়ার্কে সংযুক্ত হ
 msgid "Network"
 msgstr "নেটওয়ার্ক"
 
+msgid "Steps"
+msgstr "ধাপ"
+
 msgid "Try UFlinux"
 msgstr "UFlinux পরীক্ষা করুন"
 
@@ -484,11 +559,14 @@ msgstr "UFlinux ইনস্টল না করে লাইভ ডেস্ক
 msgid "Installation details"
 msgstr "ইনস্টলেশন বিবরণ"
 
-msgid "Steps"
-msgstr "ধাপ"
-
 msgid "Return to installer"
 msgstr "ইনস্টলারে ফিরে যান"
+
+msgid "Use defaults"
+msgstr "ডিফল্ট ব্যবহার করুন"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux লেআউট ও থিম সহ ডার্ক মোড"
 
 msgid "Power"
 msgstr "পাওয়ার"
@@ -594,7 +672,9 @@ msgstr "ওয়াইরগার্ড কনফিগারেশন ইম�
 
 msgid ""
 "No VPN connections yet. Import a WireGuard client configuration to add one."
-msgstr "এখনও কোনো ভিপিএন সংযোগ নেই। একটি যোগ করতে একটি ওয়্যারগার্ড ক্লায়েন্ট কনফিগারেশন ইমপোর্ট করুন।"
+msgstr ""
+"এখনও কোনো ভিপিএন সংযোগ নেই। একটি যোগ করতে একটি ওয়্যারগার্ড ক্লায়েন্ট কনফিগারেশন "
+"ইমপোর্ট করুন।"
 
 msgid "VPN connection"
 msgstr "ভিপিএন সংযোগ"
@@ -611,17 +691,27 @@ msgstr "বিছিন্ন"
 msgid "Remove"
 msgstr "সরান"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
-msgstr "{profile} তালিকা থেকে সরানো হবে। আপনি যে ফাইলটি ইমপোর্ট করেছেন তা যথাস্থানে থাকবে, তাই আপনি একে আবার যোগ করতে পারবেন।"
+msgstr ""
+"{profile} তালিকা থেকে সরানো হবে। আপনি যে ফাইলটি ইমপোর্ট করেছেন তা যথাস্থানে "
+"থাকবে, তাই আপনি একে আবার যোগ করতে পারবেন।"
 
 msgid "Remove this VPN connection?"
 msgstr "এই VPN সংযোগটি সরান?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "কনফিগারেশনে একটি [Interface] মান নেই"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "কনফিগারেশনে [Peer] মান নেই"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "কনফিগারেশনে [Peer] এন্ডপয়েন্ট নেই"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] এন্ডপয়েন্টে হোস্ট নেই"
 
 msgid "Open"
 msgstr "খুলুন"
@@ -638,18 +728,21 @@ msgstr "কনফিগারেশন UTF-8 পাঠ্য হতে হবে
 msgid "The configuration file is too large"
 msgstr "কনফিগারেশন ফাইলটি অনেক বড়"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
-msgstr "{error}; [Interface] ও [Peer] সহ একটি WireGuard ক্লায়েন্ট কনফিগারেশন প্রত্যাশিত ছিল"
+msgstr ""
+"{error}; [Interface] ও [Peer] সহ একটি WireGuard ক্লায়েন্ট কনফিগারেশন প্রত্যাশিত "
+"ছিল"
 
 msgid "Confirm VPN connection"
 msgstr "ভিপিএন সংযোগ নিশ্চিত করুন"
 
 msgid ""
 "Review the tunnel before saving. ConnMan stores it and connects on demand."
-msgstr "সংরক্ষণের আগে টানেলটি পর্যালোচনা করুন। ConnMan এটি সংরক্ষণ করে এবং চাহিদা অনুযায়ী সংযোগ স্থাপন করে।"
+msgstr ""
+"সংরক্ষণের আগে টানেলটি পর্যালোচনা করুন। ConnMan এটি সংরক্ষণ করে এবং চাহিদা অনুযায়ী "
+"সংযোগ স্থাপন করে।"
 
 msgid "Name"
 msgstr "নাম"
@@ -699,7 +792,6 @@ msgstr "কোনো Wi-Fi নেটওয়ার্ক পাওয়া য
 msgid "No wired connections"
 msgstr "কোনো ওয়্যার্ড সংযোগ নেই"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "আরও {count}টি নেটওয়ার্ক তালিকাভুক্ত হয়নি"
@@ -708,7 +800,6 @@ msgstr[1] "আরও {count}টি নেটওয়ার্ক তালি�
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi প্রমাণীকরণ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-এ সংযোগ করুন"
 
@@ -729,12 +820,14 @@ msgstr "খোলা নেটওয়ার্কের জন্য পাস
 msgid "Connection"
 msgstr "সংযোগ"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
 "DNS: {dns}"
-msgstr "বর্তমান IPv4: {v4}\nবর্তমান IPv6: {v6}\nDNS: {dns}"
+msgstr ""
+"বর্তমান IPv4: {v4}\n"
+"বর্তমান IPv6: {v6}\n"
+"DNS: {dns}"
 
 msgid "Unavailable"
 msgstr "অনুপলব্ধ"
@@ -779,7 +872,8 @@ msgstr "অনুসন্ধান ডোমেইন"
 msgid ""
 "Leave DNS and search domains empty to use the network’s automatic "
 "configuration."
-msgstr "নেটওয়ার্কের স্বয়ংক্রিয় কনফিগারেশন ব্যবহার করতে ডিএনএস এবং সার্চ ডোমেইন খালি রাখুন।"
+msgstr ""
+"নেটওয়ার্কের স্বয়ংক্রিয় কনফিগারেশন ব্যবহার করতে ডিএনএস এবং সার্চ ডোমেইন খালি রাখুন।"
 
 msgid "Proxy"
 msgstr "প্রক্সি"
@@ -802,11 +896,12 @@ msgstr "অতিরিক্ত রুট…"
 msgid "Forget this connection"
 msgstr "এই সংযোগটি ভুলে যান"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
-msgstr "{network} ভুলে যাওয়া হবে, এর জন্য সংরক্ষিত পাসওয়ার্ডসহ। আবার সংযোগ করতে হলে সেটি পুনরায় দিতে হবে।"
+msgstr ""
+"{network} ভুলে যাওয়া হবে, এর জন্য সংরক্ষিত পাসওয়ার্ডসহ। আবার সংযোগ করতে হলে সেটি "
+"পুনরায় দিতে হবে।"
 
 msgid "Automatic (DHCP)"
 msgstr "স্বয়ংক্রিয় (DHCP)"
@@ -838,7 +933,9 @@ msgstr "অতিরিক্ত রুট"
 msgid ""
 "Routes are saved for this connection and restored when it connects. Only "
 "routes created by UFlinux Settings are removed."
-msgstr "রুটগুলি এই সংযোগের জন্য সংরক্ষিত থাকে এবং সংযোগ স্থাপনের সময় পুনরুদ্ধার করা হয়। শুধুমাত্র UFlinux সেটিংস দ্বারা তৈরি রুটগুলি মুছে ফেলা হয়।"
+msgstr ""
+"রুটগুলি এই সংযোগের জন্য সংরক্ষিত থাকে এবং সংযোগ স্থাপনের সময় পুনরুদ্ধার করা হয়। "
+"শুধুমাত্র UFlinux সেটিংস দ্বারা তৈরি রুটগুলি মুছে ফেলা হয়।"
 
 msgid "Reading the routes on this connection…"
 msgstr "এই সংযোগের রুট পড়া হচ্ছে…"
@@ -873,18 +970,18 @@ msgstr "মেট্রিক"
 msgid "Remove route"
 msgstr "রুট মুছুন"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} এর মাধ্যমে · মেট্রিক {metric}"
 
 msgid "No active routes for this interface."
 msgstr "এই ইন্টারফেসের জন্য কোনো সক্রিয় রুট নেই।"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
-msgstr "সক্রিয় রুট:\n{routes}"
+msgstr ""
+"সক্রিয় রুট:\n"
+"{routes}"
 
 msgid "Choose file…"
 msgstr "ফাইল নির্বাচন করুন…"
@@ -895,13 +992,25 @@ msgstr "সার্টিফিকেট বা প্রাইভেট কী
 msgid "Cannot read certificate"
 msgstr "সার্টিফিকেট পড়া যাচ্ছে না"
 
+msgid "Certificate must be PEM text"
+msgstr "সার্টিফিকেট PEM টেক্সট হতে হবে"
+
+msgid "Certificate file is too large"
+msgstr "সার্টিফিকেটের ফাইল অনেক বড়"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"সার্টিফিকেট/কী ইমপোর্ট করা যায়নি; 128 KiB-এর ছোট PEM ফাইল ব্যবহার করুন"
+
 msgid "Enterprise Wi-Fi"
 msgstr "এন্টারপ্রাইজ Wi-Fi"
 
 msgid ""
 "Server verification is required. Obtain the CA certificate and server domain "
 "from your network administrator."
-msgstr "সার্ভার যাচাইকরণ আবশ্যক। আপনার নেটওয়ার্ক প্রশাসক থেকে CA সার্টিফিকেট এবং সার্ভার ডোমেইন সংগ্রহ করুন।"
+msgstr ""
+"সার্ভার যাচাইকরণ আবশ্যক। আপনার নেটওয়ার্ক প্রশাসক থেকে CA সার্টিফিকেট এবং সার্ভার "
+"ডোমেইন সংগ্রহ করুন।"
 
 msgid "Network name"
 msgstr "নেটওয়ার্কের নাম"
@@ -936,7 +1045,9 @@ msgstr "এন্টারপ্রাইজ প্রোফাইল সংর�
 msgid ""
 "After saving, scan and connect using the connection list. ConnMan will "
 "manage the connection; iwd reads the protected profile."
-msgstr "সংরক্ষণের পরে, সংযোগ তালিকা ব্যবহার করে স্ক্যান এবং সংযোগ করুন। ConnMan সংযোগটি পরিচালনা করবে; iwd সুরক্ষিত প্রোফাইলটি পড়বে।"
+msgstr ""
+"সংরক্ষণের পরে, সংযোগ তালিকা ব্যবহার করে স্ক্যান এবং সংযোগ করুন। ConnMan সংযোগটি "
+"পরিচালনা করবে; iwd সুরক্ষিত প্রোফাইলটি পড়বে।"
 
 msgid "Invalid Settings reply"
 msgstr "অবৈধ Settings উত্তর"
@@ -971,6 +1082,13 @@ msgstr "স্ক্যান করার আগে Wi-Fi চালু কর�
 msgid "Connection disappeared"
 msgstr "সংযোগ বিফল"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan {name}-এর জন্য {key} প্রত্যাখ্যান করেছে। আগের ফিল্ডগুলো ইতিমধ্যে "
+"প্রয়োগ হয়েছে; সংযোগটি পরীক্ষা করুন।"
+
 msgid "Not a networking operation"
 msgstr "নেটওয়ার্কিং অপারেশন নয়"
 
@@ -983,6 +1101,12 @@ msgstr "প্রমাণীকরণ আবশ্যক"
 msgid "Invalid desktop preferences"
 msgstr "অবৈধ ডেস্কটপ পছন্দ"
 
+msgid "Invalid window rule"
+msgstr "অবৈধ উইন্ডো নিয়ম"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "অবৈধ বা পুনরাবৃত্ত কীবোর্ড শর্টকাট"
+
 msgid "Missing parent directory"
 msgstr "মূল ফোল্ডার নেই"
 
@@ -994,6 +1118,9 @@ msgstr "সংযুক্ত কোনো প্রদর্শনে ব্য
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "জানালার ফাঁক 0 থেকে 128 পিক্সেলের মধ্যে হতে হবে"
+
+msgid "Incoming"
+msgstr "ইনকামিং"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth পরিষেবা খুঁজতে sdptool প্রয়োজন"
@@ -1061,26 +1188,34 @@ msgstr "boot_menu হিসেবে menu বা hidden বাছুন"
 msgid "Boot configuration has not been read yet"
 msgstr "বুট কনফিগারেশন ব্যস্ত"
 
+msgid "Limited connectivity"
+msgstr "সীমিত কানেক্টিভিটি"
+
+msgid "Disconnecting…"
+msgstr "সংযোগ বিচ্ছিন্ন হচ্ছে…"
+
+msgid "Unknown"
+msgstr "অজানা"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf অনুপলব্ধ"
 
 msgid ""
 "Hidden network not found. Verify its name, signal and radio state, then scan "
 "again."
-msgstr "গোপন নেটওয়ার্ক পাওয়া যায়নি। এর নাম, সংকেত এবং রেডিও অবস্থা পরীক্ষা করে আবার স্ক্যান করুন।"
+msgstr ""
+"গোপন নেটওয়ার্ক পাওয়া যায়নি। এর নাম, সংকেত এবং রেডিও অবস্থা পরীক্ষা করে আবার "
+"স্ক্যান করুন।"
 
 msgid "VPN is unavailable"
 msgstr "অডিও অনুপলব্ধ"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · সীমিত সংযোগ"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}-এর সাথে সংযুক্ত হচ্ছে"
 
@@ -1090,31 +1225,35 @@ msgstr "অডিও অনুপলব্ধ"
 msgid "Sound muted"
 msgstr "শব্দ"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ভলিউম {volume}%"
 
 msgid "External power"
 msgstr "বাহ্যিক বিদ্যুৎ"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ব্যাটারি {percent}% · চার্জ হচ্ছে"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ব্যাটারি {percent}% · ডিসচার্জ হচ্ছে"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ব্যাটারি {percent}% · সম্পূর্ণ চার্জ হয়েছে"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ব্যাটারি {percent}% · চার্জ হচ্ছে না"
 
 msgid "Battery level unavailable"
 msgstr "ব্যাটারির মাত্রা অনুপলব্ধ"
+
+msgid "This setting is unavailable for this device type"
+msgstr "এই সেটিংস এই ডিভাইস প্রকারের জন্য অনুপলব্ধ"
+
+msgid "Pointer speed is out of range"
+msgstr "পয়েন্টারের গতি সীমার বাইরে"
+
+msgid "Scroll speed is out of range"
+msgstr "স্ক্রল গতি সীমার বাইরে"
 
 msgid "Incomplete split"
 msgstr "অসম্পূর্ণ বিভাজন"
@@ -1263,8 +1402,14 @@ msgstr "অবৈধ প্রদর্শন স্কেল, অভিমু�
 msgid "Choose an advertised display mode"
 msgstr "ঘোষিত একটি প্রদর্শন মোড বাছুন"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "এই কম্পোজিটারে VRR নিয়ন্ত্রণ নেই"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR চালু করার আগে 6-বিট রং বন্ধ করুন"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "চাওয়া রং মোড এই প্রদর্শনে অনুপলব্ধ"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "এই সংযোগে কোনো Adaptive-Sync মোড উপলব্ধ নেই।"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID-তে 1–32 বাইট থাকতে হবে"
@@ -1301,6 +1446,12 @@ msgstr "VPN সংযোগকে সর্বোচ্চ 64 অক্ষরে
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN এন্ডপয়েন্ট একটি বৈধ হোস্ট নাম বা ঠিকানা নয়"
+
+msgid "{key} is not a valid value"
+msgstr "{key} বৈধ মান নয়"
+
+msgid "The configuration is missing {required}"
+msgstr "কনফিগারেশনে {required} নেই"
 
 msgid "Not a VPN action"
 msgstr "VPN ক্রিয়া নয়"
@@ -1368,19 +1519,34 @@ msgstr "মনিটরের হার্ডওয়্যার প্রব�
 msgid "Invalid monitor request"
 msgstr "অবৈধ মোড"
 
+msgid "Monitor operation failed ({status})"
+msgstr "মনিটর অপারেশন ব্যর্থ ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "মনিটর অবৈধ উজ্জ্বলতার পরিসর ফিরিয়েছে"
 
 msgid ""
 "The monitor did not return a complete capabilities list. Common controls are "
 "checked directly."
-msgstr "মনিটর সম্পূর্ণ বৈশিষ্ট্যের তালিকা ফেরত দেয়নি। সাধারণ নিয়ন্ত্রণগুলো সরাসরি পরীক্ষা করা হয়।"
+msgstr ""
+"মনিটর সম্পূর্ণ বৈশিষ্ট্যের তালিকা ফেরত দেয়নি। সাধারণ নিয়ন্ত্রণগুলো সরাসরি পরীক্ষা করা "
+"হয়।"
 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "মনিটর এই বৈশিষ্ট্যের জন্য লেখার মতো নিয়ন্ত্রণ দেয় না"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "লেখার পরে মনিটর {actual} জানিয়েছে"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "মানটি সমর্থিত মনিটর নিয়ন্ত্রণের পরিসরের বাইরে"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST-এ কোনো DDC/CI সাড়া নেই। মনিটরের DDC/CI সেটিং পরীক্ষা করুন "
+"বা সরাসরি সংযোগ চেষ্টা করুন।"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "মনিটর বিছিন্ন হয়েছে বা তার পরিচয় বদলে গেছে"
@@ -1397,11 +1563,17 @@ msgstr "প্রোফাইলে কপি করা মনিটর বৈ�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "প্রোফাইলে এমন বৈশিষ্ট্য আছে যা পুনরুদ্ধার করা যাবে না"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} অনুপলব্ধ"
+
 msgid "A driver operation is already running"
 msgstr "সেটিংস পরিষেবা ইতিমধ্যে চলছে"
 
 msgid "PC setup is not pending"
 msgstr "PC সেটআপ বাকি নেই"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "গ্রাফিক্স ড্রাইভার বুট কার্নেল সংস্করণ পড়া যায়নি"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64-এ NVIDIA initramfs প্রস্তুত করতে root প্রয়োজন"
@@ -1409,11 +1581,17 @@ msgstr "x86_64-এ NVIDIA initramfs প্রস্তুত করতে root �
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA কার্নেল নেই"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "বুট কার্নেল {version}-এর জন্য উপযুক্ত ইনস্টল করা মডিউল নেই"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "আইটেমের পরিষেবা বা পথ অবৈধ"
 
 msgid "Invalid initramfs path"
 msgstr "আইটেমের পরিষেবা বা পথ অবৈধ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "গ্রাফিক্স ড্রাইভার initramfs অনুপস্থিত"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA বুট এন্ট্রি স্থানান্তর করতে root প্রয়োজন"
@@ -1433,6 +1611,21 @@ msgstr "বুট মেনু জেনারেটর কোনো এন্�
 msgid "The package database is unreadable"
 msgstr "প্যাকেজ ডেটাবেস অপঠনীয়"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "গ্রাফিক্স ড্রাইভার অদলবদল একটি ইনস্টল করা x86_64 সিস্টেম প্রয়োজন"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ড সমর্থন করে না"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER এখনও সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ডের জন্য যোগ্যতা অর্জন করেনি"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "নির্বাচিত গ্রাফিক্স ড্রাইভার সাময়িকভাবে প্যাকেজ রিপোজিটরিতে নেই"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard বুট এন্ট্রি খুঁজে পাওয়া যায়নি"
 
@@ -1450,6 +1643,12 @@ msgstr "বুট এন্ট্রিগুলো পড়া যায়ন
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "কার্নেল এই GPU-র আনলক জানায়নি"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} অপারেশন প্রত্যাখ্যান করেছে"
+
+msgid "{executable} timed out"
+msgstr "{executable}-এর সময় শেষ"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "এই কাজের জন্য কোনো অনুমোদন নিয়ম নির্ধারিত নেই"
@@ -1484,7 +1683,9 @@ msgstr "কার্নেল ঘড়ির পরিবর্তন প্র
 msgid ""
 "Use a 1–32 byte SSID and an 8–63 character passphrase, or no passphrase for "
 "an open network"
-msgstr "1–32 বাইটের SSID ও 8–63 অক্ষরের পাসফ্রেজ ব্যবহার করুন, বা খোলা নেটওয়ার্কে পাসফ্রেজ নয়"
+msgstr ""
+"1–32 বাইটের SSID ও 8–63 অক্ষরের পাসফ্রেজ ব্যবহার করুন, বা খোলা নেটওয়ার্কে পাসফ্রেজ "
+"নয়"
 
 msgid "Unknown operation"
 msgstr "অজানা অপারেশন"
@@ -1533,6 +1734,42 @@ msgstr "সিস্টেমের পাওয়ার ইনহিবিট�
 
 msgid "A running application is blocking this power action"
 msgstr "এটি চলমান অ্যাপ্লিকেশন এই পাওয়ার ক্রিয়াটি আটকে রেখেছে"
+
+msgid "The driver refused the power limit"
+msgstr "ড্রাইভার ক্ষমতার সীমা প্রত্যাখ্যান করেছে"
+
+msgid "Could not read back the power limit"
+msgstr "ক্ষমতার সীমা আবার পড়া যায়নি"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "হার্ডওয়্যার অনুরোধ করা ক্ষমতার সীমা রাখে না"
+
+msgid "Power limits are busy"
+msgstr "ক্ষমতার সীমা ব্যস্ত"
+
+msgid "This power limit is no longer available"
+msgstr "এই ক্ষমতার সীমা আর নেই"
+
+msgid "There is no original power limit to restore"
+msgstr "ফিরিয়ে আনতে কোনো মূল ক্ষমতার সীমা নেই"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "অনুরোধ করা ক্ষমতার সীমা সামঞ্জস্যযোগ্য সীমার বাইরে"
+
+msgid "Could not save the original power limit"
+msgstr "মূল ক্ষমতার সীমা সংরক্ষণ করা যায়নি"
+
+msgid "The power management tool failed"
+msgstr "পাওয়ার ব্যবস্থাপনা টুল ব্যর্থ হয়েছে"
+
+msgid "The power management tool timed out"
+msgstr "পাওয়ার ব্যবস্থাপনা টুলের সময় শেষ"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU ড্রাইভার অনুপলব্ধ"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} কনফিগার করা মুদ্রণযন্ত্র নয়"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "এই ছবিতে CUPS পরীক্ষার পাতা নেই"
@@ -1607,18 +1844,22 @@ msgid "This account has changed. Reopen it and try again."
 msgstr "এই অ্যাকাউন্ট পরিবর্তন হয়েছে। আবার খুলে নতুন করে চেষ্টা করুন।"
 
 msgid "Could not update the account. Check the user list and try again."
-msgstr "অ্যাকাউন্ট হালনাগাদ করা যায়নি। ব্যবহারকারীর তালিকা পরীক্ষা করে আবার চেষ্টা করুন।"
+msgstr ""
+"অ্যাকাউন্ট হালনাগাদ করা যায়নি। ব্যবহারকারীর তালিকা পরীক্ষা করে আবার চেষ্টা করুন।"
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
-msgstr "হোম ফোল্ডার নিরাপদে সরানো যাচ্ছে না। একজন ব্যবস্থাপককে বলুন এটি পরীক্ষা করতে।"
+msgstr ""
+"হোম ফোল্ডার নিরাপদে সরানো যাচ্ছে না। একজন ব্যবস্থাপককে বলুন এটি পরীক্ষা করতে।"
 
 msgid "Another account change is in progress."
 msgstr "অন্য অ্যাকাউন্ট পরিবর্তন চলছে।"
 
 msgid ""
 "Could not change your password. Check your current password and try again."
-msgstr "আপনার পাসওয়ার্ড পরিবর্তন করা যায়নি। আপনার বর্তমান পাসওয়ার্ড পরীক্ষা করে আবার চেষ্টা করুন।"
+msgstr ""
+"আপনার পাসওয়ার্ড পরিবর্তন করা যায়নি। আপনার বর্তমান পাসওয়ার্ড পরীক্ষা করে আবার "
+"চেষ্টা করুন।"
 
 msgid "The new password was rejected."
 msgstr "নতুন পাসওয়ার্ড গ্রহণ করা হয়নি।"
@@ -1628,121 +1869,35 @@ msgstr "এই ব্যবহারকারীর নাম বা হোম �
 
 msgid ""
 "You cannot remove your account or give up your own administrator access."
-msgstr "আপনি নিজের অ্যাকাউন্ট সরাতে পারবেন না বা নিজের ব্যবস্থাপকের অধিকার ত্যাগ করতে পারবেন না।"
+msgstr ""
+"আপনি নিজের অ্যাকাউন্ট সরাতে পারবেন না বা নিজের ব্যবস্থাপকের অধিকার ত্যাগ করতে "
+"পারবেন না।"
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "অন্তত একজন ব্যবস্থাপক রাখুন যাঁরা লগইন করতে পারবেন।"
 
 msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
-msgstr "ব্যবহারকারী সরানো হয়েছে, কিন্তু কিছু ফাইল /home/.uflinux-removed/ এ রয়ে গেছে।"
+msgstr ""
+"ব্যবহারকারী সরানো হয়েছে, কিন্তু কিছু ফাইল /home/.uflinux-removed/ এ রয়ে গেছে।"
 
 msgid "Install UFlinux on this computer"
 msgstr "এই কম্পিউটারে UFlinux ইনস্টল করুন"
 
-msgid "This setting is unavailable for this device type"
-msgstr "এই সেটিংস এই ডিভাইস প্রকারের জন্য অনুপলব্ধ"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind লগইন সেশন প্রয়োজন"
 
-msgid "Pointer speed is out of range"
-msgstr "পয়েন্টারের গতি সীমার বাইরে"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "লাইভ ইনস্টলার অপ্রত্যাশিতভাবে বেরিয়ে গেছে। ডেস্কটপ চালু হচ্ছে।"
 
-msgid "Scroll speed is out of range"
-msgstr "স্ক্রল গতি সীমার বাইরে"
+#~ msgid "remaining space"
+#~ msgstr "অবশিষ্ট স্থান"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "গ্রাফিক্স ড্রাইভার বুট কার্নেল সংস্করণ পড়া যায়নি"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA ড্রাইভার ডাউনলোড করবে। এটি ব্যবহার করতে সেটআপের পরে রিস্টার্ট "
+#~ "করুন। স্টক কার্নেল বুট মেনুতে উপলব্ধ থাকবে।"
 
-msgid "Missing graphics driver initramfs"
-msgstr "গ্রাফিক্স ড্রাইভার initramfs অনুপস্থিত"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "গ্রাফিক্স ড্রাইভার অদলবদল একটি ইনস্টল করা x86_64 সিস্টেম প্রয়োজন"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ড সমর্থন করে না"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER এখনও সনাক্ত করা প্রতিটি NVIDIA গ্রাফিক্স কার্ডের জন্য যোগ্যতা অর্জন করেনি"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "নির্বাচিত গ্রাফিক্স ড্রাইভার সাময়িকভাবে প্যাকেজ রিপোজিটরিতে নেই"
-
-msgid "The driver refused the power limit"
-msgstr "ড্রাইভার ক্ষমতার সীমা প্রত্যাখ্যান করেছে"
-
-msgid "Could not read back the power limit"
-msgstr "ক্ষমতার সীমা আবার পড়া যায়নি"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "হার্ডওয়্যার অনুরোধ করা ক্ষমতার সীমা রাখে না"
-
-msgid "Power limits are busy"
-msgstr "ক্ষমতার সীমা ব্যস্ত"
-
-msgid "This power limit is no longer available"
-msgstr "এই ক্ষমতার সীমা আর নেই"
-
-msgid "There is no original power limit to restore"
-msgstr "ফিরিয়ে আনতে কোনো মূল ক্ষমতার সীমা নেই"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "অনুরোধ করা ক্ষমতার সীমা সামঞ্জস্যযোগ্য সীমার বাইরে"
-
-msgid "Could not save the original power limit"
-msgstr "মূল ক্ষমতার সীমা সংরক্ষণ করা যায়নি"
-
-msgid "The power management tool failed"
-msgstr "পাওয়ার ব্যবস্থাপনা টুল ব্যর্থ হয়েছে"
-
-msgid "The power management tool timed out"
-msgstr "পাওয়ার ব্যবস্থাপনা টুলের সময় শেষ"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU ড্রাইভার অনুপলব্ধ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ও OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ও Blender"
-
-msgid "Photography & Design"
-msgstr "ফটোগ্রাফি ও ডিজাইন"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ও VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "বিন্যাস ও প্রকাশনা"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ও PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "ভিডিও, অ্যানিমেশন ও অডিও"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ও LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD ও নির্মাণ"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ও MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "অফিস ও উৎপাদনশীলতা"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ও NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "অবৈধ উইন্ডো নিয়ম"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "অবৈধ বা পুনরাবৃত্ত কীবোর্ড শর্টকাট"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR চালু করার আগে 6-বিট রং বন্ধ করুন"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "চাওয়া রং মোড এই প্রদর্শনে অনুপলব্ধ"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "এই কম্পোজিটারে VRR নিয়ন্ত্রণ নেই"

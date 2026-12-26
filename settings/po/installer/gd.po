@@ -25,6 +25,9 @@ msgstr "Tha iarrtas an stàlaichear ro mhòr"
 msgid "Another UFlinux installation is already running"
 msgstr "Tha stàladh UFlinux eile mar-thà a' ruith"
 
+msgid "Drive is in use"
+msgstr "Tha an draibh ga cleachdadh"
+
 msgid "Unsupported drive"
 msgstr "Draibh gun taic"
 
@@ -33,9 +36,6 @@ msgstr "Tha an draibh airson leughadh a-mhàin"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Tha siostaman faidhle no meadhan beò air an cur suas air an draibh"
-
-msgid "Drive is in use"
-msgstr "Tha an draibh ga cleachdadh"
 
 msgid "Could not verify drive availability"
 msgstr "Cha deach comasachd na draibhe a dhearbhadh"
@@ -96,6 +96,10 @@ msgstr "A' stàladh phacaidean siostaim agus bootloader"
 
 msgid "Finishing installation"
 msgstr "A' crìochnachadh an stàlaidh"
+
+msgid "Could not unmount an installation filesystem"
+msgstr ""
+"Cha b' urrainn dhuinn siostam-fhaidhlichean an stàlaidh a dhì-mhunntachadh"
 
 msgid "Installation complete"
 msgstr "Stàladh deiseil"
@@ -181,8 +185,8 @@ msgstr "PReP roinn (8 MiB) agus siostam faidhle boot (1 GiB)"
 msgid "New partitions"
 msgstr "Roinnean ùra"
 
-msgid "remaining space"
-msgstr "àite a tha air fhàgail"
+msgid "LVM thin pool (remaining space)"
+msgstr "Am pòla caol LVM (àite air fhàgail)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Àite saor tuairmseach às dèidh stàlaidh agus swap"
@@ -199,16 +203,17 @@ msgstr "Cruth meur-chlàir"
 msgid "Account"
 msgstr "Cunntas"
 
+msgid "Personalize your desktop"
+msgstr "Gnàthaich an deasg agad"
+
+msgid "Light"
+msgstr "Solas"
+
+msgid "Dark"
+msgstr "Dorcha"
+
 msgid "None"
 msgstr "Chan eil gin"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"Thèid UFLinux an draibhear NVIDIA a luchdachadh a-nuas. Ath-thòisich às "
-"deidh rèiteachadh gus a chleachdadh. Tha an kernel stoc fhathast ri "
-"fhaighinn sa chlàr-taice tòiseachaidh."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -309,6 +314,45 @@ msgstr "Bathar-bog air fhàgail seachad"
 msgid "Could not install optional software"
 msgstr "Cha deach bathar-bog roghnach a stàladh"
 
+msgid "Photography & Design"
+msgstr "Dealbhadaireachd & Dealbhadh"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft agus VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Leagadh-a-mach is Foillseachadh"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft agus PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Bhidio, Beothachadh is Fuaim"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft agus LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr ""
+"FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft agus OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3T is Dèanamh"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft agus MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft agus Blender"
+
+msgid "Office and Productivity"
+msgstr "Oifis is Toradh"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft agus NoteCraft"
+
 msgid "Development"
 msgstr "Leasachadh"
 
@@ -394,6 +438,15 @@ msgstr "Facal-faire"
 msgid "Repeat password"
 msgstr "Dèan a-rithist am facal-faire"
 
+msgid "Desktop layout"
+msgstr "Co-dhealbhachd na deasga"
+
+msgid "Theme"
+msgstr "Cuspair"
+
+msgid "Color mode"
+msgstr "Modh datha"
+
 msgid "No"
 msgstr "Chan eil"
 
@@ -463,6 +516,15 @@ msgstr "↑↓ Gluais · ←→ Atharraich · Enter/Bàrr-spàis Gnìomhachadh"
 msgid "English installer · selected language will be installed"
 msgstr "Stàlaichear an stàlaichear Beurla · an cànan a chaidh a thaghadh"
 
+msgid "The live session is required"
+msgstr "Tha feum air seisean beò"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "Tha feum aig uflinux-installer-tui air tèirmineal eadar-ghnìomhach"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Cleachdadh: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Lorg"
@@ -496,6 +558,9 @@ msgstr "Ceangail ri lìonra"
 msgid "Network"
 msgstr "Lìonra"
 
+msgid "Steps"
+msgstr "Ceumannan"
+
 msgid "Try UFlinux"
 msgstr "Feuch UFlinux"
 
@@ -505,11 +570,14 @@ msgstr "Rannsaich an deasg beò gun a bhith a' stàladh UFlinux."
 msgid "Installation details"
 msgstr "Mion-fhiosrachadh stàlaidh"
 
-msgid "Steps"
-msgstr "Ceumannan"
-
 msgid "Return to installer"
 msgstr "Tilleadh chun an neach-stàlaidh"
+
+msgid "Use defaults"
+msgstr "Cleachd na bun-roghainnean"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Modh dorcha le co-dhealbhachd is ùrlar UFlinux"
 
 msgid "Power"
 msgstr "Cumhachd"
@@ -636,7 +704,6 @@ msgstr "Air a sgaradh"
 msgid "Remove"
 msgstr "Thoir air falbh"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -650,6 +717,15 @@ msgstr "Thoir air falbh an ceangal VPN seo?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Tha luach [Interface] a dhìth san rèiteachadh"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Tha luach [Peer] a dhìth san rèiteachadh"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Chan eil [Peer] Endpoint san rèiteachadh"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Chan eil òstair aig an [Peer] Endpoint"
 
 msgid "Open"
 msgstr "Fosgail"
@@ -666,7 +742,6 @@ msgstr "Feumaidh an rèiteachadh a bhith na theacsa UTF-8"
 msgid "The configuration file is too large"
 msgstr "Tha am faidhle rèiteachaidh ro mhòr"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -730,7 +805,6 @@ msgstr "Cha deach lìonraidhean Wi-Fi sam bith a lorg"
 msgid "No wired connections"
 msgstr "Chan eil ceanglaichean uèirichte ann"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Chan eil {count} lìonra eile air a liostadh"
@@ -741,7 +815,6 @@ msgstr[3] "Chan eil {count} lìonra eile air a liostadh"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi dearbhadh dearbh-aithne"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Ceangail ri {network}"
 
@@ -764,7 +837,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Ceangal"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -842,7 +914,6 @@ msgstr "Slighean a bharrachd…"
 msgid "Forget this connection"
 msgstr "Dìochuimhnich an ceangal seo"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -920,14 +991,12 @@ msgstr "Meatrach"
 msgid "Remove route"
 msgstr "Thoir slighe air falbh"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} tro {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Chan eil slighean gnìomhach sam bith airson an eadar-aghaidh seo."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -943,6 +1012,17 @@ msgstr "Importaich teisteanas no iuchair phrìobhaideach"
 
 msgid "Cannot read certificate"
 msgstr "Cha ghabh an teisteanas a leughadh"
+
+msgid "Certificate must be PEM text"
+msgstr "Feumaidh an teisteanas a bhith na theacsa PEM"
+
+msgid "Certificate file is too large"
+msgstr "Tha faidhle an teisteanais ro mhòr"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Cha ghabh an teisteanas/iuchair ion-phortadh; cleachd faidhle PEM nas lugha "
+"na 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Iomairt Wi-Fi"
@@ -1027,6 +1107,13 @@ msgstr "Cuir Wi-Fi air mus dèan thu sganadh"
 msgid "Connection disappeared"
 msgstr "Dh’fhàillig an ceangal"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Dhiùlt ConnMan {key} airson {name}. Dh'fhaoidte gun deach na raointean "
+"roimhe a chur an sàs mar-thà; ath-sgrùd an ceangal."
+
 msgid "Not a networking operation"
 msgstr "Chan e gnìomh lìonra a th' ann"
 
@@ -1039,6 +1126,12 @@ msgstr "Tha feum air dearbhadh"
 msgid "Invalid desktop preferences"
 msgstr "Sònraidhean deasg mì-dhligheach"
 
+msgid "Invalid window rule"
+msgstr "Riaghailt uinneige mì-dhligheach"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Ath-ghoirid meur-chlàir mhì-dhligheach no dhùbailte"
+
 msgid "Missing parent directory"
 msgstr "Tha am pasgan pàrant a dhìth"
 
@@ -1050,6 +1143,9 @@ msgstr "Chan eil modh so-chleachdte aig clàr-taisbeanaidh ceangailte sam bith"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Feumaidh beàrnan uinneig a bhith eadar 0 is 128 piogsail"
+
+msgid "Incoming"
+msgstr "A' tighinn a-steach"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Sireadh sheirbheisean Bluetooth ag iarraidh sdptool"
@@ -1117,6 +1213,15 @@ msgstr "Tagh boot_menu menu no hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Tha rèiteachadh tòiseachaidh trang"
 
+msgid "Limited connectivity"
+msgstr "Ceangalachd chuingealaichte"
+
+msgid "Disconnecting…"
+msgstr "A' dì-cheangal…"
+
+msgid "Unknown"
+msgstr "Chan eil fhios"
+
 msgid "ConnMan unavailable"
 msgstr "Chan eil Wolf ri fhaighinn"
 
@@ -1130,15 +1235,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Chan eil fuaim ri fhaighinn"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ceangal cuingealaichte"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "A’ ceangal ri {name}"
 
@@ -1148,31 +1250,35 @@ msgstr "Chan eil fuaim ri fhaighinn"
 msgid "Sound muted"
 msgstr "Fuaim"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Àirde {volume}%"
 
 msgid "External power"
 msgstr "Cumhachd bhon taobh a-muigh"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bataraidh {percent}% · ga theairdsinn"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bataraidh {percent}% · ga dhì-teairdsinn"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bataraidh {percent}% · làn theairdste"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bataraidh {percent}% · chan eil ga theairdsinn"
 
 msgid "Battery level unavailable"
 msgstr "Chan eil ìre a’ bhataraidh ri fhaighinn"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Chan eil an roghainn seo ri fhaighinn airson an seòrsa inneil seo"
+
+msgid "Pointer speed is out of range"
+msgstr "Tha astar a’ chomharra taobh a-muigh an raoin"
+
+msgid "Scroll speed is out of range"
+msgstr "Tha astar sgrolaidh taobh a-muigh an raoin"
 
 msgid "Incomplete split"
 msgstr "Sgaradh neo-iomlan"
@@ -1323,8 +1429,15 @@ msgstr "Sgèile, comhair no suidheachadh sgrìn mì-dhligheach"
 msgid "Choose an advertised display mode"
 msgstr "Tagh modh sgrìn sanasichte"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Chan eil smachd VRR ri fhaighinn air a' cho-churadair seo"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Cuir dath 6-bìot dheth mus cuir HDR an comas"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Chan eil modh datha an iarrtais ri fhaighinn air an taisbeanadh seo"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr ""
+"Chan eil modh Adaptive-Sync sam bith ri fhaighinn air a' cheangal seo."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Feumaidh 1–32 bytes a bhith san SSID"
@@ -1362,6 +1475,12 @@ msgstr "Thoir ainm de 64 caractaran aig a' char as don cheangal VPN"
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr ""
 "Chan e ainm-òstain no seòladh dligheach a th' ann an ceann-uidhe a' VPN"
+
+msgid "{key} is not a valid value"
+msgstr "Chan e luach dligheach a tha ann an {key}"
+
+msgid "The configuration is missing {required}"
+msgstr "Tha {required} a dhìth san rèiteachadh"
 
 msgid "Not a VPN action"
 msgstr "Chan e gnìomh VPN a th' ann"
@@ -1437,6 +1556,9 @@ msgstr "Tha feum air root airson inntrigeadh gu bathar-cruaidh na sgrìn"
 msgid "Invalid monitor request"
 msgstr "Modh mì-dhligheach"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Dh'fhàillig obrachadh a' mhonitair ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Thill an sgrìn raon soilleireachd mì-dhligheach"
 
@@ -1450,8 +1572,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Chan eil smachd so-sgrìobhte aig an sgrìn don ghoireas seo"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Dh'innis am monatar {actual} an dèidh an sgrìobhaidh"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Tha an luach taobh a-muigh raon smachd na sgrìn aig a bheil taic"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Cha d' fhuaras freagairt DDC/CI thairis air DisplayPort MST. Thoir sùil air "
+"roghainn DDC/CI an monitair no feuch ceangal dìreach."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Chaidh an sgrìn a dhealachadh no dh'atharraich an dearbh-aithne aige"
@@ -1468,11 +1600,19 @@ msgstr "Tha goireas sgrìn dùbailte sa phròifil"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Tha goireas sa phròifil nach gabh ath-nuadhachadh"
 
+msgid "VCP {code} is unavailable"
+msgstr "Chan eil VCP {code} ri fhaighinn"
+
 msgid "A driver operation is already running"
 msgstr "Tha seirbheis nan roghainnean a' ruith mu thràth"
 
 msgid "PC setup is not pending"
 msgstr "Chan eil rèiteachadh a' PC ri theillean"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"Cha b’ urrainn dhuinn dreach niùclas bhòtaidh an draibhear ghrafaigeachd a "
+"leughadh"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Tha feum air root air x86_64 airson initramfs NVIDIA ullachadh"
@@ -1480,11 +1620,18 @@ msgstr "Tha feum air root air x86_64 airson initramfs NVIDIA ullachadh"
 msgid "The NVIDIA kernel is missing"
 msgstr "Tha an kernel NVIDIA a dhìth"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Chan eil mòidealan stàlaichte iomchaidh aig kernel tòiseachaidh {version}"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Seirbheis no slighe nì mhì-dhligheach"
 
 msgid "Invalid initramfs path"
 msgstr "Seirbheis no slighe nì mhì-dhligheach"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Tha initramfs an draibhear ghrafaigeachd a dhìth"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Tha feum air root gus innteartan tòiseachaidh NVIDIA a imrich"
@@ -1506,6 +1653,26 @@ msgstr ""
 msgid "The package database is unreadable"
 msgstr "Chan urrainnear leughadh à bunait-dàta nam pacaid"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Tha feum air siostam x86_64 stàlaichte airson draibhearan grafaigeachd "
+"atharrachadh"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "Cha toir NVIDIA taic do gach cairt ghrafaigeach NVIDIA a chaidh a lorg"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"Cha deach NVDRIVER a dhearbhadh fhathast airson gach cairt ghrafaigeach "
+"NVIDIA a chaidh a lorg"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Tha an draibhear ghrafaigeachd a chaidh a thaghadh ri fhaighinn gu sealach "
+"bhon tasglann phasganan"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Cha deach innteart tòiseachaidh NVIDIA Standard a lorg"
 
@@ -1525,6 +1692,12 @@ msgstr "Cha b’ urrainn dhuinn na h-inntrigidhean tòiseachaidh a leughadh."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Cha do dh'ithris an t-eitean dì-ghlasadh airson a' GPU seo"
+
+msgid "{executable} rejected the operation"
+msgstr "Dhiùlt {executable} an t-obrachadh"
+
+msgid "{executable} timed out"
+msgstr "Dh'fhalbh an ùine aig {executable}"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Cha deach riail ùghdarrachaidh a mhìneachadh airson an gnìomh seo"
@@ -1613,6 +1786,42 @@ msgstr "Cha ghabh bacaidhean cumhachta an t-siostaim a sgrùdadh"
 msgid "A running application is blocking this power action"
 msgstr "Tha aplacaid gnìomhach a' bacadh gnìomh cumhachta seo"
 
+msgid "The driver refused the power limit"
+msgstr "Dh’diùlt an draibhear a’ chrìoch chumhachd"
+
+msgid "Could not read back the power limit"
+msgstr "Cha b’ urrainn dhuinn a’ chrìoch chumhachd a leughadh air ais"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Cha do ghleidh an bathar-cruaidh a’ chrìoch chumhachd iarraidh"
+
+msgid "Power limits are busy"
+msgstr "Tha crìochan cumhachd trang"
+
+msgid "This power limit is no longer available"
+msgstr "Chan eil a’ chrìoch chumhachd seo ri fhaighinn tuilleadh"
+
+msgid "There is no original power limit to restore"
+msgstr "Chan eil crìoch cumhachd tùsail ann airson ath-nuadhachadh"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Tha a’ chrìoch chumhachd iarraidh taobh a-muigh an raoin atharrachail"
+
+msgid "Could not save the original power limit"
+msgstr "Cha b’ urrainn dhuinn a’ chrìoch chumhachd tùsail a shàbhaladh"
+
+msgid "The power management tool failed"
+msgstr "Dh’fhàillig an inneal riaghlaidh cumhachd"
+
+msgid "The power management tool timed out"
+msgstr "Dh’fhalbh ùine an inneil riaghlaidh cumhachd"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Chan eil draibhear Ryzen SMU ri fhaighinn"
+
+msgid "{name} is not a configured printer"
+msgstr "Chan e clò-bhualadair rèitichte a tha ann an {name}"
+
 msgid "The CUPS test page is missing from this image"
 msgstr "Tha duilleag deuchainn CUPS a dhìth bhon ìomhaigh seo"
 
@@ -1634,7 +1843,9 @@ msgid "Choose a supported device address from the list"
 msgstr "Tagh seòladh uidheam le taic on liosta"
 
 msgid "Could not grant the printing service administrator access"
-msgstr "Cha b' urrainn ruigsinneachd rianadair a dheonachadh don t-seirbheis chlò-bhualaidh"
+msgstr ""
+"Cha b' urrainn ruigsinneachd rianadair a dheonachadh don t-seirbheis chlò-"
+"bhualaidh"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
@@ -1734,110 +1945,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Stàlaich UFlinux air a' choimpiutair seo"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Chan eil an roghainn seo ri fhaighinn airson an seòrsa inneil seo"
+msgid "A PAM/elogind login session is required"
+msgstr "Tha feum air seisean clàraidh a-steach PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Tha astar a’ chomharra taobh a-muigh an raoin"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Dhùin an stàlaichear beò gun dùil. A' tòiseachadh na deasga."
 
-msgid "Scroll speed is out of range"
-msgstr "Tha astar sgrolaidh taobh a-muigh an raoin"
+#~ msgid "remaining space"
+#~ msgstr "àite a tha air fhàgail"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Cha b’ urrainn dhuinn dreach niùclas bhòtaidh an draibhear ghrafaigeachd a leughadh"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "Thèid UFLinux an draibhear NVIDIA a luchdachadh a-nuas. Ath-thòisich às "
+#~ "deidh rèiteachadh gus a chleachdadh. Tha an kernel stoc fhathast ri "
+#~ "fhaighinn sa chlàr-taice tòiseachaidh."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Tha initramfs an draibhear ghrafaigeachd a dhìth"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Tha feum air siostam x86_64 stàlaichte airson draibhearan grafaigeachd atharrachadh"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "Cha toir NVIDIA taic do gach cairt ghrafaigeach NVIDIA a chaidh a lorg"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "Cha deach NVDRIVER a dhearbhadh fhathast airson gach cairt ghrafaigeach NVIDIA a chaidh a lorg"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Tha an draibhear ghrafaigeachd a chaidh a thaghadh ri fhaighinn gu sealach bhon tasglann phasganan"
-
-msgid "The driver refused the power limit"
-msgstr "Dh’diùlt an draibhear a’ chrìoch chumhachd"
-
-msgid "Could not read back the power limit"
-msgstr "Cha b’ urrainn dhuinn a’ chrìoch chumhachd a leughadh air ais"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Cha do ghleidh an bathar-cruaidh a’ chrìoch chumhachd iarraidh"
-
-msgid "Power limits are busy"
-msgstr "Tha crìochan cumhachd trang"
-
-msgid "This power limit is no longer available"
-msgstr "Chan eil a’ chrìoch chumhachd seo ri fhaighinn tuilleadh"
-
-msgid "There is no original power limit to restore"
-msgstr "Chan eil crìoch cumhachd tùsail ann airson ath-nuadhachadh"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Tha a’ chrìoch chumhachd iarraidh taobh a-muigh an raoin atharrachail"
-
-msgid "Could not save the original power limit"
-msgstr "Cha b’ urrainn dhuinn a’ chrìoch chumhachd tùsail a shàbhaladh"
-
-msgid "The power management tool failed"
-msgstr "Dh’fhàillig an inneal riaghlaidh cumhachd"
-
-msgid "The power management tool timed out"
-msgstr "Dh’fhalbh ùine an inneil riaghlaidh cumhachd"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Chan eil draibhear Ryzen SMU ri fhaighinn"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft agus OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft agus Blender"
-
-msgid "Photography & Design"
-msgstr "Dealbhadaireachd & Dealbhadh"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft agus VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Leagadh-a-mach is Foillseachadh"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft agus PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Bhidio, Beothachadh is Fuaim"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft agus LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3T is Dèanamh"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft agus MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Oifis is Toradh"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft agus NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Riaghailt uinneige mì-dhligheach"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Ath-ghoirid meur-chlàir mhì-dhligheach no dhùbailte"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Cuir dath 6-bìot dheth mus cuir HDR an comas"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Chan eil modh datha an iarrtais ri fhaighinn air an taisbeanadh seo"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Chan eil smachd VRR ri fhaighinn air a' cho-churadair seo"

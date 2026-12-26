@@ -17,6 +17,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Tarpai tarp langų turi būti nuo 0 iki 128 pikselių"
 
+msgid "Incoming"
+msgstr "Įeinantys"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth paslaugų paieškai reikia sdptool"
 
@@ -72,6 +75,18 @@ msgstr "Langas"
 msgid "Area"
 msgstr "Sritis"
 
+msgid "No audio"
+msgstr "Be garso"
+
+msgid "System output"
+msgstr "Sistemos garso išėjimas"
+
+msgid "Microphone"
+msgstr "Mikrofonas"
+
+msgid "System output and microphone"
+msgstr "Sistemos garso išėjimas ir mikrofonas"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Pasirinkite energijos taupymo, subalansuotą arba našumo režimą"
 
@@ -93,14 +108,85 @@ msgstr "Parametre boot_menu pasirinkite menu arba hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Paleidimo konfigūracija užimta"
 
+msgid "Missing video bus"
+msgstr "Trūksta vaizdo magistralės"
+
+msgid "Video pipeline timed out"
+msgstr "Video kanalo laikas baigėsi"
+
+msgid "No video received"
+msgstr "Gauti vaizdo nėra"
+
+msgid "{program} is not installed"
+msgstr "{program} neįdiegta"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Trūksta PipeWire vykdymo katalogo"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nepavyksta prisijungti prie PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nepavyksta paleisti įrašymo: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Įrašymo programa neužrašė jokio vaizdo įrašo"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Įrašymas nepavyko (išėjimas {code})"
 
 msgid "Recording was interrupted"
 msgstr "Įrašymas buvo nutrauktas"
 
 msgid "Recorder exited before the request finished"
 msgstr "Įrašymo programa baigė veikti, kol prašymas nebuvo baigtas"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Netikėtas įrašymo įrenginio atsakymas: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ekrano kopija ir ekrano įrašymas\n"
+"\n"
+"Naudojimas:\n"
+"                                                   uflinux-screencapture "
+"[options]                Rodyti įrašymo parinkiklį\n"
+"                                                   uflinux-screencapture --"
+"screenshot [options]   Padaryti ekrano kopiją\n"
+"                                                   uflinux-screencapture --"
+"record [options]       Pradėti įrašymą\n"
+"\n"
+"Parinktys:\n"
+"                                   --target screen|window|area   Pasirinkti "
+"įrašymo taikinį (numatyta: iš nustatymų)\n"
+"                                   --delay SECONDS               Papildoma "
+"delsa prieš įrašymą (maks. 30)\n"
+"                                   --stop                        Sustabdyti "
+"aktyvų įrašymą\n"
+"                                   --silent                      Nesėkmės "
+"atveju nerodyti pranešimo\n"
+"                                   -h, --help                    Rodyti šią "
+"žinyną\n"
+"\n"
+"Ekrano kopijos ir įrašai saugomi nustatymuose nurodytame aplanke.\n"
+"Įrašymą valdykite užduočių juostoje."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Ekrano įrašymui reikia Wayland seanso su layer shell"
@@ -124,19 +210,26 @@ msgstr "Išsaugoma kaip MP4, nes nėra prieinamas WebM aparatinis koduoklis."
 msgid "--delay needs a value"
 msgstr "--delay reikia reikšmės"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "netinkamas delsimas: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "delsimas turi būti ne daugiau kaip {max} sekundės"
 
 msgid "--target needs a value"
 msgstr "--target reikia reikšmės"
 
+msgid "unknown option: {option}"
+msgstr "nežinoma parinktis: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target reikia --screenshot arba --record"
+
+msgid "unknown target: {target}"
+msgstr "nežinomas tikslas: {target}"
+
+msgid "Drag to select an area"
+msgstr "Tempkite, kad pasirinktumėte sritį"
 
 msgid "Start Recording"
 msgstr "Pradėti įrašymą"
@@ -145,84 +238,15 @@ msgstr "Pradėti įrašymą"
 msgid "Capture"
 msgstr "Fotografuoti"
 
+msgid "Display"
+msgstr "Ekranas"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Ekrano kopija"
 
 msgid "Record"
 msgstr "Įrašyti"
-
-msgid "Drag to select an area"
-msgstr "Tempkite, kad pasirinktumėte sritį"
-
-msgid "Finding windows…"
-msgstr "Ieškoma langų…"
-
-msgid "Cancel"
-msgstr "Atsisakyti"
-
-msgid "No windows available"
-msgstr "Nėra langų"
-
-msgid "Bad GetState reply"
-msgstr "Blogas GetState atsakymas"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Ekrano įrašymas"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Padaryti ekrano kopiją arba įrašyti ekraną"
-
-msgid "No audio"
-msgstr "Be garso"
-
-msgid "System output"
-msgstr "Sistemos garso išėjimas"
-
-msgid "Microphone"
-msgstr "Mikrofonas"
-
-msgid "System output and microphone"
-msgstr "Sistemos garso išėjimas ir mikrofonas"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ekrano kopija ir ekrano įrašymas\n"
-"\n"
-"Naudojimas:\n"
-"                                                   uflinux-screencapture [options]                Rodyti įrašymo parinkiklį\n"
-"                                                   uflinux-screencapture --screenshot [options]   Padaryti ekrano kopiją\n"
-"                                                   uflinux-screencapture --record [options]       Pradėti įrašymą\n"
-"\n"
-"Parinktys:\n"
-"                                   --target screen|window|area   Pasirinkti įrašymo taikinį (numatyta: iš nustatymų)\n"
-"                                   --delay SECONDS               Papildoma delsa prieš įrašymą (maks. 30)\n"
-"                                   --stop                        Sustabdyti aktyvų įrašymą\n"
-"                                   --silent                      Nesėkmės atveju nerodyti pranešimo\n"
-"                                   -h, --help                    Rodyti šią žinyną\n"
-"\n"
-"Ekrano kopijos ir įrašai saugomi nustatymuose nurodytame aplanke.\n"
-"Įrašymą valdykite užduočių juostoje."
-
-msgid "Display"
-msgstr "Ekranas"
 
 msgid "Capture options"
 msgstr "Įrašymo parinktys"
@@ -235,3 +259,151 @@ msgstr "Delsa (sekundės)"
 
 msgid "Audio"
 msgstr "Garsas"
+
+msgid "Cancel"
+msgstr "Atsisakyti"
+
+msgid "Finding windows…"
+msgstr "Ieškoma langų…"
+
+msgid "Window discovery was interrupted"
+msgstr "Langų aptikimas buvo nutrauktas"
+
+msgid "No windows available"
+msgstr "Nėra langų"
+
+msgid "Bad GetState reply"
+msgstr "Blogas GetState atsakymas"
+
+msgid "A screen recording is already running"
+msgstr "Ekrano įrašymas jau vyksta"
+
+msgid "Missing session object"
+msgstr "Trūksta seanso objekto"
+
+msgid "Missing display connector"
+msgstr "Trūksta ekrano jungties"
+
+msgid "Missing stream object"
+msgstr "Trūksta srauto objekto"
+
+msgid "Capture source disappeared"
+msgstr "Fiksavimo šaltinis dingo"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire srautas nepasiekiamas"
+
+msgid "Missing video pipeline"
+msgstr "Trūksta vaizdo konvejerio"
+
+msgid "Missing video output"
+msgstr "Trūksta vaizdo išvesties"
+
+msgid "Missing crop filter"
+msgstr "Trūksta apkirpimo filtro"
+
+msgid "Missing video canvas"
+msgstr "Trūksta vaizdo drobės"
+
+msgid "Missing crop input"
+msgstr "Trūksta apkirpimo įvesties"
+
+msgid "Untitled window"
+msgstr "Langas be pavadinimo"
+
+msgid "The selected window was closed"
+msgstr "Pasirinktas langas uždarytas"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Nepavyko užkoduoti WebP ekrano nuotraukos"
+
+msgid "Invalid window list"
+msgstr "Netinkamas langų sąrašas"
+
+msgid "Capture cancelled"
+msgstr "Įvykdymo atšaukimas"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire kadras neprieinamas"
+
+msgid "Invalid window crop"
+msgstr "Netinkamas lango iškirpimas"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadras viršija paėrimo limitą"
+
+msgid "Invalid window stride"
+msgstr "Netinkamas lango žingsnis"
+
+msgid "Missing capture pipeline"
+msgstr "Trūksta gavimo kanalo"
+
+msgid "Missing frame sink"
+msgstr "Trūksta kadrų imtuvo"
+
+msgid "No frame format"
+msgstr "Nėra kadrų formato"
+
+msgid "No frame"
+msgstr "Nėra kadro"
+
+msgid "Invalid capture region"
+msgstr "Netinkama gavimo sritis"
+
+msgid "Truncated PipeWire frame"
+msgstr "Nupjautas PipeWire kadras"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Lango įrašymas šiame kompozitoriuje nepasiekiamas"
+
+msgid "Window capture unavailable"
+msgstr "Lango įrašymas nepasiekiamas"
+
+msgid "Screen capture unavailable"
+msgstr "Ekrano įrašymas nepasiekiamas"
+
+msgid "The selected screen is unavailable"
+msgstr "Pasirinktas ekranas nepasiekiamas"
+
+msgid "Image capture unavailable"
+msgstr "Paveikslėlio įrašymas nepasiekiamas"
+
+msgid "Shared memory unavailable"
+msgstr "Bendroji atmintis nepasiekiama"
+
+msgid "Source exceeds capture size limit"
+msgstr "Šaltinis viršija ekrano kopijos dydžio apribojimą"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Šaltinis viršija mažų atminties išteklių peržiūros apribojimą"
+
+msgid "Unsupported capture format"
+msgstr "Nepalaikomas įrašymo formatas"
+
+msgid "Capture stopped"
+msgstr "Įrašymas sustabdytas"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Nepavyko skirti kopijavimo buferio"
+
+msgid "Cannot map capture buffer"
+msgstr "Nepavyko susieti kopijavimo buferio"
+
+msgid "Unsupported capture transform"
+msgstr "Nepalaikoma įrašymo transformacija"
+
+msgid "Cancelled"
+msgstr "Atsisakyta"
+
+msgid "Capture timed out"
+msgstr "Įrašymo laikas baigėsi"
+
+msgid "Wayland disconnected"
+msgstr "Wayland atjungtas"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Ekrano įrašymas"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Padaryti ekrano kopiją arba įrašyti ekraną"

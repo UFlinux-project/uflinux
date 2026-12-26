@@ -24,6 +24,9 @@ msgstr "Paigaldaja taotlus on liiga suur"
 msgid "Another UFlinux installation is already running"
 msgstr "Teine UFlinux paigaldus on juba käivitusel"
 
+msgid "Drive is in use"
+msgstr "Ketas on kasutusel"
+
 msgid "Unsupported drive"
 msgstr "Toetamata ketas"
 
@@ -32,9 +35,6 @@ msgstr "Ketas on ainult lugemiseks"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Ketas sisaldab kinnitatud failisüsteeme või live-meediat"
-
-msgid "Drive is in use"
-msgstr "Ketas on kasutusel"
 
 msgid "Could not verify drive availability"
 msgstr "Ketta kättesaadavust ei saanud kontrollida"
@@ -94,6 +94,9 @@ msgstr "Süsteempakete ja käivitaja paigaldamine"
 
 msgid "Finishing installation"
 msgstr "Paigalduse lõpetamine"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Paigaldise failisüsteemi ei saanud lahti ühendada"
 
 msgid "Installation complete"
 msgstr "Paigaldus lõpetatud"
@@ -180,8 +183,8 @@ msgstr "PReP partitsioon (8 MiB) ja käivitamisfailisüsteem (1 GiB)"
 msgid "New partitions"
 msgstr "Uued partitsioonid"
 
-msgid "remaining space"
-msgstr "järelejäänud ruum"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM-i õhuke kogum (järelejäänud ruum)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Hinnanguline vaba ruum paigaldamise ja vahetuspinnase järel"
@@ -199,15 +202,17 @@ msgstr "Klaviatuuripaigutus"
 msgid "Account"
 msgstr "Konto"
 
+msgid "Personalize your desktop"
+msgstr "Kohanda oma töölaud"
+
+msgid "Light"
+msgstr "Hele"
+
+msgid "Dark"
+msgstr "Tume"
+
 msgid "None"
 msgstr "Puudub"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux laeb alla NVIDIA draiveri. Taaskäivita pärast seadistamist, et seda "
-"kasutada. Toodetud tuum jääb saadavaks käivitlusmenüüs."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -304,6 +309,44 @@ msgstr "Vahele jäetud tarkvara"
 msgid "Could not install optional software"
 msgstr "Valikulist tarkvara ei saanud paigaldada"
 
+msgid "Photography & Design"
+msgstr "Fotograafia & disain"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ja VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Paigutus ja kirjastamine"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ja PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animatsioon ja heli"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ja LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ja OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D-CAD ja tootmine"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ja MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ja Blender"
+
+msgid "Office and Productivity"
+msgstr "Kontoritarkvara ja produktiivsus"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ja NoteCraft"
+
 msgid "Development"
 msgstr "Arendus"
 
@@ -390,6 +433,15 @@ msgstr "Parool"
 msgid "Repeat password"
 msgstr "Korda parooli"
 
+msgid "Desktop layout"
+msgstr "Töölaua paigutus"
+
+msgid "Theme"
+msgstr "Teema"
+
+msgid "Color mode"
+msgstr "Värvirežiim"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Ei"
@@ -461,6 +513,15 @@ msgstr "↑↓ Liikumine · ←→ Muuda · Enter/Tühik Aktiveeri"
 msgid "English installer · selected language will be installed"
 msgstr "Inglisekeelne paigaldaja · valitud keel paigaldatakse"
 
+msgid "The live session is required"
+msgstr "Vaja on reaalajasessiooni"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui vajab interaktiivset terminali"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Kasutamine: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Otsi"
 
@@ -493,6 +554,9 @@ msgstr "Ühendu võrguga"
 msgid "Network"
 msgstr "Võrk"
 
+msgid "Steps"
+msgstr "Sammud"
+
 msgid "Try UFlinux"
 msgstr "Proovi UFlinux"
 
@@ -502,11 +566,14 @@ msgstr "Uuri elavat töölauda ilma UFlinux paigaldamata."
 msgid "Installation details"
 msgstr "Paigalduse üksikasjad"
 
-msgid "Steps"
-msgstr "Sammud"
-
 msgid "Return to installer"
 msgstr "Tagasi paigaldusprogrammi"
+
+msgid "Use defaults"
+msgstr "Kasuta vaiikväärtusi"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tume režiim UFlinuxi paigutuse ja teemaga"
 
 msgid "Power"
 msgstr "Toide"
@@ -629,7 +696,6 @@ msgstr "Ühendus katkestatud"
 msgid "Remove"
 msgstr "Eemalda"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -642,6 +708,15 @@ msgstr "Eemalda see VPN-ühendus?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Seadistusest puudub [Interface] väärtus"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfiguratsioonist puudub [Peer] väärtus"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfiguratsioonis puudub [Peer] lõpp-punkt"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] lõpp-punktil puudub host"
 
 msgid "Open"
 msgstr "Ava"
@@ -658,7 +733,6 @@ msgstr "Seadistus peab olema UTF-8 tekst"
 msgid "The configuration file is too large"
 msgstr "Seadistusfail on liiga suur"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -723,7 +797,6 @@ msgstr "Wi-Fi võrgu ei leitud"
 msgid "No wired connections"
 msgstr "Ühendusi pole"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Veel {count} võrk ei ole nimekirjas"
@@ -732,7 +805,6 @@ msgstr[1] "Veel {count} võrku ei ole nimekirjas"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentimine"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Ühendu võrguga {network}"
 
@@ -753,7 +825,6 @@ msgstr "Ava võrgu jaoks jäta parool tühjaks. Täpne võrgu nimi on nõutav."
 msgid "Connection"
 msgstr "Ühendus"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -830,7 +901,6 @@ msgstr "Lisarooted…"
 msgid "Forget this connection"
 msgstr "Unusta see ühendus"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -905,14 +975,12 @@ msgstr "Mõõdik"
 msgid "Remove route"
 msgstr "Eemalda marsruut"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · meeter {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Selle liidesel pole aktiivseid marsruute."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -928,6 +996,16 @@ msgstr "Impordi sertifikaat või privaatne võti"
 
 msgid "Cannot read certificate"
 msgstr "Sertificaati ei saa lugeda"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikaat peab olema PEM-tekst"
+
+msgid "Certificate file is too large"
+msgstr "Sertifikaadifail on liiga suur"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Sertifikaati/võtit ei saa importida; kasutage alla 128 KiB suurust PEM-faili"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Ettevõtte Wi-Fi"
@@ -1011,6 +1089,13 @@ msgstr "Enne otsimist lülita Wi-Fi sisse"
 msgid "Connection disappeared"
 msgstr "Ühendumine nurjus"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan keeldus väärtusest {key} ühenduse {name} puhul. Varasemad väljad "
+"võidi juba rakendada; vaadake ühendus üle."
+
 msgid "Not a networking operation"
 msgstr "Ei ole võrgutehing"
 
@@ -1023,6 +1108,12 @@ msgstr "Vajalik autentimine"
 msgid "Invalid desktop preferences"
 msgstr "Vigased töölaua eelistused"
 
+msgid "Invalid window rule"
+msgstr "Vigane akna reegel"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Vigane või korduv klaviatuuri kiirklahv"
+
 msgid "Missing parent directory"
 msgstr "Ülemkaust puudub"
 
@@ -1034,6 +1125,9 @@ msgstr "Ühelgi ühendatud kuval pole kasutatavat režiimi"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Akende vahekaugused peavad olema vahemikus 0 kuni 128 pikslit"
+
+msgid "Incoming"
+msgstr "Sissetulev"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetoothi teenuste otsing vajab programmi sdptool"
@@ -1101,6 +1195,15 @@ msgstr "Vali boot_menu väärtuseks menu või hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Alglaadimise seadistus on hõivatud"
 
+msgid "Limited connectivity"
+msgstr "Piiratud ühenduvus"
+
+msgid "Disconnecting…"
+msgstr "Ühenduse katkestamine…"
+
+msgid "Unknown"
+msgstr "Tundmatu"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf pole saadaval"
 
@@ -1114,15 +1217,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Heli pole saadaval"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · piiratud ühendus"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ühendamine: {name}"
 
@@ -1132,31 +1232,35 @@ msgstr "Heli pole saadaval"
 msgid "Sound muted"
 msgstr "Heli"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Helitugevus {volume}%"
 
 msgid "External power"
 msgstr "Väline toide"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Aku {percent}% · laadimine"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Aku {percent}% · tühjenemine"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Aku {percent}% · täielikult laetud"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Aku {percent}% · ei lae"
 
 msgid "Battery level unavailable"
 msgstr "Aku tase pole saadaval"
+
+msgid "This setting is unavailable for this device type"
+msgstr "See seadistus pole selle seadmetüübi jaoks saadaval"
+
+msgid "Pointer speed is out of range"
+msgstr "Kursori kiirus on vahemikust väljas"
+
+msgid "Scroll speed is out of range"
+msgstr "Kerimiskiirus on vahemikust väljas"
 
 msgid "Incomplete split"
 msgstr "Ebatäielik jaotus"
@@ -1305,8 +1409,14 @@ msgstr "Vigane kuva skaala, asend või asukoht"
 msgid "Choose an advertised display mode"
 msgstr "Vali kuulutatud kuvaseadus"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR juhtelement ei ole selles komposiitoris saadaval"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Lülita 6-bitine värv välja enne HDR-i lubamist"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Taotud värvirežiim pole sellel kuvaril saadaval"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Selle ühenduse jaoks pole Adaptive-Sync-režiime saadaval."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID peab sisaldama 1–32 baiti"
@@ -1343,6 +1453,12 @@ msgstr "Anna VPN-ühendusele kuni 64-täheline nimi"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN-i otspunkt ei ole korrektne hosti nimi ega aadress"
+
+msgid "{key} is not a valid value"
+msgstr "{key} pole sobiv väärtus"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfiguratsioonist puudub {required}"
 
 msgid "Not a VPN action"
 msgstr "Ei ole VPN-i toiming"
@@ -1411,6 +1527,9 @@ msgstr "Monitori riistvarale ligipääs nõuab õigust root"
 msgid "Invalid monitor request"
 msgstr "Režiim on vigane"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitori toiming nurjus ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor tagastas vigase heleduse vahemiku"
 
@@ -1424,8 +1543,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor ei paku selle funktsiooni jaoks kirjutatavat juhtelementi"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitor teatas pärast kirjutamist väärtuse {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Väärtus on väljaspool toetatud monitori juhtimise vahemikku"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST kaudu ei tulnud DDC/CI vastust. Kontrollige monitori DDC/CI "
+"seadet või proovige otseühendust."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitor lahutati või selle identiteet muutus"
@@ -1442,11 +1571,17 @@ msgstr "Profiil sisaldab dubleeritud monitori funktsiooni"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profiil sisaldab funktsiooni, mida ei saa taastada"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} pole saadaval"
+
 msgid "A driver operation is already running"
 msgstr "Seadistuste teenus on juba käiv"
 
 msgid "PC setup is not pending"
 msgstr "Arvuti seadistus ei ole ootel"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Graafikadraiveri alglaadimistuumas versiooni lugemine ebaõnnestus"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr ""
@@ -1455,11 +1590,17 @@ msgstr ""
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA kernel puudub"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Alglaadimise tuumale {version} pole vastavaid paigaldatud mooduleid"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Ühiku teenus või tee on vigane"
 
 msgid "Invalid initramfs path"
 msgstr "Ühiku teenus või tee on vigane"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Graafikadraiveri initramfs puudub"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA alglaadimiskirjete üleviimine nõuab õigust root"
@@ -1479,6 +1620,22 @@ msgstr "Alglaadimismeenüü generaator ei tootnud ühtki kirjet"
 msgid "The package database is unreadable"
 msgstr "Paketibase on lugematu"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Graafikadraiverite vahetamine nõuab paaldatud x86_64 süsteemi"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA toetab kõiki tuvastatud NVIDIA graafikakaarte"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER pole veel kvalifitseeritud kõigi tuvastatud NVIDIA graafikakaartide "
+"jaoks"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Valitud graafikadraiver pole ajutiselt paketihoidlas saadaval"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard alglaadimiskirjet ei leitud"
 
@@ -1496,6 +1653,12 @@ msgstr "Käivituskirjeid ei saanud lugeda."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Tuuma ei teatanud selle GPU avamisest"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} keeldus toimingust"
+
+msgid "{executable} timed out"
+msgstr "{executable} aegus"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Selle toiming jaoks pole volituse reeglit määratletud"
@@ -1583,6 +1746,42 @@ msgstr "Süsteemi toitepiiranguid ei saa kontrollida"
 
 msgid "A running application is blocking this power action"
 msgstr "Käivitatud rakendus blokeerib seda toiteoperatsiooni"
+
+msgid "The driver refused the power limit"
+msgstr "Draiver keeldus võimsuspiirangust"
+
+msgid "Could not read back the power limit"
+msgstr "Võimsuspiirangut ei õnnestunud tagasi lugeda"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Riistvara ei hoidnud taotletud võimsuspiirangut"
+
+msgid "Power limits are busy"
+msgstr "Võimsuspiirangud on hõivatud"
+
+msgid "This power limit is no longer available"
+msgstr "See võimsuspiirang enam saadaval pole"
+
+msgid "There is no original power limit to restore"
+msgstr "Pole algset võimsuspiirangut, mida taastada"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Taotletud võimsuspiirang on väljaspool reguleeritavat vahemikku"
+
+msgid "Could not save the original power limit"
+msgstr "Algset võimsuspiirangut ei õnnestunud salvestada"
+
+msgid "The power management tool failed"
+msgstr "Võimsushalduse tööriist ebaõnnestus"
+
+msgid "The power management tool timed out"
+msgstr "Võimsushalduse tööriista aegotsik"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU draiver pole saadaval"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ei ole seadistatud printer"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "CUPS-i testleht puudub sellest tõmmisest"
@@ -1698,110 +1897,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Paigalda UFlinux sellele arvutile"
 
-msgid "This setting is unavailable for this device type"
-msgstr "See seadistus pole selle seadmetüübi jaoks saadaval"
+msgid "A PAM/elogind login session is required"
+msgstr "Vaja on PAM/elogind sisselogimisseanssi"
 
-msgid "Pointer speed is out of range"
-msgstr "Kursori kiirus on vahemikust väljas"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Paigaldaja sulgus ootamatult. Käivitatakse töölaud."
 
-msgid "Scroll speed is out of range"
-msgstr "Kerimiskiirus on vahemikust väljas"
+#~ msgid "remaining space"
+#~ msgstr "järelejäänud ruum"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Graafikadraiveri alglaadimistuumas versiooni lugemine ebaõnnestus"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux laeb alla NVIDIA draiveri. Taaskäivita pärast seadistamist, et "
+#~ "seda kasutada. Toodetud tuum jääb saadavaks käivitlusmenüüs."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Graafikadraiveri initramfs puudub"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Graafikadraiverite vahetamine nõuab paaldatud x86_64 süsteemi"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA toetab kõiki tuvastatud NVIDIA graafikakaarte"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER pole veel kvalifitseeritud kõigi tuvastatud NVIDIA graafikakaartide jaoks"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Valitud graafikadraiver pole ajutiselt paketihoidlas saadaval"
-
-msgid "The driver refused the power limit"
-msgstr "Draiver keeldus võimsuspiirangust"
-
-msgid "Could not read back the power limit"
-msgstr "Võimsuspiirangut ei õnnestunud tagasi lugeda"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Riistvara ei hoidnud taotletud võimsuspiirangut"
-
-msgid "Power limits are busy"
-msgstr "Võimsuspiirangud on hõivatud"
-
-msgid "This power limit is no longer available"
-msgstr "See võimsuspiirang enam saadaval pole"
-
-msgid "There is no original power limit to restore"
-msgstr "Pole algset võimsuspiirangut, mida taastada"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Taotletud võimsuspiirang on väljaspool reguleeritavat vahemikku"
-
-msgid "Could not save the original power limit"
-msgstr "Algset võimsuspiirangut ei õnnestunud salvestada"
-
-msgid "The power management tool failed"
-msgstr "Võimsushalduse tööriist ebaõnnestus"
-
-msgid "The power management tool timed out"
-msgstr "Võimsushalduse tööriista aegotsik"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU draiver pole saadaval"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ja OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ja Blender"
-
-msgid "Photography & Design"
-msgstr "Fotograafia & disain"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ja VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Paigutus ja kirjastamine"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ja PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, animatsioon ja heli"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ja LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D-CAD ja tootmine"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ja MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Kontoritarkvara ja produktiivsus"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ja NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Vigane akna reegel"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Vigane või korduv klaviatuuri kiirklahv"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Lülita 6-bitine värv välja enne HDR-i lubamist"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Taotud värvirežiim pole sellel kuvaril saadaval"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR juhtelement ei ole selles komposiitoris saadaval"

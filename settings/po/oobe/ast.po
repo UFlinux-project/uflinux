@@ -68,8 +68,31 @@ msgstr "Distribución del tecláu"
 msgid "Account"
 msgstr "Cuenta"
 
+msgid "Personalize your desktop"
+msgstr "Personaliza el to escritoriu"
+
+msgid "Light"
+msgstr "Claru"
+
+msgid "Dark"
+msgstr "Escuro"
+
 msgid "None"
 msgstr "Nenguna"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux va descargar el controlador NVIDIA. Reinicia dempués de la"
+"configuración pa usalu. El kernel estándar sigue disponible nel menú"
+"d'arranque."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Sin conexón. Instala'l controlador NVIDIA dempués na Configuración."
+
+msgid "NVIDIA graphics detected"
+msgstr "Gráficos NVIDIA detectaos"
 
 msgid "Invalid user name"
 msgstr "Nome d'usuariu non válidu"
@@ -140,6 +163,44 @@ msgstr "Software escaecíu"
 
 msgid "Could not install optional software"
 msgstr "Nun se pudo instalar el software opcional"
+
+msgid "Photography & Design"
+msgstr "Fotografía y Diseñu"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft y VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Disposición y Publicación"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft y PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Vídeu, Animación y Audiu"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft y LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft y OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D y Fabricación"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft y MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft y Blender"
+
+msgid "Office and Productivity"
+msgstr "Oficina y Productividá"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft y NoteCraft"
 
 msgid "Development"
 msgstr "Desarrollu"
@@ -228,6 +289,15 @@ msgstr "Contraseña"
 msgid "Repeat password"
 msgstr "Repetir la contraseña"
 
+msgid "Desktop layout"
+msgstr "Disposición del escritorio"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Modu de color"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Atrás"
@@ -268,6 +338,12 @@ msgstr ""
 "La configuración va siguir n'inglés. El to escritoriu va usar la llingua "
 "escoyida."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui rique un terminal interactivu"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Usu: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Guetar"
@@ -286,6 +362,12 @@ msgstr "Distribución del tecláu non disponible"
 
 msgid "Sign in with your new account to continue."
 msgstr "Anicia la to cuenta nueva pa siguir."
+
+msgid "Use defaults"
+msgstr "Usar valores predeterminaos"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Modu escuru cola disposición y el tema d'UFlinux"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux Configuración"
@@ -434,7 +516,6 @@ msgstr "Desconectáu"
 msgid "Remove"
 msgstr "Desaniciar"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -447,6 +528,15 @@ msgstr "Desaniciar esta conexón VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Fálta-y un valor [Interface] a la configuración"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "A configuración fálta-y un valor [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "La configuración nun tien puntu final [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "El puntu final [Peer] nun tien servidor"
 
 msgid "Open"
 msgstr "Abrir"
@@ -463,7 +553,6 @@ msgstr "La configuración ha de ser testu UTF-8"
 msgid "The configuration file is too large"
 msgstr "El ficheru de configuración ye demasiao grande"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -527,7 +616,6 @@ msgstr "Nun s'atoparon redes Wi-Fi"
 msgid "No wired connections"
 msgstr "Nun hai conexones cableaes"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Nun se llista {count} rede más"
@@ -536,7 +624,6 @@ msgstr[1] "Nun se listen {count} redes más"
 msgid "Wi-Fi authentication"
 msgstr "Autenticación Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Conectar a {network}"
 
@@ -559,7 +646,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Conexón"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -637,7 +723,6 @@ msgstr "Rutes adicionales…"
 msgid "Forget this connection"
 msgstr "Escaecer esta conexón"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -712,14 +797,12 @@ msgstr "Métrica"
 msgid "Remove route"
 msgstr "Desaniciar ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} vía {gateway} · métrica {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nun hai rutes actives pa esta interfaz."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -735,6 +818,17 @@ msgstr "Importar certificáu o clave privada"
 
 msgid "Cannot read certificate"
 msgstr "Nun se pue lleer el certificáu"
+
+msgid "Certificate must be PEM text"
+msgstr "El certificáu ha de ser testu PEM"
+
+msgid "Certificate file is too large"
+msgstr "El ficheru del certificáu ye demasiado grande"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nun se pue importar el certificáu o la clave; usa un ficheru PEM de menos de "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi d'empresa"
@@ -789,38 +883,27 @@ msgstr "Reanicia la configuración col nome d'usuariu orixinal"
 msgid "Choose a user name that is not already in use"
 msgstr "Escueyi un nome d'usuariu que nun sía yá en usu"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft y OBS Studio"
+msgid "Limited connectivity"
+msgstr "Conectividá llendada"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft y Blender"
+msgid "Disconnecting…"
+msgstr "Desconectando…"
 
-msgid "Photography & Design"
-msgstr "Fotografía y Diseñu"
+msgid "Unknown"
+msgstr "Desconocíu"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft y VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan non disponible"
 
-msgid "Layout and Publishing"
-msgstr "Disposición y Publicación"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Nun s'alcontró la rede oculta. Comprueba'l so nome, la señal y l'estáu de la"
+"radio, y vuelve a escanear."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft y PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN nun ta disponible"
 
-msgid "Video, Animation and Audio"
-msgstr "Vídeu, Animación y Audiu"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft y LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D y Fabricación"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft y MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Oficina y Productividá"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft y NoteCraft"
+msgid "Not a networking operation"
+msgstr "Nun ye una operación de rede"

@@ -24,6 +24,9 @@ msgstr "داواکاری دامەزراندن زۆر گەورەیە"
 msgid "Another UFlinux installation is already running"
 msgstr "دامەزراندنی تر UFlinux پێشتر چالاکە"
 
+msgid "Drive is in use"
+msgstr "درایڤ بەکارهێنراوە"
+
 msgid "Unsupported drive"
 msgstr "درایڤی پشتگیری نەکراو"
 
@@ -32,9 +35,6 @@ msgstr "درایڤ تەنها بۆ خوێندنەوەیە"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "درایڤ فایلسیستەمە جێگیرکراوەکان یان میدیای لایڤ لەخۆدەگرێت"
-
-msgid "Drive is in use"
-msgstr "درایڤ بەکارهێنراوە"
 
 msgid "Could not verify drive availability"
 msgstr "نەتوانرا بەردەستبوونی درایڤ پشتڕاست بکرێتەوە"
@@ -92,6 +92,9 @@ msgstr "دامەزراندنی پاکێجەکانی سیستەم و بووتلۆ
 
 msgid "Finishing installation"
 msgstr "تەواوکردنی دامەزراندن"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "نەتوانرا سیستەمی فایلی دامەزراندن لەکار بخێرێت"
 
 msgid "Installation complete"
 msgstr "دامەزراندن تەواو بوو"
@@ -178,8 +181,8 @@ msgstr "PReP پارتیشن (8 MiB) و فایلسیستەمی بووت (1 GiB)"
 msgid "New partitions"
 msgstr "پارتیشنە نوێیەکان"
 
-msgid "remaining space"
-msgstr "شوێنی ماوە"
+msgid "LVM thin pool (remaining space)"
+msgstr "کۆمەڵەی تەنکی LVM (بۆشایی ماوە)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "شوێنی ئازادی خەمڵێنراو دوای دامەزراندن و سواپ"
@@ -196,15 +199,17 @@ msgstr "ڕێکخستنی کیبۆرد"
 msgid "Account"
 msgstr "هەژمار"
 
+msgid "Personalize your desktop"
+msgstr "شاشەی گەشگەکەت بگونجێنە"
+
+msgid "Light"
+msgstr "ڕووناک"
+
+msgid "Dark"
+msgstr "تاریک"
+
 msgid "None"
 msgstr "هیچ"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux درایڤەری NVIDIA دابەزێنێت. دوای دامەزراندن دووبارە دەستپێبکەوە بۆ "
-"بەکارهێنانی. کێرنەڵی بنەڕەتی لە لیستەی دەستپێکردنەوەدا بەردەست دەمێنێتەوە."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -301,6 +306,44 @@ msgstr "نەرمەکاڵای جێهێڵراو"
 msgid "Could not install optional software"
 msgstr "نەتوانرا نەرمەکاڵای هەڵبژێردراو دامەزێنرێت"
 
+msgid "Photography & Design"
+msgstr "وێنەگری و دیزاین"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft و VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "ڕێکخستن و بڵاوکردنەوە"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft و PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ڤیدیۆ، انیمەیشن و دەنگ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft و LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft و OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD-ی سێ ڕەهەندی و دروستکردن"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft و MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft و Blender"
+
+msgid "Office and Productivity"
+msgstr "نووسینگە و بەرهەمهێنان"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft و NoteCraft"
+
 msgid "Development"
 msgstr "گەشەپێدان"
 
@@ -387,6 +430,15 @@ msgstr "تێپەڕەوشە"
 msgid "Repeat password"
 msgstr "تێپەڕەوشەکە دووبارە بنووسە"
 
+msgid "Desktop layout"
+msgstr "ڕازاندنەوەی شاشە"
+
+msgid "Theme"
+msgstr "ڕووکار"
+
+msgid "Color mode"
+msgstr "دۆخی ڕەنگ"
+
 msgid "No"
 msgstr "نەخێر"
 
@@ -456,6 +508,15 @@ msgstr "↑↓ جوڵان · ←→ گۆڕین · Enter/Space چالاککردن
 msgid "English installer · selected language will be installed"
 msgstr "دامەزرێنەری ئینگلیزی · زمانی هەڵبژێردراو دابمەزرێنرێت"
 
+msgid "The live session is required"
+msgstr "دانیشتنی زیندوو پێویستە"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui پێویستی بە تێرمیناڵێکی کارلێککار هەیە"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "بەکارهێنان: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "گەڕان"
@@ -488,6 +549,9 @@ msgstr "پەیوەندی بە تۆڕێکەوە بکە"
 msgid "Network"
 msgstr "ڕایەڵە"
 
+msgid "Steps"
+msgstr "هەنگاوەکان"
+
 msgid "Try UFlinux"
 msgstr "UFlinux تاقی بکەرەوە"
 
@@ -497,11 +561,14 @@ msgstr "دەسکتۆپی لایڤ بپشکنە بەبێ دامەزراندنی U
 msgid "Installation details"
 msgstr "وردەکارییەکانی دامەزراندن"
 
-msgid "Steps"
-msgstr "هەنگاوەکان"
-
 msgid "Return to installer"
 msgstr "گەڕانەوە بۆ ئینستالەر"
+
+msgid "Use defaults"
+msgstr "بنەڕەتەکان بەکاربهێنە"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "دۆخی تاریک لەگەڵ ڕازاندنەوە و ڕووکاری UFlinux"
 
 msgid "Power"
 msgstr "وزە"
@@ -623,7 +690,6 @@ msgstr "پەیوەندییەکە تەواو بوو"
 msgid "Remove"
 msgstr "سڕینەوە"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -636,6 +702,15 @@ msgstr "ئەم پەیوەندییە VPN بسڕەوە?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "بەهایەکی [Interface] لە ڕێکخستندا ونە"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "ڕێکخستنەکە بەهایەکی [Peer]ی تێدا نییە"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ڕێکخستنەکە [Peer] Endpointی نییە"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint هیچ خانەخوێیەکی نییە"
 
 msgid "Open"
 msgstr "کردنەوە"
@@ -652,7 +727,6 @@ msgstr "ڕێکخستن دەبێت دەقی UTF-8 بێت"
 msgid "The configuration file is too large"
 msgstr "پەڕگەی ڕێکخستن زۆر گەورەیە"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -716,7 +790,6 @@ msgstr "هیچ تۆڕێکی Wi-Fi نەدۆزرایەوە"
 msgid "No wired connections"
 msgstr "هیچ پەیوەندییەکی وایەردار نییە"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} تۆڕی دیکە لە لیستدا نییە"
@@ -725,7 +798,6 @@ msgstr[1] "{count} تۆڕی دیکە لە لیستدا نین"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi پشتڕاستکردنەوەی ناسنامە"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "پەیوەندی بکە بە {network}"
 
@@ -746,7 +818,6 @@ msgstr "وشەی نهێنی بەتاڵ بهێڵە بۆ تۆڕێکی کراوە. 
 msgid "Connection"
 msgstr "پەیوەندی"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -823,7 +894,6 @@ msgstr "ڕێگاکانی زیادە…"
 msgid "Forget this connection"
 msgstr "ئەم پەیوەندییە لەبیر بکە"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -899,14 +969,12 @@ msgstr "مێتریک"
 msgid "Remove route"
 msgstr "ڕێگا لابەرە"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} بە ڕێگەی {gateway} · مێتریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "هیچ ڕێگایەکی چالاک بۆ ئەم ئینتەرفەیسە نییە."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -922,6 +990,17 @@ msgstr "بڕوانامە یان کلیلی تایبەت هاوردە بکە"
 
 msgid "Cannot read certificate"
 msgstr "ناتوانرێت بڕوانامەکە بخوێندرێتەوە"
+
+msgid "Certificate must be PEM text"
+msgstr "بڕوانامە دەبێت دەقی PEM بێت"
+
+msgid "Certificate file is too large"
+msgstr "فایلی بڕوانامە زۆر گەورەیە"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"نەتوانرا بڕوانامە/کلیل هاوردە بکرێت؛ فایلێکی PEM بە قەبارەی کەمتر لە 128 KiB "
+"بەکاربهێنە"
 
 msgid "Enterprise Wi-Fi"
 msgstr "ئێنتەرپرایز Wi-Fi"
@@ -1004,6 +1083,13 @@ msgstr "پێش گەڕان Wi-Fi بکەرەوە"
 msgid "Connection disappeared"
 msgstr "پەیوەندی سەرکەوتوونەبوو"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ‏{key}ی بۆ {name} ڕەتکردەوە. لەوانەیە خانەکانی پێشوو جێبەجێ کرابن؛ "
+"پەیوەندییەکە بپشکنەوە."
+
 msgid "Not a networking operation"
 msgstr "کردارێکی تۆڕ نییە"
 
@@ -1016,6 +1102,12 @@ msgstr "ڕێگەپێدان داواکراوە"
 msgid "Invalid desktop preferences"
 msgstr "هەڵبژاردەکانی ڕوومێز نادروستن"
 
+msgid "Invalid window rule"
+msgstr "ڕێسای پەنجەرە هەڵەیە"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "شۆرتکاتی کیبۆرد هەڵە یان دووبارە"
+
 msgid "Missing parent directory"
 msgstr "فۆڵدەری سەرەکی ونە"
 
@@ -1027,6 +1119,9 @@ msgstr "هیچ نمایشێکی پەیوەستکراو دۆخێکی بەکارد
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "بۆشایی پەنجەرەکان دەبێت لە نێوان 0 و 128 پیکسڵ بێت"
+
+msgid "Incoming"
+msgstr "دلۆنە"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "گەڕان بۆ خزمەتگوزاری بلوتوس sdptool دەوێت"
@@ -1094,6 +1189,15 @@ msgstr "بۆ boot_menu، menu یان hidden هەڵبژێرە"
 msgid "Boot configuration has not been read yet"
 msgstr "ڕێکخستنی بووت سەرقاڵە"
 
+msgid "Limited connectivity"
+msgstr "پەیوەندی سنووردارە"
+
+msgid "Disconnecting…"
+msgstr "پەیوەندی دەبڕێتەوە…"
+
+msgid "Unknown"
+msgstr "نەزانراو"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf بەردەست نییە"
 
@@ -1107,15 +1211,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "دەنگ بەردەست نییە"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · پەیوەندی سنووردار"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "پەیوەندیکردن لەگەڵ {name}"
 
@@ -1125,31 +1226,35 @@ msgstr "دەنگ بەردەست نییە"
 msgid "Sound muted"
 msgstr "دەنگ"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "قەبارە {volume}٪"
 
 msgid "External power"
 msgstr "وزەی دەرەکی"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "پاتوو {percent}٪ · بارکردن"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "پاتوو {percent}٪ · خاڵیبوونەوە"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "پاتوو {percent}٪ · بە تەواوی بارکراوە"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "پاتوو {percent}٪ · بارناکرێت"
 
 msgid "Battery level unavailable"
 msgstr "ئاستی پاتری بەردەست نییە"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ئەم ڕێکخستنە بۆ ئەم جۆرە ئامێرە بەردەست نییە"
+
+msgid "Pointer speed is out of range"
+msgstr "خێرایی نیشاندەر لە دەی مەودایە"
+
+msgid "Scroll speed is out of range"
+msgstr "خێرایی گەڕان لە دەی مەودایە"
 
 msgid "Incomplete split"
 msgstr "دابەشکردنی ناتەواو"
@@ -1298,8 +1403,14 @@ msgstr "پێوانە، ئاراستە یان شوێنی شاشە نادروست�
 msgid "Choose an advertised display mode"
 msgstr "دۆخی شاشەی ڕاگەیەنراو هەڵبژێرە"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "کۆنترۆڵی VRR لەم پێکهێنەرەدا بەردەست نییە"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "پێش چالاککردنی HDR ڕەنگی 6 بیت ناچالاک بکە"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "دۆخی ڕەنگی داواکراو لەم پیشاندەرەدا بەردەست نییە"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "هیچ دۆخێکی Adaptive-Sync لەم پەیوەندییەدا بەردەست نییە."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID دەبێت 1–32 بایت بێت"
@@ -1336,6 +1447,12 @@ msgstr "ناوێکی تا 64 پیت بۆ پەیوەندی VPN دابنێ"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "خاڵی کۆتایی VPN ناوی خانەخوێ یان ناونیشانێکی دروست نییە"
+
+msgid "{key} is not a valid value"
+msgstr "{key} بەهایەکی دروست نییە"
+
+msgid "The configuration is missing {required}"
+msgstr "{required} لە ڕێکخستنەکەدا ونە"
 
 msgid "Not a VPN action"
 msgstr "کردارێکی VPN نییە"
@@ -1403,6 +1520,9 @@ msgstr "دەستگەیشتن بە ئامێری چاودێر پێویستی بە 
 msgid "Invalid monitor request"
 msgstr "دۆخ هەڵەیە"
 
+msgid "Monitor operation failed ({status})"
+msgstr "کرداری مۆنیتۆر سەرکەوتوو نەبوو ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "چاودێر مەودای ڕووناکییەکی نادروستی گەڕاندەوە"
 
@@ -1415,8 +1535,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "چاودێر کۆنترۆڵێکی نووسین‌پێکراو بۆ ئەم تایبەتمەندییە پیشان نادات"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "مۆنیتۆر دوای نووسین {actual}ی ڕاپۆرت کرد"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "بەهاکە لە دەرەوەی مەودای کۆنترۆڵی چاودێری پشتگیریکراوە"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"لە ڕێگەی DisplayPort MSTەوە هیچ وەڵامێکی DDC/CI نییە. ڕێکخستنی DDC/CIی "
+"مۆنیتۆر بپشکنە یان پەیوەندییەکی ڕاستەوخۆ تاقی بکەرەوە."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "مۆنیتەر جیاکرایەوە یان ناسنامەی گۆڕا"
@@ -1433,11 +1563,17 @@ msgstr "پرۆفایلەکە تایبەتمەندییەکی دووبارەی چ�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "پرۆفایلەکە تایبەتمەندییەکی تێدایە کە ناتوانرێت بگەڕێندرێتەوە"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP ‏{code} بەردەست نییە"
+
 msgid "A driver operation is already running"
 msgstr "خزمەتگوزاری ڕێکخستنەکان پێشتر کاردەکات"
 
 msgid "PC setup is not pending"
 msgstr "دامەزراندنی کۆمپیوتەر چاوەڕوان نییە"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "نەتوانرا وەشانی ناوەکی بارکردنی شۆفێری گرافیک بخوێنرێتەوە"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "ئامادەکردنی initramfsی NVIDIA لەسەر x86_64 پێویستی بە root هەیە"
@@ -1445,11 +1581,17 @@ msgstr "ئامادەکردنی initramfsی NVIDIA لەسەر x86_64 پێویست
 msgid "The NVIDIA kernel is missing"
 msgstr "کێرنێلی NVIDIA نییە"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "کێرنێلی بووتی {version} هیچ مۆدیولێکی دامەزراوی گونجاوی نییە"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "خزمەتگوزاری بابەت یان ڕێگاکەی نادروستە"
 
 msgid "Invalid initramfs path"
 msgstr "خزمەتگوزاری بابەت یان ڕێگاکەی نادروستە"
+
+msgid "Missing graphics driver initramfs"
+msgstr "initramfsی شۆفێری گرافیک ونە"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "گواستنەوەی تۆمارەکانی بووتی NVIDIA پێویستی بە root هەیە"
@@ -1469,6 +1611,22 @@ msgstr "بەرهەمهێنەری پێڕستی بووت هیچ تۆمارێکی �
 msgid "The package database is unreadable"
 msgstr "بنکەدراوەی پاکێجەکان نەخوێندراوە"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "گۆڕینی شۆفێرەکانی گرافیک سیستەمێکی دامەزراوی x86_64 دەوێت"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA پشتگیری هەموو کارتێکی گرافیکی NVIDIAی دەستکراو ناکات"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER هێشتا بۆ هەموو کارتێکی گرافیکی NVIDIAی دەستکراو پەسەند نەکراوە"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"شۆفێری گرافیکی هەڵبژێردراو بە کاتی ئێستا لە کۆگای پاکێجەکان بەردەست نییە"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "تۆماری بووتی NVIDIA Standard نەدۆزرایەوە"
 
@@ -1486,6 +1644,12 @@ msgstr "نەیتوانی توومارەکانی بوونەوە بخوێندرێ�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ناوک هیچ کردنەوەیەکی بۆ ئەم GPU ی نەگەیاند"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} کردارەکەی ڕەتکردەوە"
+
+msgid "{executable} timed out"
+msgstr "کاتی {executable} تەواو بوو"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "بۆ ئەم کردارە هیچ ڕێساى دەسەڵاتدانێك دیاری نەكراوە"
@@ -1572,6 +1736,42 @@ msgstr "ناتوانرێت ڕێگرەکانی وزەی سیستەم پشکنین
 
 msgid "A running application is blocking this power action"
 msgstr "بەرنامەیەکی کارا ئەم کردارەی وزە ڕادەگرێت"
+
+msgid "The driver refused the power limit"
+msgstr "شۆفێرەکە سنووری وزاکەی ڕەتکردەوە"
+
+msgid "Could not read back the power limit"
+msgstr "نەتوانرا سنووری وزا دووبارە بخوێنرێتەوە"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "کەرەستە سنووری وزای داواکراوی ڕا نەگرت"
+
+msgid "Power limits are busy"
+msgstr "سنوورەکانی وزا سەرقاڵن"
+
+msgid "This power limit is no longer available"
+msgstr "ئەم سنووری وزەیە چیتر بەردەست نییە"
+
+msgid "There is no original power limit to restore"
+msgstr "هیچ سنووری وزای ڕەسەن بۆ گەڕاندنەوە نییە"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "سنووری وزای داواکراو لە دەی مەودای ئامادەکراوە"
+
+msgid "Could not save the original power limit"
+msgstr "نەتوانرا سنووری وزای ڕەسەن پاشەکەوت بکرێت"
+
+msgid "The power management tool failed"
+msgstr "کەرێی بەڕێوەبردنی وزا سەرکەوتوو نەبوو"
+
+msgid "The power management tool timed out"
+msgstr "کەرێی بەڕێوەبردنی وزا کاتەکەی تەواو بوو"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "شۆفێری Ryzen SMU بەردەست نییە"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} چاپکەرێکی ڕێکخراو نییە"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "پەڕەی تاقیکردنەوەی CUPS لەم وێنەیەدا نییە"
@@ -1685,110 +1885,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux لەسەر ئەم کۆمپیوتەرە دامەزرێنە"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ئەم ڕێکخستنە بۆ ئەم جۆرە ئامێرە بەردەست نییە"
+msgid "A PAM/elogind login session is required"
+msgstr "دانیشتنێکی چوونەژوورەوەی PAM/elogind پێویستە"
 
-msgid "Pointer speed is out of range"
-msgstr "خێرایی نیشاندەر لە دەی مەودایە"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"دامەزرێنەری زیندوو بە شێوەیەکی چاوەڕواننەکراو دەرچوو. شاشەی گەشگە دەست "
+"پێدەکات."
 
-msgid "Scroll speed is out of range"
-msgstr "خێرایی گەڕان لە دەی مەودایە"
+#~ msgid "remaining space"
+#~ msgstr "شوێنی ماوە"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "نەتوانرا وەشانی ناوەکی بارکردنی شۆفێری گرافیک بخوێنرێتەوە"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux درایڤەری NVIDIA دابەزێنێت. دوای دامەزراندن دووبارە دەستپێبکەوە بۆ "
+#~ "بەکارهێنانی. کێرنەڵی بنەڕەتی لە لیستەی دەستپێکردنەوەدا بەردەست دەمێنێتەوە."
 
-msgid "Missing graphics driver initramfs"
-msgstr "initramfsی شۆفێری گرافیک ونە"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "گۆڕینی شۆفێرەکانی گرافیک سیستەمێکی دامەزراوی x86_64 دەوێت"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA پشتگیری هەموو کارتێکی گرافیکی NVIDIAی دەستکراو ناکات"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER هێشتا بۆ هەموو کارتێکی گرافیکی NVIDIAی دەستکراو پەسەند نەکراوە"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "شۆفێری گرافیکی هەڵبژێردراو بە کاتی ئێستا لە کۆگای پاکێجەکان بەردەست نییە"
-
-msgid "The driver refused the power limit"
-msgstr "شۆفێرەکە سنووری وزاکەی ڕەتکردەوە"
-
-msgid "Could not read back the power limit"
-msgstr "نەتوانرا سنووری وزا دووبارە بخوێنرێتەوە"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "کەرەستە سنووری وزای داواکراوی ڕا نەگرت"
-
-msgid "Power limits are busy"
-msgstr "سنوورەکانی وزا سەرقاڵن"
-
-msgid "This power limit is no longer available"
-msgstr "ئەم سنووری وزەیە چیتر بەردەست نییە"
-
-msgid "There is no original power limit to restore"
-msgstr "هیچ سنووری وزای ڕەسەن بۆ گەڕاندنەوە نییە"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "سنووری وزای داواکراو لە دەی مەودای ئامادەکراوە"
-
-msgid "Could not save the original power limit"
-msgstr "نەتوانرا سنووری وزای ڕەسەن پاشەکەوت بکرێت"
-
-msgid "The power management tool failed"
-msgstr "کەرێی بەڕێوەبردنی وزا سەرکەوتوو نەبوو"
-
-msgid "The power management tool timed out"
-msgstr "کەرێی بەڕێوەبردنی وزا کاتەکەی تەواو بوو"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "شۆفێری Ryzen SMU بەردەست نییە"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft و OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft و Blender"
-
-msgid "Photography & Design"
-msgstr "وێنەگری و دیزاین"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft و VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "ڕێکخستن و بڵاوکردنەوە"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft و PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "ڤیدیۆ، انیمەیشن و دەنگ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft و LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD-ی سێ ڕەهەندی و دروستکردن"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft و MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "نووسینگە و بەرهەمهێنان"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft و NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "ڕێسای پەنجەرە هەڵەیە"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "شۆرتکاتی کیبۆرد هەڵە یان دووبارە"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "پێش چالاککردنی HDR ڕەنگی 6 بیت ناچالاک بکە"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "دۆخی ڕەنگی داواکراو لەم پیشاندەرەدا بەردەست نییە"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "کۆنترۆڵی VRR لەم پێکهێنەرەدا بەردەست نییە"

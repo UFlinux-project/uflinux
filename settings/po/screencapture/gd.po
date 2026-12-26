@@ -16,6 +16,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Feumaidh beàrnan uinneig a bhith eadar 0 is 128 piogsail"
 
+msgid "Incoming"
+msgstr "A' tighinn a-steach"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Sireadh sheirbheisean Bluetooth ag iarraidh sdptool"
 
@@ -71,6 +74,18 @@ msgstr "Uinneag"
 msgid "Area"
 msgstr "Raon"
 
+msgid "No audio"
+msgstr "Gun fhuaim"
+
+msgid "System output"
+msgstr "Toradh an t-siostaim"
+
+msgid "Microphone"
+msgstr "Micreofon"
+
+msgid "System output and microphone"
+msgstr "Toradh an t-siostaim agus am micreofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Tagh sàbhaladh cumhachd, cothromachadh no coileanadh"
 
@@ -92,14 +107,79 @@ msgstr "Tagh boot_menu menu no hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Tha rèiteachadh tòiseachaidh trang"
 
+msgid "Missing video bus"
+msgstr "Bus bhidio a dhìth"
+
+msgid "Video pipeline timed out"
+msgstr "Ràinig sreath bhidio ùine a-mach"
+
+msgid "No video received"
+msgstr "Cha deach bhidio fhaighinn"
+
+msgid "{program} is not installed"
+msgstr "Chan eil {program} air a stàladh"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Pasgan ruith PipeWire a dhìth"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Cha ghabh ceangal ri PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Cha ghabh an clàraiche tòiseachadh: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Cha do sgrìobh an clàraiche bhidio sam bith"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Chlisg an clàraiche (dìteadh {code})"
 
 msgid "Recording was interrupted"
 msgstr "Chaidh an clàradh a bhriseadh"
 
 msgid "Recorder exited before the request finished"
 msgstr "Chaidh an clàraiche a-mach mus deach an iarrtas a chrìochnachadh"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Freagairt ris nach robh dùil on inneal-clàraidh: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - dealbh-sgrìn is clàradh sgrìn\n"
+"\n"
+"Cleachdadh:\n"
+"  uflinux-screencapture [options]                Seall an taghadh glacaidh\n"
+"  uflinux-screencapture --screenshot [options]   Gabh dealbh-sgrìn\n"
+"  uflinux-screencapture --record [options]       Tòisich air clàradh\n"
+"\n"
+"Roghainnean:\n"
+"  --target screen|window|area   Tagh amas glacaidh (bun-roghainn: o na "
+"roghainnean)\n"
+"  --delay SECONDS               Dàil a bharrachd mus gabh (max 30)\n"
+"  --stop                        Cuir stad air a' chlàradh ghnìomhach\n"
+"  --silent                      Na seall brath ma dh'fhàillig air\n"
+"  -h, --help                    Seall an cuideachadh seo\n"
+"\n"
+"Cleachdaidh dealbhan-sgrìn is clàraidhean am pasgan a chaidh a rèiteachadh "
+"ann an Roghainnean.\n"
+"Smachdaich air a' chlàradh bhon bhar-tasg."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Tha feum air seisean Wayland le slige-shreathaidh airson glacadh sgrìn"
@@ -123,19 +203,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "Feumaidh luach aig --delay"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "dàil mhì-dhligheach: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "feumaidh an dàil a bhith {max} diog air a’ char as motha"
 
 msgid "--target needs a value"
 msgstr "Feumaidh luach aig --target"
 
+msgid "unknown option: {option}"
+msgstr "roghainn neo-aithnichte: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "Feumaidh --screenshot no --record aig --target"
+
+msgid "unknown target: {target}"
+msgstr "targaid neo-aithnichte: {target}"
+
+msgid "Drag to select an area"
+msgstr "Slaod gus raon a thaghadh"
 
 msgid "Start Recording"
 msgstr "Tòisich Clàradh"
@@ -143,83 +230,14 @@ msgstr "Tòisich Clàradh"
 msgid "Capture"
 msgstr "Gabh"
 
+msgid "Display"
+msgstr "Taisbeanadh"
+
 msgid "Screenshot"
 msgstr "Sgrìn-sgrìobhaidh"
 
 msgid "Record"
 msgstr "Clàraich"
-
-msgid "Drag to select an area"
-msgstr "Slaod gus raon a thaghadh"
-
-msgid "Finding windows…"
-msgstr "A’ lorg uinneagan…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Sguir dheth"
-
-msgid "No windows available"
-msgstr "Chan eil uinneagan ri fhaighinn"
-
-msgid "Bad GetState reply"
-msgstr "Freagairt GetState droch"
-
-msgid "Screen Capture"
-msgstr "Gabhail Sgrìn"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Gabh sgrìn-sgrìobhaidh no clàraich an sgrìn"
-
-msgid "No audio"
-msgstr "Gun fhuaim"
-
-msgid "System output"
-msgstr "Toradh an t-siostaim"
-
-msgid "Microphone"
-msgstr "Micreofon"
-
-msgid "System output and microphone"
-msgstr "Toradh an t-siostaim agus am micreofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - dealbh-sgrìn is clàradh sgrìn\n"
-"\n"
-"Cleachdadh:\n"
-"  uflinux-screencapture [options]                Seall an taghadh glacaidh\n"
-"  uflinux-screencapture --screenshot [options]   Gabh dealbh-sgrìn\n"
-"  uflinux-screencapture --record [options]       Tòisich air clàradh\n"
-"\n"
-"Roghainnean:\n"
-"  --target screen|window|area   Tagh amas glacaidh (bun-roghainn: o na roghainnean)\n"
-"  --delay SECONDS               Dàil a bharrachd mus gabh (max 30)\n"
-"  --stop                        Cuir stad air a' chlàradh ghnìomhach\n"
-"  --silent                      Na seall brath ma dh'fhàillig air\n"
-"  -h, --help                    Seall an cuideachadh seo\n"
-"\n"
-"Cleachdaidh dealbhan-sgrìn is clàraidhean am pasgan a chaidh a rèiteachadh ann an Roghainnean.\n"
-"Smachdaich air a' chlàradh bhon bhar-tasg."
-
-msgid "Display"
-msgstr "Taisbeanadh"
 
 msgid "Capture options"
 msgstr "Roghainnean glacaidh"
@@ -232,3 +250,151 @@ msgstr "Dàil (diogan)"
 
 msgid "Audio"
 msgstr "Fuaim"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Sguir dheth"
+
+msgid "Finding windows…"
+msgstr "A’ lorg uinneagan…"
+
+msgid "Window discovery was interrupted"
+msgstr "Chaidh lorg nan uinneagan a bhriseadh"
+
+msgid "No windows available"
+msgstr "Chan eil uinneagan ri fhaighinn"
+
+msgid "Bad GetState reply"
+msgstr "Freagairt GetState droch"
+
+msgid "A screen recording is already running"
+msgstr "Tha clàradh sgrìn a' dol mu thràth"
+
+msgid "Missing session object"
+msgstr "Tha nì seisean a dhìth"
+
+msgid "Missing display connector"
+msgstr "Tha ceanglaiche taisbeanaidh a dhìth"
+
+msgid "Missing stream object"
+msgstr "Tha nì srutha a dhìth"
+
+msgid "Capture source disappeared"
+msgstr "Dh'fhalbh tùs a' ghlacaidh"
+
+msgid "PipeWire stream unavailable"
+msgstr "Chan eil sruth PipeWire ri fhaighinn"
+
+msgid "Missing video pipeline"
+msgstr "Tha loidhne-phìoban video a dhìth"
+
+msgid "Missing video output"
+msgstr "Tha toradh video a dhìth"
+
+msgid "Missing crop filter"
+msgstr "Tha criathrag bearraidh a dhìth"
+
+msgid "Missing video canvas"
+msgstr "Tha canabhas bhidio a dhìth"
+
+msgid "Missing crop input"
+msgstr "Tha ion-chur bearraidh a dhìth"
+
+msgid "Untitled window"
+msgstr "Uinneag gun tiotal"
+
+msgid "The selected window was closed"
+msgstr "Chaidh an uinneag a thagh thu a dhùnadh"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Cha b' urrainn dhuinn glacadh-sgrìn WebP a chòdachadh"
+
+msgid "Invalid window list"
+msgstr "Liosta uinneagan neo-dhligheach"
+
+msgid "Capture cancelled"
+msgstr "Chaidh an glacadh a sgaoileadh"
+
+msgid "PipeWire frame unavailable"
+msgstr "Chan eil frèam PipeWire ri fhaighinn"
+
+msgid "Invalid window crop"
+msgstr "Bearradh uinneige neo-dhligheach"
+
+msgid "Frame exceeds capture limit"
+msgstr "Tha am frèam thar chrìoch glacaidh"
+
+msgid "Invalid window stride"
+msgstr "Ceum uinneig mì-dhligheach"
+
+msgid "Missing capture pipeline"
+msgstr "Sreath glacadh a dhìth"
+
+msgid "Missing frame sink"
+msgstr "Rabhaidh frèama a dhìth"
+
+msgid "No frame format"
+msgstr "Chan eil formaid frèama ann"
+
+msgid "No frame"
+msgstr "Chan eil frèama ann"
+
+msgid "Invalid capture region"
+msgstr "Roinn glacadh mì-dhligheach"
+
+msgid "Truncated PipeWire frame"
+msgstr "Chaidh frèama PipeWire a ghearradh"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Chan eil gabhail uinneig ri fhaighinn air a' cho-churadair seo"
+
+msgid "Window capture unavailable"
+msgstr "Chan eil gabhail uinneig ri fhaighinn"
+
+msgid "Screen capture unavailable"
+msgstr "Chan eil gabhail na sgrìn ri fhaighinn"
+
+msgid "The selected screen is unavailable"
+msgstr "Chan eil an sgrìn a thagh thu ri fhaighinn"
+
+msgid "Image capture unavailable"
+msgstr "Chan eil gabhail ìomhaigh ri fhaighinn"
+
+msgid "Shared memory unavailable"
+msgstr "Chan eil cuimhne cho-roinnte ri fhaighinn"
+
+msgid "Source exceeds capture size limit"
+msgstr "Tha an tùs nas motha na crìoch meud na glacaidh"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Tha an tùs nas motha na crìoch an ro-sheallaidh le cuimhne ìosal"
+
+msgid "Unsupported capture format"
+msgstr "Cruth gabhail gun taic"
+
+msgid "Capture stopped"
+msgstr "Stad an glacadh"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Cha ghabh bufer glacaidh aonachadh"
+
+msgid "Cannot map capture buffer"
+msgstr "Cha ghabh bufer glacaidh mapadh"
+
+msgid "Unsupported capture transform"
+msgstr "Tar-chumadh gabhail gun taic"
+
+msgid "Cancelled"
+msgstr "Chaidh a chur stad air"
+
+msgid "Capture timed out"
+msgstr "Dh’fhalbh ùine a’ ghabhail"
+
+msgid "Wayland disconnected"
+msgstr "Chaidh Wayland a dhì-cheangal"
+
+msgid "Screen Capture"
+msgstr "Gabhail Sgrìn"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Gabh sgrìn-sgrìobhaidh no clàraich an sgrìn"

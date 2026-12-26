@@ -24,6 +24,9 @@ msgstr "សំណើអ្នកដំឡើងធំពេក"
 msgid "Another UFlinux installation is already running"
 msgstr "UFlinux ការដំឡើងមួយផ្សេងទៀតកំពុងដំណើរការរួចហើយ"
 
+msgid "Drive is in use"
+msgstr "ឌ្រាយកំពុងត្រូវបានប្រើប្រាស់"
+
 msgid "Unsupported drive"
 msgstr "ឌ្រាយដែលមិនត្រូវបានគាំទ្រ"
 
@@ -32,9 +35,6 @@ msgstr "ឌ្រាយជាប្រភេទអានតែប៉ុណ្ណ
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "ឌ្រាយមានប្រព័ន្ធឯកសារដែលបានភ្ជាប់ ឬមេឌៀរស់"
-
-msgid "Drive is in use"
-msgstr "ឌ្រាយកំពុងត្រូវបានប្រើប្រាស់"
 
 msgid "Could not verify drive availability"
 msgstr "មិនអាចផ្ទៀងផ្ទាត់ភាពអាចប្រើបានរបស់ឌ្រាយបានទេ"
@@ -92,6 +92,9 @@ msgstr "កំពុងដំឡើងកញ្ចប់ប្រព័ន្ធ
 
 msgid "Finishing installation"
 msgstr "កំពុងបញ្ចប់ការដំឡើង"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "មិនអាចដោះមោនឯកសារប្រព័ន្ធនៃការដំឡើងបានទេ"
 
 msgid "Installation complete"
 msgstr "ការដំឡើងបានបញ្ចប់"
@@ -176,8 +179,8 @@ msgstr "PReP បំណែក (8 MiB) និងប្រព័ន្ធឯកស�
 msgid "New partitions"
 msgstr "ការបែងចែកថ្មី"
 
-msgid "remaining space"
-msgstr "ទំហំទំនេរដែលនៅសល់"
+msgid "LVM thin pool (remaining space)"
+msgstr "អាង LVM thin (ទំហំនៅសល់)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "ទំហំទំនេរប៉ាន់ស្មានបន្ទាប់ពីការដំឡើង និង swap"
@@ -195,15 +198,17 @@ msgstr "ការរៀបចំក្តារចុច"
 msgid "Account"
 msgstr "គណនី"
 
+msgid "Personalize your desktop"
+msgstr "ប្ដូរផ្ទៃតុរបស់អ្នកតាមបំណង"
+
+msgid "Light"
+msgstr "ភ្លឺ"
+
+msgid "Dark"
+msgstr "ងងឹត"
+
 msgid "None"
 msgstr "គ្មាន"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux នឹងទាញយក driver NVIDIA។ ចាប់ផ្តើមឡើងវិញបន្ទាប់ពីការកំណត់ដើម្បីប្រើប្រាស់វា។ Kernel "
-"ដើមនៅតែមាននៅក្នុងម៉ឺនុយចាប់ផ្តើម។"
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -292,6 +297,44 @@ msgstr "កម្មវិធីត្រូវបានរំលង"
 msgid "Could not install optional software"
 msgstr "មិនអាចដំឡើងកម្មវិធីជម្រើសបានទេ"
 
+msgid "Photography & Design"
+msgstr "ថតរូប និងរចនា"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft និង VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "ការរៀបចំទំព័រ និងការបោះពុម្ពផ្សាយ"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft និង PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "វីដេអូ ចលនា និងសំឡេង"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft និង LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft និង OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD និងការផលិត"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft និង MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft និង Blender"
+
+msgid "Office and Productivity"
+msgstr "ការិយាល័យ និងប្រសិទ្ធភាពការងារ"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft និង NoteCraft"
+
 msgid "Development"
 msgstr "ការអភិវឌ្ឍ"
 
@@ -378,6 +421,15 @@ msgstr "ពាក្យសម្ងាត់"
 msgid "Repeat password"
 msgstr "បញ្ចូលពាក្យសម្ងាត់ម្តងទៀត"
 
+msgid "Desktop layout"
+msgstr "ការរៀបចំតុ"
+
+msgid "Theme"
+msgstr "រូបរាង"
+
+msgid "Color mode"
+msgstr "របៀបពណ៌"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "ទេ"
@@ -448,6 +500,15 @@ msgstr "↑↓ ផ្លាស់ទី · ←→ ផ្លាស់ប្តូ
 msgid "English installer · selected language will be installed"
 msgstr "កម្មវ"
 
+msgid "The live session is required"
+msgstr "ត្រូវការវគ្គបណ្ដោះអាសន្ន"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui ត្រូវការស្ថានីយអន្តរកម្ម"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "ការប្រើប្រាស់: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "ស្វែងរក"
@@ -480,6 +541,9 @@ msgstr "ភ្ជាប់ទៅបណ្តាញ"
 msgid "Network"
 msgstr "បណ្ដាញ"
 
+msgid "Steps"
+msgstr "ជំហាន"
+
 msgid "Try UFlinux"
 msgstr "សាកល្បង UFlinux"
 
@@ -489,11 +553,14 @@ msgstr "រុករកផ្ទៃតុរស់ ដោយមិនដំឡ�
 msgid "Installation details"
 msgstr "ព័ត៌មានលម្អិតនៃការដំឡើង"
 
-msgid "Steps"
-msgstr "ជំហាន"
-
 msgid "Return to installer"
 msgstr "ត្រឡប់ទៅកម្មវិធីដំឡើងវិញ"
+
+msgid "Use defaults"
+msgstr "ប្រើលំនាំដើម"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "របៀបងងឹតជាមួយការរៀបចំ និងរូបរាង UFlinux"
 
 msgid "Power"
 msgstr "ថាមពល"
@@ -616,7 +683,6 @@ msgstr "បាន​ផ្ដាច់"
 msgid "Remove"
 msgstr "យកចេញ"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -629,6 +695,15 @@ msgstr "យកការភ្ជាប់ VPN នេះចេញ?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "ការកំណត់ខ្វះតម្លៃ [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "ការកំណត់ខ្វះតម្លៃ [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ការកំណត់គ្មាន [Peer] Endpoint ទេ"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint គ្មានម៉ាស៊ីនទេ"
 
 msgid "Open"
 msgstr "បើក"
@@ -645,7 +720,6 @@ msgstr "ការកំណត់ត្រូវតែជាអក្សរ UTF-8
 msgid "The configuration file is too large"
 msgstr "ឯកសារការកំណត់ធំពេក"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -706,7 +780,6 @@ msgstr "មិនបានរកឃើញបណ្តាញ Wi-Fi ទេ"
 msgid "No wired connections"
 msgstr "គ្មានការតភ្ជាប់ខ្សែ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង្ហាញក្នុងបញ្ជី"
@@ -714,7 +787,6 @@ msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "ភ្ជាប់ទៅ {network}"
 
@@ -735,7 +807,6 @@ msgstr "ទុកពាក្យសម្ងាត់ឱ្យទទេសម្
 msgid "Connection"
 msgstr "ការតភ្ជាប់"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -811,7 +882,6 @@ msgstr "ផ្លូវបន្ថែម…"
 msgid "Forget this connection"
 msgstr "បំភ្លេចការភ្ជាប់នេះ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -886,14 +956,12 @@ msgstr "ម៉ែត្រ"
 msgid "Remove route"
 msgstr "លុបផ្លូវ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} តាមរយៈ {gateway} · មេទ្រិក {metric}"
 
 msgid "No active routes for this interface."
 msgstr "គ្មានផ្លូវសកម្មសម្រាប់អ៊ីនធឺហ្វេសនេះទ"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -909,6 +977,15 @@ msgstr "នាំចូលវិញ្ញាបនបត្រ ឬកូនស�
 
 msgid "Cannot read certificate"
 msgstr "មិនអាចអានវិញ្ញាបនបត្របានទេ"
+
+msgid "Certificate must be PEM text"
+msgstr "វិញ្ញាបនបត្រត្រូវតែជាអក្សរ PEM"
+
+msgid "Certificate file is too large"
+msgstr "ឯកសារវិញ្ញាបនបត្រធំពេក"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "មិនអាចនាំចូលវិញ្ញាបនបត្រ/សោទេ សូមប្រើឯកសារ PEM តូចជាង 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "អេនធើព្រាយស៍ Wi-Fi"
@@ -990,6 +1067,13 @@ msgstr "សូមបើក Wi-Fi មុនស្កេន"
 msgid "Connection disappeared"
 msgstr "បាន​បរាជ័យ​ក្នុង​ការ​តភ្ជាប់"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan បានបដិសេធ {key} សម្រាប់ {name}។ វាលពីមុនអាចត្រូវបានអនុវត្តរួចហើយ "
+"សូមពិនិត្យការតភ្ជាប់។"
+
 msgid "Not a networking operation"
 msgstr "មិនមែនជាប្រតិបត្តិការបណ្ដាញ"
 
@@ -1002,6 +1086,12 @@ msgstr "បាន​ទាមទារ​ការ​ផ្ទៀងផ្ទា
 msgid "Invalid desktop preferences"
 msgstr "ការកំណត់កុំព្យូទ័រលើតុមិនត្រឹមត្រូវ"
 
+msgid "Invalid window rule"
+msgstr "វិធានបង្អួចមិនត្រឹមត្រូវ"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "ផ្លូវកាត់ក្តារចុចមិនត្រឹមត្រូវ ឬស្ទួន"
+
 msgid "Missing parent directory"
 msgstr "ខ្វះថតមេ"
 
@@ -1013,6 +1103,9 @@ msgstr "អេក្រង់ដែលបានភ្ជាប់ គ្មា�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "គម្លាតបង្អួចត្រូវតែចន្លោះពី 0 ដល់ 128 ភីកសែល"
+
+msgid "Incoming"
+msgstr "កំពុងចូល"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "ការស្វែងរកសេវា Bluetooth ត្រូវការ sdptool"
@@ -1080,6 +1173,15 @@ msgstr "ជ្រើសរើស boot_menu ជា menu ឬ hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "ការកំណត់ចាប់ផ្ដើមប្រព័ន្ធកំពុងមមាញឹក"
 
+msgid "Limited connectivity"
+msgstr "ការតភ្ជាប់មានកម្រិត"
+
+msgid "Disconnecting…"
+msgstr "កំពុងដកការតភ្ជាប់…"
+
+msgid "Unknown"
+msgstr "មិន​ស្គាល់"
+
 msgid "ConnMan unavailable"
 msgstr "មិនអាចប្រើ Wolf បានទេ"
 
@@ -1091,15 +1193,12 @@ msgstr "រកមិនឃើញបណ្តាញលាក់ទេ។ សូ�
 msgid "VPN is unavailable"
 msgstr "សំឡេង មិនអាចប្រើបាន"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ការតភ្ជាប់មានកម្រិត"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "កំពុងតភ្ជាប់ទៅ {name}"
 
@@ -1109,31 +1208,35 @@ msgstr "អូឌីយ៉ូគ្មានទេ"
 msgid "Sound muted"
 msgstr "សំឡេង"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "មាត្រដ្ឋានសំឡេង {volume}%"
 
 msgid "External power"
 msgstr "ថាមពលខាងក្រៅ"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ថ្ម {percent}% · កំពុងសាក"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ថ្ម {percent}% · កំពុងបញ្ចេញ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ថ្ម {percent}% · សាកពេញ"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ថ្ម {percent}% · មិនកំពុងសាក"
 
 msgid "Battery level unavailable"
 msgstr "កម្រិតថ្មគ្មានទេ"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ការកំណត់នេះមិនអាចទេសម្រាប់ប្រភេទឧបករណ៍នេះ"
+
+msgid "Pointer speed is out of range"
+msgstr "ល្បឿនបង្ហាញនៅក្រៅជួរ"
+
+msgid "Scroll speed is out of range"
+msgstr "ល្បឿនរមូរនៅក្រៅជួរ"
 
 msgid "Incomplete split"
 msgstr "ការបំបែក មិនពេញលេញ"
@@ -1282,8 +1385,14 @@ msgstr "មាត្រដ្ឋាន ទិសដៅ ឬទីតាំងអ�
 msgid "Choose an advertised display mode"
 msgstr "ជ្រើសរើសរបៀបអេក្រង់ដែលបានប្រកាស"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "ការត្រួតពិនិត្យ VRR មិនមាននៅលើ compositor នេះទេ"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "បិទពណ៌ 6 ប៊ីត មុននឹងបើក HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "ម៉ូតពណ៌ដែលបានស្នើ មិនអាចប្រើបានលើអេក្រង់នេះ"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "មិនមានរបៀប Adaptive-Sync លើការតភ្ជាប់នេះទេ។"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID ត្រូវតែមាន 1–32 បៃ"
@@ -1320,6 +1429,12 @@ msgstr "ដាក់ឈ្មោះការតភ្ជាប់ VPN មិន�
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "ចំណុចបញ្ចប់ VPN មិនមែនជាឈ្មោះម៉ាស៊ីន ឬអាសយដ្ឋានត្រឹមត្រូវទេ"
+
+msgid "{key} is not a valid value"
+msgstr "{key} មិនមែនជាតម្លៃត្រឹមត្រូវទេ"
+
+msgid "The configuration is missing {required}"
+msgstr "ការកំណត់ខ្វះ {required}"
 
 msgid "Not a VPN action"
 msgstr "មិនមែនជាសកម្មភាព VPN"
@@ -1387,6 +1502,9 @@ msgstr "ត្រូវការ root ដើម្បីចូលប្រើហ
 msgid "Invalid monitor request"
 msgstr "របៀប មិនត្រឹមត្រូវ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "ប្រតិបត្តិការម៉ូនីទ័របរាជ័យ ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "ម៉ានីទ័របានត្រឡប់កម្រិតពន្លឺមិនត្រឹមត្រូវ"
 
@@ -1398,8 +1516,18 @@ msgstr "អេក្រង់មិនបានប្រគល់បញ្ជី
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ម៉ានីទ័រមិនបង្ហាញការត្រួតពិនិត្យដែលអាចសរសេរបានសម្រាប់មុខងារនេះទេ"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "បន្ទាប់ពីសរសេរ ម៉ូនីទ័របានរាយការណ៍ {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "តម្លៃស្ថិតនៅក្រៅជួរគាំទ្រនៃការត្រួតពិនិត្យម៉ានីទ័រ"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"គ្មានការឆ្លើយតប DDC/CI តាម DisplayPort MST ទេ។ សូមពិនិត្យការកំណត់ DDC/CI "
+"របស់ម៉ូនីទ័រ ឬសាកល្បងភ្ជាប់ដោយផ្ទាល់។"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "ម៉ានីទ័រត្រូវបានផ្តាច់ ឬអត្តសញ្ញាណរបស់វាបានផ្លាស់ប្តូរ"
@@ -1416,11 +1544,17 @@ msgstr "ប្រូហ្វាលមានមុខងារម៉ានីទ
 msgid "The profile contains a feature that cannot be restored"
 msgstr "ប្រូហ្វាលមានមុខងារដែលមិនអាចត្រឡប់មកវិញបាន"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} មិនអាចប្រើបានទេ"
+
 msgid "A driver operation is already running"
 msgstr "សេវាកម្មការកំណត់កំពុងដំណើរការរួចហើយ"
 
 msgid "PC setup is not pending"
 msgstr "ការរៀបចំកុំព្យូទ័រមិនកំពុងរង់ចាំ"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "មិនអាចអានកំណែគ្រឹស្តបទចាប់ផ្តើមរបស់កម្មវិធីបញ្ជាក្រាហ្វិកទេ"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "ត្រូវការ root នៅលើ x86_64 ដើម្បីត្រៀម NVIDIA initramfs"
@@ -1428,11 +1562,17 @@ msgstr "ត្រូវការ root នៅលើ x86_64 ដើម្បីត�
 msgid "The NVIDIA kernel is missing"
 msgstr "ខ្វះ kernel NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "ខឺណែលចាប់ផ្ដើម {version} គ្មានម៉ូឌុលដែលបានដំឡើងត្រូវគ្នាទេ"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "សេវា ឬផ្លូវរបស់ធាតុមិនត្រឹមត្រូវ"
 
 msgid "Invalid initramfs path"
 msgstr "សេវា ឬផ្លូវរបស់ធាតុមិនត្រឹមត្រូវ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "ខ្វះ initramfs របស់កម្មវិធីបញ្ជាក្រាហ្វិក"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "ត្រូវការ root ដើម្បីផ្លាស់ទីចំណុះចាប់ផ្ដើមរបស់ NVIDIA"
@@ -1452,6 +1592,20 @@ msgstr "ម៉ាស៊ីនបង្កើតម៉ឺនុយចាប់ផ
 msgid "The package database is unreadable"
 msgstr "មូលដ្ឋានទិន្នន័យកញ្ចប់អានមិនបាន"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "ការប្តូរកម្មវិធីបញ្ជាក្រាហ្វិក តម្រូវឱ្យមានប្រព័ន្ធ x86_64 ដែលបានដំឡើង"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA មិនគាំទ្រកាតក្រាហ្វិក NVIDIA ទាំងអស់ដែលរកឃើញទេ។"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER មិនទាន់ត្រូវបានធានាគុណភាពសម្រាប់កាតក្រាហ្វិក NVIDIA ទាំងអស់ដែលរកឃើញទេ។"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "កម្មវិធីបញ្ជាក្រាហ្វិកដែលបានជ្រើសរើស មិនអាចរកបានបណ្តោះអាសន្នពីកន្លែងផ្ទុកកញ្ចប់ទេ"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "រកមិនឃើញចំណុះចាប់ផ្ដើម NVIDIA Standard ទេ"
 
@@ -1469,6 +1623,12 @@ msgstr "មិនអាចអានធាតុចាប់ផ្ដើមបា
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "អាការៈមិនបានរាយការណ៍អំពីការដោះសោសម្រាប់ GPU នេះទេ"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} បានបដិសេធប្រតិបត្តិការ"
+
+msgid "{executable} timed out"
+msgstr "{executable} អស់ពេល"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "គ្មានបទបញ្ញត្តិអនុញ្ញាតត្រូវបានកំណត់សម្រាប់ប្រតិបត្តិការនេះទេ"
@@ -1552,6 +1712,42 @@ msgstr "មិនអាចពិនិត្យឧបសគ្គថាមពល
 
 msgid "A running application is blocking this power action"
 msgstr "កម្មវិធីដែលកំពុងដំណើរការកំពុងរាំងស្ទះសកម្មភាពថាមពលនេះ"
+
+msgid "The driver refused the power limit"
+msgstr "កម្មវិធីបញ្ជាបានបដិសេធកំណត់ថាមពល"
+
+msgid "Could not read back the power limit"
+msgstr "មិនអាចអានកំណត់ថាមពលឡើងវិញទេ"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "កង្ហារមិនបានរក្សាកំណត់ថាមពលដែលបានស្នើ"
+
+msgid "Power limits are busy"
+msgstr "កំណត់ថាមពលកំពុងរវល់"
+
+msgid "This power limit is no longer available"
+msgstr "កំណត់ថាមពលនេះគ្មានទៀតទេ"
+
+msgid "There is no original power limit to restore"
+msgstr "គ្មានកំណត់ថាមពលដើមដើម្បីស្តារ"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "កំណត់ថាមពលដែលស្នើស្ថិតនៅក្រៅជួរដែលកែបាន"
+
+msgid "Could not save the original power limit"
+msgstr "មិនអាចរក្សាទុកកំណត់ថាមពលដើមទេ"
+
+msgid "The power management tool failed"
+msgstr "ឧបករណ៍គ្រប់គ្រងថាមពលបរាជ័យ"
+
+msgid "The power management tool timed out"
+msgstr "ឧបករណ៍គ្រប់គ្រងថាមពលអស់ពេល"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "កម្មវិធីបញ្ជា Ryzen SMU មិនអាចទេ"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} មិនមែនជាម៉ាស៊ីនបោះពុម្ពដែលបានកំណត់ទេ"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "ខ្វះទំព័រសាកល្បង CUPS ពីរូបភាពនេះ"
@@ -1659,110 +1855,21 @@ msgstr "អ្នកប្រើប្រាស់ត្រូវបានយក
 msgid "Install UFlinux on this computer"
 msgstr "ដំឡើង UFlinux នៅលើកុំព្យូទ័រនេះ"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ការកំណត់នេះមិនអាចទេសម្រាប់ប្រភេទឧបករណ៍នេះ"
+msgid "A PAM/elogind login session is required"
+msgstr "ត្រូវការវគ្គចូល PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "ល្បឿនបង្ហាញនៅក្រៅជួរ"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "កម្មវិធីដំឡើងបណ្ដោះអាសន្នបានចេញដោយមិនគ្រោង។ កំពុងចាប់ផ្ដើមផ្ទៃតុ។"
 
-msgid "Scroll speed is out of range"
-msgstr "ល្បឿនរមូរនៅក្រៅជួរ"
+#~ msgid "remaining space"
+#~ msgstr "ទំហំទំនេរដែលនៅសល់"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "មិនអាចអានកំណែគ្រឹស្តបទចាប់ផ្តើមរបស់កម្មវិធីបញ្ជាក្រាហ្វិកទេ"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux នឹងទាញយក driver NVIDIA។ ចាប់ផ្តើមឡើងវិញបន្ទាប់ពីការកំណត់ដើម្បីប្រើប្រាស់វា។ "
+#~ "Kernel ដើមនៅតែមាននៅក្នុងម៉ឺនុយចាប់ផ្តើម។"
 
-msgid "Missing graphics driver initramfs"
-msgstr "ខ្វះ initramfs របស់កម្មវិធីបញ្ជាក្រាហ្វិក"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "ការប្តូរកម្មវិធីបញ្ជាក្រាហ្វិក តម្រូវឱ្យមានប្រព័ន្ធ x86_64 ដែលបានដំឡើង"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA មិនគាំទ្រកាតក្រាហ្វិក NVIDIA ទាំងអស់ដែលរកឃើញទេ។"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER មិនទាន់ត្រូវបានធានាគុណភាពសម្រាប់កាតក្រាហ្វិក NVIDIA ទាំងអស់ដែលរកឃើញទេ។"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "កម្មវិធីបញ្ជាក្រាហ្វិកដែលបានជ្រើសរើស មិនអាចរកបានបណ្តោះអាសន្នពីកន្លែងផ្ទុកកញ្ចប់ទេ"
-
-msgid "The driver refused the power limit"
-msgstr "កម្មវិធីបញ្ជាបានបដិសេធកំណត់ថាមពល"
-
-msgid "Could not read back the power limit"
-msgstr "មិនអាចអានកំណត់ថាមពលឡើងវិញទេ"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "កង្ហារមិនបានរក្សាកំណត់ថាមពលដែលបានស្នើ"
-
-msgid "Power limits are busy"
-msgstr "កំណត់ថាមពលកំពុងរវល់"
-
-msgid "This power limit is no longer available"
-msgstr "កំណត់ថាមពលនេះគ្មានទៀតទេ"
-
-msgid "There is no original power limit to restore"
-msgstr "គ្មានកំណត់ថាមពលដើមដើម្បីស្តារ"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "កំណត់ថាមពលដែលស្នើស្ថិតនៅក្រៅជួរដែលកែបាន"
-
-msgid "Could not save the original power limit"
-msgstr "មិនអាចរក្សាទុកកំណត់ថាមពលដើមទេ"
-
-msgid "The power management tool failed"
-msgstr "ឧបករណ៍គ្រប់គ្រងថាមពលបរាជ័យ"
-
-msgid "The power management tool timed out"
-msgstr "ឧបករណ៍គ្រប់គ្រងថាមពលអស់ពេល"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "កម្មវិធីបញ្ជា Ryzen SMU មិនអាចទេ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft និង OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft និង Blender"
-
-msgid "Photography & Design"
-msgstr "ថតរូប និងរចនា"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft និង VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "ការរៀបចំទំព័រ និងការបោះពុម្ពផ្សាយ"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft និង PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "វីដេអូ ចលនា និងសំឡេង"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft និង LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD និងការផលិត"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft និង MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ការិយាល័យ និងប្រសិទ្ធភាពការងារ"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft និង NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "វិធានបង្អួចមិនត្រឹមត្រូវ"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "ផ្លូវកាត់ក្តារចុចមិនត្រឹមត្រូវ ឬស្ទួន"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "បិទពណ៌ 6 ប៊ីត មុននឹងបើក HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "ម៉ូតពណ៌ដែលបានស្នើ មិនអាចប្រើបានលើអេក្រង់នេះ"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "ការត្រួតពិនិត្យ VRR មិនមាននៅលើ compositor នេះទេ"

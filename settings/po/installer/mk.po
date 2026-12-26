@@ -24,6 +24,9 @@ msgstr "Барањето за инсталација е премногу гол�
 msgid "Another UFlinux installation is already running"
 msgstr "Веќе се извршува друга инсталација на UFlinux"
 
+msgid "Drive is in use"
+msgstr "Погонското уредство е во употреба"
+
 msgid "Unsupported drive"
 msgstr "Неподдржано погонско уредство"
 
@@ -34,9 +37,6 @@ msgid "Drive contains mounted filesystems or live media"
 msgstr ""
 "Погонското уредство содржи прикачени системски датотеки или медиум за "
 "директно работење"
-
-msgid "Drive is in use"
-msgstr "Погонското уредство е во употреба"
 
 msgid "Could not verify drive availability"
 msgstr "Не може да се потврди достапноста на погонското уредство"
@@ -95,6 +95,9 @@ msgstr "Инсталирање на системски пакети и поди�
 
 msgid "Finishing installation"
 msgstr "Завршување на инсталацијата"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Не можеше да се демонтира датотечниот систем на инсталацијата"
 
 msgid "Installation complete"
 msgstr "Инсталацијата е завршена"
@@ -184,8 +187,8 @@ msgstr "PReP подрачка (8 MiB) и систем со датотеки за
 msgid "New partitions"
 msgstr "Нови подрачки"
 
-msgid "remaining space"
-msgstr "останат простор"
+msgid "LVM thin pool (remaining space)"
+msgstr "Тенок пул на LVM (преостанат простор)"
 
 msgid "Estimated free space after installation and swap"
 msgstr ""
@@ -204,15 +207,17 @@ msgstr "Распоред на тастатура"
 msgid "Account"
 msgstr "Сметка"
 
+msgid "Personalize your desktop"
+msgstr "Персонализирајте ја работната површина"
+
+msgid "Light"
+msgstr "Светло"
+
+msgid "Dark"
+msgstr "Темно"
+
 msgid "None"
 msgstr "Нема"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux ќе го преземе NVIDIA драјверот. Рестартирај по поставувањето за да "
-"го користиш. Стандардното јадро останува достапно во стартното мени."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -312,6 +317,44 @@ msgstr "Прескокнат софтвер"
 msgid "Could not install optional software"
 msgstr "Не може да се инсталира опционалниот софтвер"
 
+msgid "Photography & Design"
+msgstr "Фотографија и дизајн"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft и VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Распоред и издаваштво"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft и PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Видео, анимација и аудио"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft и LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft и OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD и изработка"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft и MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft и Blender"
+
+msgid "Office and Productivity"
+msgstr "Канцеларија и продуктивност"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft и NoteCraft"
+
 msgid "Development"
 msgstr "Развој"
 
@@ -397,6 +440,15 @@ msgstr "Лозинка"
 msgid "Repeat password"
 msgstr "Повтори лозинка"
 
+msgid "Desktop layout"
+msgstr "Распоред на работна маса"
+
+msgid "Theme"
+msgstr "Тема"
+
+msgid "Color mode"
+msgstr "Режим на боја"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Не"
@@ -466,6 +518,15 @@ msgstr "↑↓ Помести · ←→ Промени · Enter/Space Актив
 msgid "English installer · selected language will be installed"
 msgstr "Инсталатор на англиски · избраниот јазик ќе се инсталира"
 
+msgid "The live session is required"
+msgstr "Потребна е жива сесија"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui бара интерактивен терминал"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Употреба: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Пребарување"
 
@@ -497,6 +558,9 @@ msgstr "Поврзи се на мрежа"
 msgid "Network"
 msgstr "Мрежа"
 
+msgid "Steps"
+msgstr "Чекори"
+
 msgid "Try UFlinux"
 msgstr "Пробај UFlinux"
 
@@ -506,11 +570,14 @@ msgstr "Истражи го живо работното опкружување �
 msgid "Installation details"
 msgstr "Детали за инсталацијата"
 
-msgid "Steps"
-msgstr "Чекори"
-
 msgid "Return to installer"
 msgstr "Врати се во инсталаторот"
+
+msgid "Use defaults"
+msgstr "Користи стандардни"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Темен режим со распоред и тема на UFlinux"
 
 msgid "Power"
 msgstr "Енергија"
@@ -635,7 +702,6 @@ msgstr "Неповрзан"
 msgid "Remove"
 msgstr "Отстрани"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -648,6 +714,15 @@ msgstr "Да ја отстранам оваа VPN врска?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Во конфигурацијата недостасува вредност за [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Во конфигурацијата недостасува вредност за [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Конфигурацијата нема [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint нема хост"
 
 msgid "Open"
 msgstr "Отвори"
@@ -664,7 +739,6 @@ msgstr "Конфигурацијата мора да биде UTF-8 текст"
 msgid "The configuration file is too large"
 msgstr "Датотеката со конфигурација е преголема"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -729,7 +803,6 @@ msgstr "Не се најдени Wi-Fi мрежи"
 msgid "No wired connections"
 msgstr "Нема кабелски поврзувања"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Уште {count} мрежа не е на списокот"
@@ -738,7 +811,6 @@ msgstr[1] "Уште {count} мрежи не се на списокот"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi автентикација"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Поврзи се со {network}"
 
@@ -761,7 +833,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Врска"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -838,7 +909,6 @@ msgstr "Дополнителни рути…"
 msgid "Forget this connection"
 msgstr "Заборавај го ова поврзување"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -913,14 +983,12 @@ msgstr "Метрика"
 msgid "Remove route"
 msgstr "Отстрани рута"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} преку {gateway} · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Нема активни рути за овој интерфејс."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -936,6 +1004,17 @@ msgstr "Импорт на сертификат или приватен клуч"
 
 msgid "Cannot read certificate"
 msgstr "Не можам да го прочитам сертификатот"
+
+msgid "Certificate must be PEM text"
+msgstr "Сертификатот мора да биде PEM текст"
+
+msgid "Certificate file is too large"
+msgstr "Датотеката со сертификатот е премногу голема"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Не може да се импортира сертификат/клуч; користете PEM датотека помала од "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Претприемнички Wi-Fi"
@@ -1019,6 +1098,13 @@ msgstr "Вклучете Wi-Fi пред пребарување"
 msgid "Connection disappeared"
 msgstr "Врската не успеа"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan го одби {key} за {name}. Претходните полиња може веќе да се "
+"применети; проверете ја врската."
+
 msgid "Not a networking operation"
 msgstr "Не е мрежна операција"
 
@@ -1031,6 +1117,12 @@ msgstr "Потребна е автентикација"
 msgid "Invalid desktop preferences"
 msgstr "Неважечки поставки за работната површина"
 
+msgid "Invalid window rule"
+msgstr "Неважечко правило за прозорец"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Неважечка или дупликатна кратенка на тастатурата"
+
 msgid "Missing parent directory"
 msgstr "Недостасува матична папка"
 
@@ -1042,6 +1134,9 @@ msgstr "Ниту еден поврзан екран нема употребли�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Разликите меѓу прозорците мора да бидат помеѓу 0 и 128 пиксели"
+
+msgid "Incoming"
+msgstr "Дојдовни"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Барањето Bluetooth услуги бара sdptool"
@@ -1109,6 +1204,15 @@ msgstr "Изберете boot_menu menu или hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Конфигурацијата за подигање е зафатена"
 
+msgid "Limited connectivity"
+msgstr "Ограничена поврзаност"
+
+msgid "Disconnecting…"
+msgstr "Прекин на врската…"
+
+msgid "Unknown"
+msgstr "Непознато"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf е недостапен"
 
@@ -1122,15 +1226,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Аудиото е недостапно"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ограничена поврзаност"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Се поврзувам со {name}"
 
@@ -1140,31 +1241,35 @@ msgstr "Аудиото е недостапно"
 msgid "Sound muted"
 msgstr "Звук"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Јачина на звук {volume}%"
 
 msgid "External power"
 msgstr "Надворешно напојување"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батерија {percent}% · се полни"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батерија {percent}% · се празни"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батерија {percent}% · целосно наполнета"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батерија {percent}% · не се полни"
 
 msgid "Battery level unavailable"
 msgstr "Нивото на батеријата е недостапно"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Оваа поставка е недостапна за овој тип на уред"
+
+msgid "Pointer speed is out of range"
+msgstr "Брзината на курсорот е надвор од опсегот"
+
+msgid "Scroll speed is out of range"
+msgstr "Брзината на лизгање е надвор од опсегот"
 
 msgid "Incomplete split"
 msgstr "Нецелосно разделување"
@@ -1313,8 +1418,14 @@ msgstr "Неважечка размера, ориентација или пол�
 msgid "Choose an advertised display mode"
 msgstr "Изберете понуден режим на екран"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Контролата за VRR е недостапна на овој композитор"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Исклучете ја 6-битната боја пред да овозможите HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Бараниот режим на боја не е достапен на овој екран"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Нема достапни режими на Adaptive-Sync на оваа врска."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID мора да содржи 1–32 бајти"
@@ -1351,6 +1462,12 @@ msgstr "Дете ѝ на VPN врската име со најмногу 64 зн
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Крајната точка на VPN врската не е важечко име или адреса"
+
+msgid "{key} is not a valid value"
+msgstr "{key} не е важечка вредност"
+
+msgid "The configuration is missing {required}"
+msgstr "Во конфигурацијата недостасува {required}"
 
 msgid "Not a VPN action"
 msgstr "Не е дејство за VPN"
@@ -1418,6 +1535,9 @@ msgstr "За пристап до хардверот на мониторот е �
 msgid "Invalid monitor request"
 msgstr "Неважечки режим"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Операцијата со мониторот не успеа ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Мониторот врати неважечки опсег на осветленост"
 
@@ -1431,8 +1551,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Мониторот не нуди контрола за запишување за оваа можност"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Мониторот пријави {actual} по запишувањето"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Вредноста е надвор од поддржаниот опсег на контролите на мониторот"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Нема одговор преку DDC/CI на DisplayPort MST. Проверете ја поставката за "
+"DDC/CI на мониторот или пробајте директна врска."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Мониторот е исклучен или неговиот идентитет се промени"
@@ -1449,11 +1579,18 @@ msgstr "Профилот содржи дуплирана можност на м�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профилот содржи можност што не може да се врати"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} е недостапен"
+
 msgid "A driver operation is already running"
 msgstr "Сервисот за поставувања веќе работи"
 
 msgid "PC setup is not pending"
 msgstr "Поставувањето на сметачот не чека"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"Не можеше да се прочита верзијата на boot јадрото на графичкиот драјвер"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "За подготовка на NVIDIA initramfs е потребен root на x86_64"
@@ -1461,11 +1598,17 @@ msgstr "За подготовка на NVIDIA initramfs е потребен root
 msgid "The NVIDIA kernel is missing"
 msgstr "Недостасува NVIDIA kernel"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Јадрото за подигање {version} нема соодветни инсталирани модули"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Неважечка услуга или патека на ставка"
 
 msgid "Invalid initramfs path"
 msgstr "Неважечка услуга или патека на ставка"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Недостасува initramfs на графичкиот драјвер"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "За преселување на записите за подигање на NVIDIA е потребен root"
@@ -1486,6 +1629,24 @@ msgstr "Генераторот на менито за подигање не со
 msgid "The package database is unreadable"
 msgstr "Базата на пакети е нечитлива"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Сменување на графички драјвери бара инсталиран x86_64 систем"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA не ја поддржува секоја детектирана NVIDIA графичка картичка"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER сè уште не е квалификуван за секоја детектирана NVIDIA графичка "
+"картичка"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Избраниот графички драјвер е привремено недостапен од репозиториумот на "
+"пакети"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Записот за подигање NVIDIA Standard не може да се найде"
 
@@ -1504,6 +1665,12 @@ msgstr "Не можеја да се прочитаат ставките за п�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Јадрото не пријави отклучување за овој GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ја одби операцијата"
+
+msgid "{executable} timed out"
+msgstr "Измина времето за чекање на {executable}"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Не е дефинирано правило за овластување за оваа операција"
@@ -1589,6 +1756,42 @@ msgstr "Не може да се прегледаат спречувачите н
 
 msgid "A running application is blocking this power action"
 msgstr "Програма што работи го блокира ова дејство за напојување"
+
+msgid "The driver refused the power limit"
+msgstr "Драјверот ја одби граници на моќноста"
+
+msgid "Could not read back the power limit"
+msgstr "Не можеше повторно да се прочита границата"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Хардверот ја задржа побараната граница"
+
+msgid "Power limits are busy"
+msgstr "Границите на моќноста се зафатени"
+
+msgid "This power limit is no longer available"
+msgstr "Оваа граница на моќноста повеќе не е достапна"
+
+msgid "There is no original power limit to restore"
+msgstr "Нема оригинална граница на моќноста за враќање"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Побараната граница на моќноста е надвор од подесливиот опсег"
+
+msgid "Could not save the original power limit"
+msgstr "Не можеше да се зачува оригиналната граница"
+
+msgid "The power management tool failed"
+msgstr "Алатката за управување со моќноста не успеа"
+
+msgid "The power management tool timed out"
+msgstr "Алатката за управување со моќноста истече"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU драјверот е недостапен"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} не е конфигуриран печатач"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Тест страницата на CUPS недостасува во оваа слика"
@@ -1706,110 +1909,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Инсталирај UFlinux на овој компјутер"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Оваа поставка е недостапна за овој тип на уред"
+msgid "A PAM/elogind login session is required"
+msgstr "Потребна е најавна сесија на PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Брзината на курсорот е надвор од опсегот"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Инсталерот на live средината неочекувано заврши. Стартува работната "
+"површина."
 
-msgid "Scroll speed is out of range"
-msgstr "Брзината на лизгање е надвор од опсегот"
+#~ msgid "remaining space"
+#~ msgstr "останат простор"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Не можеше да се прочита верзијата на boot јадрото на графичкиот драјвер"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux ќе го преземе NVIDIA драјверот. Рестартирај по поставувањето за "
+#~ "да го користиш. Стандардното јадро останува достапно во стартното мени."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Недостасува initramfs на графичкиот драјвер"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Сменување на графички драјвери бара инсталиран x86_64 систем"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA не ја поддржува секоја детектирана NVIDIA графичка картичка"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER сè уште не е квалификуван за секоја детектирана NVIDIA графичка картичка"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Избраниот графички драјвер е привремено недостапен од репозиториумот на пакети"
-
-msgid "The driver refused the power limit"
-msgstr "Драјверот ја одби граници на моќноста"
-
-msgid "Could not read back the power limit"
-msgstr "Не можеше повторно да се прочита границата"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Хардверот ја задржа побараната граница"
-
-msgid "Power limits are busy"
-msgstr "Границите на моќноста се зафатени"
-
-msgid "This power limit is no longer available"
-msgstr "Оваа граница на моќноста повеќе не е достапна"
-
-msgid "There is no original power limit to restore"
-msgstr "Нема оригинална граница на моќноста за враќање"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Побараната граница на моќноста е надвор од подесливиот опсег"
-
-msgid "Could not save the original power limit"
-msgstr "Не можеше да се зачува оригиналната граница"
-
-msgid "The power management tool failed"
-msgstr "Алатката за управување со моќноста не успеа"
-
-msgid "The power management tool timed out"
-msgstr "Алатката за управување со моќноста истече"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU драјверот е недостапен"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft и OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft и Blender"
-
-msgid "Photography & Design"
-msgstr "Фотографија и дизајн"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft и VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Распоред и издаваштво"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft и PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Видео, анимација и аудио"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft и LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD и изработка"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft и MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Канцеларија и продуктивност"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft и NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Неважечко правило за прозорец"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Неважечка или дупликатна кратенка на тастатурата"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Исклучете ја 6-битната боја пред да овозможите HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Бараниот режим на боја не е достапен на овој екран"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Контролата за VRR е недостапна на овој композитор"

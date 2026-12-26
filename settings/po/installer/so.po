@@ -24,6 +24,9 @@ msgstr "Codsiga rakibaha waa aad u weyn yahay"
 msgid "Another UFlinux installation is already running"
 msgstr "Rakibaad kale UFlinux ayaa horey u socota"
 
+msgid "Drive is in use"
+msgstr "Drive-ku waa la isticmaalayaa"
+
 msgid "Unsupported drive"
 msgstr "Drive aan la taageerin"
 
@@ -32,9 +35,6 @@ msgstr "Drive-ku waa akhris oo keliya"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Drive-ku waxa ku jira nidaamyada faylka la rakibay ama media live"
-
-msgid "Drive is in use"
-msgstr "Drive-ku waa la isticmaalayaa"
 
 msgid "Could not verify drive availability"
 msgstr "Lama xaqiijin karin helitaanka drive-ka"
@@ -95,6 +95,9 @@ msgstr "Rakibidda baakadaha nidaamka iyo bootloader-ka"
 
 msgid "Finishing installation"
 msgstr "Dhammaystiraya rakibidda"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Nidaamka faylka ee rakibidda lama furin karin"
 
 msgid "Installation complete"
 msgstr "Rakibidda dhammaatay"
@@ -180,8 +183,8 @@ msgstr "PReP qaybinta (8 MiB) iyo nidaamka faylalka boot-ka (1 GiB)"
 msgid "New partitions"
 msgstr "Qaybino cusub"
 
-msgid "remaining space"
-msgstr "meel bannaan oo hadhay"
+msgid "LVM thin pool (remaining space)"
+msgstr "Berka dhuuban ee LVM (booska haray)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Meel bannaan oo la qiyaasay ka dib rakibidda iyo swap-ka"
@@ -198,16 +201,17 @@ msgstr "Habaynta kiiboodhka"
 msgid "Account"
 msgstr "Akoon"
 
+msgid "Personalize your desktop"
+msgstr "Shaqsiye desktop-kaaga"
+
+msgid "Light"
+msgstr "Cadaan"
+
+msgid "Dark"
+msgstr "Mugdi"
+
 msgid "None"
 msgstr "Midna"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux waxay soo dejin doontaa driver-ka NVIDIA. Dib u bilow kadib "
-"qaboojinta si aad u isticmaasho. Kernel-ga stock wuu sii joogaa menu-ga boot-"
-"ka."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -307,6 +311,44 @@ msgstr "Software-ka la kaaday"
 msgid "Could not install optional software"
 msgstr "Ma awoodo in la rakibo software ikhtiyaari ah"
 
+msgid "Photography & Design"
+msgstr "Sawir-qaadis & Naqshad"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft iyo VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Habaynta iyo Daabacaadda"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft iyo PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Fiidiyow, Animation iyo Cod"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft iyo LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft iyo OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD iyo Farsamaynta"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft iyo MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft iyo Blender"
+
+msgid "Office and Productivity"
+msgstr "Xafiiska iyo Wax-soosaarka"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft iyo NoteCraft"
+
 msgid "Development"
 msgstr "Horumarinta"
 
@@ -391,6 +433,15 @@ msgstr "Erayga sirta ah"
 msgid "Repeat password"
 msgstr "Cusboonaysii erayga sirta ah"
 
+msgid "Desktop layout"
+msgstr "Qaab-dhismeedka desktop-ka"
+
+msgid "Theme"
+msgstr "Mawduuc"
+
+msgid "Color mode"
+msgstr "Habka midabka"
+
 msgid "No"
 msgstr "Maya"
 
@@ -457,6 +508,15 @@ msgstr "↑↓ Dhaqaaji · ←→ Beddel · Enter/Bososka Firfircooni"
 msgid "English installer · selected language will be installed"
 msgstr "Rakibaha Ingiriisiga · luqadda la doortay ayaa la rakibi doonaa"
 
+msgid "The live session is required"
+msgstr "Waxaa loo baahan yahay fadhiga tooska ah"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui wuxuu u baahan yahay terminal is-dhaafsan"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Isticmaalka: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Raadi"
 
@@ -490,6 +550,9 @@ msgstr "Ku xir shabakad"
 msgid "Network"
 msgstr "Shabakad"
 
+msgid "Steps"
+msgstr "Tallaabooyinka"
+
 msgid "Try UFlinux"
 msgstr "Isku day UFlinux"
 
@@ -499,11 +562,14 @@ msgstr "Baadh desktop-ka tooska ah adigoon rakibin UFlinux."
 msgid "Installation details"
 msgstr "Faahfaahinta rakibidda"
 
-msgid "Steps"
-msgstr "Tallaabooyinka"
-
 msgid "Return to installer"
 msgstr "Ku noqo rakibaha"
+
+msgid "Use defaults"
+msgstr "Isticmaal dejimaha caadiga ah"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Habka mugdi ee qaabka iyo mawduuca UFlinux"
 
 msgid "Power"
 msgstr "Korontada"
@@ -627,7 +693,6 @@ msgstr "Go'ay"
 msgid "Remove"
 msgstr "Ka saar"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -640,6 +705,15 @@ msgstr "Ka saar xiriirintan VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Qaabeynta waxaa ka maqan qiime [Interface] ah"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Dejinta waxaa ka maqan qiimaha [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Dejintu ma laha dhammaadka [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Dhammaadka [Peer] ma laha martigeliye"
 
 msgid "Open"
 msgstr "Furo"
@@ -656,7 +730,6 @@ msgstr "Qaabeyntu waa inay noqotaa qoraal UTF-8 ah"
 msgid "The configuration file is too large"
 msgstr "Faylka qaabeyntu aad buu u weyn yahay"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,7 +794,6 @@ msgstr "Ma jiraan Wi-Fi shabakado la helay"
 msgid "No wired connections"
 msgstr "Ma jiraan xiriirro fiilo leh"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} shabakad oo kale kuma jirto liiska"
@@ -730,7 +802,6 @@ msgstr[1] "{count} shabakadood oo kale kuma jiraan liiska"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi aqoonsi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Ku xir {network}"
 
@@ -753,7 +824,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Isku xirka"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -830,7 +900,6 @@ msgstr "Waddooyin dheeraad ah…"
 msgid "Forget this connection"
 msgstr "Illoobi xiriirkan"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -905,14 +974,12 @@ msgstr "Cabbir"
 msgid "Remove route"
 msgstr "Tirtir waddo"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} iyada oo loo marayo {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ma jiraan waddooyin firfircoon oo loogu talagalay is-dhexgalkan."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -928,6 +995,16 @@ msgstr "Soo deji shahaadada ama furaha gaarka ah"
 
 msgid "Cannot read certificate"
 msgstr "Shahaadada lama akhrin karo"
+
+msgid "Certificate must be PEM text"
+msgstr "Shahaadaddu waa inay noqotaa qoraal PEM ah"
+
+msgid "Certificate file is too large"
+msgstr "Faylka shahaadada aad buu u weyn yahay"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Shahaadada/furaha lama soo dejin karo; isticmaal fayl PEM oo ka yar 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi ee Shirkadda"
@@ -1010,6 +1087,13 @@ msgstr "Daar Wi-Fi ka hor inta aanad baadhin"
 msgid "Connection disappeared"
 msgstr "Isku xirku wuu guuldareystay"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan wuu diiday {key} ee {name}. Goobihii hore waxaa laga yaabaa in horay "
+"la dhaqan geliyay; dib u eeg xiriirka."
+
 msgid "Not a networking operation"
 msgstr "Ma aha hawl shabakadeed"
 
@@ -1022,6 +1106,12 @@ msgstr "Aqoonsi loo baahan yahay"
 msgid "Invalid desktop preferences"
 msgstr "Doorashooyinka desktop-ka ee aan sax ahayn"
 
+msgid "Invalid window rule"
+msgstr "Xeer daaqad oo aan sax ahayn"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Gaabin kiiboodhadh oo aan sax ahayn ama la labanlaabay"
+
 msgid "Missing parent directory"
 msgstr "Buugga waalidku wuu maqan yahay"
 
@@ -1033,6 +1123,9 @@ msgstr "Shaashadaha ku xiran midkoodna ma lehay hab la isticmaali karo"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Farqiga daaqaduhu waa inuu u dhexeeyaa 0 iyo 128 pixel"
+
+msgid "Incoming"
+msgstr "Soo socda"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Raadinta adeegyada Bluetooth waxay u baahan tahay sdptool"
@@ -1100,6 +1193,15 @@ msgstr "Dooro boot_menu menu ama hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Habeynta bilaabistu waa mashquulsan tahay"
 
+msgid "Limited connectivity"
+msgstr "Xiriir xaddidan"
+
+msgid "Disconnecting…"
+msgstr "Xiriirka la goynaya…"
+
+msgid "Unknown"
+msgstr "Lama garanayo"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf lama heli karo"
 
@@ -1113,15 +1215,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Cod lama heli karo"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · isku xirnaan xaddidan"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Ku xidhaya {name}"
 
@@ -1131,31 +1230,35 @@ msgstr "Codad ma jiro"
 msgid "Sound muted"
 msgstr "Codka"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Heerka codka {volume}%"
 
 msgid "External power"
 msgstr "Koronto dibadeed"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batariga {percent}% · waa la buuxinayaa"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batariga {percent}% · waa la madhinayaa"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batariga {percent}% · si buuxda loo buuxiyay"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batariga {percent}% · lama buuxinayo"
 
 msgid "Battery level unavailable"
 msgstr "Heerka baytariyada ma jiro"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Dejintani kama jirto nooca aaladdan"
+
+msgid "Pointer speed is out of range"
+msgstr "Xawaaraha tilmaamaha waa ka baxsan xadka"
+
+msgid "Scroll speed is out of range"
+msgstr "Xawaaraha dhaadhicinta waa ka baxsan xadka"
 
 msgid "Incomplete split"
 msgstr "Qaybin aan dhammaystirnayn"
@@ -1306,8 +1409,14 @@ msgstr "Cabbirka, jihada ama booska shaashadda oo aan sax ahayn"
 msgid "Choose an advertised display mode"
 msgstr "Dooro hab shaashad oo la shaaciyay"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Kontoroolka VRR kuma jiro isku-dhifahan"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Dami midabka 6-bit ka hor inta aan HDR la shidin"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Habka midabka la codsaday kuma jiro shaashaddan"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ma jiraan habab Adaptive-Sync oo lagu heli karo xiriirkan."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID-gu waa inuu ka kooban yahay 1–32 byte"
@@ -1344,6 +1453,12 @@ msgstr "Xiriirka VPN sii magac ilaa 64 xaraf ah"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Dhammaadka VPN-gu ma aha magac martiyeed ama ciwaan sax ah"
+
+msgid "{key} is not a valid value"
+msgstr "{key} qiime sax ah ma aha"
+
+msgid "The configuration is missing {required}"
+msgstr "Dejinta waxaa ka maqan {required}"
 
 msgid "Not a VPN action"
 msgstr "Ma aha fal VPN"
@@ -1412,6 +1527,9 @@ msgstr "Helitaanka qalabka kormeeraha waxay u baahan tahay root"
 msgid "Invalid monitor request"
 msgstr "Habku sax ma aha"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Hawlgalka monitor-ka wuu fashilmay ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Kormeeruhu wuxuu soo celiyay baaxad iftiin oo aan sax ahayn"
 
@@ -1425,10 +1543,20 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Kormeeruhu ma bixiyo kontorool la qori karo oo astaantan ah"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitor-ka wuxuu sheegay {actual} ka dib qorista"
+
 msgid "Value is outside the supported monitor control range"
 msgstr ""
 "Qiimuhu wuxuu ka baxsan yahay baaxadda kontoroolka kormeeraha ee la "
 "taageersan yahay"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Kama jawaabin DDC/CI iyada oo loo marayo DisplayPort MST. Hubi dejinta "
+"DDC/CI ee monitor-ka ama isku day xiriir toos ah."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Kormeeruhu wuu go'ay ama aqoonsigiisu wuu isbeddelay"
@@ -1445,11 +1573,17 @@ msgstr "Profile-ka waxaa ku jira astaanta kormeeraha oo la labanlaabay"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profile-ka waxaa ku jira astaanta aan soo celin kara"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} lama heli karo"
+
 msgid "A driver operation is already running"
 msgstr "Adeegga Settings mar hore ayuu shaqaynayaa"
 
 msgid "PC setup is not pending"
 msgstr "Dejinta PC-gu ma sugayso"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Lama akhrin karin nooca kernel-ka bilaabidda ee wadaha garaafik"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Diyaarinta initramfs-ka NVIDIA waxay u baahan tahay root ee x86_64"
@@ -1457,11 +1591,18 @@ msgstr "Diyaarinta initramfs-ka NVIDIA waxay u baahan tahay root ee x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Waxaa maqan kernel-ka NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Kernel-ka boot-ka {version} ma laha module-yada la rakibay ee waafaqsan"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Adeegga ama wadada qaybta oo aan sax ahayn"
 
 msgid "Invalid initramfs path"
 msgstr "Adeegga ama wadada qaybta oo aan sax ahayn"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Waa la la'yahay initramfs-ka wadaha garaafik"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Wareejinta qoraallada bilaabista NVIDIA waxay u baahan tahay root"
@@ -1480,6 +1621,25 @@ msgstr "Sameeyaha menu-ka bilaabistu ma samayn wax qoraallo ah"
 
 msgid "The package database is unreadable"
 msgstr "Xogta xirmooyinku waa la akhrin kari waayay"
+
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Beddelka wadayaasha garaafikku wuxuu u baahan yahay nidaam x86_64 oo rakiban"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ma taageerayo dhammaan kaararka garaafik ee NVIDIA ee la helay"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER weli loo xaqiijin maaha dhammaan kaararka garaafik ee NVIDIA ee la "
+"helay"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Wadaha garaafik ee la doortay si ku-meel-gaar ah looma heli karo kaydka "
+"xidhmada"
 
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Qoraalka bilaabista NVIDIA Standard lama helin"
@@ -1500,6 +1660,12 @@ msgstr "Gelinnada boot-ka lama akhrin karin."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kernel-ku ma soo warramin furitaan loogu talagalay GPU-gan"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} wuu diiday hawsha"
+
+msgid "{executable} timed out"
+msgstr "{executable} waqtigii waa ka dhammaaday"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ma jiro xeer ogolaansho oo loo qeexay hawshan"
@@ -1585,6 +1751,42 @@ msgstr "Lama baari karin xannibaadaha awoodda nidaamka"
 
 msgid "A running application is blocking this power action"
 msgstr "Barnaamij socda ayaa xanibaya falkan awoodda"
+
+msgid "The driver refused the power limit"
+msgstr "Wadaha diiday xadka tamarta"
+
+msgid "Could not read back the power limit"
+msgstr "Lama akhrin karin xadka tamarta mar kale"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Aaladdu ma haysan xadka tamarta la codsaday"
+
+msgid "Power limits are busy"
+msgstr "Xadadka tamarta way mashquulsan yihiin"
+
+msgid "This power limit is no longer available"
+msgstr "Xadkan tamarta mar dambe ma jiro"
+
+msgid "There is no original power limit to restore"
+msgstr "Ma jiro xad tamar asali ah oo dib loo celiyo"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Xadka tamarta la codsaday wuxuu ka baxsan yahay xadka la hagaajin karo"
+
+msgid "Could not save the original power limit"
+msgstr "Lama kaydin karin xadka tamarta asalka ah"
+
+msgid "The power management tool failed"
+msgstr "Qalabka maamulka tamarta wuu fashilmay"
+
+msgid "The power management tool timed out"
+msgstr "Qalabka maamulka tamarta waqtigiisu dhammaaday"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Wadaha Ryzen SMU ma jiro"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ma aha daabace la dejiyay"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Bogga tijaabada CUPS wuu ka maqan yahay sawirkan"
@@ -1704,110 +1906,24 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Rakib UFlinux kombuyuutarkan"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Dejintani kama jirto nooca aaladdan"
+msgid "A PAM/elogind login session is required"
+msgstr "Waxaa loo baahan yahay fadhi galid PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Xawaaraha tilmaamaha waa ka baxsan xadka"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Rakibiyaha tooska ah ayaa si lama filaan ah uga baxay. Desktop-ka waa la "
+"bilaabayaa."
 
-msgid "Scroll speed is out of range"
-msgstr "Xawaaraha dhaadhicinta waa ka baxsan xadka"
+#~ msgid "remaining space"
+#~ msgstr "meel bannaan oo hadhay"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Lama akhrin karin nooca kernel-ka bilaabidda ee wadaha garaafik"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux waxay soo dejin doontaa driver-ka NVIDIA. Dib u bilow kadib "
+#~ "qaboojinta si aad u isticmaasho. Kernel-ga stock wuu sii joogaa menu-ga "
+#~ "boot-ka."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Waa la la'yahay initramfs-ka wadaha garaafik"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Beddelka wadayaasha garaafikku wuxuu u baahan yahay nidaam x86_64 oo rakiban"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ma taageerayo dhammaan kaararka garaafik ee NVIDIA ee la helay"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER weli loo xaqiijin maaha dhammaan kaararka garaafik ee NVIDIA ee la helay"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Wadaha garaafik ee la doortay si ku-meel-gaar ah looma heli karo kaydka xidhmada"
-
-msgid "The driver refused the power limit"
-msgstr "Wadaha diiday xadka tamarta"
-
-msgid "Could not read back the power limit"
-msgstr "Lama akhrin karin xadka tamarta mar kale"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Aaladdu ma haysan xadka tamarta la codsaday"
-
-msgid "Power limits are busy"
-msgstr "Xadadka tamarta way mashquulsan yihiin"
-
-msgid "This power limit is no longer available"
-msgstr "Xadkan tamarta mar dambe ma jiro"
-
-msgid "There is no original power limit to restore"
-msgstr "Ma jiro xad tamar asali ah oo dib loo celiyo"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Xadka tamarta la codsaday wuxuu ka baxsan yahay xadka la hagaajin karo"
-
-msgid "Could not save the original power limit"
-msgstr "Lama kaydin karin xadka tamarta asalka ah"
-
-msgid "The power management tool failed"
-msgstr "Qalabka maamulka tamarta wuu fashilmay"
-
-msgid "The power management tool timed out"
-msgstr "Qalabka maamulka tamarta waqtigiisu dhammaaday"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Wadaha Ryzen SMU ma jiro"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft iyo OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft iyo Blender"
-
-msgid "Photography & Design"
-msgstr "Sawir-qaadis & Naqshad"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft iyo VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Habaynta iyo Daabacaadda"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft iyo PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Fiidiyow, Animation iyo Cod"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft iyo LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD iyo Farsamaynta"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft iyo MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Xafiiska iyo Wax-soosaarka"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft iyo NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Xeer daaqad oo aan sax ahayn"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Gaabin kiiboodhadh oo aan sax ahayn ama la labanlaabay"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Dami midabka 6-bit ka hor inta aan HDR la shidin"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Habka midabka la codsaday kuma jiro shaashaddan"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Kontoroolka VRR kuma jiro isku-dhifahan"

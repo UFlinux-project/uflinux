@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Venstertussenruimtes moeten tussen 0 en 128 pixels liggen"
 
+msgid "Incoming"
+msgstr "Inkomend"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Zoeken naar Bluetooth-diensten vereist sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Venster"
 msgid "Area"
 msgstr "Gebied"
 
+msgid "No audio"
+msgstr "Geen audio"
+
+msgid "System output"
+msgstr "Systeemuitgang"
+
+msgid "Microphone"
+msgstr "Microfoon"
+
+msgid "System output and microphone"
+msgstr "Systeemuitgang en microfoon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Kies energiebesparing, gebalanceerd of prestaties"
 
@@ -91,14 +106,79 @@ msgstr "Kies menu of hidden voor boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Opstartconfiguratie is bezet"
 
+msgid "Missing video bus"
+msgstr "Videobus ontbreekt"
+
+msgid "Video pipeline timed out"
+msgstr "Videopijplijn time-out"
+
+msgid "No video received"
+msgstr "Geen video ontvangen"
+
+msgid "{program} is not installed"
+msgstr "{program} is niet geïnstalleerd"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire-runtime-map ontbreekt"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Kan geen verbinding maken met PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Kan recorder niet starten: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Opnameprogramma heeft geen video geschreven"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Recorder mislukt (afsluiting {code})"
 
 msgid "Recording was interrupted"
 msgstr "Video-opname onderbroken"
 
 msgid "Recorder exited before the request finished"
 msgstr "Opnemer stopte voordat de aanvraag was voltooid"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Onverwacht antwoord van de opname: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - schemerafdruk en schermopname\n"
+"\n"
+"Gebruik:\n"
+"  uflinux-screencapture [options]                De opnamekiezer tonen\n"
+"  uflinux-screencapture --screenshot [options]   Een schemerafdruk maken\n"
+"  uflinux-screencapture --record [options]       Een opname starten\n"
+"\n"
+"Opties:\n"
+"  --target screen|window|area   Een vastleggingsdoel kiezen (standaard: uit "
+"instellingen)\n"
+"  --delay SECONDS               Extra vertraging vóór vastleggen (max 30)\n"
+"  --stop                        De actieve opname stoppen\n"
+"  --silent                      Bij mislukken geen melding tonen\n"
+"  -h, --help                    Deze hulp tonen\n"
+"\n"
+"Schemerafdrukken en opnames gebruiken de map die in Instellingen is "
+"ingesteld.\n"
+"Bedien de opname vanaf de taakbalk."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Schermopname vereist een Wayland-sessie met layer shell"
@@ -122,19 +202,26 @@ msgstr "Opslaan als MP4 omdat er geen WebM-hardwareencoder beschikbaar is."
 msgid "--delay needs a value"
 msgstr "--delay heeft een waarde nodig"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "ongeldige vertraging: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "de vertraging mag maximaal {max} seconden zijn"
 
 msgid "--target needs a value"
 msgstr "--target heeft een waarde nodig"
 
+msgid "unknown option: {option}"
+msgstr "onbekende optie: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target heeft --screenshot of --record nodig"
+
+msgid "unknown target: {target}"
+msgstr "onbekend doel: {target}"
+
+msgid "Drag to select an area"
+msgstr "Sleep om een gebied te selecteren"
 
 msgid "Start Recording"
 msgstr "Opname starten"
@@ -143,84 +230,15 @@ msgstr "Opname starten"
 msgid "Capture"
 msgstr "Opnemen"
 
+msgid "Display"
+msgstr "Scherm"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Schermafdruk"
 
 msgid "Record"
 msgstr "Opnemen"
-
-msgid "Drag to select an area"
-msgstr "Sleep om een gebied te selecteren"
-
-msgid "Finding windows…"
-msgstr "Vensters zoeken…"
-
-msgid "Cancel"
-msgstr "Annuleren"
-
-msgid "No windows available"
-msgstr "Geen vensters beschikbaar"
-
-msgid "Bad GetState reply"
-msgstr "Ongeldige GetState-respons"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Schermopname"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Maak een schermafdruk of neem het scherm op"
-
-msgid "No audio"
-msgstr "Geen audio"
-
-msgid "System output"
-msgstr "Systeemuitgang"
-
-msgid "Microphone"
-msgstr "Microfoon"
-
-msgid "System output and microphone"
-msgstr "Systeemuitgang en microfoon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - schemerafdruk en schermopname\n"
-"\n"
-"Gebruik:\n"
-"  uflinux-screencapture [options]                De opnamekiezer tonen\n"
-"  uflinux-screencapture --screenshot [options]   Een schemerafdruk maken\n"
-"  uflinux-screencapture --record [options]       Een opname starten\n"
-"\n"
-"Opties:\n"
-"  --target screen|window|area   Een vastleggingsdoel kiezen (standaard: uit instellingen)\n"
-"  --delay SECONDS               Extra vertraging vóór vastleggen (max 30)\n"
-"  --stop                        De actieve opname stoppen\n"
-"  --silent                      Bij mislukken geen melding tonen\n"
-"  -h, --help                    Deze hulp tonen\n"
-"\n"
-"Schemerafdrukken en opnames gebruiken de map die in Instellingen is ingesteld.\n"
-"Bedien de opname vanaf de taakbalk."
-
-msgid "Display"
-msgstr "Scherm"
 
 msgid "Capture options"
 msgstr "Opnameopties"
@@ -233,3 +251,151 @@ msgstr "Vertraging (seconden)"
 
 msgid "Audio"
 msgstr "Audio"
+
+msgid "Cancel"
+msgstr "Annuleren"
+
+msgid "Finding windows…"
+msgstr "Vensters zoeken…"
+
+msgid "Window discovery was interrupted"
+msgstr "Vensterdetectie werd onderbroken"
+
+msgid "No windows available"
+msgstr "Geen vensters beschikbaar"
+
+msgid "Bad GetState reply"
+msgstr "Ongeldige GetState-respons"
+
+msgid "A screen recording is already running"
+msgstr "Er is al een schermopname bezig"
+
+msgid "Missing session object"
+msgstr "Sessionobject ontbreekt"
+
+msgid "Missing display connector"
+msgstr "Schirmaansluiting ontbreekt"
+
+msgid "Missing stream object"
+msgstr "Streamobject ontbreekt"
+
+msgid "Capture source disappeared"
+msgstr "De opnamebron is verdwenen"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire-stream niet beschikbaar"
+
+msgid "Missing video pipeline"
+msgstr "Videopijplijn ontbreekt"
+
+msgid "Missing video output"
+msgstr "Video-uitvoer ontbreekt"
+
+msgid "Missing crop filter"
+msgstr "Bijsnijfilter ontbreekt"
+
+msgid "Missing video canvas"
+msgstr "Videocanvas ontbreekt"
+
+msgid "Missing crop input"
+msgstr "Bijsnij-invoer ontbreekt"
+
+msgid "Untitled window"
+msgstr "Naamloos venster"
+
+msgid "The selected window was closed"
+msgstr "Geselecteerd venster is gesloten"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Kon de schermafdruk niet als WebP coderen"
+
+msgid "Invalid window list"
+msgstr "Ongeldige vensterslijst"
+
+msgid "Capture cancelled"
+msgstr "Schermopname geannuleerd"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-frame niet beschikbaar"
+
+msgid "Invalid window crop"
+msgstr "Ongeldige venstersnede"
+
+msgid "Frame exceeds capture limit"
+msgstr "Frame overschrijdt opnamelimiet"
+
+msgid "Invalid window stride"
+msgstr "Ongeldige vensterstride"
+
+msgid "Missing capture pipeline"
+msgstr "Vangpijplijn ontbreekt"
+
+msgid "Missing frame sink"
+msgstr "Frame-ontvanger ontbreekt"
+
+msgid "No frame format"
+msgstr "Geen frame-opmaak"
+
+msgid "No frame"
+msgstr "Geen frame"
+
+msgid "Invalid capture region"
+msgstr "Ongeldig vangstgebied"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire-frame ingekort"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Vensteropname is niet beschikbaar op deze compositor"
+
+msgid "Window capture unavailable"
+msgstr "Vensteropname is niet beschikbaar"
+
+msgid "Screen capture unavailable"
+msgstr "Schermopname is niet beschikbaar"
+
+msgid "The selected screen is unavailable"
+msgstr "Geselecteerd scherm is niet beschikbaar"
+
+msgid "Image capture unavailable"
+msgstr "Afbeeldingsopname is niet beschikbaar"
+
+msgid "Shared memory unavailable"
+msgstr "Gedeeld geheugen is niet beschikbaar"
+
+msgid "Source exceeds capture size limit"
+msgstr "Bron overschrijdt groottebeperking voor opname"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Bron overschrijdt beperking voor voorbeeld bij geheugentekort"
+
+msgid "Unsupported capture format"
+msgstr "Niet-ondersteund opnameformat"
+
+msgid "Capture stopped"
+msgstr "Opname gestopt"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Kan opnamebuffer niet toewijzen"
+
+msgid "Cannot map capture buffer"
+msgstr "Kan opnamebuffer niet koppelen"
+
+msgid "Unsupported capture transform"
+msgstr "Niet-ondersteunde opnametransformatie"
+
+msgid "Cancelled"
+msgstr "Geannuleerd"
+
+msgid "Capture timed out"
+msgstr "Opname verlopen"
+
+msgid "Wayland disconnected"
+msgstr "Verbinding met Wayland verbroken"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Schermopname"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Maak een schermafdruk of neem het scherm op"

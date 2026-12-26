@@ -16,6 +16,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Бодлогын самбар"
 
+msgid "Desktop layout"
+msgstr "Десктопын зохион байгуулалт"
+
 msgid "Search box"
 msgstr "Хайлтын хайрцаг"
 
@@ -25,11 +28,23 @@ msgstr "Хайлтын дүрс тэмдэг"
 msgid "Hidden"
 msgstr "Нуугдсан"
 
+msgid "Search"
+msgstr "Хайх"
+
+msgid "Overview button"
+msgstr "Тойм товч"
+
+msgid "Show desktop button"
+msgstr "Дэлгэцийг харуулах товч"
+
 msgid "Current desktop"
 msgstr "Одоогийн дэлгэц"
 
 msgid "All desktops"
 msgstr "Бүх дэлгэц"
+
+msgid "Running apps"
+msgstr "Ажиллаж буй аппликейшнүүд"
 
 msgid "Search in Start and the taskbar"
 msgstr "Эхлүүлэх ба бодлогын самбарт хайх"
@@ -41,14 +56,36 @@ msgstr ""
 "Хайлт нь UFlinux Файлуудыг шаарддаг. Агуулгын тааруулалт нь агуулгын "
 "индексжүүлэлт идэвхжсэн хавтаснуудад хязгаарлагдана."
 
+msgid "Show search in Start menu"
+msgstr "Эхлүүлэх цэсэнд хайлтыг харуулах"
+
+msgid "Include files"
+msgstr "Файлуудыг оруулах"
+
+msgid "Include hidden files"
+msgstr "Нуугдмал файлуудыг оруулах"
+
+msgid "Search file contents"
+msgstr "Файлын агуулгыг хайх"
+
 msgid "Virtual desktops"
 msgstr "Виртуал дэлгэцүүд"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Super+Ctrl+Shift+Left эсвэл Right дарж цонхнуудыг дэлгэцүүдийн хооронд зөөх."
 
 msgid "Dynamic"
 msgstr "Динамик"
 
 msgid "Single desktop"
 msgstr "Нэг дэлгэц"
+
+msgid "Desktops"
+msgstr "Дэлгэцүүд"
+
+msgid "Open Overview from a hot corner"
+msgstr "Халуун өнцгөөс Тоймыг нээх"
 
 msgid "Top left"
 msgstr "Дээд зүүн"
@@ -62,8 +99,24 @@ msgstr "Доод зүүн"
 msgid "Bottom right"
 msgstr "Доод баруун"
 
+msgid "Hot corner"
+msgstr "Халуун өнцөг"
+
 msgid "Corner delay (ms)"
 msgstr "Өнцгийн хойшлолт (мс)"
+
+msgid "Performance"
+msgstr "Гүйцэтгэл"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Ачаалалтай үед идэвхтэй програмд илүү их CPU цаг олгож, дэмжигдсэн GPU дээр "
+"бүтэн дэлгэцийн програмуудын видео санах ойг хамгаална."
+
+msgid "Prioritize the active app"
+msgstr "Идэвхтэй аппыг илүүд үзэх"
 
 msgid "Motion"
 msgstr "Хөдөлгөөн"
@@ -82,18 +135,255 @@ msgstr "асаалттай"
 msgid "Off"
 msgstr "Идэвхгүй"
 
+msgid "Reduced motion"
+msgstr "Хөдөлгөөний багасгалт"
+
 msgid "Animations"
 msgstr "Анимациуд"
+
+msgid "Slow"
+msgstr "Удаан"
+
+msgid "Standard"
+msgstr "Стандарт"
+
+msgid "Fast"
+msgstr "Хурдан"
+
+msgid "Animation speed"
+msgstr "Анимацийн хурд"
+
+msgid "Open windows"
+msgstr "Цонхнуудыг нээх"
+
+msgid "Close windows"
+msgstr "Цонхнуудыг хаах"
+
+msgid "Minimize and restore"
+msgstr "Багасгах болон сэргээх"
+
+msgid "Switch desktops"
+msgstr "Дэлгэц солих"
+
+msgid "Overview"
+msgstr "Тойм"
+
+msgid "Move and resize windows"
+msgstr "Цонхыг зөөж хэмжээг нь өөрчлөх"
+
+msgid "Shell popups"
+msgstr "Шеллэн дэлгэц"
+
+msgid "Show desktop"
+msgstr "Дэлгэцийг харуулах"
+
+msgid "Window snapping"
+msgstr "Цонхыг товших байрлалд наах"
+
+msgid "Minimize window"
+msgstr "Цонхыг багасгах"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Файлууд"
+
+msgid "Settings"
+msgstr "Тохиргоо"
+
+msgid "Keyboard shortcuts"
+msgstr "Гарын товчлуурын товчлолууд"
+
+msgid "Restore Defaults"
+msgstr "Анхдагч тохиргоог сэргээх"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Super, Ctrl эсвэл Alt ашиглан шинэ товчлол дарна уу. Цуцлахын тулд Esc дарна "
+"уу."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Таслан зогсоох"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Тэр товчлол аль хэдийн ашиглагдаж байна. Өөр хослол сонгоно уу."
+
+msgid "Window rules"
+msgstr "Цонхны дүрэм"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Програмууд хаа нээгдэхийг сонгоно уу. Шинэ цонх бүрт тохирох эхний дүрэм "
+"үйлчилнэ."
+
+msgid "New Rule"
+msgstr "Шинэ дүрэм"
+
+msgid "Remove rule"
+msgstr "Дүрэм устгах"
+
+msgid "Desktop"
+msgstr "Дэлгэц"
+
+msgid "Default position"
+msgstr "Өгөгдмөл байрлал"
+
+msgid "Centered"
+msgstr "Төвд"
+
+msgid "Maximized"
+msgstr "Дүүргэгдсэн"
+
+msgid "Full screen"
+msgstr "Бүтэн дэлгэц"
+
+msgid "Always on top"
+msgstr "Үргэлж дээр"
+
+msgid "New Window Rule"
+msgstr "Шинэ цонхны дүрэм"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Програмын ID эсвэл X11 цонхны классыг оруулна уу. Аль ч гарчиг эсвэл "
+"дэлгэцэд тохирох бол заавал биш талбаруудыг хоосон үлдээ."
+
+msgid "Application ID"
+msgstr "Програмын ID"
+
+msgid "Title contains"
+msgstr "Гарчигт агуулагдах"
+
+msgid "Display connector"
+msgstr "Дэлгэцийн холболт"
+
+msgid "Open as"
+msgstr "Дараах байдлаар нээх"
+
+msgid "0 uses the current desktop"
+msgstr "0 нь одоогийн дэлгэцийг ашиглана"
+
+msgid "Add Rule"
+msgstr "Дүрэм нэмэх"
+
+msgid "Power saving"
+msgstr "Эрчим хүч хэмнэх"
+
+msgid "High performance"
+msgstr "Өндөр гүйцэтгэл"
+
+msgid "Graphics cards"
+msgstr "График картнууд"
+
+msgid "Integrated graphics"
+msgstr "Дотоод график"
+
+msgid "Discrete graphics"
+msgstr "Гадаад график"
+
+msgid "Graphics processor"
+msgstr "График процессор"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU сонгохын тулд хоёр буюу түүнээс дээш нийцтэй график карт хэрэгтэй. "
+"Одоогоор програмууд системийн өгөгдмөлийг ашиглаж байна."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Зарим график драйвер тус бүр карт сонгохыг дэмждэггүй."
+
+msgid "Application preferences"
+msgstr "Програмын тохиргоо"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Програм өөрийн сонгосон GPU-гаа ашиглахын тулд түүнийг бүрэн хаагаад дахин "
+"нээнэ үү. Зарим програм график картаа өөрөө сонгодог."
+
+msgid "Customized"
+msgstr "Захиалгат"
+
+msgid "Search applications"
+msgstr "Програм хайх"
+
+msgid "No matching applications"
+msgstr "Тохирох програм олдсонгүй"
+
+msgid "Reset to Automatic"
+msgstr "Автомат руу ресетлэх"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (хэрэглэгч)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (систем)"
+
+msgid "Native"
+msgstr "Орон нутгийн"
+
+msgid "System default"
+msgstr "Системийн өгөгдмөл"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU боломжгүй · Автомат ашиглаж байна"
+
+msgid "Specific GPU"
+msgstr "Тодорхой GPU"
+
+msgid "Desktop rendering"
+msgstr "Ажлын ширээ дүрслэх"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER энэ тохиргоог дарна. Сонголтоо ашиглахын тулд "
+"үгүйгээр нь нэвтэрнэ үү."
+
+msgid "Adaptive (default)"
+msgstr "Дасгалт (үндэс)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Автал"
+
+msgid "Frame scheduler"
+msgstr "Кадрын хуваарь"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Mutter-ийн багтсан кадрын цаг тохируулгыг ашиглана уу."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Бүтээлцгээлтийг аль болох эрт эхлүүлнэ үү. Энэ нь оруулгын хожимдлыг "
+"нэмэгдүүлж болно."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Цаг хугацааг дэлгэц бүрийн сэргэлтийн давтамд тохируулж, алдсан кадруудаас "
+"сэргээнэ үү."
+
+msgid "Applications"
+msgstr "Х. програмууд"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA График"
 
 msgid "Date & Time"
 msgstr "Огноо ба цаг"
 
 msgid "Restore system defaults"
 msgstr "Системийн анхдагч тохиргоог сэргээх"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Таслан зогсоох"
 
 msgid "Apply"
 msgstr "Хэрэглэх"
@@ -181,6 +471,21 @@ msgstr "Унших"
 msgid "Monitor information"
 msgstr "Мониторын мэдээлэл"
 
+msgid "Manufacturer"
+msgstr "Үйлдвэрлэгч"
+
+msgid "Model"
+msgstr "Загвар"
+
+msgid "Serial number"
+msgstr "Дарааллын дугаар"
+
+msgid "Connector"
+msgstr "Залгаас"
+
+msgid "Device"
+msgstr "Төхөөрөмж"
+
 msgid "MCCS version"
 msgstr "MCCS хувилбар"
 
@@ -198,6 +503,9 @@ msgstr "Ажлын ширээний ялгарац ба шинэчлэлийн �
 
 msgid "Desktop variable refresh rate"
 msgstr "Ажлын ширээний хувьсагч шинэчлэлийн хурд"
+
+msgid "Unavailable on this connection"
+msgstr "Энэ холболтод боломжгүй"
 
 msgid "Desktop HDR status"
 msgstr "Ажлын ширээний HDR төлөв"
@@ -252,7 +560,6 @@ msgstr "Энэ профайл өөр мониторт зориулагдсан"
 msgid "Restore monitor profile?"
 msgstr "Мониторын профайлыг сэргээх үү?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Сэргээлт зогсохоос өмнө {applied} удирдлагыг хэрэглэв. {error}"
 
@@ -277,6 +584,35 @@ msgstr "График драйвер"
 msgid "Install the NVIDIA driver"
 msgstr "NVIDIA драйвер суулгах"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "Олдсон NVIDIA картанд график драйвер холбогдоогүй байна."
+
+msgid "{driver} is in use."
+msgstr "{driver} хэрэглэгдэж байна."
+
+msgid "Driver for the next boot"
+msgstr "Дараагийн ачаалалтанд драйвер"
+
+msgid "Apply driver selection"
+msgstr "Драйвер сонголт хэрэгжүүлэх"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA олдсон бүх NVIDIA график карт дэмждэггүй."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr "NVDRIVER олдсон бүр NVIDIA график картанд хараахан батлагдаагүй байна."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER багцын сангаас түр хугацаагаар боломжгүй байна."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr "NVDRIVER туршилтынх. Стандарт цөм Дэлгэрэнгүй сонголтуудад байна."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER хувилбар {version}"
+
 msgid "GPU unlock"
 msgstr "GPU-ийн түгжээг тайлах"
 
@@ -296,6 +632,9 @@ msgstr "NVIDIA график карт"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "NVIDIA-н нээлттэй цөмийн модулийг дэмждэг"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Өв залгамжлах NVIDIA график"
 
 msgid "GPU unlock working"
 msgstr "GPU түгжээ тайлах ажиллаж байна"
@@ -325,7 +664,6 @@ msgstr "Драйверыг арилгаж, сток кернел рүү буца
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Энэ машинд NVIDIA график карт олдсонгүй."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -340,7 +678,6 @@ msgstr ""
 "NVIDIA график карт илэрсэн ч энэ компьютерт зориулсан NVIDIA драйвер "
 "нийтлэгдээгүй байна."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -360,28 +697,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Драйвер суулгагдсан. Дуусгахын тулд дахин эхлүүлнэ үү."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} график карт дээр"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} график карт дээр"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA драйвер{version} хэрэглэгдэж байна{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Драйвер суулгагдсан ч түүний цөмийн модулууд ачаалагдаагүй байна."
 
-#, rust-format
 msgid " version {version}"
 msgstr " хувилбар {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau дээр үлдэх ёстой картууд: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI дугаар {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · төхөөрөмжийн дугаар {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -452,6 +790,9 @@ msgstr ""
 "Бут цэс нь сэргээх, дэлгэрэнгүй ажиллуулах болон фирмверийн тохиргоонд "
 "хандах боломж олгоно."
 
+msgid "Show the boot menu"
+msgstr "Бут цэсийг харуулах"
+
 msgid "The menu will appear at the next restart."
 msgstr "Дараагийн дахин эхлэлтэд цэс харагдана."
 
@@ -461,11 +802,9 @@ msgstr "Дараагийн дахин эхлэлтэд цэсийг алгасн
 msgid "The boot entries could not be read."
 msgstr "Ачаалах бичлэгүүдийг уншиж чадсангүй."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Тохиргоо: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -473,10 +812,89 @@ msgstr ""
 "Тохиргоо: {state}. Систем {running} арга хэмжээтэйгээр ажилласаар байна; "
 "өөрчлөлтийг хүчинтэй болгохын тулд дахин ачаална уу."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Тохиргоо: {state}. Систем {running} арга хэмжээтэйгээр ажиллаж байна."
+
+msgid "Mouse"
+msgstr "Хулгана"
+
+msgid "Touchpad"
+msgstr "Тачпад"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "График самбар"
+
+msgid "No pointing devices connected"
+msgstr "Зааглалтын төхөөрөмж холбогдоогүй"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "Энэ сессид локал зааглалтын төхөөрөмж боломжгүй"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Стилусын оролтыг композитор удирддаг."
+
+msgid "Connected mice"
+msgstr "Холбогдсон хулганууд"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr "Энэ хулганыг тусдаа таних боломжгүй тул өгөгдмөл тохиргоог хуваалцдаг."
+
+msgid "Pointer"
+msgstr "Курсор"
+
+msgid "Scrolling"
+msgstr "Гүйлгэх"
+
+msgid "Buttons and tapping"
+msgstr "Товч ба товшилт"
+
+msgid "Buttons"
+msgstr "Товчлуурууд"
+
+msgid "Flat"
+msgstr "Хавтгай"
+
+msgid "Adaptive"
+msgstr "Дасан зохицох"
+
+msgid "Device default"
+msgstr "Төхөөрөмжийн өгөгдмөл"
+
+msgid "Acceleration profile"
+msgstr "Хурдатгалын профиль"
+
+msgid "Pointer speed"
+msgstr "Курсорын хурд"
+
+msgid "Scroll speed"
+msgstr "Гүйлгэх хурд"
+
+msgid "Natural scrolling"
+msgstr "Байгалийн гүйлгэх"
+
+msgid "Left-handed buttons"
+msgstr "Зүүн гарын товч"
+
+msgid "Middle-click emulation"
+msgstr "Дунд даралтыг дуурайх"
+
+msgid "Tap to click"
+msgstr "Даруулахын тулд товшино уу"
+
+msgid "Disable while typing"
+msgstr "Бичиж буй үед унтраах"
+
+msgid "Use shared setting"
+msgstr "Хуваалцсан тохиргоо ашиглах"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -487,6 +905,32 @@ msgstr "Файл ба баримт бичиг"
 
 msgid "Media"
 msgstr "Медиа"
+
+msgid "Web browser"
+msgstr "Вэб хөтчөөр"
+
+msgid "Email"
+msgstr "И-мэйл"
+
+msgid "File manager"
+msgstr "Файл менежер"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Текст"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Зургууд"
+
+msgid "Music"
+msgstr "Хөгжим"
+
+msgid "Video"
+msgstr "Видео"
 
 msgid "No application installed"
 msgstr "Аппликейшн суулгагдаагүй байна"
@@ -543,7 +987,6 @@ msgstr "Сүлжээ ба нөөцийн серверүүд"
 msgid "No time server is currently configured."
 msgstr "Одоогоор цагийн сервер тохируулаагүй байна."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -552,6 +995,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan нь холбогдсон сүлжээ зарласан серверүүдийг эхлээд, дараа нь өөрийн "
 "тохируулсан нөөцийн жагсаалтыг ашиглана."
+
+msgid "Automatic date and time"
+msgstr "Автомат огноо ба цаг"
 
 msgid "Time zone"
 msgstr "Цагийн бүс"
@@ -577,6 +1023,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "Орон нутгийн цаг"
+
+msgid "Hour"
+msgstr "Цаг"
+
+msgid "Minute"
+msgstr "Минут"
+
+msgid "Second"
+msgstr "Секунд"
 
 msgid "Set date and time"
 msgstr "Огноо, цагийг тогтоох"
@@ -604,6 +1059,9 @@ msgstr "Хавтан"
 
 msgid "Style"
 msgstr "Хэв маяг"
+
+msgid "Window previews"
+msgstr "Цонхны урьдчилсан хараулт"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Даалгаврын самбарт болон Alt+Tab дотор жижиг зураг харуулах."
@@ -677,7 +1135,8 @@ msgstr ""
 "Хэвлэлт унтраалттай байна. Хэвлэх үйлчилгээ ажиллахгүй, порт ч нээлттэй биш."
 
 msgid "Printing is running. It will stay off after restart."
-msgstr "Хэвлэлт ажиллаж байна. Дахин эхлүүлсний дараа унтарсан хэвээр байх болно."
+msgstr ""
+"Хэвлэлт ажиллаж байна. Дахин эхлүүлсний дараа унтарсан хэвээр байх болно."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr "Ачаалахад хэвлэлт идэвхждэг ч одоогоор үйлчилгээ ажиллахгүй байна."
@@ -688,7 +1147,6 @@ msgstr "принтер тохируулаагүй"
 msgid "1 printer is configured"
 msgstr "1 принтер тохируулагдсан"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} принтер тохируулагдсан"
 
@@ -698,11 +1156,9 @@ msgstr "сканнер илэрээгүй"
 msgid "1 scanner detected"
 msgstr "1 сканнер илэрсэн"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} сканнер илэрсэн"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Хэвлэлт асаалтууттай, {printers}, {scanners}."
 
@@ -741,6 +1197,9 @@ msgstr " · ажлыг хүлээн авахгүй"
 msgid "Print test page"
 msgstr "Туршилтын хуудсыг хэвлэх"
 
+msgid "UFLinux test page"
+msgstr "UFLinux туршилтын хуудас"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Зогсоолт"
@@ -754,7 +1213,6 @@ msgstr "Анхдагч болгох"
 msgid "Remove"
 msgstr "Устга"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -846,6 +1304,13 @@ msgstr "Хаяг шаардлагатай"
 msgid "The address cannot contain spaces"
 msgstr "Хаягт хоосон зай байж болохгүй"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Хаяг ipp://, https://, socket://, lpd://, smb://, dnssd:// эсвэл hp:-ээр "
+"эхлэх ёстой"
+
 msgid "Desktop sharing"
 msgstr "Десктопыг хуваалцах"
 
@@ -888,7 +1353,6 @@ msgstr "Статусыг шинэчлэх"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight хослолын PIN өгөөгүй."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -911,7 +1375,6 @@ msgstr "Moonlight унтарсан"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight ашиглахын тулд uflinux-rds-moonlight суулгана уу."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client}-аас ирсэн хослуулах хүсэлт"
 
@@ -921,20 +1384,21 @@ msgstr "Moonlight дээр харагдах PIN"
 msgid "Enter client PIN"
 msgstr "Клиентийн PIN оруулах"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "{client} үйлчлэгчийн итгэлийг хүчингүй болгох"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Энэ системд Алсын дэсктопын үйлчилгээ суугаагүй байна."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Алсын ажлын ширээ асаалттай, {port} порт дээр холболт хүлээж авч байна."
 
 msgid "Remote Desktop is off."
 msgstr "Алсын дэсктоп унтарсан."
+
+msgid "Share this desktop"
+msgstr "Энэхүү ажлын хавтанг хуваалцах"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1032,7 +1496,6 @@ msgstr "RemoteFX-г зөвшөөрөх"
 msgid "Hardware acceleration"
 msgstr "Техник хэрэгслийн хурдасгал"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Хардварын кодлогч олдсон: {device}."
 
@@ -1072,7 +1535,6 @@ msgstr "Сессийг дуусгах"
 msgid "Native client"
 msgstr "Үндсэн клиент"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since}-ийн өмнө холбогдсон"
 
@@ -1159,7 +1621,6 @@ msgstr "Бэкенд"
 msgid "GPU screen recorder"
 msgstr "GPU дэлгэцийн бичлэг"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1181,9 +1642,6 @@ msgstr "Бичлэгийн програмыг шалгаж байна…"
 msgid "Refresh"
 msgstr "Шинэчлэх"
 
-msgid "Keyboard shortcuts"
-msgstr "Гарын товчлуурын товчлолууд"
-
 msgid "Open the capture tool"
 msgstr "Дэлгэц авах хэрэгслээ нээх"
 
@@ -1198,10 +1656,6 @@ msgstr "Текстийг дэлгэцэнд автоматаар тааруул�
 
 msgid "Align letters to pixels for small text"
 msgstr "Жижиг текстэд үсгийг пикселд эгнүүлэх"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Текст"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "Өөрчлөлтийг харуулахын тулд зарим програмыг дахин нээх шаардлагатай."
@@ -1231,8 +1685,290 @@ msgstr "Текстийг урьдчилан харах"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Хурдан бор үнэг залхуй нохойн дээгүүр үсрэв."
 
-msgid "Window snapping"
-msgstr "Цонхыг товших байрлалд наах"
+msgid "Blue"
+msgstr "Цэнхэр"
+
+msgid "Teal"
+msgstr "Хөх ногоон"
+
+msgid "Green"
+msgstr "Ногоон"
+
+msgid "Yellow"
+msgstr "Шар"
+
+msgid "Orange"
+msgstr "Улбар шар"
+
+msgid "Red"
+msgstr "Улаан"
+
+msgid "Pink"
+msgstr "Пинк"
+
+msgid "Purple"
+msgstr "Ягаан"
+
+msgid "Slate"
+msgstr "Саарал"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"Загвар хэрэгжлээ. Өнгийг шинэчлэхийн тулд програмууд болон браузераа дахин "
+"нээнэ үү."
+
+msgid "Undo"
+msgstr "Устгах"
+
+msgid "Accent color"
+msgstr "Онцлох өнгө"
+
+msgid "Themes"
+msgstr "Загварууд"
+
+msgid "Custom themes"
+msgstr "Захиалгат загварууд"
+
+msgid "Duplicate"
+msgstr "Хуулбарлах"
+
+msgid "Edit"
+msgstr "Засварлах"
+
+msgid "Import…"
+msgstr "Импортлох…"
+
+msgid "Export…"
+msgstr "Экспортлох…"
+
+msgid "Delete"
+msgstr "Устгах"
+
+msgid "Create theme"
+msgstr "Загвар үүсгэх"
+
+msgid "Copy"
+msgstr "Хуулах"
+
+msgid "Blur and transparency"
+msgstr "Манантуулалт ба тунгалаг байдал"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr ""
+"Өндөр контраст нь захиалгат өнгө болон манантуулалтыг түр идэвхгүй болгоно."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Энэ сэдэв үргэлж бүтэн дэвсгэр ашиглана."
+
+msgid "This theme always uses transparency."
+msgstr "Энэ сэдэв үргэлж ил тод байдал ашиглана."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr ""
+"Самбарууд болон дэмжигдсэн удирдлагуудын ард байгаа дэвсгэрийг зөөлрүүлнэ."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr ""
+"Хардверын манантуулалт боломжтой болох хүртэл дан өнгөтэй дэвсгэр ашиглана."
+
+msgid "Flatpak themes"
+msgstr "Flatpak загварууд"
+
+msgid "Restore default theme"
+msgstr "Өгөгдмөл загварт буцаах"
+
+msgid "Delete this theme?"
+msgstr "Энэ загварыг устгах уу?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Дэлгэц өгөгдмөл паллет руугаа буцна."
+
+msgid "UFlinux themes"
+msgstr "UFlinux загварууд"
+
+msgid "Choose a local file."
+msgstr "Орон нутгийн файлаа сонгоно уу."
+
+msgid "Invalid theme file"
+msgstr "Буруу загварын файл"
+
+msgid "Custom theme"
+msgstr "Захиалгат загвар"
+
+msgid "Name"
+msgstr "Нэр"
+
+msgid "Follow system"
+msgstr "Системийг дага"
+
+msgid "Always on"
+msgstr "Үргэлж ажилтай"
+
+msgid "Always off"
+msgstr "Үргэлж унтарсан"
+
+msgid "Transparency"
+msgstr "Ил тод байдал"
+
+msgid "Light"
+msgstr "Гэрэлт"
+
+msgid "Dark"
+msgstr "Харанхуй"
+
+msgid "Window"
+msgstr "Цонхно"
+
+msgid "View"
+msgstr "Харагдац"
+
+msgid "Sidebar"
+msgstr "Хажуугийн самбар"
+
+msgid "Header bar"
+msgstr "Толгойн самбар"
+
+msgid "Card"
+msgstr "Карт"
+
+msgid "Window transparency (%)"
+msgstr "Цонхны ил тод байдал (%)"
+
+msgid "Window background"
+msgstr "Цонхны дэвсгэр"
+
+msgid "Main content"
+msgstr "Гол агуулга"
+
+msgid "Sidebar transparency (%)"
+msgstr "Хажуугийн самбарын ил тод байдал (%)"
+
+msgid "Header bars"
+msgstr "Толгойн мөрүүд"
+
+msgid "Cards"
+msgstr "Картууд"
+
+msgid "Dialogs"
+msgstr "Дайралтын цонхнууд"
+
+msgid "Buttons and inputs"
+msgstr "Товчлуурууд ба оролт"
+
+msgid "Desktop transparency (%)"
+msgstr "Десктопын ил тод байдал (%)"
+
+msgid "Start menu"
+msgstr "Эхлүүлэх цэс"
+
+msgid "Quick settings"
+msgstr "Хурдан тохиргоо"
+
+msgid "Menus and popovers"
+msgstr "Цэс болон үсрэх самбарууд"
+
+msgid "Notifications"
+msgstr "Мэдэгдлүүд"
+
+msgid "Volume and brightness"
+msgstr "Дууны хүч ба гэрэлтүүлэг"
+
+msgid "Overview and snap layouts"
+msgstr "Тойм болон товших зохион байгуулалт"
+
+msgid "Lock and sign-in cards"
+msgstr "Түгжилт болон нэвтрэлтийн картууд"
+
+msgid "Reset transparency levels"
+msgstr "Ил тод байдлын түвшинг дахин тохируулах"
+
+msgid "Save and apply"
+msgstr "Хадгалах ба хэрэглэх"
+
+msgid "That theme name is already in use."
+msgstr "Тэр загварын нэр аль хэдийн ашиглагдаж байна."
+
+msgid "The theme library is full."
+msgstr "Загварын сан дүүрсэн."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Flatpak програмуудад загвар хэрэглэх"
+
+msgid "No Flatpak apps installed."
+msgstr "Flatpak програм суулгаагүй байна."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr ""
+"GTK 3 хэв маягийг бүрэн ашиглахын тулд adw-gtk3 Flatpak загвар хоёуланг нь "
+"суулгана уу."
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak програмуудын жагсаалтыг гаргаж чадсангүй."
+
+msgid "Sign-in theme"
+msgstr "Нэвтрэх загвар"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Орон нутгийн болон Moonlight нэвтрэлтэд бүх хэрэглэгчдэд үйлчилнэ. Захиалгат "
+"өнгөнүүдийг энэ төхөөрөмжид хуулна."
+
+msgid "Theme"
+msgstr "Загвар"
+
+msgid "Sign-in theme saved"
+msgstr "Нэвтрэх загвар хадгалагдлаа"
+
+msgid "Desktop layout applied"
+msgstr "Десктопын зохион байгуулалт хэрэгжлээ"
+
+msgid "Bottom"
+msgstr "Доод"
+
+msgid "Left"
+msgstr "Зүүн"
+
+msgid "Right"
+msgstr "Баруун"
+
+msgid "Top"
+msgstr "Дээд"
+
+msgid "Dock position"
+msgstr "Dock-ын байрлал"
+
+msgid "Taskbar position"
+msgstr "Бодлогын самбарын байрлал"
+
+msgid "Automatically hide dock"
+msgstr "Dock-ыг автоматаар нуух"
+
+msgid "Global menu"
+msgstr "Глобал цэс"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Дэмжигдсэн програмын цэсүүдийг дээд самбарт харуулах"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Цонхыг дээд талын дунд рүү нь чирээд квадратын дээр нь тавина уу. Дүүргэхийн "
+"тулд дээд ирмэгийн өөр хэсэг рүү чир."
+
+msgid "Tiling flyout"
+msgstr "Квадратлан тавих хаалттай цонх"
+
+msgid "Show drag indicator"
+msgstr "Чирэх заагчийг харуулах"
+
+msgid "Placement preview"
+msgstr "Байрлуулалтын урьдчилсан харау"
+
+msgid "Enable keyboard shortcut"
+msgstr "Гарын товчлолыг идэвхжүүлэх"
 
 msgid "Low"
 msgstr "Бага"
@@ -1250,15 +1986,15 @@ msgstr "Идэвхжүүлэх мэдрэмтгий байдал"
 msgid "Window gaps"
 msgstr "Цонхны завсар"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Наажуулсан цонхны тойрох зай, логик пикселиар"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Layouts"
 msgstr "Үзэмж"
 
 msgid "New Layout"
 msgstr "Шинэ зохион байгуулалт"
-
-msgid "Restore Defaults"
-msgstr "Анхдагч тохиргоог сэргээх"
 
 msgid "Restore default layouts and settings?"
 msgstr "Анхдагч байрлал болон тохиргоог сэргээх үү?"
@@ -1269,7 +2005,9 @@ msgstr "Энэ нь таны өөрчилсөн байрлалуудыг ари�
 msgid "Restore"
 msgstr "Сэргээх"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout}-г харуулах"
+
 msgid "{layout} options"
 msgstr "{layout} сонголтууд"
 
@@ -1281,6 +2019,12 @@ msgstr "Дараах нь шилжүүлэх"
 
 msgid "Delete layout?"
 msgstr "Үзэмжийг устгах уу?"
+
+msgid "Tile {number}"
+msgstr "Хавтан {number}"
+
+msgid "Divider {number}"
+msgstr "Хуваагч {number}"
 
 msgid "Edit Layout"
 msgstr "Байрлыг засах"
@@ -1300,9 +2044,6 @@ msgstr "Квадрат эсвэл хуваагч"
 
 msgid "Divider position in percent"
 msgstr "Хуваагчийн байрлал хувиар"
-
-msgid "Undo"
-msgstr "Устгах"
 
 msgid "Merge"
 msgstr "Нэгтгэх"
@@ -1346,9 +2087,6 @@ msgstr "Нэвтрэх дэлгэц дээрх хэрэглэгчийн данс
 
 msgid "Administrator"
 msgstr "Администратор"
-
-msgid "Standard"
-msgstr "Стандарт"
 
 msgid "No local profile"
 msgstr "Орон нутгийн профайл алга"
@@ -1452,7 +2190,6 @@ msgstr "Нууц үг таарахгүй байна."
 msgid "The current password is too long."
 msgstr "Одоогийн нууц үг хэтэрхий урт байна."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1466,7 +2203,6 @@ msgstr "Эдгээр файлуудыг бүрмөсөн устгах уу?"
 msgid "Delete Files"
 msgstr "Файлуудыг устгах"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Администратор {path}-гаас файлуудыг сэргээж чадна."
 
@@ -1505,17 +2241,26 @@ msgstr "Өөр хайлт хийж үз."
 msgid "This setting is unavailable on this device."
 msgstr "Энэ тохиргоо энэ төхөөрөмжид боломжгүй."
 
+msgid "Connectivity"
+msgstr "Холболт"
+
+msgid "Personalization"
+msgstr "Хувийн тохиргоо"
+
+msgid "System"
+msgstr "Систем"
+
 msgid "Applying…"
 msgstr "Хэрэглэх"
-
-msgid "Settings"
-msgstr "Тохиргоо"
 
 msgid "Search settings"
 msgstr "Хайлтын тохиргоо"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Цонхны завсар 0-ээс 128 пикселийн хооронд байх ёстой"
+
+msgid "Incoming"
+msgstr "Орох"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth үйлчилгээ хайхад sdptool шаардагдана"
@@ -1574,9 +2319,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Дэлгэц"
-
-msgid "Window"
-msgstr "Цонхно"
 
 msgid "Area"
 msgstr "Талбай"
@@ -1708,6 +2450,9 @@ msgstr "Энэ компьютер"
 msgid "Recycle Bin"
 msgstr "Хогийн сав"
 
+msgid "Unknown theme or accent"
+msgstr "Үл мэдэгдэх загвар эсвэл онцлох өнгө"
+
 msgid "Text Document"
 msgstr "Текст баримт бичиг"
 
@@ -1795,7 +2540,6 @@ msgstr "Хэрэглэгчийн D-Bus сесс боломжгүй"
 msgid "Applications could not be loaded"
 msgstr "Аппликейшнуудыг ачаалах боломжгүй болсон"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Тохиргоог нээж чадсангүй: {error}"
 
@@ -1834,11 +2578,20 @@ msgstr "Файлуудад харуулах"
 msgid "Move to Trash"
 msgstr "Хогийн саванд хийх"
 
+msgid "More"
+msgstr "Илүү"
+
+msgid "Missing panel name"
+msgstr "Самбарын нэр алга"
+
+msgid "Unknown panel: {panel}"
+msgstr "Үл мэдэгдэх самбар: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Ажлын ширээ унтаж байна"
 
-msgid "Notifications"
-msgstr "Мэдэгдлүүд"
+msgid "UFlinux Desktop"
+msgstr "UFlinux Десктоп"
 
 msgid "Do Not Disturb"
 msgstr "Саадгүй байх"
@@ -1861,16 +2614,81 @@ msgstr "Эвхэх"
 msgid "Mute banners from this app"
 msgstr "Энэ аппаас баннеруудыг чимээгүй болгох"
 
+msgid "On-screen display"
+msgstr "Дэлгэц дээрх харуулалт"
+
+msgid "Built-in display"
+msgstr "Битүүрсэн дэлгэц"
+
+msgid "Sound muted"
+msgstr "Аудио"
+
+msgid "Volume"
+msgstr "Дууны чимээ"
+
+msgid "Brightness"
+msgstr "Гэрэлтэлт"
+
 msgid "Search apps and files"
 msgstr "Аппликейшн ба файлыг хайх"
 
 msgid "Search apps"
 msgstr "Програм хайх"
 
+msgid "Rename folder"
+msgstr "Хавтасны нэрийг өөрчлөх"
+
+msgid "Back"
+msgstr "Буцах"
+
+msgid "Show applications"
+msgstr "Програмуудыг харуулах"
+
+msgid "New window"
+msgstr "Шинэ цонх"
+
+msgid "Unpin from taskbar"
+msgstr "Бичлэгээс салгах"
+
+msgid "Pin to taskbar"
+msgstr "Бичлэгт бэхлэх"
+
+msgid "Remove from folder"
+msgstr "Хавтаснаас устгах"
+
+msgid "Remove folder"
+msgstr "Хавтас устгах"
+
+msgid "Folder"
+msgstr "Хавтас"
+
+msgid "Files and folders"
+msgstr "Файл ба хавтас"
+
+msgid "Could not open file"
+msgstr "Файл нээгдэж чадсангүй"
+
+msgid "Searching…"
+msgstr "Хайж байна…"
+
+msgid "No results"
+msgstr "Үр дүн байхгүй"
+
+msgid "Close"
+msgstr "Хаах"
+
+msgid "The application layout changed on disk"
+msgstr "Програмын зохион байгуулалт диск дээр өөрчлөгдсөн"
+
+msgid "Could not save application layout"
+msgstr "Програмын зохион байгуулалтыг хадгалж чадсангүй"
+
+msgid "Application layout writer stopped"
+msgstr "Програмын зохион байгуулалтын бичигч зогслоо"
+
 msgid "Show 1 hidden icon"
 msgstr "1 нуусан дүрс тэмдгийг харуулах"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} нуусан дүрс тэмдгийг харуулах"
 
@@ -1880,26 +2698,19 @@ msgstr "Бодлогын самбарын эхлүүлэгчдийг хадга�
 msgid "Application unavailable"
 msgstr "Аппликэйшн боломжгүй"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} олдсонгүй. Бэхэлгээг тайлахын тулд түүний дүрс дээр баруун товч дарна "
 "уу."
 
+msgid "Could not launch application"
+msgstr "Аппликейшныг эхлүүлж чадсангүй"
+
 msgid "Close window"
 msgstr "Цонхыг хаах"
 
-msgid "New Window"
-msgstr "Шинэ цонх"
-
 msgid "Activate"
 msgstr "Идэвхжүүлэх"
-
-msgid "Unpin from taskbar"
-msgstr "Бичлэгээс салгах"
-
-msgid "Pin to taskbar"
-msgstr "Бичлэгт бэхлэх"
 
 msgid "Close all windows"
 msgstr "Бүх цонхыг хаах"
@@ -1913,14 +2724,17 @@ msgstr "Эхлүүлэх"
 msgid "Search (Super+S)"
 msgstr "Хайх (Super+S)"
 
-msgid "Search"
-msgstr "Хайх"
-
 msgid "Overview (Super+Tab)"
 msgstr "Тойм (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Ажлын хавтанг харуулах (Super+D)"
+
+msgid "Activities"
+msgstr "Үйл ажиллагаа"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux Dock"
 
 msgid "Hidden icons"
 msgstr "Нуугдсан дүрс тэмдэг"
@@ -1931,7 +2745,6 @@ msgstr "Bluetooth унтарсан"
 msgid "Bluetooth on"
 msgstr "Bluetooth асаасан"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} холбогдсон"
 
@@ -1947,14 +2760,26 @@ msgstr "Өмнөх цонх"
 msgid "Next window"
 msgstr "Дараагийн цонх"
 
-msgid "Stop recording"
-msgstr "Бичлэг хийхийг зогсоох"
+msgid "Close {title}"
+msgstr "{title}-г хаах"
+
+msgid "Preview of {title}"
+msgstr "{title}-г урьдчилан үзэх"
 
 msgid "Pause recording"
 msgstr "Бичлэг хийхийг түр зогсоох"
 
+msgid "Stop recording"
+msgstr "Бичлэг хийхийг зогсоох"
+
+msgid "Resume recording"
+msgstr "Бичлэгийг үргэлжлүүлэх"
+
 msgid "Starting…"
 msgstr "Эхэлж байна…"
+
+msgid "Software encoding"
+msgstr "Програм хангамжийн кодлолт"
 
 msgid "Capture worker stopped"
 msgstr "Дэлгэц авах процесс зогслоо"
@@ -1980,6 +2805,12 @@ msgstr "Ачаалж байна…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Зааглалтын төхөөрөмжүүд"
+
 msgid "Displays"
 msgstr "Дэлгэцүүд"
 
@@ -1988,9 +2819,6 @@ msgstr "Аудио"
 
 msgid "Power"
 msgstr "Хүч"
-
-msgid "Performance"
-msgstr "Гүйцэтгэл"
 
 msgid "Default Applications"
 msgstr "Өгөгдмөл програмууд"
@@ -2004,9 +2832,6 @@ msgstr "Хэрэглэгчид"
 msgid "Appearance"
 msgstr "Гадаад төрх"
 
-msgid "Desktop"
-msgstr "Дэлгэц"
-
 msgid "Window Tiling"
 msgstr "Цонхны хавтгайлалт"
 
@@ -2015,9 +2840,6 @@ msgstr "Дэлгэцийн зураг авалт"
 
 msgid "Remote Desktop"
 msgstr "Алсын дэсктоп"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA График"
 
 msgid "About"
 msgstr "Тухай"
@@ -2056,9 +2878,11 @@ msgstr ""
 "Тохиргооны үйлчилгээ эхлэх боломжгүй байна. Сессийн D-Bus болон үйлчилгээний "
 "багцыг шалгана уу."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Ажлын ширээний зөвшөөрлийн агентийг эхлүүлж чадсангүй: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Холболт одоо байхгүй"
 
 msgid "Loading settings…"
 msgstr "Тохиргоог ачаалж байна…"
@@ -2121,6 +2945,48 @@ msgstr "Хэсэгчлэн орчуулагдсан · Англи хэлний �
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux Орчуулга байхгүй үед англи хэлийг ашиглана"
 
+msgid "Invalid window list"
+msgstr "Цонсны жагсаалт буруу"
+
+msgid "Capture cancelled"
+msgstr "Дэлгэцийн зураг авахыг цуцаллаа"
+
+msgid "Missing session object"
+msgstr "Сессийн объект алга"
+
+msgid "Missing stream object"
+msgstr "Урсгалын объект алга"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire кадр боломжгүй"
+
+msgid "Invalid window crop"
+msgstr "Цонсны хэсэг буруу"
+
+msgid "Frame exceeds capture limit"
+msgstr "Кадр хязгаараас хэтэрсэн"
+
+msgid "Invalid window stride"
+msgstr "Цонхны алдаа буруу"
+
+msgid "Missing capture pipeline"
+msgstr "Авсан сувгийн хоолой алга"
+
+msgid "Missing frame sink"
+msgstr "Кадр хүлээн авах суурь алга"
+
+msgid "No frame format"
+msgstr "Кадрны формат байхгүй"
+
+msgid "No frame"
+msgstr "Кадр байхгүй"
+
+msgid "Invalid capture region"
+msgstr "Авалтын бүс буруу"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire кадр тасалдсан"
+
 msgid "Output"
 msgstr "Гаралт"
 
@@ -2154,17 +3020,14 @@ msgstr "Гаралтын чанга дуу"
 msgid "Device profiles"
 msgstr "Төхөөрөмжийн профайлууд"
 
-msgid "Applications"
-msgstr "Х. програмууд"
-
 msgid "Applications using this device will appear here."
 msgstr "Энэ төхөөрөмжийг ашигладаг програмууд энд гарч ирнэ."
 
 msgid "Mute application"
 msgstr "Програмыг чимээгүй болго"
 
-msgid "Volume"
-msgstr "Дууны чимээ"
+msgid "Mute"
+msgstr "Үгүйсгэх"
 
 msgid "Balance (left → right)"
 msgstr "Тэнцвэр (зүүн → баруун)"
@@ -2177,9 +3040,6 @@ msgstr "Оролтын төхөөрөмж сонго"
 
 msgid "Choose output device"
 msgstr "Гаралтын төхөөрөмж сонго"
-
-msgid "Back"
-msgstr "Буцах"
 
 msgid "(selected)"
 msgstr "(сонгогдсон)"
@@ -2215,11 +3075,9 @@ msgstr "Радиог унтраа · нисэх онгоцны горимыг ш
 msgid "No devices connected"
 msgstr "Холбогдсон төхөөрөмж байхгүй"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Холбогдсон · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} төхөөрөмж холбогдсон"
@@ -2234,7 +3092,6 @@ msgstr "Хүлээн авахыг зогсоо"
 msgid "Receive Files"
 msgstr "Файлуудыг хүлээн авах"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device}-тэй хослох"
 
@@ -2308,12 +3165,8 @@ msgstr "Гарчиг ба урьдчилсан хараулт"
 msgid "Show"
 msgstr "Харуулах"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Төхөөрөмжийн модуль · {module}"
-
-msgid "Name"
-msgstr "Нэр"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Rename"
@@ -2328,14 +3181,14 @@ msgstr "Төхөөрөмжид итгэх"
 msgid "Forget Device…"
 msgstr "Төхөөрөмжийг март…"
 
-msgid "Forget Device?"
-msgstr "Төхөөрөмжийг мартуулах уу?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Энэ нь хослол болон хадгалсан тохиргоог арилгана. Та дахин хослох "
 "шаардлагатай болно."
+
+msgid "Forget Device?"
+msgstr "Төхөөрөмжийг мартуулах уу?"
 
 msgid "Forget Device"
 msgstr "Төхөөрөмжийг мартуулах"
@@ -2343,18 +3196,15 @@ msgstr "Төхөөрөмжийг мартуулах"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth-ээр илгээ"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} файлд хосласан төхөөрөмж сонгох"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bluetooth-ийг асаагаад, эхлээд төхөөрөмжтэй хосло."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · цэнэглэж байна"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2372,9 +3222,6 @@ msgstr "Стандарт тохиргоог тогтоох"
 
 msgid "Unmute"
 msgstr "Үгүйсгэлийг арилгах"
-
-msgid "Mute"
-msgstr "Үгүйсгэх"
 
 msgid "Refresh live readings"
 msgstr "Бодит уншилтыг шинэчлэх"
@@ -2416,7 +3263,6 @@ msgstr "Хос"
 msgid "Presets"
 msgstr "Урьдчилан тогтоосон тохиргоо"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Сүүлд холбогдсон · {time}"
 
@@ -2522,6 +3368,10 @@ msgstr ""
 "тоглуулалт нээгдэх үед хэрэглэгдэнэ. Холболтын урьдчилан тохируулга нь "
 "сүүлчийн тохирох стрим хаагдах үед буцна."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Энэ ялгарц, шинэчлэлийн хурд нь зөвхөн нэг шинэчлэлийн горим зөвшөөрнө."
+
 msgid "Display layout"
 msgstr "Дэлгэцийн зохион байгуулалт"
 
@@ -2567,6 +3417,26 @@ msgstr "Чиглэл"
 msgid "Variable refresh rate"
 msgstr "Хувьсах шинэчлэлийн давтамж"
 
+msgid "High dynamic range (HDR)"
+msgstr "Өндөр динамик муж (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"HDR горим боломжгүй. DisplayPort MST нь идэвхтэй бол SST туршиж үзээрэй."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Энэ холболтод HDR горим боломжгүй."
+
+msgid "6-bit color (SDR only)"
+msgstr "6-бит өнгө (зөвхөн SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Зарим дэлгэц дээр илүү өндөр резолуци эсвэл шинэчлэлийн давтамж ашиглахын "
+"тулд өнгөний нарийвчлалыг бууруулна."
+
 msgid "Position"
 msgstr "Байрлал"
 
@@ -2579,13 +3449,9 @@ msgstr "Босоо байрлал"
 msgid "Apply display settings"
 msgstr "Дэлгэцийн тохиргоог хэрэглэх"
 
-msgid "Brightness"
-msgstr "Гэрэлтэлт"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Удирдаж болох дэд гэрэлтэй эсвэл DDC/CI дэлгэц олдсонгүй."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2699,7 +3565,6 @@ msgstr "Холболт бүтэлгүйтсэн"
 msgid "Disconnected"
 msgstr "Салсан"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2713,6 +3578,15 @@ msgstr "Энэ VPN холболтыг устгах уу?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "Тохиргоонд [Interface] утга дутуу байна"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "Тохиргоонд [Peer] утга дутуу байна"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Тохиргоонд [Peer] төгсгөлийн цэг байхгүй"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] төгсгөлийн цэгт хост байхгүй"
+
 msgid "Import WireGuard configuration"
 msgstr "WireGuard тохиргоог импортлох"
 
@@ -2725,7 +3599,6 @@ msgstr "Тохиргоо UTF-8 текст байх ёстой"
 msgid "The configuration file is too large"
 msgstr "Тохиргооны файл хэтэрхий том байна"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2784,7 +3657,6 @@ msgstr "Wi-Fi сүлжээ олдоогүй"
 msgid "No wired connections"
 msgstr "Утасны холболт байхгүй"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Өөр {count} сүлжээ жагсаалтад ораагүй"
@@ -2793,7 +3665,6 @@ msgstr[1] "Өөр {count} сүлжээ жагсаалтад ораагүй"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi баталгаажуулалт"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-тэй холбогдох"
 
@@ -2819,7 +3690,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Холболт"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2896,7 +3766,6 @@ msgstr "Нэмэлт замууд…"
 msgid "Forget this connection"
 msgstr "Энэ холболтыг март"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2971,14 +3840,12 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Замыг устгах"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway}-ээр · метрик {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Энэ интерфейсийн хувьд идэвхтэй зам байхгүй."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -2994,6 +3861,16 @@ msgstr "Гэрчилгээ эсвэл хувийн түлхүүр импортл
 
 msgid "Cannot read certificate"
 msgstr "Гэрчилгээг унших боломжгүй"
+
+msgid "Certificate must be PEM text"
+msgstr "Гэрчилгээ PEM текст байх ёстой"
+
+msgid "Certificate file is too large"
+msgstr "Гэрчилгээний файл хэтэрхий том"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Гэрчилгээ/түлхүүрийг импортлож чадахгүй; 128 KiB-ээс бага PEM файл ашигла"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Аж ахуйн нэгж Wi-Fi"
@@ -3123,6 +4000,12 @@ msgstr ""
 "Анхны үйлдэл бүр хэдэн минутын дараа. Зогсоохын тулд тэг гэж тохируулна. "
 "Амьд сессийн автоматаар зогсоох үйлдлийг алгасна."
 
+msgid "Plugged in"
+msgstr "Залгасан"
+
+msgid "Battery"
+msgstr "Батерей"
+
 msgid "Dim backlight"
 msgstr "Арлын гэрэлтүүлгийг бууруулах"
 
@@ -3137,6 +4020,18 @@ msgstr "Энэ системд түр зогсоох боломжгүй."
 
 msgid "Apply inactivity settings"
 msgstr "Идэвхгүй байдлын тохиргоог хэрэглэх"
+
+msgid "Checking whether this action is available…"
+msgstr "Энэ үйлдэл боломжтой эсэхийг шалгаж байна…"
+
+msgid "Authorization may be required"
+msgstr "Зөвшөөрөл шаардлагатай байж болно"
+
+msgid "This action is unavailable on this system"
+msgstr "Энэ үйлдэл энэ систем дээр боломжгүй байна"
+
+msgid "Session manager unavailable"
+msgstr "Сессийн менежер боломжгүй байна"
 
 msgid "On battery"
 msgstr "Батерей дээр"
@@ -3156,6 +4051,47 @@ msgstr "Цэнэглэж байхгүй"
 msgid "Unknown charge"
 msgstr "Тодорхойгүй цэнэг"
 
+msgid "CPU package {package}"
+msgstr "CPU багц {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} хүчдэлийн хязгаар"
+
+msgid "Restore default"
+msgstr "Өгөгдмөлд буцаах"
+
+msgid "Restore original"
+msgstr "Анхны утгад буцаах"
+
+msgid "Power limits"
+msgstr "Хүчний хязгаарууд"
+
+msgid "Checking device power limits…"
+msgstr "Төхөөрөмжийн хүчний хязгаарыг шалгаж байна…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "Энэ системд тохируулах хүчний хязгаар олдсонгүй."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"Фирмвер эсвэл хүчний гормын өөрчлөлт эдгээр хязгаарыг дахин тохируулж болно."
+
+msgid "Power limit"
+msgstr "Хүчний хязгаар"
+
+msgid "Power limit device"
+msgstr "Хүчний хязгаарын төхөөрөмж"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu програм график карт тэжээл хэмнэлт өндөр гүйцэтгэл дотоод гадаад график "
+"prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3165,8 +4101,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "утаслаг lan интернет dns прокси ip хаяг замууд"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"төхөөрөмж нэмэх хослох скан холбох төхөөрөмж чихэвч чихэвч радио дуу чимээг "
+"устгах anc"
+
 msgid "send transfer obex sharing"
 msgstr "илгээх шилжүүлэх obex хуваалцах"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "хаптик чичрэлт мэдрэгчид геймпад сервер Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"хулгана тачпад trackpoint trackball график самбар оос хурдатгал хавтгай "
+"тохируулагддаг курсор хурд байгалийн гүйлгэх"
 
 msgid "wireguard import tunnel"
 msgstr "wireguard импортлох туннель"
@@ -3188,6 +4141,9 @@ msgstr "эргүүлэх эргүүлэх"
 
 msgid "vrr adaptive sync"
 msgstr "ВРР дасан зохицох синхрончлол"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "арын гэрэл ДДЦ"
@@ -3213,14 +4169,14 @@ msgstr "Аппликейшны дууны түвшин"
 msgid "mixer stream playback"
 msgstr "Микшерийн стримийн тоглуулалт"
 
-msgid "Battery"
-msgstr "Батерей"
-
 msgid "charge energy"
 msgstr "Цэнэглэх энерги"
 
 msgid "saver balanced performance profile tlp"
 msgstr "Сэйверын тэнцвэртэй гүйцэтгэлийн профайл tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp хүчний хязгаар ватт ватт cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "дарах унтраалга түр зогсоол"
@@ -3248,20 +4204,11 @@ msgstr "Эхлүүлэх цэс"
 msgid "boot recovery console firmware"
 msgstr "ачаалах сэргээх консол фирмвер"
 
-msgid "Web browser"
-msgstr "Вэб хөтчөөр"
-
 msgid "internet http https"
 msgstr "интернет http https"
 
-msgid "Email"
-msgstr "И-мэйл"
-
 msgid "mail mailto"
 msgstr "имэйл mailto"
-
-msgid "File manager"
-msgstr "Файл менежер"
 
 msgid "files folders directory"
 msgstr "файлууд хавтаснууд директор"
@@ -3269,27 +4216,14 @@ msgstr "файлууд хавтаснууд директор"
 msgid "editor documents"
 msgstr "редакторын баримт бичгүүд"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "үзэгчийн баримт бичгүүд"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Зургууд"
 
 msgid "photos pictures"
 msgstr "гэрэл зураг, зургууд"
 
-msgid "Music"
-msgstr "Хөгжим"
-
 msgid "player audio"
 msgstr "тоглуулагчийн аудио"
-
-msgid "Video"
-msgstr "Видео"
 
 msgid "player movies"
 msgstr "тоглуулагчийн кино"
@@ -3308,9 +4242,6 @@ msgstr "бүс нутаг, огноо, тооны формат, валют"
 
 msgid "keyboard layout variant input"
 msgstr "гарын товчны зохион байгуулалтын хувилбар, оролт"
-
-msgid "Automatic date and time"
-msgstr "Автомат огноо ба цаг"
 
 msgid "clock sntp synchronization sync"
 msgstr "цагийн Sntp синхрончлол sync"
@@ -3342,6 +4273,21 @@ msgstr "нэвтрэх ханын зураг зураг угтах дэлгэц"
 msgid "theme dark light color scheme"
 msgstr "дизайны гоо зүй: харанхуй, гэрэлт, өнгөний схем"
 
+msgid "colors presets custom palette import export"
+msgstr "өнгө пресет захиалгат паллет импортлох экспортлох"
+
+msgid "highlight swatches"
+msgstr "онцлох дээж"
+
+msgid "effects translucent glass"
+msgstr "эффект тунгалаг шил"
+
+msgid "application colors"
+msgstr "програмын өнгө"
+
+msgid "login greeter colors"
+msgstr "нэвтрэлт дэлгэц өнгө"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "шрифт текст зөөлрүүлэх хинтинг байгалийн тэнцвэртэй хурц"
 
@@ -3357,65 +4303,44 @@ msgstr "Зургийг тохируулах"
 msgid "crop stretch tile"
 msgstr "тайрч сунгах, квадратлан тавих"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"бодлогын самбар dock байрлал автоматаар нуух глобал цэс UFlinux Eleven Gate "
+"GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "анимацийг товших"
+
 msgid "files apps launcher box icon hidden"
 msgstr "файл аппликейшн зааварчлагч хайрцаг дүрс тэмдэг нуугдсан"
-
-msgid "Show search in Start menu"
-msgstr "Эхлүүлэх цэсэнд хайлтыг харуулах"
 
 msgid "launcher box hide show"
 msgstr "эхлүүлэгч хайлтын талбар нуух харуулах"
 
-msgid "Overview button"
-msgstr "Тойм товч"
-
 msgid "windows spread super tab"
 msgstr "цонхууд тархах супер таб"
-
-msgid "Show desktop button"
-msgstr "Дэлгэцийг харуулах товч"
 
 msgid "minimize restore super d"
 msgstr "багасгах сэргээх супер d"
 
-msgid "Running apps"
-msgstr "Ажиллаж буй аппликейшнүүд"
-
 msgid "current all taskbar workspaces"
 msgstr "одоогийн бүх бодлогын самбар ажиллагааны орон зай"
-
-msgid "Include files"
-msgstr "Файлуудыг оруулах"
 
 msgid "documents folders index"
 msgstr "баримт бичиг хавтас индекс"
 
-msgid "Include hidden files"
-msgstr "Нуугдмал файлуудыг оруулах"
-
 msgid "dotfiles"
 msgstr "нуугдмал файл"
-
-msgid "Search file contents"
-msgstr "Файлын агуулгыг хайх"
 
 msgid "index full text"
 msgstr "индекс бүтэн текст"
 
-msgid "Desktops"
-msgstr "Дэлгэцүүд"
-
 msgid "dynamic single virtual workspaces"
 msgstr "динамик нэг виртуал ажиллагааны орон зай"
 
-msgid "Open Overview from a hot corner"
-msgstr "Халуун өнцгөөс Тоймыг нээх"
-
 msgid "overview mouse"
 msgstr "тойм хулгана"
-
-msgid "Hot corner"
-msgstr "Халуун өнцөг"
 
 msgid "position top left right bottom"
 msgstr "байрлал дээд зүүн баруун доод"
@@ -3423,59 +4348,29 @@ msgstr "байрлал дээд зүүн баруун доод"
 msgid "delay milliseconds"
 msgstr "хойшлолт миллисекунд"
 
-msgid "Reduced motion"
-msgstr "Хөдөлгөөний багасгалт"
-
 msgid "animation accessibility software rendering"
 msgstr "анимаци хангамжийн програм хангамжийн үйлдвэрлэл"
-
-msgid "Open windows"
-msgstr "Цонхнуудыг нээх"
 
 msgid "animations"
 msgstr "анимаци"
 
-msgid "Close windows"
-msgstr "Цонхнуудыг хаах"
-
-msgid "Minimize and restore"
-msgstr "Багасгах болон сэргээх"
-
-msgid "Switch desktops"
-msgstr "Дэлгэц солих"
-
 msgid "workspace animation slide"
 msgstr "ажлын орон зайн анимаци гулсах"
-
-msgid "Overview"
-msgstr "Тойм"
 
 msgid "spread windows animation"
 msgstr "цацагдсан цонхны анимаци"
 
-msgid "Shell popups"
-msgstr "Шеллэн дэлгэц"
-
 msgid "menu animation"
 msgstr "цацраг цэсийн анимаци"
 
-msgid "Tiling flyout"
-msgstr "Квадратлан тавих хаалттай цонх"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "Хэвтээ байрлалд шургуулах, цонхыг дээш чирэх, туслах"
-
-msgid "Show drag indicator"
-msgstr "Чирэх заагчийг харуулах"
 
 msgid "window tiling guide"
 msgstr "цонхны тайллах чиглүүлэгч"
 
 msgid "tiling trigger"
 msgstr "тайлах триггер"
-
-msgid "Placement preview"
-msgstr "Байрлуулалтын урьдчилсан харау"
 
 msgid "snap highlight"
 msgstr "снэп онцлох"
@@ -3540,9 +4435,6 @@ msgstr "Аудио эх үүсвэр"
 msgid "microphone recording"
 msgstr "микрофоны бичлэг"
 
-msgid "Window previews"
-msgstr "Цонхны урьдчилсан хараулт"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "даалгаврын самбарын жижиг зураг alt tab"
 
@@ -3576,9 +4468,6 @@ msgstr "GPU дэлгэцийн бичлэгч"
 msgid "printscreen keys"
 msgstr "Принтскрин товчлуур"
 
-msgid "Share this desktop"
-msgstr "Энэхүү ажлын хавтанг хуваалцах"
-
 msgid "rdp connect server"
 msgstr "RDP серверт холбогдох"
 
@@ -3587,9 +4476,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "Гэм-стрим пин хослуулах стрим"
-
-msgid "Connectivity"
-msgstr "Холболт"
 
 msgid "rdp port web https"
 msgstr "RDP порт вэб https"
@@ -3614,6 +4500,13 @@ msgstr "Баримт бичгийг САНЕ-ээр сканлах"
 
 msgid "printer network share"
 msgstr "Принтерын сүлжээний хуваалцалт"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu дэсктоп зурагт гаргалгаа кадрны темп адаптив mutter шууд сэргээлтийн "
+"хурд хоцрогдол"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA драйвер"
@@ -3682,11 +4575,23 @@ msgstr "Авах бафферыг холбох боломжгүй"
 msgid "Unsupported capture transform"
 msgstr "Дэмждэггүй зураг авалтын хувиргалт"
 
+msgid "Cancelled"
+msgstr "Цуцлагдсан"
+
 msgid "Capture timed out"
 msgstr "Зураг авалт хугацаагаар тасарлаа"
 
-msgid "Start menu"
-msgstr "Эхлүүлэх цэс"
+msgid "Wayland disconnected"
+msgstr "Wayland тасарлаа"
+
+msgid "All"
+msgstr "Бүгд"
+
+msgid "Open containing folder"
+msgstr "Агуулсан хавтасыг нээх"
+
+msgid "Could not open folder"
+msgstr "Хавтас нээгдэж чадсангүй"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Favorites"
@@ -3713,16 +4618,6 @@ msgstr "Аппликейшн ба файлыг хайх"
 msgid "Try again"
 msgstr "Дахин оролдох"
 
-msgid "All"
-msgstr "Бүгд"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Файлууд"
-
-msgid "Files and folders"
-msgstr "Файл ба хавтас"
-
 msgid "Applications and files"
 msgstr "Аппликейшн ба файл"
 
@@ -3732,14 +4627,8 @@ msgstr "Аппликейшн ба файлыг хайх…"
 msgid "Search applications…"
 msgstr "Програм хайх…"
 
-msgid "New window"
-msgstr "Шинэ цонх"
-
-msgid "Open containing folder"
-msgstr "Агуулсан хавтасыг нээх"
-
-msgid "Searching…"
-msgstr "Хайж байна…"
+msgid "Back to favorites"
+msgstr "Дуртай зүйлс рүү буцах"
 
 msgid "File search unavailable"
 msgstr "Файл хайх боломжгүй"
@@ -3756,20 +4645,17 @@ msgstr "Аппликейшнуудыг ачаалж байна…"
 msgid "Search results"
 msgstr "Хайлтын үр дүн"
 
-msgid "Back to favorites"
-msgstr "Дуртай зүйлс рүү буцах"
+msgid "No matching results"
+msgstr "Тохирох үр дүн алга"
 
 msgid "No applications available"
 msgstr "Боломжтой програм алга"
 
-msgid "No matching results"
-msgstr "Тохирох үр дүн алга"
+msgid "Terminal is not installed"
+msgstr "Терминал суулгагдаагүй байна"
 
 msgid "This application is no longer available"
 msgstr "Энэхүү аппликейшн одоо боломжгүй байна"
-
-msgid "Could not open file"
-msgstr "Файл нээгдэж чадсангүй"
 
 msgid "Home"
 msgstr "Үндсэн хуудас"
@@ -3788,29 +4674,17 @@ msgstr "Зургууд"
 msgid "Videos"
 msgstr "Видео"
 
-msgid "Could not launch application"
-msgstr "Аппликейшныг эхлүүлж чадсангүй"
-
-msgid "Terminal is not installed"
-msgstr "Терминал суулгагдаагүй байна"
-
-msgid "Could not open folder"
-msgstr "Хавтас нээгдэж чадсангүй"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Энэ хавтас тохируулагдаагүй эсвэл оршингүй байна"
 
-msgid "Checking whether this action is available…"
-msgstr "Энэ үйлдэл боломжтой эсэхийг шалгаж байна…"
+msgid "Log out?"
+msgstr "Гарах уу?"
 
-msgid "Authorization may be required"
-msgstr "Зөвшөөрөл шаардлагатай байж болно"
+msgid "Restart?"
+msgstr "Дахин эхлүүлэх үү?"
 
-msgid "This action is unavailable on this system"
-msgstr "Энэ үйлдэл энэ систем дээр боломжгүй байна"
-
-msgid "Session manager unavailable"
-msgstr "Сессийн менежер боломжгүй байна"
+msgid "Shut down?"
+msgstr "Унтраах уу?"
 
 msgid "Action could not be completed"
 msgstr "Үйлдлийг гүйцэтгэж чадсангүй"
@@ -3844,6 +4718,13 @@ msgstr "Хүчний үйлдэл боломжгүй"
 
 msgid "Welcome"
 msgstr "Тавтай морил"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Хэрэглээ: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Wi-Fi нууц үг"
@@ -3883,12 +4764,6 @@ msgstr "Тохирох Samsung мессеж алга"
 
 msgid "No recognized device response"
 msgstr "Танигдсан төхөөрөмжийн хариу алга"
-
-msgid "Left"
-msgstr "Зүүн"
-
-msgid "Right"
-msgstr "Баруун"
 
 msgid "Case"
 msgstr "Хайрцаг"
@@ -3994,9 +4869,6 @@ msgstr "Хувийн дууны түвшин"
 
 msgid "Conversation awareness"
 msgstr "Ярилцлагыг мэдэрч байх"
-
-msgid "Adaptive"
-msgstr "Дасан зохицох"
 
 msgid "Noise control"
 msgstr "Шуугианы хяналт"
@@ -4197,9 +5069,6 @@ msgstr "Хэвийн"
 msgid "Bass Boost"
 msgstr "Бас ихэсгэх"
 
-msgid "Flat"
-msgstr "Хавтгай"
-
 msgid "Unknown preset"
 msgstr "Үл мэдэгдэх урьдчилсан тохиргоо"
 
@@ -4220,12 +5089,6 @@ msgstr "Тэнцвэржүүлэх"
 
 msgid "Watch time"
 msgstr "Цагны хугацаа"
-
-msgid "Model"
-msgstr "Загвар"
-
-msgid "Manufacturer"
-msgstr "Үйлдвэрлэгч"
 
 msgid "HID++ request timed out"
 msgstr "HID++ хүсэлт хугацаагаар тасарлаа"
@@ -4305,26 +5168,14 @@ msgstr "Тэнхлэгийн дээж"
 msgid "Input features"
 msgstr "Оруулгын онцлогууд"
 
-msgid "Blue"
-msgstr "Цэнхэр"
-
 msgid "Mint"
 msgstr "Мята"
-
-msgid "Purple"
-msgstr "Ягаан"
 
 msgid "Amber"
 msgstr "Амбер"
 
-msgid "Red"
-msgstr "Улаан"
-
 msgid "Release"
 msgstr "Суллах"
-
-msgid "Light"
-msgstr "Гэрэлт"
 
 msgid "Firm"
 msgstr "Хатуу"
@@ -4551,9 +5402,6 @@ msgstr "Өөр нэг дэлгэцийн өөрчлөлт хүлээгдэж б�
 msgid "Display event polling failed"
 msgstr "Дэлгэцийн үйл явдлын асуулт амжилтгүй"
 
-msgid "Wayland disconnected"
-msgstr "Wayland тасарлаа"
-
 msgid "Output manager disappeared"
 msgstr "Гаралтын удирдагч алга боллоо"
 
@@ -4677,6 +5525,12 @@ msgstr "Удирдаж болох дэд гэрэлтэй эсвэл DDC/CI дэ
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Дэлгэцийн баталгаажуулалт хугацаа дууссан эсвэл өөр цонхных"
 
+msgid "The selected mouse is no longer available"
+msgstr "Сонгосон хулгана даахгүй байна"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Энэ тохиргоо энэ төрлийн төхөөрөмжид боломжгүй"
+
 msgid "Invalid capture state"
 msgstr "Зураг авалтын төлөв буруу"
 
@@ -4701,6 +5555,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "Ачаалах төлөв буруу"
+
+msgid "Invalid system response"
+msgstr "Системийн хариу буруу"
 
 msgid "Unknown brightness device"
 msgstr "Үл мэдэгдэх гэрэлтүүлгийн төхөөрөмж"
@@ -4746,6 +5603,9 @@ msgstr "Ханын зураг 16 мегапикселийн хязгаарыг �
 
 msgid "Wallpaper worker failed"
 msgstr "Ханын зургийн процесс амжилтгүй боллоо"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Энэ товчлол аль хэдийн ашиглагдаж байна эсвэл боломжгүй."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Төхөөрөмж дээр харуулсан PIN-г оруулна уу"
@@ -4882,6 +5742,9 @@ msgstr "Татаж авалтын хавтас буруу"
 msgid "Request expired"
 msgstr "Хүсэлт хугацаа дууссан"
 
+msgid "Receiving"
+msgstr "Хүлээн авч байна"
+
 msgid "Pair this device first"
 msgstr "Эхлээд энэ төхөөрөмжийг хослуулна уу"
 
@@ -4900,6 +5763,9 @@ msgstr "Төхөөрөмж шилжүүлгэ хүлээж авсангүй"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth унслаа"
 
+msgid "Sending"
+msgstr "Илгээж байна"
+
 msgid "Invalid transfer"
 msgstr "Шилжүүлгэ буруу"
 
@@ -4912,17 +5778,32 @@ msgstr "Текстын хэмжээ 80%-иас 200% хооронд байх ёс
 msgid "Text settings are unavailable"
 msgstr "Текстын тохиргоо боломжгүй"
 
+msgid "Could not start the haptics service"
+msgstr "Хаптика үйлчилгээг эхлүүлж чадсангүй"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Түгжээгүй орон нутгийн сессид Тохиргоог нээ"
+
+msgid "No haptic device connected"
+msgstr "Хаптика төхөөрөмж холбогдоогүй"
+
+msgid "Haptics service busy"
+msgstr "Хаптика үйлчилгээ завгүй"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Хулганы профилийн тэмдэгт буруу"
+
+msgid "Invalid power limit state"
+msgstr "Хүчний хязгаарын төлөв буруу"
+
+msgid "Could not read device power limits"
+msgstr "Төхөөрөмжийн хүчний хязгааруудыг уншихгүй байна"
+
 msgid "Invalid Settings reply"
 msgstr "Тохиргооны буруу хариу"
 
-msgid "Invalid system response"
-msgstr "Системийн хариу буруу"
-
 msgid "Settings service is already running"
 msgstr "Тохиргооны үйлчилгээ аль хэдийн ажиллаж байна"
-
-msgid "The connection is no longer available"
-msgstr "Холболт одоо байхгүй"
 
 msgid "Invalid ConnMan properties"
 msgstr "ConnMan шинж чанар буруу"
@@ -4942,6 +5823,13 @@ msgstr "Скан хийхээс өмнө Wi-Fi-г асаана уу"
 msgid "Connection disappeared"
 msgstr "Холболт алга боллоо"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan {name}-ийн хувьд {key}-г няцаав. Өмнөх талбарууд аль хэдийн "
+"хэрэглэгдсэн байж болзошгүй; холболтыг шалгана уу."
+
 msgid "Not a networking operation"
 msgstr "Сүлжээний үйлдэл биш"
 
@@ -4954,6 +5842,12 @@ msgstr "Баталгаажуулалтын хүсэлт хугацаа дуус�
 msgid "Invalid desktop preferences"
 msgstr "Ажлын ширээний тохиргоо буруу"
 
+msgid "Invalid window rule"
+msgstr "Буруу цонхны дүрэм"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Буруу эсвэл давхардсан гарын товчлол"
+
 msgid "Missing parent directory"
 msgstr "Эцэг хавтас алга"
 
@@ -4962,6 +5856,12 @@ msgstr "Дэмжигдээгүй ханын зургийн файл"
 
 msgid "No connected display has a usable mode"
 msgstr "Холбогдсон аль дэлгэцэд ч ашиглаж болох горим байхгүй"
+
+msgid "Limited connectivity"
+msgstr "Хязгаарлагдмал холболт"
+
+msgid "Disconnecting…"
+msgstr "Гарч байна…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan боломжгүй"
@@ -4976,46 +5876,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN боломжгүй"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · хязгаарлагдмал холболт"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}- холбогдож байна"
 
 msgid "Audio unavailable"
 msgstr "Дуу боломжгүй"
 
-msgid "Sound muted"
-msgstr "Аудио"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Дууны чимээ {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарей {percent}% · цэнэглэж байна"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарей {percent}% · цэнэг алдаж байна"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарей {percent}% · бүрэн цэнэглэгдсэн"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарей {percent}% · цэнэглэгдэхгүй байна"
 
 msgid "Battery level unavailable"
 msgstr "Батарейны түвшин боломжгүй"
+
+msgid "Pointer speed is out of range"
+msgstr "Курсорын хурд мужид биш"
+
+msgid "Scroll speed is out of range"
+msgstr "Гүйлгэх хурд мужид биш"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "#RRGGBB форматтай өнгө ашиглана уу."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Ил тод байдал 0-ээс 100 хувийн хооронд байх ёстой."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Текст гадаргуу бүр дээр дор хаяж 4.5:1 контрасттай байх ёстой."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Өвөрмөц загварын нэр болон 1 хувилбарын паллет сонгоно уу."
+
+msgid "Invalid application selection"
+msgstr "Буруу програм сонголт"
 
 msgid "Incomplete split"
 msgstr "Хуваалт бүрэн биш"
@@ -5161,8 +6071,14 @@ msgstr "Дэлгэцийн хэмжээ, чиглэл эсвэл байрлал 
 msgid "Choose an advertised display mode"
 msgstr "Санал болгож буй дэлгэцийн горим сонгоно уу"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Энэ нэгтгэгчид VRR хяналт байхгүй"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR-ийг идэвхжүүлэхээс өмнө 6-бит өнгийг унтраа"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Хүссэн өнгөний горим энэ дэлгэц дээр боломжгүй"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Энэ холболтод Adaptive-Sync горим боломжгүй."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID 1–32 байт агуулах ёстой"
@@ -5199,6 +6115,12 @@ msgstr "VPN холболтод 64 тэмдэгтийн нэр өгнө үү"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN сүүлийн цэг зөв хостын нэр эсвэл хаяг биш"
+
+msgid "{key} is not a valid value"
+msgstr "{key} нь хүчинтэй утга биш"
+
+msgid "The configuration is missing {required}"
+msgstr "Тохиргоонд {required} дутуу байна"
 
 msgid "Not a VPN action"
 msgstr "VPN үйлдэл биш"
@@ -5242,6 +6164,24 @@ msgstr "Төхөөрөмж шилжүүлгэ хүлээж авсангүй"
 msgid "The boot partition is missing"
 msgstr "Ачааллын хуваалт алга"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Дуудлага хийгчид харьяалагдах холбогдсон хаптик сокет хүлээгдэж байна"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Ажиллаж буй цөм UFlinux хаптикийг олгодоггүй"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Нийцэхгүй UFlinux хаптикийн цөмийн интерфэйс"
+
+msgid "Invalid controller connection"
+msgstr "Буруу контроллерын холболт"
+
+msgid "Too many active haptics endpoints"
+msgstr "Идэвхтэй хаптик цэг хэт олон"
+
+msgid "Cannot start the haptics worker"
+msgstr "Хаптика ажилтныг эхлүүлэх боломжгүй"
+
 msgid "Monitor worker is unavailable"
 msgstr "Мониторын процесс боломжгүй"
 
@@ -5266,6 +6206,9 @@ msgstr "Мониторын аппарат руу нэвтрэхэд root хэр�
 msgid "Invalid monitor request"
 msgstr "Мониторын хүсэлт буруу"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Мониторын үйлдэл амжилтгүй ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор буруу гэрэлтүүлгийн муж илгээв"
 
@@ -5279,8 +6222,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор энэ боломжийн бичих хяналт өгдөггүй"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Бичлэгийн дараа монитор {actual} гэж мэдэгдлээ"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Утга дэмжигдсэн мониторын хяналтын мужид орохгүй"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST-аар DDC/CI хариу ирэхгүй байна. Мониторын DDC/CI тохиргоог "
+"шалга эсвэл шууд холболт туршиж үзээрэй."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Монитор салсан эсвэл танигч өөрчлөгдсөн"
@@ -5297,11 +6250,17 @@ msgstr "Профайлд давхардсан мониторын боломж б
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профайлд сэргээх боломжгүй боломж байна"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} боломжгүй"
+
 msgid "A driver operation is already running"
 msgstr "Драйверын үйлдэл аль хэдийн ажиллаж байна"
 
 msgid "PC setup is not pending"
 msgstr "Компьютерийн тохиргоо хүлээгдэж буйгүй"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "График драйверын ачаалалтын цөмын хувилбарыг уншихгүй байна"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 дээр NVIDIA initramfs бэлтгэхэд root хэрэгтэй"
@@ -5309,11 +6268,17 @@ msgstr "x86_64 дээр NVIDIA initramfs бэлтгэхэд root хэрэгтэ�
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA цөм алга"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Ачаалах цөм {version}-д тохирох суулгагдсан модуль байхгүй"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs тохиргооны зам буруу"
 
 msgid "Invalid initramfs path"
 msgstr "initramfs зам буруу"
+
+msgid "Missing graphics driver initramfs"
+msgstr "График драйверын initramfs алга"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA ачаалалтын бичлэгийг шилжүүлэхэд root хэрэгтэй"
@@ -5333,6 +6298,20 @@ msgstr "Ачаалалтын цэс үүсгэгч бичлэг үүсгээгү
 msgid "The package database is unreadable"
 msgstr "Багцын мэдээллийн сан уншихын аргагүй"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "График драйвер солихын тулд суулгасан x86_64 систем шаардлагатай"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA олдсон бүх NVIDIA график карт дэмждэггүй"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER олдсон бүр NVIDIA график картанд хараахан батлагдаагүй байна"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Сонгосон график драйвер багцын сангаас түр боломжгүй"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard ачаалалтын бичлэг олдсонгүй"
 
@@ -5350,6 +6329,12 @@ msgstr "Ачаалах бичлэгүүдийг уншиж чадсангүй."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Энэ GPU-ийн тайлтыг цөм мэдэгдээгүй"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} үйлдлийг татгалзав"
+
+msgid "{executable} timed out"
+msgstr "{executable}-ийн хугацаа өнгөрсөн"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Энэ үйлдэлд зөвшөөрлийн дүрэм тодорхойлоогүй байна"
@@ -5429,6 +6414,42 @@ msgstr "Системийн тэжээлийн хориглолуудыг шал�
 
 msgid "A running application is blocking this power action"
 msgstr "Ажиллаж буй програм энэ тэжээлийн үйлдлийг хааж байна"
+
+msgid "The driver refused the power limit"
+msgstr "Драйвер хүчний хязгаарыг татгалзав"
+
+msgid "Could not read back the power limit"
+msgstr "Хүчний хязгаарыг дахин уншихгүй байна"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Төхөөрөмж хүссэн хүчний хязгаарыг барьсангүй"
+
+msgid "Power limits are busy"
+msgstr "Хүчний хязгаарууд завгүй"
+
+msgid "This power limit is no longer available"
+msgstr "Энэ хүчний хязгаар даахгүй байна"
+
+msgid "There is no original power limit to restore"
+msgstr "Буцаах анхны хүчний хязгаар алга"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Хүссэн хүчний хязгаар тохируулах мужид алга"
+
+msgid "Could not save the original power limit"
+msgstr "Анхны хүчний хязгаарыг хадгалж чадсангүй"
+
+msgid "The power management tool failed"
+msgstr "Хүчний удирдлагын хэрэгсэл амжилтгүй"
+
+msgid "The power management tool timed out"
+msgstr "Хүчний удирдлагын хэрэгслийн хугацаа дууссан"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU драйвер боломжгүй"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} нь тохируулагдсан принтер биш"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Энэ дүрслэлээс CUPS тестийн хуудас алга"
@@ -5557,6 +6578,12 @@ msgstr "Системийн тэжээлийн профайлыг сонго"
 msgid "Authorization is required to change the power profile"
 msgstr "Тэжээлийн профайлыг өөрчлөхөд баталгаажуулалт шаардлагатай"
 
+msgid "Change device power limits"
+msgstr "Төхөөрөмжийн хүчний хязгаарыг өөрчлөх"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Хүчний хязгаар өөрчлөхөд зөвшөөрөл хэрэгтэй"
+
 msgid "Configure physical power-button behavior"
 msgstr "Физик тэжээлийн товчны зан төлөвийг тохируулах"
 
@@ -5570,6 +6597,12 @@ msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
 "Орон нутгийн хэрэглэгчийн дансныг удирдахад администраторын зөвшөөрөл "
 "шаардагдана"
+
+msgid "Change the sign-in theme"
+msgstr "Нэвтрэх загварыг өөрчлөх"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Нэвтрэх загварыг өөрчлөхөд администраторын зөвшөөрөл шаардагдана"
 
 msgid "Change the sign-in background"
 msgstr "Нэвтрэх дэвсгэрийг өөрчлөх"
@@ -5619,6 +6652,9 @@ msgstr "Хэвлэлт, сканнердах функцийг идэвхжүүл
 msgid "Authentication is required to change printing settings"
 msgstr "Хэвлэлийн тохиргоог өөрчлөхийн тулд баталгаажуулалт шаардлагатай"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "NVIDIA GPU-д график драйвер сонгох"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "График драйверыг өөрчлөхийн тулд баталгаажуулалт шаардлагатай"
 
@@ -5634,633 +6670,6 @@ msgstr "Bluetooth-ийг асаах эсвэл унтраах"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth тэжээлийн тохиргоог өөрчлөхийн тулд эрх олгох шаардлагатай"
 
-msgid "On-screen display"
-msgstr "Дэлгэц дээрх харуулалт"
-
-msgid "Built-in display"
-msgstr "Битүүрсэн дэлгэц"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "төхөөрөмж нэмэх хослох скан холбох төхөөрөмж чихэвч чихэвч радио дуу чимээг устгах anc"
-
-msgid "Driver for the next boot"
-msgstr "Дараагийн ачаалалтанд драйвер"
-
-msgid "Apply driver selection"
-msgstr "Драйвер сонголт хэрэгжүүлэх"
-
-msgid "{driver} is in use."
-msgstr "{driver} хэрэглэгдэж байна."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Олдсон NVIDIA картанд график драйвер холбогдоогүй байна."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA олдсон бүх NVIDIA график карт дэмждэггүй."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER олдсон бүр NVIDIA график картанд хараахан батлагдаагүй байна."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER багцын сангаас түр хугацаагаар боломжгүй байна."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER туршилтынх. Стандарт цөм Дэлгэрэнгүй сонголтуудад байна."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER хувилбар {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Өв залгамжлах NVIDIA график"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "NVIDIA GPU-д график драйвер сонгох"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Сонгосон график драйвер багцын сангаас түр боломжгүй"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "График драйвер солихын тулд суулгасан x86_64 систем шаардлагатай"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA олдсон бүх NVIDIA график карт дэмждэггүй"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER олдсон бүр NVIDIA график картанд хараахан батлагдаагүй байна"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "График драйверын ачаалалтын цөмын хувилбарыг уншихгүй байна"
-
-msgid "Missing graphics driver initramfs"
-msgstr "График драйверын initramfs алга"
-
-msgid "Mouse"
-msgstr "Хулгана"
-
-msgid "Touchpad"
-msgstr "Тачпад"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "График самбар"
-
-msgid "No pointing devices connected"
-msgstr "Зааглалтын төхөөрөмж холбогдоогүй"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Энэ сессид локал зааглалтын төхөөрөмж боломжгүй"
-
-msgid "Pointer"
-msgstr "Курсор"
-
-msgid "Device default"
-msgstr "Төхөөрөмжийн өгөгдмөл"
-
-msgid "Acceleration profile"
-msgstr "Хурдатгалын профиль"
-
-msgid "Pointer speed"
-msgstr "Курсорын хурд"
-
-msgid "Scrolling"
-msgstr "Гүйлгэх"
-
-msgid "Scroll speed"
-msgstr "Гүйлгэх хурд"
-
-msgid "Natural scrolling"
-msgstr "Байгалийн гүйлгэх"
-
-msgid "Buttons and tapping"
-msgstr "Товч ба товшилт"
-
-msgid "Left-handed buttons"
-msgstr "Зүүн гарын товч"
-
-msgid "Middle-click emulation"
-msgstr "Дунд даралтыг дуурайх"
-
-msgid "Tap to click"
-msgstr "Даруулахын тулд товшино уу"
-
-msgid "Disable while typing"
-msgstr "Бичиж буй үед унтраах"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Энэ тохиргоо энэ төрлийн төхөөрөмжид боломжгүй"
-
-msgid "Pointer speed is out of range"
-msgstr "Курсорын хурд мужид биш"
-
-msgid "Scroll speed is out of range"
-msgstr "Гүйлгэх хурд мужид биш"
-
-msgid "Pointing Devices"
-msgstr "Зааглалтын төхөөрөмжүүд"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "хулгана тачпад trackpoint trackball график самбар оос хурдатгал хавтгай тохируулагддаг курсор хурд байгалийн гүйлгэх"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU багц {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} хүчдэлийн хязгаар"
-
-msgid "Restore default"
-msgstr "Өгөгдмөлд буцаах"
-
-msgid "Restore original"
-msgstr "Анхны утгад буцаах"
-
-msgid "Could not read device power limits"
-msgstr "Төхөөрөмжийн хүчний хязгааруудыг уншихгүй байна"
-
-msgid "Power limits"
-msgstr "Хүчний хязгаарууд"
-
-msgid "Checking device power limits…"
-msgstr "Төхөөрөмжийн хүчний хязгаарыг шалгаж байна…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "Энэ системд тохируулах хүчний хязгаар олдсонгүй."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "Фирмвер эсвэл хүчний гормын өөрчлөлт эдгээр хязгаарыг дахин тохируулж болно."
-
-msgid "Power limit"
-msgstr "Хүчний хязгаар"
-
-msgid "Power limit device"
-msgstr "Хүчний хязгаарын төхөөрөмж"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp хүчний хязгаар ватт ватт cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "Хүчний хязгаарын төлөв буруу"
-
-msgid "The driver refused the power limit"
-msgstr "Драйвер хүчний хязгаарыг татгалзав"
-
-msgid "Could not read back the power limit"
-msgstr "Хүчний хязгаарыг дахин уншихгүй байна"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Төхөөрөмж хүссэн хүчний хязгаарыг барьсангүй"
-
-msgid "Power limits are busy"
-msgstr "Хүчний хязгаарууд завгүй"
-
-msgid "This power limit is no longer available"
-msgstr "Энэ хүчний хязгаар даахгүй байна"
-
-msgid "There is no original power limit to restore"
-msgstr "Буцаах анхны хүчний хязгаар алга"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Хүссэн хүчний хязгаар тохируулах мужид алга"
-
-msgid "Could not save the original power limit"
-msgstr "Анхны хүчний хязгаарыг хадгалж чадсангүй"
-
-msgid "The power management tool failed"
-msgstr "Хүчний удирдлагын хэрэгсэл амжилтгүй"
-
-msgid "The power management tool timed out"
-msgstr "Хүчний удирдлагын хэрэгслийн хугацаа дууссан"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU драйвер боломжгүй"
-
-msgid "Change device power limits"
-msgstr "Төхөөрөмжийн хүчний хязгаарыг өөрчлөх"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Хүчний хязгаар өөрчлөхөд зөвшөөрөл хэрэгтэй"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "Энэ хулганыг тусдаа таних боломжгүй тул өгөгдмөл тохиргоог хуваалцдаг."
-
-msgid "The selected mouse is no longer available"
-msgstr "Сонгосон хулгана даахгүй байна"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Хулганы профилийн тэмдэгт буруу"
-
-msgid "Buttons"
-msgstr "Товчлуурууд"
-
-msgid "Use shared setting"
-msgstr "Хуваалцсан тохиргоо ашиглах"
-
-msgid "Connected mice"
-msgstr "Холбогдсон хулганууд"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Super+Ctrl+Shift+Left эсвэл Right дарж цонхнуудыг дэлгэцүүдийн хооронд зөөх."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Ачаалалтай үед идэвхтэй програмд илүү их CPU цаг олгож, дэмжигдсэн GPU дээр бүтэн дэлгэцийн програмуудын видео санах ойг хамгаална."
-
-msgid "Slow"
-msgstr "Удаан"
-
-msgid "Fast"
-msgstr "Хурдан"
-
-msgid "Show desktop"
-msgstr "Дэлгэцийг харуулах"
-
-msgid "Minimize window"
-msgstr "Цонхыг багасгах"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Super, Ctrl эсвэл Alt ашиглан шинэ товчлол дарна уу. Цуцлахын тулд Esc дарна уу."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Тэр товчлол аль хэдийн ашиглагдаж байна. Өөр хослол сонгоно уу."
-
-msgid "Window rules"
-msgstr "Цонхны дүрэм"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Програмууд хаа нээгдэхийг сонгоно уу. Шинэ цонх бүрт тохирох эхний дүрэм үйлчилнэ."
-
-msgid "New Rule"
-msgstr "Шинэ дүрэм"
-
-msgid "Remove rule"
-msgstr "Дүрэм устгах"
-
-msgid "Default position"
-msgstr "Өгөгдмөл байрлал"
-
-msgid "Centered"
-msgstr "Төвд"
-
-msgid "Maximized"
-msgstr "Дүүргэгдсэн"
-
-msgid "Full screen"
-msgstr "Бүтэн дэлгэц"
-
-msgid "Always on top"
-msgstr "Үргэлж дээр"
-
-msgid "New Window Rule"
-msgstr "Шинэ цонхны дүрэм"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Програмын ID эсвэл X11 цонхны классыг оруулна уу. Аль ч гарчиг эсвэл дэлгэцэд тохирох бол заавал биш талбаруудыг хоосон үлдээ."
-
-msgid "Application ID"
-msgstr "Програмын ID"
-
-msgid "Title contains"
-msgstr "Гарчигт агуулагдах"
-
-msgid "Display connector"
-msgstr "Дэлгэцийн холболт"
-
-msgid "Open as"
-msgstr "Дараах байдлаар нээх"
-
-msgid "0 uses the current desktop"
-msgstr "0 нь одоогийн дэлгэцийг ашиглана"
-
-msgid "Add Rule"
-msgstr "Дүрэм нэмэх"
-
-msgid "Power saving"
-msgstr "Эрчим хүч хэмнэх"
-
-msgid "High performance"
-msgstr "Өндөр гүйцэтгэл"
-
-msgid "Graphics cards"
-msgstr "График картнууд"
-
-msgid "Integrated graphics"
-msgstr "Дотоод график"
-
-msgid "Discrete graphics"
-msgstr "Гадаад график"
-
-msgid "Graphics processor"
-msgstr "График процессор"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU сонгохын тулд хоёр буюу түүнээс дээш нийцтэй график карт хэрэгтэй. Одоогоор програмууд системийн өгөгдмөлийг ашиглаж байна."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Зарим график драйвер тус бүр карт сонгохыг дэмждэггүй."
-
-msgid "Application preferences"
-msgstr "Програмын тохиргоо"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "Програм өөрийн сонгосон GPU-гаа ашиглахын тулд түүнийг бүрэн хаагаад дахин нээнэ үү. Зарим програм график картаа өөрөө сонгодог."
-
-msgid "Customized"
-msgstr "Захиалгат"
-
-msgid "Search applications"
-msgstr "Програм хайх"
-
-msgid "No matching applications"
-msgstr "Тохирох програм олдсонгүй"
-
-msgid "Reset to Automatic"
-msgstr "Автомат руу ресетлэх"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (хэрэглэгч)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (систем)"
-
-msgid "Native"
-msgstr "Орон нутгийн"
-
-msgid "System default"
-msgstr "Системийн өгөгдмөл"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU боломжгүй · Автомат ашиглаж байна"
-
-msgid "Specific GPU"
-msgstr "Тодорхой GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Стилусын оролтыг композитор удирддаг."
-
-msgid "UFLinux test page"
-msgstr "UFLinux туршилтын хуудас"
-
-msgid "Teal"
-msgstr "Хөх ногоон"
-
-msgid "Green"
-msgstr "Ногоон"
-
-msgid "Yellow"
-msgstr "Шар"
-
-msgid "Orange"
-msgstr "Улбар шар"
-
-msgid "Pink"
-msgstr "Пинк"
-
-msgid "Slate"
-msgstr "Саарал"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Загвар хэрэгжлээ. Өнгийг шинэчлэхийн тулд програмууд болон браузераа дахин нээнэ үү."
-
-msgid "Accent color"
-msgstr "Онцлох өнгө"
-
-msgid "Themes"
-msgstr "Загварууд"
-
-msgid "Custom themes"
-msgstr "Захиалгат загварууд"
-
-msgid "Duplicate"
-msgstr "Хуулбарлах"
-
-msgid "Edit"
-msgstr "Засварлах"
-
-msgid "Import…"
-msgstr "Импортлох…"
-
-msgid "Export…"
-msgstr "Экспортлох…"
-
-msgid "Delete"
-msgstr "Устгах"
-
-msgid "Create theme"
-msgstr "Загвар үүсгэх"
-
-msgid "Copy"
-msgstr "Хуулах"
-
-msgid "Blur and transparency"
-msgstr "Манантуулалт ба тунгалаг байдал"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Өндөр контраст нь захиалгат өнгө болон манантуулалтыг түр идэвхгүй болгоно."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Самбарууд болон дэмжигдсэн удирдлагуудын ард байгаа дэвсгэрийг зөөлрүүлнэ."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Хардверын манантуулалт боломжтой болох хүртэл дан өнгөтэй дэвсгэр ашиглана."
-
-msgid "Flatpak themes"
-msgstr "Flatpak загварууд"
-
-msgid "Restore default theme"
-msgstr "Өгөгдмөл загварт буцаах"
-
-msgid "Delete this theme?"
-msgstr "Энэ загварыг устгах уу?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Дэлгэц өгөгдмөл паллет руугаа буцна."
-
-msgid "UFlinux themes"
-msgstr "UFlinux загварууд"
-
-msgid "Choose a local file."
-msgstr "Орон нутгийн файлаа сонгоно уу."
-
-msgid "Invalid theme file"
-msgstr "Буруу загварын файл"
-
-msgid "Custom theme"
-msgstr "Захиалгат загвар"
-
-msgid "Dark"
-msgstr "Харанхуй"
-
-msgid "View"
-msgstr "Харагдац"
-
-msgid "Sidebar"
-msgstr "Хажуугийн самбар"
-
-msgid "Header bar"
-msgstr "Толгойн самбар"
-
-msgid "Card"
-msgstr "Карт"
-
-msgid "Save and apply"
-msgstr "Хадгалах ба хэрэглэх"
-
-msgid "That theme name is already in use."
-msgstr "Тэр загварын нэр аль хэдийн ашиглагдаж байна."
-
-msgid "The theme library is full."
-msgstr "Загварын сан дүүрсэн."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Flatpak програмуудад загвар хэрэглэх"
-
-msgid "No Flatpak apps installed."
-msgstr "Flatpak програм суулгаагүй байна."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "GTK 3 хэв маягийг бүрэн ашиглахын тулд adw-gtk3 Flatpak загвар хоёуланг нь суулгана уу."
-
-msgid "Could not list Flatpak apps."
-msgstr "Flatpak програмуудын жагсаалтыг гаргаж чадсангүй."
-
-msgid "Sign-in theme"
-msgstr "Нэвтрэх загвар"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "Орон нутгийн болон Moonlight нэвтрэлтэд бүх хэрэглэгчдэд үйлчилнэ. Захиалгат өнгөнүүдийг энэ төхөөрөмжид хуулна."
-
-msgid "Theme"
-msgstr "Загвар"
-
-msgid "Sign-in theme saved"
-msgstr "Нэвтрэх загвар хадгалагдлаа"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Цонхыг дээд талын дунд рүү нь чирээд квадратын дээр нь тавина уу. Дүүргэхийн тулд дээд ирмэгийн өөр хэсэг рүү чир."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Наажуулсан цонхны тойрох зай, логик пикселиар"
-
-msgid "Resume recording"
-msgstr "Бичлэгийг үргэлжлүүлэх"
-
-msgid "Software encoding"
-msgstr "Програм хангамжийн кодлолт"
-
-msgid "High dynamic range (HDR)"
-msgstr "Өндөр динамик муж (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6-бит өнгө (зөвхөн SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Зарим дэлгэц дээр илүү өндөр резолуци эсвэл шинэчлэлийн давтамж ашиглахын тулд өнгөний нарийвчлалыг бууруулна."
-
-msgid "Plugged in"
-msgstr "Залгасан"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu програм график карт тэжээл хэмнэлт өндөр гүйцэтгэл дотоод гадаад график prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "хаптик чичрэлт мэдрэгчид геймпад сервер Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "өнгө пресет захиалгат паллет импортлох экспортлох"
-
-msgid "highlight swatches"
-msgstr "онцлох дээж"
-
-msgid "effects translucent glass"
-msgstr "эффект тунгалаг шил"
-
-msgid "application colors"
-msgstr "програмын өнгө"
-
-msgid "login greeter colors"
-msgstr "нэвтрэлт дэлгэц өнгө"
-
-msgid "This display supports SDR output only"
-msgstr "Энэ дэлгэц зөвхөн SDR гаралтыг дэмждэг"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Энэ товчлол аль хэдийн ашиглагдаж байна эсвэл боломжгүй."
-
-msgid "Could not start the haptics service"
-msgstr "Хаптика үйлчилгээг эхлүүлж чадсангүй"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Түгжээгүй орон нутгийн сессид Тохиргоог нээ"
-
-msgid "No haptic device connected"
-msgstr "Хаптика төхөөрөмж холбогдоогүй"
-
-msgid "Haptics service busy"
-msgstr "Хаптика үйлчилгээ завгүй"
-
-msgid "Invalid window rule"
-msgstr "Буруу цонхны дүрэм"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Буруу эсвэл давхардсан гарын товчлол"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "#RRGGBB форматтай өнгө ашиглана уу."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Текст гадаргуу бүр дээр дор хаяж 4.5:1 контрасттай байх ёстой."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Өвөрмөц загварын нэр болон 1 хувилбарын паллет сонгоно уу."
-
-msgid "Unknown theme or accent"
-msgstr "Үл мэдэгдэх загвар эсвэл онцлох өнгө"
-
-msgid "Invalid application selection"
-msgstr "Буруу програм сонголт"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR-ийг идэвхжүүлэхээс өмнө 6-бит өнгийг унтраа"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Хүссэн өнгөний горим энэ дэлгэц дээр боломжгүй"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Дуудлага хийгчид харьяалагдах холбогдсон хаптик сокет хүлээгдэж байна"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Ажиллаж буй цөм UFlinux хаптикийг олгодоггүй"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Нийцэхгүй UFlinux хаптикийн цөмийн интерфэйс"
-
-msgid "Invalid controller connection"
-msgstr "Буруу контроллерын холболт"
-
-msgid "Too many active haptics endpoints"
-msgstr "Идэвхтэй хаптик цэг хэт олон"
-
-msgid "Cannot start the haptics worker"
-msgstr "Хаптика ажилтныг эхлүүлэх боломжгүй"
-
-msgid "Change the sign-in theme"
-msgstr "Нэвтрэх загварыг өөрчлөх"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "Нэвтрэх загварыг өөрчлөхөд администраторын зөвшөөрөл шаардагдана"
-
 msgid "Use a virtual haptic controller"
 msgstr "Виртуал хаптик контроллер ашиглах"
 
@@ -6270,14 +6679,47 @@ msgstr "Виртуал хаптик контроллер үүсгэхэд зөв
 msgid "UFlinux Settings"
 msgstr "UFlinux Тохиргоо"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Машины нэг цонх: сүлжээ болон VPN, дэлгэцүүд болон тэдгээрийн шинэчлэлийн давтамж, аудио төхөөрөмж болон Bluetooth тоног төхөөрөмж, тэжээлийн профайлууд болон ачаалалтын бичилтүүд, хэвлэлт, алслагдсан дэлгэц, мөн дэлгэц өөрөө."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Машины нэг цонх: сүлжээ болон VPN, дэлгэцүүд болон тэдгээрийн шинэчлэлийн "
+"давтамж, аудио төхөөрөмж болон Bluetooth тоног төхөөрөмж, тэжээлийн "
+"профайлууд болон ачаалалтын бичилтүүд, хэвлэлт, алслагдсан дэлгэц, мөн "
+"дэлгэц өөрөө."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Хийгдэх бүр тутамд UFlinux тохиргооны үйлчилгээ аливаа өөрчлөлтийг хэрэгжүүлдэг тул дэлгэц машиныг дахин эхлүүлсний дараа юу хийх вэ гэхээс илүүтэйгээр одоо юу хийж байгааг харуулна. Суулгалтын үед ч ижил цонх ажилладаг бөгөөд тэнд суулгагдсан машинд шаардлагагүй асуултуудыг л асуудаг."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Хийгдэх бүр тутамд UFlinux тохиргооны үйлчилгээ аливаа өөрчлөлтийг "
+"хэрэгжүүлдэг тул дэлгэц машиныг дахин эхлүүлсний дараа юу хийх вэ гэхээс "
+"илүүтэйгээр одоо юу хийж байгааг харуулна. Суулгалтын үед ч ижил цонх "
+"ажилладаг бөгөөд тэнд суулгагдсан машинд шаардлагагүй асуултуудыг л асуудаг."
 
 msgid "Audio"
 msgstr "Аудио"
 
 msgid "First release shipped with UFlinux."
 msgstr "UFlinux-тэй хамт гарсан эхний хувилбар."
+
+msgid "Screen not locked"
+msgstr "Дэлгэц түгжигдээгүй"
+
+msgid "Log out to end this remote session."
+msgstr "Энэ алсын сессийг дуусгахын тулд логаас гарна уу."
+
+msgid "The lock could not be acquired."
+msgstr "Түгжээг авах боломжгүй байсан."
+
+#~ msgid "New Window"
+#~ msgstr "Шинэ цонх"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Энэ нэгтгэгчид VRR хяналт байхгүй"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Энэ дэлгэц зөвхөн SDR гаралтыг дэмждэг"

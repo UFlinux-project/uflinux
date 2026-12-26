@@ -16,6 +16,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Spațiile dintre ferestre trebuie să fie între 0 și 128 de pixeli"
 
+msgid "Incoming"
+msgstr "Dintrare"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Căutarea serviciilor Bluetooth necesită sdptool"
 
@@ -71,6 +74,18 @@ msgstr "Fereastră"
 msgid "Area"
 msgstr "Zonă"
 
+msgid "No audio"
+msgstr "Fără audio"
+
+msgid "System output"
+msgstr "Ieșire audio a sistemului"
+
+msgid "Microphone"
+msgstr "Microfon"
+
+msgid "System output and microphone"
+msgstr "Ieșire audio a sistemului și microfon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Alegeți power-saver, balanced sau performance"
 
@@ -92,14 +107,82 @@ msgstr "Alegeți boot_menu menu sau hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Configurarea de pornire este ocupată"
 
+msgid "Missing video bus"
+msgstr "Lipsește magistrala video"
+
+msgid "Video pipeline timed out"
+msgstr "Timp depășit pentru canalul video"
+
+msgid "No video received"
+msgstr "Niciun video primit"
+
+msgid "{program} is not installed"
+msgstr "{program} nu este instalat"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Lipsește directorul de execuție PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nu se poate conecta la PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nu se poate porni înregistratorul: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Programul de înregistrare nu a scris niciun video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Înregistratorul a eșuat (ieșire {code})"
 
 msgid "Recording was interrupted"
 msgstr "Înregistrarea a fost întreruptă"
 
 msgid "Recorder exited before the request finished"
 msgstr "Înregistrarea a fost încheiată înainte ca cererea să se finalizeze"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Răspuns neașteptat de la înregistrator: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - captură de ecran și înregistrare de ecran\n"
+"\n"
+"Utilizare:\n"
+"  uflinux-screencapture [options]                Afișează selectorul de "
+"captură\n"
+"  uflinux-screencapture --screenshot [options]   Realizează o captură de "
+"ecran\n"
+"  uflinux-screencapture --record [options]       Pornește o înregistrare\n"
+"\n"
+"Opțiuni:\n"
+"  --target screen|window|area   Alegeți ținta capturii (implicit: din "
+"setări)\n"
+"  --delay SECONDS               Întârziere suplimentară înainte de capturare "
+"(max 30)\n"
+"  --stop                        Oprește înregistrarea activă\n"
+"  --silent                      Nu afișa o notificare la eșec\n"
+"  -h, --help                    Afișează acest ajutor\n"
+"\n"
+"Capturile de ecran și înregistrările folosesc dosarul configurat în "
+"Preferințe.\n"
+"Controlați înregistrarea din bara de activități."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Captura ecranului necesită o sesiune Wayland cu layer shell"
@@ -124,19 +207,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay necesită o valoare"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "întârziere nevalidă: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "întârzierea trebuie să fie de cel mult {max} secunde"
 
 msgid "--target needs a value"
 msgstr "--target necesită o valoare"
 
+msgid "unknown option: {option}"
+msgstr "opțiune necunoscută: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target necesită --screenshot sau --record"
+
+msgid "unknown target: {target}"
+msgstr "țintă necunoscută: {target}"
+
+msgid "Drag to select an area"
+msgstr "Trageți pentru a selecta o zonă"
 
 msgid "Start Recording"
 msgstr "Pornește înregistrarea"
@@ -145,84 +235,15 @@ msgstr "Pornește înregistrarea"
 msgid "Capture"
 msgstr "Apasă"
 
+msgid "Display"
+msgstr "Ecran"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Instantaneu de ecran"
 
 msgid "Record"
 msgstr "Înregistrează"
-
-msgid "Drag to select an area"
-msgstr "Trageți pentru a selecta o zonă"
-
-msgid "Finding windows…"
-msgstr "Se caută ferestre…"
-
-msgid "Cancel"
-msgstr "Anulează"
-
-msgid "No windows available"
-msgstr "Nu există ferestre disponibile"
-
-msgid "Bad GetState reply"
-msgstr "Răspuns GetState invalid"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Înregistrare ecran"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Faceți un instantaneu de ecran sau înregistrați ecranul"
-
-msgid "No audio"
-msgstr "Fără audio"
-
-msgid "System output"
-msgstr "Ieșire audio a sistemului"
-
-msgid "Microphone"
-msgstr "Microfon"
-
-msgid "System output and microphone"
-msgstr "Ieșire audio a sistemului și microfon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - captură de ecran și înregistrare de ecran\n"
-"\n"
-"Utilizare:\n"
-"  uflinux-screencapture [options]                Afișează selectorul de captură\n"
-"  uflinux-screencapture --screenshot [options]   Realizează o captură de ecran\n"
-"  uflinux-screencapture --record [options]       Pornește o înregistrare\n"
-"\n"
-"Opțiuni:\n"
-"  --target screen|window|area   Alegeți ținta capturii (implicit: din setări)\n"
-"  --delay SECONDS               Întârziere suplimentară înainte de capturare (max 30)\n"
-"  --stop                        Oprește înregistrarea activă\n"
-"  --silent                      Nu afișa o notificare la eșec\n"
-"  -h, --help                    Afișează acest ajutor\n"
-"\n"
-"Capturile de ecran și înregistrările folosesc dosarul configurat în Preferințe.\n"
-"Controlați înregistrarea din bara de activități."
-
-msgid "Display"
-msgstr "Ecran"
 
 msgid "Capture options"
 msgstr "Opțiuni de captură"
@@ -235,3 +256,151 @@ msgstr "Întârziere (secunde)"
 
 msgid "Audio"
 msgstr "Audio"
+
+msgid "Cancel"
+msgstr "Anulează"
+
+msgid "Finding windows…"
+msgstr "Se caută ferestre…"
+
+msgid "Window discovery was interrupted"
+msgstr "Detectarea ferestrelor a fost întreruptă"
+
+msgid "No windows available"
+msgstr "Nu există ferestre disponibile"
+
+msgid "Bad GetState reply"
+msgstr "Răspuns GetState invalid"
+
+msgid "A screen recording is already running"
+msgstr "O înregistrare de ecran rulează deja"
+
+msgid "Missing session object"
+msgstr "Lipsește obiectul de sesiune"
+
+msgid "Missing display connector"
+msgstr "Lipsește conectorul ecranului"
+
+msgid "Missing stream object"
+msgstr "Lipsește obiectul de flux"
+
+msgid "Capture source disappeared"
+msgstr "Sursa de captură a dispărut"
+
+msgid "PipeWire stream unavailable"
+msgstr "Flux PipeWire indisponibil"
+
+msgid "Missing video pipeline"
+msgstr "Lipsește canalul video"
+
+msgid "Missing video output"
+msgstr "Lipsește ieșirea video"
+
+msgid "Missing crop filter"
+msgstr "Lipsește filtrul de decupare"
+
+msgid "Missing video canvas"
+msgstr "Lipsește canvasul video"
+
+msgid "Missing crop input"
+msgstr "Lipsește intrarea de decupare"
+
+msgid "Untitled window"
+msgstr "Fereastră fără titlu"
+
+msgid "The selected window was closed"
+msgstr "Fereastra selectată a fost închisă"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Nu a putut fi codificat instantaneul WebP"
+
+msgid "Invalid window list"
+msgstr "Listă de ferestre nevalidă"
+
+msgid "Capture cancelled"
+msgstr "Captură anulată"
+
+msgid "PipeWire frame unavailable"
+msgstr "Cadrul PipeWire nu este disponibil"
+
+msgid "Invalid window crop"
+msgstr "Decupaj de fereastră nevalid"
+
+msgid "Frame exceeds capture limit"
+msgstr "Cadrul depășește limita de capturare"
+
+msgid "Invalid window stride"
+msgstr "Pas al ferestrei nevalid"
+
+msgid "Missing capture pipeline"
+msgstr "Lipsește canalul de capturare"
+
+msgid "Missing frame sink"
+msgstr "Lipsește destinația cadrelor"
+
+msgid "No frame format"
+msgstr "Niciun format de cadre"
+
+msgid "No frame"
+msgstr "Niciun cadru"
+
+msgid "Invalid capture region"
+msgstr "Zonă de capturare nevalidă"
+
+msgid "Truncated PipeWire frame"
+msgstr "Cadru PipeWire trunchiat"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Captura de ferestre nu este disponibilă pe acest compozitor"
+
+msgid "Window capture unavailable"
+msgstr "Captura de ferestre indisponibilă"
+
+msgid "Screen capture unavailable"
+msgstr "Captura de ecran indisponibilă"
+
+msgid "The selected screen is unavailable"
+msgstr "Ecranul selectat nu este disponibil"
+
+msgid "Image capture unavailable"
+msgstr "Captura de imagine indisponibilă"
+
+msgid "Shared memory unavailable"
+msgstr "Memoria partajată nu este disponibilă"
+
+msgid "Source exceeds capture size limit"
+msgstr "Sursa depășește limita de dimensiune pentru captură"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Sursa depășește limita de previzualizare la memorie redusă"
+
+msgid "Unsupported capture format"
+msgstr "Format de captură nesuportat"
+
+msgid "Capture stopped"
+msgstr "Captura a fost oprită"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Nu se poate aloca memoria tampon de captură"
+
+msgid "Cannot map capture buffer"
+msgstr "Nu se poate mapa memoria tampon de captură"
+
+msgid "Unsupported capture transform"
+msgstr "Transformare de captură nesuportată"
+
+msgid "Cancelled"
+msgstr "Anulat"
+
+msgid "Capture timed out"
+msgstr "Timpul de așteptare pentru captură a expirat"
+
+msgid "Wayland disconnected"
+msgstr "Conexiunea Wayland a fost întreruptă"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Înregistrare ecran"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Faceți un instantaneu de ecran sau înregistrați ecranul"

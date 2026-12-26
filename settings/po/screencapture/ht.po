@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Espas ant fenèt yo dwe ant 0 ak 128 piksèl"
 
+msgid "Incoming"
+msgstr "Antan"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Rechèch sèvis Bluetooth mande sdptool"
 
@@ -69,6 +72,18 @@ msgstr "Fenèt"
 msgid "Area"
 msgstr "Zòn"
 
+msgid "No audio"
+msgstr "Pa gen odyo"
+
+msgid "System output"
+msgstr "Sòti sistèm"
+
+msgid "Microphone"
+msgstr "Mikwofòn"
+
+msgid "System output and microphone"
+msgstr "Sòti sistèm ak mikwofòn"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Chwazi power-saver, balanced oswa performance"
 
@@ -90,8 +105,32 @@ msgstr "Chwazi menu oswa hidden pou boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Konfigurasyon demaraj la okipe"
 
+msgid "Missing video bus"
+msgstr "Bus videyo manke"
+
+msgid "Video pipeline timed out"
+msgstr "Videyo pipelines tan fini"
+
+msgid "No video received"
+msgstr "Pa gen videyo resevwa"
+
+msgid "{program} is not installed"
+msgstr "{program} pa enstale"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Dosye PipeWire manke"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Pa ka konekte ak PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Pa ka kòmanse anrejistre a: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Anrejistwò a pa t ekri okenn videyo"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Anrejistre a echwe (sòti {code})"
 
 msgid "Recording was interrupted"
 msgstr "Yo entèwonpi anrejistreman an"
@@ -99,85 +138,8 @@ msgstr "Yo entèwonpi anrejistreman an"
 msgid "Recorder exited before the request finished"
 msgstr "Anrejistreman an te soti anvan demann an te fini"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "Kapti ekran mande yon sesyon Wayland ak yon layer shell"
-
-msgid "No screen available"
-msgstr "Pa gen okenn ekran ki disponib"
-
-msgid "Capture failed"
-msgstr "Kapti a echwe"
-
-msgid "Capture was interrupted"
-msgstr "Yo entèwonpi kapti a"
-
-msgid "Screen recording"
-msgstr "Anrejistreman ekràn"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Ap sove kòm MP4 paske pa gen enkòdè materyèl WebM disponib."
-
-msgid "--delay needs a value"
-msgstr "--delay bezwen yon valè"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "reta ki pa valab: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "reta a pa dwe depase {max} segonn"
-
-msgid "--target needs a value"
-msgstr "--target bezwen yon valè"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target bezwen --screenshot oswa --record"
-
-msgid "Start Recording"
-msgstr "Kòmanse Anrejistreman"
-
-msgid "Capture"
-msgstr "Pran Imaj"
-
-msgid "Screenshot"
-msgstr "Imaj Ekran"
-
-msgid "Record"
-msgstr "Anrejistre"
-
-msgid "Drag to select an area"
-msgstr "Trennen pou chwazi yon zòn"
-
-msgid "Finding windows…"
-msgstr "N ap jwenn fenèt yo…"
-
-msgid "Cancel"
-msgstr "Anile"
-
-msgid "No windows available"
-msgstr "Pa gen fenèt ki disponib"
-
-msgid "Bad GetState reply"
-msgstr "Repons GetState move"
-
-msgid "Screen Capture"
-msgstr "Pran Imaj Ekran"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Pran yon imaj ekran oswa anrejistre ekran an"
-
-msgid "No audio"
-msgstr "Pa gen odyo"
-
-msgid "System output"
-msgstr "Sòti sistèm"
-
-msgid "Microphone"
-msgstr "Mikwofòn"
-
-msgid "System output and microphone"
-msgstr "Sòti sistèm ak mikwofòn"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Repons enatann soti nan anrejistè a: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -188,7 +150,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -214,8 +177,62 @@ msgstr ""
 "Kaptir ekran ak anrejistrman yo sèvi ak dosye yo mete nan Paramèt.\n"
 "Kontwole anrejistrman nan ba tach yo."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "Kapti ekran mande yon sesyon Wayland ak yon layer shell"
+
+msgid "No screen available"
+msgstr "Pa gen okenn ekran ki disponib"
+
+msgid "Capture failed"
+msgstr "Kapti a echwe"
+
+msgid "Capture was interrupted"
+msgstr "Yo entèwonpi kapti a"
+
+msgid "Screen recording"
+msgstr "Anrejistreman ekràn"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Ap sove kòm MP4 paske pa gen enkòdè materyèl WebM disponib."
+
+msgid "--delay needs a value"
+msgstr "--delay bezwen yon valè"
+
+msgid "invalid delay: {value}"
+msgstr "reta ki pa valab: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "reta a pa dwe depase {max} segonn"
+
+msgid "--target needs a value"
+msgstr "--target bezwen yon valè"
+
+msgid "unknown option: {option}"
+msgstr "opsyon enkoni: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target bezwen --screenshot oswa --record"
+
+msgid "unknown target: {target}"
+msgstr "sib enkoni: {target}"
+
+msgid "Drag to select an area"
+msgstr "Trennen pou chwazi yon zòn"
+
+msgid "Start Recording"
+msgstr "Kòmanse Anrejistreman"
+
+msgid "Capture"
+msgstr "Pran Imaj"
+
 msgid "Display"
 msgstr "Ekran"
+
+msgid "Screenshot"
+msgstr "Imaj Ekran"
+
+msgid "Record"
+msgstr "Anrejistre"
 
 msgid "Capture options"
 msgstr "Opsyon kaptir"
@@ -228,3 +245,150 @@ msgstr "Retde (segond)"
 
 msgid "Audio"
 msgstr "Odyo"
+
+msgid "Cancel"
+msgstr "Anile"
+
+msgid "Finding windows…"
+msgstr "N ap jwenn fenèt yo…"
+
+msgid "Window discovery was interrupted"
+msgstr "Deteksyon fenèt la entèwonpi"
+
+msgid "No windows available"
+msgstr "Pa gen fenèt ki disponib"
+
+msgid "Bad GetState reply"
+msgstr "Repons GetState move"
+
+msgid "A screen recording is already running"
+msgstr "Gen yon anrejistreman ekràn k ap mache deja"
+
+msgid "Missing session object"
+msgstr "Objè sesyon manke"
+
+msgid "Missing display connector"
+msgstr "Konektè ekran an manke"
+
+msgid "Missing stream object"
+msgstr "Objè flou manke"
+
+msgid "Capture source disappeared"
+msgstr "Sous kapti a disparèt"
+
+msgid "PipeWire stream unavailable"
+msgstr "Flou PipeWire pa disponib"
+
+msgid "Missing video pipeline"
+msgstr "Kanal videyo a manke"
+
+msgid "Missing video output"
+msgstr "Sòti videyo a manke"
+
+msgid "Missing crop filter"
+msgstr "Filtre koupe a manke"
+
+msgid "Missing video canvas"
+msgstr "Twal videyo a manke"
+
+msgid "Missing crop input"
+msgstr "Antre koupe a manke"
+
+msgid "Untitled window"
+msgstr "Fenèt san tit"
+
+msgid "The selected window was closed"
+msgstr "Fenèt yo te chwazi a fèmen"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Pa t kapab ankode kapti ekràn WebP la"
+
+msgid "Invalid window list"
+msgstr "Lis fenèt envalab"
+
+msgid "Capture cancelled"
+msgstr "Kaptire anile"
+
+msgid "PipeWire frame unavailable"
+msgstr "Kad PipeWire pa disponib"
+
+msgid "Invalid window crop"
+msgstr "Koupe fenèt envalab"
+
+msgid "Frame exceeds capture limit"
+msgstr "Imaj la depase limit kapti a"
+
+msgid "Invalid window stride"
+msgstr "Pas fenèt pa valab"
+
+msgid "Missing capture pipeline"
+msgstr "Kanal kapte a manke"
+
+msgid "Missing frame sink"
+msgstr "Receptè kadre manke"
+
+msgid "No frame format"
+msgstr "Pa gen fòmat kadre"
+
+msgid "No frame"
+msgstr "Pa gen kadre"
+
+msgid "Invalid capture region"
+msgstr "Zòn kapti pa valab"
+
+msgid "Truncated PipeWire frame"
+msgstr "Kadre PipeWire koupe"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Kapti fenèt la pa disponib sou konpozitè sa a"
+
+msgid "Window capture unavailable"
+msgstr "Kapti fenèt la pa disponib"
+
+msgid "Screen capture unavailable"
+msgstr "Kapti ekran an pa disponib"
+
+msgid "The selected screen is unavailable"
+msgstr "Ekran yo te chwazi a pa disponib"
+
+msgid "Image capture unavailable"
+msgstr "Kapti imaj la pa disponib"
+
+msgid "Shared memory unavailable"
+msgstr "Memwa pataje a pa disponib"
+
+msgid "Source exceeds capture size limit"
+msgstr "Sous la depase limit gwosè kapti a"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Sous la depase limit apèsi ak memwa ba a"
+
+msgid "Unsupported capture format"
+msgstr "Fòma kapti a pa sipòte"
+
+msgid "Capture stopped"
+msgstr "Kapti a kanpe"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Pa ka rezève bufer kapti a"
+
+msgid "Cannot map capture buffer"
+msgstr "Pa ka makwe bufer kapti a"
+
+msgid "Unsupported capture transform"
+msgstr "Transfòmasyon kapti a pa sipòte"
+
+msgid "Cancelled"
+msgstr "Anile"
+
+msgid "Capture timed out"
+msgstr "Delè kapti a fini"
+
+msgid "Wayland disconnected"
+msgstr "Wayland dekonekte"
+
+msgid "Screen Capture"
+msgstr "Pran Imaj Ekran"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Pran yon imaj ekran oswa anrejistre ekran an"

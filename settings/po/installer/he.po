@@ -24,6 +24,9 @@ msgstr "בקשת התקנה גדולה מדי"
 msgid "Another UFlinux installation is already running"
 msgstr "התקנת UFlinux אחרת כבר רצה"
 
+msgid "Drive is in use"
+msgstr "הכונן נמצא בשימוש"
+
 msgid "Unsupported drive"
 msgstr "כונן לא נתמך"
 
@@ -32,9 +35,6 @@ msgstr "הכונן הוא לקריאה בלבד"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "הכונן מכיל מערכות קבצים מחוברות או מדיה חיה"
-
-msgid "Drive is in use"
-msgstr "הכונן נמצא בשימוש"
 
 msgid "Could not verify drive availability"
 msgstr "לא ניתן לאמת את זמינות הכונן"
@@ -92,6 +92,9 @@ msgstr "מתקין חבילות מערכת ומטען פריקה"
 
 msgid "Finishing installation"
 msgstr "מסיים את ההתקנה"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "לא ניתן לנתק את מערכת הקבצים של ההתקנה"
 
 msgid "Installation complete"
 msgstr "ההתקנה הושלמה"
@@ -176,8 +179,8 @@ msgstr "חציון PReP (8 MiB) ומערכת קבצים לפריקה (1 GiB)"
 msgid "New partitions"
 msgstr "חציונים חדשים"
 
-msgid "remaining space"
-msgstr "מרחב פנוי נותר"
+msgid "LVM thin pool (remaining space)"
+msgstr "מאגר דק של LVM (המקום שנותר)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "מרחב פנוי משוער לאחר ההתקנה והזיכרון הווירטואלי"
@@ -195,15 +198,17 @@ msgstr "פריסת מקלדת"
 msgid "Account"
 msgstr "חשבון"
 
+msgid "Personalize your desktop"
+msgstr "התאם אישית את שולחן העבודה שלך"
+
+msgid "Light"
+msgstr "בהיר"
+
+msgid "Dark"
+msgstr "כהה"
+
 msgid "None"
 msgstr "אין"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux יוריד את דרייבר ה-NVIDIA. הפעל מחדש לאחר ההגדרה כדי להשתמש בו. הליבה "
-"המקורית נשארת זמינה בתפריט האיתחול."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -296,6 +301,44 @@ msgstr "תוכנה שדולגו עליה"
 msgid "Could not install optional software"
 msgstr "לא ניתן להתקין תוכנה אופציונלית"
 
+msgid "Photography & Design"
+msgstr "צילום ועיצוב"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ו־VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "פריסה והוצאה לאור"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ו־PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "וידאו, אנימציה ושמע"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ו־LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ו־OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "תכנון CAD תלת־ממדי וייצור"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ו־MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ו־Blender"
+
+msgid "Office and Productivity"
+msgstr "משרד ופרודוקטיביות"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ו־NoteCraft"
+
 msgid "Development"
 msgstr "פיתוח"
 
@@ -381,6 +424,15 @@ msgstr "ססמה"
 msgid "Repeat password"
 msgstr "חזרה על ססמה"
 
+msgid "Desktop layout"
+msgstr "פריס שולחן העבודה"
+
+msgid "Theme"
+msgstr "ערכת נושא"
+
+msgid "Color mode"
+msgstr "מצב צבע"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "לא"
@@ -449,6 +501,15 @@ msgstr "↑↓ העברה · ←→ שינוי · Enter/רווח הפעלה"
 msgid "English installer · selected language will be installed"
 msgstr "מקנה התקנה באנגלית · השפה שנבחרה תותקן"
 
+msgid "The live session is required"
+msgstr "נדרשת הפעלה חיה"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui דורש מסוף אינטראקטיבי"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "שימוש: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "חיפוש"
@@ -481,6 +542,9 @@ msgstr "חיבור לרשת"
 msgid "Network"
 msgstr "רשת"
 
+msgid "Steps"
+msgstr "שלבים"
+
 msgid "Try UFlinux"
 msgstr "ניסיון ב-UFlinux"
 
@@ -490,11 +554,14 @@ msgstr "גילוי שולחן העבודה החי ללא התקנת UFlinux."
 msgid "Installation details"
 msgstr "פרטי התקנה"
 
-msgid "Steps"
-msgstr "שלבים"
-
 msgid "Return to installer"
 msgstr "חזרה לתוכנית ההתקנה"
+
+msgid "Use defaults"
+msgstr "השתמש בברירות מחדל"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "מצב כהה עם הפריסה וערכת הנושא של UFlinux"
 
 msgid "Power"
 msgstr "הזנה"
@@ -616,7 +683,6 @@ msgstr "מנותק"
 msgid "Remove"
 msgstr "הסרה"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -628,6 +694,15 @@ msgstr "להסיר את חיבור ה־VPN הזה?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "חסר ערך [Interface] בהגדרות"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "ערך [Peer] חסר בתצורה"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "בתצורה אין נקודת קצה [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "לנקודת הקצה [Peer] אין מארח"
 
 msgid "Open"
 msgstr "פתיחה"
@@ -644,7 +719,6 @@ msgstr "ההגדרות חייבות להיות טקסט UTF-8"
 msgid "The configuration file is too large"
 msgstr "קובץ ההגדרות גדול מדי"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -705,7 +779,6 @@ msgstr "לא נמצאו רשתות Wi-Fi"
 msgid "No wired connections"
 msgstr "אין חיבורים כבולים"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "עוד {count} רשת אינה מופיעה ברשימה"
@@ -715,7 +788,6 @@ msgstr[2] "עוד {count} רשתות אינן מופיעות ברשימה"
 msgid "Wi-Fi authentication"
 msgstr "אימות Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "התחברות ל{network}"
 
@@ -736,7 +808,6 @@ msgstr "השאירו את הסיסמה ריקה עבור רשת פתוחה. נד
 msgid "Connection"
 msgstr "חיבור"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -813,7 +884,6 @@ msgstr "מסלולים נוספים…"
 msgid "Forget this connection"
 msgstr "שכחה של חיבור זה"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -888,14 +958,12 @@ msgstr "מטרי"
 msgid "Remove route"
 msgstr "הסרת מסלול"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} דרך {gateway} · מדד {metric}"
 
 msgid "No active routes for this interface."
 msgstr "אין מסלולים פעילים לממשק זה."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -911,6 +979,15 @@ msgstr "ייבוא תעודה או מפתח פרטי"
 
 msgid "Cannot read certificate"
 msgstr "לא ניתן לקרוא את האישור"
+
+msgid "Certificate must be PEM text"
+msgstr "התעודה חייבת להיות טקסט PEM"
+
+msgid "Certificate file is too large"
+msgstr "קובץ התעודה גדול מדי"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "לא ניתן לייבא תעודה/מפתח; יש להשתמש בקובץ PEM שגודלו פחות מ־128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi תאגידי"
@@ -990,6 +1067,13 @@ msgstr "יש להפעיל את Wi-Fi לפני הסריקה"
 msgid "Connection disappeared"
 msgstr "החיבור נכשל"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan דחה את {key} עבור {name}. ייתכן ששדות קודמים כבר הוחלו; יש לבדוק את "
+"החיבור."
+
 msgid "Not a networking operation"
 msgstr "זו אינה פעולת רשת"
 
@@ -1002,6 +1086,12 @@ msgstr "נדרש אימות"
 msgid "Invalid desktop preferences"
 msgstr "העדפות שולחן עבודה לא תקינות"
 
+msgid "Invalid window rule"
+msgstr "כלל חלון בלתי־תקין"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "קיצור מקלדת בלתי־תקין או כפול"
+
 msgid "Missing parent directory"
 msgstr "תיקיית האם חסרה"
 
@@ -1013,6 +1103,9 @@ msgstr "לאף תצוגה מחוברת אין מצב ניתן לשימוש"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "רווחי החלונות חייבים להיות בין 0 ל־128 פיקסלים"
+
+msgid "Incoming"
+msgstr "נכנס"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "חיפוש שירותי Bluetooth דורש את sdptool"
@@ -1080,6 +1173,15 @@ msgstr "יש לבחור ב־boot_menu את menu או hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "הגדרות האתחול תפוסות"
 
+msgid "Limited connectivity"
+msgstr "קישוריות מוגבלת"
+
+msgid "Disconnecting…"
+msgstr "מתנתק…"
+
+msgid "Unknown"
+msgstr "לא ידוע"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf אינו זמין"
 
@@ -1092,15 +1194,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "השמע אינו זמין"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · קישוריות מוגבלת"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "מתחבר אל {name}"
 
@@ -1110,31 +1209,35 @@ msgstr "השמע אינו זמין"
 msgid "Sound muted"
 msgstr "צליל"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "עצמת קול {volume}%"
 
 msgid "External power"
 msgstr "הזנה חיצונית"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "סוללה {percent}% · בטעינה"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "סוללה {percent}% · בפריקה"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "סוללה {percent}% · טעונה במלואה"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "סוללה {percent}% · לא נטענת"
 
 msgid "Battery level unavailable"
 msgstr "רמת הסוללה אינה זמינה"
+
+msgid "This setting is unavailable for this device type"
+msgstr "הגדרה זו אינה זמינה לסוג התקן זה"
+
+msgid "Pointer speed is out of range"
+msgstr "מהירות הסמן מחוץ לטווח"
+
+msgid "Scroll speed is out of range"
+msgstr "מהירות הגלילה מחוץ לטווח"
 
 msgid "Incomplete split"
 msgstr "פיצול לא שלם"
@@ -1283,8 +1386,14 @@ msgstr "קנה מידה, כיוון או מיקום של מסך לא תקיני�
 msgid "Choose an advertised display mode"
 msgstr "יש לבחור מצב תצוגה מוצהר"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "פקד VRR אינו זמין במרכיב ההרכבה הזה"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "יש לכבות את צבע 6 הסיביות לפני הפעלת HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "מצב הצבעים המבוקש אינו זמין בצג זה"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "אין מצבי Adaptive-Sync זמינים בחיבור הזה."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "ה־SSID חייב להכיל 1–32 בתים"
@@ -1321,6 +1430,12 @@ msgstr "יש לתת לחיבור ה־VPN שם של עד 64 תווים"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "נקודת הקצה של ה־VPN אינה שם מארח או כתובת תקינים"
+
+msgid "{key} is not a valid value"
+msgstr "{key} אינו ערך תקין"
+
+msgid "The configuration is missing {required}"
+msgstr "{required} חסר בתצורה"
 
 msgid "Not a VPN action"
 msgstr "זו אינה פעולת VPN"
@@ -1388,6 +1503,9 @@ msgstr "גישה לחומרת המסך דורשת root"
 msgid "Invalid monitor request"
 msgstr "המצב אינו תקין"
 
+msgid "Monitor operation failed ({status})"
+msgstr "פעולת המסך נכשלה ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "המסך החזיר טווח בהירות לא תקין"
 
@@ -1399,8 +1517,18 @@ msgstr "הצג לא החזיר רשימת יכולות מלאה. פקדים רג
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "המסך לא חושף פקד ניתן לכתיבה עבור תכונה זו"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "המסך דיווח על {actual} לאחר הכתיבה"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "הערך מחוץ לטווח פקדי המסך הנתמך"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"לא התקבלה תגובת DDC/CI דרך DisplayPort MST. יש לבדוק את הגדרת DDC/CI במסך או "
+"לנסות חיבור ישיר."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "המסך נותק או שזהותו השתנתה"
@@ -1417,11 +1545,17 @@ msgstr "הפרופיל מכיל תכונת מסך כפולה"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "הפרופיל מכיל תכונה שאינה ניתנת לשחזור"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP ‏{code} אינו זמין"
+
 msgid "A driver operation is already running"
 msgstr "שירות ההגדרות כבר פועל"
 
 msgid "PC setup is not pending"
 msgstr "הגדרת המחשב אינה ממתינה"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "לא ניתן לקרוא את גרסת ליבת האתחול של מנהל הגרפיקה"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "הכנת ה־initramfs של NVIDIA דורשת root ב־x86_64"
@@ -1429,11 +1563,17 @@ msgstr "הכנת ה־initramfs של NVIDIA דורשת root ב־x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "ליבת NVIDIA חסרה"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "לקרנל האתחול {version} אין מודולים מותקנים תואמים"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "השירות או הנתיב של הפריט אינם תקינים"
 
 msgid "Invalid initramfs path"
 msgstr "השירות או הנתיב של הפריט אינם תקינים"
+
+msgid "Missing graphics driver initramfs"
+msgstr "initramfs של מנהל הגרפיקה חסר"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "העברת רשומות האתחול של NVIDIA דורשת root"
@@ -1453,6 +1593,20 @@ msgstr "מחולל תפריט האתחול לא יצר רשומות"
 msgid "The package database is unreadable"
 msgstr "מאגר החבילות בלתי־קריא"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "החלפת מנהלי גרפיקה דורשת מערכת x86_64 מותקנת"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA לא תומך בכל כרטיס NVIDIA שזוהה"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER עדיין לא הוסמך לכל כרטיס NVIDIA שזוהה"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "מנהל הגרפיקה שנבחר זמנית לא זמין ממאגר החבילות"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "לא נמצאה רשומת האתחול NVIDIA Standard"
 
@@ -1470,6 +1624,12 @@ msgstr "לא ניתן לקרוא את רשומות האתחול."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "הליבה לא דיווחה על פתיחת נעילה עבור ה־GPU הזה"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} דחה את הפעולה"
+
+msgid "{executable} timed out"
+msgstr "הזמן שהוקצב ל־{executable} תם"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "לא מוגדר כלל הרשאה עבור פעולה זו"
@@ -1554,6 +1714,42 @@ msgstr "לא ניתן לבחון את מחזיקי החשמל של המערכת"
 
 msgid "A running application is blocking this power action"
 msgstr "יישום פועל חוסם את פעולת החשמל הזאת"
+
+msgid "The driver refused the power limit"
+msgstr "המנהל דחה את מגבלת ההספק"
+
+msgid "Could not read back the power limit"
+msgstr "לא ניתן לקרוא חזרה את מגבלת ההספק"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "החומרה לא שמרה על מגבלת ההספק המבוקשת"
+
+msgid "Power limits are busy"
+msgstr "מגבלות ההספק תפוסות"
+
+msgid "This power limit is no longer available"
+msgstr "מגבלת הספק זו אינה זמינה עוד"
+
+msgid "There is no original power limit to restore"
+msgstr "אין מגבלת הספק מקורית לשחזור"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "מגבלת ההספק המבוקשת מחוץ לטווח הניתן לכוונון"
+
+msgid "Could not save the original power limit"
+msgstr "לא ניתן לשמור את מגבלת ההספק המקורית"
+
+msgid "The power management tool failed"
+msgstr "כלי ניהול ההספק נכשל"
+
+msgid "The power management tool timed out"
+msgstr "כלי ניהול ההספק עבר את זמן הקיצבה"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "מנהל Ryzen SMU אינו זמין"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} אינה מדפסת מוגדרת"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "דף הבדיקה של CUPS חסר בתמונה הזאת"
@@ -1660,110 +1856,21 @@ msgstr "המשתמש הוסר, אך חלק מהקבצים נותרו ב־/home/.
 msgid "Install UFlinux on this computer"
 msgstr "התקנת UFlinux במחשב זה"
 
-msgid "This setting is unavailable for this device type"
-msgstr "הגדרה זו אינה זמינה לסוג התקן זה"
+msgid "A PAM/elogind login session is required"
+msgstr "נדרשת הפעלת כניסה של PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "מהירות הסמן מחוץ לטווח"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "תוכנית ההתקנה החיה נסגרה באופן בלתי צפוי. שולחן העבודה עולה."
 
-msgid "Scroll speed is out of range"
-msgstr "מהירות הגלילה מחוץ לטווח"
+#~ msgid "remaining space"
+#~ msgstr "מרחב פנוי נותר"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "לא ניתן לקרוא את גרסת ליבת האתחול של מנהל הגרפיקה"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux יוריד את דרייבר ה-NVIDIA. הפעל מחדש לאחר ההגדרה כדי להשתמש בו. "
+#~ "הליבה המקורית נשארת זמינה בתפריט האיתחול."
 
-msgid "Missing graphics driver initramfs"
-msgstr "initramfs של מנהל הגרפיקה חסר"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "החלפת מנהלי גרפיקה דורשת מערכת x86_64 מותקנת"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA לא תומך בכל כרטיס NVIDIA שזוהה"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER עדיין לא הוסמך לכל כרטיס NVIDIA שזוהה"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "מנהל הגרפיקה שנבחר זמנית לא זמין ממאגר החבילות"
-
-msgid "The driver refused the power limit"
-msgstr "המנהל דחה את מגבלת ההספק"
-
-msgid "Could not read back the power limit"
-msgstr "לא ניתן לקרוא חזרה את מגבלת ההספק"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "החומרה לא שמרה על מגבלת ההספק המבוקשת"
-
-msgid "Power limits are busy"
-msgstr "מגבלות ההספק תפוסות"
-
-msgid "This power limit is no longer available"
-msgstr "מגבלת הספק זו אינה זמינה עוד"
-
-msgid "There is no original power limit to restore"
-msgstr "אין מגבלת הספק מקורית לשחזור"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "מגבלת ההספק המבוקשת מחוץ לטווח הניתן לכוונון"
-
-msgid "Could not save the original power limit"
-msgstr "לא ניתן לשמור את מגבלת ההספק המקורית"
-
-msgid "The power management tool failed"
-msgstr "כלי ניהול ההספק נכשל"
-
-msgid "The power management tool timed out"
-msgstr "כלי ניהול ההספק עבר את זמן הקיצבה"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "מנהל Ryzen SMU אינו זמין"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ו־OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ו־Blender"
-
-msgid "Photography & Design"
-msgstr "צילום ועיצוב"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ו־VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "פריסה והוצאה לאור"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ו־PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "וידאו, אנימציה ושמע"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ו־LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "תכנון CAD תלת־ממדי וייצור"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ו־MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "משרד ופרודוקטיביות"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ו־NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "כלל חלון בלתי־תקין"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "קיצור מקלדת בלתי־תקין או כפול"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "יש לכבות את צבע 6 הסיביות לפני הפעלת HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "מצב הצבעים המבוקש אינו זמין בצג זה"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "פקד VRR אינו זמין במרכיב ההרכבה הזה"

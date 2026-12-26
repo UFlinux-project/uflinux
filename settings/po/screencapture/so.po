@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Farqiga daaqaduhu waa inuu u dhexeeyaa 0 iyo 128 pixel"
 
+msgid "Incoming"
+msgstr "Soo socda"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Raadinta adeegyada Bluetooth waxay u baahan tahay sdptool"
 
@@ -69,6 +72,18 @@ msgstr "Daaqad"
 msgid "Area"
 msgstr "Aag"
 
+msgid "No audio"
+msgstr "Ma jiro cod"
+
+msgid "System output"
+msgstr "Soo-saarka nidaamka"
+
+msgid "Microphone"
+msgstr "Mikrofoon"
+
+msgid "System output and microphone"
+msgstr "Soo-saarka nidaamka iyo mikrofoonka"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Dooro power-saver, balanced ama performance"
 
@@ -90,14 +105,81 @@ msgstr "Dooro boot_menu menu ama hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Habeynta bilaabistu waa mashquulsan tahay"
 
+msgid "Missing video bus"
+msgstr "Waayada Fiidiyowga"
+
+msgid "Video pipeline timed out"
+msgstr "Waayada Fiidiyowga ayaa dhammaaday"
+
+msgid "No video received"
+msgstr "Waayo Fiidiyow la helay"
+
+msgid "{program} is not installed"
+msgstr "{program} lama rakibin"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Waayada Directory-ka PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Waayada ku xiritaanka PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Waayada bilaabida duube: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Duubaha wax muuqaal ah ma qorin"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Duubista oo fashilmay (ka bax {code})"
 
 msgid "Recording was interrupted"
 msgstr "Duubistii waa la hakisay"
 
 msgid "Recorder exited before the request finished"
 msgstr "Duubaha wuu baxay ka hor inta aan codsiga dhammaan"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Jawaab aan la filayn oo ka timid duubaha: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - sawirka shaashadda iyo duubista shaashadda\n"
+"\n"
+"Isticmaalka:\n"
+"  uflinux-screencapture [options]                Muuji doorashooyinka "
+"qabashada\n"
+"  uflinux-screencapture --screenshot [options]   Qaaw sawir shaashad\n"
+"  uflinux-screencapture --record [options]       Bilow duubis\n"
+"\n"
+"Doorashooyinka:\n"
+"  --target screen|window|area   Dooro bartilmaameedka qabashada (caadi: laga "
+"soo qaaday Dejinta)\n"
+"  --delay SECONDS               Raalli-gelin dheeraad ah ka hor inta aan la "
+"qabin (ugu badnaan 30)\n"
+"  --stop                        Jooji duubista firfircoon\n"
+"  --silent                      Ha muujin ogeysiis haddii uu fashilmo\n"
+"  -h, --help                    Muuji caawimaaddan\n"
+"\n"
+"Sawirrada shaashadda iyo duubistu waxay isticmaalaan galka lagu habeeyay "
+"Dejinta.\n"
+"Duubista ka xakamee ullaha hawsha."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr ""
@@ -122,19 +204,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay waxay u baahan tahay qiime"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "dib-u-dhac aan sax ahayn: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "dib-u-dhacu waa inuu ugu badnaadaa {max} ilbiriqsi"
 
 msgid "--target needs a value"
 msgstr "--target waxay u baahan tahay qiime"
 
+msgid "unknown option: {option}"
+msgstr "doorasho aan la aqoon: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target waxay u baahan tahay --screenshot ama --record"
+
+msgid "unknown target: {target}"
+msgstr "bartilmaameed aan la aqoon: {target}"
+
+msgid "Drag to select an area"
+msgstr "Jiidi si aad u doorato aag"
 
 msgid "Start Recording"
 msgstr "Bilow Diiwaangelinta"
@@ -142,82 +231,14 @@ msgstr "Bilow Diiwaangelinta"
 msgid "Capture"
 msgstr "Qabso"
 
+msgid "Display"
+msgstr "Shaashadda"
+
 msgid "Screenshot"
 msgstr "Sawir shaashad"
 
 msgid "Record"
 msgstr "Duub"
-
-msgid "Drag to select an area"
-msgstr "Jiidi si aad u doorato aag"
-
-msgid "Finding windows…"
-msgstr "Raadinaya daaqado…"
-
-msgid "Cancel"
-msgstr "Jooji"
-
-msgid "No windows available"
-msgstr "Ma jiraan daaqado la heli karo"
-
-msgid "Bad GetState reply"
-msgstr "Jawaab xun oo GetState ah"
-
-msgid "Screen Capture"
-msgstr "Qabashada Shaashadda"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Qaado sawir shaashad ama duub shaashadda"
-
-msgid "No audio"
-msgstr "Ma jiro cod"
-
-msgid "System output"
-msgstr "Soo-saarka nidaamka"
-
-msgid "Microphone"
-msgstr "Mikrofoon"
-
-msgid "System output and microphone"
-msgstr "Soo-saarka nidaamka iyo mikrofoonka"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - sawirka shaashadda iyo duubista shaashadda\n"
-"\n"
-"Isticmaalka:\n"
-"  uflinux-screencapture [options]                Muuji doorashooyinka qabashada\n"
-"  uflinux-screencapture --screenshot [options]   Qaaw sawir shaashad\n"
-"  uflinux-screencapture --record [options]       Bilow duubis\n"
-"\n"
-"Doorashooyinka:\n"
-"  --target screen|window|area   Dooro bartilmaameedka qabashada (caadi: laga soo qaaday Dejinta)\n"
-"  --delay SECONDS               Raalli-gelin dheeraad ah ka hor inta aan la qabin (ugu badnaan 30)\n"
-"  --stop                        Jooji duubista firfircoon\n"
-"  --silent                      Ha muujin ogeysiis haddii uu fashilmo\n"
-"  -h, --help                    Muuji caawimaaddan\n"
-"\n"
-"Sawirrada shaashadda iyo duubistu waxay isticmaalaan galka lagu habeeyay Dejinta.\n"
-"Duubista ka xakamee ullaha hawsha."
-
-msgid "Display"
-msgstr "Shaashadda"
 
 msgid "Capture options"
 msgstr "Doorashooyinka qabashada"
@@ -230,3 +251,150 @@ msgstr "Raalli-gelin (ilbiriqsi)"
 
 msgid "Audio"
 msgstr "Cod"
+
+msgid "Cancel"
+msgstr "Jooji"
+
+msgid "Finding windows…"
+msgstr "Raadinaya daaqado…"
+
+msgid "Window discovery was interrupted"
+msgstr "Ogaanshaha daaqadaha waa la joojiyay"
+
+msgid "No windows available"
+msgstr "Ma jiraan daaqado la heli karo"
+
+msgid "Bad GetState reply"
+msgstr "Jawaab xun oo GetState ah"
+
+msgid "A screen recording is already running"
+msgstr "Duubista shaashadda horay u socotaa"
+
+msgid "Missing session object"
+msgstr "Waxa maqan shayga fadhiga"
+
+msgid "Missing display connector"
+msgstr "Isku-xirka shaashadda oo maqan"
+
+msgid "Missing stream object"
+msgstr "Waxa maqan shayga qulqulka"
+
+msgid "Capture source disappeared"
+msgstr "Isha qabashada waa baaba'day"
+
+msgid "PipeWire stream unavailable"
+msgstr "Qulqulka PipeWire lama heli karo"
+
+msgid "Missing video pipeline"
+msgstr "Waayada fiidiyowga oo maqan"
+
+msgid "Missing video output"
+msgstr "Bixinta fiidiyowga oo maqan"
+
+msgid "Missing crop filter"
+msgstr "Shaandhada goynta oo maqan"
+
+msgid "Missing video canvas"
+msgstr "Dharka fiidiyowga oo maqan"
+
+msgid "Missing crop input"
+msgstr "Gelinta goynta oo maqan"
+
+msgid "Untitled window"
+msgstr "Daaqad aan cinwaan lahayn"
+
+msgid "The selected window was closed"
+msgstr "Daaqaddii la doortay waa la xiray"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Sawirka shaashadda ee WebP lama koodhayn karin"
+
+msgid "Invalid window list"
+msgstr "Tixraaca daaqadaha oo aan sax ahayn"
+
+msgid "Capture cancelled"
+msgstr "Sawirka shaashadda la joojiyay"
+
+msgid "PipeWire frame unavailable"
+msgstr "Sawirka PipeWire ma jiro"
+
+msgid "Invalid window crop"
+msgstr "Goyn daaqad oo aan sax ahayn"
+
+msgid "Frame exceeds capture limit"
+msgstr "Sawirku waa ka baxay xadka qabashada"
+
+msgid "Invalid window stride"
+msgstr "Tallaabta daaqadda oo khaldan"
+
+msgid "Missing capture pipeline"
+msgstr "Waayada qabashada oo maqan"
+
+msgid "Missing frame sink"
+msgstr "Waayaha qaabilaha oo maqan"
+
+msgid "No frame format"
+msgstr "Waayo qaab Fremu ah"
+
+msgid "No frame"
+msgstr "Lama jir"
+
+msgid "Invalid capture region"
+msgstr "Gobolka qabashada oo khaldan"
+
+msgid "Truncated PipeWire frame"
+msgstr "Qayb ka mid ah Fremu PipeWire"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Qabashada daaqaddu kama heli karto kompoositorkan"
+
+msgid "Window capture unavailable"
+msgstr "Qabashada daaqaddu lama heli karto"
+
+msgid "Screen capture unavailable"
+msgstr "Qabashada shaashaddu lama heli karto"
+
+msgid "The selected screen is unavailable"
+msgstr "Shaashaddii la doortay lama heli karo"
+
+msgid "Image capture unavailable"
+msgstr "Qabashada sawirka lama heli karo"
+
+msgid "Shared memory unavailable"
+msgstr "Xusuusta wadaaga ah lama heli karto"
+
+msgid "Source exceeds capture size limit"
+msgstr "Ishu way ka weyn tahay xadka cabbirka qabashada"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Ishu way ka weyn tahay xadka horudhaca xusuusta yar"
+
+msgid "Unsupported capture format"
+msgstr "Qaab qabash oo aan la taageerin"
+
+msgid "Capture stopped"
+msgstr "Qabashadii waa istaagtay"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Lama qoondeyn karo buferka qabashada"
+
+msgid "Cannot map capture buffer"
+msgstr "Lama khariideyn karo buferka qabashada"
+
+msgid "Unsupported capture transform"
+msgstr "Beddelka qabashada oo aan la taageerin"
+
+msgid "Cancelled"
+msgstr "La joojiyay"
+
+msgid "Capture timed out"
+msgstr "Qabashadu waxay dhaaftay waqtigii"
+
+msgid "Wayland disconnected"
+msgstr "Xiriirkii Wayland ayaa go'ay"
+
+msgid "Screen Capture"
+msgstr "Qabashada Shaashadda"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Qaado sawir shaashad ama duub shaashadda"

@@ -25,6 +25,9 @@ msgstr "La sol·licitud de l'instal·lador és massa gran"
 msgid "Another UFlinux installation is already running"
 msgstr "Ja s'està executant una altra instal·lació de UFlinux"
 
+msgid "Drive is in use"
+msgstr "La unitat està en ús"
+
 msgid "Unsupported drive"
 msgstr "Unitat no compatible"
 
@@ -33,9 +36,6 @@ msgstr "La unitat és només de lectura"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "La unitat conté sistemes de fitxers muntats o mitjans en viu"
-
-msgid "Drive is in use"
-msgstr "La unitat està en ús"
 
 msgid "Could not verify drive availability"
 msgstr "No s'ha pogut verificar la disponibilitat de la unitat"
@@ -94,6 +94,9 @@ msgstr "Instal·lant els paquets del sistema i el gestor d'arrencada"
 
 msgid "Finishing installation"
 msgstr "Finalitzant la instal·lació"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "No s'ha pogut desmuntar un sistema de fitxers d'instal·lació"
 
 msgid "Installation complete"
 msgstr "Instal·lació completada"
@@ -183,8 +186,8 @@ msgstr "Partició PReP (8 MiB) i sistema de fitxers d'arrencada (1 GiB)"
 msgid "New partitions"
 msgstr "Particions noves"
 
-msgid "remaining space"
-msgstr "espai restant"
+msgid "LVM thin pool (remaining space)"
+msgstr "Pool thin de LVM (espai restant)"
 
 msgid "Estimated free space after installation and swap"
 msgstr ""
@@ -203,16 +206,17 @@ msgstr "Disposició del teclat"
 msgid "Account"
 msgstr "Compte"
 
+msgid "Personalize your desktop"
+msgstr "Personalizeu l'escriptori"
+
+msgid "Light"
+msgstr "Clar"
+
+msgid "Dark"
+msgstr "Fosc"
+
 msgid "None"
 msgstr "Cap"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux descarregarà el controlador NVIDIA. Reinicieu després de la "
-"configuració per utilitzar-lo. El nucli original continua disponible al menú "
-"d'arrencada."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -313,6 +317,44 @@ msgstr "Programari omès"
 msgid "Could not install optional software"
 msgstr "No s'ha pogut instal·lar el programari opcional"
 
+msgid "Photography & Design"
+msgstr "Fotografia i disseny"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft i VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Maquetació i publicació"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft i PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Vídeo, animació i àudio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft i LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft i OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D i fabricació"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft i MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft i Blender"
+
+msgid "Office and Productivity"
+msgstr "Oficina i productivitat"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft i NoteCraft"
+
 msgid "Development"
 msgstr "Desenvolupament"
 
@@ -399,6 +441,15 @@ msgstr "Contrasenya"
 msgid "Repeat password"
 msgstr "Repeteix la contrasenya"
 
+msgid "Desktop layout"
+msgstr "Disseny de l'escriptori"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Mode de color"
+
 msgid "No"
 msgstr "No"
 
@@ -467,6 +518,15 @@ msgstr "Mou amb ↑↓ · Canvia amb ←→ · Activa amb Enter/Espai"
 msgid "English installer · selected language will be installed"
 msgstr "Instal·lador en anglès · s'instal·larà la llengua seleccionada"
 
+msgid "The live session is required"
+msgstr "La sessió en viu és necessària"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui necessita un terminal interactiu"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Ús: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Cerca"
@@ -500,6 +560,9 @@ msgstr "Connecta’t a una xarxa"
 msgid "Network"
 msgstr "Xarxa"
 
+msgid "Steps"
+msgstr "Passos"
+
 msgid "Try UFlinux"
 msgstr "Prova UFlinux"
 
@@ -509,11 +572,14 @@ msgstr "Explora l'escriptori en viu sense instal·lar UFlinux."
 msgid "Installation details"
 msgstr "Detalls de la instal·lació"
 
-msgid "Steps"
-msgstr "Passos"
-
 msgid "Return to installer"
 msgstr "Torna a l’instal·lador"
+
+msgid "Use defaults"
+msgstr "Fes servir els predeterminats"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Mode fosc amb el disseny i el tema de l'UFlinux"
 
 msgid "Power"
 msgstr "Energia"
@@ -637,7 +703,6 @@ msgstr "Desconnectat"
 msgid "Remove"
 msgstr "Suprimeix"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -650,6 +715,15 @@ msgstr "Suprimeix aquesta connexió VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "A la configuració li falta un valor [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "A la configuració li falta un valor [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "La configuració no té punt final [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "El punt final [Peer] no té servidor"
 
 msgid "Open"
 msgstr "Obre"
@@ -666,7 +740,6 @@ msgstr "La configuració ha de ser text UTF-8"
 msgid "The configuration file is too large"
 msgstr "El fitxer de configuració és massa gran"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -731,7 +804,6 @@ msgstr "No s'han trobat xarxes Wi-Fi"
 msgid "No wired connections"
 msgstr "No hi ha connexions cablejades"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} xarxa més no es llista"
@@ -741,7 +813,6 @@ msgstr[2] "{count} xarxes més no es listen"
 msgid "Wi-Fi authentication"
 msgstr "Autenticació Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Connectiu a {network}"
 
@@ -764,7 +835,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Connexió"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -842,7 +912,6 @@ msgstr "Rutes addicionals…"
 msgid "Forget this connection"
 msgstr "Obvia aquesta connexió"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -917,14 +986,12 @@ msgstr "Mètrica"
 msgid "Remove route"
 msgstr "Suprimeix la ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · mètrica {metric}"
 
 msgid "No active routes for this interface."
 msgstr "No hi ha rutes actives per a aquesta interfície."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -940,6 +1007,17 @@ msgstr "Importa el certificat o la clau privada"
 
 msgid "Cannot read certificate"
 msgstr "No es pot llegir el certificat"
+
+msgid "Certificate must be PEM text"
+msgstr "El certificat ha de ser text PEM"
+
+msgid "Certificate file is too large"
+msgstr "El fitxer del certificat és massa gran"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"No es pot importar el certificat o la clau; utilitzeu un fitxer PEM de menys "
+"de 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Empresarial Wi-Fi"
@@ -1023,6 +1101,13 @@ msgstr "Activeu el Wi-Fi abans de cercar"
 msgid "Connection disappeared"
 msgstr "Ha fallat la connexió"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ha rebutjat {key} per a {name}. És possible que els camps anteriors "
+"ja s'hagin aplicat; reviseu la connexió."
+
 msgid "Not a networking operation"
 msgstr "No és una operació de xarxa"
 
@@ -1035,6 +1120,12 @@ msgstr "Cal autenticació"
 msgid "Invalid desktop preferences"
 msgstr "Preferències d'escriptori no vàlides"
 
+msgid "Invalid window rule"
+msgstr "Regla de finestra no vàlida"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Drecera de teclat no vàlida o duplicada"
+
 msgid "Missing parent directory"
 msgstr "Falta el directori principal"
 
@@ -1046,6 +1137,9 @@ msgstr "Cap pantalla connectada té un mode utilitzable"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Els espais entre finestres han d'estar entre 0 i 128 píxels"
+
+msgid "Incoming"
+msgstr "Entrants"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "La cerca de serveis Bluetooth necessita sdptool"
@@ -1113,6 +1207,15 @@ msgstr "Trieu menu o hidden a boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "La configuració d'arrencada està ocupada"
 
+msgid "Limited connectivity"
+msgstr "Connectivitat limitada"
+
+msgid "Disconnecting…"
+msgstr "S'està desconnectant…"
+
+msgid "Unknown"
+msgstr "Desconegut"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf no és disponible"
 
@@ -1126,15 +1229,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "L'àudio no és disponible"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · connectivitat limitada"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "S'està connectant a {name}"
 
@@ -1144,31 +1244,35 @@ msgstr "L'àudio no és disponible"
 msgid "Sound muted"
 msgstr "So"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volum {volume}%"
 
 msgid "External power"
 msgstr "Alimentació externa"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateria {percent}% · s'està carregant"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateria {percent}% · s'està descarregant"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateria {percent}% · carregada del tot"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateria {percent}% · no es carrega"
 
 msgid "Battery level unavailable"
 msgstr "El nivell de la bateria no és disponible"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Aquesta opció no és disponible per a aquest tipus de dispositiu"
+
+msgid "Pointer speed is out of range"
+msgstr "La velocitat del punter és fora de l’abast"
+
+msgid "Scroll speed is out of range"
+msgstr "La velocitat de desplaçament és fora de l’abast"
 
 msgid "Incomplete split"
 msgstr "Divisió incompleta"
@@ -1318,8 +1422,14 @@ msgstr "Escala, orientació o posició de la pantalla no vàlides"
 msgid "Choose an advertised display mode"
 msgstr "Trieu un mode de pantalla anunciat"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "El control VRR no està disponible en aquest compositor"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Desactiva el color de 6 bits abans d’activar HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "El mode de color sol·licitat no està disponible en aquesta pantalla"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "No hi ha modes Adaptive-Sync disponibles en aquesta connexió."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "L'SSID ha de contenir 1–32 bytes"
@@ -1356,6 +1466,12 @@ msgstr "Doneu a la connexió VPN un nom de fins a 64 caràcters"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "El punt final de la VPN no és un nom d'amfitrió o una adreça vàlids"
+
+msgid "{key} is not a valid value"
+msgstr "{key} no és un valor vàlid"
+
+msgid "The configuration is missing {required}"
+msgstr "A la configuració li falta {required}"
 
 msgid "Not a VPN action"
 msgstr "No és una acció de VPN"
@@ -1429,6 +1545,9 @@ msgstr "L'accés al maquinari del monitor necessita root"
 msgid "Invalid monitor request"
 msgstr "Mode no vàlid"
 
+msgid "Monitor operation failed ({status})"
+msgstr "L'operació del monitor ha fallat ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "El monitor ha retornat un interval de lluminositat no vàlid"
 
@@ -1442,8 +1561,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "El monitor no exposa un control editable per a aquesta funcionalitat"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "El monitor ha informat {actual} després de l'escriptura"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "El valor és fora de l'interval de control del monitor admès"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Cap resposta DDC/CI per DisplayPort MST. Comproveu la configuració de DDC/CI "
+"del monitor o proveu una connexió directa."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "El monitor s’ha desconnectat o ha canviat la seva identitat"
@@ -1460,11 +1589,18 @@ msgstr "El perfil conté una funcionalitat de monitor duplicada"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "El perfil conté una funcionalitat que no es pot restaurar"
 
+msgid "VCP {code} is unavailable"
+msgstr "El VCP {code} no està disponible"
+
 msgid "A driver operation is already running"
 msgstr "El servei de configuració ja s'està executant"
 
 msgid "PC setup is not pending"
 msgstr "No hi ha cap configuració d'equip pendent"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"No s’ha pogut llegir la versió del nucli d’arrencada del controlador gràfic"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Preparar l'initramfs de NVIDIA necessita root a x86_64"
@@ -1472,11 +1608,17 @@ msgstr "Preparar l'initramfs de NVIDIA necessita root a x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Falta el nucli de NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "El nucli d'arrencada {version} no té mòduls instal·lats coincidents"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Servei o camí de l'element no vàlid"
 
 msgid "Invalid initramfs path"
 msgstr "Servei o camí de l'element no vàlid"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Falta l’initramfs del controlador gràfic"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Migrar les entrades d'arrencada de NVIDIA necessita root"
@@ -1497,6 +1639,24 @@ msgstr "El generador del menú d'arrencada no ha produït cap entrada"
 msgid "The package database is unreadable"
 msgstr "La base de dades de paquets és il·legible"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Canviar de controladors gràfics requereix un sistema x86_64 instal·lat"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA no admet totes les targetes gràfiques NVIDIA detectades"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER encara no s’ha qualificat per a totes les targetes gràfiques NVIDIA "
+"detectades"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"El controlador gràfic seleccionat no és disponible temporalment al "
+"repositori de paquets"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "No s'ha pogut trobar l'entrada d'arrencada NVIDIA Standard"
 
@@ -1516,6 +1676,12 @@ msgstr "No s'han pogut llegir les entrades d'arrencada."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "El nucli no ha informat de cap desbloqueig per a aquesta GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ha rebutjat l'operació"
+
+msgid "{executable} timed out"
+msgstr "{executable} ha caducat"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "No hi ha cap regla d'autorització definida per a aquesta operació"
@@ -1602,6 +1768,42 @@ msgstr "No es poden inspeccionar els inhibidors d'energia del sistema"
 
 msgid "A running application is blocking this power action"
 msgstr "Una aplicació en execució està bloquejant aquesta acció d'energia"
+
+msgid "The driver refused the power limit"
+msgstr "El controlador ha refusat el límit de potència"
+
+msgid "Could not read back the power limit"
+msgstr "No s'ha pogut tornar a llegir el límit de potència"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "El maquinari no ha mantingut el límit de potència sol·licitat"
+
+msgid "Power limits are busy"
+msgstr "Els límits de potència estan ocupats"
+
+msgid "This power limit is no longer available"
+msgstr "Aquest límit de potència ja no és disponible"
+
+msgid "There is no original power limit to restore"
+msgstr "No hi ha cap límit de potència original per restaurar"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "El límit de potència sol·licitat és fora de l’abast ajustable"
+
+msgid "Could not save the original power limit"
+msgstr "No s'ha pogut desar el límit de potència original"
+
+msgid "The power management tool failed"
+msgstr "L’eina de gestió de l’energia ha fallat"
+
+msgid "The power management tool timed out"
+msgstr "L’eina de gestió de l’energia ha expirat"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "El controlador Ryzen SMU no és disponible"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} no és una impressora configurada"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Falta la pàgina de prova de CUPS en aquesta imatge"
@@ -1722,110 +1924,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Instal·la UFlinux en aquest ordinador"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Aquesta opció no és disponible per a aquest tipus de dispositiu"
+msgid "A PAM/elogind login session is required"
+msgstr "Cal una sessió d'inici de sessió PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "La velocitat del punter és fora de l’abast"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"L'instal·lador en viu ha sortit inesperadament. S'inicia l'escriptori."
 
-msgid "Scroll speed is out of range"
-msgstr "La velocitat de desplaçament és fora de l’abast"
+#~ msgid "remaining space"
+#~ msgstr "espai restant"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "No s’ha pogut llegir la versió del nucli d’arrencada del controlador gràfic"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux descarregarà el controlador NVIDIA. Reinicieu després de la "
+#~ "configuració per utilitzar-lo. El nucli original continua disponible al "
+#~ "menú d'arrencada."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Falta l’initramfs del controlador gràfic"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Canviar de controladors gràfics requereix un sistema x86_64 instal·lat"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA no admet totes les targetes gràfiques NVIDIA detectades"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER encara no s’ha qualificat per a totes les targetes gràfiques NVIDIA detectades"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "El controlador gràfic seleccionat no és disponible temporalment al repositori de paquets"
-
-msgid "The driver refused the power limit"
-msgstr "El controlador ha refusat el límit de potència"
-
-msgid "Could not read back the power limit"
-msgstr "No s'ha pogut tornar a llegir el límit de potència"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "El maquinari no ha mantingut el límit de potència sol·licitat"
-
-msgid "Power limits are busy"
-msgstr "Els límits de potència estan ocupats"
-
-msgid "This power limit is no longer available"
-msgstr "Aquest límit de potència ja no és disponible"
-
-msgid "There is no original power limit to restore"
-msgstr "No hi ha cap límit de potència original per restaurar"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "El límit de potència sol·licitat és fora de l’abast ajustable"
-
-msgid "Could not save the original power limit"
-msgstr "No s'ha pogut desar el límit de potència original"
-
-msgid "The power management tool failed"
-msgstr "L’eina de gestió de l’energia ha fallat"
-
-msgid "The power management tool timed out"
-msgstr "L’eina de gestió de l’energia ha expirat"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "El controlador Ryzen SMU no és disponible"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft i OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft i Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografia i disseny"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft i VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Maquetació i publicació"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft i PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Vídeo, animació i àudio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft i LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D i fabricació"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft i MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Oficina i productivitat"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft i NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Regla de finestra no vàlida"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Drecera de teclat no vàlida o duplicada"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Desactiva el color de 6 bits abans d’activar HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "El mode de color sol·licitat no està disponible en aquesta pantalla"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "El control VRR no està disponible en aquest compositor"

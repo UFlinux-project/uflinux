@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Kênh giữa các cửa sổ phải từ 0 đến 128 pixel"
 
+msgid "Incoming"
+msgstr "Đang đến"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Việc tìm dịch vụ Bluetooth cần có sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Cửa sổ"
 msgid "Area"
 msgstr "Vùng"
 
+msgid "No audio"
+msgstr "Không có âm thanh"
+
+msgid "System output"
+msgstr "Đầu ra hệ thống"
+
+msgid "Microphone"
+msgstr "Micrô"
+
+msgid "System output and microphone"
+msgstr "Đầu ra hệ thống và micro"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Hãy chọn power-saver, balanced hoặc performance"
 
@@ -91,8 +106,32 @@ msgstr "Hãy chọn boot_menu là menu hoặc hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Cấu hình khởi động đang bận"
 
+msgid "Missing video bus"
+msgstr "Không có bus video"
+
+msgid "Video pipeline timed out"
+msgstr "Hết thời gian chờ chuỗi video"
+
+msgid "No video received"
+msgstr "Không nhận được video"
+
+msgid "{program} is not installed"
+msgstr "{program} chưa được cài đặt"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Thiếu thư mục thời gian chạy PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Không thể kết nối tới PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Không thể bắt đầu ghi: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Trình ghi không ghi được video nào"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Đầu ghi thất bại (mã thoát {code})"
 
 msgid "Recording was interrupted"
 msgstr "Việc ghi hình đã bị gián đoạn"
@@ -100,86 +139,8 @@ msgstr "Việc ghi hình đã bị gián đoạn"
 msgid "Recorder exited before the request finished"
 msgstr "Trình ghi đã thoát trước khi yêu cầu hoàn tất"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "Chụp màn hình yêu cầu phiên Wayland có layer shell"
-
-msgid "No screen available"
-msgstr "Không có màn hình khả dụng"
-
-msgid "Capture failed"
-msgstr "Chụp màn hình thất bại"
-
-msgid "Capture was interrupted"
-msgstr "Việc chụp đã bị gián đoạn"
-
-msgid "Screen recording"
-msgstr "Ghi hình màn hình"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "Đang lưu dưới dạng MP4 vì không có bộ mã hóa phần cứng WebM."
-
-msgid "--delay needs a value"
-msgstr "--delay cần một giá trị"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "độ trễ không hợp lệ: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "độ trễ phải tối đa {max} giây"
-
-msgid "--target needs a value"
-msgstr "--target cần một giá trị"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target cần --screenshot hoặc --record"
-
-msgid "Start Recording"
-msgstr "Bắt đầu ghi"
-
-msgid "Capture"
-msgstr "Chụp"
-
-msgid "Screenshot"
-msgstr "Chụp màn hình"
-
-msgid "Record"
-msgstr "Ghi"
-
-msgid "Drag to select an area"
-msgstr "Kéo để chọn một vùng"
-
-msgid "Finding windows…"
-msgstr "Đang tìm cửa sổ…"
-
-msgid "Cancel"
-msgstr "Hủy"
-
-msgid "No windows available"
-msgstr "Không có cửa sổ khả dụng"
-
-msgid "Bad GetState reply"
-msgstr "Phản hồi GetState không hợp lệ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Chụp màn hình"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Chụp màn hình hoặc ghi màn hình"
-
-msgid "No audio"
-msgstr "Không có âm thanh"
-
-msgid "System output"
-msgstr "Đầu ra hệ thống"
-
-msgid "Microphone"
-msgstr "Micrô"
-
-msgid "System output and microphone"
-msgstr "Đầu ra hệ thống và micro"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Phản hồi không như mong đợi từ trình ghi: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -190,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -216,8 +178,62 @@ msgstr ""
 "Ảnh chụp và bản ghi dùng thư mục đã định trong Cài đặt.\n"
 "Điều khiển việc ghi hình từ thanh tác vụ."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "Chụp màn hình yêu cầu phiên Wayland có layer shell"
+
+msgid "No screen available"
+msgstr "Không có màn hình khả dụng"
+
+msgid "Capture failed"
+msgstr "Chụp màn hình thất bại"
+
+msgid "Capture was interrupted"
+msgstr "Việc chụp đã bị gián đoạn"
+
+msgid "Screen recording"
+msgstr "Ghi hình màn hình"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "Đang lưu dưới dạng MP4 vì không có bộ mã hóa phần cứng WebM."
+
+msgid "--delay needs a value"
+msgstr "--delay cần một giá trị"
+
+msgid "invalid delay: {value}"
+msgstr "độ trễ không hợp lệ: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "độ trễ phải tối đa {max} giây"
+
+msgid "--target needs a value"
+msgstr "--target cần một giá trị"
+
+msgid "unknown option: {option}"
+msgstr "tùy chọn không xác định: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target cần --screenshot hoặc --record"
+
+msgid "unknown target: {target}"
+msgstr "đích không xác định: {target}"
+
+msgid "Drag to select an area"
+msgstr "Kéo để chọn một vùng"
+
+msgid "Start Recording"
+msgstr "Bắt đầu ghi"
+
+msgid "Capture"
+msgstr "Chụp"
+
 msgid "Display"
 msgstr "Màn hình"
+
+msgid "Screenshot"
+msgstr "Chụp màn hình"
+
+msgid "Record"
+msgstr "Ghi"
 
 msgid "Capture options"
 msgstr "Tùy chọn chụp"
@@ -230,3 +246,151 @@ msgstr "Độ trễ (giây)"
 
 msgid "Audio"
 msgstr "Âm thanh"
+
+msgid "Cancel"
+msgstr "Hủy"
+
+msgid "Finding windows…"
+msgstr "Đang tìm cửa sổ…"
+
+msgid "Window discovery was interrupted"
+msgstr "Việc dò tìm cửa sổ đã bị gián đoạn"
+
+msgid "No windows available"
+msgstr "Không có cửa sổ khả dụng"
+
+msgid "Bad GetState reply"
+msgstr "Phản hồi GetState không hợp lệ"
+
+msgid "A screen recording is already running"
+msgstr "Một bản ghi màn hình đang chạy"
+
+msgid "Missing session object"
+msgstr "Thiếu đối tượng phiên"
+
+msgid "Missing display connector"
+msgstr "Thiếu cổng màn hình"
+
+msgid "Missing stream object"
+msgstr "Thiếu đối tượng luồng"
+
+msgid "Capture source disappeared"
+msgstr "Nguồn chụp đã biến mất"
+
+msgid "PipeWire stream unavailable"
+msgstr "Luồng PipeWire không khả dụng"
+
+msgid "Missing video pipeline"
+msgstr "Thiếu chuỗi xử lý video"
+
+msgid "Missing video output"
+msgstr "Thiếu đầu ra video"
+
+msgid "Missing crop filter"
+msgstr "Thiếu bộ lọc cắt"
+
+msgid "Missing video canvas"
+msgstr "Thiếu vùng vẽ video"
+
+msgid "Missing crop input"
+msgstr "Thiếu đầu vào cắt"
+
+msgid "Untitled window"
+msgstr "Cửa sổ không có tiêu đề"
+
+msgid "The selected window was closed"
+msgstr "Cửa sổ đã chọn đã bị đóng"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Không mã hóa được ảnh chụp màn hình WebP"
+
+msgid "Invalid window list"
+msgstr "Danh sách cửa sổ không hợp lệ"
+
+msgid "Capture cancelled"
+msgstr "Ảnh chụp màn hình đã hủy"
+
+msgid "PipeWire frame unavailable"
+msgstr "Không có khung hình PipeWire"
+
+msgid "Invalid window crop"
+msgstr "Vùng cắt cửa sổ không hợp lệ"
+
+msgid "Frame exceeds capture limit"
+msgstr "Khung hình vượt giới hạn chụp"
+
+msgid "Invalid window stride"
+msgstr "Bước ảnh cửa sổ không hợp lệ"
+
+msgid "Missing capture pipeline"
+msgstr "Thiếu chuỗi quay phim"
+
+msgid "Missing frame sink"
+msgstr "Không có đích khung hình"
+
+msgid "No frame format"
+msgstr "Không có định dạng khung hình"
+
+msgid "No frame"
+msgstr "Không có khung hình"
+
+msgid "Invalid capture region"
+msgstr "Vùng quay không hợp lệ"
+
+msgid "Truncated PipeWire frame"
+msgstr "Khung PipeWire bị cắt ngắn"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Không thể chụp cửa sổ trên bộ hòa ảnh này"
+
+msgid "Window capture unavailable"
+msgstr "Không thể chụp cửa sổ"
+
+msgid "Screen capture unavailable"
+msgstr "Không thể chụp màn hình"
+
+msgid "The selected screen is unavailable"
+msgstr "Màn hình đã chọn không khả dụng"
+
+msgid "Image capture unavailable"
+msgstr "Không thể chụp ảnh"
+
+msgid "Shared memory unavailable"
+msgstr "Bộ nhớ dùng chung không khả dụng"
+
+msgid "Source exceeds capture size limit"
+msgstr "Nguồn vượt quá giới hạn kích thước chụp"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Nguồn vượt quá giới hạn xem trước khi thiếu bộ nhớ"
+
+msgid "Unsupported capture format"
+msgstr "Định dạng chụp không được hỗ trợ"
+
+msgid "Capture stopped"
+msgstr "Tiến trình chụp đã dừng"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Không thể cấp phát bộ đệm chụp"
+
+msgid "Cannot map capture buffer"
+msgstr "Không thể ánh xạ bộ đệm chụp"
+
+msgid "Unsupported capture transform"
+msgstr "Phép biến đổi chụp không được hỗ trợ"
+
+msgid "Cancelled"
+msgstr "Đã hủy"
+
+msgid "Capture timed out"
+msgstr "Hết thời gian chụp"
+
+msgid "Wayland disconnected"
+msgstr "Wayland đã ngắt kết nối"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Chụp màn hình"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Chụp màn hình hoặc ghi màn hình"

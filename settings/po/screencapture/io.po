@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Fenestro-intervali devas esar inter 0 e 128 pikseli"
 
+msgid "Incoming"
+msgstr "Venanta"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "La serchado di Bluetooth-serviadi postulas sdptool"
 
@@ -69,6 +72,18 @@ msgstr "Fenestro"
 msgid "Area"
 msgstr "Areo"
 
+msgid "No audio"
+msgstr "Nula audio"
+
+msgid "System output"
+msgstr "Exito dil sistemo"
+
+msgid "Microphone"
+msgstr "Mikrofono"
+
+msgid "System output and microphone"
+msgstr "Exito dil sistemo e mikrofono"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Selektez power-saver, balanced o performance"
 
@@ -90,14 +105,79 @@ msgstr "Selektez menu o hidden por boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Boot-konfigurado esas okupata"
 
+msgid "Missing video bus"
+msgstr "Mankas video-buso"
+
+msgid "Video pipeline timed out"
+msgstr "Video-kanalo tempor ecesis"
+
+msgid "No video received"
+msgstr "Ne video recvita"
+
+msgid "{program} is not installed"
+msgstr "{program} ne esas instalita"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Mankas l'exequido-direktorio di PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "On ne povas konectar a PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "On ne povas komencar la registrilo: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "La registrilo ne skribis ulana video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "La registrilo ne sucesis (ekiro {code})"
 
 msgid "Recording was interrupted"
 msgstr "La registrado esis interruptita"
 
 msgid "Recorder exited before the request finished"
 msgstr "La registrilo finis ante ol la peto kompleteskis"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Neexpectita respondo dil registrilo: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ekranokapturi e registrado di ekrano\n"
+"\n"
+"Uzo:\n"
+"  uflinux-screencapture [options]                Montrar la selektilo di "
+"kapturo\n"
+"  uflinux-screencapture --screenshot [options]   Kaptar ekrano\n"
+"  uflinux-screencapture --record [options]       Komencar registrado\n"
+"\n"
+"Opcioni:\n"
+"  --target screen|window|area   Selektez la objekto di kapturo (defaŭlte: de "
+"konfiguri)\n"
+"  --delay SECONDS               Plua retardo ante kapturo (max 30)\n"
+"  --stop                        Haltigar la aktiva registrado\n"
+"  --silent                      Ne monstrar notification dum eroro\n"
+"  -h, --help                    Montrar ca helpo\n"
+"\n"
+"Ekranokapturi e registradi uzas la dosieruyo agordita en Konfiguri.\n"
+"Kontrolez la registrado de la taskobreto."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "La kapturo di ekrano postulas sesiono Wayland kun layer shell"
@@ -120,19 +200,26 @@ msgstr "Salvar kande MP4 pro ke nula hardvara kodilo WebM esas disponebla."
 msgid "--delay needs a value"
 msgstr "--delay bezonas valoro"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "nevalida prokrasto: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "prokrasto devas esar maxime {max} sekundi"
 
 msgid "--target needs a value"
 msgstr "--target bezonas valoro"
 
+msgid "unknown option: {option}"
+msgstr "nekonocata opcio: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target bezonas --screenshot o --record"
+
+msgid "unknown target: {target}"
+msgstr "nekonocata celo: {target}"
+
+msgid "Drag to select an area"
+msgstr "Trakto por choizar areo"
 
 msgid "Start Recording"
 msgstr "Komencar skiribituri"
@@ -140,83 +227,14 @@ msgstr "Komencar skiribituri"
 msgid "Capture"
 msgstr "Prendar"
 
+msgid "Display"
+msgstr "Montrajo"
+
 msgid "Screenshot"
 msgstr "Skiribituri"
 
 msgid "Record"
 msgstr "Skiribituri"
-
-msgid "Drag to select an area"
-msgstr "Trakto por choizar areo"
-
-msgid "Finding windows…"
-msgstr "Trovar fenestri…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Abrogez"
-
-msgid "No windows available"
-msgstr "Nula fenestri disponebla"
-
-msgid "Bad GetState reply"
-msgstr "Malbona GetState respondo"
-
-msgid "Screen Capture"
-msgstr "Ekran-skiribituri"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Prendar skiribituri o skiribituri la ekran"
-
-msgid "No audio"
-msgstr "Nula audio"
-
-msgid "System output"
-msgstr "Exito dil sistemo"
-
-msgid "Microphone"
-msgstr "Mikrofono"
-
-msgid "System output and microphone"
-msgstr "Exito dil sistemo e mikrofono"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ekranokapturi e registrado di ekrano\n"
-"\n"
-"Uzo:\n"
-"  uflinux-screencapture [options]                Montrar la selektilo di kapturo\n"
-"  uflinux-screencapture --screenshot [options]   Kaptar ekrano\n"
-"  uflinux-screencapture --record [options]       Komencar registrado\n"
-"\n"
-"Opcioni:\n"
-"  --target screen|window|area   Selektez la objekto di kapturo (defaŭlte: de konfiguri)\n"
-"  --delay SECONDS               Plua retardo ante kapturo (max 30)\n"
-"  --stop                        Haltigar la aktiva registrado\n"
-"  --silent                      Ne monstrar notification dum eroro\n"
-"  -h, --help                    Montrar ca helpo\n"
-"\n"
-"Ekranokapturi e registradi uzas la dosieruyo agordita en Konfiguri.\n"
-"Kontrolez la registrado de la taskobreto."
-
-msgid "Display"
-msgstr "Montrajo"
 
 msgid "Capture options"
 msgstr "Opcioni di kapturo"
@@ -229,3 +247,151 @@ msgstr "Retardo (sekundi)"
 
 msgid "Audio"
 msgstr "Sono"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Abrogez"
+
+msgid "Finding windows…"
+msgstr "Trovar fenestri…"
+
+msgid "Window discovery was interrupted"
+msgstr "La detekto di fenestri es interruptita"
+
+msgid "No windows available"
+msgstr "Nula fenestri disponebla"
+
+msgid "Bad GetState reply"
+msgstr "Malbona GetState respondo"
+
+msgid "A screen recording is already running"
+msgstr "Ekran-registrado ja funcionas"
+
+msgid "Missing session object"
+msgstr "Objekto di sesiono mankas"
+
+msgid "Missing display connector"
+msgstr "Mankas la monitoro-konektilo"
+
+msgid "Missing stream object"
+msgstr "Objekto di fluo mankas"
+
+msgid "Capture source disappeared"
+msgstr "La kaptado-fonto disparis"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire-fluo ne disponebla"
+
+msgid "Missing video pipeline"
+msgstr "Mankas la video-kanalo"
+
+msgid "Missing video output"
+msgstr "Mankas la video-eliro"
+
+msgid "Missing crop filter"
+msgstr "Mankas la sekco-filtilo"
+
+msgid "Missing video canvas"
+msgstr "Mankas la video-telo"
+
+msgid "Missing crop input"
+msgstr "Mankas la sekco-eniro"
+
+msgid "Untitled window"
+msgstr "Fenestro sen titulo"
+
+msgid "The selected window was closed"
+msgstr "La elektita fenestro esis klozita"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Ne povis kodifar la ekran-shuto WebP"
+
+msgid "Invalid window list"
+msgstr "Ne-valida fenestro-listo"
+
+msgid "Capture cancelled"
+msgstr "Kaptito nuligita"
+
+msgid "PipeWire frame unavailable"
+msgstr "Kadro di PipeWire ne esas disponebla"
+
+msgid "Invalid window crop"
+msgstr "Ne-valida fenestro-sekco"
+
+msgid "Frame exceeds capture limit"
+msgstr "La kadro superkas la kapto-limito"
+
+msgid "Invalid window stride"
+msgstr "Paso di fenestro nevalida"
+
+msgid "Missing capture pipeline"
+msgstr "Mankas la kaptado-kanalo"
+
+msgid "Missing frame sink"
+msgstr "Mankas la kadro-ricevilo"
+
+msgid "No frame format"
+msgstr "Ne kadro-formato"
+
+msgid "No frame"
+msgstr "Ne kadro"
+
+msgid "Invalid capture region"
+msgstr "Nevalida kaptado-regiono"
+
+msgid "Truncated PipeWire frame"
+msgstr "Kadro di PipeWire tranche"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "La kapturo di fenestri ne esas disponebla sur ca kompozilo"
+
+msgid "Window capture unavailable"
+msgstr "La kapturo di fenestri ne esas disponebla"
+
+msgid "Screen capture unavailable"
+msgstr "La kapturo di ekrano ne esas disponebla"
+
+msgid "The selected screen is unavailable"
+msgstr "La elektita ekrano ne esas disponebla"
+
+msgid "Image capture unavailable"
+msgstr "La kapturo di imaji ne esas disponebla"
+
+msgid "Shared memory unavailable"
+msgstr "La komuna memorio ne esas disponebla"
+
+msgid "Source exceeds capture size limit"
+msgstr "La fonto superas la limito di grandeso di kapturo"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "La fonto superas la limito di prevido kun poka memorio"
+
+msgid "Unsupported capture format"
+msgstr "Ne suportata formato di kapturo"
+
+msgid "Capture stopped"
+msgstr "Kapturo arrestis"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Ne eblas asignar la buffero di kapturo"
+
+msgid "Cannot map capture buffer"
+msgstr "Ne eblas mapar la buffero di kapturo"
+
+msgid "Unsupported capture transform"
+msgstr "Ne suportata transformo di kapturo"
+
+msgid "Cancelled"
+msgstr "Nuligita"
+
+msgid "Capture timed out"
+msgstr "La kapturo expiradis"
+
+msgid "Wayland disconnected"
+msgstr "Wayland diskoektita"
+
+msgid "Screen Capture"
+msgstr "Ekran-skiribituri"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Prendar skiribituri o skiribituri la ekran"

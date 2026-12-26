@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Divê valahiyên pencreyan di navbera 0 û 128 piksel de bin"
 
+msgid "Incoming"
+msgstr "Tê"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Lêgerîna karûbarên Bluetooth sdptool dixwaze"
 
@@ -70,6 +73,18 @@ msgstr "Pencere"
 msgid "Area"
 msgstr "Herêm"
 
+msgid "No audio"
+msgstr "Deng tune"
+
+msgid "System output"
+msgstr "Derketina sîstemê"
+
+msgid "Microphone"
+msgstr "Mîkrofon"
+
+msgid "System output and microphone"
+msgstr "Derketina sîstemê û mîkrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Parastina hêzê, hevseng an performansê hilbijêre"
 
@@ -91,14 +106,86 @@ msgstr "Ji boot_menu re menu an hidden hilbijêre"
 msgid "Boot configuration has not been read yet"
 msgstr "Veavakirina bootê mijûl e"
 
+msgid "Missing video bus"
+msgstr "Rêça vîdyoyê tune ye"
+
+msgid "Video pipeline timed out"
+msgstr "Rêça vîdyoyê dema xwe qedand"
+
+msgid "No video received"
+msgstr "Vîdyo nehatiye wergirtin"
+
+msgid "{program} is not installed"
+msgstr "{program} nehatiye sazkirin"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Rêgeha dema xebitînê ya PipeWire tune ye"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Bê girêdana PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Destpêkirina tomarker nabe: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Tomarker qet vîdyo nenivîsand"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Markarker bi ser neket (derketin {code})"
 
 msgid "Recording was interrupted"
 msgstr "Tomarkirin qut bû"
 
 msgid "Recorder exited before the request finished"
 msgstr "Tomarkirin berî ku daxwaz qediya derket"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Bersiva neçaverêkirî ya tomarker: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - wêneya ekranê û tomarkirina ekranê\n"
+"\n"
+"Bikaranîn:\n"
+"                                                   uflinux-screencapture "
+"[options]                Hilbijêra girtinê nîşan bide\n"
+"                                                   uflinux-screencapture --"
+"screenshot [options]   Wêneya ekranê bigire\n"
+"                                                   uflinux-screencapture --"
+"record [options]       Tomarkirinê dest pê bike\n"
+"\n"
+"Vebijark:\n"
+"                                   --target screen|window|area   Armanca "
+"girtinê hilbijêre (standard: ji mîhengan)\n"
+"                                   --delay SECONDS               "
+"Derengketina zêde berî girtinê (herî zêde 30)\n"
+"                                   --stop                        Tomarkirina "
+"çalak rawestîne\n"
+"                                   --silent                      Di "
+"bindestbûnê de agahiyê nîşan nede\n"
+"                                   -h, --help                    Ev alîkarî "
+"nîşan bide\n"
+"\n"
+"Wêneyên ekranê û tomarkirin peldanka ku di Mîhengan de hatiye mîhengkirin bi "
+"kar tînin.\n"
+"Tomarkirinê ji bara erkê birêve bibe."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Girtina dîmenê seanseke Wayland a bi layer shell dixwaze"
@@ -121,19 +208,26 @@ msgstr "Weke MP4 tê parastin ji ber ku kodkerê doneriyê yê WebM tune ye."
 msgid "--delay needs a value"
 msgstr "--delay hewceye ku nirxek hebe"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "derengmayîna nederbasdar: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "divê derengmayîn herî zêde {max} çirke be"
 
 msgid "--target needs a value"
 msgstr "--target hewceye ku nirxek hebe"
 
+msgid "unknown option: {option}"
+msgstr "vebijarka nenas: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target hewceye ku --screenshot an jî --record hebe"
+
+msgid "unknown target: {target}"
+msgstr "armanca nenas: {target}"
+
+msgid "Drag to select an area"
+msgstr "Ji bo hilbijartina herêmekî bikişîne"
 
 msgid "Start Recording"
 msgstr "Tomarkirinê dest pê bike"
@@ -141,83 +235,14 @@ msgstr "Tomarkirinê dest pê bike"
 msgid "Capture"
 msgstr "Bigire"
 
+msgid "Display"
+msgstr "Dîmender"
+
 msgid "Screenshot"
 msgstr "Wêneya dîmenê"
 
 msgid "Record"
 msgstr "Tomar bike"
-
-msgid "Drag to select an area"
-msgstr "Ji bo hilbijartina herêmekî bikişîne"
-
-msgid "Finding windows…"
-msgstr "Penceran dibin…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Betal"
-
-msgid "No windows available"
-msgstr "Pencereyek tune"
-
-msgid "Bad GetState reply"
-msgstr "Bersiva GetState a xerab"
-
-msgid "Screen Capture"
-msgstr "Girtina Dîmenê"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Wêneyek dîmenê bigire an jî dîmenê tomar bike"
-
-msgid "No audio"
-msgstr "Deng tune"
-
-msgid "System output"
-msgstr "Derketina sîstemê"
-
-msgid "Microphone"
-msgstr "Mîkrofon"
-
-msgid "System output and microphone"
-msgstr "Derketina sîstemê û mîkrofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - wêneya ekranê û tomarkirina ekranê\n"
-"\n"
-"Bikaranîn:\n"
-"                                                   uflinux-screencapture [options]                Hilbijêra girtinê nîşan bide\n"
-"                                                   uflinux-screencapture --screenshot [options]   Wêneya ekranê bigire\n"
-"                                                   uflinux-screencapture --record [options]       Tomarkirinê dest pê bike\n"
-"\n"
-"Vebijark:\n"
-"                                   --target screen|window|area   Armanca girtinê hilbijêre (standard: ji mîhengan)\n"
-"                                   --delay SECONDS               Derengketina zêde berî girtinê (herî zêde 30)\n"
-"                                   --stop                        Tomarkirina çalak rawestîne\n"
-"                                   --silent                      Di bindestbûnê de agahiyê nîşan nede\n"
-"                                   -h, --help                    Ev alîkarî nîşan bide\n"
-"\n"
-"Wêneyên ekranê û tomarkirin peldanka ku di Mîhengan de hatiye mîhengkirin bi kar tînin.\n"
-"Tomarkirinê ji bara erkê birêve bibe."
-
-msgid "Display"
-msgstr "Dîmender"
 
 msgid "Capture options"
 msgstr "Vebijarkên girtinê"
@@ -230,3 +255,151 @@ msgstr "Derengketin (çirke)"
 
 msgid "Audio"
 msgstr "Deng"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Betal"
+
+msgid "Finding windows…"
+msgstr "Penceran dibin…"
+
+msgid "Window discovery was interrupted"
+msgstr "Vedîtina pencereyan hate rawestandin"
+
+msgid "No windows available"
+msgstr "Pencereyek tune"
+
+msgid "Bad GetState reply"
+msgstr "Bersiva GetState a xerab"
+
+msgid "A screen recording is already running"
+msgstr "Tomarkirina ekranê jixwe tê meşandin"
+
+msgid "Missing session object"
+msgstr "Obyektiya heyamê tune ye"
+
+msgid "Missing display connector"
+msgstr "Girêdera dîmenderê tune ye"
+
+msgid "Missing stream object"
+msgstr "Obyektiya herikînê tune ye"
+
+msgid "Capture source disappeared"
+msgstr "Çavkaniya girtinê winda bû"
+
+msgid "PipeWire stream unavailable"
+msgstr "Herika PipeWire ne berdest e"
+
+msgid "Missing video pipeline"
+msgstr "Rêça vîdyoyê tune ye"
+
+msgid "Missing video output"
+msgstr "Derdana vîdyoyê tune ye"
+
+msgid "Missing crop filter"
+msgstr "Filtirê birînê tune ye"
+
+msgid "Missing video canvas"
+msgstr "Tuvala vîdyoyê tune ye"
+
+msgid "Missing crop input"
+msgstr "Têketina birînê tune ye"
+
+msgid "Untitled window"
+msgstr "Pencereya bêsernav"
+
+msgid "The selected window was closed"
+msgstr "Pencereya hilbijartî hat girtin"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Wêneyê ekranê yê WebP nekarî were kodkirin"
+
+msgid "Invalid window list"
+msgstr "Rêza paceyan ne derbasdar e"
+
+msgid "Capture cancelled"
+msgstr "Girtina ekranê hate betal kirin"
+
+msgid "PipeWire frame unavailable"
+msgstr "Çarçoveya PipeWire tune ye"
+
+msgid "Invalid window crop"
+msgstr "Birîna paceyê ne derbasdar e"
+
+msgid "Frame exceeds capture limit"
+msgstr "Çarçoveya ji sînorê girtinê zêdetir e"
+
+msgid "Invalid window stride"
+msgstr "Rêça paceyê ne derbasdar e"
+
+msgid "Missing capture pipeline"
+msgstr "Rêça girtinê tune ye"
+
+msgid "Missing frame sink"
+msgstr "Wergirê çarçoveyê tune ye"
+
+msgid "No frame format"
+msgstr "Ti formatê çarçoveyê tune"
+
+msgid "No frame"
+msgstr "Çarçove tune"
+
+msgid "Invalid capture region"
+msgstr "Qada girtinê ne derbasdar e"
+
+msgid "Truncated PipeWire frame"
+msgstr "Çarçoveya PipeWire birî ye"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Girtina pencereyê li ser vê kompozîtorê ne berdest e"
+
+msgid "Window capture unavailable"
+msgstr "Girtina pencereyê ne berdest e"
+
+msgid "Screen capture unavailable"
+msgstr "Girtina dîmenê ne berdest e"
+
+msgid "The selected screen is unavailable"
+msgstr "Dîmena hilbijartî ne berdest e"
+
+msgid "Image capture unavailable"
+msgstr "Girtina wêneyan ne berdest e"
+
+msgid "Shared memory unavailable"
+msgstr "Bîra hevpar ne berdest e"
+
+msgid "Source exceeds capture size limit"
+msgstr "Çavkanî sînorê mezinahiya girtinê derbas dike"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Çavkanî sînorê pêşdîtinê yê bîra kêm derbas dike"
+
+msgid "Unsupported capture format"
+msgstr "Formata girtinê nayê piştgirîkirin"
+
+msgid "Capture stopped"
+msgstr "Girtin hat rawestandin"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Tampona girtinê nayê veqetandin"
+
+msgid "Cannot map capture buffer"
+msgstr "Tampona girtinê nayê nexşekirin"
+
+msgid "Unsupported capture transform"
+msgstr "Veguherîna girtinê nayê piştgirîkirin"
+
+msgid "Cancelled"
+msgstr "Betalkirî"
+
+msgid "Capture timed out"
+msgstr "Demê girtinê derbas bû"
+
+msgid "Wayland disconnected"
+msgstr "Wayland hate qutkirin"
+
+msgid "Screen Capture"
+msgstr "Girtina Dîmenê"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Wêneyek dîmenê bigire an jî dîmenê tomar bike"

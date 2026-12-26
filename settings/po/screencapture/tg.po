@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Фосилаи равзанаҳо бояд байни 0 ва 128 пиксел бошад"
 
+msgid "Incoming"
+msgstr "воридшаванда"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Ҷустуҷӯи хизматрасониҳои Bluetooth sdptool-ро талаб мекунад"
 
@@ -70,6 +73,18 @@ msgstr "Пешрафта"
 msgid "Area"
 msgstr "Минтақа"
 
+msgid "No audio"
+msgstr "Аудио нест"
+
+msgid "System output"
+msgstr "Баромади система"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "System output and microphone"
+msgstr "Баромади система ва микрофон"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Сарфаҷаи барқ, мутавозин ё иҷроро интихоб кунед"
 
@@ -91,14 +106,78 @@ msgstr "Барои boot_menu интихоб кунед: menu ё hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Танзими боркунӣ машғул аст"
 
+msgid "Missing video bus"
+msgstr "Автобуси видео мавҷуд нест"
+
+msgid "Video pipeline timed out"
+msgstr "Қубури видео аз муҳлат гузашт"
+
+msgid "No video received"
+msgstr "Видео гирифта нашуд"
+
+msgid "{program} is not installed"
+msgstr "{program} насб нашудааст"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Директорияи иҷроии PipeWire мавҷуд нест"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PайпВире пайвастшавӣ ғайриимкон: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Сабткашро оғоз кардан ғайриимкон: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Барномаи сабткунӣ ҳеҷ гуна видео навишт"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Сабткаш ноком шуд (баромад {code})"
 
 msgid "Recording was interrupted"
 msgstr "Сабт қатъ шуд"
 
 msgid "Recorder exited before the request finished"
 msgstr "Барномаи сабткунӣ пеш аз охиршавии дархост хориҷ шуд"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Ҷавоби ғайричашмдошти сабткунанда: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - гирифтани акси экран ва сабти экран\n"
+"\n"
+"Истифода:\n"
+"  uflinux-screencapture [options]                Намоиши интихобгари сабт\n"
+"  uflinux-screencapture --screenshot [options]   Гирифтани акси экран\n"
+"  uflinux-screencapture --record [options]       Оғози сабт\n"
+"\n"
+"Имконот:\n"
+"  --target screen|window|area   Интихоби ҳадафи сабт (пешфарз: аз танзимот)\n"
+"  --delay SECONDS               Таъхири иловагӣ пеш аз сабт (ҳадди аксар "
+"30)\n"
+"  --stop                        Қатъ кардани сабти фаъол\n"
+"  --silent                      Ҳангоми нокомӣ огоҳинома нишон дода нашавад\n"
+"  -h, --help                    Намоиши ин кӯмак\n"
+"\n"
+"Аксҳои экран ва сабтҳо дар ҷузвдони Танзимот нигоҳ дошта мешаванд.\n"
+"Сабтро аз навори вазифаҳо идора кунед."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Гирифтани экран ба сессияи Wayland бо layer shell ниёз дорад"
@@ -121,19 +200,26 @@ msgstr "Захира кардан ҳамчун MP4, зеро коди аппар
 msgid "--delay needs a value"
 msgstr "--delay ба қиммат ниёз дорад"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "таъхири нодуруст: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "таъхир бояд ҳадди аксар {max} сония бошад"
 
 msgid "--target needs a value"
 msgstr "--target ба қиммат ниёз дорад"
 
+msgid "unknown option: {option}"
+msgstr "гузинаи номаълум: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target ба --screenshot ё --record ниёз дорад"
+
+msgid "unknown target: {target}"
+msgstr "ҳадафи номаълум: {target}"
+
+msgid "Drag to select an area"
+msgstr "Барои интихоби минтақа кашед"
 
 msgid "Start Recording"
 msgstr "Оғози сабт"
@@ -141,83 +227,14 @@ msgstr "Оғози сабт"
 msgid "Capture"
 msgstr "Сабт"
 
+msgid "Display"
+msgstr "Дисплей"
+
 msgid "Screenshot"
 msgstr "Скриншот"
 
 msgid "Record"
 msgstr "Сабт"
-
-msgid "Drag to select an area"
-msgstr "Барои интихоби минтақа кашед"
-
-msgid "Finding windows…"
-msgstr "Ҷустуҷӯи пешрафтаҳо…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Бекор кардан"
-
-msgid "No windows available"
-msgstr "Пешрафтаҳои дастрас нест"
-
-msgid "Bad GetState reply"
-msgstr "Ҷавоби нодурусти GetState"
-
-msgid "Screen Capture"
-msgstr "Сабти экран"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Скриншот гиред ё экранро сабт кунед"
-
-msgid "No audio"
-msgstr "Аудио нест"
-
-msgid "System output"
-msgstr "Баромади система"
-
-msgid "Microphone"
-msgstr "Микрофон"
-
-msgid "System output and microphone"
-msgstr "Баромади система ва микрофон"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - гирифтани акси экран ва сабти экран\n"
-"\n"
-"Истифода:\n"
-"  uflinux-screencapture [options]                Намоиши интихобгари сабт\n"
-"  uflinux-screencapture --screenshot [options]   Гирифтани акси экран\n"
-"  uflinux-screencapture --record [options]       Оғози сабт\n"
-"\n"
-"Имконот:\n"
-"  --target screen|window|area   Интихоби ҳадафи сабт (пешфарз: аз танзимот)\n"
-"  --delay SECONDS               Таъхири иловагӣ пеш аз сабт (ҳадди аксар 30)\n"
-"  --stop                        Қатъ кардани сабти фаъол\n"
-"  --silent                      Ҳангоми нокомӣ огоҳинома нишон дода нашавад\n"
-"  -h, --help                    Намоиши ин кӯмак\n"
-"\n"
-"Аксҳои экран ва сабтҳо дар ҷузвдони Танзимот нигоҳ дошта мешаванд.\n"
-"Сабтро аз навори вазифаҳо идора кунед."
-
-msgid "Display"
-msgstr "Дисплей"
 
 msgid "Capture options"
 msgstr "Имконоти сабт"
@@ -230,3 +247,151 @@ msgstr "Таъхир (сония)"
 
 msgid "Audio"
 msgstr "Аудио"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Бекор кардан"
+
+msgid "Finding windows…"
+msgstr "Ҷустуҷӯи пешрафтаҳо…"
+
+msgid "Window discovery was interrupted"
+msgstr "Ҷустуҷӯи тирезаҳо қатъ шуд"
+
+msgid "No windows available"
+msgstr "Пешрафтаҳои дастрас нест"
+
+msgid "Bad GetState reply"
+msgstr "Ҷавоби нодурусти GetState"
+
+msgid "A screen recording is already running"
+msgstr "Сабти экран аллакай иҷро мешавад"
+
+msgid "Missing session object"
+msgstr "Ҷисми ҷаласа вуҷуд надорад"
+
+msgid "Missing display connector"
+msgstr "Пайвастгари дисплей мавҷуд нест"
+
+msgid "Missing stream object"
+msgstr "Ҷисми ҷараён вуҷуд надорад"
+
+msgid "Capture source disappeared"
+msgstr "Манбаи гирифтан нест шуд"
+
+msgid "PipeWire stream unavailable"
+msgstr "Ҷараёни PipeWire дастрас нест"
+
+msgid "Missing video pipeline"
+msgstr "Қубури видео мавҷуд нест"
+
+msgid "Missing video output"
+msgstr "Баромади видео мавҷуд нест"
+
+msgid "Missing crop filter"
+msgstr "Филтри буриш мавҷуд нест"
+
+msgid "Missing video canvas"
+msgstr "Сатҳи видео мавҷуд нест"
+
+msgid "Missing crop input"
+msgstr "Воридоти буриш мавҷуд нест"
+
+msgid "Untitled window"
+msgstr "Патраи беном"
+
+msgid "The selected window was closed"
+msgstr "Равзанаи интихобшуда пӯшида шуд"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Скриншот ҳамчун WebP кодгузорӣ нашуд"
+
+msgid "Invalid window list"
+msgstr "Рӯйхати тирезаҳо нодуруст аст"
+
+msgid "Capture cancelled"
+msgstr "Гирии экран бекор шуд"
+
+msgid "PipeWire frame unavailable"
+msgstr "Кадри PipeWire мавҷуд нест"
+
+msgid "Invalid window crop"
+msgstr "Буриши тиреза нодуруст"
+
+msgid "Frame exceeds capture limit"
+msgstr "Кадри аз ҳадди гирифтани экран зиёд аст"
+
+msgid "Invalid window stride"
+msgstr "Қадами равзана нодуруст аст"
+
+msgid "Missing capture pipeline"
+msgstr "Қубури гирифтан мавҷуд нест"
+
+msgid "Missing frame sink"
+msgstr "Қабулкунандаи кадр мавҷуд нест"
+
+msgid "No frame format"
+msgstr "Ҳеҷ формати кадр нест"
+
+msgid "No frame"
+msgstr "Ҳеҷ кадр нест"
+
+msgid "Invalid capture region"
+msgstr "Ноҳияи гирифтан нодуруст"
+
+msgid "Truncated PipeWire frame"
+msgstr "Кадри PipeWire кӯтоҳ шуд"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Гирифти равзана дар ин композитор дастрас нест"
+
+msgid "Window capture unavailable"
+msgstr "Гирифти равзана дастрас нест"
+
+msgid "Screen capture unavailable"
+msgstr "Гирифти экран дастрас нест"
+
+msgid "The selected screen is unavailable"
+msgstr "Экрани интихобшуда дастрас нест"
+
+msgid "Image capture unavailable"
+msgstr "Гирифти тасвир дастрас нест"
+
+msgid "Shared memory unavailable"
+msgstr "Хотираи муштарак дастрас нест"
+
+msgid "Source exceeds capture size limit"
+msgstr "Манбаъ аз ҳадди андозаи гирфти зиёдтар аст"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Манбаъ аз ҳадди пешнамоиши хотираи паст зиёдтар аст"
+
+msgid "Unsupported capture format"
+msgstr "Формати гирфти дастгирӣнашуда"
+
+msgid "Capture stopped"
+msgstr "Раванди гирифтан боздошта шуд"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Булфери гирфтиро ҷудо кардан ғайриимкон аст"
+
+msgid "Cannot map capture buffer"
+msgstr "Булфери гирфтиро харитасозӣ кардан ғайриимкон аст"
+
+msgid "Unsupported capture transform"
+msgstr "Табдили гирфти дастгирӣнашуда"
+
+msgid "Cancelled"
+msgstr "Бекор карда шуд"
+
+msgid "Capture timed out"
+msgstr "Вақти интизории гирфт тамом шуд"
+
+msgid "Wayland disconnected"
+msgstr "Wayland ҷудо шуд"
+
+msgid "Screen Capture"
+msgstr "Сабти экран"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Скриншот гиред ё экранро сабт кунед"

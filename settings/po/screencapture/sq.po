@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Hapësirat e dritareve duhet të jenë midis 0 dhe 128 pikselë"
 
+msgid "Incoming"
+msgstr "Atje"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Kërkimi i shërbimeve Bluetooth kërkon sdptool"
 
@@ -69,6 +72,18 @@ msgstr "Dritare"
 msgid "Area"
 msgstr "Zonë"
 
+msgid "No audio"
+msgstr "Pa audio"
+
+msgid "System output"
+msgstr "Dalja e sistemit"
+
+msgid "Microphone"
+msgstr "Mikrofoni"
+
+msgid "System output and microphone"
+msgstr "Dalja e sistemit dhe mikrofoni"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Zgjidhni power-saver, balanced ose performance"
 
@@ -90,14 +105,79 @@ msgstr "Zgjidhni boot_menu menu ose hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Formësimi i nisjes është i zënë"
 
+msgid "Missing video bus"
+msgstr "Mungon bus-i i videos"
+
+msgid "Video pipeline timed out"
+msgstr "Pipeline-i i videos mbaroi koha"
+
+msgid "No video received"
+msgstr "Marrë video"
+
+msgid "{program} is not installed"
+msgstr "{program} nuk është i instaluar"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Mungon drejtoria e ekzekutimit PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nuk mund të lidhet me PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nuk mund të nisë regjistruesi: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Regjistruesi nuk shkroi asnjë video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Regjistruesi dështoi (dalja {code})"
 
 msgid "Recording was interrupted"
 msgstr "Regjistrimi u ndërpre"
 
 msgid "Recorder exited before the request finished"
 msgstr "Regjistruesi u mbyll para se kërkesa të përfundonte"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Përgjigje e papritur nga regjistruesi: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - pamje ekrani dhe regjistrim ekrani\n"
+"\n"
+"Përdorimi:\n"
+"  uflinux-screencapture [options]                Shfaq zgjedhësin e kapjes\n"
+"  uflinux-screencapture --screenshot [options]   Bëj një pamje ekrani\n"
+"  uflinux-screencapture --record [options]       Nis një regjistrim\n"
+"\n"
+"Opsionet:\n"
+"  --target screen|window|area   Zgjidh objektivin e kapjes (parazgjedhja: "
+"nga cilësimet)\n"
+"  --delay SECONDS               Vonesë shtesë para kapjes (maksimumi 30)\n"
+"  --stop                        Ndalo regjistrimin aktiv\n"
+"  --silent                      Mos shfaq njoftim në rast dështimi\n"
+"  -h, --help                    Shfaq këtë ndihmë\n"
+"\n"
+"Pamjet dhe regjistrimet e ekranit përdorin dosjen e konfiguruar te "
+"Cilësimet.\n"
+"Kontrolloni regjistrimin nga shiriti i detyrave."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Kapja e ekranit kërkon një seancë Wayland me layer shell"
@@ -121,19 +201,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay kërkon një vlerë"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "vonesë e pavlefshme: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "vonesa duhet të jetë jo më shumë se {max} sekonda"
 
 msgid "--target needs a value"
 msgstr "--target kërkon një vlerë"
 
+msgid "unknown option: {option}"
+msgstr "opsion i panjohur: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target kërkon --screenshot ose --record"
+
+msgid "unknown target: {target}"
+msgstr "objektiv i panjohur: {target}"
+
+msgid "Drag to select an area"
+msgstr "Tërhiq për të zgjedhur një zonë"
 
 msgid "Start Recording"
 msgstr "Nis Regjistrimin"
@@ -141,83 +228,14 @@ msgstr "Nis Regjistrimin"
 msgid "Capture"
 msgstr "Kap"
 
+msgid "Display"
+msgstr "Ekrani"
+
 msgid "Screenshot"
 msgstr "Skresë ekrani"
 
 msgid "Record"
 msgstr "Regjistro"
-
-msgid "Drag to select an area"
-msgstr "Tërhiq për të zgjedhur një zonë"
-
-msgid "Finding windows…"
-msgstr "Duke gjetur dritare…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Anullo"
-
-msgid "No windows available"
-msgstr "Nuk ka dritare të disponueshme"
-
-msgid "Bad GetState reply"
-msgstr "Përgjigje e keqe GetState"
-
-msgid "Screen Capture"
-msgstr "Kapja e Ekrani"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Bëj një skresë ekrani ose regjistro ekranin"
-
-msgid "No audio"
-msgstr "Pa audio"
-
-msgid "System output"
-msgstr "Dalja e sistemit"
-
-msgid "Microphone"
-msgstr "Mikrofoni"
-
-msgid "System output and microphone"
-msgstr "Dalja e sistemit dhe mikrofoni"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - pamje ekrani dhe regjistrim ekrani\n"
-"\n"
-"Përdorimi:\n"
-"  uflinux-screencapture [options]                Shfaq zgjedhësin e kapjes\n"
-"  uflinux-screencapture --screenshot [options]   Bëj një pamje ekrani\n"
-"  uflinux-screencapture --record [options]       Nis një regjistrim\n"
-"\n"
-"Opsionet:\n"
-"  --target screen|window|area   Zgjidh objektivin e kapjes (parazgjedhja: nga cilësimet)\n"
-"  --delay SECONDS               Vonesë shtesë para kapjes (maksimumi 30)\n"
-"  --stop                        Ndalo regjistrimin aktiv\n"
-"  --silent                      Mos shfaq njoftim në rast dështimi\n"
-"  -h, --help                    Shfaq këtë ndihmë\n"
-"\n"
-"Pamjet dhe regjistrimet e ekranit përdorin dosjen e konfiguruar te Cilësimet.\n"
-"Kontrolloni regjistrimin nga shiriti i detyrave."
-
-msgid "Display"
-msgstr "Ekrani"
 
 msgid "Capture options"
 msgstr "Opsionet e kapjes"
@@ -230,3 +248,151 @@ msgstr "Vonesa (sekonda)"
 
 msgid "Audio"
 msgstr "Zëri"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Anullo"
+
+msgid "Finding windows…"
+msgstr "Duke gjetur dritare…"
+
+msgid "Window discovery was interrupted"
+msgstr "Zbulimi i dritareve u ndërpre"
+
+msgid "No windows available"
+msgstr "Nuk ka dritare të disponueshme"
+
+msgid "Bad GetState reply"
+msgstr "Përgjigje e keqe GetState"
+
+msgid "A screen recording is already running"
+msgstr "Një regjistrim i ekranit është tashmë në proces"
+
+msgid "Missing session object"
+msgstr "Mungon objekti i sesionit"
+
+msgid "Missing display connector"
+msgstr "Mungon lidhësi i ekranit"
+
+msgid "Missing stream object"
+msgstr "Mungon objekti i rrjedhës"
+
+msgid "Capture source disappeared"
+msgstr "Burimi i kapjes u zhduk"
+
+msgid "PipeWire stream unavailable"
+msgstr "Rrjedha PipeWire nuk është e disponueshme"
+
+msgid "Missing video pipeline"
+msgstr "Mungon pipeline-i i videos"
+
+msgid "Missing video output"
+msgstr "Mungon dalja e videos"
+
+msgid "Missing crop filter"
+msgstr "Mungon filtri i prerjes"
+
+msgid "Missing video canvas"
+msgstr "Mungon kanavaca e videos"
+
+msgid "Missing crop input"
+msgstr "Mungon hyrja e prerjes"
+
+msgid "Untitled window"
+msgstr "Dritare e paemërt"
+
+msgid "The selected window was closed"
+msgstr "Dritarja e zgjedhur u mbyll"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Pamja e ekranit WebP nuk mund të kodohet"
+
+msgid "Invalid window list"
+msgstr "Lista e dritareve e pavlefshme"
+
+msgid "Capture cancelled"
+msgstr "Kapja u anulua"
+
+msgid "PipeWire frame unavailable"
+msgstr "Korniza PipeWire nuk është e disponueshme"
+
+msgid "Invalid window crop"
+msgstr "Prerja e dritares e pavlefshme"
+
+msgid "Frame exceeds capture limit"
+msgstr "Korniza kalon kufirin e kapjes"
+
+msgid "Invalid window stride"
+msgstr "Hapi i dritares i pavlefshëm"
+
+msgid "Missing capture pipeline"
+msgstr "Mungon pipeline-i i kapjes"
+
+msgid "Missing frame sink"
+msgstr "Mungon marrësi i kornizave"
+
+msgid "No frame format"
+msgstr "Ska format kornizash"
+
+msgid "No frame"
+msgstr "Ska kornizë"
+
+msgid "Invalid capture region"
+msgstr "Hapi i kapjes i pavlefshëm"
+
+msgid "Truncated PipeWire frame"
+msgstr "Korniza PipeWire është shkurtuar"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Kapja e dritares nuk është e disponueshme në këtë përbërës"
+
+msgid "Window capture unavailable"
+msgstr "Kapja e dritares i padisponueshme"
+
+msgid "Screen capture unavailable"
+msgstr "Kapja e ekranit i padisponueshme"
+
+msgid "The selected screen is unavailable"
+msgstr "Ekrani i zgjedhur nuk është i disponueshëm"
+
+msgid "Image capture unavailable"
+msgstr "Kapja e imazhit e padisponueshme"
+
+msgid "Shared memory unavailable"
+msgstr "Memoria e përbashkët e padisponueshme"
+
+msgid "Source exceeds capture size limit"
+msgstr "Burimi e kalon kufirin e madhësisë së kapjes"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Burimi e kalon kufirin e parapamjes me kujtesë të ulët"
+
+msgid "Unsupported capture format"
+msgstr "Format kapjeje i pambështetur"
+
+msgid "Capture stopped"
+msgstr "Kapja u ndal"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Buffer-i i kapjes nuk mund të caktohet"
+
+msgid "Cannot map capture buffer"
+msgstr "Buffer-i i kapjes nuk mund të pasqyrohet"
+
+msgid "Unsupported capture transform"
+msgstr "Shndërrim kapjeje i pambështetur"
+
+msgid "Cancelled"
+msgstr "U anulua"
+
+msgid "Capture timed out"
+msgstr "Kapja humbi kohën e duhur"
+
+msgid "Wayland disconnected"
+msgstr "Lidhja Wayland u ndërpre"
+
+msgid "Screen Capture"
+msgstr "Kapja e Ekrani"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Bëj një skresë ekrani ose regjistro ekranin"

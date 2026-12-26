@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ფანჯრებს შორის სიგანე 0-სა და 128 პიქსელს შორის უნდა იყოს"
 
+msgid "Incoming"
+msgstr "შემომავალი"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth სერვისების ძიებას სჭირდება sdptool"
 
@@ -70,6 +73,18 @@ msgstr "ფანჯარა"
 msgid "Area"
 msgstr "საზღვრის"
 
+msgid "No audio"
+msgstr "აუდიო არ არის"
+
+msgid "System output"
+msgstr "სისტემის გამოსავალი"
+
+msgid "Microphone"
+msgstr "მიკროფონი"
+
+msgid "System output and microphone"
+msgstr "სისტემის გამოსავალი და მიკროფონი"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "აირჩიეთ ენერგიის დაზოგვა, გაბათილება ან წარმადობა"
 
@@ -91,14 +106,79 @@ msgstr "აირჩიეთ boot_menu-სთვის menu ან hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "ჩატვირთვის კონფიგურაცია დაკავებულია"
 
+msgid "Missing video bus"
+msgstr "ვიდეო-ზოლი აკლია"
+
+msgid "Video pipeline timed out"
+msgstr "ვიდეო-არხის დრო ამოიწურა"
+
+msgid "No video received"
+msgstr "ვიდეო არ არის მიღებული"
+
+msgid "{program} is not installed"
+msgstr "{program} არ არის დაყენებული"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire-ის შესრულების კატალოგი აკლია"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Vergeba PipeWire-ს მიერთება: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "რეკორდერის გაშვება ვერ მოხერხდა: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "ჩამწერმა ვიდეო არ ჩაწერა"
+
+msgid "Recorder failed (exit {code})"
+msgstr "რეკორდერის შეცდომა (გასვლა {code})"
 
 msgid "Recording was interrupted"
 msgstr "ჩანაწერი შეწყდა"
 
 msgid "Recorder exited before the request finished"
 msgstr "ჩაწერის პროგრამა დასრულდა, სანამ მოთხოვნა დასრულდებოდა"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ჩამწერის მოულოდნელი პასუხი: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ეკრანის ანაბეჭდები და ეკრანის ჩაწერა\n"
+"\n"
+"გამოყენება:\n"
+"  uflinux-screencapture [options]                გადაღების არჩევის ჩვენება\n"
+"  uflinux-screencapture --screenshot [options]   ეკრანის ანაბეჭდის გადაღება\n"
+"  uflinux-screencapture --record [options]       ჩაწერის დაწყება\n"
+"\n"
+"პარამეტრები:\n"
+"  --target screen|window|area   აირჩიეთ გადაღების ობიექტი (ნაგულისხმევი: "
+"მორგებიდან)\n"
+"  --delay SECONDS               დამატებითი დაყოვნება გადაღებამდე (მაქს 30)\n"
+"  --stop                        აქტიური ჩაწერის შეჩერება\n"
+"  --silent                      შეცდომისას შეტყობინება არ გამოჩნდეს\n"
+"  -h, --help                    ამ დახმარების ჩვენება\n"
+"\n"
+"ეკრანის ანაბეჭდები და ჩანაწერები იყენებენ მთავარ საქაღდეს, რომელიც "
+"მორგებაშია მითითებული.\n"
+"მართეთ ჩაწერა დავალების ზოლიდან."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "ეკრანის ჩაჭერას სჭირდება Wayland სესია layer shell-ით"
@@ -123,19 +203,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay-ს მნიშვნელობა სჭირდება"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "არასწორი დაყოვნება: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "დაყოვნება მაქსიმუმ {max} წამი უნდა იყოს"
 
 msgid "--target needs a value"
 msgstr "--target-ს მნიშვნელობა სჭირდება"
 
+msgid "unknown option: {option}"
+msgstr "უცნობი პარამეტრი: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target-ს --screenshot ან --record სჭირდება"
+
+msgid "unknown target: {target}"
+msgstr "უცნობი სამიზნე: {target}"
+
+msgid "Drag to select an area"
+msgstr "გაათრიეთ საზღვრის ასარჩევად"
 
 msgid "Start Recording"
 msgstr "ჩაწერის დაწყება"
@@ -144,84 +231,15 @@ msgstr "ჩაწერის დაწყება"
 msgid "Capture"
 msgstr "ჩაჭერა"
 
+msgid "Display"
+msgstr "ეკრანი"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "ეკრანის ანაბეჭდი"
 
 msgid "Record"
 msgstr "ჩაწერა"
-
-msgid "Drag to select an area"
-msgstr "გაათრიეთ საზღვრის ასარჩევად"
-
-msgid "Finding windows…"
-msgstr "ფანჯრების ძიება…"
-
-msgid "Cancel"
-msgstr "გაუქმება"
-
-msgid "No windows available"
-msgstr "ფანჯრები არ არის ხელმისაწვდომი"
-
-msgid "Bad GetState reply"
-msgstr "GetState-ის არასწორი პასუხი"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "ეკრანის გადაღება"
-
-msgid "Take a screenshot or record the screen"
-msgstr "გააკეთეთ ეკრანის ანაბეჭდი ან ჩაწერეთ ეკრანი"
-
-msgid "No audio"
-msgstr "აუდიო არ არის"
-
-msgid "System output"
-msgstr "სისტემის გამოსავალი"
-
-msgid "Microphone"
-msgstr "მიკროფონი"
-
-msgid "System output and microphone"
-msgstr "სისტემის გამოსავალი და მიკროფონი"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ეკრანის ანაბეჭდები და ეკრანის ჩაწერა\n"
-"\n"
-"გამოყენება:\n"
-"  uflinux-screencapture [options]                გადაღების არჩევის ჩვენება\n"
-"  uflinux-screencapture --screenshot [options]   ეკრანის ანაბეჭდის გადაღება\n"
-"  uflinux-screencapture --record [options]       ჩაწერის დაწყება\n"
-"\n"
-"პარამეტრები:\n"
-"  --target screen|window|area   აირჩიეთ გადაღების ობიექტი (ნაგულისხმევი: მორგებიდან)\n"
-"  --delay SECONDS               დამატებითი დაყოვნება გადაღებამდე (მაქს 30)\n"
-"  --stop                        აქტიური ჩაწერის შეჩერება\n"
-"  --silent                      შეცდომისას შეტყობინება არ გამოჩნდეს\n"
-"  -h, --help                    ამ დახმარების ჩვენება\n"
-"\n"
-"ეკრანის ანაბეჭდები და ჩანაწერები იყენებენ მთავარ საქაღდეს, რომელიც მორგებაშია მითითებული.\n"
-"მართეთ ჩაწერა დავალების ზოლიდან."
-
-msgid "Display"
-msgstr "ეკრანი"
 
 msgid "Capture options"
 msgstr "გადაღების პარამეტრები"
@@ -234,3 +252,151 @@ msgstr "დაყოვნება (წამი)"
 
 msgid "Audio"
 msgstr "აუდიო"
+
+msgid "Cancel"
+msgstr "გაუქმება"
+
+msgid "Finding windows…"
+msgstr "ფანჯრების ძიება…"
+
+msgid "Window discovery was interrupted"
+msgstr "ფანჯრების აღმოჩენა შეწყდა"
+
+msgid "No windows available"
+msgstr "ფანჯრები არ არის ხელმისაწვდომი"
+
+msgid "Bad GetState reply"
+msgstr "GetState-ის არასწორი პასუხი"
+
+msgid "A screen recording is already running"
+msgstr "ეკრანის ჩანაწერი უკვე მიმდინარეობს"
+
+msgid "Missing session object"
+msgstr "სესიის ობიექტი აკლია"
+
+msgid "Missing display connector"
+msgstr "ეკრანის კონექტორი აკლია"
+
+msgid "Missing stream object"
+msgstr "ნაკადის ობიექტი აკლია"
+
+msgid "Capture source disappeared"
+msgstr "გადაღების წყარო გაქრა"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire-ის ნაკადი მიუწვდომელია"
+
+msgid "Missing video pipeline"
+msgstr "ვიდეოს არხი აკლია"
+
+msgid "Missing video output"
+msgstr "ვიდეოს გამოსავალი აკლია"
+
+msgid "Missing crop filter"
+msgstr "მოჭრის ფილტრი აკლია"
+
+msgid "Missing video canvas"
+msgstr "ვიდეოს ტილო აკლია"
+
+msgid "Missing crop input"
+msgstr "მოჭრის შესასვლელი აკლია"
+
+msgid "Untitled window"
+msgstr "უსათაური ფანჯარა"
+
+msgid "The selected window was closed"
+msgstr "შერჩეული ფანჯარა დაიხურა"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP ეკრანის ანაბეჭდის კოდირება ვერ მოხერხდა"
+
+msgid "Invalid window list"
+msgstr "ფენსტრების არასწორი სია"
+
+msgid "Capture cancelled"
+msgstr "დასაკავებელი ოპერაცია გაუქმდა"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-ის კადრი მიუწვდომელია"
+
+msgid "Invalid window crop"
+msgstr "ფენსტრის ამოჭრის პარამეტრი არასწორია"
+
+msgid "Frame exceeds capture limit"
+msgstr "კადრი აღემატება დაკავების ზღვარს"
+
+msgid "Invalid window stride"
+msgstr "ფენესტრის ნაბიჯი არასწორია"
+
+msgid "Missing capture pipeline"
+msgstr "დაჭრის არხი აკლია"
+
+msgid "Missing frame sink"
+msgstr "კადრის მიმღები აკლია"
+
+msgid "No frame format"
+msgstr "კადრის ფორმატი არ არის"
+
+msgid "No frame"
+msgstr "კადრი არ არის"
+
+msgid "Invalid capture region"
+msgstr "დაჭრის რეგიონი არასწორია"
+
+msgid "Truncated PipeWire frame"
+msgstr "კადრი PipeWire მოკვეთილია"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "ფანჯრის გადაღება ამ კომპოზიტორზე ხელმისაწვდომი არ არის"
+
+msgid "Window capture unavailable"
+msgstr "ფანჯრის გადაღება ხელმისაწვდომი არ არის"
+
+msgid "Screen capture unavailable"
+msgstr "ეკრანის გადაღება ხელმისაწვდომი არ არის"
+
+msgid "The selected screen is unavailable"
+msgstr "შერჩეული ეკრანი ხელმისაწვდომი არ არის"
+
+msgid "Image capture unavailable"
+msgstr "სურათის გადაღება ხელმისაწვდომი არ არის"
+
+msgid "Shared memory unavailable"
+msgstr "გაზიარებული მეხსიერება ხელმისაწვდომი არ არის"
+
+msgid "Source exceeds capture size limit"
+msgstr "წყარო აღემატება ჩანაწერის ზომის ზღვარს"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "წყარო აღემატება წინასწარი ნახვის ზღვარს დაბალი მეხსიერებისას"
+
+msgid "Unsupported capture format"
+msgstr "გადაღების მხარდაუჭირებელი ფორმატი"
+
+msgid "Capture stopped"
+msgstr "ჩაჭერა შეჩერდა"
+
+msgid "Cannot allocate capture buffer"
+msgstr "ჩანაწერის ბუფერის გამოყოფა შეუძლებელია"
+
+msgid "Cannot map capture buffer"
+msgstr "ჩანაწერის ბუფერის ასახვა შეუძლებელია"
+
+msgid "Unsupported capture transform"
+msgstr "გადაღების მხარდაუჭირებელი გარდაქმნა"
+
+msgid "Cancelled"
+msgstr "გაუქმებულია"
+
+msgid "Capture timed out"
+msgstr "გადაღების დრო ამოიწურა"
+
+msgid "Wayland disconnected"
+msgstr "Wayland კავშირი გაწყდა"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "ეკრანის გადაღება"
+
+msgid "Take a screenshot or record the screen"
+msgstr "გააკეთეთ ეკრანის ანაბეჭდი ან ჩაწერეთ ეკრანი"

@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "කවුළු අවකාශ 0 සිට 128 පික්සල් දක්වා විය යුතුය"
 
+msgid "Incoming"
+msgstr "පැමිණෙන"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth සේවා සෙවීම sdptool අවශ්‍ය වේ"
 
@@ -70,6 +73,18 @@ msgstr "වින්ඩෝ"
 msgid "Area"
 msgstr "ප්‍රදේශය"
 
+msgid "No audio"
+msgstr "ශ්‍රව්‍ය නැත"
+
+msgid "System output"
+msgstr "පද්ධති ප්‍රතිදානය"
+
+msgid "Microphone"
+msgstr "මයික්‍රොෆෝනය"
+
+msgid "System output and microphone"
+msgstr "පද්ධති ප්‍රතිදානය සහ මයික්‍රොෆෝනය"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver, balanced හෝ performance තෝරන්න"
 
@@ -91,8 +106,32 @@ msgstr "boot_menu menu හෝ hidden තෝරන්න"
 msgid "Boot configuration has not been read yet"
 msgstr "බූට් වින්‍යාසය ව්‍යස්තයි"
 
+msgid "Missing video bus"
+msgstr "වීඩියෝ බස් නැත"
+
+msgid "Video pipeline timed out"
+msgstr "වීඩියෝ නාලිකාව කාලය ඉක්මවා"
+
+msgid "No video received"
+msgstr "වීඩියෝවක් ලැබුණේ නැත"
+
+msgid "{program} is not installed"
+msgstr "{program} ස්ථාපනය කර නැත"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire ක්‍රියාකාරී නාමාවලිය නැත"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire වෙත සම්බන්ධ විය නොහැක: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "පටිගතකරු ඇරඹිය නොහැක: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "පටිගතකරු කිසිදු වීඩියෝවක් ලිව්වේ නැත"
+
+msgid "Recorder failed (exit {code})"
+msgstr "පටිගතකරු අසාර්ථකයි (පිටවීම {code})"
 
 msgid "Recording was interrupted"
 msgstr "පටිගත කිරීමට බාධා විය"
@@ -100,85 +139,8 @@ msgstr "පටිගත කිරීමට බාධා විය"
 msgid "Recorder exited before the request finished"
 msgstr "විමර්ශනය අවසන් වීමට පෙර රෙකෝඩරය අවසන් විය"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "තිර ග්‍රහණයට layer shell සහිත Wayland සැසියක් අවශ්‍යයි"
-
-msgid "No screen available"
-msgstr "තිරයක් නොමැත"
-
-msgid "Capture failed"
-msgstr "ග්‍රහණය අසාර්ථක විය"
-
-msgid "Capture was interrupted"
-msgstr "ග්‍රහණයට බාධා විය"
-
-msgid "Screen recording"
-msgstr "තිර පටිගත කිරීම"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "WebM හාර්ඩ්වෙයාර් එන්කෝඩරයක් ලබා ගත නොහැකි බැවින් MP4 ලෙස සුරකිමින්."
-
-msgid "--delay needs a value"
-msgstr "--delay සඳහා අගයක් අවශ්‍යයි"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "වලංගු නොවන ප්‍රමාදය: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "ප්‍රමාදය තත්පර {max}කට වඩා වැඩි නොවිය යුතුය"
-
-msgid "--target needs a value"
-msgstr "--target සඳහා අගයක් අවශ්‍යයි"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target සඳහා --screenshot හෝ --record අවශ්‍යයි"
-
-msgid "Start Recording"
-msgstr "රැඳීම ආරම්භ කරන්න"
-
-msgid "Capture"
-msgstr "ග්‍රහණය කරන්න"
-
-msgid "Screenshot"
-msgstr "ස්ක්‍රීන්ෂොට්"
-
-msgid "Record"
-msgstr "රැඳවීම"
-
-msgid "Drag to select an area"
-msgstr "ප්‍රදේශයක් තෝරා ගැනීමට ඇදගෙන යන්න"
-
-msgid "Finding windows…"
-msgstr "වින්ඩෝ සොයමින්…"
-
-msgid "Cancel"
-msgstr "අවලංගු කරන්න"
-
-msgid "No windows available"
-msgstr "වින්ඩෝ නොමැත"
-
-msgid "Bad GetState reply"
-msgstr "GetState වෙතින් වලංගු නොවන ප්‍රතිචාරයක්"
-
-msgid "Screen Capture"
-msgstr "තිර ග්‍රහණය"
-
-msgid "Take a screenshot or record the screen"
-msgstr "ස්ක්‍රීන්ෂොට් එකක් ගන්න හෝ තිරය රැඳවන්න"
-
-msgid "No audio"
-msgstr "ශ්‍රව්‍ය නැත"
-
-msgid "System output"
-msgstr "පද්ධති ප්‍රතිදානය"
-
-msgid "Microphone"
-msgstr "මයික්‍රොෆෝනය"
-
-msgid "System output and microphone"
-msgstr "පද්ධති ප්‍රතිදානය සහ මයික්‍රොෆෝනය"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "රෙකෝඩරයේ අනපේක්ෂිත ප්‍රතිචාරය: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -189,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -215,8 +178,62 @@ msgstr ""
 "තිර රූප සහ පටිගත කිරීම් සැකසුම්වල සකසන ලද ෆෝල්ඩරය භාවිතා කරයි.\n"
 "කාර්ය තීරුවෙන් පටිගත කිරීම පාලනය කරන්න."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "තිර ග්‍රහණයට layer shell සහිත Wayland සැසියක් අවශ්‍යයි"
+
+msgid "No screen available"
+msgstr "තිරයක් නොමැත"
+
+msgid "Capture failed"
+msgstr "ග්‍රහණය අසාර්ථක විය"
+
+msgid "Capture was interrupted"
+msgstr "ග්‍රහණයට බාධා විය"
+
+msgid "Screen recording"
+msgstr "තිර පටිගත කිරීම"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "WebM හාර්ඩ්වෙයාර් එන්කෝඩරයක් ලබා ගත නොහැකි බැවින් MP4 ලෙස සුරකිමින්."
+
+msgid "--delay needs a value"
+msgstr "--delay සඳහා අගයක් අවශ්‍යයි"
+
+msgid "invalid delay: {value}"
+msgstr "වලංගු නොවන ප්‍රමාදය: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "ප්‍රමාදය තත්පර {max}කට වඩා වැඩි නොවිය යුතුය"
+
+msgid "--target needs a value"
+msgstr "--target සඳහා අගයක් අවශ්‍යයි"
+
+msgid "unknown option: {option}"
+msgstr "නොදන්නා විකල්පය: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target සඳහා --screenshot හෝ --record අවශ්‍යයි"
+
+msgid "unknown target: {target}"
+msgstr "නොදන්නා ඉලක්කය: {target}"
+
+msgid "Drag to select an area"
+msgstr "ප්‍රදේශයක් තෝරා ගැනීමට ඇදගෙන යන්න"
+
+msgid "Start Recording"
+msgstr "රැඳීම ආරම්භ කරන්න"
+
+msgid "Capture"
+msgstr "ග්‍රහණය කරන්න"
+
 msgid "Display"
 msgstr "තිරය"
+
+msgid "Screenshot"
+msgstr "ස්ක්‍රීන්ෂොට්"
+
+msgid "Record"
+msgstr "රැඳවීම"
 
 msgid "Capture options"
 msgstr "ග්‍රහණ විකල්ප"
@@ -229,3 +246,150 @@ msgstr "ප්‍රමාදය (තත්පර)"
 
 msgid "Audio"
 msgstr "ශ්‍රව්‍ය"
+
+msgid "Cancel"
+msgstr "අවලංගු කරන්න"
+
+msgid "Finding windows…"
+msgstr "වින්ඩෝ සොයමින්…"
+
+msgid "Window discovery was interrupted"
+msgstr "කවුළු සොයාගැනීම බාධාවට ලක් විය"
+
+msgid "No windows available"
+msgstr "වින්ඩෝ නොමැත"
+
+msgid "Bad GetState reply"
+msgstr "GetState වෙතින් වලංගු නොවන ප්‍රතිචාරයක්"
+
+msgid "A screen recording is already running"
+msgstr "තිර පටිගත කිරීම දැනටමත් ක්‍රියාත්මක වේ"
+
+msgid "Missing session object"
+msgstr "සැසි වස්තුව නැත"
+
+msgid "Missing display connector"
+msgstr "ප්‍රදර්ශන සම්බන්ධකය නොමැත"
+
+msgid "Missing stream object"
+msgstr "ප්‍රවාහ වස්තුව නැත"
+
+msgid "Capture source disappeared"
+msgstr "ග්‍රහණ මූලාශ්‍රය අතුරුදහන් විය"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire ප්‍රවාහය ලබාගත නොහැක"
+
+msgid "Missing video pipeline"
+msgstr "වීඩියෝ නාලිකාව නැත"
+
+msgid "Missing video output"
+msgstr "වීඩියෝ ප්‍රතිදානය නැත"
+
+msgid "Missing crop filter"
+msgstr "කැපුම් පෙරහන නැත"
+
+msgid "Missing video canvas"
+msgstr "වීඩියෝ කැන්වසය නොමැත"
+
+msgid "Missing crop input"
+msgstr "කැපුම් ආදානය නැත"
+
+msgid "Untitled window"
+msgstr "මාතෘකාවක් නැති කවුළුව"
+
+msgid "The selected window was closed"
+msgstr "තෝරාගත් කවුළුව වසා දමන ලදී"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP තිර රූපය සංකේතනය කළ නොහැකි විය"
+
+msgid "Invalid window list"
+msgstr "පඵිනි මුවලිනනකපඵිනි ලනිනකසඊ"
+
+msgid "Capture cancelled"
+msgstr "තිර රූපය අවලංගු කරන ලදී"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire රාමුව ලබා ගත නොහැක"
+
+msgid "Invalid window crop"
+msgstr "කවුළු කැපුම අවලංගුය"
+
+msgid "Frame exceeds capture limit"
+msgstr "රාමුව ග්‍රහණ සීමාව ඉක්මවයි"
+
+msgid "Invalid window stride"
+msgstr "වින්ඩෝ පියවර වැරදියි"
+
+msgid "Missing capture pipeline"
+msgstr "අල්ලන නාලිකාව නැත"
+
+msgid "Missing frame sink"
+msgstr "රාමු ලබන්නා නැත"
+
+msgid "No frame format"
+msgstr "රාමු ආකෘතියක් නැත"
+
+msgid "No frame"
+msgstr "රාමුවක් නැත"
+
+msgid "Invalid capture region"
+msgstr "අල්ලන ප්‍රදේශය වැරදියි"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire රාමුව කපා දමන ලදී"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "මෙම සංයෝජකයේ කවුළු ග්‍රහණය ලබා ගත නොහැක"
+
+msgid "Window capture unavailable"
+msgstr "කවුළු ග්‍රහණය ලබා ගත නොහැක"
+
+msgid "Screen capture unavailable"
+msgstr "තිර ග්‍රහණය ලබා ගත නොහැක"
+
+msgid "The selected screen is unavailable"
+msgstr "තෝරාගත් තිරය ලබා ගත නොහැක"
+
+msgid "Image capture unavailable"
+msgstr "රූප ග්‍රහණය ලබා ගත නොහැක"
+
+msgid "Shared memory unavailable"
+msgstr "පොදු මතකය ලබා ගත නොහැක"
+
+msgid "Source exceeds capture size limit"
+msgstr "මූලාශ්‍රය ග්‍රහණ ප්‍රමාණ සීමාව ඉක්මවා යයි"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "මූලාශ්‍රය අඩු මතක පූර්ව දර්ශන සීමාව ඉක්මවා යයි"
+
+msgid "Unsupported capture format"
+msgstr "නොසහෝලිත ග්‍රහණ ආකෘතිය"
+
+msgid "Capture stopped"
+msgstr "ග්‍රහණය නතර විය"
+
+msgid "Cannot allocate capture buffer"
+msgstr "ග්‍රහණ බෆරය වෙන් කර ගත නොහැක"
+
+msgid "Cannot map capture buffer"
+msgstr "ග්‍රහණ බෆරය සිතියම්ගත කළ නොහැක"
+
+msgid "Unsupported capture transform"
+msgstr "නොසහෝලිත ග්‍රහණ පරිවර්තනය"
+
+msgid "Cancelled"
+msgstr "අවලංගු කරන ලදී"
+
+msgid "Capture timed out"
+msgstr "ග්‍රහණය කාලය ඉක්මවා ගියේය"
+
+msgid "Wayland disconnected"
+msgstr "Wayland සම්බන්ධතාව විසන්ධි විය"
+
+msgid "Screen Capture"
+msgstr "තිර ග්‍රහණය"
+
+msgid "Take a screenshot or record the screen"
+msgstr "ස්ක්‍රීන්ෂොට් එකක් ගන්න හෝ තිරය රැඳවන්න"

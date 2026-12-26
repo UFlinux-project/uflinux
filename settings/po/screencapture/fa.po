@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "فاصلهٔ پنجره‌ها باید بین 0 و 128 پیکسل باشد"
 
+msgid "Incoming"
+msgstr "واردش"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "جست‌وجوی سرویس‌های بلوتوث به sdptool نیاز دارد"
 
@@ -69,6 +72,18 @@ msgstr "پنجره"
 msgid "Area"
 msgstr "ناحیه"
 
+msgid "No audio"
+msgstr "بدون صدا"
+
+msgid "System output"
+msgstr "خروجی سیستم"
+
+msgid "Microphone"
+msgstr "صدابَر"
+
+msgid "System output and microphone"
+msgstr "خروجی سیستم و میکروفون"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "کم‌مصرف، متعادل یا عملکرد را انتخاب کنید"
 
@@ -90,8 +105,32 @@ msgstr "برای boot_menu مقدار menu یا hidden را انتخاب کنی�
 msgid "Boot configuration has not been read yet"
 msgstr "پیکربندی بوت مشغول است"
 
+msgid "Missing video bus"
+msgstr "اتوبوس ویدیو وجود ندارد"
+
+msgid "Video pipeline timed out"
+msgstr "زمان ویدیو به پایان رسید"
+
+msgid "No video received"
+msgstr "ویدیویی دریافت نشد"
+
+msgid "{program} is not installed"
+msgstr "{program} نصب نشده است"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "پوشه اجرای PipeWire وجود ندارد"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "اتصال به PipeWire ممکن نیست: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "شروع ضبط ممکن نیست: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "برنامه ضبط هیچ ویدیویی تولید نکرد"
+
+msgid "Recorder failed (exit {code})"
+msgstr "شکست ضبط (خروج {code})"
 
 msgid "Recording was interrupted"
 msgstr "ضبط قطع شد"
@@ -99,90 +138,8 @@ msgstr "ضبط قطع شد"
 msgid "Recorder exited before the request finished"
 msgstr "برنامه ضبط قبل از اتمام درخواست خارج شد"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "برای نماگرفت صفحه به نشست Wayland با layer shell نیاز است"
-
-msgid "No screen available"
-msgstr "هیچ صفحه‌ای در دسترس نیست"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture failed"
-msgstr "نماگرفت ناموفق بود"
-
-msgid "Capture was interrupted"
-msgstr "نماگرفت قطع شد"
-
-msgid "Screen recording"
-msgstr "ضبط صفحه"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "ذخیره به عنوان MP4 زیرا هیچ کدگذار سخت‌افزاری WebM موجود نیست."
-
-msgid "--delay needs a value"
-msgstr "--delay به یک مقدار نیاز دارد"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "تأخیر نامعتبر: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "تأخیر باید حداکثر {max} ثانیه باشد"
-
-msgid "--target needs a value"
-msgstr "--target به یک مقدار نیاز دارد"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target به --screenshot یا --record نیاز دارد"
-
-msgid "Start Recording"
-msgstr "شروع ضبط"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture"
-msgstr "ضبط"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screenshot"
-msgstr "نماگرفت"
-
-msgid "Record"
-msgstr "ضبط"
-
-msgid "Drag to select an area"
-msgstr "برای انتخاب ناحیه بکشید"
-
-msgid "Finding windows…"
-msgstr "در حال یافتن پنجره‌ها…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "لغو"
-
-msgid "No windows available"
-msgstr "پنجره‌ای در دسترس نیست"
-
-msgid "Bad GetState reply"
-msgstr "پاسخ GetState نامعتبر است"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "ضبط صفحه"
-
-msgid "Take a screenshot or record the screen"
-msgstr "گرفتن نماگرفت یا ضبط صفحه"
-
-msgid "No audio"
-msgstr "بدون صدا"
-
-msgid "System output"
-msgstr "خروجی سیستم"
-
-msgid "Microphone"
-msgstr "صدابَر"
-
-msgid "System output and microphone"
-msgstr "خروجی سیستم و میکروفون"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "پاسخ غیرمنتظره از ضبط‌کننده: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -193,7 +150,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -219,8 +177,65 @@ msgstr ""
 "نماگرفت‌ها و ضبط‌ها از پوشهٔ تعیین‌شده در تنظیمات استفاده می‌کنند.\n"
 "ضبط‌ها از نوار وظیفه کنترل می‌شوند."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "برای نماگرفت صفحه به نشست Wayland با layer shell نیاز است"
+
+msgid "No screen available"
+msgstr "هیچ صفحه‌ای در دسترس نیست"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture failed"
+msgstr "نماگرفت ناموفق بود"
+
+msgid "Capture was interrupted"
+msgstr "نماگرفت قطع شد"
+
+msgid "Screen recording"
+msgstr "ضبط صفحه"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "ذخیره به عنوان MP4 زیرا هیچ کدگذار سخت‌افزاری WebM موجود نیست."
+
+msgid "--delay needs a value"
+msgstr "--delay به یک مقدار نیاز دارد"
+
+msgid "invalid delay: {value}"
+msgstr "تأخیر نامعتبر: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "تأخیر باید حداکثر {max} ثانیه باشد"
+
+msgid "--target needs a value"
+msgstr "--target به یک مقدار نیاز دارد"
+
+msgid "unknown option: {option}"
+msgstr "گزینهٔ ناشناخته: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target به --screenshot یا --record نیاز دارد"
+
+msgid "unknown target: {target}"
+msgstr "مقصد ناشناخته: {target}"
+
+msgid "Drag to select an area"
+msgstr "برای انتخاب ناحیه بکشید"
+
+msgid "Start Recording"
+msgstr "شروع ضبط"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture"
+msgstr "ضبط"
+
 msgid "Display"
 msgstr "نمایشگر"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screenshot"
+msgstr "نماگرفت"
+
+msgid "Record"
+msgstr "ضبط"
 
 msgid "Capture options"
 msgstr "گزینه‌های گرفتن"
@@ -233,3 +248,152 @@ msgstr "تأخیر (ثانیه)"
 
 msgid "Audio"
 msgstr "صدا"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "لغو"
+
+msgid "Finding windows…"
+msgstr "در حال یافتن پنجره‌ها…"
+
+msgid "Window discovery was interrupted"
+msgstr "کشف پنجره‌ها متوقف شد"
+
+msgid "No windows available"
+msgstr "پنجره‌ای در دسترس نیست"
+
+msgid "Bad GetState reply"
+msgstr "پاسخ GetState نامعتبر است"
+
+msgid "A screen recording is already running"
+msgstr "ضبط صفحه‌ای از قبل در حال اجراست"
+
+msgid "Missing session object"
+msgstr "شیء نشست موجود نیست"
+
+msgid "Missing display connector"
+msgstr "اتصال‌دهندهٔ نمایشگر موجود نیست"
+
+msgid "Missing stream object"
+msgstr "شیء جریان موجود نیست"
+
+msgid "Capture source disappeared"
+msgstr "منبع ضبط ناپدید شد"
+
+msgid "PipeWire stream unavailable"
+msgstr "جریان PipeWire در دسترس نیست"
+
+msgid "Missing video pipeline"
+msgstr "خط لولهٔ ویدیو موجود نیست"
+
+msgid "Missing video output"
+msgstr "خروجی ویدیو موجود نیست"
+
+msgid "Missing crop filter"
+msgstr "فیلتر برش موجود نیست"
+
+msgid "Missing video canvas"
+msgstr "بوم ویدیو موجود نیست"
+
+msgid "Missing crop input"
+msgstr "ورودی برش موجود نیست"
+
+msgid "Untitled window"
+msgstr "پنجرهٔ بی‌عنوان"
+
+msgid "The selected window was closed"
+msgstr "پنجره انتخابی بسته شد"
+
+msgid "Could not encode WebP screenshot"
+msgstr "رمزگذاری تصویر صفحه به WebP ممکن نشد"
+
+msgid "Invalid window list"
+msgstr "فهرست نامعتبر پنجره‌ها"
+
+msgid "Capture cancelled"
+msgstr "آماده‌گیری لغو شد"
+
+msgid "PipeWire frame unavailable"
+msgstr "فریم PipeWire موسر نیست"
+
+msgid "Invalid window crop"
+msgstr "برش پنجره نامعتبر است"
+
+msgid "Frame exceeds capture limit"
+msgstr "فریم از محدودیت آمادهگیری بالاتر است"
+
+msgid "Invalid window stride"
+msgstr "گام پنجره نامعتبر است"
+
+msgid "Missing capture pipeline"
+msgstr "خط گرفتن وجود ندارد"
+
+msgid "Missing frame sink"
+msgstr "گیرنده فریم وجود ندارد"
+
+msgid "No frame format"
+msgstr "هیچ قالب فریمی نیست"
+
+msgid "No frame"
+msgstr "فریم وجود ندارد"
+
+msgid "Invalid capture region"
+msgstr "ناحیه گرفتن نامعتبر است"
+
+msgid "Truncated PipeWire frame"
+msgstr "فریم PipeWire بریده شده است"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "گرفتن پنجره روی این ترکیب‌کننده در دسترس نیست"
+
+msgid "Window capture unavailable"
+msgstr "گرفتن پنجره در دسترس نیست"
+
+msgid "Screen capture unavailable"
+msgstr "ضبط صفحه در دسترس نیست"
+
+msgid "The selected screen is unavailable"
+msgstr "نمایشگر انتخابی در دسترس نیست"
+
+msgid "Image capture unavailable"
+msgstr "گرفتن تصویر در دسترس نیست"
+
+msgid "Shared memory unavailable"
+msgstr "حافظه مشترک در دسترس نیست"
+
+msgid "Source exceeds capture size limit"
+msgstr "منبع از حد اندازه گرفتن تصویر بزرگ‌تر است"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "منبع از حد پیش‌نمایش در حافظه کم بزرگ‌تر است"
+
+msgid "Unsupported capture format"
+msgstr "قالب ضبط پشتیبانی نمی‌شود"
+
+msgid "Capture stopped"
+msgstr "ضبط متوقف شد"
+
+msgid "Cannot allocate capture buffer"
+msgstr "نمی‌توان حافظه میانی گرفتن تصویر را اختصاص داد"
+
+msgid "Cannot map capture buffer"
+msgstr "نمی‌توان حافظه میانی گرفتن تصویر را نگاشت کرد"
+
+msgid "Unsupported capture transform"
+msgstr "تبدیل ضبط پشتیبانی نمی‌شود"
+
+msgid "Cancelled"
+msgstr "لغو شده"
+
+msgid "Capture timed out"
+msgstr "مهلت ضبط به پایان رسید"
+
+msgid "Wayland disconnected"
+msgstr "اتصال Wayland قطع شد"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "ضبط صفحه"
+
+msgid "Take a screenshot or record the screen"
+msgstr "گرفتن نماگرفت یا ضبط صفحه"

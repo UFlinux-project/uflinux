@@ -69,8 +69,30 @@ msgstr "Tastatūras izkārtojums"
 msgid "Account"
 msgstr "Konts"
 
+msgid "Personalize your desktop"
+msgstr "Pielāgojiet darbvirsmu"
+
+msgid "Light"
+msgstr "Gaišs"
+
+msgid "Dark"
+msgstr "Tumšs"
+
 msgid "None"
 msgstr "Nekas"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux lejupielādēs NVIDIA draiveri. Pēc iestatīšanas restartējiet, lai to"
+"izmantotu. Standarta kodols paliek pieejams palaišanas izvēlnē."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Bezsaistē. NVIDIA draiveri var instalēt vēlāk Iestatījumos."
+
+msgid "NVIDIA graphics detected"
+msgstr "Atklāta NVIDIA grafika"
 
 msgid "Invalid user name"
 msgstr "Nederīgs lietotājvārds"
@@ -141,6 +163,44 @@ msgstr "Izlaistā programmatūra"
 
 msgid "Could not install optional software"
 msgstr "Nevarēja instalēt papildu programmatūru"
+
+msgid "Photography & Design"
+msgstr "Fotogrāfija un dizains"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft un VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Izklājums un publicēšana"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft un PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animācija un audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft un LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft un OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD un izgatavošana"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft un MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft un Blender"
+
+msgid "Office and Productivity"
+msgstr "Birojs un produktivitāte"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft un NoteCraft"
 
 msgid "Development"
 msgstr "Izstrāde"
@@ -230,6 +290,15 @@ msgstr "Parole"
 msgid "Repeat password"
 msgstr "Atkārtot paroli"
 
+msgid "Desktop layout"
+msgstr "Darbvirsmas izkārtojums"
+
+msgid "Theme"
+msgstr "Tēma"
+
+msgid "Color mode"
+msgstr "Krāsu režīms"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Atpakaļ"
@@ -270,6 +339,12 @@ msgstr ""
 "Iestatīšana turpināsies angļu valodā. Jūsu darbvirsma izmantos izvēlēto "
 "valodu."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui nepieciešams interaktīvs terminālis"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Lietošana: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Meklēt"
@@ -288,6 +363,12 @@ msgstr "Tastatūras izkārtojums nav pieejams"
 
 msgid "Sign in with your new account to continue."
 msgstr "Pierakstieties ar savu jauno kontu, lai turpinātu."
+
+msgid "Use defaults"
+msgstr "Izmantot noklusējuma"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tumšais režīms ar UFlinux izkārtojumu un motīvu"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux iestatīšana"
@@ -436,7 +517,6 @@ msgstr "Atvienots"
 msgid "Remove"
 msgstr "Izņemt"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -449,6 +529,15 @@ msgstr "Izņemt šo VPN savienojumu?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigurācijā trūkst [Interface] vērtības"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigurācijā trūkst [Peer] vērtības"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurācijā nav [Peer] galapunkta"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] galapunktam nav resursdatora"
 
 msgid "Open"
 msgstr "Atvērt"
@@ -465,7 +554,6 @@ msgstr "Konfigurācijai jābūt UTF-8 tekstam"
 msgid "The configuration file is too large"
 msgstr "Konfigurācijas fails ir pārāk liels"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -529,7 +617,6 @@ msgstr "Nav atrasts neviens Wi-Fi tīkls"
 msgid "No wired connections"
 msgstr "Nav vadu savienojumu"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Vēl {count} tīklu nav sarakstā"
@@ -539,7 +626,6 @@ msgstr[2] "Vēl {count} tīkli nav sarakstā"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikācija"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Savienoties ar {network}"
 
@@ -562,7 +648,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Savienojums"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -640,7 +725,6 @@ msgstr "Papildu maršruti…"
 msgid "Forget this connection"
 msgstr "Aizmirst šo savienojumu"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -715,14 +799,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Izņemt maršrutu"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} caur {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nav aktīvu maršrutu šai saskarnei."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -738,6 +820,17 @@ msgstr "Importēt sertifikātu vai privāto atslēgu"
 
 msgid "Cannot read certificate"
 msgstr "Nevar nolasīt sertifikātu"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikātam jābūt PEM tekstam"
+
+msgid "Certificate file is too large"
+msgstr "Sertifikāta fails ir pārāk liels"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nevar importēt sertifikātu/atslēgu; izmantojiet PEM failu, kas ir mazāks par "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Uzņēmuma Wi-Fi"
@@ -792,38 +885,27 @@ msgstr "Turpiniet iestatīšanu ar sākotnējo lietotājvārdu"
 msgid "Choose a user name that is not already in use"
 msgstr "Izvēlieties lietotājvārdu, kas vēl netiek izmantots"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft un OBS Studio"
+msgid "Limited connectivity"
+msgstr "Ierobežota savienojamība"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft un Blender"
+msgid "Disconnecting…"
+msgstr "Notiek atvienošanās…"
 
-msgid "Photography & Design"
-msgstr "Fotogrāfija un dizains"
+msgid "Unknown"
+msgstr "Nezināms"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft un VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan nav pieejams"
 
-msgid "Layout and Publishing"
-msgstr "Izklājums un publicēšana"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Slēpts tīkls nav atrasts. Pārbaudiet tā nosaukumu, signālu un radio"
+"stāvokli, tad meklējiet vēlreiz."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft un PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN nav pieejams"
 
-msgid "Video, Animation and Audio"
-msgstr "Video, animācija un audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft un LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD un izgatavošana"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft un MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Birojs un produktivitāte"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft un NoteCraft"
+msgid "Not a networking operation"
+msgstr "Nav tīkla darbība"

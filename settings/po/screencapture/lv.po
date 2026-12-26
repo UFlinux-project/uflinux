@@ -16,6 +16,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Logu atstatumiem ir jābūt no 0 līdz 128 pikseļiem"
 
+msgid "Incoming"
+msgstr "Ienākošie"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth pakalpojumu meklēšanai ir nepieciešams sdptool"
 
@@ -71,6 +74,18 @@ msgstr "Logs"
 msgid "Area"
 msgstr "Apgabals"
 
+msgid "No audio"
+msgstr "Nav skaņas"
+
+msgid "System output"
+msgstr "Sistēmas izvade"
+
+msgid "Microphone"
+msgstr "Mikrofons"
+
+msgid "System output and microphone"
+msgstr "Sistēmas izvade un mikrofons"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Izvēlieties enerģijas taupīšanu, līdzsvarotu vai ražīguma režīmu"
 
@@ -92,14 +107,78 @@ msgstr "Parametrā boot_menu izvēlieties menu vai hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Startēšanas konfigurācija ir aizņemta"
 
+msgid "Missing video bus"
+msgstr "Trūkst video kopšinas"
+
+msgid "Video pipeline timed out"
+msgstr "Video kanāla noildze iestājusies"
+
+msgid "No video received"
+msgstr "Nav saņemts video"
+
+msgid "{program} is not installed"
+msgstr "{program} nav instalēta"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Trūkst PipeWire izpildes direktorija"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nevar izveidot savienojumu ar PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nevar sākt ierakstītāju: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Ierakstītājs neierakstīja nevienu video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Ierakstītājs neizdevās (izeja {code})"
 
 msgid "Recording was interrupted"
 msgstr "Ierakstīšana tika pārtraukta"
 
 msgid "Recorder exited before the request finished"
 msgstr "Ierakstītājs tika izslēgts pirms pieprasījuma pabeigšanas"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Negaidīta ierakstītāja atbilde: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ekrānattēli un ekrāna ierakstīšana\n"
+"\n"
+"Lietošana:\n"
+"  uflinux-screencapture [options]                Rādīt uzņemšanas izvēlni\n"
+"  uflinux-screencapture --screenshot [options]   Uzņemt ekrānattēlu\n"
+"  uflinux-screencapture --record [options]       Sākt ierakstīšanu\n"
+"\n"
+"Opcijas:\n"
+"  --target screen|window|area   Izvēlēties uzņemšanas mērķi (noklusējot: no "
+"iestatījumiem)\n"
+"  --delay SECONDS               Papildu aizture pirms uzņemšanas (maks. 30)\n"
+"  --stop                        Apturēt aktīvo ierakstīšanu\n"
+"  --silent                      Nerādīt paziņojumu kļūdas gadījumā\n"
+"  -h, --help                    Rādīt šo palīdzību\n"
+"\n"
+"Ekrānattēli un ieraksti tiek glabāti iestatījumos norādītajā mapē.\n"
+"Ierakstīšanu vada no uzdevumu joslas."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Ekrānattēlu uzņemšanai ir nepieciešama Wayland sesija ar layer shell"
@@ -123,19 +202,26 @@ msgstr "Saglabā kā MP4, jo nav pieejams WebM aparatūras kodētājs."
 msgid "--delay needs a value"
 msgstr "--delay ir nepieciešama vērtība"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "nederīga aizture: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "aizturei jābūt ne lielākai par {max} sekundēm"
 
 msgid "--target needs a value"
 msgstr "--target ir nepieciešama vērtība"
 
+msgid "unknown option: {option}"
+msgstr "nezināma opcija: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target ir nepieciešams --screenshot vai --record"
+
+msgid "unknown target: {target}"
+msgstr "nezināms mērķis: {target}"
+
+msgid "Drag to select an area"
+msgstr "Velciet, lai izvēlētos apgabalu"
 
 msgid "Start Recording"
 msgstr "Sākt ierakstīšanu"
@@ -144,84 +230,15 @@ msgstr "Sākt ierakstīšanu"
 msgid "Capture"
 msgstr "Uzņemt"
 
+msgid "Display"
+msgstr "Displejs"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Ekrānattēls"
 
 msgid "Record"
 msgstr "Ierakstīt"
-
-msgid "Drag to select an area"
-msgstr "Velciet, lai izvēlētos apgabalu"
-
-msgid "Finding windows…"
-msgstr "Meklē logus…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Atcelt"
-
-msgid "No windows available"
-msgstr "Nav pieejami logi"
-
-msgid "Bad GetState reply"
-msgstr "Nederīga GetState atbilde"
-
-msgid "Screen Capture"
-msgstr "Ekrāna uzņemšana"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Veikt ekrānattēlu vai ierakstīt ekrānu"
-
-msgid "No audio"
-msgstr "Nav skaņas"
-
-msgid "System output"
-msgstr "Sistēmas izvade"
-
-msgid "Microphone"
-msgstr "Mikrofons"
-
-msgid "System output and microphone"
-msgstr "Sistēmas izvade un mikrofons"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ekrānattēli un ekrāna ierakstīšana\n"
-"\n"
-"Lietošana:\n"
-"  uflinux-screencapture [options]                Rādīt uzņemšanas izvēlni\n"
-"  uflinux-screencapture --screenshot [options]   Uzņemt ekrānattēlu\n"
-"  uflinux-screencapture --record [options]       Sākt ierakstīšanu\n"
-"\n"
-"Opcijas:\n"
-"  --target screen|window|area   Izvēlēties uzņemšanas mērķi (noklusējot: no iestatījumiem)\n"
-"  --delay SECONDS               Papildu aizture pirms uzņemšanas (maks. 30)\n"
-"  --stop                        Apturēt aktīvo ierakstīšanu\n"
-"  --silent                      Nerādīt paziņojumu kļūdas gadījumā\n"
-"  -h, --help                    Rādīt šo palīdzību\n"
-"\n"
-"Ekrānattēli un ieraksti tiek glabāti iestatījumos norādītajā mapē.\n"
-"Ierakstīšanu vada no uzdevumu joslas."
-
-msgid "Display"
-msgstr "Displejs"
 
 msgid "Capture options"
 msgstr "Uzņemšanas opcijas"
@@ -234,3 +251,151 @@ msgstr "Aizture (sekundes)"
 
 msgid "Audio"
 msgstr "Audio"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Atcelt"
+
+msgid "Finding windows…"
+msgstr "Meklē logus…"
+
+msgid "Window discovery was interrupted"
+msgstr "Logu noteikšana tika pārtraukta"
+
+msgid "No windows available"
+msgstr "Nav pieejami logi"
+
+msgid "Bad GetState reply"
+msgstr "Nederīga GetState atbilde"
+
+msgid "A screen recording is already running"
+msgstr "Ekrāna ierakstīšana jau notiek"
+
+msgid "Missing session object"
+msgstr "Trūkst sesijas objekta"
+
+msgid "Missing display connector"
+msgstr "Trūkst displeja savienotāja"
+
+msgid "Missing stream object"
+msgstr "Trūkst plūsmas objekta"
+
+msgid "Capture source disappeared"
+msgstr "Tveršanas avots pazuda"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire straume nav pieejama"
+
+msgid "Missing video pipeline"
+msgstr "Trūkst video konveijera"
+
+msgid "Missing video output"
+msgstr "Trūkst video izvades"
+
+msgid "Missing crop filter"
+msgstr "Trūkst apgriešanas filtra"
+
+msgid "Missing video canvas"
+msgstr "Trūkst video kanvas"
+
+msgid "Missing crop input"
+msgstr "Trūkst apgriešanas ievades"
+
+msgid "Untitled window"
+msgstr "Logs bez nosaukuma"
+
+msgid "The selected window was closed"
+msgstr "Izvēlētais logs tika aizvērts"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Nevarēja kodēt WebP ekrānuzņēmumu"
+
+msgid "Invalid window list"
+msgstr "Nederīgs logu saraksts"
+
+msgid "Capture cancelled"
+msgstr "Ekrānuzņēmums atcelts"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire kadrs nav pieejams"
+
+msgid "Invalid window crop"
+msgstr "Nederīgs loga apgriezums"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadrs pārsniedz tveršanas ierobežojumu"
+
+msgid "Invalid window stride"
+msgstr "Nederīgs loga solis"
+
+msgid "Missing capture pipeline"
+msgstr "Trūkst tveršanas kanāla"
+
+msgid "Missing frame sink"
+msgstr "Trūkst kadru uztvērēja"
+
+msgid "No frame format"
+msgstr "Nav kadru formāta"
+
+msgid "No frame"
+msgstr "Nav kadra"
+
+msgid "Invalid capture region"
+msgstr "Nederīga tveršanas apgabala"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire kadrs ir nogriezts"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Loga uzņemšana šajā kompozitorā nav pieejama"
+
+msgid "Window capture unavailable"
+msgstr "Loga uzņemšana nav pieejama"
+
+msgid "Screen capture unavailable"
+msgstr "Ekrāna uzņemšana nav pieejama"
+
+msgid "The selected screen is unavailable"
+msgstr "Izvēlētais displejs nav pieejams"
+
+msgid "Image capture unavailable"
+msgstr "Attēla uzņemšana nav pieejama"
+
+msgid "Shared memory unavailable"
+msgstr "Kopīgā atmiņa nav pieejama"
+
+msgid "Source exceeds capture size limit"
+msgstr "Avots pārsniedz uzņemšanas izmēra ierobežojumu"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Avots pārsniedz zemas atmiņas priekšskatījuma ierobežojumu"
+
+msgid "Unsupported capture format"
+msgstr "Neatbalstīts uzņemšanas formāts"
+
+msgid "Capture stopped"
+msgstr "Ierakstīšana apturēta"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Nevar piešķirt uzņemšanas buferi"
+
+msgid "Cannot map capture buffer"
+msgstr "Nevar piesaistīt uzņemšanas buferi"
+
+msgid "Unsupported capture transform"
+msgstr "Neatbalstīta uzņemšanas pārveide"
+
+msgid "Cancelled"
+msgstr "Atcelts"
+
+msgid "Capture timed out"
+msgstr "Uzņemšana noildza"
+
+msgid "Wayland disconnected"
+msgstr "Wayland atvienots"
+
+msgid "Screen Capture"
+msgstr "Ekrāna uzņemšana"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Veikt ekrānattēlu vai ierakstīt ekrānu"

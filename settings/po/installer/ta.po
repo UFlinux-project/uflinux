@@ -24,6 +24,9 @@ msgstr "இன்ஸ்டாலர் கோரிக்கை மிகப் 
 msgid "Another UFlinux installation is already running"
 msgstr "மற்றொரு UFlinux நிறுவல் ஏற்கனவே இயங்கிக் கொண்டிருக்கிறது"
 
+msgid "Drive is in use"
+msgstr "டிரைவ் பயன்பாட்டில் உள்ளது"
+
 msgid "Unsupported drive"
 msgstr "ஆதரவில்லாத டிரைவ்"
 
@@ -32,9 +35,6 @@ msgstr "டிரைவ் படிக்கும்-மட்டும் ந
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "டிரைவில் இணைக்கப்பட்ட ஃபைல்சிஸ்டங்கள் அல்லது லைவ் மீடியா உள்ளன"
-
-msgid "Drive is in use"
-msgstr "டிரைவ் பயன்பாட்டில் உள்ளது"
 
 msgid "Could not verify drive availability"
 msgstr "டிரைவின் கிடைக்கும் நிலையை சரிபார்க்க முடியவில்லை"
@@ -93,6 +93,9 @@ msgstr "அமைப்பு பேக்கேஜ்கள் மற்று�
 
 msgid "Finishing installation"
 msgstr "நிறுவலை முடித்தல்"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "நிறுவல் கோப்பு முறைமையை அகற்ற முடியவில்லை"
 
 msgid "Installation complete"
 msgstr "நிறுவல் முடிந்தது"
@@ -179,8 +182,8 @@ msgstr "PReP பார்டிஷன் (8 MiB) மற்றும் பூட
 msgid "New partitions"
 msgstr "புதிய பார்டிஷன்கள்"
 
-msgid "remaining space"
-msgstr "மீதமுள்ள இடம்"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM தின் பூல் (மீதமுள்ள இடம்)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "நிறுவல் மற்றும் ஸ்வாப் பிறகு மதிப்பிடப்பட்ட காலி இடம்"
@@ -198,15 +201,17 @@ msgstr "விசைப்பலகை அமைப்பு"
 msgid "Account"
 msgstr "கணக்கு"
 
+msgid "Personalize your desktop"
+msgstr "உங்கள் பணிமேசையைத் தனிப்பயனாக்குங்கள்"
+
+msgid "Light"
+msgstr "வெளிச்சம்"
+
+msgid "Dark"
+msgstr "இருள்"
+
 msgid "None"
 msgstr "எதுவுமில்லை"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA டிரைவரைப் பதிவிறக்கம் செய்யும். அதைப் பயன்படுத்த அமைப்பிற்குப் பிறகு "
-"மறுபூட் செய்யவும். பூட் மெனுவில் மூல கர்னல் கிடைக்கிறது."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -300,6 +305,45 @@ msgstr "தவிர்க்கப்பட்ட மென்பொருள�
 msgid "Could not install optional software"
 msgstr "விருப்பத்தேர்வு மென்பொருளை நிறுவ முடியவில்லை"
 
+msgid "Photography & Design"
+msgstr "புகைப்படம் மற்றும் வடிவமைப்பு"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft மற்றும் VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "அமைப்பு மற்றும் வெளியீடு"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft மற்றும் PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "வீடியோ, அசைவூட்டம், ஒலி"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft மற்றும் LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr ""
+"FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft மற்றும் OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD மற்றும் உற்பத்தி"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft மற்றும் MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft மற்றும் Blender"
+
+msgid "Office and Productivity"
+msgstr "அலுவலகம் மற்றும் உற்பத்தித்திறன்"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft மற்றும் NoteCraft"
+
 msgid "Development"
 msgstr "மேம்பாடு"
 
@@ -386,6 +430,15 @@ msgstr "கடவுச்சொல்"
 msgid "Repeat password"
 msgstr "கடவுச்சொல்லை மீண்டு"
 
+msgid "Desktop layout"
+msgstr "பணிமேசை அமைப்பு"
+
+msgid "Theme"
+msgstr "தீம்"
+
+msgid "Color mode"
+msgstr "வண்ணப் பயன்முறை"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "இல்லை"
@@ -457,6 +510,15 @@ msgstr "↑↓ நகர்த்து · ←→ மாற்று · Enter/Sp
 msgid "English installer · selected language will be installed"
 msgstr "ஆங்கில நிறுவுந"
 
+msgid "The live session is required"
+msgstr "நேரடி அமர்வு தேவை"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui-க்கு ஊடாடும் முனையம் தேவை"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "பயன்பாடு: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "தேடு"
@@ -489,6 +551,9 @@ msgstr "ஒரு நெட்வொர்க்குடன் இணைக்�
 msgid "Network"
 msgstr "பிணையம்"
 
+msgid "Steps"
+msgstr "படிகள்"
+
 msgid "Try UFlinux"
 msgstr "UFlinux-ஐ முயற்சி செய்"
 
@@ -498,11 +563,14 @@ msgstr "UFlinux-ஐ நிறுவாமல் லைவ் டெஸ்க்�
 msgid "Installation details"
 msgstr "நிறுவல் விவரங்கள்"
 
-msgid "Steps"
-msgstr "படிகள்"
-
 msgid "Return to installer"
 msgstr "இன்ஸ்டாலருக்குத் திரும்பு"
+
+msgid "Use defaults"
+msgstr "இயல்புநிலைகளைப் பயன்படுத்து"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux அமைப்பு மற்றும் தீமுடன் இருண்ட பயன்முறை"
 
 msgid "Power"
 msgstr "சக்தி"
@@ -624,7 +692,6 @@ msgstr "இணைப்பு துண்டிக்கப்பட்டத�
 msgid "Remove"
 msgstr "நீக்கு"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -637,6 +704,15 @@ msgstr "இந்த VPN இணைப்பை நீக்கவா?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "கட்டமைப்பில் [Interface] மதிப்பு இல்லை"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "உள்ளமைவில் [Peer] மதிப்பு இல்லை"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "உள்ளமைவில் [Peer] Endpoint இல்லை"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint-இல் ஹோஸ்ட் இல்லை"
 
 msgid "Open"
 msgstr "திற"
@@ -653,7 +729,6 @@ msgstr "கட்டமைப்பு UTF-8 உரையாக இருக்�
 msgid "The configuration file is too large"
 msgstr "கட்டமைப்புக் கோப்பு மிகப் பெரியது"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -717,7 +792,6 @@ msgstr "Wi-Fi நெட்வொர்க்குகள் காணப்ப�
 msgid "No wired connections"
 msgstr "வயர்டு இணைப்புகள் இல்லை"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "மேலும் {count} நெட்வொர்க் பட்டியலில் இல்லை"
@@ -726,7 +800,6 @@ msgstr[1] "மேலும் {count} நெட்வொர்க்குகள
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi அங்கீகாரம்"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-ஐ"
 
@@ -748,7 +821,6 @@ msgstr ""
 msgid "Connection"
 msgstr "இணைப்பு"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -825,7 +897,6 @@ msgstr "கூடுதல் வழித்தடங்கள்…"
 msgid "Forget this connection"
 msgstr "இந்த இணைப்பை மறக்க"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -900,14 +971,12 @@ msgstr "அளவீடு"
 msgid "Remove route"
 msgstr "வழித்தடத்தை நீக்கு"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} வழியாக · அளவீடு {metric}"
 
 msgid "No active routes for this interface."
 msgstr "இந்த இடைமுகத்திற்கு செயலில் உள்ள வ"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -923,6 +992,17 @@ msgstr "சான்றிதழ் அல்லது தனியார் வ
 
 msgid "Cannot read certificate"
 msgstr "சான்றிதழைப் படிக்க முடியவில்லை"
+
+msgid "Certificate must be PEM text"
+msgstr "சான்றிதழ் PEM உரையாக இருக்க வேண்டும்"
+
+msgid "Certificate file is too large"
+msgstr "சான்றிதழ் கோப்பு மிகப் பெரியது"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"சான்றிதழ்/விசையை இறக்குமதி செய்ய முடியாது; 128 KiB-க்கும் குறைவான PEM "
+"கோப்பைப் பயன்படுத்தவும்"
 
 msgid "Enterprise Wi-Fi"
 msgstr "என்டர்பிரைஸ் Wi-Fi"
@@ -1004,6 +1084,13 @@ msgstr "தேடுவதற்கு முன் Wi-Fi-ஐ இயக்கவ
 msgid "Connection disappeared"
 msgstr "இணைப்பு தோல்வியுற்றது"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"{name}-க்கு {key}-ஐ ConnMan நிராகரித்தது. முந்தைய புலங்கள் ஏற்கனவே "
+"பயன்படுத்தப்பட்டிருக்கலாம்; இணைப்பை மதிப்பாய்வு செய்யவும்."
+
 msgid "Not a networking operation"
 msgstr "பிணைய செயல்பாடு அல்ல"
 
@@ -1016,6 +1103,12 @@ msgstr "அங்கீகாரம் தேவை"
 msgid "Invalid desktop preferences"
 msgstr "தவறான டெஸ்க்டாப் விருப்பங்கள்"
 
+msgid "Invalid window rule"
+msgstr "தவறான சாளர விதி"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "தவறான அல்லது நகலெடுக்கப்பட்ட விசைப்பலகை சுருக்கவழி"
+
 msgid "Missing parent directory"
 msgstr "மேல் கோப்பகம் விடுபட்டுள்ளது"
 
@@ -1027,6 +1120,9 @@ msgstr "இணைக்கப்பட்ட திரைகளில் எத�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "சாளர இடைவெளிகள் 0 முதல் 128 பிக்சல்கள் வரை இருக்க வேண்டும்"
+
+msgid "Incoming"
+msgstr "வரும்"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth சேவை தேடலுக்கு sdptool தேவை"
@@ -1094,6 +1190,15 @@ msgstr "boot_menu என்பதற்கு menu அல்லது hidden ஐ
 msgid "Boot configuration has not been read yet"
 msgstr "தொடக்க அமைப்பு பிஸியாக உள்ளது"
 
+msgid "Limited connectivity"
+msgstr "வரையறுக்கப்பட்ட இணைப்பு"
+
+msgid "Disconnecting…"
+msgstr "துண்டிக்கப்படுகிறது…"
+
+msgid "Unknown"
+msgstr "தெரியாத"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf கிடைக்கவில்லை"
 
@@ -1107,15 +1212,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "ஒலி கிடைக்கவில்லை"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · வரையறுக்கப்பட்ட இணைப்பு"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} உடன் இணைகிறது"
 
@@ -1125,31 +1227,35 @@ msgstr "ஆடியோ கிடைக்கவில்லை"
 msgid "Sound muted"
 msgstr "ஒலி"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ஒலியளவு {volume}%"
 
 msgid "External power"
 msgstr "வெளிப்புற மின்சாரம்"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "பேட்டரி {percent}% · சார்ஜாகிறது"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "பேட்டரி {percent}% · டிஸ்சார்ஜாகிறது"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "பேட்டரி {percent}% · முழுமையாக சார்ஜாகிவிட்டது"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "பேட்டரி {percent}% · சார்ஜாகவில்லை"
 
 msgid "Battery level unavailable"
 msgstr "மின்கல நிலை கிடைக்கவில்லை"
+
+msgid "This setting is unavailable for this device type"
+msgstr "இந்த அமைப்பு இந்த சாதன வகைக்கு இல்லை"
+
+msgid "Pointer speed is out of range"
+msgstr "சுட்டி வேகம் வரம்பைத் தாண்டியுள்ளது"
+
+msgid "Scroll speed is out of range"
+msgstr "உருட்டல் வேகம் வரம்பைத் தாண்டியுள்ளது"
 
 msgid "Incomplete split"
 msgstr "பூர்த்தியடையாத பிரிப்பு"
@@ -1298,8 +1404,14 @@ msgstr "தவறான திரை அளவு, திசை அல்லத�
 msgid "Choose an advertised display mode"
 msgstr "அறிவிக்கப்படும் திரை முறையைத் தேர்வுசெய்யவும்"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "இந்தக் கலவையில் VRR கட்டுப்பாடு கிடைக்கவில்லை"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR ஐ இயக்குவதற்கு முன் 6-பிட் நிறத்தை முடக்கவும்"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "கோரப்பட்ட நிற முறை இந்தத் திரையில் கிடைக்கவில்லை"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "இந்த இணைப்பில் Adaptive-Sync பயன்முறைகள் எதுவும் கிடைக்கவில்லை."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID-இல் 1–32 பைட்டுகள் இருக்க வேண்டும்"
@@ -1336,6 +1448,12 @@ msgstr "VPN இணைப்புக்கு 64 எழுத்துகள் 
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN முனை செல்லுபடியாகும் ஹோஸ்ட் பெயரோ முகவரியோ அல்ல"
+
+msgid "{key} is not a valid value"
+msgstr "{key} சரியான மதிப்பு அல்ல"
+
+msgid "The configuration is missing {required}"
+msgstr "உள்ளமைவில் {required} இல்லை"
 
 msgid "Not a VPN action"
 msgstr "VPN செயல் அல்ல"
@@ -1403,6 +1521,9 @@ msgstr "மானிட்டர் வன்பொருள் அணுகல�
 msgid "Invalid monitor request"
 msgstr "தவறான பயன்முறை"
 
+msgid "Monitor operation failed ({status})"
+msgstr "மானிட்டர் செயல்பாடு தோல்வியடைந்தது ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "மானிட்டர் தவறான பிரகாச வரம்பைத் தந்தது"
 
@@ -1416,8 +1537,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "இந்த அம்சத்திற்கு மானிட்டர் எழுதக்கூடிய கட்டுப்பாட்டைத் தரவில்லை"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "எழுதிய பிறகு மானிட்டர் {actual} எனத் தெரிவித்தது"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "மதிப்பு ஆதரிக்கப்படும் மானிட்டர் கட்டுப்பாட்டு வரம்பிற்கு வெளியே உள்ளது"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST வழியாக DDC/CI பதில் இல்லை. மானிட்டரின் DDC/CI அமைப்பைச் "
+"சரிபார்க்கவும் அல்லது நேரடி இணைப்பை முயற்சிக்கவும்."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "மானிட்டர் பிரிக்கப்பட்டது அல்லது அதன் அடையாளம் மாறியது"
@@ -1434,11 +1565,17 @@ msgstr "சுயவிவரத்தில் நகல் மானிட்�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "சுயவிவரத்தில் மீட்டெடுக்க முடியாத அம்சம் உள்ளது"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} கிடைக்கவில்லை"
+
 msgid "A driver operation is already running"
 msgstr "அமைப்புகள் சேவை ஏற்கனவே இயங்குகிறது"
 
 msgid "PC setup is not pending"
 msgstr "கணினி அமைப்பு நிலுவையில் இல்லை"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "கிராபிக்ஸ் இயக்கியின் துவக்க கர்னல் பதிப்பைப் படிக்க முடியவில்லை"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs-ஐத் தயாரிப்பது x86_64-இல் root தேவை"
@@ -1446,11 +1583,17 @@ msgstr "NVIDIA initramfs-ஐத் தயாரிப்பது x86_64-இல�
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA கர்னல் இல்லை"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "துவக்க கர்னல் {version}-க்கு பொருந்தும் நிறுவப்பட்ட மாடுல்கள் இல்லை"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "தவறான பொருள் சேவை அல்லது பாதை"
 
 msgid "Invalid initramfs path"
 msgstr "தவறான பொருள் சேவை அல்லது பாதை"
+
+msgid "Missing graphics driver initramfs"
+msgstr "கிராபிக்ஸ் இயக்கி initramfs விடுபட்டுள்ளது"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA தொடக்க நுழைவுகளை இடமாற்ற root தேவை"
@@ -1470,6 +1613,21 @@ msgstr "தொடக்கப் பட்டியல் உருவாக்�
 msgid "The package database is unreadable"
 msgstr "தொகுப்பு தரவுத்தளம் படிக்க இயலாதது"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "கிராபிக்ஸ் இயக்கி மாற்றத்திற்கு நிறுவப்பட்ட x86_64 அமைப்பு தேவை"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "கண்டறியப்பட்ட ஒவ்வொரு NVIDIA கிராபிக்ஸ் அட்டையையும் NVIDIA ஆதரிக்கவில்லை"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"கண்டறியப்பட்ட ஒவ்வொரு NVIDIA கிராபிக்ஸ் அட்டைக்கும் NVDRIVER இன்னும் தகுதி பெறவில்லை"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "தேர்ந்தெடுத்த கிராபிக்ஸ் இயக்கி தொகுப்பு களஞ்சியத்தில் தற்காலிகமாக இல்லை"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard தொடக்க நுழைவு கிடைக்கவில்லை"
 
@@ -1487,6 +1645,12 @@ msgstr "துவக்க உள்ளீடுகளைப் படிக்�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "இந்த GPU-க்கு கர்னல் திறத்தலை அறிவிக்கவில்லை"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} செயல்பாட்டை நிராகரித்தது"
+
+msgid "{executable} timed out"
+msgstr "{executable} நேரம் கடந்தது"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "இந்தச் செயலுக்கு அங்கீகார விதி வரையறுக்கப்படவில்லை"
@@ -1573,6 +1737,42 @@ msgstr "அமைப்பு ஆற்றல் தடுப்பிகளை 
 
 msgid "A running application is blocking this power action"
 msgstr "இயங்கும் பயன்பாடு இந்த ஆற்றல் செயலைத் தடுக்கிறது"
+
+msgid "The driver refused the power limit"
+msgstr "இயக்கி மின்திறன் வரம்பை மறுத்தது"
+
+msgid "Could not read back the power limit"
+msgstr "மின்திறன் வரம்பை மீண்டும் படிக்க முடியவில்லை"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "ஹார்டுவேர் கோரிய மின்திறன் வரம்பை வைக்கவில்லை"
+
+msgid "Power limits are busy"
+msgstr "மின்திறன் வரம்புகள் பிசியில் உள்ளன"
+
+msgid "This power limit is no longer available"
+msgstr "இந்த மின்திறன் வரம்பு இனி இல்லை"
+
+msgid "There is no original power limit to restore"
+msgstr "மீட்டெடுக்க அசல் மின்திறன் வரம்பு இல்லை"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "கோரிய மின்திறன் வரம்பு சரிசெய்யக்கூடிய வரம்பிற்கு வெளியே"
+
+msgid "Could not save the original power limit"
+msgstr "அசல் மின்திறன் வரம்பைச் சேமிக்க முடியவில்லை"
+
+msgid "The power management tool failed"
+msgstr "மின்திறன் மேலாண்மை கருவி தோல்வி"
+
+msgid "The power management tool timed out"
+msgstr "மின்திறன் மேலாண்மை கருவி நேரம் முடிந்தது"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU இயக்கி இல்லை"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} அமைக்கப்பட்ட அச்சுப்பொறி அல்ல"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "CUPS சோதனைப் பக்கம் இந்த இமேஜில் இல்லை"
@@ -1687,110 +1887,21 @@ msgstr "பயனர் நீக்கப்பட்டார், ஆனால
 msgid "Install UFlinux on this computer"
 msgstr "இந்த கணினியில் UFlinux-ஐ நிறுவு"
 
-msgid "This setting is unavailable for this device type"
-msgstr "இந்த அமைப்பு இந்த சாதன வகைக்கு இல்லை"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind உள்நுழைவு அமர்வு தேவை"
 
-msgid "Pointer speed is out of range"
-msgstr "சுட்டி வேகம் வரம்பைத் தாண்டியுள்ளது"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "நேரடி நிறுவி எதிர்பாராத விதமாக வெளியேறியது. பணிமேசையைத் தொடங்குகிறது."
 
-msgid "Scroll speed is out of range"
-msgstr "உருட்டல் வேகம் வரம்பைத் தாண்டியுள்ளது"
+#~ msgid "remaining space"
+#~ msgstr "மீதமுள்ள இடம்"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "கிராபிக்ஸ் இயக்கியின் துவக்க கர்னல் பதிப்பைப் படிக்க முடியவில்லை"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA டிரைவரைப் பதிவிறக்கம் செய்யும். அதைப் பயன்படுத்த அமைப்பிற்குப் பிறகு "
+#~ "மறுபூட் செய்யவும். பூட் மெனுவில் மூல கர்னல் கிடைக்கிறது."
 
-msgid "Missing graphics driver initramfs"
-msgstr "கிராபிக்ஸ் இயக்கி initramfs விடுபட்டுள்ளது"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "கிராபிக்ஸ் இயக்கி மாற்றத்திற்கு நிறுவப்பட்ட x86_64 அமைப்பு தேவை"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "கண்டறியப்பட்ட ஒவ்வொரு NVIDIA கிராபிக்ஸ் அட்டையையும் NVIDIA ஆதரிக்கவில்லை"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "கண்டறியப்பட்ட ஒவ்வொரு NVIDIA கிராபிக்ஸ் அட்டைக்கும் NVDRIVER இன்னும் தகுதி பெறவில்லை"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "தேர்ந்தெடுத்த கிராபிக்ஸ் இயக்கி தொகுப்பு களஞ்சியத்தில் தற்காலிகமாக இல்லை"
-
-msgid "The driver refused the power limit"
-msgstr "இயக்கி மின்திறன் வரம்பை மறுத்தது"
-
-msgid "Could not read back the power limit"
-msgstr "மின்திறன் வரம்பை மீண்டும் படிக்க முடியவில்லை"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "ஹார்டுவேர் கோரிய மின்திறன் வரம்பை வைக்கவில்லை"
-
-msgid "Power limits are busy"
-msgstr "மின்திறன் வரம்புகள் பிசியில் உள்ளன"
-
-msgid "This power limit is no longer available"
-msgstr "இந்த மின்திறன் வரம்பு இனி இல்லை"
-
-msgid "There is no original power limit to restore"
-msgstr "மீட்டெடுக்க அசல் மின்திறன் வரம்பு இல்லை"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "கோரிய மின்திறன் வரம்பு சரிசெய்யக்கூடிய வரம்பிற்கு வெளியே"
-
-msgid "Could not save the original power limit"
-msgstr "அசல் மின்திறன் வரம்பைச் சேமிக்க முடியவில்லை"
-
-msgid "The power management tool failed"
-msgstr "மின்திறன் மேலாண்மை கருவி தோல்வி"
-
-msgid "The power management tool timed out"
-msgstr "மின்திறன் மேலாண்மை கருவி நேரம் முடிந்தது"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU இயக்கி இல்லை"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft மற்றும் OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft மற்றும் Blender"
-
-msgid "Photography & Design"
-msgstr "புகைப்படம் மற்றும் வடிவமைப்பு"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft மற்றும் VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "அமைப்பு மற்றும் வெளியீடு"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft மற்றும் PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "வீடியோ, அசைவூட்டம், ஒலி"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft மற்றும் LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD மற்றும் உற்பத்தி"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft மற்றும் MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "அலுவலகம் மற்றும் உற்பத்தித்திறன்"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft மற்றும் NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "தவறான சாளர விதி"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "தவறான அல்லது நகலெடுக்கப்பட்ட விசைப்பலகை சுருக்கவழி"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR ஐ இயக்குவதற்கு முன் 6-பிட் நிறத்தை முடக்கவும்"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "கோரப்பட்ட நிற முறை இந்தத் திரையில் கிடைக்கவில்லை"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "இந்தக் கலவையில் VRR கட்டுப்பாடு கிடைக்கவில்லை"

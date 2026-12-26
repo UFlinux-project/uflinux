@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Görev çubuğu"
 
+msgid "Desktop layout"
+msgstr "Masaüstü düzeni"
+
 msgid "Search box"
 msgstr "Arama kutusu"
 
@@ -24,11 +27,23 @@ msgstr "Arama simgesi"
 msgid "Hidden"
 msgstr "Gizli"
 
+msgid "Search"
+msgstr "Ara"
+
+msgid "Overview button"
+msgstr "Genel Görünüm düğmesi"
+
+msgid "Show desktop button"
+msgstr "Masaüstünü göster düğmesi"
+
 msgid "Current desktop"
 msgstr "Geçerli masaüstü"
 
 msgid "All desktops"
 msgstr "Tüm masaüstleri"
+
+msgid "Running apps"
+msgstr "Çalışan uygulamalar"
 
 msgid "Search in Start and the taskbar"
 msgstr "Başlat ve görev çubuğunda ara"
@@ -40,14 +55,36 @@ msgstr ""
 "Arama UFlinux Dosyalar gerektirir. İçerik eşleşmeleri, içerik dizini "
 "oluşturmanın etkinleştirildiği klasörlerle sınırlıdır."
 
+msgid "Show search in Start menu"
+msgstr "Başlat menüsünde aramayı göster"
+
+msgid "Include files"
+msgstr "Dosyaları dahil et"
+
+msgid "Include hidden files"
+msgstr "Gizli dosyaları dahil et"
+
+msgid "Search file contents"
+msgstr "Dosya içeriklerini ara"
+
 msgid "Virtual desktops"
 msgstr "Sanal masaüstleri"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Pencereleri masaüstleri arasında Super+Ctrl+Shift+Sol veya Sağ ile taşıyın."
 
 msgid "Dynamic"
 msgstr "Devimsel"
 
 msgid "Single desktop"
 msgstr "Tek masaüstü"
+
+msgid "Desktops"
+msgstr "Masaüstleri"
+
+msgid "Open Overview from a hot corner"
+msgstr "Genel Görünümü bir sıcak köşeden aç"
 
 msgid "Top left"
 msgstr "Sol üst"
@@ -61,8 +98,25 @@ msgstr "Sol alt"
 msgid "Bottom right"
 msgstr "Sağ alt"
 
+msgid "Hot corner"
+msgstr "Sıcak köşe"
+
 msgid "Corner delay (ms)"
 msgstr "Köşe gecikmesi (ms)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Performance"
+msgstr "Başarım"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Yük altında etkin uygulamaya daha fazla CPU süresi verin ve desteklenen "
+"GPU'lerde tam ekran uygulamalar için ekran belleğini koruyun."
+
+msgid "Prioritize the active app"
+msgstr "Etkin uygulamayı önceliklendir"
 
 msgid "Motion"
 msgstr "Hareket"
@@ -82,17 +136,255 @@ msgstr "Açık"
 msgid "Off"
 msgstr "Kapalı"
 
+msgid "Reduced motion"
+msgstr "Azaltılmış hareket"
+
 msgid "Animations"
 msgstr "Canlandırmalar"
+
+msgid "Slow"
+msgstr "Yavaş"
+
+msgid "Standard"
+msgstr "Standart"
+
+msgid "Fast"
+msgstr "Hızlı"
+
+msgid "Animation speed"
+msgstr "Animasyon hızı"
+
+msgid "Open windows"
+msgstr "Pencereleri aç"
+
+msgid "Close windows"
+msgstr "Pencere kapatma"
+
+msgid "Minimize and restore"
+msgstr "Küçültme ve geri getirme"
+
+msgid "Switch desktops"
+msgstr "Masaüstü değiştirme"
+
+msgid "Overview"
+msgstr "Genel Görünüm"
+
+msgid "Move and resize windows"
+msgstr "Pencereleri taşı ve boyutlandır"
+
+msgid "Shell popups"
+msgstr "Kabuk açılır pencereleri"
+
+msgid "Show desktop"
+msgstr "Masaüstünü göster"
+
+msgid "Window snapping"
+msgstr "Pencere kenara yapıştırma"
+
+msgid "Minimize window"
+msgstr "Pencereyi küçült"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Dosyalar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "Ayarlar"
+
+msgid "Keyboard shortcuts"
+msgstr "Klavye kısayolları"
+
+msgid "Restore Defaults"
+msgstr "Varsayılanları Geri Yükle"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Super, Ctrl veya Alt içeren yeni bir kısayola basın. Vazgeçmek için Esc "
+"tuşuna basın."
+
+msgid "Cancel"
+msgstr "İptal"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Bu kısayol zaten kullanılıyor. Başka bir tuş bileşimi deneyin."
+
+msgid "Window rules"
+msgstr "Pencere kuralları"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Uygulamaların nerede açılacağını seçin. Her yeni pencereye ilk eşleşen kural "
+"uygulanır."
+
+msgid "New Rule"
+msgstr "Yeni Kural"
+
+msgid "Remove rule"
+msgstr "Kuralı kaldır"
+
+msgid "Desktop"
+msgstr "Masaüstü"
+
+msgid "Default position"
+msgstr "Varsayılan konum"
+
+msgid "Centered"
+msgstr "Ortalanmış"
+
+msgid "Maximized"
+msgstr "Azami büyütülmüş"
+
+msgid "Full screen"
+msgstr "Tam ekran"
+
+msgid "Always on top"
+msgstr "Her zaman üstte"
+
+msgid "New Window Rule"
+msgstr "Yeni Pencere Kuralı"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Uygulama kimliğini veya X11 pencere sınıfını girin. Herhangi bir başlık ya "
+"da ekrana uyması için isteğe bağlı alanları boş bırakın."
+
+msgid "Application ID"
+msgstr "Uygulama kimliği"
+
+msgid "Title contains"
+msgstr "Başlık şunu içerir"
+
+msgid "Display connector"
+msgstr "Ekran bağlantı noktası"
+
+msgid "Open as"
+msgstr "Açılış biçimi"
+
+msgid "0 uses the current desktop"
+msgstr "0 geçerli masaüstünü kullanır"
+
+msgid "Add Rule"
+msgstr "Kural Ekle"
+
+msgid "Power saving"
+msgstr "Güç tasarrufu"
+
+msgid "High performance"
+msgstr "Yüksek başarım"
+
+msgid "Graphics cards"
+msgstr "Ekran kartları"
+
+msgid "Integrated graphics"
+msgstr "Dahili ekran kartı"
+
+msgid "Discrete graphics"
+msgstr "Ayrı ekran kartı"
+
+msgid "Graphics processor"
+msgstr "Grafik işlemci"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU seçimi için iki veya daha fazla uyumlu ekran kartı gerekir. Uygulamalar "
+"şu anda sistem varsayılanını kullanıyor."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Bazı ekran kartı sürücüleri tek tek kart seçimini desteklemez."
+
+msgid "Application preferences"
+msgstr "Uygulama tercihleri"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Tercih ettiği GPU'yi kullanması için uygulamadan tamamen çıkın ve yeniden "
+"açın. Bazı uygulamalar ekran kartını kendisi seçer."
+
+msgid "Customized"
+msgstr "Özelleştirilmiş"
+
+msgid "Search applications"
+msgstr "Uygulamaları ara"
+
+msgid "No matching applications"
+msgstr "Eşleşen uygulama yok"
+
+msgid "Reset to Automatic"
+msgstr "Otomatiğe sıfırla"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (kullanıcı)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (sistem)"
+
+msgid "Native"
+msgstr "Yerel"
+
+msgid "System default"
+msgstr "Sistem varsayılanı"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU kullanılamıyor · Otomatik kullanılıyor"
+
+msgid "Specific GPU"
+msgstr "Belirli GPU"
+
+msgid "Desktop rendering"
+msgstr "Masaüstü işlemesi"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER bu tercihi geçersiz kılar. Seçiminizi kullanmak için "
+"onsız oturum açın."
+
+msgid "Adaptive (default)"
+msgstr "Uyarlanabilir (varsayılan)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Derhal"
+
+msgid "Frame scheduler"
+msgstr "Kare zamanlayıcısı"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Mutter'ın yerleşik kare zamanlamasını kullanın."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"İşlemeyi mümkün olan en erken anda başlatın. Bu, girdi gecikmesini "
+"artırabilir."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Zamanlamayı her ekranın tazeleme hızına göre ayarlayın ve kaçırılan "
+"karelerden kurtarın."
+
+msgid "Applications"
+msgstr "Uygulamalar"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA Ekran Kartı"
 
 msgid "Date & Time"
 msgstr "Tarih & Zaman"
 
 msgid "Restore system defaults"
 msgstr "Sistem varsayılanlarını geri yükle"
-
-msgid "Cancel"
-msgstr "İptal"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -180,6 +472,21 @@ msgstr "Oku"
 msgid "Monitor information"
 msgstr "Monitör bilgileri"
 
+msgid "Manufacturer"
+msgstr "Üretici firma"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Serial number"
+msgstr "Seri Numarası"
+
+msgid "Connector"
+msgstr "Bağlantı noktası"
+
+msgid "Device"
+msgstr "Aygıt"
+
 msgid "MCCS version"
 msgstr "MCCS sürümü"
 
@@ -197,6 +504,9 @@ msgstr "Masaüstü çözünürlüğü ve yenileme hızı"
 
 msgid "Desktop variable refresh rate"
 msgstr "Masaüstü değişken yenileme hızı"
+
+msgid "Unavailable on this connection"
+msgstr "Bu bağlantıda kullanılamıyor"
 
 msgid "Desktop HDR status"
 msgstr "Masaüstü HDR durumu"
@@ -251,7 +561,6 @@ msgstr "Bu profil başka bir monitöre ait"
 msgid "Restore monitor profile?"
 msgstr "Monitör profili geri yüklensin mi?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Geri yükleme durmadan önce {applied} denetim uygulandı. {error}"
 
@@ -276,6 +585,37 @@ msgstr "Ekran kartı sürücüsü"
 msgid "Install the NVIDIA driver"
 msgstr "NVIDIA sürücüsünü kur"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "Algılanan NVIDIA kartlarına hiçbir grafik sürücüsü bağlı değil."
+
+msgid "{driver} is in use."
+msgstr "{driver} kullanımda."
+
+msgid "Driver for the next boot"
+msgstr "Sonraki önyükleme için sürücü"
+
+msgid "Apply driver selection"
+msgstr "Sürücü seçimini uygula"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA, algılanan her NVIDIA ekran kartını desteklemiyor."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER, algılanan her NVIDIA ekran kartı için henüz nitelendirilmedi."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER, paket deposunda geçici olarak kullanılamıyor."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER deneyseldir. Standart çekirdek Gelişmiş seçeneklerde kullanılabilir."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER sürümü {version}"
+
 msgid "GPU unlock"
 msgstr "GPU kilidini aç"
 
@@ -294,6 +634,9 @@ msgstr "NVIDIA ekran kartı"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "NVIDIA açık çekirdek modülünü destekler"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Eski NVIDIA grafikleri"
 
 msgid "GPU unlock working"
 msgstr "GPU kilidi açma çalışıyor"
@@ -323,7 +666,6 @@ msgstr "Sürücüyü kaldır ve standart çekirdeğe dön"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Bu makinede NVIDIA ekran kartı algılanmadı."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -338,7 +680,6 @@ msgstr ""
 "NVIDIA ekran kartı bulundu, ancak bu bilgisayar için yayınlanmış bir NVIDIA "
 "sürücüsü yok."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -358,28 +699,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Sürücü kuruldu. Bitirmek için yeniden başlatın."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} ekran kartında"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} ekran kartında"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA sürücüsü{version} kullanımda{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Sürücü kuruldu, ancak çekirdek modülleri yüklenmedi."
 
-#, rust-format
 msgid " version {version}"
 msgstr " sürüm {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau'da kalması gereken kartlar: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI Kimliği {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · kimliği {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -450,6 +792,9 @@ msgstr ""
 "Açılış menüsü, kurtarma, ayrıntılı başlangıç ve yazılım yapılandırmasına "
 "erişim sağlar."
 
+msgid "Show the boot menu"
+msgstr "Önyükleme menüsünü göster"
+
 msgid "The menu will appear at the next restart."
 msgstr "Menü bir sonraki yeniden başlatmada görünecek."
 
@@ -459,11 +804,9 @@ msgstr "Bir sonraki yeniden başlatmada menü atlanacak."
 msgid "The boot entries could not be read."
 msgstr "Önyükleme girdileri okunamadı."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Yapılandırma: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -471,10 +814,89 @@ msgstr ""
 "Yapılandırma: {state}. Sistem hâlâ {running} geçici çözümleriyle çalışıyor; "
 "değişikliğin uygulanması için yeniden başlatın."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Yapılandırma: {state}. Sistem {running} geçici çözümleriyle çalışıyor."
+
+msgid "Mouse"
+msgstr "Fare"
+
+msgid "Touchpad"
+msgstr "Touchpad"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "Grafik tablet"
+
+msgid "No pointing devices connected"
+msgstr "Bağlı işaretçi aygıt yok"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "Yerel işaretçi aygıtlar bu oturumda kullanılamıyor"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Kalem girişi birleştirici tarafından yönetiliyor."
+
+msgid "Connected mice"
+msgstr "Bağlı fareler"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr "Bu fare ayrı ayrı tanımlanamadığı için varsayılan ayarları paylaşıyor."
+
+msgid "Pointer"
+msgstr "İşaretçi"
+
+msgid "Scrolling"
+msgstr "Kaydırma"
+
+msgid "Buttons and tapping"
+msgstr "Düğmeler ve dokunma"
+
+msgid "Buttons"
+msgstr "Düğmeler"
+
+msgid "Flat"
+msgstr "Düz"
+
+msgid "Adaptive"
+msgstr "Uyarlanabilir"
+
+msgid "Device default"
+msgstr "Aygıt varsayılanı"
+
+msgid "Acceleration profile"
+msgstr "Hızlanma profili"
+
+msgid "Pointer speed"
+msgstr "İşaretçi hızı"
+
+msgid "Scroll speed"
+msgstr "Kaydırma hızı"
+
+msgid "Natural scrolling"
+msgstr "Doğal kaydırma"
+
+msgid "Left-handed buttons"
+msgstr "Sol el düğmeleri"
+
+msgid "Middle-click emulation"
+msgstr "Orta tık emülasyonu"
+
+msgid "Tap to click"
+msgstr "Tıklamak için dokunun"
+
+msgid "Disable while typing"
+msgstr "Yazarken devre dışı bırak"
+
+msgid "Use shared setting"
+msgstr "Paylaşılan ayarı kullan"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -486,6 +908,33 @@ msgstr "Dosyalar ve Belgeler"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "Ortam"
+
+msgid "Web browser"
+msgstr "Web tarayıcısı"
+
+msgid "Email"
+msgstr "E-posta"
+
+msgid "File manager"
+msgstr "Dosya yöneticisi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Metin"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Resimler"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Müzik"
+
+msgid "Video"
+msgstr "Video"
 
 msgid "No application installed"
 msgstr "Hiçbir uygulama yüklü değil"
@@ -542,7 +991,6 @@ msgstr "Ağ ve yedek sunucular"
 msgid "No time server is currently configured."
 msgstr "Şu anda yapılandırılmış bir zaman sunucusu yok."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -551,6 +999,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan önce bağlı ağın duyurduğu sunucuları, ardından yapılandırılmış yedek "
 "listesini kullanır."
+
+msgid "Automatic date and time"
+msgstr "Otomatik tarih ve saat"
 
 msgid "Time zone"
 msgstr "Saat dilimi"
@@ -576,6 +1027,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "Yerel saat"
+
+msgid "Hour"
+msgstr "Saat"
+
+msgid "Minute"
+msgstr "Dakika"
+
+msgid "Second"
+msgstr "Saniye"
 
 msgid "Set date and time"
 msgstr "Tarih ve saati ayarla"
@@ -604,6 +1064,9 @@ msgstr "Döşe"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "Biçim"
+
+msgid "Window previews"
+msgstr "Pencere önizlemeleri"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Görev çubuğunda ve Alt+Tab içinde küçük resimleri göster."
@@ -685,7 +1148,6 @@ msgstr "Yapılandırılmış yazıcı yok"
 msgid "1 printer is configured"
 msgstr "1 yazıcı yapılandırıldı"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} yazıcı yapılandırıldı"
 
@@ -695,11 +1157,9 @@ msgstr "Tarayıcı algılanmadı"
 msgid "1 scanner detected"
 msgstr "1 tarayıcı algılandı"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} tarayıcı algılandı"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Yazdırma açık, {printers}, {scanners}."
 
@@ -738,6 +1198,9 @@ msgstr " · iş kabul etmiyor"
 msgid "Print test page"
 msgstr "Test sayfası yazdır"
 
+msgid "UFLinux test page"
+msgstr "UFLinux test sayfası"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Duraklat"
@@ -753,7 +1216,6 @@ msgstr "Varsayılan yap"
 msgid "Remove"
 msgstr "Kaldır"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -846,6 +1308,13 @@ msgstr "Adres gerekli"
 msgid "The address cannot contain spaces"
 msgstr "Adres boşluk içeremez"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Adres ipp://, https://, socket://, lpd://, smb://, dnssd:// veya hp: ile "
+"başlamalıdır"
+
 msgid "Desktop sharing"
 msgstr "Masaüstü paylaşımı"
 
@@ -889,7 +1358,6 @@ msgstr "Durumu yenile"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight bir eşleştirme PIN'i döndürmedi."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -912,7 +1380,6 @@ msgstr "Moonlight kapalı"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight kullanmak için uflinux-rds-moonlight paketini kurun."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} adresinden eşleştirme isteği"
 
@@ -922,14 +1389,12 @@ msgstr "Moonlight'ta gösterilen PIN"
 msgid "Enter client PIN"
 msgstr "Enter istemcisi PIN'i"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "{client} istemcisinin yetkisini kaldır"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Bu sistemde Uzak Masaüstü hizmeti yüklü değil."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Uzak Masaüstü açık, {port} bağlantı noktasından bağlantıları kabul ediyor."
@@ -937,6 +1402,9 @@ msgstr ""
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "Uzak Masaüstü kapalı."
+
+msgid "Share this desktop"
+msgstr "Bu masaüstünü paylaş"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1034,7 +1502,6 @@ msgstr "RemoteFX'e izin ver"
 msgid "Hardware acceleration"
 msgstr "Donanım hızlandırma"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Donanım kodlayıcı saptandı: {device}."
 
@@ -1074,7 +1541,6 @@ msgstr "Oturumu sonlandır"
 msgid "Native client"
 msgstr "Yerel istemci"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since} bağlı"
 
@@ -1166,7 +1632,6 @@ msgstr "Arka uç"
 msgid "GPU screen recorder"
 msgstr "GPU ekran kaydedici"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1189,9 +1654,6 @@ msgstr "Kaydedici denetleniyor…"
 msgid "Refresh"
 msgstr "Yenile"
 
-msgid "Keyboard shortcuts"
-msgstr "Klavye kısayolları"
-
 msgid "Open the capture tool"
 msgstr "Yakalama aracını aç"
 
@@ -1207,12 +1669,9 @@ msgstr "Metni ekrana göre otomatik olarak uyarla"
 msgid "Align letters to pixels for small text"
 msgstr "Küçük metinlerde harfleri piksellere hizala"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Metin"
-
 msgid "Some applications need to be reopened to show changes."
-msgstr "Değişiklikleri görmek için bazı uygulamaları yeniden açmanız gerekiyor."
+msgstr ""
+"Değişiklikleri görmek için bazı uygulamaları yeniden açmanız gerekiyor."
 
 msgid "Natural"
 msgstr "Doğal"
@@ -1240,8 +1699,292 @@ msgstr "Metin önizlemesi"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Pijamalı hasta yağız şoföre çabucak güvendi."
 
-msgid "Window snapping"
-msgstr "Pencere kenara yapıştırma"
+msgid "Blue"
+msgstr "Mavi"
+
+msgid "Teal"
+msgstr "Turkuaz"
+
+msgid "Green"
+msgstr "Yeşil"
+
+msgid "Yellow"
+msgstr "Sarı"
+
+msgid "Orange"
+msgstr "Turuncu"
+
+msgid "Red"
+msgstr "Kırmızı"
+
+msgid "Pink"
+msgstr "Pembe"
+
+msgid "Purple"
+msgstr "Mor"
+
+msgid "Slate"
+msgstr "Arduvaz"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"Tema uygulandı. Renklerin yenilenmesi için uygulamaları ve tarayıcıyı "
+"yeniden açın."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Geri Al"
+
+msgid "Accent color"
+msgstr "Vurgu rengi"
+
+msgid "Themes"
+msgstr "Temalar"
+
+msgid "Custom themes"
+msgstr "Özel temalar"
+
+msgid "Duplicate"
+msgstr "Çoğalt"
+
+msgid "Edit"
+msgstr "Düzenle"
+
+msgid "Import…"
+msgstr "İçe Aktar…"
+
+msgid "Export…"
+msgstr "Dışa Aktar…"
+
+msgid "Delete"
+msgstr "Sil"
+
+msgid "Create theme"
+msgstr "Tema oluştur"
+
+msgid "Copy"
+msgstr "Kopyala"
+
+msgid "Blur and transparency"
+msgstr "Bulanıklık ve saydamlık"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr ""
+"Yüksek kontrast, özel renkleri ve bulanıklığı geçici olarak devre dışı "
+"bırakır."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Bu tema her zaman düz arka plan kullanır."
+
+msgid "This theme always uses transparency."
+msgstr "Bu tema her zaman saydamlık kullanır."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr ""
+"Panellerin ve desteklenen denetimlerin arkasındaki arka planı yumuşatın."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr ""
+"Donanım bulanıklığı kullanılabilir olana kadar düz arka planlar kullanılır."
+
+msgid "Flatpak themes"
+msgstr "Flatpak temaları"
+
+msgid "Restore default theme"
+msgstr "Varsayılan temayı geri yükle"
+
+msgid "Delete this theme?"
+msgstr "Bu tema silinsin mi?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Masaüstü varsayılan paletine dönecek."
+
+msgid "UFlinux themes"
+msgstr "UFlinux temaları"
+
+msgid "Choose a local file."
+msgstr "Yerel bir dosya seçin."
+
+msgid "Invalid theme file"
+msgstr "Geçersiz tema dosyası"
+
+msgid "Custom theme"
+msgstr "Özel tema"
+
+msgid "Name"
+msgstr "Ad"
+
+msgid "Follow system"
+msgstr "Sistemi takip et"
+
+msgid "Always on"
+msgstr "Her zaman açık"
+
+msgid "Always off"
+msgstr "Her zaman kapalı"
+
+msgid "Transparency"
+msgstr "Saydamlık"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Dark"
+msgstr "Koyu"
+
+msgid "Window"
+msgstr "Pencere"
+
+msgid "View"
+msgstr "Görünüm"
+
+msgid "Sidebar"
+msgstr "Kenar çubuğu"
+
+msgid "Header bar"
+msgstr "Başlık çubuğu"
+
+msgid "Card"
+msgstr "Kart"
+
+msgid "Window transparency (%)"
+msgstr "Pencere saydamlığı (%)"
+
+msgid "Window background"
+msgstr "Pencere arka planı"
+
+msgid "Main content"
+msgstr "Ana içerik"
+
+msgid "Sidebar transparency (%)"
+msgstr "Kenar çubuğu saydamlığı (%)"
+
+msgid "Header bars"
+msgstr "Başlık çubukları"
+
+msgid "Cards"
+msgstr "Kartlar"
+
+msgid "Dialogs"
+msgstr "İletişim kutuları"
+
+msgid "Buttons and inputs"
+msgstr "Düğmeler ve girişler"
+
+msgid "Desktop transparency (%)"
+msgstr "Masaüstü saydamlığı (%)"
+
+msgid "Start menu"
+msgstr "Başlat menüsü"
+
+msgid "Quick settings"
+msgstr "Hızlı ayarlar"
+
+msgid "Menus and popovers"
+msgstr "Menüler ve balonlar"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "Bildirimler"
+
+msgid "Volume and brightness"
+msgstr "Ses ve parlaklık"
+
+msgid "Overview and snap layouts"
+msgstr "Genel bakış ve tutunma düzenleri"
+
+msgid "Lock and sign-in cards"
+msgstr "Kilit ve oturum açma kartları"
+
+msgid "Reset transparency levels"
+msgstr "Saydamlık düzeylerini sıfırla"
+
+msgid "Save and apply"
+msgstr "Kaydet ve uygula"
+
+msgid "That theme name is already in use."
+msgstr "Bu tema adı zaten kullanılıyor."
+
+msgid "The theme library is full."
+msgstr "Tema kitaplığı dolu."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Temaları Flatpak uygulamalarına uygula"
+
+msgid "No Flatpak apps installed."
+msgstr "Kurulu Flatpak uygulaması yok."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr ""
+"GTK 3 stillerinin tamamı için her iki adw-gtk3 Flatpak temasını da kurun."
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak uygulamaları listelenemedi."
+
+msgid "Sign-in theme"
+msgstr "Oturum açma teması"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Yerel ve Moonlight oturum açma ekranlarında herkes için geçerlidir. Özel "
+"renkler bu cihaza kopyalanır."
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Sign-in theme saved"
+msgstr "Oturum açma teması kaydedildi"
+
+msgid "Desktop layout applied"
+msgstr "Masaüstü düzeni uygulandı"
+
+msgid "Bottom"
+msgstr "Alt"
+
+msgid "Left"
+msgstr "Sol"
+
+msgid "Right"
+msgstr "Sağ"
+
+msgid "Top"
+msgstr "Üst"
+
+msgid "Dock position"
+msgstr "dock konumu"
+
+msgid "Taskbar position"
+msgstr "görev çubuğu konumu"
+
+msgid "Automatically hide dock"
+msgstr "dock'u otomatik gizle"
+
+msgid "Global menu"
+msgstr "Genel menü"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Desteklenen uygulama menülerini üst panelde göster"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Bir pencereyi üst kenarın ortasına sürükleyin ve bir döşemenin üzerinde "
+"bırakın. Azami boyuta çıkarmak için üst kenarın başka bir yerine sürükleyin."
+
+msgid "Tiling flyout"
+msgstr "Döşeme açılır penceresi"
+
+msgid "Show drag indicator"
+msgstr "Sürükleme göstergesini göster"
+
+msgid "Placement preview"
+msgstr "Yerleşim önizlemesi"
+
+msgid "Enable keyboard shortcut"
+msgstr "Klavye kısayolunu etkinleştir"
 
 msgid "Low"
 msgstr "Düşük"
@@ -1260,14 +2003,14 @@ msgstr "Etkinleştirme hassasiyeti"
 msgid "Window gaps"
 msgstr "Pencere aralıkları"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Yapışan pencerelerin etrafındaki boşluk, mantıksal piksel cinsinden"
+
 msgid "Layouts"
 msgstr "Düzenler"
 
 msgid "New Layout"
 msgstr "Yeni Düzen"
-
-msgid "Restore Defaults"
-msgstr "Varsayılanları Geri Yükle"
 
 msgid "Restore default layouts and settings?"
 msgstr "Varsayılan düzenler ve ayarlar geri yüklensin mi?"
@@ -1279,7 +2022,9 @@ msgstr "Bu, özel düzenlerinizi kaldıracak."
 msgid "Restore"
 msgstr "Geri yükle"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout} göster"
+
 msgid "{layout} options"
 msgstr "{layout} seçenekleri"
 
@@ -1291,6 +2036,12 @@ msgstr "Sonraya taşı"
 
 msgid "Delete layout?"
 msgstr "Düzen silinsin mi?"
+
+msgid "Tile {number}"
+msgstr "Döşeme {number}"
+
+msgid "Divider {number}"
+msgstr "Ayraç {number}"
 
 msgid "Edit Layout"
 msgstr "Düzeni Düzenle"
@@ -1311,10 +2062,6 @@ msgstr "Karo veya ayraç"
 
 msgid "Divider position in percent"
 msgstr "Ayraç konumu (yüzde)"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Geri Al"
 
 msgid "Merge"
 msgstr "Birleştir"
@@ -1359,9 +2106,6 @@ msgstr "Oturum açma ekranında kullanıcı hesaplarını gizle"
 
 msgid "Administrator"
 msgstr "Yönetici"
-
-msgid "Standard"
-msgstr "Standart"
 
 msgid "No local profile"
 msgstr "Yerel profil yok"
@@ -1468,7 +2212,6 @@ msgstr "Parolalar eşleşmiyor."
 msgid "The current password is too long."
 msgstr "Mevcut parola çok uzun."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1482,7 +2225,6 @@ msgstr "Bu dosyalar kalıcı olarak silinsin mi?"
 msgid "Delete Files"
 msgstr "Dosyaları Sil"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Bir yönetici, {path} konumundaki dosyaları kurtarabilir."
 
@@ -1520,13 +2262,18 @@ msgstr "Farklı bir arama deneyin."
 msgid "This setting is unavailable on this device."
 msgstr "Bu ayar bu cihazda kullanılamıyor."
 
+msgid "Connectivity"
+msgstr "Bağlantı"
+
+msgid "Personalization"
+msgstr "Kişiselleştirme"
+
+msgid "System"
+msgstr "Sistem"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "Uygula"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "Ayarlar"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1534,6 +2281,9 @@ msgstr "Ayar ara"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Pencere aralıkları 0 ile 128 piksel arasında olmalıdır"
+
+msgid "Incoming"
+msgstr "Gelen"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth hizmetleri araması sdptool gerektirir"
@@ -1592,9 +2342,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Ekran"
-
-msgid "Window"
-msgstr "Pencere"
 
 msgid "Area"
 msgstr "Alan"
@@ -1730,6 +2477,9 @@ msgstr "Bu Bilgisayar"
 msgid "Recycle Bin"
 msgstr "Geri Dönüşüm Kutusu"
 
+msgid "Unknown theme or accent"
+msgstr "Bilinmeyen tema veya vurgu rengi"
+
 msgid "Text Document"
 msgstr "Metin Belgesi"
 
@@ -1817,7 +2567,6 @@ msgstr "Kullanıcı D-Bus oturumu kullanılamıyor"
 msgid "Applications could not be loaded"
 msgstr "Uygulamalar yüklenemedi"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Ayarlar açılamadı: {error}"
 
@@ -1856,12 +2605,20 @@ msgstr "Dosyalar’da Göster"
 msgid "Move to Trash"
 msgstr "Çöpe Taşı"
 
+msgid "More"
+msgstr "Daha fazla"
+
+msgid "Missing panel name"
+msgstr "Panel adı eksik"
+
+msgid "Unknown panel: {panel}"
+msgstr "Bilinmeyen panel: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Masaüstü kapatılıyor"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "Bildirimler"
+msgid "UFlinux Desktop"
+msgstr "UFlinux Masaüstü"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1886,16 +2643,84 @@ msgstr "Daralt"
 msgid "Mute banners from this app"
 msgstr "Bu uygulamadan gelen bildirimleri sessize alın"
 
+msgid "On-screen display"
+msgstr "Ekran gösterimi"
+
+msgid "Built-in display"
+msgstr "Yerleşik ekran"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Ses"
+
+msgid "Volume"
+msgstr "Ses düzeyi"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Parlaklık"
+
 msgid "Search apps and files"
 msgstr "Uygulama ve dosya ara"
 
 msgid "Search apps"
 msgstr "Uygulama ara"
 
+msgid "Rename folder"
+msgstr "Klasörü yeniden adlandır"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "Geri"
+
+msgid "Show applications"
+msgstr "Uygulamaları göster"
+
+msgid "New window"
+msgstr "Yeni pencere"
+
+msgid "Unpin from taskbar"
+msgstr "Görev çubuğundan sabitlemeyi kaldır"
+
+msgid "Pin to taskbar"
+msgstr "Görev çubuğuna sabitle"
+
+msgid "Remove from folder"
+msgstr "Klasörden kaldır"
+
+msgid "Remove folder"
+msgstr "Klasörü kaldır"
+
+msgid "Folder"
+msgstr "Klasör"
+
+msgid "Files and folders"
+msgstr "Dosyalar ve klasörler"
+
+msgid "Could not open file"
+msgstr "Dosya açılamadı"
+
+msgid "Searching…"
+msgstr "Aranıyor…"
+
+msgid "No results"
+msgstr "Sonuç Bulunamadı"
+
+msgid "Close"
+msgstr "Kapat"
+
+msgid "The application layout changed on disk"
+msgstr "Uygulama düzeni diskte değişti"
+
+msgid "Could not save application layout"
+msgstr "Uygulama düzeni kaydedilemedi"
+
+msgid "Application layout writer stopped"
+msgstr "Uygulama düzeni yazıcısı durdu"
+
 msgid "Show 1 hidden icon"
 msgstr "1 gizli simgeyi göster"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} gizli simgeyi göster"
 
@@ -1905,24 +2730,17 @@ msgstr "Görev çubuğu başlatıcıları kaydedilemedi"
 msgid "Application unavailable"
 msgstr "Uygulama kullanılamıyor"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "{id} bulunamadı. Sabitlemesini kaldırmak için simgesine sağ tıklayın."
+
+msgid "Could not launch application"
+msgstr "Uygulama başlatılamadı"
 
 msgid "Close window"
 msgstr "Pencereyi kapat"
 
-msgid "New Window"
-msgstr "Yeni Pencere"
-
 msgid "Activate"
 msgstr "Etkinleştir"
-
-msgid "Unpin from taskbar"
-msgstr "Görev çubuğundan sabitlemeyi kaldır"
-
-msgid "Pin to taskbar"
-msgstr "Görev çubuğuna sabitle"
 
 msgid "Close all windows"
 msgstr "Tüm pencereleri kapat"
@@ -1936,14 +2754,17 @@ msgstr "Başlat"
 msgid "Search (Super+S)"
 msgstr "Ara (Super+S)"
 
-msgid "Search"
-msgstr "Ara"
-
 msgid "Overview (Super+Tab)"
 msgstr "Genel Görünüm (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Masaüstünü göster (Super+D)"
+
+msgid "Activities"
+msgstr "Etkinlikler"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux Dock"
 
 msgid "Hidden icons"
 msgstr "Gizli simgeler"
@@ -1954,7 +2775,6 @@ msgstr "Bluetooth kapalı"
 msgid "Bluetooth on"
 msgstr "Bluetooth açık"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} bağlı"
 
@@ -1971,14 +2791,26 @@ msgstr "Önceki pencere"
 msgid "Next window"
 msgstr "Sonraki pencere"
 
-msgid "Stop recording"
-msgstr "Kaydı durdur"
+msgid "Close {title}"
+msgstr "{title} penceresini kapat"
+
+msgid "Preview of {title}"
+msgstr "{title} önizlemesi"
 
 msgid "Pause recording"
 msgstr "Kaydı duraklat"
 
+msgid "Stop recording"
+msgstr "Kaydı durdur"
+
+msgid "Resume recording"
+msgstr "Kaydı sürdür"
+
 msgid "Starting…"
 msgstr "Başlatılıyor…"
+
+msgid "Software encoding"
+msgstr "Yazılım kodlaması"
 
 msgid "Capture worker stopped"
 msgstr "Yakalama işleyicisi durduruldu"
@@ -2005,6 +2837,12 @@ msgstr "Yükleniyor…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "İşaretçi aygıtlar"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "Ekranlar"
@@ -2016,10 +2854,6 @@ msgstr "Ses"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "Güç"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Performance"
-msgstr "Başarım"
 
 msgid "Default Applications"
 msgstr "Varsayılan Uygulamalar"
@@ -2034,9 +2868,6 @@ msgstr "Kullanıcılar"
 msgid "Appearance"
 msgstr "Görünüm"
 
-msgid "Desktop"
-msgstr "Masaüstü"
-
 msgid "Window Tiling"
 msgstr "Pencere Döşeme"
 
@@ -2047,9 +2878,6 @@ msgstr "Ekran Yakalama"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "Uzak Masaüstü"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA Ekran Kartı"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -2090,9 +2918,11 @@ msgstr ""
 "Ayarlar hizmeti başlatılamadı. Oturum D-Bus'ını ve hizmet paketini "
 "denetleyin."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Masaüstü yetkilendirme aracı başlatılamadı: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Bağlantı artık kullanılamıyor"
 
 msgid "Loading settings…"
 msgstr "Ayarlar yükleniyor…"
@@ -2156,6 +2986,48 @@ msgstr "Kısmen çevrildi · İngilizce yedeği"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux, çeviriler kullanılamadığında İngilizceyi kullanacak"
 
+msgid "Invalid window list"
+msgstr "Pencere listesi geçersiz"
+
+msgid "Capture cancelled"
+msgstr "Ekran görüntüsü alınmadı"
+
+msgid "Missing session object"
+msgstr "Oturum nesnesi eksik"
+
+msgid "Missing stream object"
+msgstr "Akış nesnesi eksik"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire karesi kullanılamıyor"
+
+msgid "Invalid window crop"
+msgstr "Pencere kırpma geçersiz"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kare, yakalama sınırını aşıyor"
+
+msgid "Invalid window stride"
+msgstr "Pencere adımı geçersiz"
+
+msgid "Missing capture pipeline"
+msgstr "Yakalama hattı eksik"
+
+msgid "Missing frame sink"
+msgstr "Kare hedefi eksik"
+
+msgid "No frame format"
+msgstr "Kare biçimi yok"
+
+msgid "No frame"
+msgstr "Kare yok"
+
+msgid "Invalid capture region"
+msgstr "Yakalama bölgesi geçersiz"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire karesi kesilmiş"
+
 msgid "Output"
 msgstr "Çıktı"
 
@@ -2189,17 +3061,14 @@ msgstr "Çıkış sesi"
 msgid "Device profiles"
 msgstr "Cihaz profilleri"
 
-msgid "Applications"
-msgstr "Uygulamalar"
-
 msgid "Applications using this device will appear here."
 msgstr "Bu cihazı kullanan uygulamalar burada görünecek."
 
 msgid "Mute application"
 msgstr "Uygulamayı sessize al"
 
-msgid "Volume"
-msgstr "Ses düzeyi"
+msgid "Mute"
+msgstr "Sesi Kapat"
 
 msgid "Balance (left → right)"
 msgstr "Denge (sol → sağ)"
@@ -2213,10 +3082,6 @@ msgstr "Giriş cihazı seçin"
 
 msgid "Choose output device"
 msgstr "Çıkış cihazı seçin"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "Geri"
 
 msgid "(selected)"
 msgstr "(seçili)"
@@ -2251,11 +3116,9 @@ msgstr "Bluetooth kapalı · uçak modunu denetleyin"
 msgid "No devices connected"
 msgstr "Bağlı aygıt yok"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Bağlı · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} cihaz bağlı"
@@ -2270,7 +3133,6 @@ msgstr "Almayı durdur"
 msgid "Receive Files"
 msgstr "Dosya al"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device} ile eşleştiriliyor"
 
@@ -2348,12 +3210,8 @@ msgstr "Başlık ve önizleme"
 msgid "Show"
 msgstr "Göster"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Cihaz modülü · {module}"
-
-msgid "Name"
-msgstr "Ad"
 
 msgid "Rename"
 msgstr "Yeniden Adlandır"
@@ -2367,14 +3225,14 @@ msgstr "Cihaza Güven"
 msgid "Forget Device…"
 msgstr "Cihazı Unut…"
 
-msgid "Forget Device?"
-msgstr "Cihaz Unutulsun mu?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Bu işlem eşleştirmeyi ve kaydedilen tercihleri kaldırır. Yeniden "
 "eşleştirmeniz gerekecektir."
+
+msgid "Forget Device?"
+msgstr "Cihaz Unutulsun mu?"
 
 msgid "Forget Device"
 msgstr "Cihazı Unut"
@@ -2382,18 +3240,15 @@ msgstr "Cihazı Unut"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth üzerinden gönder"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} dosya için eşleştirilmiş bir cihaz seçin"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Önce Bluetooth'ı açın ve bir cihaz eşleştirin."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} %{percent} · şarj oluyor"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} %{percent}"
 
@@ -2411,9 +3266,6 @@ msgstr "Varsayılan Olarak Ayarla"
 
 msgid "Unmute"
 msgstr "Sesi Aç"
-
-msgid "Mute"
-msgstr "Sesi Kapat"
 
 msgid "Refresh live readings"
 msgstr "Canlı ölçümleri yenile"
@@ -2454,7 +3306,6 @@ msgstr "Eşleştir"
 msgid "Presets"
 msgstr "Ön Ayarlar"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Son bağlantı · {time}"
 
@@ -2560,6 +3411,10 @@ msgstr ""
 "oynatma açıldığında uygulanır. Bağlantı ön ayarı, son eşleşen akış "
 "kapatıldığında geri döner."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Bu çözünürlük ve yenileme hızı yalnızca bir yenileme moduna izin verir."
+
 msgid "Display layout"
 msgstr "Ekran düzeni"
 
@@ -2607,6 +3462,25 @@ msgstr "Yönelim"
 msgid "Variable refresh rate"
 msgstr "Değişken yenileme hızı"
 
+msgid "High dynamic range (HDR)"
+msgstr "Yüksek dinamik aralık (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr "HDR modu kullanılamıyor. DisplayPort MST etkinse SST'yi deneyin."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Bu bağlantıda kullanılabilecek HDR modu yok."
+
+msgid "6-bit color (SDR only)"
+msgstr "6 bit renk (yalnızca SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Renk hassasiyetini azaltarak bazı ekranlarda daha yüksek çözünürlük veya "
+"yenileme hızına izin verin."
+
 msgid "Position"
 msgstr "Konum"
 
@@ -2619,14 +3493,9 @@ msgstr "Dikey konum"
 msgid "Apply display settings"
 msgstr "Ekran ayarlarını uygula"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Parlaklık"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Denetlenebilir arka aydınlatma veya DDC/CI ekran bulunamadı."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2744,7 +3613,6 @@ msgstr "Bağlantı başarısız"
 msgid "Disconnected"
 msgstr "Bağlantı Kesildi"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2758,6 +3626,15 @@ msgstr "Bu VPN bağlantısı kaldırılsın mı?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "Yapılandırmada bir [Interface] değeri eksik"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "Yapılandırmada bir [Peer] değeri eksik"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Yapılandırmada [Peer] Endpoint yok"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint değerinde sunucu yok"
+
 msgid "Import WireGuard configuration"
 msgstr "WireGuard yapılandırmasını içe aktar"
 
@@ -2770,7 +3647,6 @@ msgstr "Yapılandırma UTF-8 metni olmalı"
 msgid "The configuration file is too large"
 msgstr "Yapılandırma dosyası çok büyük"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2829,7 +3705,6 @@ msgstr "Wi-Fi ağı bulunamadı"
 msgid "No wired connections"
 msgstr "Kablolu bağlantı yok"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Geriye kalan {count} ağ listede gösterilmiyor"
@@ -2838,7 +3713,6 @@ msgstr[1] "Geriye kalan {count} ağ listede gösterilmiyor"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi kimlik doğrulama"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}'a bağlan"
 
@@ -2862,7 +3736,6 @@ msgstr "Açık bir ağ için parolayı boş bırakın. Tam ağ adı gereklidir."
 msgid "Connection"
 msgstr "Bağlantı"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2940,7 +3813,6 @@ msgstr "Ek yollar…"
 msgid "Forget this connection"
 msgstr "Bu bağlantıyı unut"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3017,14 +3889,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Yolu kaldır"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} üzerinden {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Bu arayüz için etkin rota yok."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3040,6 +3910,17 @@ msgstr "Sertifika veya özel anahtar içe aktar"
 
 msgid "Cannot read certificate"
 msgstr "Sertifika okunamıyor"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifika bir PEM metni olmalı"
+
+msgid "Certificate file is too large"
+msgstr "Sertifika dosyası çok büyük"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Sertifika/anahtar içe aktarılamıyor; 128 KiB'den küçük bir PEM dosyası "
+"kullanın"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Kurumsal Wi-Fi"
@@ -3169,6 +4050,12 @@ msgstr ""
 "Her işlem için dakika sayısı. Devre dışı bırakmak için sıfır ayarlayın. "
 "Canlı oturum otomatik askıya almayı atlar."
 
+msgid "Plugged in"
+msgstr "Prize takılı"
+
+msgid "Battery"
+msgstr "Batarya"
+
 msgid "Dim backlight"
 msgstr "Arka aydınlatmayı kısın"
 
@@ -3183,6 +4070,18 @@ msgstr "Bu sistemde askıya alma kullanılamıyor."
 
 msgid "Apply inactivity settings"
 msgstr "Boşta kalma ayarlarını uygula"
+
+msgid "Checking whether this action is available…"
+msgstr "Bu işlemin kullanılabilir olup olmadığı kontrol ediliyor…"
+
+msgid "Authorization may be required"
+msgstr "Yetkilendirme gerekebilir"
+
+msgid "This action is unavailable on this system"
+msgstr "Bu işlem bu sistemde kullanılamıyor"
+
+msgid "Session manager unavailable"
+msgstr "Oturum yöneticisi kullanılamıyor"
 
 msgid "On battery"
 msgstr "Pil üzerinde"
@@ -3202,6 +4101,46 @@ msgstr "Şarj olmuyor"
 msgid "Unknown charge"
 msgstr "Bilinmeyen şarj"
 
+msgid "CPU package {package}"
+msgstr "CPU paketi {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} güç sınırı"
+
+msgid "Restore default"
+msgstr "Varsayılanı geri yükle"
+
+msgid "Restore original"
+msgstr "Orijinali geri yükle"
+
+msgid "Power limits"
+msgstr "Güç sınırları"
+
+msgid "Checking device power limits…"
+msgstr "Aygıt güç sınırları denetleniyor…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "Bu sistemde ayarlanabilir güç sınırı bulunamadı."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr "Aygıt yazılımı veya güç modu değişikliği bu sınırları sıfırlayabilir."
+
+msgid "Power limit"
+msgstr "Güç sınırı"
+
+msgid "Power limit device"
+msgstr "Güç sınırı aygıtı"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu uygulamalar ekran kartı güç tasarrufu yüksek performans dahili ayrı "
+"grafikler prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3210,8 +4149,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "kablolu lan internet dns proxy ip adresi yolları"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"aygıt ekle eşleştir tara bağla aygıtlar kulaklık kulaklık radyo gürültü "
+"engelleme anc"
+
 msgid "send transfer obex sharing"
 msgstr "gönder aktar obex paylaşım"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "dokunsal titreşim sensörler kumanda sunucu Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"fare touchpad trackpoint trackball grafik tablet kalem hızlanma düz "
+"uyarlanabilir işaretçi hız doğal kaydırma"
 
 msgid "wireguard import tunnel"
 msgstr "wireguard içe aktar tünel"
@@ -3233,6 +4189,9 @@ msgstr "döndürme döndür"
 
 msgid "vrr adaptive sync"
 msgstr "vrr uyumlu senkronizasyon"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "parlaklık ddc"
@@ -3258,14 +4217,14 @@ msgstr "Uygulama sesi"
 msgid "mixer stream playback"
 msgstr "mikser akış oynatma"
 
-msgid "Battery"
-msgstr "Batarya"
-
 msgid "charge energy"
 msgstr "şarj enerji"
 
 msgid "saver balanced performance profile tlp"
 msgstr "koruyucu denge performans profili tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp güç sınırı watt watt cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "bas kapatma askıya alma"
@@ -3291,20 +4250,11 @@ msgstr "Başlangıç menüsü"
 msgid "boot recovery console firmware"
 msgstr "açılış kurtarma konsol yazılım"
 
-msgid "Web browser"
-msgstr "Web tarayıcısı"
-
 msgid "internet http https"
 msgstr "internet HTTP HTTPS"
 
-msgid "Email"
-msgstr "E-posta"
-
 msgid "mail mailto"
 msgstr "posta mailto"
-
-msgid "File manager"
-msgstr "Dosya yöneticisi"
 
 msgid "files folders directory"
 msgstr "dosyalar klasörler dizin"
@@ -3312,28 +4262,14 @@ msgstr "dosyalar klasörler dizin"
 msgid "editor documents"
 msgstr "düzenleyici belgeler"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "görüntüleyici belgeler"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Resimler"
 
 msgid "photos pictures"
 msgstr "fotoğraflar resimler"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Müzik"
-
 msgid "player audio"
 msgstr "Oynatıcı sesi"
-
-msgid "Video"
-msgstr "Video"
 
 msgid "player movies"
 msgstr "Oynatıcı filmleri"
@@ -3352,9 +4288,6 @@ msgstr "bölge tarih sayı biçimi para birimi"
 
 msgid "keyboard layout variant input"
 msgstr "klavye yerleşimi varyantı giriş"
-
-msgid "Automatic date and time"
-msgstr "Otomatik tarih ve saat"
 
 msgid "clock sntp synchronization sync"
 msgstr "saat sntp senkronizasyon senkron"
@@ -3387,6 +4320,21 @@ msgstr "oturum açma duvar kağıtları resimler karşılama ekranı"
 msgid "theme dark light color scheme"
 msgstr "tema koyu açık renk şeması"
 
+msgid "colors presets custom palette import export"
+msgstr "renkler önayarlar özel palet içe-dışa aktarma"
+
+msgid "highlight swatches"
+msgstr "renk örnekleri"
+
+msgid "effects translucent glass"
+msgstr "efektler saydam cam"
+
+msgid "application colors"
+msgstr "uygulama renkleri"
+
+msgid "login greeter colors"
+msgstr "karşılama ekranı renkleri"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "yazıtipi metin yumuşatma ipucu doğal dengeli keskin"
 
@@ -3402,65 +4350,44 @@ msgstr "Görsel uyumu"
 msgid "crop stretch tile"
 msgstr "kırp uzat döşeme"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"görev çubuğu dock konumu otomatik gizle genel menü UFlinux Eleven Gate GNOME "
+"Ubuntu"
+
+msgid "animation snapping"
+msgstr "animasyon yapışma"
+
 msgid "files apps launcher box icon hidden"
 msgstr "dosyalar uygulamalar başlatıcı kutu simge gizli"
-
-msgid "Show search in Start menu"
-msgstr "Başlat menüsünde aramayı göster"
 
 msgid "launcher box hide show"
 msgstr "başlatıcı arama kutusu gizle göster"
 
-msgid "Overview button"
-msgstr "Genel Görünüm düğmesi"
-
 msgid "windows spread super tab"
 msgstr "pencereler yayılma super tab"
-
-msgid "Show desktop button"
-msgstr "Masaüstünü göster düğmesi"
 
 msgid "minimize restore super d"
 msgstr "küçült geri yükle super d"
 
-msgid "Running apps"
-msgstr "Çalışan uygulamalar"
-
 msgid "current all taskbar workspaces"
 msgstr "geçerli tüm görev çubuğu çalışma alanları"
-
-msgid "Include files"
-msgstr "Dosyaları dahil et"
 
 msgid "documents folders index"
 msgstr "belgeler klasörler dizin"
 
-msgid "Include hidden files"
-msgstr "Gizli dosyaları dahil et"
-
 msgid "dotfiles"
 msgstr "noktalı dosyalar"
-
-msgid "Search file contents"
-msgstr "Dosya içeriklerini ara"
 
 msgid "index full text"
 msgstr "dizin tam metin"
 
-msgid "Desktops"
-msgstr "Masaüstleri"
-
 msgid "dynamic single virtual workspaces"
 msgstr "dinamik tek sanal çalışma alanları"
 
-msgid "Open Overview from a hot corner"
-msgstr "Genel Görünümü bir sıcak köşeden aç"
-
 msgid "overview mouse"
 msgstr "genel görünüm fare"
-
-msgid "Hot corner"
-msgstr "Sıcak köşe"
 
 msgid "position top left right bottom"
 msgstr "konum sol sağ üst alt"
@@ -3468,59 +4395,29 @@ msgstr "konum sol sağ üst alt"
 msgid "delay milliseconds"
 msgstr "gecikme milisaniye"
 
-msgid "Reduced motion"
-msgstr "Azaltılmış hareket"
-
 msgid "animation accessibility software rendering"
 msgstr "animasyon erişilebilirlik yazılım işleme"
-
-msgid "Open windows"
-msgstr "Pencereleri aç"
 
 msgid "animations"
 msgstr "animasyonlar"
 
-msgid "Close windows"
-msgstr "Pencere kapatma"
-
-msgid "Minimize and restore"
-msgstr "Küçültme ve geri getirme"
-
-msgid "Switch desktops"
-msgstr "Masaüstü değiştirme"
-
 msgid "workspace animation slide"
 msgstr "Çalışma alanı kaydırma animasyonu"
-
-msgid "Overview"
-msgstr "Genel Görünüm"
 
 msgid "spread windows animation"
 msgstr "Pencere yayma animasyonu"
 
-msgid "Shell popups"
-msgstr "Kabuk açılır pencereleri"
-
 msgid "menu animation"
 msgstr "Menü animasyonu"
 
-msgid "Tiling flyout"
-msgstr "Döşeme açılır penceresi"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "kenara yapıştırma düzenleri pencereleri sürükleme üstü asistanı"
-
-msgid "Show drag indicator"
-msgstr "Sürükleme göstergesini göster"
 
 msgid "window tiling guide"
 msgstr "pencere döşeme rehberi"
 
 msgid "tiling trigger"
 msgstr "döşeme tetikleyicisi"
-
-msgid "Placement preview"
-msgstr "Yerleşim önizlemesi"
 
 msgid "snap highlight"
 msgstr "kenara yapıştırma vurgusu"
@@ -3586,9 +4483,6 @@ msgstr "Ses kaynağı"
 msgid "microphone recording"
 msgstr "Mikrofon kaydı"
 
-msgid "Window previews"
-msgstr "Pencere önizlemeleri"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "Görev çubuğu küçük resimleri alt sekme"
 
@@ -3623,9 +4517,6 @@ msgstr "GPU ekran kaydedici"
 msgid "printscreen keys"
 msgstr "printscreen tuşları"
 
-msgid "Share this desktop"
-msgstr "Bu masaüstünü paylaş"
-
 msgid "rdp connect server"
 msgstr "rdp bağlantı sunucusu"
 
@@ -3634,9 +4525,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin eşleştirme akış"
-
-msgid "Connectivity"
-msgstr "Bağlantı"
 
 msgid "rdp port web https"
 msgstr "RDP bağlantı noktası web HTTPS"
@@ -3661,6 +4549,13 @@ msgstr "belge tarama sane"
 
 msgid "printer network share"
 msgstr "yazıcı ağ paylaşımı"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu masaüstü işleme kare hızı uyarlanabilir mutter anlık yenileme hızı "
+"gecikme"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA sürücü"
@@ -3729,11 +4624,23 @@ msgstr "Yakalama arabelleği eşlenemiyor"
 msgid "Unsupported capture transform"
 msgstr "Desteklenmeyen yakalama dönüşümü"
 
+msgid "Cancelled"
+msgstr "İptal Edildi"
+
 msgid "Capture timed out"
 msgstr "Yakalama zaman aşımına uğradı"
 
-msgid "Start menu"
-msgstr "Başlat menüsü"
+msgid "Wayland disconnected"
+msgstr "Wayland bağlantısı kesildi"
+
+msgid "All"
+msgstr "Tümü"
+
+msgid "Open containing folder"
+msgstr "İçeren klasörü aç"
+
+msgid "Could not open folder"
+msgstr "Klasör açılamadı"
 
 msgid "Favorites"
 msgstr "Favoriler"
@@ -3760,16 +4667,6 @@ msgstr "Uygulama ve dosya ara"
 msgid "Try again"
 msgstr "Tekrar dene"
 
-msgid "All"
-msgstr "Tümü"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Dosyalar"
-
-msgid "Files and folders"
-msgstr "Dosyalar ve klasörler"
-
 msgid "Applications and files"
 msgstr "Uygulamalar ve dosyalar"
 
@@ -3779,14 +4676,8 @@ msgstr "Uygulama ve dosya ara…"
 msgid "Search applications…"
 msgstr "Uygulamaları ara…"
 
-msgid "New window"
-msgstr "Yeni pencere"
-
-msgid "Open containing folder"
-msgstr "İçeren klasörü aç"
-
-msgid "Searching…"
-msgstr "Aranıyor…"
+msgid "Back to favorites"
+msgstr "Favorilere dön"
 
 msgid "File search unavailable"
 msgstr "Dosya araması kullanılamıyor"
@@ -3804,20 +4695,17 @@ msgstr "Uygulamalar yükleniyor…"
 msgid "Search results"
 msgstr "Arama sonuçları"
 
-msgid "Back to favorites"
-msgstr "Favorilere dön"
+msgid "No matching results"
+msgstr "Eşleşen sonuç yok"
 
 msgid "No applications available"
 msgstr "Kullanılabilir uygulama yok"
 
-msgid "No matching results"
-msgstr "Eşleşen sonuç yok"
+msgid "Terminal is not installed"
+msgstr "Terminal yüklü değil"
 
 msgid "This application is no longer available"
 msgstr "Bu uygulama artık kullanılamıyor"
-
-msgid "Could not open file"
-msgstr "Dosya açılamadı"
 
 msgid "Home"
 msgstr "Ev"
@@ -3835,29 +4723,17 @@ msgstr "Resimler"
 msgid "Videos"
 msgstr "Videolar"
 
-msgid "Could not launch application"
-msgstr "Uygulama başlatılamadı"
-
-msgid "Terminal is not installed"
-msgstr "Terminal yüklü değil"
-
-msgid "Could not open folder"
-msgstr "Klasör açılamadı"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Bu klasör yapılandırılmamış veya mevcut değil"
 
-msgid "Checking whether this action is available…"
-msgstr "Bu işlemin kullanılabilir olup olmadığı kontrol ediliyor…"
+msgid "Log out?"
+msgstr "Oturumu kapat?"
 
-msgid "Authorization may be required"
-msgstr "Yetkilendirme gerekebilir"
+msgid "Restart?"
+msgstr "Yeniden başlat?"
 
-msgid "This action is unavailable on this system"
-msgstr "Bu işlem bu sistemde kullanılamıyor"
-
-msgid "Session manager unavailable"
-msgstr "Oturum yöneticisi kullanılamıyor"
+msgid "Shut down?"
+msgstr "Kapat?"
 
 msgid "Action could not be completed"
 msgstr "İşlem tamamlanamadı"
@@ -3893,6 +4769,13 @@ msgstr "Güç işlemi kullanılamıyor"
 
 msgid "Welcome"
 msgstr "Hoş geldiniz"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Kullanım: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Kablosuz parolası"
@@ -3933,12 +4816,6 @@ msgstr "Eşleşen Samsung iletisi yok"
 
 msgid "No recognized device response"
 msgstr "Tanınan bir aygıt yanıtı yok"
-
-msgid "Left"
-msgstr "Sol"
-
-msgid "Right"
-msgstr "Sağ"
 
 msgid "Case"
 msgstr "Kılıf"
@@ -4046,9 +4923,6 @@ msgstr "Kişiselleştirilmiş ses düzeyi"
 
 msgid "Conversation awareness"
 msgstr "Sohbet farkındalığı"
-
-msgid "Adaptive"
-msgstr "Uyarlanabilir"
 
 msgid "Noise control"
 msgstr "Gürültü denetimi"
@@ -4252,9 +5126,6 @@ msgstr "Ana"
 msgid "Bass Boost"
 msgstr "Bas yükseltme"
 
-msgid "Flat"
-msgstr "Düz"
-
 msgid "Unknown preset"
 msgstr "Bilinmeyen ön ayar"
 
@@ -4275,12 +5146,6 @@ msgstr "Eşitle"
 
 msgid "Watch time"
 msgstr "Saat zamanı"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Manufacturer"
-msgstr "Üretici firma"
 
 msgid "HID++ request timed out"
 msgstr "HID++ isteğinin zaman aşımı oldu"
@@ -4360,26 +5225,14 @@ msgstr "Eksen örneği"
 msgid "Input features"
 msgstr "Giriş özellikleri"
 
-msgid "Blue"
-msgstr "Mavi"
-
 msgid "Mint"
 msgstr "Nane"
-
-msgid "Purple"
-msgstr "Mor"
 
 msgid "Amber"
 msgstr "Kehribar"
 
-msgid "Red"
-msgstr "Kırmızı"
-
 msgid "Release"
 msgstr "Bırak"
-
-msgid "Light"
-msgstr "Açık"
 
 msgid "Firm"
 msgstr "Sert"
@@ -4608,9 +5461,6 @@ msgstr "Başka bir ekran değişikliği bekleniyor"
 msgid "Display event polling failed"
 msgstr "Ekran olayları denetlenemedi"
 
-msgid "Wayland disconnected"
-msgstr "Wayland bağlantısı kesildi"
-
 msgid "Output manager disappeared"
 msgstr "Çıkış yöneticisi kayboldu"
 
@@ -4734,6 +5584,12 @@ msgstr "Denetlenebilir parlaklık aygıtı yok"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Ekran onayının süresi doldu veya başka bir pencereye ait"
 
+msgid "The selected mouse is no longer available"
+msgstr "Seçilen fare artık kullanılamıyor"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Bu ayar bu cihaz türü için kullanılamıyor"
+
 msgid "Invalid capture state"
 msgstr "Geçersiz yakalama durumu"
 
@@ -4758,6 +5614,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "Geçersiz önyükleme durumu"
+
+msgid "Invalid system response"
+msgstr "Geçersiz sistem yanıtı"
 
 msgid "Unknown brightness device"
 msgstr "Bilinmeyen parlaklık aygıtı"
@@ -4803,6 +5662,9 @@ msgstr "Duvar kâğıdı 16 megapiksel bellek sınırını aşıyor"
 
 msgid "Wallpaper worker failed"
 msgstr "Duvar kağıdı görevlisi başarısız oldu"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Bu kısayol zaten kullanılıyor veya kullanılamıyor."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Aygıtta gösterilen PIN'i girin"
@@ -4940,6 +5802,9 @@ msgstr "Geçersiz İndirilenler klasörü"
 msgid "Request expired"
 msgstr "İsteğin süresi doldu"
 
+msgid "Receiving"
+msgstr "Alınıyor"
+
 msgid "Pair this device first"
 msgstr "Önce bu aygıtı eşleştirin"
 
@@ -4958,6 +5823,9 @@ msgstr "Aygıt aktarımı kabul etmedi"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth kapatıldı"
 
+msgid "Sending"
+msgstr "Gönderiliyor"
+
 msgid "Invalid transfer"
 msgstr "Geçersiz aktarım"
 
@@ -4970,17 +5838,32 @@ msgstr "Metin boyutu 80% ile 200% arasında olmalı"
 msgid "Text settings are unavailable"
 msgstr "Metin ayarları kullanılamıyor"
 
+msgid "Could not start the haptics service"
+msgstr "Dokunsal hizmet başlatılamadı"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Ayarları kilidi açılmış yerel bir oturumda açın"
+
+msgid "No haptic device connected"
+msgstr "Dokunsal aygıt bağlı değil"
+
+msgid "Haptics service busy"
+msgstr "Dokunsal hizmet meşgul"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Geçersiz fare profili tanımlayıcısı"
+
+msgid "Invalid power limit state"
+msgstr "Geçersiz güç sınırı durumu"
+
+msgid "Could not read device power limits"
+msgstr "Aygıt güç sınırları okunamadı"
+
 msgid "Invalid Settings reply"
 msgstr "Ayarlar geçersiz yanıt"
 
-msgid "Invalid system response"
-msgstr "Geçersiz sistem yanıtı"
-
 msgid "Settings service is already running"
 msgstr "Ayarlar servisi zaten çalışıyor"
-
-msgid "The connection is no longer available"
-msgstr "Bağlantı artık kullanılamıyor"
 
 msgid "Invalid ConnMan properties"
 msgstr "Geçersiz ConnMan özellikleri"
@@ -5003,6 +5886,13 @@ msgstr "Taramadan önce Wi-Fi'ı açın"
 msgid "Connection disappeared"
 msgstr "Bağlantı kayboldu"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan {name} için {key} değerini reddetti. Önceki alanlar uygulanmış "
+"olabilir; bağlantıyı gözden geçirin."
+
 msgid "Not a networking operation"
 msgstr "Bu bir ağ işlemi değil"
 
@@ -5016,6 +5906,12 @@ msgstr "Kimlik doğrulama isteğinin süresi doldu"
 msgid "Invalid desktop preferences"
 msgstr "Geçersiz masaüstü tercihleri"
 
+msgid "Invalid window rule"
+msgstr "Geçersiz pencere kuralı"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Geçersiz veya yinelenen klavye kısayolu"
+
 msgid "Missing parent directory"
 msgstr "Üst klasör eksik"
 
@@ -5024,6 +5920,12 @@ msgstr "Desteklenmeyen duvar kâğıdı görseli"
 
 msgid "No connected display has a usable mode"
 msgstr "Bağlı ekranların hiçbirinde kullanılabilir mod yok"
+
+msgid "Limited connectivity"
+msgstr "Sınırlı bağlantı"
+
+msgid "Disconnecting…"
+msgstr "Bağlantı kesiliyor…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan kullanılamıyor"
@@ -5038,47 +5940,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN kullanılamıyor"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · sınırlı bağlantı"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} bağlanılıyor"
 
 msgid "Audio unavailable"
 msgstr "Ses kullanılamıyor"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Ses"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Ses düzeyi {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pil {percent}% · şarj oluyor"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pil {percent}% · boşalıyor"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pil {percent}% · tam dolu"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pil {percent}% · şarj olmuyor"
 
 msgid "Battery level unavailable"
 msgstr "Pil düzeyi kullanılamıyor"
+
+msgid "Pointer speed is out of range"
+msgstr "İşaretçi hızı aralık dışında"
+
+msgid "Scroll speed is out of range"
+msgstr "Kaydırma hızı aralık dışında"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Renk için #RRGGBB biçimini kullanın."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Saydamlık 0 ile 100 yüzde arasında olmalıdır."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Metnin her yüzeyde en az 4.5:1 kontrastı olmalıdır."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Benzersiz bir tema adı ve 1 sürümlü bir palet seçin."
+
+msgid "Invalid application selection"
+msgstr "Geçersiz uygulama seçimi"
 
 msgid "Incomplete split"
 msgstr "Eksik bölme"
@@ -5224,8 +6135,14 @@ msgstr "Geçersiz ekran ölçeği, yönü veya konumu"
 msgid "Choose an advertised display mode"
 msgstr "Yayınlanan bir ekran modu seçin"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR denetimi bu bileştiricide kullanılamıyor"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR'yi etkinleştirmeden önce 6 bit rengi kapatın"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "İstenen renk modu bu ekranda kullanılamıyor"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Bu bağlantıda kullanılabilecek Adaptive-Sync modları yok."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID 1–32 bayt olmalıdır"
@@ -5263,6 +6180,12 @@ msgstr "VPN bağlantısına en fazla 64 karakterlik bir ad verin"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN uç noktası geçerli bir makine adı veya adres değil"
+
+msgid "{key} is not a valid value"
+msgstr "{key} geçerli bir değer değil"
+
+msgid "The configuration is missing {required}"
+msgstr "Yapılandırmada {required} eksik"
 
 msgid "Not a VPN action"
 msgstr "Bu bir VPN eylemi değil"
@@ -5306,6 +6229,24 @@ msgstr "Aygıt aktarımı kabul etmedi"
 msgid "The boot partition is missing"
 msgstr "Önyükleme bölümü eksik"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Çağıran tarafa ait bağlı bir dokunsal soket bekleniyordu"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Çalışan çekirdek UFlinux dokunsal desteğini sağlamıyor"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Uyumsuz UFlinux dokunsal çekirdek arayüzü"
+
+msgid "Invalid controller connection"
+msgstr "Geçersiz denetleyici bağlantısı"
+
+msgid "Too many active haptics endpoints"
+msgstr "Çok fazla etkin dokunsal uç nokta var"
+
+msgid "Cannot start the haptics worker"
+msgstr "Dokunsal işleyici başlatılamıyor"
+
 msgid "Monitor worker is unavailable"
 msgstr "Monitör görevlisi kullanılamıyor"
 
@@ -5330,6 +6271,9 @@ msgstr "Ekran donanımına erişim root gerektirir"
 msgid "Invalid monitor request"
 msgstr "Geçersiz monitör isteği"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitör işlemi başarısız ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Ekran geçersiz bir parlaklık aralığı döndürdü"
 
@@ -5343,8 +6287,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Ekran bu özellik için yazılabilir bir denetim sunmuyor"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitör yazmadan sonra {actual} bildirdi"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Değer desteklenen ekran denetimi aralığının dışında"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST üzerinden DDC/CI yanıtı yok. Monitörün DDC/CI ayarını "
+"denetleyin ya da doğrudan bağlantı deneyin."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitörün bağı kesildi ya da kimliği değişti"
@@ -5361,11 +6315,17 @@ msgstr "Profil yinelenen bir ekran özelliği içeriyor"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profil geri yüklenemeyen bir özellik içeriyor"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} kullanılamıyor"
+
 msgid "A driver operation is already running"
 msgstr "Bir sürücü işlemi zaten çalışıyor"
 
 msgid "PC setup is not pending"
 msgstr "Bekleyen bir bilgisayar kurulumu yok"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Grafik sürücüsünün önyükleme çekirdeği sürümü okunamadı"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs'in hazırlanması x86_64 üzerinde root gerektirir"
@@ -5373,11 +6333,17 @@ msgstr "NVIDIA initramfs'in hazırlanması x86_64 üzerinde root gerektirir"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA çekirdeği eksik"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Önyükleme çekirdeği {version} için eşleşen kurulu modül yok"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Geçersiz mkinitfs yapılandırma yolu"
 
 msgid "Invalid initramfs path"
 msgstr "Geçersiz initramfs yolu"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Grafik sürücüsünün initramfs’i eksik"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA önyükleme girdilerinin taşınması root gerektirir"
@@ -5397,6 +6363,20 @@ msgstr "Önyükleme menüsü üreteci girdi üretmedi"
 msgid "The package database is unreadable"
 msgstr "Paket veritabanı okunamıyor"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Grafik sürücüsü değiştirmek kurulmuş bir x86_64 sistemi gerektirir"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA, algılanan her NVIDIA ekran kartını desteklemiyor"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER, algılanan her NVIDIA ekran kartı için henüz nitelendirilmedi"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Seçilen grafik sürücüsü paket deposunda geçici olarak kullanılamıyor"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard önyükleme girdisi bulunamadı"
 
@@ -5415,6 +6395,12 @@ msgstr "Önyükleme girdileri okunamadı."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Çekirdek bu GPU için bir kilit açma bildirmedi"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} işlemi reddetti"
+
+msgid "{executable} timed out"
+msgstr "{executable} zaman aşımına uğradı"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Bu işlem için bir yetkilendirme kuralı tanımlanmadı"
@@ -5494,6 +6480,42 @@ msgstr "Sistem güç engelleri incelenemedi"
 
 msgid "A running application is blocking this power action"
 msgstr "Çalışan bir uygulama bu güç eylemini engelliyor"
+
+msgid "The driver refused the power limit"
+msgstr "Sürücü güç sınırını reddetti"
+
+msgid "Could not read back the power limit"
+msgstr "Güç sınırı geri okunamadı"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Donanım istenen güç sınırını korumadı"
+
+msgid "Power limits are busy"
+msgstr "Güç sınırları meşgul"
+
+msgid "This power limit is no longer available"
+msgstr "Bu güç sınırı artık kullanılamıyor"
+
+msgid "There is no original power limit to restore"
+msgstr "Geri yüklenecek orijinal güç sınırı yok"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "İstenen güç sınırı ayarlanabilir aralık dışında"
+
+msgid "Could not save the original power limit"
+msgstr "Orijinal güç sınırı kaydedilemedi"
+
+msgid "The power management tool failed"
+msgstr "Güç yönetimi aracı başarısız oldu"
+
+msgid "The power management tool timed out"
+msgstr "Güç yönetimi aracı zaman aşımına uğradı"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU sürücüsü kullanılamıyor"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} yapılandırılmış bir yazıcı değil"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "CUPS test sayfası bu imajda eksik"
@@ -5622,6 +6644,12 @@ msgstr "Sistem güç profilini seçin"
 msgid "Authorization is required to change the power profile"
 msgstr "Güç profilini değiştirmek için yetkilendirme gereklidir"
 
+msgid "Change device power limits"
+msgstr "Aygıt güç sınırlarını değiştir"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Güç sınırlarını değiştirmek için yetkilendirme gerekiyor"
+
 msgid "Configure physical power-button behavior"
 msgstr "Fiziksel güç düğmesi davranışını yapılandır"
 
@@ -5633,6 +6661,12 @@ msgstr "Yerel kullanıcı hesaplarını yönet"
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr "Yerel kullanıcı hesaplarını yönetmek için yönetici onayı gerekir"
+
+msgid "Change the sign-in theme"
+msgstr "Oturum açma temasını değiştir"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Oturum açma temasını değiştirmek için yönetici onayı gerekir"
 
 msgid "Change the sign-in background"
 msgstr "Oturum açma arka planını değiştir"
@@ -5682,6 +6716,9 @@ msgstr "Yazdırma ve taramayı etkinleştirin ve yazıcıları yönetin"
 msgid "Authentication is required to change printing settings"
 msgstr "Yazdırma ayarlarını değiştirmek için kimlik doğrulama gereklidir"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "NVIDIA GPU için bir grafik sürücüsü seçin"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "Ekran kartı sürücüsünü değiştirmek için kimlik doğrulama gereklidir"
 
@@ -5697,633 +6734,6 @@ msgstr "Bluetooth'ı açın veya kapatın"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth gücünü değiştirmek için yetkilendirme gereklidir"
 
-msgid "On-screen display"
-msgstr "Ekran gösterimi"
-
-msgid "Built-in display"
-msgstr "Yerleşik ekran"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "aygıt ekle eşleştir tara bağla aygıtlar kulaklık kulaklık radyo gürültü engelleme anc"
-
-msgid "Driver for the next boot"
-msgstr "Sonraki önyükleme için sürücü"
-
-msgid "Apply driver selection"
-msgstr "Sürücü seçimini uygula"
-
-msgid "{driver} is in use."
-msgstr "{driver} kullanımda."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Algılanan NVIDIA kartlarına hiçbir grafik sürücüsü bağlı değil."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA, algılanan her NVIDIA ekran kartını desteklemiyor."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER, algılanan her NVIDIA ekran kartı için henüz nitelendirilmedi."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER, paket deposunda geçici olarak kullanılamıyor."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER deneyseldir. Standart çekirdek Gelişmiş seçeneklerde kullanılabilir."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER sürümü {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Eski NVIDIA grafikleri"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "NVIDIA GPU için bir grafik sürücüsü seçin"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Seçilen grafik sürücüsü paket deposunda geçici olarak kullanılamıyor"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafik sürücüsü değiştirmek kurulmuş bir x86_64 sistemi gerektirir"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA, algılanan her NVIDIA ekran kartını desteklemiyor"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER, algılanan her NVIDIA ekran kartı için henüz nitelendirilmedi"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Grafik sürücüsünün önyükleme çekirdeği sürümü okunamadı"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Grafik sürücüsünün initramfs’i eksik"
-
-msgid "Mouse"
-msgstr "Fare"
-
-msgid "Touchpad"
-msgstr "Touchpad"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "Grafik tablet"
-
-msgid "No pointing devices connected"
-msgstr "Bağlı işaretçi aygıt yok"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Yerel işaretçi aygıtlar bu oturumda kullanılamıyor"
-
-msgid "Pointer"
-msgstr "İşaretçi"
-
-msgid "Device default"
-msgstr "Aygıt varsayılanı"
-
-msgid "Acceleration profile"
-msgstr "Hızlanma profili"
-
-msgid "Pointer speed"
-msgstr "İşaretçi hızı"
-
-msgid "Scrolling"
-msgstr "Kaydırma"
-
-msgid "Scroll speed"
-msgstr "Kaydırma hızı"
-
-msgid "Natural scrolling"
-msgstr "Doğal kaydırma"
-
-msgid "Buttons and tapping"
-msgstr "Düğmeler ve dokunma"
-
-msgid "Left-handed buttons"
-msgstr "Sol el düğmeleri"
-
-msgid "Middle-click emulation"
-msgstr "Orta tık emülasyonu"
-
-msgid "Tap to click"
-msgstr "Tıklamak için dokunun"
-
-msgid "Disable while typing"
-msgstr "Yazarken devre dışı bırak"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Bu ayar bu cihaz türü için kullanılamıyor"
-
-msgid "Pointer speed is out of range"
-msgstr "İşaretçi hızı aralık dışında"
-
-msgid "Scroll speed is out of range"
-msgstr "Kaydırma hızı aralık dışında"
-
-msgid "Pointing Devices"
-msgstr "İşaretçi aygıtlar"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "fare touchpad trackpoint trackball grafik tablet kalem hızlanma düz uyarlanabilir işaretçi hız doğal kaydırma"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU paketi {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} güç sınırı"
-
-msgid "Restore default"
-msgstr "Varsayılanı geri yükle"
-
-msgid "Restore original"
-msgstr "Orijinali geri yükle"
-
-msgid "Could not read device power limits"
-msgstr "Aygıt güç sınırları okunamadı"
-
-msgid "Power limits"
-msgstr "Güç sınırları"
-
-msgid "Checking device power limits…"
-msgstr "Aygıt güç sınırları denetleniyor…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "Bu sistemde ayarlanabilir güç sınırı bulunamadı."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "Aygıt yazılımı veya güç modu değişikliği bu sınırları sıfırlayabilir."
-
-msgid "Power limit"
-msgstr "Güç sınırı"
-
-msgid "Power limit device"
-msgstr "Güç sınırı aygıtı"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp güç sınırı watt watt cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "Geçersiz güç sınırı durumu"
-
-msgid "The driver refused the power limit"
-msgstr "Sürücü güç sınırını reddetti"
-
-msgid "Could not read back the power limit"
-msgstr "Güç sınırı geri okunamadı"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Donanım istenen güç sınırını korumadı"
-
-msgid "Power limits are busy"
-msgstr "Güç sınırları meşgul"
-
-msgid "This power limit is no longer available"
-msgstr "Bu güç sınırı artık kullanılamıyor"
-
-msgid "There is no original power limit to restore"
-msgstr "Geri yüklenecek orijinal güç sınırı yok"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "İstenen güç sınırı ayarlanabilir aralık dışında"
-
-msgid "Could not save the original power limit"
-msgstr "Orijinal güç sınırı kaydedilemedi"
-
-msgid "The power management tool failed"
-msgstr "Güç yönetimi aracı başarısız oldu"
-
-msgid "The power management tool timed out"
-msgstr "Güç yönetimi aracı zaman aşımına uğradı"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU sürücüsü kullanılamıyor"
-
-msgid "Change device power limits"
-msgstr "Aygıt güç sınırlarını değiştir"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Güç sınırlarını değiştirmek için yetkilendirme gerekiyor"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "Bu fare ayrı ayrı tanımlanamadığı için varsayılan ayarları paylaşıyor."
-
-msgid "The selected mouse is no longer available"
-msgstr "Seçilen fare artık kullanılamıyor"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Geçersiz fare profili tanımlayıcısı"
-
-msgid "Buttons"
-msgstr "Düğmeler"
-
-msgid "Use shared setting"
-msgstr "Paylaşılan ayarı kullan"
-
-msgid "Connected mice"
-msgstr "Bağlı fareler"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Pencereleri masaüstleri arasında Super+Ctrl+Shift+Sol veya Sağ ile taşıyın."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Yük altında etkin uygulamaya daha fazla CPU süresi verin ve desteklenen GPU'lerde tam ekran uygulamalar için ekran belleğini koruyun."
-
-msgid "Slow"
-msgstr "Yavaş"
-
-msgid "Fast"
-msgstr "Hızlı"
-
-msgid "Show desktop"
-msgstr "Masaüstünü göster"
-
-msgid "Minimize window"
-msgstr "Pencereyi küçült"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Super, Ctrl veya Alt içeren yeni bir kısayola basın. Vazgeçmek için Esc tuşuna basın."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Bu kısayol zaten kullanılıyor. Başka bir tuş bileşimi deneyin."
-
-msgid "Window rules"
-msgstr "Pencere kuralları"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Uygulamaların nerede açılacağını seçin. Her yeni pencereye ilk eşleşen kural uygulanır."
-
-msgid "New Rule"
-msgstr "Yeni Kural"
-
-msgid "Remove rule"
-msgstr "Kuralı kaldır"
-
-msgid "Default position"
-msgstr "Varsayılan konum"
-
-msgid "Centered"
-msgstr "Ortalanmış"
-
-msgid "Maximized"
-msgstr "Azami büyütülmüş"
-
-msgid "Full screen"
-msgstr "Tam ekran"
-
-msgid "Always on top"
-msgstr "Her zaman üstte"
-
-msgid "New Window Rule"
-msgstr "Yeni Pencere Kuralı"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Uygulama kimliğini veya X11 pencere sınıfını girin. Herhangi bir başlık ya da ekrana uyması için isteğe bağlı alanları boş bırakın."
-
-msgid "Application ID"
-msgstr "Uygulama kimliği"
-
-msgid "Title contains"
-msgstr "Başlık şunu içerir"
-
-msgid "Display connector"
-msgstr "Ekran bağlantı noktası"
-
-msgid "Open as"
-msgstr "Açılış biçimi"
-
-msgid "0 uses the current desktop"
-msgstr "0 geçerli masaüstünü kullanır"
-
-msgid "Add Rule"
-msgstr "Kural Ekle"
-
-msgid "Power saving"
-msgstr "Güç tasarrufu"
-
-msgid "High performance"
-msgstr "Yüksek başarım"
-
-msgid "Graphics cards"
-msgstr "Ekran kartları"
-
-msgid "Integrated graphics"
-msgstr "Dahili ekran kartı"
-
-msgid "Discrete graphics"
-msgstr "Ayrı ekran kartı"
-
-msgid "Graphics processor"
-msgstr "Grafik işlemci"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU seçimi için iki veya daha fazla uyumlu ekran kartı gerekir. Uygulamalar şu anda sistem varsayılanını kullanıyor."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Bazı ekran kartı sürücüleri tek tek kart seçimini desteklemez."
-
-msgid "Application preferences"
-msgstr "Uygulama tercihleri"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "Tercih ettiği GPU'yi kullanması için uygulamadan tamamen çıkın ve yeniden açın. Bazı uygulamalar ekran kartını kendisi seçer."
-
-msgid "Customized"
-msgstr "Özelleştirilmiş"
-
-msgid "Search applications"
-msgstr "Uygulamaları ara"
-
-msgid "No matching applications"
-msgstr "Eşleşen uygulama yok"
-
-msgid "Reset to Automatic"
-msgstr "Otomatiğe sıfırla"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (kullanıcı)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (sistem)"
-
-msgid "Native"
-msgstr "Yerel"
-
-msgid "System default"
-msgstr "Sistem varsayılanı"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU kullanılamıyor · Otomatik kullanılıyor"
-
-msgid "Specific GPU"
-msgstr "Belirli GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Kalem girişi birleştirici tarafından yönetiliyor."
-
-msgid "UFLinux test page"
-msgstr "UFLinux test sayfası"
-
-msgid "Teal"
-msgstr "Turkuaz"
-
-msgid "Green"
-msgstr "Yeşil"
-
-msgid "Yellow"
-msgstr "Sarı"
-
-msgid "Orange"
-msgstr "Turuncu"
-
-msgid "Pink"
-msgstr "Pembe"
-
-msgid "Slate"
-msgstr "Arduvaz"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Tema uygulandı. Renklerin yenilenmesi için uygulamaları ve tarayıcıyı yeniden açın."
-
-msgid "Accent color"
-msgstr "Vurgu rengi"
-
-msgid "Themes"
-msgstr "Temalar"
-
-msgid "Custom themes"
-msgstr "Özel temalar"
-
-msgid "Duplicate"
-msgstr "Çoğalt"
-
-msgid "Edit"
-msgstr "Düzenle"
-
-msgid "Import…"
-msgstr "İçe Aktar…"
-
-msgid "Export…"
-msgstr "Dışa Aktar…"
-
-msgid "Delete"
-msgstr "Sil"
-
-msgid "Create theme"
-msgstr "Tema oluştur"
-
-msgid "Copy"
-msgstr "Kopyala"
-
-msgid "Blur and transparency"
-msgstr "Bulanıklık ve saydamlık"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Yüksek kontrast, özel renkleri ve bulanıklığı geçici olarak devre dışı bırakır."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Panellerin ve desteklenen denetimlerin arkasındaki arka planı yumuşatın."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Donanım bulanıklığı kullanılabilir olana kadar düz arka planlar kullanılır."
-
-msgid "Flatpak themes"
-msgstr "Flatpak temaları"
-
-msgid "Restore default theme"
-msgstr "Varsayılan temayı geri yükle"
-
-msgid "Delete this theme?"
-msgstr "Bu tema silinsin mi?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Masaüstü varsayılan paletine dönecek."
-
-msgid "UFlinux themes"
-msgstr "UFlinux temaları"
-
-msgid "Choose a local file."
-msgstr "Yerel bir dosya seçin."
-
-msgid "Invalid theme file"
-msgstr "Geçersiz tema dosyası"
-
-msgid "Custom theme"
-msgstr "Özel tema"
-
-msgid "Dark"
-msgstr "Koyu"
-
-msgid "View"
-msgstr "Görünüm"
-
-msgid "Sidebar"
-msgstr "Kenar çubuğu"
-
-msgid "Header bar"
-msgstr "Başlık çubuğu"
-
-msgid "Card"
-msgstr "Kart"
-
-msgid "Save and apply"
-msgstr "Kaydet ve uygula"
-
-msgid "That theme name is already in use."
-msgstr "Bu tema adı zaten kullanılıyor."
-
-msgid "The theme library is full."
-msgstr "Tema kitaplığı dolu."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Temaları Flatpak uygulamalarına uygula"
-
-msgid "No Flatpak apps installed."
-msgstr "Kurulu Flatpak uygulaması yok."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "GTK 3 stillerinin tamamı için her iki adw-gtk3 Flatpak temasını da kurun."
-
-msgid "Could not list Flatpak apps."
-msgstr "Flatpak uygulamaları listelenemedi."
-
-msgid "Sign-in theme"
-msgstr "Oturum açma teması"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "Yerel ve Moonlight oturum açma ekranlarında herkes için geçerlidir. Özel renkler bu cihaza kopyalanır."
-
-msgid "Theme"
-msgstr "Tema"
-
-msgid "Sign-in theme saved"
-msgstr "Oturum açma teması kaydedildi"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Bir pencereyi üst kenarın ortasına sürükleyin ve bir döşemenin üzerinde bırakın. Azami boyuta çıkarmak için üst kenarın başka bir yerine sürükleyin."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Yapışan pencerelerin etrafındaki boşluk, mantıksal piksel cinsinden"
-
-msgid "Resume recording"
-msgstr "Kaydı sürdür"
-
-msgid "Software encoding"
-msgstr "Yazılım kodlaması"
-
-msgid "High dynamic range (HDR)"
-msgstr "Yüksek dinamik aralık (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6 bit renk (yalnızca SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Renk hassasiyetini azaltarak bazı ekranlarda daha yüksek çözünürlük veya yenileme hızına izin verin."
-
-msgid "Plugged in"
-msgstr "Prize takılı"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu uygulamalar ekran kartı güç tasarrufu yüksek performans dahili ayrı grafikler prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "dokunsal titreşim sensörler kumanda sunucu Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "renkler önayarlar özel palet içe-dışa aktarma"
-
-msgid "highlight swatches"
-msgstr "renk örnekleri"
-
-msgid "effects translucent glass"
-msgstr "efektler saydam cam"
-
-msgid "application colors"
-msgstr "uygulama renkleri"
-
-msgid "login greeter colors"
-msgstr "karşılama ekranı renkleri"
-
-msgid "This display supports SDR output only"
-msgstr "Bu ekran yalnızca SDR çıkışını destekliyor"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Bu kısayol zaten kullanılıyor veya kullanılamıyor."
-
-msgid "Could not start the haptics service"
-msgstr "Dokunsal hizmet başlatılamadı"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Ayarları kilidi açılmış yerel bir oturumda açın"
-
-msgid "No haptic device connected"
-msgstr "Dokunsal aygıt bağlı değil"
-
-msgid "Haptics service busy"
-msgstr "Dokunsal hizmet meşgul"
-
-msgid "Invalid window rule"
-msgstr "Geçersiz pencere kuralı"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Geçersiz veya yinelenen klavye kısayolu"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "Renk için #RRGGBB biçimini kullanın."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Metnin her yüzeyde en az 4.5:1 kontrastı olmalıdır."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Benzersiz bir tema adı ve 1 sürümlü bir palet seçin."
-
-msgid "Unknown theme or accent"
-msgstr "Bilinmeyen tema veya vurgu rengi"
-
-msgid "Invalid application selection"
-msgstr "Geçersiz uygulama seçimi"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR'yi etkinleştirmeden önce 6 bit rengi kapatın"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "İstenen renk modu bu ekranda kullanılamıyor"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Çağıran tarafa ait bağlı bir dokunsal soket bekleniyordu"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Çalışan çekirdek UFlinux dokunsal desteğini sağlamıyor"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Uyumsuz UFlinux dokunsal çekirdek arayüzü"
-
-msgid "Invalid controller connection"
-msgstr "Geçersiz denetleyici bağlantısı"
-
-msgid "Too many active haptics endpoints"
-msgstr "Çok fazla etkin dokunsal uç nokta var"
-
-msgid "Cannot start the haptics worker"
-msgstr "Dokunsal işleyici başlatılamıyor"
-
-msgid "Change the sign-in theme"
-msgstr "Oturum açma temasını değiştir"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "Oturum açma temasını değiştirmek için yönetici onayı gerekir"
-
 msgid "Use a virtual haptic controller"
 msgstr "Sanal dokunsal denetleyici kullan"
 
@@ -6333,14 +6743,46 @@ msgstr "Sanal dokunsal denetleyici oluşturmak için yetkilendirme gerekir"
 msgid "UFlinux Settings"
 msgstr "UFlinux Ayarları"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Tüm makine için tek pencere: ağlar ve VPN'ler, ekranlar ve yenileme hızları, ses aygıtları ve Bluetooth donanımı, güç profilleri ve önyükleme girdileri, yazdırma, uzak masaüstü ve masaüstünün kendisi."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Tüm makine için tek pencere: ağlar ve VPN'ler, ekranlar ve yenileme hızları, "
+"ses aygıtları ve Bluetooth donanımı, güç profilleri ve önyükleme girdileri, "
+"yazdırma, uzak masaüstü ve masaüstünün kendisi."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Her değişiklik yapıldığı anda UFlinux ayarlar hizmeti tarafından uygulanır; böylece ekran yeniden başlatmadan sonra olacakları değil, makinenin şu anda ne yaptığını gösterir. Aynı pencere kurulum sırasında da çalışır ve burada yalnızca kurulu bir makinenin sormasına gerek olmayan sorular sorulur."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Her değişiklik yapıldığı anda UFlinux ayarlar hizmeti tarafından uygulanır; "
+"böylece ekran yeniden başlatmadan sonra olacakları değil, makinenin şu anda "
+"ne yaptığını gösterir. Aynı pencere kurulum sırasında da çalışır ve burada "
+"yalnızca kurulu bir makinenin sormasına gerek olmayan sorular sorulur."
 
 msgid "Audio"
 msgstr "Ses"
 
 msgid "First release shipped with UFlinux."
 msgstr "UFlinux ile birlikte çıkan ilk sürüm."
+
+msgid "Screen not locked"
+msgstr "Ekran kilitlenemedi"
+
+msgid "Log out to end this remote session."
+msgstr "Bu uzaktan oturumu sonlandırmak için oturumu kapatın."
+
+msgid "The lock could not be acquired."
+msgstr "Kilit alınamadı."
+
+#~ msgid "New Window"
+#~ msgstr "Yeni Pencere"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR denetimi bu bileştiricide kullanılamıyor"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Bu ekran yalnızca SDR çıkışını destekliyor"

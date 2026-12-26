@@ -24,6 +24,9 @@ msgstr "A telepítő kérés túl nagy"
 msgid "Another UFlinux installation is already running"
 msgstr "Egy másik UFlinux telepítés már fut"
 
+msgid "Drive is in use"
+msgstr "A meghajtó használatban van"
+
 msgid "Unsupported drive"
 msgstr "Nem támogatott meghajtó"
 
@@ -32,9 +35,6 @@ msgstr "A meghajtó csak olvasható"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "A meghajtó csatolt fájlrendszereket vagy élő közegeket tartalmaz"
-
-msgid "Drive is in use"
-msgstr "A meghajtó használatban van"
 
 msgid "Could not verify drive availability"
 msgstr "Nem sikerült ellenőrizni a meghajtó elérhetőségét"
@@ -94,6 +94,9 @@ msgstr "Rendszer csomagok és bootbetöltő telepítése"
 
 msgid "Finishing installation"
 msgstr "Telepítés befejezése"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "A telepítési fájlrendszer nem csatolható le"
 
 msgid "Installation complete"
 msgstr "A telepítés kész"
@@ -181,8 +184,8 @@ msgstr "PReP partíció (8 MiB) és boot fájlrendszer (1 GiB)"
 msgid "New partitions"
 msgstr "Új partíciók"
 
-msgid "remaining space"
-msgstr "maradék hely"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM vékony készlet (fennmaradó hely)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Becsült szabad hely a telepítés és a csereterület után"
@@ -199,16 +202,17 @@ msgstr "Billentyűzetelrendezés"
 msgid "Account"
 msgstr "Fiók"
 
+msgid "Personalize your desktop"
+msgstr "Szabja személyre az asztalt"
+
+msgid "Light"
+msgstr "Világos"
+
+msgid "Dark"
+msgstr "Sötét"
+
 msgid "None"
 msgstr "Nincs"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"Az UFLinux letölti az NVIDIA illesztőprogramot. Indítsa újra a rendszert a "
-"telepítés után a használatához. Az alapértelmezett kernel továbbra is "
-"elérhető a boot menüben."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -309,6 +313,44 @@ msgstr "Kihagyott szoftverek"
 msgid "Could not install optional software"
 msgstr "Nem sikerült telepíteni az opcionális szoftvereket"
 
+msgid "Photography & Design"
+msgstr "Fényképezés és tervezés"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft és VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Tördelés és kiadás"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft és PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Videó, animáció és hang"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft és LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft és OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD és gyártás"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft és MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft és Blender"
+
+msgid "Office and Productivity"
+msgstr "Iroda és hatékonyság"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft és NoteCraft"
+
 msgid "Development"
 msgstr "Fejlesztői eszközök"
 
@@ -395,6 +437,15 @@ msgstr "Jelszó"
 msgid "Repeat password"
 msgstr "Jelszó megismétlése"
 
+msgid "Desktop layout"
+msgstr "Asztal elrendezése"
+
+msgid "Theme"
+msgstr "Téma"
+
+msgid "Color mode"
+msgstr "Színmód"
+
 msgid "No"
 msgstr "Nem"
 
@@ -462,6 +513,15 @@ msgstr "↑↓ Mozgatás · ←→ Módosítás · Enter/Szóköz Aktiválás"
 msgid "English installer · selected language will be installed"
 msgstr "Angol telepítő · a kiválasztott nyelv lesz telepítve"
 
+msgid "The live session is required"
+msgstr "Élő munkamenet szükséges"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "Az uflinux-installer-tui interaktív terminált igényel"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Használat: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Keresés"
 
@@ -494,6 +554,9 @@ msgstr "Csatlakozás hálózathoz"
 msgid "Network"
 msgstr "Hálózat"
 
+msgid "Steps"
+msgstr "Lépések"
+
 msgid "Try UFlinux"
 msgstr "UFlinux kipróbálása"
 
@@ -503,11 +566,14 @@ msgstr "Fedezze fel az élő asztali környezetet UFlinux telepítése nélkül.
 msgid "Installation details"
 msgstr "Telepítési részletek"
 
-msgid "Steps"
-msgstr "Lépések"
-
 msgid "Return to installer"
 msgstr "Vissza a telepítőhöz"
+
+msgid "Use defaults"
+msgstr "Alapértelmezések használata"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Sötét mód az UFlinux elrendezéssel és témával"
 
 msgid "Power"
 msgstr "Energiagazdálkodás"
@@ -631,7 +697,6 @@ msgstr "Kapcsolat bontva"
 msgid "Remove"
 msgstr "Eltávolítás"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -644,6 +709,15 @@ msgstr "Eltávolítja ezt a VPN-kapcsolatot?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "A konfigurációból hiányzik a [Interface] értéke"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "A konfigurációból hiányzik egy [Peer] érték"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "A konfigurációból hiányzik a [Peer] végpont"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "A [Peer] végpontnak nincs gazdagépe"
 
 msgid "Open"
 msgstr "Megnyitás"
@@ -660,7 +734,6 @@ msgstr "A konfigurációnak UTF-8 kódolású szövegnek kell lennie"
 msgid "The configuration file is too large"
 msgstr "A konfigurációs fájl túl nagy"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -725,7 +798,6 @@ msgstr "Nem található Wi-Fi hálózat"
 msgid "No wired connections"
 msgstr "Nincsenek vezetékes kapcsolatok"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} további hálózat nem szerepel a listán"
@@ -734,7 +806,6 @@ msgstr[1] "{count} további hálózat nem szerepel a listán"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi hitelesítés"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Csatlakozás a(z) {network} hálózathoz"
 
@@ -757,7 +828,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Kapcsolat"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -834,7 +904,6 @@ msgstr "További útvonalak…"
 msgid "Forget this connection"
 msgstr "Ez a kapcsolat elfelejtése"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -910,14 +979,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Útvonal eltávolítása"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} a {gateway} keresztül · metrika: {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nincs aktív útvonal ehhez a felülethez."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -933,6 +1000,17 @@ msgstr "Tanúsítvány vagy privát kulcs importálása"
 
 msgid "Cannot read certificate"
 msgstr "A tanúsítvány nem olvasható"
+
+msgid "Certificate must be PEM text"
+msgstr "A tanúsítványnak PEM-szövegnek kell lennie"
+
+msgid "Certificate file is too large"
+msgstr "A tanúsítványfájl túl nagy"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"A tanúsítvány/kulcs nem importálható; használjon 128 KiB-nál kisebb "
+"PEM-fájlt"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Vállalati Wi-Fi"
@@ -1016,6 +1094,13 @@ msgstr "A keresés előtt kapcsolja be a Wi-Fi-t"
 msgid "Connection disappeared"
 msgstr "Kapcsolódás meghiúsult"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"A ConnMan elutasította a(z) {key} értéket ennél: {name}. A korábbi mezők már "
+"érvénybe léphettek; ellenőrizze a kapcsolatot."
+
 msgid "Not a networking operation"
 msgstr "Nem hálózati művelet"
 
@@ -1028,6 +1113,12 @@ msgstr "Hitelesítés szükséges"
 msgid "Invalid desktop preferences"
 msgstr "Érvénytelen asztali beállítások"
 
+msgid "Invalid window rule"
+msgstr "Érvénytelen ablakszabály"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Érvénytelen vagy ismétlődő gyorsbillentyű"
+
 msgid "Missing parent directory"
 msgstr "Hiányzik a szülőkönyvtár"
 
@@ -1039,6 +1130,9 @@ msgstr "Egyik csatlakozott megjelenítőnek sincs használható módja"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Az ablakhézagoknak 0 és 128 képpont között kell lenniük"
+
+msgid "Incoming"
+msgstr "Befelé"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "A Bluetooth-szolgáltatások keresése az sdptool eszközt igényli"
@@ -1106,6 +1200,15 @@ msgstr "Válasszon menu vagy hidden értéket a boot_menu-hoz"
 msgid "Boot configuration has not been read yet"
 msgstr "A rendszerindítási konfiguráció foglalt"
 
+msgid "Limited connectivity"
+msgstr "Korlátozott kapcsolódás"
+
+msgid "Disconnecting…"
+msgstr "Kapcsolat bontása…"
+
+msgid "Unknown"
+msgstr "Ismeretlen"
+
 msgid "ConnMan unavailable"
 msgstr "A Wolf nem érhető el"
 
@@ -1119,15 +1222,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "A hang nem érhető el"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · korlátozott kapcsolat"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kapcsolódás: {name}"
 
@@ -1137,31 +1237,35 @@ msgstr "A hang nem érhető el"
 msgid "Sound muted"
 msgstr "Hang"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hangerő {volume}%"
 
 msgid "External power"
 msgstr "Külső tápellátás"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akkumulátor {percent}% · töltés"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akkumulátor {percent}% · merülés"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akkumulátor {percent}% · teljesen feltöltve"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akkumulátor {percent}% · nem töltődik"
 
 msgid "Battery level unavailable"
 msgstr "Az akkumulátor szintje nem érhető el"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ez a beállítás nem érhető el ezen eszköztípusnál"
+
+msgid "Pointer speed is out of range"
+msgstr "A mutató sebessége nincs a tartományban"
+
+msgid "Scroll speed is out of range"
+msgstr "A görgetési sebesség nincs a tartományban"
 
 msgid "Incomplete split"
 msgstr "Hiányos felosztás"
@@ -1311,8 +1415,14 @@ msgstr "Érvénytelen kijelzőméretezés, tájolás vagy pozíció"
 msgid "Choose an advertised display mode"
 msgstr "Válasszon meghirdetett megjelenítési módot"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "A VRR-vezérlés nem érhető el ezen a kompozitoron"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "A HDR engedélyezése előtt kapcsolja ki a 6 bites színt"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "A kért színmód nem érhető el ezen a kijelzőn"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ehhez a kapcsolathoz nem érhetők el Adaptive-Sync módok."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Az SSID-nek 1–32 bájtot kell tartalmaznia"
@@ -1349,6 +1459,12 @@ msgstr "Adjon a VPN-kapcsolatnak legfeljebb 64 karakteres nevet"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "A VPN-végpont nem érvényes gépnév vagy cím"
+
+msgid "{key} is not a valid value"
+msgstr "A(z) {key} nem érvényes érték"
+
+msgid "The configuration is missing {required}"
+msgstr "A konfigurációból hiányzik a(z) {required}"
 
 msgid "Not a VPN action"
 msgstr "Nem VPN-művelet"
@@ -1422,6 +1538,9 @@ msgstr "A monitorhardver-eléréshez root szükséges"
 msgid "Invalid monitor request"
 msgstr "Érvénytelen mód"
 
+msgid "Monitor operation failed ({status})"
+msgstr "A monitor művelete sikertelen ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "A monitor érvénytelen fényerőtartományt adott vissza"
 
@@ -1435,8 +1554,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "A monitor nem biztosít írható vezérlőt ehhez a funkcióhoz"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "A monitor írás után ezt jelentette: {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Az érték a támogatott monitorvezérlési tartományon kívül van"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"A DisplayPort MST-n keresztül nincs DDC/CI-válasz. Ellenőrizze a monitor "
+"DDC/CI-beállítását, vagy próbáljon közvetlen kapcsolatot."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "A monitor leválasztásra került, vagy megváltozott az azonosítója"
@@ -1453,11 +1582,17 @@ msgstr "A profil ismétlődő monitorfunkciót tartalmaz"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "A profil olyan funkciót tartalmaz, amely nem állítható vissza"
 
+msgid "VCP {code} is unavailable"
+msgstr "A VCP {code} nem érhető el"
+
 msgid "A driver operation is already running"
 msgstr "A Beállítások szolgáltatás már fut"
 
 msgid "PC setup is not pending"
 msgstr "Nincs függőben lévő PC-beállítás"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nem sikerült beolvasni a grafikus illesztőprogram boot-mag verzióját"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Az NVIDIA initramfs előkészítéséhez root szükséges x86_64-en"
@@ -1465,11 +1600,19 @@ msgstr "Az NVIDIA initramfs előkészítéséhez root szükséges x86_64-en"
 msgid "The NVIDIA kernel is missing"
 msgstr "Hiányzik az NVIDIA kernel"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"A(z) {version} rendszerindító kernelhez nincsenek megfelelő telepített "
+"modulok"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Érvénytelen elem-szolgáltatás vagy útvonal"
 
 msgid "Invalid initramfs path"
 msgstr "Érvénytelen elem-szolgáltatás vagy útvonal"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Hiányzik a grafikus illesztőprogram initramfs-e"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Az NVIDIA rendszerindító bejegyzések áttelepítéséhez root szükséges"
@@ -1488,6 +1631,24 @@ msgstr "A rendszerindító menü készítője nem hozott létre bejegyzést"
 
 msgid "The package database is unreadable"
 msgstr "A csomagadatbázis olvashatatlan"
+
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"A grafikus illesztőprogramok váltásához telepített x86_64 rendszer szükséges"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "A NVIDIA nem támogat minden észlelt NVIDIA grafikus kártyát"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"Az NVDRIVER még nem minősített minden észlelt NVIDIA grafikus kártyához"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"A kiválasztott grafikus illesztőprogram ideiglenesen nem érhető el a "
+"csomagrepótoriumból"
 
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Az NVIDIA Standard rendszerindító bejegyzés nem található"
@@ -1508,6 +1669,12 @@ msgstr "A rendszerindítási bejegyzések nem olvashatók."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "A kernel nem jelentett feloldást ehhez a GPU-hoz"
+
+msgid "{executable} rejected the operation"
+msgstr "A(z) {executable} elutasította a műveletet"
+
+msgid "{executable} timed out"
+msgstr "A(z) {executable} túllépte az időkorlátot"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ehhez a művelethez nincs megadva jogosultsági szabály"
@@ -1597,6 +1764,42 @@ msgstr "A rendszer energia-gátlói nem ellenőrizhetők"
 
 msgid "A running application is blocking this power action"
 msgstr "Egy futó alkalmazás blokkolja ezt az energiagazdálkodási műveletet"
+
+msgid "The driver refused the power limit"
+msgstr "Az illesztőprogram elutasította a teljesítménykorlátot"
+
+msgid "Could not read back the power limit"
+msgstr "Nem sikerült visszaolvasni a teljesítménykorlátot"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "A hardver nem tartotta meg a kért teljesítménykorlátot"
+
+msgid "Power limits are busy"
+msgstr "A teljesítménykorlátok foglaltak"
+
+msgid "This power limit is no longer available"
+msgstr "Ez a teljesítménykorlát már nem érhető el"
+
+msgid "There is no original power limit to restore"
+msgstr "Nincs visszaállítandó eredeti teljesítménykorlát"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "A kért teljesítménykorlát az állítható tartományon kívül esik"
+
+msgid "Could not save the original power limit"
+msgstr "Nem sikerült menteni az eredeti teljesítménykorlátot"
+
+msgid "The power management tool failed"
+msgstr "Az energiagazdálkodási eszköz hibázott"
+
+msgid "The power management tool timed out"
+msgstr "Az energiagazdálkodási eszköz időtúllépés miatt leállt"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "A Ryzen SMU illesztőprogram nem érhető el"
+
+msgid "{name} is not a configured printer"
+msgstr "A(z) {name} nincs beállított nyomtatóként konfigurálva"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "A CUPS tesztlap hiányzik ebből a lemezképből"
@@ -1716,110 +1919,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux telepítése erre a számítógépre"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ez a beállítás nem érhető el ezen eszköztípusnál"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind bejelentkezési munkamenet szükséges"
 
-msgid "Pointer speed is out of range"
-msgstr "A mutató sebessége nincs a tartományban"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Az élő telepítő váratlanul kilépett. Az asztal indítása."
 
-msgid "Scroll speed is out of range"
-msgstr "A görgetési sebesség nincs a tartományban"
+#~ msgid "remaining space"
+#~ msgstr "maradék hely"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nem sikerült beolvasni a grafikus illesztőprogram boot-mag verzióját"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "Az UFLinux letölti az NVIDIA illesztőprogramot. Indítsa újra a rendszert "
+#~ "a telepítés után a használatához. Az alapértelmezett kernel továbbra is "
+#~ "elérhető a boot menüben."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Hiányzik a grafikus illesztőprogram initramfs-e"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "A grafikus illesztőprogramok váltásához telepített x86_64 rendszer szükséges"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "A NVIDIA nem támogat minden észlelt NVIDIA grafikus kártyát"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "Az NVDRIVER még nem minősített minden észlelt NVIDIA grafikus kártyához"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "A kiválasztott grafikus illesztőprogram ideiglenesen nem érhető el a csomagrepótoriumból"
-
-msgid "The driver refused the power limit"
-msgstr "Az illesztőprogram elutasította a teljesítménykorlátot"
-
-msgid "Could not read back the power limit"
-msgstr "Nem sikerült visszaolvasni a teljesítménykorlátot"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "A hardver nem tartotta meg a kért teljesítménykorlátot"
-
-msgid "Power limits are busy"
-msgstr "A teljesítménykorlátok foglaltak"
-
-msgid "This power limit is no longer available"
-msgstr "Ez a teljesítménykorlát már nem érhető el"
-
-msgid "There is no original power limit to restore"
-msgstr "Nincs visszaállítandó eredeti teljesítménykorlát"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "A kért teljesítménykorlát az állítható tartományon kívül esik"
-
-msgid "Could not save the original power limit"
-msgstr "Nem sikerült menteni az eredeti teljesítménykorlátot"
-
-msgid "The power management tool failed"
-msgstr "Az energiagazdálkodási eszköz hibázott"
-
-msgid "The power management tool timed out"
-msgstr "Az energiagazdálkodási eszköz időtúllépés miatt leállt"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "A Ryzen SMU illesztőprogram nem érhető el"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft és OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft és Blender"
-
-msgid "Photography & Design"
-msgstr "Fényképezés és tervezés"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft és VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Tördelés és kiadás"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft és PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Videó, animáció és hang"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft és LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD és gyártás"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft és MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Iroda és hatékonyság"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft és NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Érvénytelen ablakszabály"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Érvénytelen vagy ismétlődő gyorsbillentyű"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "A HDR engedélyezése előtt kapcsolja ki a 6 bites színt"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "A kért színmód nem érhető el ezen a kijelzőn"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "A VRR-vezérlés nem érhető el ezen a kompozitoron"

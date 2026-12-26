@@ -66,8 +66,30 @@ msgstr "د کیبورډ ترتیب"
 msgid "Account"
 msgstr "حساب"
 
+msgid "Personalize your desktop"
+msgstr "خپل ډیسکټاپ شخصي کړئ"
+
+msgid "Light"
+msgstr "روښانه"
+
+msgid "Dark"
+msgstr "تیاره"
+
 msgid "None"
 msgstr "هېڅ"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux به د NVIDIA درایور ډاونلوډ کړي. د کارولو لپاره د ترتیب وروسته بیا"
+"پیل کړئ. اصلي کرنل د پیل منو کې شتون لري."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "آفلاین. NVIDIA ډرایور وروسته په تنظیماتو کې نصب کړئ."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA ګرافیکس وپیژندل شول"
 
 msgid "Invalid user name"
 msgstr "ناوړه کاروونکي نوم"
@@ -137,6 +159,44 @@ msgstr "سافټویر پرېښودل شو"
 
 msgid "Could not install optional software"
 msgstr "اختیاري سافټویر نشو نصبولی"
+
+msgid "Photography & Design"
+msgstr "انځورګري او ډیزاین"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft او VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "مخ‌اېښودنه او خپرونه"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft او PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "وېډیو، حرکت او غږ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft او LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft او OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD او جوړونه"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft او MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft او Blender"
+
+msgid "Office and Productivity"
+msgstr "دفتر او ګټورتیا"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft او NoteCraft"
 
 msgid "Development"
 msgstr "پراختیا"
@@ -223,6 +283,15 @@ msgstr "پاسورډ"
 msgid "Repeat password"
 msgstr "پاسورډ تکرار کړئ"
 
+msgid "Desktop layout"
+msgstr "د ډیسکټاپ ترتیب"
+
+msgid "Theme"
+msgstr "بڼه"
+
+msgid "Color mode"
+msgstr "د رنګ حالت"
+
 msgid "Back"
 msgstr "شاته"
 
@@ -261,6 +330,12 @@ msgid ""
 msgstr ""
 "تنظیم به په انګلیسي ژبه دوام وکړي. ستاسو ډیسکټاپ به غوره شوې ژبه وکاروي."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui متقابل ټرمینل ته اړتیا لري"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "کارول: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "پلټون"
 
@@ -278,6 +353,12 @@ msgstr "کیبورډ ترتیب شتون نلري"
 
 msgid "Sign in with your new account to continue."
 msgstr "د دوام لپاره په خپل نوي حساب سره ننوځئ."
+
+msgid "Use defaults"
+msgstr "ډیفالټونه وکاروئ"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "د UFlinux د ترتیب او بڼې سره تیاره حالت"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux تنظیم"
@@ -421,7 +502,6 @@ msgstr "جلا شوی"
 msgid "Remove"
 msgstr "ړنګول"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -434,6 +514,15 @@ msgstr "دا VPN اړیکه ړنګ کړئ?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "په سازونه کې د [Interface] ارزښت نشته"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "په جوړښت کې د [Peer] ارزښت نشته"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "په جوړښت کې [Peer] Endpoint نشته"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "د [Peer] Endpoint کوربه نلري"
 
 msgid "Open"
 msgstr "پرانیستل"
@@ -450,7 +539,6 @@ msgstr "سازونه باید د UTF-8 متن وي"
 msgid "The configuration file is too large"
 msgstr "د سازونې فایل ډېر لوی دی"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -513,7 +601,6 @@ msgstr "هیڅ Wi-Fi شبکې ونه موندل شوې"
 msgid "No wired connections"
 msgstr "هیڅ تار لرونکي اړیکې نشته"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} بله شبکه په لیست کې نشته"
@@ -522,7 +609,6 @@ msgstr[1] "{count} نورې شبکې په لیست کې نشته"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi تصدیق"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "له {network} سره ونښلوه"
 
@@ -543,7 +629,6 @@ msgstr "د خلاصې شبکې لپاره پاسورډ خالي پرېږده. د
 msgid "Connection"
 msgstr "اړیکه"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -619,7 +704,6 @@ msgstr "اضافي لارې…"
 msgid "Forget this connection"
 msgstr "دا نښلونه هېر کړئ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -694,14 +778,12 @@ msgstr "میټریک"
 msgid "Remove route"
 msgstr "لاره لرې کړئ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} د {gateway} له لارې · میټریک {metric}"
 
 msgid "No active routes for this interface."
 msgstr "د دې انټرفیس لپاره هیڅ فعالې لارې نشته."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -717,6 +799,15 @@ msgstr "سند یا خصوصي کیلي وارد کړئ"
 
 msgid "Cannot read certificate"
 msgstr "سند نه شي لوستل کېدای"
+
+msgid "Certificate must be PEM text"
+msgstr "سند باید د PEM متن وي"
+
+msgid "Certificate file is too large"
+msgstr "د سند فایل ډېر لوی دی"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "سند/کیلي واردېدای نشي؛ له 128 KiB څخه کوچنی PEM فایل وکاروئ"
 
 msgid "Enterprise Wi-Fi"
 msgstr "انټرپرایز Wi-Fi"
@@ -771,38 +862,27 @@ msgstr "د اصلي کاروونکي نوم سره د تنظیماتو بیا پ
 msgid "Choose a user name that is not already in use"
 msgstr "داسې کاروونکي نوم غوره کړئ چې لا دمخه نه وي کارول شوی"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft او OBS Studio"
+msgid "Limited connectivity"
+msgstr "محدوده نښلونکتیا"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft او Blender"
+msgid "Disconnecting…"
+msgstr "اړیکه پرې کېږي…"
 
-msgid "Photography & Design"
-msgstr "انځورګري او ډیزاین"
+msgid "Unknown"
+msgstr "ناپېژندلی"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft او VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan شتون نه لري"
 
-msgid "Layout and Publishing"
-msgstr "مخ‌اېښودنه او خپرونه"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"پټه شبکه ونه موندل شوه. د هغې نوم، سګنال او د راډیو حالت وګوره، بیا بیا سکین"
+"کړئ."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft او PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN شتون نه لري"
 
-msgid "Video, Animation and Audio"
-msgstr "وېډیو، حرکت او غږ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft او LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD او جوړونه"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft او MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "دفتر او ګټورتیا"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft او NoteCraft"
+msgid "Not a networking operation"
+msgstr "دا د شبکې عملیات نه دی"

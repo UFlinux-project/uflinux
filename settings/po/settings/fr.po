@@ -16,6 +16,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Barre des tâches"
 
+msgid "Desktop layout"
+msgstr "Disposition du bureau"
+
 msgid "Search box"
 msgstr "Champ de recherche"
 
@@ -25,11 +28,23 @@ msgstr "Icône de recherche"
 msgid "Hidden"
 msgstr "Masqué"
 
+msgid "Search"
+msgstr "Recherche"
+
+msgid "Overview button"
+msgstr "Bouton Vue d’ensemble"
+
+msgid "Show desktop button"
+msgstr "Bouton Afficher le bureau"
+
 msgid "Current desktop"
 msgstr "Bureau actuel"
 
 msgid "All desktops"
 msgstr "Tous les bureaux"
+
+msgid "Running apps"
+msgstr "Applications en cours"
 
 msgid "Search in Start and the taskbar"
 msgstr "Recherche dans le menu Démarrer et la barre des tâches"
@@ -41,14 +56,37 @@ msgstr ""
 "La recherche nécessite Fichiers UFlinux. La recherche dans le contenu se "
 "limite aux dossiers pour lesquels l’indexation du contenu est activée."
 
+msgid "Show search in Start menu"
+msgstr "Afficher la recherche dans le menu Démarrer"
+
+msgid "Include files"
+msgstr "Inclure les fichiers"
+
+msgid "Include hidden files"
+msgstr "Inclure les fichiers cachés"
+
+msgid "Search file contents"
+msgstr "Rechercher dans le contenu des fichiers"
+
 msgid "Virtual desktops"
 msgstr "Bureaux virtuels"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Déplacez les fenêtres d’un bureau à l’autre avec Super+Ctrl+Shift+Left ou "
+"Right."
 
 msgid "Dynamic"
 msgstr "Dynamique"
 
 msgid "Single desktop"
 msgstr "Bureau unique"
+
+msgid "Desktops"
+msgstr "Bureaux"
+
+msgid "Open Overview from a hot corner"
+msgstr "Ouvrir la Vue d’ensemble depuis un coin actif"
 
 msgid "Top left"
 msgstr "En haut à gauche"
@@ -62,8 +100,25 @@ msgstr "En bas à gauche"
 msgid "Bottom right"
 msgstr "En bas à droite"
 
+msgid "Hot corner"
+msgstr "Coin actif"
+
 msgid "Corner delay (ms)"
 msgstr "Délai du coin actif (ms)"
+
+msgid "Performance"
+msgstr "Performances"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Donne plus de temps processeur à l’application active en cas de charge et "
+"préserve la mémoire vidéo des applications en plein écran sur les GPU pris "
+"en charge."
+
+msgid "Prioritize the active app"
+msgstr "Donner la priorité à l’application active"
 
 msgid "Motion"
 msgstr "Mouvement"
@@ -83,17 +138,258 @@ msgstr "Activé"
 msgid "Off"
 msgstr "Désactivé"
 
+msgid "Reduced motion"
+msgstr "Réduire les mouvements"
+
 msgid "Animations"
 msgstr "Animations"
+
+msgid "Slow"
+msgstr "Lent"
+
+msgid "Standard"
+msgstr "Standard"
+
+msgid "Fast"
+msgstr "Rapide"
+
+msgid "Animation speed"
+msgstr "Vitesse d'animation"
+
+msgid "Open windows"
+msgstr "Ouverture des fenêtres"
+
+msgid "Close windows"
+msgstr "Fermeture des fenêtres"
+
+msgid "Minimize and restore"
+msgstr "Réduction et restauration des fenêtres"
+
+msgid "Switch desktops"
+msgstr "Changement de bureau"
+
+msgid "Overview"
+msgstr "Vue d’ensemble"
+
+msgid "Move and resize windows"
+msgstr "Déplacer et redimensionner les fenêtres"
+
+msgid "Shell popups"
+msgstr "Fenêtres contextuelles du bureau"
+
+msgid "Show desktop"
+msgstr "Afficher le bureau"
+
+msgid "Window snapping"
+msgstr "Ancrage des fenêtres"
+
+msgid "Minimize window"
+msgstr "Réduire la fenêtre"
+
+msgid "Files"
+msgstr "Gestionnaire de fichiers"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "Paramètres"
+
+msgid "Keyboard shortcuts"
+msgstr "Raccourcis clavier"
+
+msgid "Restore Defaults"
+msgstr "Rétablir les valeurs par défaut"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Appuyez sur un nouveau raccourci avec Super, Ctrl ou Alt. Appuyez sur Esc "
+"pour annuler."
+
+msgid "Cancel"
+msgstr "Annuler"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Ce raccourci est déjà utilisé. Essayez une autre combinaison."
+
+msgid "Window rules"
+msgstr "Règles des fenêtres"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Choisissez où les applications s’ouvrent. La première règle correspondante "
+"s’applique à chaque nouvelle fenêtre."
+
+msgid "New Rule"
+msgstr "Nouvelle règle"
+
+msgid "Remove rule"
+msgstr "Supprimer la règle"
+
+msgid "Desktop"
+msgstr "Bureau"
+
+msgid "Default position"
+msgstr "Position par défaut"
+
+msgid "Centered"
+msgstr "Centrée"
+
+msgid "Maximized"
+msgstr "Maximisée"
+
+msgid "Full screen"
+msgstr "Plein écran"
+
+msgid "Always on top"
+msgstr "Toujours au premier plan"
+
+msgid "New Window Rule"
+msgstr "Nouvelle règle de fenêtre"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Saisissez l’identifiant de l’application ou la classe de fenêtre X11. "
+"Laissez les champs facultatifs vides pour correspondre à n’importe quel "
+"titre ou écran."
+
+msgid "Application ID"
+msgstr "Identifiant de l’application"
+
+msgid "Title contains"
+msgstr "Le titre contient"
+
+msgid "Display connector"
+msgstr "Connecteur d’écran"
+
+msgid "Open as"
+msgstr "Ouverture"
+
+msgid "0 uses the current desktop"
+msgstr "0 utilise le bureau actuel"
+
+msgid "Add Rule"
+msgstr "Ajouter la règle"
+
+msgid "Power saving"
+msgstr "Économie d’énergie"
+
+msgid "High performance"
+msgstr "Performances élevées"
+
+msgid "Graphics cards"
+msgstr "Cartes graphiques"
+
+msgid "Integrated graphics"
+msgstr "Graphique intégré"
+
+msgid "Discrete graphics"
+msgstr "Graphique dédié"
+
+msgid "Graphics processor"
+msgstr "Processeur graphique"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"Le choix du GPU exige au moins deux cartes graphiques compatibles. Les "
+"applications utilisent actuellement la valeur par défaut du système."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr ""
+"Certains pilotes graphiques ne permettent pas de choisir une carte en "
+"particulier."
+
+msgid "Application preferences"
+msgstr "Préférences des applications"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Fermez complètement l’application puis rouvrez-la pour qu’elle utilise le "
+"GPU voulu. Certaines applications choisissent elles-mêmes leur carte "
+"graphique."
+
+msgid "Customized"
+msgstr "Personnalisé"
+
+msgid "Search applications"
+msgstr "Rechercher des applications"
+
+msgid "No matching applications"
+msgstr "Aucune application correspondante"
+
+msgid "Reset to Automatic"
+msgstr "Revenir à Automatique"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (utilisateur)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (système)"
+
+msgid "Native"
+msgstr "Natif"
+
+msgid "System default"
+msgstr "Valeur par défaut du système"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU indisponible · utilisation d’Automatique"
+
+msgid "Specific GPU"
+msgstr "GPU spécifique"
+
+msgid "Desktop rendering"
+msgstr "Rendu du bureau"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER outrepasse ce choix. Connectez-vous sans lui pour "
+"utiliser votre sélection."
+
+msgid "Adaptive (default)"
+msgstr "Adaptatif (par défaut)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Immédiat"
+
+msgid "Frame scheduler"
+msgstr "Ordonnanceur d'images"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Utilisez la synchronisation d'images intégrée de Mutter."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Démarrer le rendu le plus tôt possible. Cela peut augmenter la latence des "
+"entrées."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Ajustez la synchronisation sur la fréquence de rafraîchissement de chaque "
+"écran et récupérez les images manquées."
+
+msgid "Applications"
+msgstr "Applications"
+
+msgid "NVIDIA Graphics"
+msgstr "Graphiques NVIDIA"
 
 msgid "Date & Time"
 msgstr "Date et Heure"
 
 msgid "Restore system defaults"
 msgstr "Restaurer les paramètres par défaut du système"
-
-msgid "Cancel"
-msgstr "Annuler"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -182,6 +478,21 @@ msgstr "Lire"
 msgid "Monitor information"
 msgstr "Informations sur le moniteur"
 
+msgid "Manufacturer"
+msgstr "Fabricant"
+
+msgid "Model"
+msgstr "Modèle"
+
+msgid "Serial number"
+msgstr "Numéro de série"
+
+msgid "Connector"
+msgstr "Connecteur"
+
+msgid "Device"
+msgstr "Périphérique"
+
 msgid "MCCS version"
 msgstr "Version de MCCS"
 
@@ -199,6 +510,9 @@ msgstr "Résolution et fréquence de rafraîchissement du bureau"
 
 msgid "Desktop variable refresh rate"
 msgstr "Fréquence de rafraîchissement variable du bureau"
+
+msgid "Unavailable on this connection"
+msgstr "Indisponible sur cette connexion"
 
 msgid "Desktop HDR status"
 msgstr "État HDR du bureau"
@@ -252,7 +566,6 @@ msgstr "Ce profil concerne un autre moniteur"
 msgid "Restore monitor profile?"
 msgstr "Restaurer le profil du moniteur ?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "{applied} commandes ont été appliquées avant l’arrêt de la restauration. "
@@ -279,6 +592,40 @@ msgstr "Pilote graphique"
 msgid "Install the NVIDIA driver"
 msgstr "Installer le pilote NVIDIA"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "Aucun pilote graphique n’est associé aux cartes NVIDIA détectées."
+
+msgid "{driver} is in use."
+msgstr "{driver} est utilisé."
+
+msgid "Driver for the next boot"
+msgstr "Pilote pour le prochain démarrage"
+
+msgid "Apply driver selection"
+msgstr "Appliquer la sélection du pilote"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr ""
+"NVIDIA ne prend pas en charge toutes les cartes graphiques NVIDIA détectées."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER n’a pas encore été qualifié pour toutes les cartes graphiques "
+"NVIDIA détectées."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER est temporairement indisponible depuis le dépôt de paquets."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER est expérimental. Le noyau standard est disponible dans les options "
+"avancées."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER version {version}"
+
 msgid "GPU unlock"
 msgstr "Déverrouillage du GPU"
 
@@ -298,6 +645,9 @@ msgstr "Carte graphique NVIDIA"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "Prend en charge le module du noyau ouvert de NVIDIA"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Graphismes NVIDIA hérités"
 
 msgid "GPU unlock working"
 msgstr "Déverrouillage du GPU opérationnel"
@@ -328,7 +678,6 @@ msgstr "Supprimer le pilote et revenir au noyau standard"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Aucune carte graphique NVIDIA n’a été détectée sur cette machine."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -343,7 +692,6 @@ msgstr ""
 "Une carte graphique NVIDIA a été détectée, mais aucun pilote NVIDIA n’est "
 "publié pour cet ordinateur."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -364,28 +712,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Le pilote est installé. Redémarrez pour terminer."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " sur {count} carte graphique"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " sur {count} cartes graphiques"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Le pilote NVIDIA{version} est utilisé{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Le pilote est installé mais ses modules du noyau ne sont pas chargés."
 
-#, rust-format
 msgid " version {version}"
 msgstr " version {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Cartes devant rester sur nouveau : {ids}."
+
+msgid "PCI ID {device}"
+msgstr "ID PCI {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · ID du périphérique {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -457,6 +806,9 @@ msgstr ""
 "Le menu de démarrage permet d’accéder au mode de récupération, au démarrage "
 "détaillé et aux paramètres du micrologiciel."
 
+msgid "Show the boot menu"
+msgstr "Afficher le menu de démarrage"
+
 msgid "The menu will appear at the next restart."
 msgstr "Le menu apparaîtra au prochain redémarrage."
 
@@ -466,11 +818,9 @@ msgstr "Le prochain redémarrage ignorera le menu."
 msgid "The boot entries could not be read."
 msgstr "Impossible de lire les entrées de démarrage."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Configuré : {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -478,11 +828,94 @@ msgstr ""
 "Configuré : {state}. Le système fonctionne toujours avec les contournements "
 "{running} ; redémarrez pour appliquer la modification."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
 "Configuré : {state}. Le système fonctionne avec les contournements {running}."
+
+msgid "Mouse"
+msgstr "Souris"
+
+msgid "Touchpad"
+msgstr "Pavé tactile"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "Tablette graphique"
+
+msgid "No pointing devices connected"
+msgstr "Aucun périphérique de pointage connecté"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr ""
+"Les périphériques de pointage locaux ne sont pas disponibles dans cette "
+"session"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "La saisie au stylet est gérée par le compositeur."
+
+msgid "Connected mice"
+msgstr "Souris connectées"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"Cette souris partage les paramètres par défaut car elle ne peut pas être "
+"identifiée séparément."
+
+msgid "Pointer"
+msgstr "Pointeur"
+
+msgid "Scrolling"
+msgstr "Défilement"
+
+msgid "Buttons and tapping"
+msgstr "Boutons et appui"
+
+msgid "Buttons"
+msgstr "Boutons"
+
+msgid "Flat"
+msgstr "Plat"
+
+msgid "Adaptive"
+msgstr "Adaptatif"
+
+msgid "Device default"
+msgstr "Valeur par défaut de l’appareil"
+
+msgid "Acceleration profile"
+msgstr "Profil d’accélération"
+
+msgid "Pointer speed"
+msgstr "Vitesse du pointeur"
+
+msgid "Scroll speed"
+msgstr "Vitesse de défilement"
+
+msgid "Natural scrolling"
+msgstr "Défilement naturel"
+
+msgid "Left-handed buttons"
+msgstr "Boutons pour gaucher"
+
+msgid "Middle-click emulation"
+msgstr "Émulation du clic du milieu"
+
+msgid "Tap to click"
+msgstr "Toucher pour cliquer"
+
+msgid "Disable while typing"
+msgstr "Désactiver pendant la saisie"
+
+msgid "Use shared setting"
+msgstr "Utiliser le paramètre partagé"
 
 msgid "Internet"
 msgstr "Internet"
@@ -493,6 +926,33 @@ msgstr "Fichiers et documents"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "Média"
+
+msgid "Web browser"
+msgstr "Navigateur Web"
+
+msgid "Email"
+msgstr "Courriel"
+
+msgid "File manager"
+msgstr "Gestionnaire de fichiers"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Texte"
+
+msgid "PDF"
+msgstr "PDF"
+
+msgid "Images"
+msgstr "Images"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Musique"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Vidéo"
 
 msgid "No application installed"
 msgstr "Aucune application installée"
@@ -548,7 +1008,6 @@ msgstr "Serveurs réseau et serveurs de repli"
 msgid "No time server is currently configured."
 msgstr "Aucun serveur de temps n’est actuellement configuré."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -557,6 +1016,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan utilise d’abord les serveurs annoncés par le réseau connecté, puis "
 "sa liste de serveurs de secours configurée."
+
+msgid "Automatic date and time"
+msgstr "Date et heure automatiques"
 
 msgid "Time zone"
 msgstr "Fuseau horaire"
@@ -584,6 +1046,15 @@ msgstr ""
 msgid "Local time"
 msgstr "Heure locale"
 
+msgid "Hour"
+msgstr "Heure"
+
+msgid "Minute"
+msgstr "Minute"
+
+msgid "Second"
+msgstr "Seconde"
+
 msgid "Set date and time"
 msgstr "Définir la date et l’heure"
 
@@ -610,6 +1081,9 @@ msgstr "Mosaïque"
 
 msgid "Style"
 msgstr "Style"
+
+msgid "Window previews"
+msgstr "Aperçus des fenêtres"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Afficher les miniatures sur la barre des tâches et dans Alt+Tab."
@@ -682,7 +1156,8 @@ msgstr ""
 "d’exécution et aucun port n’est ouvert."
 
 msgid "Printing is running. It will stay off after restart."
-msgstr "L'impression est en cours. Elle restera désactivée après le redémarrage."
+msgstr ""
+"L'impression est en cours. Elle restera désactivée après le redémarrage."
 
 msgid "Printing is enabled at boot but the service is not running right now."
 msgstr ""
@@ -695,7 +1170,6 @@ msgstr "aucune imprimante configurée"
 msgid "1 printer is configured"
 msgstr "1 imprimante configurée"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} imprimantes configurées"
 
@@ -705,11 +1179,9 @@ msgstr "aucun scanner détecté"
 msgid "1 scanner detected"
 msgstr "1 scanner détecté"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} scanners détectés"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Impression activée, {printers}, {scanners}."
 
@@ -748,6 +1220,9 @@ msgstr " · n’accepte pas les tâches"
 msgid "Print test page"
 msgstr "Imprimer une page de test"
 
+msgid "UFLinux test page"
+msgstr "Page de test UFLinux"
+
 msgid "Pause"
 msgstr "Mettre en pause"
 
@@ -762,7 +1237,6 @@ msgstr "Définir par défaut"
 msgid "Remove"
 msgstr "Supprimer"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -855,6 +1329,13 @@ msgstr "Une adresse est requise"
 msgid "The address cannot contain spaces"
 msgstr "L’adresse ne peut pas contenir d’espaces"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"L'adresse doit commencer par ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// ou hp:"
+
 msgid "Desktop sharing"
 msgstr "Partage de bureau"
 
@@ -897,7 +1378,6 @@ msgstr "Actualiser l’état"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight n'a pas renvoyé de PIN de couplage."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -920,7 +1400,6 @@ msgstr "Moonlight est désactivé"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Installez uflinux-rds-moonlight pour utiliser Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Demande d’appairage de {client}"
 
@@ -930,20 +1409,21 @@ msgstr "Code PIN affiché dans Moonlight"
 msgid "Enter client PIN"
 msgstr "Saisir le code PIN du client"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Révoquer le client {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Le service de bureau à distance n’est pas installé sur ce système."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr ""
 "Le Bureau à distance est activé et accepte les connexions sur le port {port}."
 
 msgid "Remote Desktop is off."
 msgstr "Le Bureau à distance est désactivé."
+
+msgid "Share this desktop"
+msgstr "Partager ce bureau"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1043,7 +1523,6 @@ msgstr "Autoriser RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Accélération matérielle"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Encodeur matériel détecté : {device}."
 
@@ -1085,7 +1564,6 @@ msgstr "Terminer la session"
 msgid "Native client"
 msgstr "Client natif"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · connecté depuis {since}"
 
@@ -1180,7 +1658,6 @@ msgstr "Moteur"
 msgid "GPU screen recorder"
 msgstr "Enregistreur d’écran GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1204,9 +1681,6 @@ msgstr "Vérification de l’enregistreur…"
 msgid "Refresh"
 msgstr "Rafraîchir"
 
-msgid "Keyboard shortcuts"
-msgstr "Raccourcis clavier"
-
 msgid "Open the capture tool"
 msgstr "Ouvrir l’outil de capture"
 
@@ -1222,12 +1696,10 @@ msgstr "Adapte automatiquement le texte à l'écran"
 msgid "Align letters to pixels for small text"
 msgstr "Aligne les lettres sur les pixels pour les petits textes"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Texte"
-
 msgid "Some applications need to be reopened to show changes."
-msgstr "Certaines applications doivent être rouvertes pour afficher les modifications."
+msgstr ""
+"Certaines applications doivent être rouvertes pour afficher les "
+"modifications."
 
 msgid "Natural"
 msgstr "Naturel"
@@ -1255,8 +1727,295 @@ msgstr "Aperçu du texte"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Le renard brun rapide saute par-dessus le chien paresseux."
 
-msgid "Window snapping"
-msgstr "Ancrage des fenêtres"
+msgid "Blue"
+msgstr "Bleu"
+
+msgid "Teal"
+msgstr "Sarcelle"
+
+msgid "Green"
+msgstr "Vert"
+
+msgid "Yellow"
+msgstr "Jaune"
+
+msgid "Orange"
+msgstr "Orange"
+
+msgid "Red"
+msgstr "Rouge"
+
+msgid "Pink"
+msgstr "Rose"
+
+msgid "Purple"
+msgstr "Violet"
+
+msgid "Slate"
+msgstr "Ardoise"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"Thème appliqué. Rouvrez les applications et le navigateur pour actualiser "
+"les couleurs."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Annuler"
+
+msgid "Accent color"
+msgstr "Couleur d’accentuation"
+
+msgid "Themes"
+msgstr "Thèmes"
+
+msgid "Custom themes"
+msgstr "Thèmes personnalisés"
+
+msgid "Duplicate"
+msgstr "Dupliquer"
+
+msgid "Edit"
+msgstr "Modifier"
+
+msgid "Import…"
+msgstr "Importer…"
+
+msgid "Export…"
+msgstr "Exporter…"
+
+msgid "Delete"
+msgstr "Supprimer"
+
+msgid "Create theme"
+msgstr "Créer un thème"
+
+msgid "Copy"
+msgstr "Copier"
+
+msgid "Blur and transparency"
+msgstr "Flou et transparence"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr ""
+"Le contraste élevé désactive temporairement les couleurs personnalisées et "
+"le flou."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Ce thème utilise toujours des arrière-plans opaques."
+
+msgid "This theme always uses transparency."
+msgstr "Ce thème utilise toujours la transparence."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr ""
+"Adoucir l’arrière-plan derrière les panneaux et les contrôles pris en charge."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr ""
+"Des arrière-plains opaques sont utilisés tant que le flou matériel n’est pas "
+"disponible."
+
+msgid "Flatpak themes"
+msgstr "Thèmes Flatpak"
+
+msgid "Restore default theme"
+msgstr "Restaurer le thème par défaut"
+
+msgid "Delete this theme?"
+msgstr "Supprimer ce thème ?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Le bureau reviendra à la palette par défaut."
+
+msgid "UFlinux themes"
+msgstr "Thèmes UFlinux"
+
+msgid "Choose a local file."
+msgstr "Choisissez un fichier local."
+
+msgid "Invalid theme file"
+msgstr "Fichier de thème non valide"
+
+msgid "Custom theme"
+msgstr "Thème personnalisé"
+
+msgid "Name"
+msgstr "Nom"
+
+msgid "Follow system"
+msgstr "Suivre le système"
+
+msgid "Always on"
+msgstr "Toujours activé"
+
+msgid "Always off"
+msgstr "Toujours désactivé"
+
+msgid "Transparency"
+msgstr "Transparence"
+
+msgid "Light"
+msgstr "Clair"
+
+msgid "Dark"
+msgstr "Sombre"
+
+msgid "Window"
+msgstr "Fenêtre"
+
+msgid "View"
+msgstr "Vue"
+
+msgid "Sidebar"
+msgstr "Barre latérale"
+
+msgid "Header bar"
+msgstr "Barre de titre"
+
+msgid "Card"
+msgstr "Carte"
+
+msgid "Window transparency (%)"
+msgstr "Transparence de la fenêtre (%)"
+
+msgid "Window background"
+msgstr "Arrière-plan de la fenêtre"
+
+msgid "Main content"
+msgstr "Contenu principal"
+
+msgid "Sidebar transparency (%)"
+msgstr "Transparence de la barre latérale (%)"
+
+msgid "Header bars"
+msgstr "Barres de titre"
+
+msgid "Cards"
+msgstr "Cartes"
+
+msgid "Dialogs"
+msgstr "Boîtes de dialogue"
+
+msgid "Buttons and inputs"
+msgstr "Boutons et champs"
+
+msgid "Desktop transparency (%)"
+msgstr "Transparence du bureau (%)"
+
+msgid "Start menu"
+msgstr "Menu Démarrer"
+
+msgid "Quick settings"
+msgstr "Paramètres rapides"
+
+msgid "Menus and popovers"
+msgstr "Menus et fenêtres surgissantes"
+
+msgid "Notifications"
+msgstr "Notifications"
+
+msgid "Volume and brightness"
+msgstr "Volume et luminosité"
+
+msgid "Overview and snap layouts"
+msgstr "Vue d’ensemble et dispositions d’accrochage"
+
+msgid "Lock and sign-in cards"
+msgstr "Verrouillage et cartes de connexion"
+
+msgid "Reset transparency levels"
+msgstr "Réinitialiser les niveaux de transparence"
+
+msgid "Save and apply"
+msgstr "Enregistrer et appliquer"
+
+msgid "That theme name is already in use."
+msgstr "Ce nom de thème est déjà utilisé."
+
+msgid "The theme library is full."
+msgstr "La bibliothèque de thèmes est pleine."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Appliquer les thèmes aux applications Flatpak"
+
+msgid "No Flatpak apps installed."
+msgstr "Aucune application Flatpak installée."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr ""
+"Pour une apparence GTK 3 complète, installez les deux thèmes Flatpak adw-"
+"gtk3."
+
+msgid "Could not list Flatpak apps."
+msgstr "Impossible de lister les applications Flatpak."
+
+msgid "Sign-in theme"
+msgstr "Thème de connexion"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"S’applique à la connexion locale et Moonlight pour tous. Les couleurs "
+"personnalisées sont copiées sur cet appareil."
+
+msgid "Theme"
+msgstr "Thème"
+
+msgid "Sign-in theme saved"
+msgstr "Thème de connexion enregistré"
+
+msgid "Desktop layout applied"
+msgstr "Disposition du bureau appliquée"
+
+msgid "Bottom"
+msgstr "En bas"
+
+msgid "Left"
+msgstr "Gauche"
+
+msgid "Right"
+msgstr "Droite"
+
+msgid "Top"
+msgstr "En haut"
+
+msgid "Dock position"
+msgstr "Position de la barre des tâches"
+
+msgid "Taskbar position"
+msgstr "Position de la barre des tâches"
+
+msgid "Automatically hide dock"
+msgstr "masquer automatiquement la barre des tâches"
+
+msgid "Global menu"
+msgstr "Menu global"
+
+msgid "Show supported application menus in the top panel"
+msgstr ""
+"Afficher les menus d’applications pris en charge dans le panneau supérieur"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Faites glisser une fenêtre vers le centre du bord supérieur et relâchez-la "
+"sur une tuile. Faites-la glisser ailleurs sur le bord supérieur pour la "
+"maximiser."
+
+msgid "Tiling flyout"
+msgstr "Menu déroulant de mosaïque"
+
+msgid "Show drag indicator"
+msgstr "Afficher l'indicateur de glissement"
+
+msgid "Placement preview"
+msgstr "Aperçu du placement"
+
+msgid "Enable keyboard shortcut"
+msgstr "Activer le raccourci clavier"
 
 msgid "Low"
 msgstr "Faible"
@@ -1273,14 +2032,14 @@ msgstr "Sensibilité d’activation"
 msgid "Window gaps"
 msgstr "Espacements des fenêtres"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Espace autour des fenêtres accrochées, en pixels logiques"
+
 msgid "Layouts"
 msgstr "Mises en page"
 
 msgid "New Layout"
 msgstr "Nouvelle mise en page"
-
-msgid "Restore Defaults"
-msgstr "Rétablir les valeurs par défaut"
 
 msgid "Restore default layouts and settings?"
 msgstr "Restaurer les dispositions et les paramètres par défaut ?"
@@ -1292,7 +2051,9 @@ msgstr "Cela supprimera vos dispositions personnalisées."
 msgid "Restore"
 msgstr "Restaurer"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "Afficher {layout}"
+
 msgid "{layout} options"
 msgstr "Options {layout}"
 
@@ -1304,6 +2065,12 @@ msgstr "Déplacer plus tard"
 
 msgid "Delete layout?"
 msgstr "Supprimer la disposition ?"
+
+msgid "Tile {number}"
+msgstr "Tuile {number}"
+
+msgid "Divider {number}"
+msgstr "Séparateur {number}"
 
 msgid "Edit Layout"
 msgstr "Modifier la disposition"
@@ -1324,10 +2091,6 @@ msgstr "Tuile ou séparateur"
 
 msgid "Divider position in percent"
 msgstr "Position du séparateur en pourcentage"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Annuler"
 
 msgid "Merge"
 msgstr "Fusionner"
@@ -1372,9 +2135,6 @@ msgstr "Masquer les comptes d’utilisateurs sur l’écran de connexion"
 
 msgid "Administrator"
 msgstr "Administrateur"
-
-msgid "Standard"
-msgstr "Standard"
 
 msgid "No local profile"
 msgstr "Aucun profil local"
@@ -1481,7 +2241,6 @@ msgstr "Les mots de passe ne correspondent pas."
 msgid "The current password is too long."
 msgstr "Le mot de passe actuel est trop long."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1495,7 +2254,6 @@ msgstr "Supprimer définitivement ces fichiers ?"
 msgid "Delete Files"
 msgstr "Supprimer les fichiers"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Un administrateur peut récupérer les fichiers depuis {path}."
 
@@ -1533,13 +2291,18 @@ msgstr "Essayez une autre recherche."
 msgid "This setting is unavailable on this device."
 msgstr "Ce paramètre n’est pas disponible sur cet appareil."
 
+msgid "Connectivity"
+msgstr "Connectivité"
+
+msgid "Personalization"
+msgstr "Personnalisation"
+
+msgid "System"
+msgstr "Système"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "Appliquer"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "Paramètres"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1547,6 +2310,9 @@ msgstr "Paramètres de recherche"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "L’espacement des fenêtres doit être compris entre 0 et 128 pixels"
+
+msgid "Incoming"
+msgstr "Entrant"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "La recherche de services Bluetooth nécessite sdptool"
@@ -1605,9 +2371,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Écran"
-
-msgid "Window"
-msgstr "Fenêtre"
 
 msgid "Area"
 msgstr "Zone"
@@ -1742,6 +2505,9 @@ msgstr "Cet ordinateur"
 msgid "Recycle Bin"
 msgstr "Corbeille"
 
+msgid "Unknown theme or accent"
+msgstr "Thème ou accent inconnu"
+
 msgid "Text Document"
 msgstr "Document texte"
 
@@ -1829,7 +2595,6 @@ msgstr "Aucune session D-Bus utilisateur n’est disponible"
 msgid "Applications could not be loaded"
 msgstr "Impossible de charger les applications"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Impossible d’ouvrir les paramètres : {error}"
 
@@ -1869,11 +2634,20 @@ msgstr "Afficher dans Fichiers"
 msgid "Move to Trash"
 msgstr "Mettre à la corbeille"
 
+msgid "More"
+msgstr "Plus"
+
+msgid "Missing panel name"
+msgstr "Nom du panneau manquant"
+
+msgid "Unknown panel: {panel}"
+msgstr "Panneau inconnu : {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Le bureau est en cours d’arrêt"
 
-msgid "Notifications"
-msgstr "Notifications"
+msgid "UFlinux Desktop"
+msgstr "Bureau UFlinux"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1898,16 +2672,83 @@ msgstr "Replier"
 msgid "Mute banners from this app"
 msgstr "Couper les bannières de cette application"
 
+msgid "On-screen display"
+msgstr "Affichage à l’écran"
+
+msgid "Built-in display"
+msgstr "Écran intégré"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Son"
+
+msgid "Volume"
+msgstr "Volume"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Luminosité"
+
 msgid "Search apps and files"
 msgstr "Rechercher des applications et des fichiers"
 
 msgid "Search apps"
 msgstr "Rechercher des applications"
 
+msgid "Rename folder"
+msgstr "Renommer le dossier"
+
+msgid "Back"
+msgstr "Retour"
+
+msgid "Show applications"
+msgstr "Afficher les applications"
+
+msgid "New window"
+msgstr "Nouvelle fenêtre"
+
+msgid "Unpin from taskbar"
+msgstr "Détacher de la barre des tâches"
+
+msgid "Pin to taskbar"
+msgstr "Épingler à la barre des tâches"
+
+msgid "Remove from folder"
+msgstr "Retirer du dossier"
+
+msgid "Remove folder"
+msgstr "Supprimer le dossier"
+
+msgid "Folder"
+msgstr "Dossier"
+
+msgid "Files and folders"
+msgstr "Fichiers et dossiers"
+
+msgid "Could not open file"
+msgstr "Impossible d’ouvrir le fichier"
+
+msgid "Searching…"
+msgstr "Recherche en cours…"
+
+msgid "No results"
+msgstr "Aucun résultat"
+
+msgid "Close"
+msgstr "Fermer"
+
+msgid "The application layout changed on disk"
+msgstr "La disposition des applications a changé sur le disque"
+
+msgid "Could not save application layout"
+msgstr "Impossible d’enregistrer la disposition des applications"
+
+msgid "Application layout writer stopped"
+msgstr "Le processus d’écriture des dispositions d’applications est arrêté"
+
 msgid "Show 1 hidden icon"
 msgstr "Afficher 1 icône masquée"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Afficher {count} icônes masquées"
 
@@ -1917,26 +2758,19 @@ msgstr "Impossible d’enregistrer les lanceurs de la barre des tâches"
 msgid "Application unavailable"
 msgstr "Application indisponible"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Impossible de trouver {id}. Faites un clic droit sur son icône pour le "
 "désépingler."
 
+msgid "Could not launch application"
+msgstr "Impossible de lancer l’application"
+
 msgid "Close window"
 msgstr "Fermer la fenêtre"
 
-msgid "New Window"
-msgstr "Nouvelle fenêtre"
-
 msgid "Activate"
 msgstr "Activer"
-
-msgid "Unpin from taskbar"
-msgstr "Détacher de la barre des tâches"
-
-msgid "Pin to taskbar"
-msgstr "Épingler à la barre des tâches"
 
 msgid "Close all windows"
 msgstr "Fermer toutes les fenêtres"
@@ -1950,14 +2784,17 @@ msgstr "Démarrer"
 msgid "Search (Super+S)"
 msgstr "Rechercher (Super+S)"
 
-msgid "Search"
-msgstr "Recherche"
-
 msgid "Overview (Super+Tab)"
 msgstr "Vue d’ensemble (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Afficher le bureau (Super+D)"
+
+msgid "Activities"
+msgstr "Activités"
+
+msgid "UFlinux Dock"
+msgstr "Barre des tâches UFlinux"
 
 msgid "Hidden icons"
 msgstr "Icônes masquées"
@@ -1968,7 +2805,6 @@ msgstr "Bluetooth désactivé"
 msgid "Bluetooth on"
 msgstr "Bluetooth activé"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} connectés"
 
@@ -1985,14 +2821,26 @@ msgstr "Fenêtre précédente"
 msgid "Next window"
 msgstr "Fenêtre suivante"
 
-msgid "Stop recording"
-msgstr "Arrêter l’enregistrement"
+msgid "Close {title}"
+msgstr "Fermer {title}"
+
+msgid "Preview of {title}"
+msgstr "Aperçu de {title}"
 
 msgid "Pause recording"
 msgstr "Mettre l’enregistrement en pause"
 
+msgid "Stop recording"
+msgstr "Arrêter l’enregistrement"
+
+msgid "Resume recording"
+msgstr "Reprendre l’enregistrement"
+
 msgid "Starting…"
 msgstr "Démarrage…"
+
+msgid "Software encoding"
+msgstr "Encodage logiciel"
 
 msgid "Capture worker stopped"
 msgstr "Le processus de capture est arrêté"
@@ -2019,6 +2867,12 @@ msgstr "Chargement…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Périphériques de pointage"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "Éc­rans"
@@ -2030,9 +2884,6 @@ msgstr "Son"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "Énergie"
-
-msgid "Performance"
-msgstr "Performances"
 
 msgid "Default Applications"
 msgstr "Applications par défaut"
@@ -2047,9 +2898,6 @@ msgstr "Utilisateurs"
 msgid "Appearance"
 msgstr "Apparence"
 
-msgid "Desktop"
-msgstr "Bureau"
-
 msgid "Window Tiling"
 msgstr "Mosaïque de fenêtres"
 
@@ -2059,9 +2907,6 @@ msgstr "Capture d’écran"
 
 msgid "Remote Desktop"
 msgstr "Bureau à distance"
-
-msgid "NVIDIA Graphics"
-msgstr "Graphiques NVIDIA"
 
 # Matched against installed GNOME translation catalogs.
 msgid "About"
@@ -2102,9 +2947,11 @@ msgstr ""
 "Impossible de démarrer le service des paramètres. Vérifiez le D-Bus de "
 "session et le paquet du service."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Impossible de démarrer l’agent d’autorisation du bureau : {error}"
+
+msgid "The connection is no longer available"
+msgstr "La connexion n’est plus disponible"
 
 msgid "Loading settings…"
 msgstr "Chargement des paramètres…"
@@ -2167,6 +3014,48 @@ msgstr "Partiellement traduit · Repli sur l’anglais"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux utilisera l’anglais lorsque les traductions sont indisponibles"
 
+msgid "Invalid window list"
+msgstr "Liste de fenêtres non valide"
+
+msgid "Capture cancelled"
+msgstr "Capture annulée"
+
+msgid "Missing session object"
+msgstr "Objet de session manquant"
+
+msgid "Missing stream object"
+msgstr "Objet de flux manquant"
+
+msgid "PipeWire frame unavailable"
+msgstr "Image PipeWire indisponible"
+
+msgid "Invalid window crop"
+msgstr "Découpe de fenêtre non valide"
+
+msgid "Frame exceeds capture limit"
+msgstr "Image dépasse la limite de capture"
+
+msgid "Invalid window stride"
+msgstr "Pas d'image de fenêtre invalide"
+
+msgid "Missing capture pipeline"
+msgstr "Pipeline de capture manquant"
+
+msgid "Missing frame sink"
+msgstr "Puits d'images manquant"
+
+msgid "No frame format"
+msgstr "Aucun format d'image"
+
+msgid "No frame"
+msgstr "Aucune image"
+
+msgid "Invalid capture region"
+msgstr "Région de capture invalide"
+
+msgid "Truncated PipeWire frame"
+msgstr "Image PipeWire tronquée"
+
 msgid "Output"
 msgstr "Sortie"
 
@@ -2200,17 +3089,14 @@ msgstr "Volume de sortie"
 msgid "Device profiles"
 msgstr "Profils d’appareil"
 
-msgid "Applications"
-msgstr "Applications"
-
 msgid "Applications using this device will appear here."
 msgstr "Les applications utilisant ce périphérique apparaîtront ici."
 
 msgid "Mute application"
 msgstr "Couper l’application"
 
-msgid "Volume"
-msgstr "Volume"
+msgid "Mute"
+msgstr "Couper le son"
 
 msgid "Balance (left → right)"
 msgstr "Balance (gauche → droite)"
@@ -2223,9 +3109,6 @@ msgstr "Choisir le périphérique d’entrée"
 
 msgid "Choose output device"
 msgstr "Choisir le périphérique de sortie"
-
-msgid "Back"
-msgstr "Retour"
 
 msgid "(selected)"
 msgstr "(sélectionné)"
@@ -2260,11 +3143,9 @@ msgstr "Radio désactivée · vérifiez le mode avion"
 msgid "No devices connected"
 msgstr "Aucun appareil connecté"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Connecté · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} appareil connecté"
@@ -2280,7 +3161,6 @@ msgstr "Arrêter la réception"
 msgid "Receive Files"
 msgstr "Recevoir des fichiers"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Appairage avec {device}"
 
@@ -2358,12 +3238,8 @@ msgstr "Titre et aperçu"
 msgid "Show"
 msgstr "Afficher"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Module du périphérique · {module}"
-
-msgid "Name"
-msgstr "Nom"
 
 msgid "Rename"
 msgstr "Renommer"
@@ -2377,14 +3253,14 @@ msgstr "Accorder la confiance"
 msgid "Forget Device…"
 msgstr "Oublier l’appareil…"
 
-msgid "Forget Device?"
-msgstr "Oublier l’appareil ?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Cela supprime l’appairage et les préférences enregistrées. Vous devrez à "
 "nouveau appairer l’appareil."
+
+msgid "Forget Device?"
+msgstr "Oublier l’appareil ?"
 
 msgid "Forget Device"
 msgstr "Oublier l’appareil"
@@ -2392,18 +3268,15 @@ msgstr "Oublier l’appareil"
 msgid "Send via Bluetooth"
 msgstr "Envoyer via Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Choisissez un appareil appairé pour {count} fichier(s)"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Activez le Bluetooth et appairez d’abord un appareil."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · en charge"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2421,9 +3294,6 @@ msgstr "Définir par défaut"
 
 msgid "Unmute"
 msgstr "Rétablir le son"
-
-msgid "Mute"
-msgstr "Couper le son"
 
 msgid "Refresh live readings"
 msgstr "Actualiser les lectures en direct"
@@ -2464,7 +3334,6 @@ msgstr "Appairer"
 msgid "Presets"
 msgstr "Préréglages"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Dernière connexion · {time}"
 
@@ -2570,6 +3439,11 @@ msgstr ""
 "s’applique lorsque la lecture s’ouvre. Le preset de connexion revient "
 "lorsque le dernier flux correspondant se ferme."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Cette résolution et cette fréquence de rafraîchissement ne permettent qu’un "
+"seul mode de rafraîchissement."
+
 msgid "Display layout"
 msgstr "Disposition de l’affichage"
 
@@ -2616,6 +3490,26 @@ msgstr "Orientation"
 msgid "Variable refresh rate"
 msgstr "Fréquence de rafraîchissement variable"
 
+msgid "High dynamic range (HDR)"
+msgstr "Plage dynamique élevée (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"Aucun mode HDR n’est disponible. Si DisplayPort MST est activé, essayez SST."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Aucun mode HDR n’est disponible sur cette connexion."
+
+msgid "6-bit color (SDR only)"
+msgstr "Couleur 6 bits (SDR uniquement)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Réduit la précision des couleurs pour permettre des résolutions ou des "
+"fréquences de rafraîchissement plus élevées sur certains écrans."
+
 msgid "Position"
 msgstr "Position"
 
@@ -2628,14 +3522,9 @@ msgstr "Position verticale"
 msgid "Apply display settings"
 msgstr "Appliquer les paramètres d’affichage"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Luminosité"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Aucun rétroéclairage contrôlable ou écran DDC/CI détecté."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2755,7 +3644,6 @@ msgstr "Échec de la connexion"
 msgid "Disconnected"
 msgstr "Déconnecté"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2769,6 +3657,15 @@ msgstr "Retirer cette connexion VPN ?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "Une valeur [Interface] manque dans la configuration"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "Il manque une valeur [Peer] dans la configuration"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "La configuration n’a pas de point de terminaison [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Le point de terminaison [Peer] n’a pas d’hôte"
+
 msgid "Import WireGuard configuration"
 msgstr "Importer la configuration WireGuard"
 
@@ -2781,7 +3678,6 @@ msgstr "La configuration doit être du texte UTF-8"
 msgid "The configuration file is too large"
 msgstr "Le fichier de configuration est trop volumineux"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2840,7 +3736,6 @@ msgstr "Aucun réseau Wi-Fi trouvé"
 msgid "No wired connections"
 msgstr "Aucune connexion filaire"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} autre réseau n’est pas affiché"
@@ -2850,7 +3745,6 @@ msgstr[2] "{count} autres réseaux ne sont pas affichés"
 msgid "Wi-Fi authentication"
 msgstr "Authentification Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Se connecter à {network}"
 
@@ -2876,7 +3770,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Connexion"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2954,7 +3847,6 @@ msgstr "Routes supplémentaires…"
 msgid "Forget this connection"
 msgstr "Oublier cette connexion"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3032,14 +3924,12 @@ msgstr "Métrique"
 msgid "Remove route"
 msgstr "Supprimer la route"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · métrique {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Aucune route active pour cette interface."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3055,6 +3945,17 @@ msgstr "Importer un certificat ou une clé privée"
 
 msgid "Cannot read certificate"
 msgstr "Impossible de lire le certificat"
+
+msgid "Certificate must be PEM text"
+msgstr "Le certificat doit être du texte PEM"
+
+msgid "Certificate file is too large"
+msgstr "Le fichier du certificat est trop volumineux"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Impossible d’importer le certificat ou la clé ; utilisez un fichier PEM de "
+"moins de 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi d’entreprise"
@@ -3190,6 +4091,12 @@ msgstr ""
 "l’action. La mise en veille automatique est désactivée pendant la session "
 "live."
 
+msgid "Plugged in"
+msgstr "Branché"
+
+msgid "Battery"
+msgstr "Batterie"
+
 msgid "Dim backlight"
 msgstr "Assombrir le rétroéclairage"
 
@@ -3204,6 +4111,18 @@ msgstr "La mise en veille n’est pas disponible sur ce système."
 
 msgid "Apply inactivity settings"
 msgstr "Appliquer les paramètres d’inactivité"
+
+msgid "Checking whether this action is available…"
+msgstr "Vérification de la disponibilité de cette action…"
+
+msgid "Authorization may be required"
+msgstr "Une autorisation peut être requise"
+
+msgid "This action is unavailable on this system"
+msgstr "Cette action n’est pas disponible sur ce système"
+
+msgid "Session manager unavailable"
+msgstr "Gestionnaire de session indisponible"
 
 msgid "On battery"
 msgstr "Sur batterie"
@@ -3223,6 +4142,48 @@ msgstr "Non en charge"
 msgid "Unknown charge"
 msgstr "Charge inconnue"
 
+msgid "CPU package {package}"
+msgstr "Boîtier CPU {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "Limite de puissance de {device}"
+
+msgid "Restore default"
+msgstr "Rétablir la valeur par défaut"
+
+msgid "Restore original"
+msgstr "Rétablir la valeur d’origine"
+
+msgid "Power limits"
+msgstr "Limites de puissance"
+
+msgid "Checking device power limits…"
+msgstr "Vérification des limites de puissance du périphérique…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "Aucune limite de puissance réglable n’a été trouvée sur ce système."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"Le micrologiciel ou un changement de mode d’alimentation peut réinitialiser "
+"ces limites."
+
+msgid "Power limit"
+msgstr "Limite de puissance"
+
+msgid "Power limit device"
+msgstr "Périphérique de limite de puissance"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu applications carte graphique économie d’énergie hautes performances "
+"intégré dédiée graphismes prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3231,8 +4192,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "câblé lan internet dns proxy adresse ip routes"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"ajouter appareil association rechercher connecter appareils casque écouteurs "
+"radio réduction de bruit anc"
+
 msgid "send transfer obex sharing"
 msgstr "envoyer transférer obex partage"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptique vibration capteurs manette serveur Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"souris pavé tactile trackpoint trackball graphismes tablette stylet "
+"accélération plat adaptatif pointeur vitesse défilement naturel"
 
 msgid "wireguard import tunnel"
 msgstr "wireguard importer tunnel"
@@ -3254,6 +4232,9 @@ msgstr "rotation tourner"
 
 msgid "vrr adaptive sync"
 msgstr "vrr synchronisation adaptative"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "rétroéclairage ddc"
@@ -3279,14 +4260,14 @@ msgstr "Volume des applications"
 msgid "mixer stream playback"
 msgstr "mixeur flux lecture"
 
-msgid "Battery"
-msgstr "Batterie"
-
 msgid "charge energy"
 msgstr "charge énergie"
 
 msgid "saver balanced performance profile tlp"
 msgstr "économiseur profil équilibré performance tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp limite de puissance watt watts cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "appuyer arrêter suspendre"
@@ -3312,20 +4293,11 @@ msgstr "Menu de démarrage"
 msgid "boot recovery console firmware"
 msgstr "démarrage récupération console firmware"
 
-msgid "Web browser"
-msgstr "Navigateur Web"
-
 msgid "internet http https"
 msgstr "internet http https"
 
-msgid "Email"
-msgstr "Courriel"
-
 msgid "mail mailto"
 msgstr "courriel mailto"
-
-msgid "File manager"
-msgstr "Gestionnaire de fichiers"
 
 msgid "files folders directory"
 msgstr "fichiers dossiers répertoire"
@@ -3333,28 +4305,14 @@ msgstr "fichiers dossiers répertoire"
 msgid "editor documents"
 msgstr "éditeur documents"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "lecteur documents"
-
-msgid "Images"
-msgstr "Images"
 
 msgid "photos pictures"
 msgstr "photos images"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Musique"
-
 msgid "player audio"
 msgstr "lecteur audio"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Vidéo"
 
 msgid "player movies"
 msgstr "lecteur films"
@@ -3373,9 +4331,6 @@ msgstr "région date nombre format devise"
 
 msgid "keyboard layout variant input"
 msgstr "clavier disposition variante saisie"
-
-msgid "Automatic date and time"
-msgstr "Date et heure automatiques"
 
 msgid "clock sntp synchronization sync"
 msgstr "horloge sntp synchronisation sync"
@@ -3410,6 +4365,21 @@ msgstr "connexion arrière-plans images écran de connexion"
 msgid "theme dark light color scheme"
 msgstr "thème sombre clair schéma de couleurs"
 
+msgid "colors presets custom palette import export"
+msgstr "couleurs préréglages personnalisé palette importer exporter"
+
+msgid "highlight swatches"
+msgstr "surbrillance nuances"
+
+msgid "effects translucent glass"
+msgstr "effets translucide verre"
+
+msgid "application colors"
+msgstr "couleurs applications"
+
+msgid "login greeter colors"
+msgstr "connexion écran couleurs"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "police texte lissage hinting naturel équilibré net"
 
@@ -3425,65 +4395,44 @@ msgstr "Ajustement de l'image"
 msgid "crop stretch tile"
 msgstr "recadrer étirer mosaïque"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"barre des tâches dock position masquage automatique menu global UFlinux "
+"Eleven Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "animation collage"
+
 msgid "files apps launcher box icon hidden"
 msgstr "fichiers applications lanceur champ icône masqué"
-
-msgid "Show search in Start menu"
-msgstr "Afficher la recherche dans le menu Démarrer"
 
 msgid "launcher box hide show"
 msgstr "lanceur champ de recherche masquer afficher"
 
-msgid "Overview button"
-msgstr "Bouton Vue d’ensemble"
-
 msgid "windows spread super tab"
 msgstr "fenêtres vue d’ensemble super tab"
-
-msgid "Show desktop button"
-msgstr "Bouton Afficher le bureau"
 
 msgid "minimize restore super d"
 msgstr "réduire restaurer super d"
 
-msgid "Running apps"
-msgstr "Applications en cours"
-
 msgid "current all taskbar workspaces"
 msgstr "actuel tous barre des tâches espaces de travail"
-
-msgid "Include files"
-msgstr "Inclure les fichiers"
 
 msgid "documents folders index"
 msgstr "documents dossiers index"
 
-msgid "Include hidden files"
-msgstr "Inclure les fichiers cachés"
-
 msgid "dotfiles"
 msgstr "fichiers cachés point"
-
-msgid "Search file contents"
-msgstr "Rechercher dans le contenu des fichiers"
 
 msgid "index full text"
 msgstr "index texte intégral"
 
-msgid "Desktops"
-msgstr "Bureaux"
-
 msgid "dynamic single virtual workspaces"
 msgstr "dynamique unique virtuel espaces de travail"
 
-msgid "Open Overview from a hot corner"
-msgstr "Ouvrir la Vue d’ensemble depuis un coin actif"
-
 msgid "overview mouse"
 msgstr "vue d’ensemble souris"
-
-msgid "Hot corner"
-msgstr "Coin actif"
 
 msgid "position top left right bottom"
 msgstr "position haut gauche droite bas"
@@ -3491,59 +4440,29 @@ msgstr "position haut gauche droite bas"
 msgid "delay milliseconds"
 msgstr "délai millisecondes"
 
-msgid "Reduced motion"
-msgstr "Réduire les mouvements"
-
 msgid "animation accessibility software rendering"
 msgstr "animations accessibilité rendu logiciel"
-
-msgid "Open windows"
-msgstr "Ouverture des fenêtres"
 
 msgid "animations"
 msgstr "animations"
 
-msgid "Close windows"
-msgstr "Fermeture des fenêtres"
-
-msgid "Minimize and restore"
-msgstr "Réduction et restauration des fenêtres"
-
-msgid "Switch desktops"
-msgstr "Changement de bureau"
-
 msgid "workspace animation slide"
 msgstr "espace de travail animation glissement"
-
-msgid "Overview"
-msgstr "Vue d’ensemble"
 
 msgid "spread windows animation"
 msgstr "vue d’ensemble fenêtres animation"
 
-msgid "Shell popups"
-msgstr "Fenêtres contextuelles du bureau"
-
 msgid "menu animation"
 msgstr "menu animation"
 
-msgid "Tiling flyout"
-msgstr "Menu déroulant de mosaïque"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "dispositions de collage fenêtres glisser haut assistant"
-
-msgid "Show drag indicator"
-msgstr "Afficher l'indicateur de glissement"
 
 msgid "window tiling guide"
 msgstr "guide de collage de fenêtre"
 
 msgid "tiling trigger"
 msgstr "déclencheur de collage"
-
-msgid "Placement preview"
-msgstr "Aperçu du placement"
 
 msgid "snap highlight"
 msgstr "surbrillance de collage"
@@ -3609,9 +4528,6 @@ msgstr "Source audio"
 msgid "microphone recording"
 msgstr "microphone enregistrement"
 
-msgid "Window previews"
-msgstr "Aperçus des fenêtres"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "miniatures barre des tâches alt tab"
 
@@ -3646,9 +4562,6 @@ msgstr "gpu enregistreur d'écran"
 msgid "printscreen keys"
 msgstr "touches impr écran"
 
-msgid "Share this desktop"
-msgstr "Partager ce bureau"
-
 msgid "rdp connect server"
 msgstr "rdp connecter serveur"
 
@@ -3657,9 +4570,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin appairage streaming"
-
-msgid "Connectivity"
-msgstr "Connectivité"
 
 msgid "rdp port web https"
 msgstr "rdp port web https"
@@ -3684,6 +4594,13 @@ msgstr "scanner document sane"
 
 msgid "printer network share"
 msgstr "imprimante réseau partage"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu rendu du bureau cadence d'images adaptatif mutter fréquence de "
+"rafraîchissement immédiate latence"
 
 msgid "NVIDIA driver"
 msgstr "Pilote NVIDIA"
@@ -3751,11 +4668,23 @@ msgstr "Impossible de mapper la mémoire tampon de capture"
 msgid "Unsupported capture transform"
 msgstr "Transformation de capture non prise en charge"
 
+msgid "Cancelled"
+msgstr "Annulé"
+
 msgid "Capture timed out"
 msgstr "La capture a expiré"
 
-msgid "Start menu"
-msgstr "Menu Démarrer"
+msgid "Wayland disconnected"
+msgstr "Wayland est déconnecté"
+
+msgid "All"
+msgstr "Tout"
+
+msgid "Open containing folder"
+msgstr "Ouvrir le dossier parent"
+
+msgid "Could not open folder"
+msgstr "Impossible d’ouvrir le dossier"
 
 msgid "Favorites"
 msgstr "Favoris"
@@ -3782,15 +4711,6 @@ msgstr "Rechercher des applications et des fichiers"
 msgid "Try again"
 msgstr "Réessayer"
 
-msgid "All"
-msgstr "Tout"
-
-msgid "Files"
-msgstr "Gestionnaire de fichiers"
-
-msgid "Files and folders"
-msgstr "Fichiers et dossiers"
-
 msgid "Applications and files"
 msgstr "Applications et fichiers"
 
@@ -3800,14 +4720,8 @@ msgstr "Rechercher des applications et des fichiers…"
 msgid "Search applications…"
 msgstr "Rechercher des applications…"
 
-msgid "New window"
-msgstr "Nouvelle fenêtre"
-
-msgid "Open containing folder"
-msgstr "Ouvrir le dossier parent"
-
-msgid "Searching…"
-msgstr "Recherche en cours…"
+msgid "Back to favorites"
+msgstr "Retour aux favoris"
 
 msgid "File search unavailable"
 msgstr "Recherche de fichiers indisponible"
@@ -3826,20 +4740,17 @@ msgstr "Chargement des applications…"
 msgid "Search results"
 msgstr "Résultats de recherche"
 
-msgid "Back to favorites"
-msgstr "Retour aux favoris"
+msgid "No matching results"
+msgstr "Aucun résultat correspondant"
 
 msgid "No applications available"
 msgstr "Aucune application disponible"
 
-msgid "No matching results"
-msgstr "Aucun résultat correspondant"
+msgid "Terminal is not installed"
+msgstr "Le terminal n’est pas installé"
 
 msgid "This application is no longer available"
 msgstr "Cette application n’est plus disponible"
-
-msgid "Could not open file"
-msgstr "Impossible d’ouvrir le fichier"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Home"
@@ -3857,29 +4768,17 @@ msgstr "Images"
 msgid "Videos"
 msgstr "Vidéos"
 
-msgid "Could not launch application"
-msgstr "Impossible de lancer l’application"
-
-msgid "Terminal is not installed"
-msgstr "Le terminal n’est pas installé"
-
-msgid "Could not open folder"
-msgstr "Impossible d’ouvrir le dossier"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Ce dossier n’est pas configuré ou n’existe pas"
 
-msgid "Checking whether this action is available…"
-msgstr "Vérification de la disponibilité de cette action…"
+msgid "Log out?"
+msgstr "Se déconnecter ?"
 
-msgid "Authorization may be required"
-msgstr "Une autorisation peut être requise"
+msgid "Restart?"
+msgstr "Redémarrer ?"
 
-msgid "This action is unavailable on this system"
-msgstr "Cette action n’est pas disponible sur ce système"
-
-msgid "Session manager unavailable"
-msgstr "Gestionnaire de session indisponible"
+msgid "Shut down?"
+msgstr "Éteindre ?"
 
 msgid "Action could not be completed"
 msgstr "L’action n’a pas pu être terminée"
@@ -3915,6 +4814,13 @@ msgstr "Action d’énergie indisponible"
 
 msgid "Welcome"
 msgstr "Bienvenue"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Utilisation : uflinux-lockscreen --greeter | --moonlight | --lock | "
+"--preview [--private]"
 
 msgid "Wi-Fi password"
 msgstr "Mot de passe Wi-Fi"
@@ -3954,12 +4860,6 @@ msgstr "Aucun message Samsung correspondant"
 
 msgid "No recognized device response"
 msgstr "Aucune réponse d’appareil reconnue"
-
-msgid "Left"
-msgstr "Gauche"
-
-msgid "Right"
-msgstr "Droite"
 
 msgid "Case"
 msgstr "Étui"
@@ -4066,9 +4966,6 @@ msgstr "Volume personnalisé"
 
 msgid "Conversation awareness"
 msgstr "Conscience de la conversation"
-
-msgid "Adaptive"
-msgstr "Adaptatif"
 
 msgid "Noise control"
 msgstr "Contrôle du bruit"
@@ -4271,9 +5168,6 @@ msgstr "Normal"
 msgid "Bass Boost"
 msgstr "Renforcer les graves"
 
-msgid "Flat"
-msgstr "Plat"
-
 msgid "Unknown preset"
 msgstr "Préréglage inconnu"
 
@@ -4294,12 +5188,6 @@ msgstr "Synchroniser"
 
 msgid "Watch time"
 msgstr "Heure de la montre"
-
-msgid "Model"
-msgstr "Modèle"
-
-msgid "Manufacturer"
-msgstr "Fabricant"
 
 msgid "HID++ request timed out"
 msgstr "La requête HID++ a expiré"
@@ -4379,26 +5267,14 @@ msgstr "Échantillon de l'axe"
 msgid "Input features"
 msgstr "Fonctionnalités d’entrée"
 
-msgid "Blue"
-msgstr "Bleu"
-
 msgid "Mint"
 msgstr "Menthe"
-
-msgid "Purple"
-msgstr "Violet"
 
 msgid "Amber"
 msgstr "Ambre"
 
-msgid "Red"
-msgstr "Rouge"
-
 msgid "Release"
 msgstr "Relâcher"
-
-msgid "Light"
-msgstr "Clair"
 
 msgid "Firm"
 msgstr "Ferme"
@@ -4625,9 +5501,6 @@ msgstr "Une autre modification d’affichage est en attente"
 msgid "Display event polling failed"
 msgstr "La vérification des événements d’affichage a échoué"
 
-msgid "Wayland disconnected"
-msgstr "Wayland est déconnecté"
-
 msgid "Output manager disappeared"
 msgstr "Le gestionnaire de sortie a disparu"
 
@@ -4754,6 +5627,12 @@ msgid "Display confirmation expired or belongs to another window"
 msgstr ""
 "La confirmation de l’affichage a expiré ou appartient à une autre fenêtre"
 
+msgid "The selected mouse is no longer available"
+msgstr "La souris sélectionnée n’est plus disponible"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ce paramètre n’est pas disponible pour ce type de périphérique"
+
 msgid "Invalid capture state"
 msgstr "État de capture non valide"
 
@@ -4778,6 +5657,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "État de démarrage non valide"
+
+msgid "Invalid system response"
+msgstr "Réponse du système non valide"
 
 msgid "Unknown brightness device"
 msgstr "Périphérique de luminosité inconnu"
@@ -4825,6 +5707,9 @@ msgstr "Le fond d’écran dépasse la limite mémoire de 16 mégapixels"
 
 msgid "Wallpaper worker failed"
 msgstr "Le processus du fond d’écran a échoué"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Ce raccourci est déjà utilisé ou indisponible."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Saisissez le code PIN affiché sur l'appareil"
@@ -4961,6 +5846,9 @@ msgstr "Dossier Téléchargements non valide"
 msgid "Request expired"
 msgstr "La demande a expiré"
 
+msgid "Receiving"
+msgstr "Réception"
+
 msgid "Pair this device first"
 msgstr "Veuillez d’abord associer cet appareil"
 
@@ -4979,6 +5867,9 @@ msgstr "L’appareil n’a pas accepté le transfert"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth a été désactivé"
 
+msgid "Sending"
+msgstr "Envoi"
+
 msgid "Invalid transfer"
 msgstr "Transfert invalide"
 
@@ -4991,17 +5882,32 @@ msgstr "La taille du texte doit être comprise entre 80% et 200%"
 msgid "Text settings are unavailable"
 msgstr "Les paramètres du texte sont indisponibles"
 
+msgid "Could not start the haptics service"
+msgstr "Impossible de démarrer le service haptique"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Ouvrez les Paramètres dans une session locale déverrouillée"
+
+msgid "No haptic device connected"
+msgstr "Aucun périphérique haptique connecté"
+
+msgid "Haptics service busy"
+msgstr "Service haptique occupé"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Identifiant du profil de souris non valide"
+
+msgid "Invalid power limit state"
+msgstr "État de la limite de puissance non valide"
+
+msgid "Could not read device power limits"
+msgstr "Impossible de lire les limites de puissance du périphérique"
+
 msgid "Invalid Settings reply"
 msgstr "Réponse non valide des Paramètres"
 
-msgid "Invalid system response"
-msgstr "Réponse du système non valide"
-
 msgid "Settings service is already running"
 msgstr "Le service des paramètres est déjà en cours d’exécution"
-
-msgid "The connection is no longer available"
-msgstr "La connexion n’est plus disponible"
 
 msgid "Invalid ConnMan properties"
 msgstr "Propriétés ConnMan non valides"
@@ -5023,6 +5929,13 @@ msgstr "Activez le Wi-Fi avant de lancer la recherche"
 msgid "Connection disappeared"
 msgstr "La connexion a disparu"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan a refusé {key} pour {name}. Les champs précédents ont peut-être déjà "
+"été appliqués ; vérifiez la connexion."
+
 msgid "Not a networking operation"
 msgstr "Ce n’est pas une opération réseau"
 
@@ -5035,6 +5948,12 @@ msgstr "La demande d’authentification a expiré"
 msgid "Invalid desktop preferences"
 msgstr "Préférences du bureau non valides"
 
+msgid "Invalid window rule"
+msgstr "Règle de fenêtre non valide"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Raccourci clavier non valide ou en double"
+
 msgid "Missing parent directory"
 msgstr "Dossier parent manquant"
 
@@ -5043,6 +5962,12 @@ msgstr "Image de fond d’écran non prise en charge"
 
 msgid "No connected display has a usable mode"
 msgstr "Aucun affichage connecté n’a de mode utilisable"
+
+msgid "Limited connectivity"
+msgstr "Connectivité limitée"
+
+msgid "Disconnecting…"
+msgstr "Déconnexion…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan indisponible"
@@ -5057,47 +5982,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Le VPN est indisponible"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · connectivité limitée"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Connexion à {name}"
 
 msgid "Audio unavailable"
 msgstr "Audio indisponible"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Son"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Volume {volume} %"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batterie {percent} % · en charge"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batterie {percent} % · en décharge"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batterie {percent} % · complètement chargée"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batterie {percent} % · pas de charge"
 
 msgid "Battery level unavailable"
 msgstr "Niveau de batterie indisponible"
+
+msgid "Pointer speed is out of range"
+msgstr "La vitesse du pointeur est hors plage"
+
+msgid "Scroll speed is out of range"
+msgstr "La vitesse de défilement est hors plage"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Utilisez une couleur au format #RRGGBB."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "La transparence doit être comprise entre 0 et 100 pour cent."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Le texte exige un contraste d’au moins 4,5:1 sur chaque surface."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Choisissez un nom de thème unique et une palette de version 1."
+
+msgid "Invalid application selection"
+msgstr "Sélection d’application non valide"
 
 msgid "Incomplete split"
 msgstr "Répartition incomplète"
@@ -5246,8 +6180,14 @@ msgstr "Échelle, orientation ou position d’écran non valide"
 msgid "Choose an advertised display mode"
 msgstr "Choisissez un mode d’affichage proposé"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Le contrôle VRR est indisponible avec ce compositeur"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Désactivez la couleur 6 bits avant d’activer le HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Le mode de couleur demandé est indisponible sur cet écran"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Aucun mode Adaptive-Sync n’est disponible sur cette connexion."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Le SSID doit contenir 1–32 octets"
@@ -5287,6 +6227,12 @@ msgstr "Donnez un nom de 64 caractères maximum à la connexion VPN"
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr ""
 "Le point de terminaison VPN n’est pas un nom d’hôte ou une adresse valide"
+
+msgid "{key} is not a valid value"
+msgstr "{key} n'est pas une valeur valide"
+
+msgid "The configuration is missing {required}"
+msgstr "Il manque {required} dans la configuration"
 
 msgid "Not a VPN action"
 msgstr "Ce n’est pas une action VPN"
@@ -5333,6 +6279,24 @@ msgstr "L’appareil n’a pas accepté le transfert"
 msgid "The boot partition is missing"
 msgstr "La partition d’amorçage est manquante"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Un socket haptique connecté et appartenant à l’appelant est attendu"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Le noyau en cours d’exécution ne fournit pas l’haptique UFlinux"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Interface du noyau pour l’haptique UFlinux incompatible"
+
+msgid "Invalid controller connection"
+msgstr "Connexion de contrôleur non valide"
+
+msgid "Too many active haptics endpoints"
+msgstr "Trop de points de terminaison haptiques actifs"
+
+msgid "Cannot start the haptics worker"
+msgstr "Impossible de démarrer le processus haptique"
+
 msgid "Monitor worker is unavailable"
 msgstr "Le service de contrôle de l’écran est indisponible"
 
@@ -5357,6 +6321,9 @@ msgstr "L’accès au matériel de l’écran nécessite root"
 msgid "Invalid monitor request"
 msgstr "Demande du moniteur non valide"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Échec de l’opération sur le moniteur ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "L’écran a renvoyé une plage de luminosité non valide"
 
@@ -5370,8 +6337,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "L’écran n’expose pas de contrôle modifiable pour cette fonction"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Le moniteur a signalé {actual} après l’écriture"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Valeur hors de la plage de contrôle de l’écran prise en charge"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Aucune réponse DDC/CI via DisplayPort MST. Vérifiez le réglage DDC/CI du "
+"moniteur ou essayez une connexion directe."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Le moniteur est déconnecté ou son identité a changé"
@@ -5388,11 +6365,17 @@ msgstr "Le profil contient une fonction d’écran en double"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Le profil contient une fonction impossible à restaurer"
 
+msgid "VCP {code} is unavailable"
+msgstr "Le VCP {code} est indisponible"
+
 msgid "A driver operation is already running"
 msgstr "Une opération du pilote est déjà en cours"
 
 msgid "PC setup is not pending"
 msgstr "L’installation du PC n’est pas en attente"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Impossible de lire la version du noyau d’amorçage du pilote graphique"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "La préparation de l’initramfs NVIDIA nécessite root sur x86_64"
@@ -5400,11 +6383,18 @@ msgstr "La préparation de l’initramfs NVIDIA nécessite root sur x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Le noyau NVIDIA est manquant"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Le noyau de démarrage {version} n’a pas de modules installés correspondants"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Chemin de configuration mkinitfs non valide"
 
 msgid "Invalid initramfs path"
 msgstr "Chemin initramfs non valide"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Initramfs du pilote graphique manquant"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "La migration des entrées de démarrage NVIDIA nécessite root"
@@ -5425,6 +6415,25 @@ msgstr "Le générateur du menu de démarrage n’a produit aucune entrée"
 msgid "The package database is unreadable"
 msgstr "La base de données des paquets est illisible"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Le changement de pilote graphique nécessite un système x86_64 installé"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr ""
+"NVIDIA ne prend pas en charge toutes les cartes graphiques NVIDIA détectées"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER n’a pas encore été qualifié pour toutes les cartes graphiques "
+"NVIDIA détectées"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Le pilote graphique sélectionné est temporairement indisponible dans le "
+"dépôt de paquets"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "L’entrée de démarrage NVIDIA Standard est introuvable"
 
@@ -5444,6 +6453,12 @@ msgstr "Impossible de lire les entrées de démarrage."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Le noyau n'a signalé aucun déverrouillage pour ce GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} a refusé l'opération"
+
+msgid "{executable} timed out"
+msgstr "{executable} a expiré"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Aucune règle d’autorisation n’est définie pour cette opération"
@@ -5526,6 +6541,42 @@ msgstr "Impossible d’inspecter les inhibiteurs d’alimentation du système"
 msgid "A running application is blocking this power action"
 msgstr "Une application en cours empêche cette action d’alimentation"
 
+msgid "The driver refused the power limit"
+msgstr "Le pilote a refusé la limite de puissance"
+
+msgid "Could not read back the power limit"
+msgstr "Impossible de relire la limite de puissance"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Le matériel n’a pas conservé la limite de puissance demandée"
+
+msgid "Power limits are busy"
+msgstr "Les limites de puissance sont occupées"
+
+msgid "This power limit is no longer available"
+msgstr "Cette limite de puissance n’est plus disponible"
+
+msgid "There is no original power limit to restore"
+msgstr "Il n’y a pas de limite de puissance d’origine à rétablir"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "La limite de puissance demandée est hors de la plage réglable"
+
+msgid "Could not save the original power limit"
+msgstr "Impossible d’enregistrer la limite de puissance d’origine"
+
+msgid "The power management tool failed"
+msgstr "L’outil de gestion de l’alimentation a échoué"
+
+msgid "The power management tool timed out"
+msgstr "Délai dépassé pour l’outil de gestion de l’alimentation"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Le pilote Ryzen SMU n’est pas disponible"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} n'est pas une imprimante configurée"
+
 msgid "The CUPS test page is missing from this image"
 msgstr "La page de test CUPS est absente de cette image"
 
@@ -5547,7 +6598,8 @@ msgid "Choose a supported device address from the list"
 msgstr "Choisissez une adresse de périphérique prise en charge dans la liste"
 
 msgid "Could not grant the printing service administrator access"
-msgstr "Impossible d'accorder les droits d'administrateur au service d'impression"
+msgstr ""
+"Impossible d'accorder les droits d'administrateur au service d'impression"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr "CUPS a refusé l’imprimante. Vérifiez l’adresse et réessayez."
@@ -5659,6 +6711,12 @@ msgstr "Choisir le profil d’alimentation du système"
 msgid "Authorization is required to change the power profile"
 msgstr "Une autorisation est requise pour modifier le profil d’alimentation"
 
+msgid "Change device power limits"
+msgstr "Modifier les limites de puissance du périphérique"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Une autorisation est requise pour modifier les limites de puissance"
+
 msgid "Configure physical power-button behavior"
 msgstr "Configurer le comportement du bouton d’alimentation physique"
 
@@ -5674,6 +6732,14 @@ msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
 "L’approbation d’un administrateur est requise pour gérer les comptes "
 "d’utilisateurs locaux"
+
+msgid "Change the sign-in theme"
+msgstr "Modifier le thème de connexion"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr ""
+"L’approbation d’un administrateur est requise pour modifier le thème de "
+"connexion"
 
 msgid "Change the sign-in background"
 msgstr "Modifier l’arrière-plan de connexion"
@@ -5730,6 +6796,9 @@ msgid "Authentication is required to change printing settings"
 msgstr ""
 "Une authentification est requise pour modifier les paramètres d'impression"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "Choisir un pilote graphique pour un GPU NVIDIA"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "Une authentification est requise pour modifier le pilote graphique"
 
@@ -5747,633 +6816,6 @@ msgstr "Activer ou désactiver le Bluetooth"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Une autorisation est requise pour modifier l'alimentation du Bluetooth"
 
-msgid "On-screen display"
-msgstr "Affichage à l’écran"
-
-msgid "Built-in display"
-msgstr "Écran intégré"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "ajouter appareil association rechercher connecter appareils casque écouteurs radio réduction de bruit anc"
-
-msgid "Driver for the next boot"
-msgstr "Pilote pour le prochain démarrage"
-
-msgid "Apply driver selection"
-msgstr "Appliquer la sélection du pilote"
-
-msgid "{driver} is in use."
-msgstr "{driver} est utilisé."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Aucun pilote graphique n’est associé aux cartes NVIDIA détectées."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA ne prend pas en charge toutes les cartes graphiques NVIDIA détectées."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER n’a pas encore été qualifié pour toutes les cartes graphiques NVIDIA détectées."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER est temporairement indisponible depuis le dépôt de paquets."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER est expérimental. Le noyau standard est disponible dans les options avancées."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER version {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Graphismes NVIDIA hérités"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "Choisir un pilote graphique pour un GPU NVIDIA"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Le pilote graphique sélectionné est temporairement indisponible dans le dépôt de paquets"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Le changement de pilote graphique nécessite un système x86_64 installé"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ne prend pas en charge toutes les cartes graphiques NVIDIA détectées"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER n’a pas encore été qualifié pour toutes les cartes graphiques NVIDIA détectées"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Impossible de lire la version du noyau d’amorçage du pilote graphique"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Initramfs du pilote graphique manquant"
-
-msgid "Mouse"
-msgstr "Souris"
-
-msgid "Touchpad"
-msgstr "Pavé tactile"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "Tablette graphique"
-
-msgid "No pointing devices connected"
-msgstr "Aucun périphérique de pointage connecté"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Les périphériques de pointage locaux ne sont pas disponibles dans cette session"
-
-msgid "Pointer"
-msgstr "Pointeur"
-
-msgid "Device default"
-msgstr "Valeur par défaut de l’appareil"
-
-msgid "Acceleration profile"
-msgstr "Profil d’accélération"
-
-msgid "Pointer speed"
-msgstr "Vitesse du pointeur"
-
-msgid "Scrolling"
-msgstr "Défilement"
-
-msgid "Scroll speed"
-msgstr "Vitesse de défilement"
-
-msgid "Natural scrolling"
-msgstr "Défilement naturel"
-
-msgid "Buttons and tapping"
-msgstr "Boutons et appui"
-
-msgid "Left-handed buttons"
-msgstr "Boutons pour gaucher"
-
-msgid "Middle-click emulation"
-msgstr "Émulation du clic du milieu"
-
-msgid "Tap to click"
-msgstr "Toucher pour cliquer"
-
-msgid "Disable while typing"
-msgstr "Désactiver pendant la saisie"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Ce paramètre n’est pas disponible pour ce type de périphérique"
-
-msgid "Pointer speed is out of range"
-msgstr "La vitesse du pointeur est hors plage"
-
-msgid "Scroll speed is out of range"
-msgstr "La vitesse de défilement est hors plage"
-
-msgid "Pointing Devices"
-msgstr "Périphériques de pointage"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "souris pavé tactile trackpoint trackball graphismes tablette stylet accélération plat adaptatif pointeur vitesse défilement naturel"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "Boîtier CPU {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "Limite de puissance de {device}"
-
-msgid "Restore default"
-msgstr "Rétablir la valeur par défaut"
-
-msgid "Restore original"
-msgstr "Rétablir la valeur d’origine"
-
-msgid "Could not read device power limits"
-msgstr "Impossible de lire les limites de puissance du périphérique"
-
-msgid "Power limits"
-msgstr "Limites de puissance"
-
-msgid "Checking device power limits…"
-msgstr "Vérification des limites de puissance du périphérique…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "Aucune limite de puissance réglable n’a été trouvée sur ce système."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "Le micrologiciel ou un changement de mode d’alimentation peut réinitialiser ces limites."
-
-msgid "Power limit"
-msgstr "Limite de puissance"
-
-msgid "Power limit device"
-msgstr "Périphérique de limite de puissance"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp limite de puissance watt watts cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "État de la limite de puissance non valide"
-
-msgid "The driver refused the power limit"
-msgstr "Le pilote a refusé la limite de puissance"
-
-msgid "Could not read back the power limit"
-msgstr "Impossible de relire la limite de puissance"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Le matériel n’a pas conservé la limite de puissance demandée"
-
-msgid "Power limits are busy"
-msgstr "Les limites de puissance sont occupées"
-
-msgid "This power limit is no longer available"
-msgstr "Cette limite de puissance n’est plus disponible"
-
-msgid "There is no original power limit to restore"
-msgstr "Il n’y a pas de limite de puissance d’origine à rétablir"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "La limite de puissance demandée est hors de la plage réglable"
-
-msgid "Could not save the original power limit"
-msgstr "Impossible d’enregistrer la limite de puissance d’origine"
-
-msgid "The power management tool failed"
-msgstr "L’outil de gestion de l’alimentation a échoué"
-
-msgid "The power management tool timed out"
-msgstr "Délai dépassé pour l’outil de gestion de l’alimentation"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Le pilote Ryzen SMU n’est pas disponible"
-
-msgid "Change device power limits"
-msgstr "Modifier les limites de puissance du périphérique"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Une autorisation est requise pour modifier les limites de puissance"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "Cette souris partage les paramètres par défaut car elle ne peut pas être identifiée séparément."
-
-msgid "The selected mouse is no longer available"
-msgstr "La souris sélectionnée n’est plus disponible"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Identifiant du profil de souris non valide"
-
-msgid "Buttons"
-msgstr "Boutons"
-
-msgid "Use shared setting"
-msgstr "Utiliser le paramètre partagé"
-
-msgid "Connected mice"
-msgstr "Souris connectées"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Déplacez les fenêtres d’un bureau à l’autre avec Super+Ctrl+Shift+Left ou Right."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Donne plus de temps processeur à l’application active en cas de charge et préserve la mémoire vidéo des applications en plein écran sur les GPU pris en charge."
-
-msgid "Slow"
-msgstr "Lent"
-
-msgid "Fast"
-msgstr "Rapide"
-
-msgid "Show desktop"
-msgstr "Afficher le bureau"
-
-msgid "Minimize window"
-msgstr "Réduire la fenêtre"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Appuyez sur un nouveau raccourci avec Super, Ctrl ou Alt. Appuyez sur Esc pour annuler."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Ce raccourci est déjà utilisé. Essayez une autre combinaison."
-
-msgid "Window rules"
-msgstr "Règles des fenêtres"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Choisissez où les applications s’ouvrent. La première règle correspondante s’applique à chaque nouvelle fenêtre."
-
-msgid "New Rule"
-msgstr "Nouvelle règle"
-
-msgid "Remove rule"
-msgstr "Supprimer la règle"
-
-msgid "Default position"
-msgstr "Position par défaut"
-
-msgid "Centered"
-msgstr "Centrée"
-
-msgid "Maximized"
-msgstr "Maximisée"
-
-msgid "Full screen"
-msgstr "Plein écran"
-
-msgid "Always on top"
-msgstr "Toujours au premier plan"
-
-msgid "New Window Rule"
-msgstr "Nouvelle règle de fenêtre"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Saisissez l’identifiant de l’application ou la classe de fenêtre X11. Laissez les champs facultatifs vides pour correspondre à n’importe quel titre ou écran."
-
-msgid "Application ID"
-msgstr "Identifiant de l’application"
-
-msgid "Title contains"
-msgstr "Le titre contient"
-
-msgid "Display connector"
-msgstr "Connecteur d’écran"
-
-msgid "Open as"
-msgstr "Ouverture"
-
-msgid "0 uses the current desktop"
-msgstr "0 utilise le bureau actuel"
-
-msgid "Add Rule"
-msgstr "Ajouter la règle"
-
-msgid "Power saving"
-msgstr "Économie d’énergie"
-
-msgid "High performance"
-msgstr "Performances élevées"
-
-msgid "Graphics cards"
-msgstr "Cartes graphiques"
-
-msgid "Integrated graphics"
-msgstr "Graphique intégré"
-
-msgid "Discrete graphics"
-msgstr "Graphique dédié"
-
-msgid "Graphics processor"
-msgstr "Processeur graphique"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "Le choix du GPU exige au moins deux cartes graphiques compatibles. Les applications utilisent actuellement la valeur par défaut du système."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Certains pilotes graphiques ne permettent pas de choisir une carte en particulier."
-
-msgid "Application preferences"
-msgstr "Préférences des applications"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "Fermez complètement l’application puis rouvrez-la pour qu’elle utilise le GPU voulu. Certaines applications choisissent elles-mêmes leur carte graphique."
-
-msgid "Customized"
-msgstr "Personnalisé"
-
-msgid "Search applications"
-msgstr "Rechercher des applications"
-
-msgid "No matching applications"
-msgstr "Aucune application correspondante"
-
-msgid "Reset to Automatic"
-msgstr "Revenir à Automatique"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (utilisateur)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (système)"
-
-msgid "Native"
-msgstr "Natif"
-
-msgid "System default"
-msgstr "Valeur par défaut du système"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU indisponible · utilisation d’Automatique"
-
-msgid "Specific GPU"
-msgstr "GPU spécifique"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "La saisie au stylet est gérée par le compositeur."
-
-msgid "UFLinux test page"
-msgstr "Page de test UFLinux"
-
-msgid "Teal"
-msgstr "Sarcelle"
-
-msgid "Green"
-msgstr "Vert"
-
-msgid "Yellow"
-msgstr "Jaune"
-
-msgid "Orange"
-msgstr "Orange"
-
-msgid "Pink"
-msgstr "Rose"
-
-msgid "Slate"
-msgstr "Ardoise"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Thème appliqué. Rouvrez les applications et le navigateur pour actualiser les couleurs."
-
-msgid "Accent color"
-msgstr "Couleur d’accentuation"
-
-msgid "Themes"
-msgstr "Thèmes"
-
-msgid "Custom themes"
-msgstr "Thèmes personnalisés"
-
-msgid "Duplicate"
-msgstr "Dupliquer"
-
-msgid "Edit"
-msgstr "Modifier"
-
-msgid "Import…"
-msgstr "Importer…"
-
-msgid "Export…"
-msgstr "Exporter…"
-
-msgid "Delete"
-msgstr "Supprimer"
-
-msgid "Create theme"
-msgstr "Créer un thème"
-
-msgid "Copy"
-msgstr "Copier"
-
-msgid "Blur and transparency"
-msgstr "Flou et transparence"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Le contraste élevé désactive temporairement les couleurs personnalisées et le flou."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Adoucir l’arrière-plan derrière les panneaux et les contrôles pris en charge."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Des arrière-plains opaques sont utilisés tant que le flou matériel n’est pas disponible."
-
-msgid "Flatpak themes"
-msgstr "Thèmes Flatpak"
-
-msgid "Restore default theme"
-msgstr "Restaurer le thème par défaut"
-
-msgid "Delete this theme?"
-msgstr "Supprimer ce thème ?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Le bureau reviendra à la palette par défaut."
-
-msgid "UFlinux themes"
-msgstr "Thèmes UFlinux"
-
-msgid "Choose a local file."
-msgstr "Choisissez un fichier local."
-
-msgid "Invalid theme file"
-msgstr "Fichier de thème non valide"
-
-msgid "Custom theme"
-msgstr "Thème personnalisé"
-
-msgid "Dark"
-msgstr "Sombre"
-
-msgid "View"
-msgstr "Vue"
-
-msgid "Sidebar"
-msgstr "Barre latérale"
-
-msgid "Header bar"
-msgstr "Barre de titre"
-
-msgid "Card"
-msgstr "Carte"
-
-msgid "Save and apply"
-msgstr "Enregistrer et appliquer"
-
-msgid "That theme name is already in use."
-msgstr "Ce nom de thème est déjà utilisé."
-
-msgid "The theme library is full."
-msgstr "La bibliothèque de thèmes est pleine."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Appliquer les thèmes aux applications Flatpak"
-
-msgid "No Flatpak apps installed."
-msgstr "Aucune application Flatpak installée."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "Pour une apparence GTK 3 complète, installez les deux thèmes Flatpak adw-gtk3."
-
-msgid "Could not list Flatpak apps."
-msgstr "Impossible de lister les applications Flatpak."
-
-msgid "Sign-in theme"
-msgstr "Thème de connexion"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "S’applique à la connexion locale et Moonlight pour tous. Les couleurs personnalisées sont copiées sur cet appareil."
-
-msgid "Theme"
-msgstr "Thème"
-
-msgid "Sign-in theme saved"
-msgstr "Thème de connexion enregistré"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Faites glisser une fenêtre vers le centre du bord supérieur et relâchez-la sur une tuile. Faites-la glisser ailleurs sur le bord supérieur pour la maximiser."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Espace autour des fenêtres accrochées, en pixels logiques"
-
-msgid "Resume recording"
-msgstr "Reprendre l’enregistrement"
-
-msgid "Software encoding"
-msgstr "Encodage logiciel"
-
-msgid "High dynamic range (HDR)"
-msgstr "Plage dynamique élevée (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "Couleur 6 bits (SDR uniquement)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Réduit la précision des couleurs pour permettre des résolutions ou des fréquences de rafraîchissement plus élevées sur certains écrans."
-
-msgid "Plugged in"
-msgstr "Branché"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu applications carte graphique économie d’énergie hautes performances intégré dédiée graphismes prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "haptique vibration capteurs manette serveur Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "couleurs préréglages personnalisé palette importer exporter"
-
-msgid "highlight swatches"
-msgstr "surbrillance nuances"
-
-msgid "effects translucent glass"
-msgstr "effets translucide verre"
-
-msgid "application colors"
-msgstr "couleurs applications"
-
-msgid "login greeter colors"
-msgstr "connexion écran couleurs"
-
-msgid "This display supports SDR output only"
-msgstr "Cet écran ne prend en charge que la sortie SDR"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Ce raccourci est déjà utilisé ou indisponible."
-
-msgid "Could not start the haptics service"
-msgstr "Impossible de démarrer le service haptique"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Ouvrez les Paramètres dans une session locale déverrouillée"
-
-msgid "No haptic device connected"
-msgstr "Aucun périphérique haptique connecté"
-
-msgid "Haptics service busy"
-msgstr "Service haptique occupé"
-
-msgid "Invalid window rule"
-msgstr "Règle de fenêtre non valide"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Raccourci clavier non valide ou en double"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "Utilisez une couleur au format #RRGGBB."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Le texte exige un contraste d’au moins 4,5:1 sur chaque surface."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Choisissez un nom de thème unique et une palette de version 1."
-
-msgid "Unknown theme or accent"
-msgstr "Thème ou accent inconnu"
-
-msgid "Invalid application selection"
-msgstr "Sélection d’application non valide"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Désactivez la couleur 6 bits avant d’activer le HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Le mode de couleur demandé est indisponible sur cet écran"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Un socket haptique connecté et appartenant à l’appelant est attendu"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Le noyau en cours d’exécution ne fournit pas l’haptique UFlinux"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Interface du noyau pour l’haptique UFlinux incompatible"
-
-msgid "Invalid controller connection"
-msgstr "Connexion de contrôleur non valide"
-
-msgid "Too many active haptics endpoints"
-msgstr "Trop de points de terminaison haptiques actifs"
-
-msgid "Cannot start the haptics worker"
-msgstr "Impossible de démarrer le processus haptique"
-
-msgid "Change the sign-in theme"
-msgstr "Modifier le thème de connexion"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "L’approbation d’un administrateur est requise pour modifier le thème de connexion"
-
 msgid "Use a virtual haptic controller"
 msgstr "Utiliser un contrôleur haptique virtuel"
 
@@ -6383,14 +6825,48 @@ msgstr "Une autorisation est requise pour créer un contrôleur haptique virtuel
 msgid "UFlinux Settings"
 msgstr "Paramètres UFlinux"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Une seule fenêtre pour la machine : les réseaux et les VPN, les écrans et leurs fréquences de rafraîchissement, les périphériques audio et le matériel Bluetooth, les profils d’alimentation et les entrées de démarrage, l’impression, le bureau à distance et le bureau lui-même."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Une seule fenêtre pour la machine : les réseaux et les VPN, les écrans et "
+"leurs fréquences de rafraîchissement, les périphériques audio et le matériel "
+"Bluetooth, les profils d’alimentation et les entrées de démarrage, "
+"l’impression, le bureau à distance et le bureau lui-même."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Chaque modification est appliquée par le service des paramètres d’UFlinux au moment où elle est faite : l’écran montre donc ce que la machine fait maintenant, et non ce qu’elle fera après un redémarrage. La même fenêtre s’exécute pendant l’installation, où elle ne pose que les questions qu’une machine déjà installée n’a plus besoin de poser."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Chaque modification est appliquée par le service des paramètres d’UFlinux au "
+"moment où elle est faite : l’écran montre donc ce que la machine fait "
+"maintenant, et non ce qu’elle fera après un redémarrage. La même fenêtre "
+"s’exécute pendant l’installation, où elle ne pose que les questions qu’une "
+"machine déjà installée n’a plus besoin de poser."
 
 msgid "Audio"
 msgstr "Audio"
 
 msgid "First release shipped with UFlinux."
 msgstr "Première version publiée avec UFlinux."
+
+msgid "Screen not locked"
+msgstr "Écran non verrouillé"
+
+msgid "Log out to end this remote session."
+msgstr "Se déconnecter pour mettre fin à cette session distante."
+
+msgid "The lock could not be acquired."
+msgstr "Le verrou n’a pas pu être acquis."
+
+#~ msgid "New Window"
+#~ msgstr "Nouvelle fenêtre"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Le contrôle VRR est indisponible avec ce compositeur"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Cet écran ne prend en charge que la sortie SDR"

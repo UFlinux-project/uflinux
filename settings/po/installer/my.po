@@ -24,6 +24,9 @@ msgstr "တပ်ဆင်ရေး တောင်းဆိုချက် အ�
 msgid "Another UFlinux installation is already running"
 msgstr "UFlinux တပ်ဆင်မှု အခြားတစ်ခု ရှိပြီးသား ဖြစ်နေသည်"
 
+msgid "Drive is in use"
+msgstr "Drive ကို အသုံးပြုနေသည်"
+
 msgid "Unsupported drive"
 msgstr "ပံ့ပိုးမထားသော drive"
 
@@ -32,9 +35,6 @@ msgstr "Drive သည် ဖတ်ရန်သာ ဖြစ်သည်"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Drive တွင် မောင့်ထားသော filesystems သို့မဟုတ် live media များ ပါဝင်သည်"
-
-msgid "Drive is in use"
-msgstr "Drive ကို အသုံးပြုနေသည်"
 
 msgid "Could not verify drive availability"
 msgstr "Drive ၏ ရရှိနိုင်မှုကို အတည်မပြုနိုင်ခဲ့ပါ"
@@ -92,6 +92,9 @@ msgstr "system packages နှင့် bootloader ကို install လုပ�
 
 msgid "Finishing installation"
 msgstr "တပ်ဆင်မှုကို ပြီးဆုံးအောင် လုပ်ဆောင်နေသည်"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "တပ်ဆင်မှု ဖိုင်စနစ်ကို unmount လုပ်၍မရပါ"
 
 msgid "Installation complete"
 msgstr "Installation ပြီးစီးပါပြီ"
@@ -175,8 +178,8 @@ msgstr "PReP partition (8 MiB) နှင့်"
 msgid "New partitions"
 msgstr "partition အသစ်များ"
 
-msgid "remaining space"
-msgstr "ကျန်ရှိသော နေရာ"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM thin pool (ကျန်ရှိသော နေရာ)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "ထည့်သွင်းခြင်းနှင့် swap ပြုလုပ်ပြီးနောက် ခန့်မှန်းထားသော လွတ်နေသည့် နေရာ"
@@ -193,15 +196,17 @@ msgstr "ကီးဘုတ် ချိန်ညှိမှု"
 msgid "Account"
 msgstr "အကောင့်"
 
+msgid "Personalize your desktop"
+msgstr "သင့်ဒက်စ်တော့ကို စိတ်ကြိုက်ပြင်ဆင်ပါ"
+
+msgid "Light"
+msgstr "လင်း"
+
+msgid "Dark"
+msgstr "အမှောင်"
+
 msgid "None"
 msgstr "မရှိ"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux သည် NVIDIA driver ကို ဒေါင်းလုပ်ဆွဲမည်။ အသုံးပြုရန် setup ပြီးနောက် ပြန်လည်စတင်ပါ။ "
-"boot မီနူးတွင် stock kernel ကို ရရှိနိုင်သည်။"
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -298,6 +303,44 @@ msgstr "လျှော့ချထားသော software"
 msgid "Could not install optional software"
 msgstr "Optional software များကို တပ်ဆင်၍မရပါ"
 
+msgid "Photography & Design"
+msgstr "ဓာတ်ပုံနှင့် ဒီဇိုင်း"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft နှင့် VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "အပြင်အဆင်နှင့် ပုံနှိပ်ထုတ်ဝေခြင်း"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft နှင့် PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ဗီဒီယို၊ အန်နီမေးရှင်းနှင့် အသံ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft နှင့် LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft နှင့် OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CADနှင့် ထုတ်လုပ်ခြင်း"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft နှင့် MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft နှင့် Blender"
+
+msgid "Office and Productivity"
+msgstr "ရုံးသုံးနှင့် လုပ်ငန်းစွမ်းဆောင်ရည်"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft နှင့် NoteCraft"
+
 msgid "Development"
 msgstr "ဖွံ့ဖြိုးတိုးတက်မှု"
 
@@ -384,6 +427,15 @@ msgstr "စကားဝှက်"
 msgid "Repeat password"
 msgstr "စကားဝှက်ကို ထပ်မံထည့်ပါ"
 
+msgid "Desktop layout"
+msgstr "ဒက်စ်တော့ ဖွဲ့စည်းပုံ"
+
+msgid "Theme"
+msgstr "ပုံစံ"
+
+msgid "Color mode"
+msgstr "အရောင်မုဒ်"
+
 msgid "No"
 msgstr "မဟုတ်ပါ"
 
@@ -450,6 +502,16 @@ msgstr "↑↓ ရွှေ့ရန် · ←→ ပြောင်းရန်
 msgid "English installer · selected language will be installed"
 msgstr "အင်္ဂလိပ် installer · ရွေးချယ်ထားသော ဘာသာစကားကို ထည့်သွင်းမည်"
 
+msgid "The live session is required"
+msgstr "လိုက်ဗ် ဆက်ရှင် လိုအပ်သည်"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr ""
+"uflinux-installer-tui တွင် အပြန်အလှန်လုပ်ဆောင်နိုင်သော တာမီနယ် လိုအပ်သည်"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "အသုံးပြုပုံ: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "ရှာဖွေ"
 
@@ -481,6 +543,9 @@ msgstr "ကွန်ရက်တစ်ခုနှင့် ချိတ်ဆ�
 msgid "Network"
 msgstr "ဆက်သွယ်ရေးကွန်ရက်"
 
+msgid "Steps"
+msgstr "အဆင့်များ"
+
 msgid "Try UFlinux"
 msgstr "UFlinux ကို စမ်းကြည့်ပါ"
 
@@ -490,11 +555,14 @@ msgstr "UFlinux ကို ထည့်သွင်းစရာမလိုဘဲ
 msgid "Installation details"
 msgstr "ထည့်သွင်းမှု အသေးစိတ"
 
-msgid "Steps"
-msgstr "အဆင့်များ"
-
 msgid "Return to installer"
 msgstr "တပ်ဆင်ရေး ပရိုဂရမ်သို့ ပြန်သွားရန်"
+
+msgid "Use defaults"
+msgstr "မူလတန်ဖိုးများ သုံးရန်"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux ဖွဲ့စည်းပုံနှင့် ပုံစံဖြင့် အမှောင်မုဒ်"
 
 msgid "Power"
 msgstr "ပါဝါ"
@@ -617,7 +685,6 @@ msgstr "ချိတ်ဆက်မှု ပြတ်တောက်နေသ�
 msgid "Remove"
 msgstr "ဖယ်ရှားရန်"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -630,6 +697,15 @@ msgstr "ဤ VPN ချိတ်ဆက်မှုကို ဖယ်ရှား
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "ပြင်ဆင်ချက်တွင် [Interface] တန်ဖိုး မပါ"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "ဖွဲ့စည်းပုံတွင် [Peer] တန်ဖိုး မပါဝင်ပါ"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ဖွဲ့စည်းပုံတွင် [Peer] Endpoint မရှိပါ"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint တွင် host မရှိပါ"
 
 msgid "Open"
 msgstr "ဖွင့်"
@@ -646,7 +722,6 @@ msgstr "ပြင်ဆင်ချက်သည် UTF-8 စာသား ဖြ�
 msgid "The configuration file is too large"
 msgstr "ပြင်ဆင်ချက်ဖိုင် ကြီးလွန်းသည်"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -709,7 +784,6 @@ msgstr "Wi-Fi ကွန်ရက်များ မတွေ့ရှိရ"
 msgid "No wired connections"
 msgstr "ဝါယာကြိုးဖြင့် ချိတ်ဆက်မှု မရှိ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ကွန်ရက် {count} ခု စာရင်းတွင် မပါဝင်သေးပါ"
@@ -717,7 +791,6 @@ msgstr[0] "ကွန်ရက် {count} ခု စာရင်းတွင် �
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi အထောက်အထားစစ်ဆေးခြင်း"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} သို့ ချိတ်ဆက်ပါ"
 
@@ -738,7 +811,6 @@ msgstr "အွန်းဖွင့်ထားသော ကွန်ရက်�
 msgid "Connection"
 msgstr "ချိတ်ဆက်မှု"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -814,7 +886,6 @@ msgstr "ထပ်ဆောင်းလမ်းကြောင်းများ
 msgid "Forget this connection"
 msgstr "ဤချိတ်ဆက်မှုကို မေ့ပစ်ရန်"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -889,14 +960,12 @@ msgstr "မက်ထရစ်"
 msgid "Remove route"
 msgstr "လမ်းကြောင်းကို ဖယ်ရှားပါ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} သည် {gateway} မှတစ်ဆင့် · မက်ထရစ် {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ဤကွန်ရက်မျက်နှာပြင်အတွက် သုံးနေသော လမ်းကြောင်းများ မရှိပါ။"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -912,6 +981,15 @@ msgstr "လက်မှတ် သို့မဟုတ် ပုဂ္ဂို�
 
 msgid "Cannot read certificate"
 msgstr "လက်မှတ်ကို ဖတ်၍မရ"
+
+msgid "Certificate must be PEM text"
+msgstr "လက်မှတ်သည် စာသား PEM ဖြစ်ရမည်"
+
+msgid "Certificate file is too large"
+msgstr "လက်မှတ်ဖိုင် ကြီးလွန်းသည်"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "လက်မှတ်/သော့ကို တင်သွင်း၍မရပါ 128 KiB အောက်ငယ်သော PEM ဖိုင်ကို သုံးပါ"
 
 msgid "Enterprise Wi-Fi"
 msgstr "အင်တာပရိုက်စ် Wi-Fi"
@@ -992,6 +1070,13 @@ msgstr "စကင်တင်မီ Wi-Fi ကို ဖွင့်ပါ"
 msgid "Connection disappeared"
 msgstr "ချိတ်ဆက်မူမအောင်မြင်ပါ"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan သည် {name} အတွက် {key} ကို ပယ်ချခဲ့သည်။ ယခင်အကွက်များ "
+"စာရင်းသွင်းပြီးဖြစ်နိုင်သည်။ ချိတ်ဆက်မှုကို စစ်ဆေးပါ။"
+
 msgid "Not a networking operation"
 msgstr "ကွန်ရက်လုပ်ဆောင်ချက် မဟုတ်ပါ"
 
@@ -1004,6 +1089,12 @@ msgstr "အထောက်အထားမှန်ကန်မှု လို�
 msgid "Invalid desktop preferences"
 msgstr "ဒက်စကပ်ရွေးချယ်ချက်များ မမှန်ပါ"
 
+msgid "Invalid window rule"
+msgstr "ဝင်းဒိုးစည်းမျဉ်း မမှန်ပါ"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "ကီးဘုတ် ဖြတ်လမ်းခလုတ် မမှန် သို့မဟုတ် ထပ်နေသည်"
+
 msgid "Missing parent directory"
 msgstr "မိခင်ဖိုင်တွဲ ပျောက်နေသည်"
 
@@ -1015,6 +1106,9 @@ msgstr "ချိတ်ဆက်ထားသော ဖန်သားပြင�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ပြတင်းပေါက်ကွာဟမှုများသည် 0 မှ 128 ပစ်ဆယ်အတွင်း ဖြစ်ရမည်"
+
+msgid "Incoming"
+msgstr "ဝင်ရောက်နေသည်"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth ဝန်ဆောင်မှုရှာဖွေရန် sdptool လိုအပ်သည်"
@@ -1082,6 +1176,15 @@ msgstr "boot_menu အတွက် menu သို့ hidden ရွေးချယ
 msgid "Boot configuration has not been read yet"
 msgstr "ဘွတ်တင်စီစဉ်မှု မလွတ်လပ်သေးပါ"
 
+msgid "Limited connectivity"
+msgstr "ချိတ်ဆက်မှု ကန့်သတ်ထားသည်"
+
+msgid "Disconnecting…"
+msgstr "ချိတ်ဆက်မှု ဖြတ်တောက်နေသည်…"
+
+msgid "Unknown"
+msgstr "မသိ"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ကို အသုံးမပြုနိုင်"
 
@@ -1095,15 +1198,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "အသံ မရရှိနိုင်"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ချိတ်ဆက်မှု ကန့်သတ်ထား"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} သို့ ချိတ်ဆက်နေသည်"
 
@@ -1113,31 +1213,35 @@ msgstr "အသံ မရရှိနိုင်"
 msgid "Sound muted"
 msgstr "အသံ"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "အသံပမာဏ {volume}%"
 
 msgid "External power"
 msgstr "ပြင်ပပါဝါ"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ဘက်ထရီ {percent}% · အားသွင်းနေသည်"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ဘက်ထရီ {percent}% · အားထုတ်နေသည်"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ဘက်ထရီ {percent}% · အားပြည့်ပါပြီ"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ဘက်ထရီ {percent}% · အားမသွင်းပါ"
 
 msgid "Battery level unavailable"
 msgstr "ဘက်ထရီအဆင့် မရရှိနိုင်"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ဤဆက်တင်သည် ဤစနစ်အမျိုးအစားအတွက် မရပါ"
+
+msgid "Pointer speed is out of range"
+msgstr "pointer အမြန်နှုန်း အပိုင်းအခြားအပြင်"
+
+msgid "Scroll speed is out of range"
+msgstr "scroll အမြန်နှုန်း အပိုင်းအခြားအပြင်"
 
 msgid "Incomplete split"
 msgstr "မပြီးသော ခွဲထုတ်မှု"
@@ -1286,8 +1390,14 @@ msgstr "ဖန်သားပြင်အရွယ်အစား၊ ဦးတ�
 msgid "Choose an advertised display mode"
 msgstr "ကြေညာထားသော ဖန်သားပြင်မုဒ်ကို ရွေးချယ်ပါ"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "ဤကွန်ပိုဇီတာတွင် VRR ထိန်းချုပ်မှု မရရှိနိုင်ပါ"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR ဖွင့်မီ ၆-ဘစ် အရောင်ကို ပိတ်ပါ"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "တောင်းဆိုထားသော အရောင်မုဒ်သည် ဤဖန်သားပြင်တွင် မရနိုင်ပါ"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "ဤချိတ်ဆက်မှုတွင် Adaptive-Sync မုဒ်များ မရရှိနိုင်ပါ။"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID တွင် ဘိုက် 1–32 ပါရမည်"
@@ -1324,6 +1434,12 @@ msgstr "VPN ချိတ်ဆက်မှုကို အက္ခရာ 64 အ
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN endpoint သည် မှန်ကန်သော ဟို့စ်အမည် သို့ လိပ်စာ မဟုတ်ပါ"
+
+msgid "{key} is not a valid value"
+msgstr "{key} သည် မှန်ကန်သော တန်ဖိုး မဟုတ်ပါ"
+
+msgid "The configuration is missing {required}"
+msgstr "ဖွဲ့စည်းပုံတွင် {required} မပါဝင်ပါ"
 
 msgid "Not a VPN action"
 msgstr "VPN လုပ်ဆောင်ချက် မဟုတ်ပါ"
@@ -1391,6 +1507,9 @@ msgstr "မော်နီတာဟာ့ဒ်ဝဲ ဝင်ရောက်�
 msgid "Invalid monitor request"
 msgstr "မုဒ် မမှန်"
 
+msgid "Monitor operation failed ({status})"
+msgstr "မော်နီတာ လုပ်ဆောင်ချက် မအောင်မြင်ပါ ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "မော်နီတာက မမှန်သောအလင်းအားအတိုင်းအတာကို ပြန်ပေးသည်"
 
@@ -1402,8 +1521,18 @@ msgstr "မော်နီတာက စွမ်းရည်စာရင်း�
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ဤအင်္ဂါရပ်အတွက် မော်နီတာက ရေးသားနိုင်သောထိန်းချုပ်မှု မထုတ်ပြန်ပါ"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "ရေးသားပြီးနောက် မော်နီတာသည် {actual} ကို သတင်းပို့ခဲ့သည်"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "တန်ဖိုးသည် ပံ့ပိုးသောမော်နီတာထိန်းချုပ်မှုအတိုင်းအတာ ပြင်ပတွင်ရှိသည်"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST တွင် DDC/CI တုံ့ပြန်ချက် မရှိပါ။ မော်နီတာ၏ DDC/CI ဆက်တင်ကို "
+"စစ်ဆေးပါ သို့မဟုတ် တိုက်ရိုက်ချိတ်ဆက်ကြည့်ပါ။"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "မော်နီတာကို ဖြတ်တောက်ထားသည် သို့မဟုတ် အထောက်အထား ပြောင်းလဲသွားသည်"
@@ -1420,11 +1549,17 @@ msgstr "ပရိုဖိုင်တွင် ထပ်နေသောမေ�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "ပရိုဖိုင်တွင် ပြန်လည်ရယူ၍မရသော အင်္ဂါရပ် ပါသည်"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} အသုံးမပြုနိုင်ပါ"
+
 msgid "A driver operation is already running"
 msgstr "ဆက်တင်စ်ဝန်ဆောင်မှု လည်ပတ်နေပြီဖြစ်သည်"
 
 msgid "PC setup is not pending"
 msgstr "PC ပြင်ဆင်မှု စောင့်ဆိုင်းဆဲမဟုတ်ပါ"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "ဂရပ်ဖစ်ဒရိုင်ဘာ boot kernel ဗားရှင်းကို ဖတ်၍မရပါ"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 တွင် NVIDIA initramfs ပြင်ဆင်ရန် root လိုအပ်သည်"
@@ -1432,11 +1567,18 @@ msgstr "x86_64 တွင် NVIDIA initramfs ပြင်ဆင်ရန် root
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA kernel ပျောက်နေသည်"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"ဘွတ်ကာနယ် {version} နှင့် ကိုက်ညီသော ထည့်သွင်းထားသည့် မော်ဂျူးများ မရှိပါ"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "အိုင်တမ် ဝန်ဆောင်မှု သို့မဟုတ် လိပ်စာ မှားယွင်းနေသည်"
 
 msgid "Invalid initramfs path"
 msgstr "အိုင်တမ် ဝန်ဆောင်မှု သို့မဟုတ် လိပ်စာ မှားယွင်းနေသည်"
+
+msgid "Missing graphics driver initramfs"
+msgstr "ဂရပ်ဖစ်ဒရိုင်ဘာ initramfs ပျောက်နေသည်"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA ဘွတ်တင်မှတ်တမ်းများရွှေ့ရန် root လိုအပ်သည်"
@@ -1456,6 +1598,20 @@ msgstr "ဘွတ်တင်မီနူးထုတ်လုပ်သူက �
 msgid "The package database is unreadable"
 msgstr "ပက်ကေ့ချ်ဒေတာဘေ့စ် ဖတ်၍မရ"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "ဂရပ်ဖစ်ဒရိုင်ဘာ ပြောင်းလဲရန် တပ်ဆင်ပြီး x86_64 စနစ် လိုအပ်ပါသည်"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA သည် တွေ့ရှိသော NVIDIA ဂရပ်ဖစ်ကတ်အားလုံးကို မပံ့ပိုးပါ။"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER သည် တွေ့ရှိသော NVIDIA ဂရပ်ဖစ်ကတ်အားလုံးအတွက် အရည်အချင်း မပြည့်မီသေးပါ။"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "ရွေးချယ်ထားသော ဂရပ်ဖစ်ဒရိုင်ဘာသည် ပက်ကေဂျယ်ရိပ်ထုတ်စင်တွင် ယာယီမရရှိနိုင်ပါ"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard ဘွတ်တင်မှတ်တမ်းကို မတွေ့ရပါ"
 
@@ -1473,6 +1629,12 @@ msgstr "Boot ဝင်ရန် စာရင်းများကို ဖတ�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "GPU ဤအတွက် kernel က သော့ဖွင့်မှု မတင်ပြပါ"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} သည် လုပ်ဆောင်ချက်ကို ပယ်ချခဲ့သည်"
+
+msgid "{executable} timed out"
+msgstr "{executable} အချိန်ကုန်သွားသည်"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ဤလုပ်ဆောင်ချက်အတွက် ခွင့်ပြုချက်စည်းကမ်း မသတ်မှတ်ထား"
@@ -1557,6 +1719,42 @@ msgstr "စနစ်၏ စွမ်းအား တားဆီးမှုမ�
 
 msgid "A running application is blocking this power action"
 msgstr "လည်ပတ်နေသော အပလီကေးရှင်းက ဤစွမ်းအားလုပ်ဆောင်ချက်ကို ပိတ်ဆို့နေသည်"
+
+msgid "The driver refused the power limit"
+msgstr "ဒရိုင်ဘာက ပါဝါကန့်သတ်ချက်ကို ငြင်းဆိုသည်"
+
+msgid "Could not read back the power limit"
+msgstr "ပါဝါကန့်သတ်ချက်ကို ပြန်ဖတ်၍မရပါ"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "ဟာ့ဒ်ဝဲသည် တောင်းဆိုထားသော ပါဝါကန့်သတ်ကို မထိန်းနိုင်ပါ"
+
+msgid "Power limits are busy"
+msgstr "ပါဝါကန့်သတ်ချက်များ မလွတ်ပါ"
+
+msgid "This power limit is no longer available"
+msgstr "ဤပါဝါကန့်သတ်သည် နောက်ထပ် မရတော့ပါ"
+
+msgid "There is no original power limit to restore"
+msgstr "ပြန်လည်ရန် မူလပါဝါကန့်သတ် မရှိပါ"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "တောင်းဆိုသော ပါဝါကန့်သတ်သည် ချိန်ညှိနိုင်သောအပိုင်းအခြားအပြင်"
+
+msgid "Could not save the original power limit"
+msgstr "မူလပါဝါကန့်သတ်ကို သိမ်း၍မရပါ"
+
+msgid "The power management tool failed"
+msgstr "ပါဝါစီမံခန့်ခွဲမှုကိရိယာ မအောင်မြင်ပါ"
+
+msgid "The power management tool timed out"
+msgstr "ပါဝါစီမံခန့်ခွဲမှုကိရိယာ အချိန်ကုန်"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU ဒရိုင်ဘာ မရရှိနိုင်ပါ"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} သည် သတ်မှတ်ထားသော ပရင်တာ မဟုတ်ပါ"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "ဤရုပ်ပုံတွင် CUPS စမ်းသပ်စာမျက်နှာ မပါပါ"
@@ -1663,110 +1861,22 @@ msgstr "အသုံးပြုသူကို ဖယ်ရှားပြီ�
 msgid "Install UFlinux on this computer"
 msgstr "ဤကွန်ပျူတာပေါ်တွင် UFlinux ကို ထည့်သွင်းပါ"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ဤဆက်တင်သည် ဤစနစ်အမျိုးအစားအတွက် မရပါ"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind ဝင်ရောက်မှု ဆက်ရှင် လိုအပ်သည်"
 
-msgid "Pointer speed is out of range"
-msgstr "pointer အမြန်နှုန်း အပိုင်းအခြားအပြင်"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"လိုက်ဗ် တပ်ဆင်သည့်အရာ မမျှော်လင့်ဘဲ ထွက်သွားသည်။ ဒက်စ်တော့ကို စတင်နေသည်။"
 
-msgid "Scroll speed is out of range"
-msgstr "scroll အမြန်နှုန်း အပိုင်းအခြားအပြင်"
+#~ msgid "remaining space"
+#~ msgstr "ကျန်ရှိသော နေရာ"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "ဂရပ်ဖစ်ဒရိုင်ဘာ boot kernel ဗားရှင်းကို ဖတ်၍မရပါ"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux သည် NVIDIA driver ကို ဒေါင်းလုပ်ဆွဲမည်။ အသုံးပြုရန် setup ပြီးနောက် ပြန်လည်စတင်ပါ။ "
+#~ "boot မီနူးတွင် stock kernel ကို ရရှိနိုင်သည်။"
 
-msgid "Missing graphics driver initramfs"
-msgstr "ဂရပ်ဖစ်ဒရိုင်ဘာ initramfs ပျောက်နေသည်"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "ဂရပ်ဖစ်ဒရိုင်ဘာ ပြောင်းလဲရန် တပ်ဆင်ပြီး x86_64 စနစ် လိုအပ်ပါသည်"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA သည် တွေ့ရှိသော NVIDIA ဂရပ်ဖစ်ကတ်အားလုံးကို မပံ့ပိုးပါ။"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER သည် တွေ့ရှိသော NVIDIA ဂရပ်ဖစ်ကတ်အားလုံးအတွက် အရည်အချင်း မပြည့်မီသေးပါ။"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "ရွေးချယ်ထားသော ဂရပ်ဖစ်ဒရိုင်ဘာသည် ပက်ကေဂျယ်ရိပ်ထုတ်စင်တွင် ယာယီမရရှိနိုင်ပါ"
-
-msgid "The driver refused the power limit"
-msgstr "ဒရိုင်ဘာက ပါဝါကန့်သတ်ချက်ကို ငြင်းဆိုသည်"
-
-msgid "Could not read back the power limit"
-msgstr "ပါဝါကန့်သတ်ချက်ကို ပြန်ဖတ်၍မရပါ"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "ဟာ့ဒ်ဝဲသည် တောင်းဆိုထားသော ပါဝါကန့်သတ်ကို မထိန်းနိုင်ပါ"
-
-msgid "Power limits are busy"
-msgstr "ပါဝါကန့်သတ်ချက်များ မလွတ်ပါ"
-
-msgid "This power limit is no longer available"
-msgstr "ဤပါဝါကန့်သတ်သည် နောက်ထပ် မရတော့ပါ"
-
-msgid "There is no original power limit to restore"
-msgstr "ပြန်လည်ရန် မူလပါဝါကန့်သတ် မရှိပါ"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "တောင်းဆိုသော ပါဝါကန့်သတ်သည် ချိန်ညှိနိုင်သောအပိုင်းအခြားအပြင်"
-
-msgid "Could not save the original power limit"
-msgstr "မူလပါဝါကန့်သတ်ကို သိမ်း၍မရပါ"
-
-msgid "The power management tool failed"
-msgstr "ပါဝါစီမံခန့်ခွဲမှုကိရိယာ မအောင်မြင်ပါ"
-
-msgid "The power management tool timed out"
-msgstr "ပါဝါစီမံခန့်ခွဲမှုကိရိယာ အချိန်ကုန်"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU ဒရိုင်ဘာ မရရှိနိုင်ပါ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft နှင့် OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft နှင့် Blender"
-
-msgid "Photography & Design"
-msgstr "ဓာတ်ပုံနှင့် ဒီဇိုင်း"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft နှင့် VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "အပြင်အဆင်နှင့် ပုံနှိပ်ထုတ်ဝေခြင်း"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft နှင့် PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "ဗီဒီယို၊ အန်နီမေးရှင်းနှင့် အသံ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft နှင့် LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CADနှင့် ထုတ်လုပ်ခြင်း"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft နှင့် MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ရုံးသုံးနှင့် လုပ်ငန်းစွမ်းဆောင်ရည်"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft နှင့် NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "ဝင်းဒိုးစည်းမျဉ်း မမှန်ပါ"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "ကီးဘုတ် ဖြတ်လမ်းခလုတ် မမှန် သို့မဟုတ် ထပ်နေသည်"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR ဖွင့်မီ ၆-ဘစ် အရောင်ကို ပိတ်ပါ"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "တောင်းဆိုထားသော အရောင်မုဒ်သည် ဤဖန်သားပြင်တွင် မရနိုင်ပါ"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "ဤကွန်ပိုဇီတာတွင် VRR ထိန်းချုပ်မှု မရရှိနိုင်ပါ"

@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Leihoen arteko tarteek 0 eta 128 pixel artekoak izan behar dute"
 
+msgid "Incoming"
+msgstr "Sartzen"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth zerbitzu bilaketak sdptool behar du"
 
@@ -70,6 +73,18 @@ msgstr "Leihoa"
 msgid "Area"
 msgstr "Eremua"
 
+msgid "No audio"
+msgstr "Audioik ez"
+
+msgid "System output"
+msgstr "Sistemaren irteera"
+
+msgid "Microphone"
+msgstr "Mikrofonoa"
+
+msgid "System output and microphone"
+msgstr "Sistemaren irteera eta mikrofonoa"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Aukeratu energia aurreztea, orekatua edo errendimendua"
 
@@ -91,14 +106,80 @@ msgstr "Aukeratu menu edo hidden boot_menu-rako"
 msgid "Boot configuration has not been read yet"
 msgstr "Abio-konfigurazioa okupatuta dago"
 
+msgid "Missing video bus"
+msgstr "Bideo-busa falta da"
+
+msgid "Video pipeline timed out"
+msgstr "Bideo-pipeline-a denbora gainditu du"
+
+msgid "No video received"
+msgstr "Bideoa ez da jaso"
+
+msgid "{program} is not installed"
+msgstr "{program} ez dago instalatuta"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire exekuzio direktorioa falta da"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Ezin da PipeWire-ra konektatu: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Grabatzailea ezin da abiarazi: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Grabatzaileak ez du bideorik idatzi"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Grabatzaileak huts egin du (irteera {code})"
 
 msgid "Recording was interrupted"
 msgstr "Grabazioa eten egin da"
 
 msgid "Recorder exited before the request finished"
 msgstr "Grabatzaileak eskaera amaitu aurretik irten egin zen"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Grabagailuaren ustekabeko erantzuna: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - pantaila-argazkiak eta pantaila-grabaketak\n"
+"\n"
+"Erabilera:\n"
+"  uflinux-screencapture [options]                Erakutsi harrapaketa-"
+"aukeratzailea\n"
+"  uflinux-screencapture --screenshot [options]   Egin pantaila-argazki bat\n"
+"  uflinux-screencapture --record [options]       Hasi grabaketa bat\n"
+"\n"
+"Aukerak:\n"
+"  --target screen|window|area   Hautatu harrapaketa-helburua (lehenetsia: "
+"ezarpenetakoa)\n"
+"  --delay SECONDS               Harrapaketa aurreko atzerpen gehigarria "
+"(geh. 30)\n"
+"  --stop                        Gelditu uneko grabaketa\n"
+"  --silent                      Ez erakutsi jakinarazpenik huts egitean\n"
+"  -h, --help                    Erakutsi laguntza hau\n"
+"\n"
+"Argazkiak eta grabaketak Ezarpenetan zehaztutako karpetan gordetzen dira.\n"
+"Grabaketak ataza-barratik kontrolatzen dira."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Pantaila-kapurak Wayland saio bat eskatzen du layer shell-ekin"
@@ -122,19 +203,26 @@ msgstr "MP4 gisa gordetzen da WebM hardware kodetzailerik ez dagoelako."
 msgid "--delay needs a value"
 msgstr "--delay-k balio bat behar du"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "atzerapen baliogabea: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "atzerapenak gehienez {max} segundo izan behar ditu"
 
 msgid "--target needs a value"
 msgstr "--target-k balio bat behar du"
 
+msgid "unknown option: {option}"
+msgstr "aukera ezezaguna: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target-k --screenshot edo --record behar du"
+
+msgid "unknown target: {target}"
+msgstr "helburu ezezaguna: {target}"
+
+msgid "Drag to select an area"
+msgstr "Arrastatu eremua hautatzeko"
 
 msgid "Start Recording"
 msgstr "Abiarazi grabazioa"
@@ -143,85 +231,15 @@ msgstr "Abiarazi grabazioa"
 msgid "Capture"
 msgstr "Kapturatu"
 
+msgid "Display"
+msgstr "Pantaila"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Pantaila-argazkia"
 
 msgid "Record"
 msgstr "Grabatu"
-
-msgid "Drag to select an area"
-msgstr "Arrastatu eremua hautatzeko"
-
-msgid "Finding windows…"
-msgstr "Leihoak bilatzen…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Utzi"
-
-msgid "No windows available"
-msgstr "Ez dago leiho erabilgarri"
-
-msgid "Bad GetState reply"
-msgstr "GetState erantzun okerra"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Pantaila-argazkia"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Egin pantaila-argazkia edo grabatu pantaila"
-
-msgid "No audio"
-msgstr "Audioik ez"
-
-msgid "System output"
-msgstr "Sistemaren irteera"
-
-msgid "Microphone"
-msgstr "Mikrofonoa"
-
-msgid "System output and microphone"
-msgstr "Sistemaren irteera eta mikrofonoa"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - pantaila-argazkiak eta pantaila-grabaketak\n"
-"\n"
-"Erabilera:\n"
-"  uflinux-screencapture [options]                Erakutsi harrapaketa-aukeratzailea\n"
-"  uflinux-screencapture --screenshot [options]   Egin pantaila-argazki bat\n"
-"  uflinux-screencapture --record [options]       Hasi grabaketa bat\n"
-"\n"
-"Aukerak:\n"
-"  --target screen|window|area   Hautatu harrapaketa-helburua (lehenetsia: ezarpenetakoa)\n"
-"  --delay SECONDS               Harrapaketa aurreko atzerpen gehigarria (geh. 30)\n"
-"  --stop                        Gelditu uneko grabaketa\n"
-"  --silent                      Ez erakutsi jakinarazpenik huts egitean\n"
-"  -h, --help                    Erakutsi laguntza hau\n"
-"\n"
-"Argazkiak eta grabaketak Ezarpenetan zehaztutako karpetan gordetzen dira.\n"
-"Grabaketak ataza-barratik kontrolatzen dira."
-
-msgid "Display"
-msgstr "Pantaila"
 
 msgid "Capture options"
 msgstr "Harrapaketa-aukerak"
@@ -234,3 +252,152 @@ msgstr "Atzerpena (segundo)"
 
 msgid "Audio"
 msgstr "Audioa"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Utzi"
+
+msgid "Finding windows…"
+msgstr "Leihoak bilatzen…"
+
+msgid "Window discovery was interrupted"
+msgstr "Leihoen bilaketa etendu da"
+
+msgid "No windows available"
+msgstr "Ez dago leiho erabilgarri"
+
+msgid "Bad GetState reply"
+msgstr "GetState erantzun okerra"
+
+msgid "A screen recording is already running"
+msgstr "Pantaila-grabazio bat abian da jada"
+
+msgid "Missing session object"
+msgstr "Saio-objetua falta da"
+
+msgid "Missing display connector"
+msgstr "Pantaila-konektorea falta da"
+
+msgid "Missing stream object"
+msgstr "Fluxu-objetua falta da"
+
+msgid "Capture source disappeared"
+msgstr "Kaptura-iturria desagertu da"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire fluxua ez dago erabilgarri"
+
+msgid "Missing video pipeline"
+msgstr "Bideo-pipeline-a falta da"
+
+msgid "Missing video output"
+msgstr "Bideo-irteera falta da"
+
+msgid "Missing crop filter"
+msgstr "Mozketa-iragazia falta da"
+
+msgid "Missing video canvas"
+msgstr "Bideo-lihuna falta da"
+
+msgid "Missing crop input"
+msgstr "Mozketa-sarrera falta da"
+
+msgid "Untitled window"
+msgstr "Izenbururik gabeko leihoa"
+
+msgid "The selected window was closed"
+msgstr "Hautatutako leihoa itxi da"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Ezin izan da WebP pantaila-argazkia kodetu"
+
+msgid "Invalid window list"
+msgstr "Leizerrenda baliogabea"
+
+msgid "Capture cancelled"
+msgstr "Argazkia bertan behera utzi da"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire fotograma ez dago erabilgarri"
+
+msgid "Invalid window crop"
+msgstr "Leiho mozketa baliogabea"
+
+msgid "Frame exceeds capture limit"
+msgstr "Fotogramak muga gainditzen du argazkigintzan"
+
+msgid "Invalid window stride"
+msgstr "Leiho-pasoa baliogabea"
+
+msgid "Missing capture pipeline"
+msgstr "Harridura pipeline-a falta da"
+
+msgid "Missing frame sink"
+msgstr "Fotograma-hartzailea falta da"
+
+msgid "No frame format"
+msgstr "Ez dago fotograma-formaturik"
+
+msgid "No frame"
+msgstr "Ez dago fotogramarik"
+
+msgid "Invalid capture region"
+msgstr "Harridura-eremua baliogabea"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire fotograma moztua da"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Leiho-kapturaketa ez dago erabilgarri konposatzaile honetan"
+
+msgid "Window capture unavailable"
+msgstr "Leiho-kapturaketa ez dago erabilgarri"
+
+msgid "Screen capture unavailable"
+msgstr "Pantaila-kapturaketa ez dago erabilgarri"
+
+msgid "The selected screen is unavailable"
+msgstr "Hautatutako pantaila ez dago erabilgarri"
+
+msgid "Image capture unavailable"
+msgstr "Irudi-kapturaketa ez dago erabilgarri"
+
+msgid "Shared memory unavailable"
+msgstr "Partekatutako memoria ez dago erabilgarri"
+
+msgid "Source exceeds capture size limit"
+msgstr "Iturriak kapturaren tamaina-muga gainditzen du"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Iturriak memoria gutxiko aurrebistaren muga gainditzen du"
+
+msgid "Unsupported capture format"
+msgstr "Onartzen ez den kapturaketa-formatua"
+
+msgid "Capture stopped"
+msgstr "Kapura gelditu da"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Ezin da kaptura-bufferra esleitu"
+
+msgid "Cannot map capture buffer"
+msgstr "Ezin da kaptura-bufferra mapeatu"
+
+msgid "Unsupported capture transform"
+msgstr "Onartzen ez den kapturaketa-eraldaketa"
+
+msgid "Cancelled"
+msgstr "Bertan behera utzita"
+
+msgid "Capture timed out"
+msgstr "Kapturaketak denbora-muga gainditu du"
+
+msgid "Wayland disconnected"
+msgstr "Wayland deskonektatu da"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Pantaila-argazkia"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Egin pantaila-argazkia edo grabatu pantaila"

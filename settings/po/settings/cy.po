@@ -16,6 +16,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Bar tasgau"
 
+msgid "Desktop layout"
+msgstr "Cynllun penbwrdd"
+
 msgid "Search box"
 msgstr "Blwch chwilio"
 
@@ -25,11 +28,23 @@ msgstr "Eicon chwilio"
 msgid "Hidden"
 msgstr "Cuddiedig"
 
+msgid "Search"
+msgstr "Chwilio"
+
+msgid "Overview button"
+msgstr "Botwm Trosolwg"
+
+msgid "Show desktop button"
+msgstr "Botwm dangos desg"
+
 msgid "Current desktop"
 msgstr "Desg gyfredol"
 
 msgid "All desktops"
 msgstr "Pob desg"
+
+msgid "Running apps"
+msgstr "Cymwysiadau yn rhedeg"
 
 msgid "Search in Start and the taskbar"
 msgstr "Chwilio yn y Ddechrau a'r bar tasgau"
@@ -41,14 +56,36 @@ msgstr ""
 "Mae chwilio yn gofyn am Ffeiliau UFlinux. Mae cyd-fynd cynnwys yn gyfyngedig "
 "i ffolderau gyda mwyngloddio cynnwys wedi'i alluogi."
 
+msgid "Show search in Start menu"
+msgstr "Dangos chwilio yn y menu Dechrau"
+
+msgid "Include files"
+msgstr "Cynnwys ffeiliau"
+
+msgid "Include hidden files"
+msgstr "Cynnwys ffeiliau cudd"
+
+msgid "Search file contents"
+msgstr "Chwilio cynnwys ffeiliau"
+
 msgid "Virtual desktops"
 msgstr "Desgiau rhithwir"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Symudwch ffenestri rhwng penbyrddau gyda Super+Ctrl+Shift+Left neu Right."
 
 msgid "Dynamic"
 msgstr "Dinamig"
 
 msgid "Single desktop"
 msgstr "Desg sengl"
+
+msgid "Desktops"
+msgstr "Desgiau"
+
+msgid "Open Overview from a hot corner"
+msgstr "Agor Trosolwg o gornel boeth"
 
 msgid "Top left"
 msgstr "Chwith uchaf"
@@ -62,8 +99,24 @@ msgstr "Chwith isaf"
 msgid "Bottom right"
 msgstr "Dde isaf"
 
+msgid "Hot corner"
+msgstr "Cornel boeth"
+
 msgid "Corner delay (ms)"
 msgstr "Oedi cornel (ms)"
+
+msgid "Performance"
+msgstr "Perfformiad"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Rhoi mwy o amser CPU i'r cais gweithredol o dan lwyth, a diogelu cof fideo "
+"ar gyfer apiau sgrin lawn ar GPU-au a gefnogir."
+
+msgid "Prioritize the active app"
+msgstr "Blaenoriaethu'r cymhwysiad gweithredol"
 
 msgid "Motion"
 msgstr "Symudiad"
@@ -82,18 +135,256 @@ msgstr "Ymlaen"
 msgid "Off"
 msgstr "I ffwrdd"
 
+msgid "Reduced motion"
+msgstr "Mudiad wedi'i leihau"
+
 msgid "Animations"
 msgstr "Animeiddiadau"
+
+msgid "Slow"
+msgstr "Araf"
+
+msgid "Standard"
+msgstr "Arferol"
+
+msgid "Fast"
+msgstr "Cyflym"
+
+msgid "Animation speed"
+msgstr "Cyflymder animeiddiadau"
+
+msgid "Open windows"
+msgstr "Agor ffenestri"
+
+msgid "Close windows"
+msgstr "Cau ffenestri"
+
+msgid "Minimize and restore"
+msgstr "Lleihau a adfer"
+
+msgid "Switch desktops"
+msgstr "Newid desgiau"
+
+msgid "Overview"
+msgstr "Trosolwg"
+
+msgid "Move and resize windows"
+msgstr "Symud ac atgyfnerthu ffenestri"
+
+msgid "Shell popups"
+msgstr "Pop-ups y Shell"
+
+msgid "Show desktop"
+msgstr "Dangos y penbwrdd"
+
+msgid "Window snapping"
+msgstr "Snapio ffenestri"
+
+msgid "Minimize window"
+msgstr "Lleihau'r ffenestr"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Ffeiliau"
+
+msgid "Settings"
+msgstr "Gosodiadau"
+
+msgid "Keyboard shortcuts"
+msgstr "Byrddyrannau'r bysellfwrdd"
+
+msgid "Restore Defaults"
+msgstr "Adfer Gwerthoedd Defnyddiol"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Pwyswch fo byrddiad newydd gyda Super, Ctrl neu Alt. Pwyswch Esc i'w "
+"ddiddymu."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Diddymu"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr ""
+"Mae'r byrddiad hwnnw'n cael ei ddefnyddio'n barod. Rhowch gynnig ar gyfuniad "
+"arall."
+
+msgid "Window rules"
+msgstr "Rheolau ffenestri"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Dewiswch ble mae apiau'n agor. Mae'r rheol gyntaf sy'n cyfateb yn cael ei "
+"chymhwyso i bob ffenestr newydd."
+
+msgid "New Rule"
+msgstr "Rheol newydd"
+
+msgid "Remove rule"
+msgstr "Tynnu rheol"
+
+msgid "Desktop"
+msgstr "Penbwrdd"
+
+msgid "Default position"
+msgstr "Lleoliad rhagosodedig"
+
+msgid "Centered"
+msgstr "Wedi'i ganoli"
+
+msgid "Maximized"
+msgstr "Wedi'i faintio"
+
+msgid "Full screen"
+msgstr "Sgrin lawn"
+
+msgid "Always on top"
+msgstr "Ar y brig bob amser"
+
+msgid "New Window Rule"
+msgstr "Rheol ffenestr newydd"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Rhowch ID y cymwysiad neu ddosbarth ffenestr X11. Gadewch y meysydd dewisol "
+"yn wag i gyfateb unrhyw deitl neu arddangosydd."
+
+msgid "Application ID"
+msgstr "ID cymwysiad"
+
+msgid "Title contains"
+msgstr "Teitl yn cynnwys"
+
+msgid "Display connector"
+msgstr "Cysylltydd arddangosydd"
+
+msgid "Open as"
+msgstr "Agor fel"
+
+msgid "0 uses the current desktop"
+msgstr "Mae 0 yn defnyddio'r penbwrdd cyfredol"
+
+msgid "Add Rule"
+msgstr "Ychwanegu rheol"
+
+msgid "Power saving"
+msgstr "Arbed ynni"
+
+msgid "High performance"
+msgstr "Perfformiad uchel"
+
+msgid "Graphics cards"
+msgstr "Cardiau graffeg"
+
+msgid "Integrated graphics"
+msgstr "Graffeg integredig"
+
+msgid "Discrete graphics"
+msgstr "Graffeg neilltuol"
+
+msgid "Graphics processor"
+msgstr "Proesydd graffeg"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"Mae dewis angen dau neu fwy o gerdiau graffeg cydnaws. Mae cymwysiadau'n "
+"defnyddio rhagosodiad y system ar hyn o bryd."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Nid yw rhai gyrrwyr graffeg yn cefnogi dewis cardyn unigol."
+
+msgid "Application preferences"
+msgstr "Dewisiadau cymwysiadau"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Cewch wared â'r ap yn llwyr ac ail-agor ef i ddefnyddio'i GPU ffafriol. Mae "
+"rhai apiau'n dewis eu cardyn graffeg eu hunain."
+
+msgid "Customized"
+msgstr "Wedi'i bersonoli"
+
+msgid "Search applications"
+msgstr "Chwilio am gymwysiadau"
+
+msgid "No matching applications"
+msgstr "Dim cymwysiadau cyfatebol"
+
+msgid "Reset to Automatic"
+msgstr "Ailosod i Awtomatig"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (defnyddiwr)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (system)"
+
+msgid "Native"
+msgstr "Brodorol"
+
+msgid "System default"
+msgstr "Rhagosodiad y system"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU ddim ar gael · Defnyddio Awtomatig"
+
+msgid "Specific GPU"
+msgstr "GPU penodol"
+
+msgid "Desktop rendering"
+msgstr "Rhendro'r penbwrdd"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"Mae UFLINUX_FRAME_SCHEDULER yn diystyru'r dewis hwn. Mewngofnodwch hebddo i "
+"ddefnyddio'ch dewis."
+
+msgid "Adaptive (default)"
+msgstr "Addasoladwy (rhagosodedig)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Ar unwaith"
+
+msgid "Frame scheduler"
+msgstr "Amcangyfrifwr ffrâm"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Defnyddiwch amseru ffrâm cynhenid Mutter."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Dechreuwch rendro cyn belled â phosibl. Gall hyn gynyddu oedi mewnbynnu."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Gwybodwch yr amseru i gyfradd adnewyddu pob sgrin a gwellhau o fframiau "
+"coll."
+
+msgid "Applications"
+msgstr "Cymwysiadau"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA Graffeg"
 
 msgid "Date & Time"
 msgstr "Dyddiad & Amser"
 
 msgid "Restore system defaults"
 msgstr "Adfer gwerthoedd defnyddiol y system"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Diddymu"
 
 msgid "Apply"
 msgstr "Cymhwyso"
@@ -179,6 +470,21 @@ msgstr "Darllen"
 msgid "Monitor information"
 msgstr "Gwybodaeth am y monitwr"
 
+msgid "Manufacturer"
+msgstr "Gweithgynhyrchydd"
+
+msgid "Model"
+msgstr "Model"
+
+msgid "Serial number"
+msgstr "Rhif Cyfresol"
+
+msgid "Connector"
+msgstr "Cysylltydd"
+
+msgid "Device"
+msgstr "Dyfais"
+
 msgid "MCCS version"
 msgstr "Fersiwn MCCS"
 
@@ -196,6 +502,9 @@ msgstr "Cydraniad a chyfradd adnewyddu'r penbwrdd"
 
 msgid "Desktop variable refresh rate"
 msgstr "Cyfradd adnewyddu newidiol y penbwrdd"
+
+msgid "Unavailable on this connection"
+msgstr "Ar goll ar y cysylltiad hwn"
 
 msgid "Desktop HDR status"
 msgstr "Statws HDR y penbwrdd"
@@ -250,7 +559,6 @@ msgstr "Mae'r proffil hwn ar gyfer monitwr gwahanol"
 msgid "Restore monitor profile?"
 msgstr "Adfer proffil y monitwr?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Cymhwyswyd {applied} o reolyddion cyn i'r adferiad stopio. {error}"
 
@@ -275,6 +583,37 @@ msgstr "Gyrrwr graffeg"
 msgid "Install the NVIDIA driver"
 msgstr "Gosod y gyrrwr NVIDIA"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "Does dim gyrrydd graffeg wedi’i rwymo i’r cardiau NVIDIA a ganfuwyd."
+
+msgid "{driver} is in use."
+msgstr "Mae {driver} yn cael ei ddefnyddio."
+
+msgid "Driver for the next boot"
+msgstr "Gyrrydd ar gyfer y lansio nesaf"
+
+msgid "Apply driver selection"
+msgstr "Cymhwyso dewis y gyrrydd"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "Nid yw NVIDIA yn cefnogi pob card graffeg NVIDIA a ganfuwyd."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"Heb ei gymhwyso NVDRIVER ar gyfer pob card graffeg NVIDIA a ganfuwyd eto."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "Mae NVDRIVER dros dro ar gael o'r storfa pecynnu."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"Mae NVDRIVER yn arbrofol. Mae'r cnewyllyn safonol ar gael yn Opsiynau uwch."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER fersiwn {version}"
+
 msgid "GPU unlock"
 msgstr "Datgloi GPU"
 
@@ -292,6 +631,9 @@ msgstr "Cerdyn graffeg NVIDIA"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "Yn cefnogi modiwl cnewyllyn agored NVIDIA"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Graffeg etifeddiaeth NVIDIA"
 
 msgid "GPU unlock working"
 msgstr "Datgloi GPU yn gweithio"
@@ -321,7 +663,6 @@ msgstr "Tynnwch y gyrrwr a dychwelwch i'r cnewyllyn stoc"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Ni chanfuwyd cerdyn graffeg NVIDIA yn y peiriant hwn."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -336,7 +677,6 @@ msgstr ""
 "Canfuwyd cerdyn graffeg NVIDIA, ond does dim gyrrwr NVIDIA ar gael ar gyfer "
 "y cyfrifiadur hwn."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -357,15 +697,12 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Mae'r gyrrwr wedi'i osod. Ailgychwynwch i orffen."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " ar {count} o gerdyn graffeg"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " ar {count} o gerdynau graffeg"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Mae gyrrwr NVIDIA{version} mewn defnydd{cards}."
 
@@ -373,13 +710,17 @@ msgid "The driver is installed but its kernel modules are not loaded."
 msgstr ""
 "Mae'r gyrrwr wedi'i osod ond nid yw'i fodulau cnewyllyn wedi'u llwytho."
 
-#, rust-format
 msgid " version {version}"
 msgstr " fersiwn {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Cardiau sy'n gorfod aros ar nouveau: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "Hunaniaeth PCI {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · hunaniaeth dyfais {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -450,6 +791,9 @@ msgstr ""
 "Mae'r menu cychwyn yn rhoi mynediad at adfer, cychwyn manwl a gosodiadau "
 "firmware."
 
+msgid "Show the boot menu"
+msgstr "Dangos y menu cychwyn"
+
 msgid "The menu will appear at the next restart."
 msgstr "Bydd y ddewislen yn ymddangos ar yr ailgychwyniad nesaf."
 
@@ -459,11 +803,9 @@ msgstr "Bydd yr ailgychwyniad nesaf yn hepgor y ddewislen."
 msgid "The boot entries could not be read."
 msgstr "Methodd darllen y mynediadau cychwyn."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Wedi'i gyflunio: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -471,12 +813,93 @@ msgstr ""
 "Wedi'i gyflunio: {state}. Mae'r system yn dal i redeg gyda'r camau lliniaru "
 "{running}; ailgychwynnwch i gymhwyso'r newid."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
 "Wedi'i gyflunio: {state}. Mae'r system yn rhedeg gyda'r camau lliniaru "
 "{running}."
+
+msgid "Mouse"
+msgstr "Llygoden"
+
+msgid "Touchpad"
+msgstr "Pad cyffwrdd"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "Tabled graffeg"
+
+msgid "No pointing devices connected"
+msgstr "Does dim dyfeisiau pwyntio wedi’u cysylltu"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "Nid yw dyfeisiau pwyntio lleol ar gael yn y sesiwn hon"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Mae'r cyfansoddwr yn rheoli mewnbwn y bin."
+
+msgid "Connected mice"
+msgstr "Llygoden wedi’u cysylltu"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"Mae'r llygoden hon yn rhannu'r gosodiadau rhagosodedig gan nad omod ei "
+"hadnabod yn wahanol."
+
+msgid "Pointer"
+msgstr "Pwyntydd"
+
+msgid "Scrolling"
+msgstr "Sgrolio"
+
+msgid "Buttons and tapping"
+msgstr "Botymau a thapio"
+
+msgid "Buttons"
+msgstr "Botymau"
+
+msgid "Flat"
+msgstr "Plân"
+
+msgid "Adaptive"
+msgstr "Addasol"
+
+msgid "Device default"
+msgstr "Rhagosodiad dyfais"
+
+msgid "Acceleration profile"
+msgstr "Proffil cyflymu"
+
+msgid "Pointer speed"
+msgstr "Cyflymder y pwyntydd"
+
+msgid "Scroll speed"
+msgstr "Cyflymder sgrolio"
+
+msgid "Natural scrolling"
+msgstr "Sgrolio naturiol"
+
+msgid "Left-handed buttons"
+msgstr "Botymau llaw chwith"
+
+msgid "Middle-click emulation"
+msgstr "Efelychu clic canol"
+
+msgid "Tap to click"
+msgstr "Tapiwch i glicio"
+
+msgid "Disable while typing"
+msgstr "Analluogi wrth deipio"
+
+msgid "Use shared setting"
+msgstr "Defnyddio’r gosodiad a rennir"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -487,6 +910,34 @@ msgstr "Ffeiliau a Dogfennau"
 
 msgid "Media"
 msgstr "Cyfryngau"
+
+msgid "Web browser"
+msgstr "porwr gwe"
+
+msgid "Email"
+msgstr "e-bost"
+
+msgid "File manager"
+msgstr "Rheolwr ffeiliau"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Testun"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Delweddau"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Cerddoriaeth"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Fideo"
 
 msgid "No application installed"
 msgstr "Dim cymwysiad wedi'i osod"
@@ -543,7 +994,6 @@ msgstr "Gweinyddion rhwydwaith ac amgen"
 msgid "No time server is currently configured."
 msgstr "Does dim gweinydd amser wedi'i gyflunio ar hyn o bryd."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -552,6 +1002,9 @@ msgstr ""
 "{servers}\n"
 "Mae ConnMan yn defnyddio gweinyddion a gyhoeddwyd gan y rhwydwaith wedi'i "
 "gysylltu yn gyntaf, yna ei restr dirlawn wedi'i chyflunio."
+
+msgid "Automatic date and time"
+msgstr "Dyddiad a amser awtomatig"
 
 msgid "Time zone"
 msgstr "Parth amser"
@@ -579,6 +1032,15 @@ msgstr ""
 msgid "Local time"
 msgstr "Amser lleol"
 
+msgid "Hour"
+msgstr "Awr"
+
+msgid "Minute"
+msgstr "Munud"
+
+msgid "Second"
+msgstr "Eiliad"
+
 msgid "Set date and time"
 msgstr "Gosod dyddiad ac amser"
 
@@ -605,6 +1067,9 @@ msgstr "Teilsio"
 
 msgid "Style"
 msgstr "Arddull"
+
+msgid "Window previews"
+msgstr "Rhagolwgau ffenestr"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Dangos lluniau bach ar y bar tasgau ac yn Alt+Tab."
@@ -692,7 +1157,6 @@ msgstr "does dim argraffyddion wedi'u cyflunio"
 msgid "1 printer is configured"
 msgstr "Mae 1 argraffydd wedi'i gyflunio"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "Mae {count} argraffydd wedi'u cyflunio"
 
@@ -702,11 +1166,9 @@ msgstr "does dim scanwyr wedi'u canfod"
 msgid "1 scanner detected"
 msgstr "Canfyddwyd 1 sganiwr"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "Canfyddwyd {count} sganiwr"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Mae argraffu ymlaen, {printers}, {scanners}."
 
@@ -744,6 +1206,9 @@ msgstr " · nid yw'n derbyn tasgau"
 msgid "Print test page"
 msgstr "Argraffu tudalen brawf"
 
+msgid "UFLinux test page"
+msgstr "Tudalen brawf UFLinux"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Seibio"
@@ -757,7 +1222,6 @@ msgstr "Gwneud yn ddiofyn"
 msgid "Remove"
 msgstr "Tynnu"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -850,6 +1314,13 @@ msgstr "Mae angen cyfeiriad"
 msgid "The address cannot contain spaces"
 msgstr "Ni all y cyfeiriad gynnwys bylchau"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Rhaid i'r cyfeiriad ddechrau gyda ipp://, https://, socket://, lpd://, "
+"smb://, dnssd:// neu hp:"
+
 msgid "Desktop sharing"
 msgstr "Rhannu desg"
 
@@ -892,7 +1363,6 @@ msgstr "Adnewyddu statws"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Ni dreturnodd Moonlight PIN paru."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -915,7 +1385,6 @@ msgstr "Mae Moonlight i ffwrdd"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Gosodwch uflinux-rds-moonlight i ddefnyddio Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Cais pareu gan {client}"
 
@@ -925,19 +1394,20 @@ msgstr "PIN a ddangosir yn Moonlight"
 msgid "Enter client PIN"
 msgstr "Rhowch PIN y cleient"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Diddymu cleient {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Nid yw’r gwasanaeth Desg O bell wedi’i osod ar y system hon."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Mae Penbwrdd o Bell ymlaen, yn derbyn cysylltiadau ar borth {port}."
 
 msgid "Remote Desktop is off."
 msgstr "Mae Desg O bell i ffwrdd."
+
+msgid "Share this desktop"
+msgstr "Rhannu'r desg hon"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1035,7 +1505,6 @@ msgstr "Caniatáu RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Cyflymu caledwedd"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Canfuwyd amgodiwr caledwedd: {device}."
 
@@ -1075,7 +1544,6 @@ msgstr "Gorffen sesiwn"
 msgid "Native client"
 msgstr "Cleient brodorol"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · wedi'i gysylltu {since}"
 
@@ -1163,7 +1631,6 @@ msgstr "Cefnfor"
 msgid "GPU screen recorder"
 msgstr "Recordiwr sgrin GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1185,9 +1652,6 @@ msgstr "Yn gwirio'r recordiwr…"
 msgid "Refresh"
 msgstr "Adnewyddu"
 
-msgid "Keyboard shortcuts"
-msgstr "Byrddyrannau'r bysellfwrdd"
-
 msgid "Open the capture tool"
 msgstr "Agor y teclyn dal"
 
@@ -1202,10 +1666,6 @@ msgstr "Addasu'r testun i'r arddangosyn yn awtomatig"
 
 msgid "Align letters to pixels for small text"
 msgstr "Alinio llythrennau i bicseli ar gyfer testun bach"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Testun"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "Mae angen ail-agor rhai rhaglenni i ddangos y newidiadau."
@@ -1236,8 +1696,284 @@ msgstr "Rhagolwg testun"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Mae'r llwynog brown gyflym yn neidio dros y ci swbl."
 
-msgid "Window snapping"
-msgstr "Snapio ffenestri"
+msgid "Blue"
+msgstr "Glas"
+
+msgid "Teal"
+msgstr "Gwyrddlas"
+
+msgid "Green"
+msgstr "Gwyrdd"
+
+msgid "Yellow"
+msgstr "Melyn"
+
+msgid "Orange"
+msgstr "Oren"
+
+msgid "Red"
+msgstr "Coch"
+
+msgid "Pink"
+msgstr "Pinc"
+
+msgid "Purple"
+msgstr "Porffor"
+
+msgid "Slate"
+msgstr "Llechen"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "Cymhwyswyd y thema. Ail-agorwch apiau a'r porwr i adnewyddu'r lliwiau."
+
+msgid "Undo"
+msgstr "Dileu"
+
+msgid "Accent color"
+msgstr "Lliw acen"
+
+msgid "Themes"
+msgstr "Themâu"
+
+msgid "Custom themes"
+msgstr "Themâu personol"
+
+msgid "Duplicate"
+msgstr "Eilgopi"
+
+msgid "Edit"
+msgstr "Golygu"
+
+msgid "Import…"
+msgstr "Mewnforio…"
+
+msgid "Export…"
+msgstr "Allforio…"
+
+msgid "Delete"
+msgstr "Dileu"
+
+msgid "Create theme"
+msgstr "Creu thema"
+
+msgid "Copy"
+msgstr "Copïo"
+
+msgid "Blur and transparency"
+msgstr "Aneglurder a thryloywder"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr ""
+"Mae cyferbyniad uchel yn analluogi lliwiau personol ac aneglurder dros dro."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Mae'r thema hon bob amser yn defnyddio cefndirod arferol."
+
+msgid "This theme always uses transparency."
+msgstr "Mae'r thema hon bob amser yn defnyddio trydraethedd."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Meddalu'r cefndir y tu ôl i banelau a'r rheolyddion a gefnogir."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Defnyddir cefndirodd solet nes bydd aneglurder caledwedd ar gael."
+
+msgid "Flatpak themes"
+msgstr "Themâu Flatpak"
+
+msgid "Restore default theme"
+msgstr "Adfer y thema ragosodedig"
+
+msgid "Delete this theme?"
+msgstr "Dileu'r thema hon?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Bydd y penbwrdd yn dychwelyd i'r palet rhagosodedig."
+
+msgid "UFlinux themes"
+msgstr "Themâu UFlinux"
+
+msgid "Choose a local file."
+msgstr "Dewiswch ffeil leol."
+
+msgid "Invalid theme file"
+msgstr "Ffeil thema annilys"
+
+msgid "Custom theme"
+msgstr "Thema bersonol"
+
+msgid "Name"
+msgstr "Enw"
+
+msgid "Follow system"
+msgstr "Dilyn y system"
+
+msgid "Always on"
+msgstr "Ymlaen bob amser"
+
+msgid "Always off"
+msgstr "I ffwrdd bob amser"
+
+msgid "Transparency"
+msgstr "Trydraethedd"
+
+msgid "Light"
+msgstr "Golau"
+
+msgid "Dark"
+msgstr "Tywyll"
+
+msgid "Window"
+msgstr "Ffenestr"
+
+msgid "View"
+msgstr "Golwg"
+
+msgid "Sidebar"
+msgstr "Bar ochr"
+
+msgid "Header bar"
+msgstr "Bar pennawd"
+
+msgid "Card"
+msgstr "Cerdyn"
+
+msgid "Window transparency (%)"
+msgstr "Trydraethedd ffenestr (%)"
+
+msgid "Window background"
+msgstr "Cefndir ffenestr"
+
+msgid "Main content"
+msgstr "Cynnwys prif"
+
+msgid "Sidebar transparency (%)"
+msgstr "Trydraethedd y bar ochr (%)"
+
+msgid "Header bars"
+msgstr "Bariau pennawd"
+
+msgid "Cards"
+msgstr "Cardiau"
+
+msgid "Dialogs"
+msgstr "Deialogau"
+
+msgid "Buttons and inputs"
+msgstr "Botymau a mewnbwn"
+
+msgid "Desktop transparency (%)"
+msgstr "Trydraethedd penbwrdd (%)"
+
+msgid "Start menu"
+msgstr "Menu Dechrau"
+
+msgid "Quick settings"
+msgstr "Gosodiadau cyflym"
+
+msgid "Menus and popovers"
+msgstr "Dewisleni a phonipa"
+
+msgid "Notifications"
+msgstr "Hysbysiadau"
+
+msgid "Volume and brightness"
+msgstr "Cyfaint a disgleirdeb"
+
+msgid "Overview and snap layouts"
+msgstr "Trosolwg a cynlluniau snapio"
+
+msgid "Lock and sign-in cards"
+msgstr "Cloi a chardiau mewngofnodi"
+
+msgid "Reset transparency levels"
+msgstr "Ailosod lefelau trydraethedd"
+
+msgid "Save and apply"
+msgstr "Cadw a chymhwyso"
+
+msgid "That theme name is already in use."
+msgstr "Mae'r enw thema hwnnw'n cael ei ddefnyddio'n barod."
+
+msgid "The theme library is full."
+msgstr "Mae llyfrgell y themâu'n llawn."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Cymhwyso themâu i apiau Flatpak"
+
+msgid "No Flatpak apps installed."
+msgstr "Does dim apiau Flatpak wedi'u gosod."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "Ar gyfer steilio GTK 3 llawn, gosodwch y ddau thema adw-gtk3 Flatpak."
+
+msgid "Could not list Flatpak apps."
+msgstr "Ni lwyddwyd i restru apiau Flatpak."
+
+msgid "Sign-in theme"
+msgstr "Thema mewngofnodi"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Yn cymhwyso i fewngofnodi lleol a Moonlight i bawb. Mae lliwiau personol yn "
+"cael eu copïo i'r ddyfais hon."
+
+msgid "Theme"
+msgstr "Thema"
+
+msgid "Sign-in theme saved"
+msgstr "Thema mewngofnodi wedi'i chadw"
+
+msgid "Desktop layout applied"
+msgstr "Cynllun penbwrdd wedi’i gymhwyso"
+
+msgid "Bottom"
+msgstr "Gwaelod"
+
+msgid "Left"
+msgstr "Chwith"
+
+msgid "Right"
+msgstr "De"
+
+msgid "Top"
+msgstr "Brig"
+
+msgid "Dock position"
+msgstr "Safle'r doc"
+
+msgid "Taskbar position"
+msgstr "Safle'r bar tasgau"
+
+msgid "Automatically hide dock"
+msgstr "Cuddio'r doc yn awtomatig"
+
+msgid "Global menu"
+msgstr "Dewislen gyffredinol"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Dangos dewislenni rhaglenni a gefnogir yn y panel uchaf"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Llusgwch ffenestr i ganol yr ymyl uchaf a'i rhyddhau dros deilsen. Llusgwch "
+"i ran arall o'r ymyl uchaf i'w maintio."
+
+msgid "Tiling flyout"
+msgstr "Fflach allan tileio"
+
+msgid "Show drag indicator"
+msgstr "Dangos dangosydd llusgo"
+
+msgid "Placement preview"
+msgstr "Rhagolwg lleoliad"
+
+msgid "Enable keyboard shortcut"
+msgstr "Galluogi llwybr byellau byrddau"
 
 msgid "Low"
 msgstr "Isel"
@@ -1256,15 +1992,15 @@ msgstr "Sensitifrwydd actifadu"
 msgid "Window gaps"
 msgstr "Bylchau ffenestri"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Gofod o amgylch ffenestri wedi'u snapio, mewn picselau rhesymegol"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Layouts"
 msgstr "Cynlluniau"
 
 msgid "New Layout"
 msgstr "Dyluniad Newydd"
-
-msgid "Restore Defaults"
-msgstr "Adfer Gwerthoedd Defnyddiol"
 
 msgid "Restore default layouts and settings?"
 msgstr "Adfer cynlluniau a gosodiadau diofyn?"
@@ -1275,7 +2011,9 @@ msgstr "Bydd hyn yn dileu eich cynlluniau personol."
 msgid "Restore"
 msgstr "Adfer"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "Dangos {layout}"
+
 msgid "{layout} options"
 msgstr "Opsiynau {layout}"
 
@@ -1287,6 +2025,12 @@ msgstr "Symud yn ddiweddarach"
 
 msgid "Delete layout?"
 msgstr "Dileu'r cynllun?"
+
+msgid "Tile {number}"
+msgstr "Teilsen {number}"
+
+msgid "Divider {number}"
+msgstr "Rhannwr {number}"
 
 msgid "Edit Layout"
 msgstr "Golygu'r cynllun"
@@ -1305,9 +2049,6 @@ msgstr "Tai neu raniwr"
 
 msgid "Divider position in percent"
 msgstr "Safle'r rhaniwr mewn canrannau"
-
-msgid "Undo"
-msgstr "Dileu"
 
 msgid "Merge"
 msgstr "Cyfuno"
@@ -1351,9 +2092,6 @@ msgstr "Cuddio cyfrifon defnyddwyr ar y sgrin fewngofnodi"
 
 msgid "Administrator"
 msgstr "Gweinyddwr"
-
-msgid "Standard"
-msgstr "Arferol"
 
 msgid "No local profile"
 msgstr "Dim proffil lleol"
@@ -1456,7 +2194,6 @@ msgstr "Nid yw'r cyfreirain yn cyfateb."
 msgid "The current password is too long."
 msgstr "Mae'r cyfrinair cyfredol yn rhy hir."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1470,7 +2207,6 @@ msgstr "Dileu'r ffeiliau hyn yn barhaol?"
 msgid "Delete Files"
 msgstr "Dileu ffeiliau"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Gall gweinyddwr adfer y ffeiliau o {path}."
 
@@ -1508,17 +2244,26 @@ msgstr "Rhowch gynnig ar chwiliad gwahanol."
 msgid "This setting is unavailable on this device."
 msgstr "Nid yw'r gosodiad hwn ar gael ar y ddyfais hon."
 
+msgid "Connectivity"
+msgstr "Cysylltedd"
+
+msgid "Personalization"
+msgstr "Personoli"
+
+msgid "System"
+msgstr "System"
+
 msgid "Applying…"
 msgstr "Cymhwyso"
-
-msgid "Settings"
-msgstr "Gosodiadau"
 
 msgid "Search settings"
 msgstr "Gosodiadau chwilio"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Rhaid i fylchau rhwng ffenestri fod rhwng 0 a 128 o bicselau"
+
+msgid "Incoming"
+msgstr "Gollyngiadau"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Mae chwilio am wasanaethau Bluetooth yn gofyn am sdptool"
@@ -1577,9 +2322,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Sgrin"
-
-msgid "Window"
-msgstr "Ffenestr"
 
 msgid "Area"
 msgstr "Ardal"
@@ -1712,6 +2454,9 @@ msgstr "Y Cyfrifiadur Hwn"
 msgid "Recycle Bin"
 msgstr "Bin Ailgylchu"
 
+msgid "Unknown theme or accent"
+msgstr "Thema neu acen anhysbys"
+
 msgid "Text Document"
 msgstr "Dogfen Destun"
 
@@ -1799,7 +2544,6 @@ msgstr "Nid oes sesiwn D-Bus defnyddiwr ar gael"
 msgid "Applications could not be loaded"
 msgstr "Ni lwyddwyd i lwytho'r cymwysiadau"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Methodd agor Gosodiadau: {error}"
 
@@ -1837,11 +2581,20 @@ msgstr "Dangos yn Ffeiliau"
 msgid "Move to Trash"
 msgstr "Symud i'r Sbwriel"
 
+msgid "More"
+msgstr "Mwy"
+
+msgid "Missing panel name"
+msgstr "Mae enw panel ar goll"
+
+msgid "Unknown panel: {panel}"
+msgstr "Panel anhysbys: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Mae'r benbwrdd yn cau i lawr"
 
-msgid "Notifications"
-msgstr "Hysbysiadau"
+msgid "UFlinux Desktop"
+msgstr "Penbwrdd UFlinux"
 
 msgid "Do Not Disturb"
 msgstr "Peidiwch â Thorroi"
@@ -1864,16 +2617,82 @@ msgstr "Cywasgu"
 msgid "Mute banners from this app"
 msgstr "Diffodd baneri o'r ap hwn"
 
+msgid "On-screen display"
+msgstr "Arddangos ar y sgrin"
+
+msgid "Built-in display"
+msgstr "Sgrin fewnol"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Sain"
+
+msgid "Volume"
+msgstr "Cyfaint"
+
+msgid "Brightness"
+msgstr "Disgleirdeb"
+
 msgid "Search apps and files"
 msgstr "Chwilio am gymwysiadau a ffeiliau"
 
 msgid "Search apps"
 msgstr "Chwilio am apiau"
 
+msgid "Rename folder"
+msgstr "Ailenwi ffolder"
+
+msgid "Back"
+msgstr "Ôl"
+
+msgid "Show applications"
+msgstr "Dangos cymwysiadau"
+
+msgid "New window"
+msgstr "ffenestr newydd"
+
+msgid "Unpin from taskbar"
+msgstr "Datgysylltu o'r bar tasgau"
+
+msgid "Pin to taskbar"
+msgstr "Pinio i'r bar tasgau"
+
+msgid "Remove from folder"
+msgstr "Tynnu o'r ffolder"
+
+msgid "Remove folder"
+msgstr "Tynnu ffolder"
+
+msgid "Folder"
+msgstr "Ffolder"
+
+msgid "Files and folders"
+msgstr "Ffeiliau a phobloga"
+
+msgid "Could not open file"
+msgstr "Methwyd agor y ffeil"
+
+msgid "Searching…"
+msgstr "Yn chwilio…"
+
+msgid "No results"
+msgstr "Dim canlyniadau"
+
+msgid "Close"
+msgstr "Cau"
+
+msgid "The application layout changed on disk"
+msgstr "Newidiodd cynllun y rhaglen ar y ddisg"
+
+msgid "Could not save application layout"
+msgstr "Methu cadw cynllun y rhaglen"
+
+msgid "Application layout writer stopped"
+msgstr "Stopiodd ysgrifennwr cynllun y rhaglenni"
+
 msgid "Show 1 hidden icon"
 msgstr "Dangos 1 eicon cudd"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Dangos {count} o eiconau cudd"
 
@@ -1883,24 +2702,17 @@ msgstr "Methu cadw llansiwyr bar tasgau"
 msgid "Application unavailable"
 msgstr "Aplyciad ddim ar gael"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr "Methwyd canfod {id}. Cliciwch yr eicon â'r botwm dde i'w ddatbinio."
+
+msgid "Could not launch application"
+msgstr "Ni lwyddwyd i lansio'r cais"
 
 msgid "Close window"
 msgstr "Cau ffenestr"
 
-msgid "New Window"
-msgstr "Ffenest newydd"
-
 msgid "Activate"
 msgstr "Gweithredu"
-
-msgid "Unpin from taskbar"
-msgstr "Datgysylltu o'r bar tasgau"
-
-msgid "Pin to taskbar"
-msgstr "Pinio i'r bar tasgau"
 
 msgid "Close all windows"
 msgstr "Cau'r holl ffenestri"
@@ -1914,14 +2726,17 @@ msgstr "Dechrau"
 msgid "Search (Super+S)"
 msgstr "Chwilio (Super+S)"
 
-msgid "Search"
-msgstr "Chwilio"
-
 msgid "Overview (Super+Tab)"
 msgstr "Trosolwg (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Dangos y desg (Super+D)"
+
+msgid "Activities"
+msgstr "Gweithgareddau"
+
+msgid "UFlinux Dock"
+msgstr "Doc UFlinux"
 
 msgid "Hidden icons"
 msgstr "Eiconau cudd"
@@ -1932,7 +2747,6 @@ msgstr "Bluetooth i ffwrdd"
 msgid "Bluetooth on"
 msgstr "Bluetooth ymlaen"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} wedi'u cysylltu"
 
@@ -1948,14 +2762,26 @@ msgstr "Ffenestr flaenorol"
 msgid "Next window"
 msgstr "Ffenestr nesaf"
 
-msgid "Stop recording"
-msgstr "Rhoi'r gorau i recordio"
+msgid "Close {title}"
+msgstr "Cau {title}"
+
+msgid "Preview of {title}"
+msgstr "Rhagolwg o {title}"
 
 msgid "Pause recording"
 msgstr "Oedi ar recordio"
 
+msgid "Stop recording"
+msgstr "Rhoi'r gorau i recordio"
+
+msgid "Resume recording"
+msgstr "Parhau i recordio"
+
 msgid "Starting…"
 msgstr "Yn dechrau…"
+
+msgid "Software encoding"
+msgstr "Amgodio meddalwedd"
 
 msgid "Capture worker stopped"
 msgstr "Gweithiwr dal wedi stopio"
@@ -1981,6 +2807,12 @@ msgstr "Yn llwytho…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Dyfeisiau pwyntio"
+
 msgid "Displays"
 msgstr "Arddangosfeydd"
 
@@ -1990,9 +2822,6 @@ msgstr "Sain"
 
 msgid "Power"
 msgstr "Pŵer"
-
-msgid "Performance"
-msgstr "Perfformiad"
 
 msgid "Default Applications"
 msgstr "Cymwysiadau diofyn"
@@ -2006,9 +2835,6 @@ msgstr "Defnyddwyr"
 msgid "Appearance"
 msgstr "Ymddangosiad"
 
-msgid "Desktop"
-msgstr "Penbwrdd"
-
 msgid "Window Tiling"
 msgstr "Tileio ffenestri"
 
@@ -2017,9 +2843,6 @@ msgstr "Dal Sgrin"
 
 msgid "Remote Desktop"
 msgstr "Desg O bell"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA Graffeg"
 
 msgid "About"
 msgstr "Am"
@@ -2058,9 +2881,11 @@ msgstr ""
 "Methodd y gwasanaeth gosodiadau gychwyn. Gwiriwch D-Bus y sesiwn a’r pecyn "
 "gwasanaeth."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Methodd cychwyn asiant awdurdodi penbwrdd: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Nid yw'r cysylltiad ar gael mwyach"
 
 msgid "Loading settings…"
 msgstr "Llwytho gosodiadau…"
@@ -2123,6 +2948,48 @@ msgstr "Wedi'i gyfieithu'n rhannol · Cefnogaeth Saesneg"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux bydd yn defnyddio Saesneg lle nad yw cyfieithiadau ar gael"
 
+msgid "Invalid window list"
+msgstr "Rhestr ffenestri annilys"
+
+msgid "Capture cancelled"
+msgstr "Canslwyd y cipio"
+
+msgid "Missing session object"
+msgstr "Gwrthrych sesiwn ar goll"
+
+msgid "Missing stream object"
+msgstr "Gwrthrych llif ar goll"
+
+msgid "PipeWire frame unavailable"
+msgstr "Ffrâm PipeWire ar gael"
+
+msgid "Invalid window crop"
+msgstr "Toriad ffenestr annilys"
+
+msgid "Frame exceeds capture limit"
+msgstr "Mae'r ffrâm yn mynd y tu hwnt i derfyn cipio"
+
+msgid "Invalid window stride"
+msgstr "Lhithian ffenestr annilys"
+
+msgid "Missing capture pipeline"
+msgstr "Rhibyn dal wedi'i golli"
+
+msgid "Missing frame sink"
+msgstr "Derbynnydd ffrâm ar goll"
+
+msgid "No frame format"
+msgstr "Dim fformat ffrâm"
+
+msgid "No frame"
+msgstr "Dim ffrâm"
+
+msgid "Invalid capture region"
+msgstr "Ardal grocio annilys"
+
+msgid "Truncated PipeWire frame"
+msgstr "Ffrâm PipeWire wedi'i thorri"
+
 msgid "Output"
 msgstr "Allbwn"
 
@@ -2156,17 +3023,14 @@ msgstr "Lefel allbwn"
 msgid "Device profiles"
 msgstr "Proffiliau dyfais"
 
-msgid "Applications"
-msgstr "Cymwysiadau"
-
 msgid "Applications using this device will appear here."
 msgstr "Bydd cymwysiadau sy'n defnyddio'r ddyfais hon yn ymddangos yma."
 
 msgid "Mute application"
 msgstr "Dileu sain y cymhwysiad"
 
-msgid "Volume"
-msgstr "Cyfaint"
+msgid "Mute"
+msgstr "Tawelu"
 
 msgid "Balance (left → right)"
 msgstr "Cydbwysedd (chwith → dde)"
@@ -2179,9 +3043,6 @@ msgstr "Dewis dyfais fewnbwn"
 
 msgid "Choose output device"
 msgstr "Dewis dyfais allbwn"
-
-msgid "Back"
-msgstr "Ôl"
 
 msgid "(selected)"
 msgstr "(dewiswyd)"
@@ -2216,11 +3077,9 @@ msgstr "Radio i ffwrdd · gwiriwch modd awyren"
 msgid "No devices connected"
 msgstr "Dim dyfeisiau wedi'u cysylltu"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Wedi'i gysylltu · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} dyfeisiau wedi'u cysylltu"
@@ -2239,7 +3098,6 @@ msgstr "Atal Derbyn"
 msgid "Receive Files"
 msgstr "Derbyn Ffeiliau"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Cyplu â {device}"
 
@@ -2313,12 +3171,8 @@ msgstr "Teitl a rhagolwg"
 msgid "Show"
 msgstr "Dangos"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Modiwl dyfais · {module}"
-
-msgid "Name"
-msgstr "Enw"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Rename"
@@ -2333,13 +3187,13 @@ msgstr "Ymddiried yn y ddyfais"
 msgid "Forget Device…"
 msgstr "Anghofio Dyfais…"
 
-msgid "Forget Device?"
-msgstr "Anghofio Dyfais?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Mae hyn yn dileu paru a'r hoffterau a gedwir. Bydd angen i chi baru eto."
+
+msgid "Forget Device?"
+msgstr "Anghofio Dyfais?"
 
 msgid "Forget Device"
 msgstr "Anghofio Dyfais"
@@ -2347,18 +3201,15 @@ msgstr "Anghofio Dyfais"
 msgid "Send via Bluetooth"
 msgstr "Anfon drwy Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Dewiswch ddyfais wedi'i phareu ar gyfer {count} ffeil"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Trow Bluetooth ymlaen a pharu dyfais yn gyntaf."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · yn gwefru"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2376,9 +3227,6 @@ msgstr "Gosod Rhagosodiad"
 
 msgid "Unmute"
 msgstr "Dad-dawelu"
-
-msgid "Mute"
-msgstr "Tawelu"
 
 msgid "Refresh live readings"
 msgstr "Adnewyddu darlleniadau byw"
@@ -2419,7 +3267,6 @@ msgstr "Pâr"
 msgid "Presets"
 msgstr "Rhagosodiadau"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Cysylltiad diwethaf · {time}"
 
@@ -2525,6 +3372,11 @@ msgstr ""
 "cymhwyso pan fydd chwarae'n agor. Mae'r rhagosodiad cysylltiad yn dychwelyd "
 "pan fydd y llif cyfatebol olaf yn cau."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Dim ond un modd adnewyddu a ganiateir gan y cydraniad a chyfradd adnewyddu "
+"hon."
+
 msgid "Display layout"
 msgstr "Dyluniad arddangos"
 
@@ -2571,6 +3423,27 @@ msgstr "Gogwydd"
 msgid "Variable refresh rate"
 msgstr "Cyfradd adnewyddu amrywiol"
 
+msgid "High dynamic range (HDR)"
+msgstr "Ystod ddeinamig uchel (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"Nid oes modd HDR ar gael. Os yw DisplayPort MST wedi'i alluogi, rhowch "
+"gynnig ar SST."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Nid oes modd HDR ar gael ar y cysylltiad hwn."
+
+msgid "6-bit color (SDR only)"
+msgstr "Lliw 6-bit (SDR yn unig)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Lleihau manwl gywirdeb lliw i ganiatau cydraniad uwch neu gyfradd adnewyddu "
+"uwch ar rai arddangosfeydd."
+
 msgid "Position"
 msgstr "Sefyllfa"
 
@@ -2583,13 +3456,9 @@ msgstr "Sefyllfa fertigol"
 msgid "Apply display settings"
 msgstr "Cymhwyso gosodiadau arddangos"
 
-msgid "Brightness"
-msgstr "Disgleirdeb"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Heb ganfod goleuo cefn rheoladwy na sgrin DDC/CI."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2716,7 +3585,6 @@ msgstr "Methiant cysylltiad"
 msgid "Disconnected"
 msgstr "Wedi'i ddatgysylltu"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2730,6 +3598,15 @@ msgstr "Tynnu'r cysylltiad VPN hwn?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "Mae gwerth [Interface] ar goll o'r cyfluniad"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "Mae gwerth [Peer] ar goll o'r cyfluniad"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Nid oes [Peer] Endpoint yn y ffurfweddiad"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Nid oes gwesteiwr gan y [Peer] Endpoint"
+
 msgid "Import WireGuard configuration"
 msgstr "Mewnforio ffurfweddiad WireGuard"
 
@@ -2742,7 +3619,6 @@ msgstr "Rhaid i'r cyfluniad fod yn destun UTF-8"
 msgid "The configuration file is too large"
 msgstr "Mae'r ffeil gyflunio yn rhy fawr"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2799,7 +3675,6 @@ msgstr "Ni chanfuwyd unrhyw Wi-Fi rhwydweithiau"
 msgid "No wired connections"
 msgstr "Dim cysylltiadau gwifrog"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rhwydwaith arall heb ei restru"
@@ -2812,7 +3687,6 @@ msgstr[5] "{count} o rwydweithiau eraill heb eu restru"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi dilysu"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Cysylltu â {network}"
 
@@ -2838,7 +3712,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Cysylltiad"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2915,7 +3788,6 @@ msgstr "Llwybrau ychwanegol…"
 msgid "Forget this connection"
 msgstr "Anghofio'r cysylltiad hwn"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2991,14 +3863,12 @@ msgstr "Metrig"
 msgid "Remove route"
 msgstr "Tynnu llwybr"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} trwy {gateway} · metrig {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nid oes llwybrau gweithredol ar gyfer yr rhyngwyneb hwn."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3014,6 +3884,17 @@ msgstr "Mewnforio tystysgrif neu allwedd breifat"
 
 msgid "Cannot read certificate"
 msgstr "Methu darllen y dystysgrif"
+
+msgid "Certificate must be PEM text"
+msgstr "Rhaid i'r dystysgrif fod yn destun PEM"
+
+msgid "Certificate file is too large"
+msgstr "Mae'r ffeil tystysgrif yn rhy fawr"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Methu mewnforio'r dystysgrif/allwedd; defnyddiwch ffeil PEM sy'n llai na 128 "
+"KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Menter Wi-Fi"
@@ -3145,6 +4026,12 @@ msgstr ""
 "Munudau tan bob gweithred. Gosodwch sero i analluogi. Mae'r sesiwn fyw yn "
 "neilltuo atal awtomatig."
 
+msgid "Plugged in"
+msgstr "Wedi'i blygio i mewn"
+
+msgid "Battery"
+msgstr "Batri"
+
 msgid "Dim backlight"
 msgstr "Pallu'r goleuni cefn"
 
@@ -3159,6 +4046,18 @@ msgstr "Nid yw hoelio ar gael ar y system hon."
 
 msgid "Apply inactivity settings"
 msgstr "Cymhwyso gosodiadau anweithgarwch"
+
+msgid "Checking whether this action is available…"
+msgstr "Yn gwirio a yw'r weithred hon ar gael…"
+
+msgid "Authorization may be required"
+msgstr "Efallai y bydd angen awdurdodiad"
+
+msgid "This action is unavailable on this system"
+msgstr "Nid yw'r weithred hon ar gael ar y system hon"
+
+msgid "Session manager unavailable"
+msgstr "Rheolwr sesiwn ar gael"
 
 msgid "On battery"
 msgstr "Ar fatris"
@@ -3178,6 +4077,46 @@ msgstr "Nid yw'n cael ei wefru"
 msgid "Unknown charge"
 msgstr "Gwefr anhysbys"
 
+msgid "CPU package {package}"
+msgstr "Pecyn CPU {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "Terfyn pŵer {device}"
+
+msgid "Restore default"
+msgstr "Adfer y rhagosodiad"
+
+msgid "Restore original"
+msgstr "Adfer y gwreiddiol"
+
+msgid "Power limits"
+msgstr "Terfynau pŵer"
+
+msgid "Checking device power limits…"
+msgstr "Gwirio terfynau pŵer y ddyfais…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "Canfuwyd dim terfynau pŵer addasadwy ar y system hon."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr "Gall sefydlydd neu newid modd pŵer ailosod y terfynau hyn."
+
+msgid "Power limit"
+msgstr "Terfyn pŵer"
+
+msgid "Power limit device"
+msgstr "Dyfais terfyn pŵer"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu cymwysiadau graffeg cardyn arbed ynni perfformiad uchel integredig "
+"neilltuol graffeg prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3186,8 +4125,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "rhyngrwyd lan wedi'i wifro proksi dns cyfeiriad ip llwybrau"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"ychwanegu dyfais paru sganio cysylltu dyfeisiau ffôn pen clustffonau radio "
+"canslo sŵn anc"
+
 msgid "send transfer obex sharing"
 msgstr "anfon trosglwyddo rhannu obex"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "haptig dirgryniad synwyryddion gamepad gweinydd Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"llygoden pad cyffwrdd trackpoint trackball graffeg tabled llusen cyflymu "
+"fflat addasol pwyntydd cyflymder sgrolio naturiol"
 
 msgid "wireguard import tunnel"
 msgstr "mewnforio twnnel wireguard"
@@ -3209,6 +4165,9 @@ msgstr "cylchdroi rotate"
 
 msgid "vrr adaptive sync"
 msgstr "vrr sync addasol"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "golau cefn ddc"
@@ -3234,14 +4193,14 @@ msgstr "lefel sain cymhwysiad"
 msgid "mixer stream playback"
 msgstr "chwarae llif y cymysgydd"
 
-msgid "Battery"
-msgstr "Batri"
-
 msgid "charge energy"
 msgstr "egni gwefru"
 
 msgid "saver balanced performance profile tlp"
 msgstr "proffil perfformiad cytbwys arbedwr tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp terfyn pŵer wat wat cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "pwyswch i ddiffodd / atal"
@@ -3267,20 +4226,11 @@ msgstr "menu cychwyn"
 msgid "boot recovery console firmware"
 msgstr "consol adferiad cychwyn, firmware"
 
-msgid "Web browser"
-msgstr "porwr gwe"
-
 msgid "internet http https"
 msgstr "rhyngrwyd http https"
 
-msgid "Email"
-msgstr "e-bost"
-
 msgid "mail mailto"
 msgstr "post, mailto"
-
-msgid "File manager"
-msgstr "Rheolwr ffeiliau"
 
 msgid "files folders directory"
 msgstr "ffeiliau, ffolderi, cyfeiriadur"
@@ -3288,29 +4238,14 @@ msgstr "ffeiliau, ffolderi, cyfeiriadur"
 msgid "editor documents"
 msgstr "golygydd, dogfennau"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "gwelwr, dogfennau"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Delweddau"
 
 msgid "photos pictures"
 msgstr "ffotograffau delweddau"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Cerddoriaeth"
-
 msgid "player audio"
 msgstr "sain chwaraewr"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Fideo"
 
 msgid "player movies"
 msgstr "ffilmiau chwaraewr"
@@ -3329,9 +4264,6 @@ msgstr "rhanbarth dyddiad fformat rhif arian cyfred"
 
 msgid "keyboard layout variant input"
 msgstr "mewnbwn amrywiol drefniant bysellfwrdd"
-
-msgid "Automatic date and time"
-msgstr "Dyddiad a amser awtomatig"
 
 msgid "clock sntp synchronization sync"
 msgstr "Cloc cydamseru Sntp sync"
@@ -3364,6 +4296,21 @@ msgstr "mewngofnodi waliau cefndir lluniau croesawfa"
 msgid "theme dark light color scheme"
 msgstr "Cynllun lliwiau thema tywyll golau"
 
+msgid "colors presets custom palette import export"
+msgstr "lliwiau rhagosodiadau personol palet mewnforio allforio"
+
+msgid "highlight swatches"
+msgstr "acen samplau"
+
+msgid "effects translucent glass"
+msgstr "effeithiau tryloyw gwydr"
+
+msgid "application colors"
+msgstr "cymwysiadau lliwiau"
+
+msgid "login greeter colors"
+msgstr "mewngofnodi croeso lliwiau"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "ffont testun llyfioni awgrymu naturiol gytbwys miniog"
 
@@ -3379,65 +4326,44 @@ msgstr "Ffit delwedd"
 msgid "crop stretch tile"
 msgstr "Torri, ymestyn, tileio"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"bar tasgau doc safle cuddio'n awtomatig dewislen gyffredinol UFlinux Eleven "
+"Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "animeiddiad snapio"
+
 msgid "files apps launcher box icon hidden"
 msgstr "ffeiliau cymwysiadau lansier blwch eicon cuddiedig"
-
-msgid "Show search in Start menu"
-msgstr "Dangos chwilio yn y menu Dechrau"
 
 msgid "launcher box hide show"
 msgstr "lansiwr blwch chwilio cuddio dangos"
 
-msgid "Overview button"
-msgstr "Botwm Trosolwg"
-
 msgid "windows spread super tab"
 msgstr "ffenestri lledaenu super tab"
-
-msgid "Show desktop button"
-msgstr "Botwm dangos desg"
 
 msgid "minimize restore super d"
 msgstr "lleihau adfer super d"
 
-msgid "Running apps"
-msgstr "Cymwysiadau yn rhedeg"
-
 msgid "current all taskbar workspaces"
 msgstr "cyfredol pob bar tasgau gweithleoedd"
-
-msgid "Include files"
-msgstr "Cynnwys ffeiliau"
 
 msgid "documents folders index"
 msgstr "dogfennau ffolderau mwyngloddio"
 
-msgid "Include hidden files"
-msgstr "Cynnwys ffeiliau cudd"
-
 msgid "dotfiles"
 msgstr "ffeiliau cudd sy’n dechrau â dot"
-
-msgid "Search file contents"
-msgstr "Chwilio cynnwys ffeiliau"
 
 msgid "index full text"
 msgstr "mwyngloddio testun llawn"
 
-msgid "Desktops"
-msgstr "Desgiau"
-
 msgid "dynamic single virtual workspaces"
 msgstr "dinamig sengl rhithwir gweithleoedd"
 
-msgid "Open Overview from a hot corner"
-msgstr "Agor Trosolwg o gornel boeth"
-
 msgid "overview mouse"
 msgstr "trosolwg llygoden"
-
-msgid "Hot corner"
-msgstr "Cornel boeth"
 
 msgid "position top left right bottom"
 msgstr "safle uchaf chwith dde isaf"
@@ -3445,59 +4371,29 @@ msgstr "safle uchaf chwith dde isaf"
 msgid "delay milliseconds"
 msgstr "oedi milieiliadau"
 
-msgid "Reduced motion"
-msgstr "Mudiad wedi'i leihau"
-
 msgid "animation accessibility software rendering"
 msgstr "meddalwedd hygyrchedd animeiddio adweiddio"
-
-msgid "Open windows"
-msgstr "Agor ffenestri"
 
 msgid "animations"
 msgstr "animeiddiadau"
 
-msgid "Close windows"
-msgstr "Cau ffenestri"
-
-msgid "Minimize and restore"
-msgstr "Lleihau a adfer"
-
-msgid "Switch desktops"
-msgstr "Newid desgiau"
-
 msgid "workspace animation slide"
 msgstr "animeiddiad llithro gweithle"
-
-msgid "Overview"
-msgstr "Trosolwg"
 
 msgid "spread windows animation"
 msgstr "animeiddiad gwasanaethu ffenestri"
 
-msgid "Shell popups"
-msgstr "Pop-ups y Shell"
-
 msgid "menu animation"
 msgstr "animeiddiad dewislen"
 
-msgid "Tiling flyout"
-msgstr "Fflach allan tileio"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "Lleoliadau snap, ffenestri, llusgo, brig, cynorthwyydd"
-
-msgid "Show drag indicator"
-msgstr "Dangos dangosydd llusgo"
 
 msgid "window tiling guide"
 msgstr "Canllaw tileio ffenestri"
 
 msgid "tiling trigger"
 msgstr "Triger tileio"
-
-msgid "Placement preview"
-msgstr "Rhagolwg lleoliad"
 
 msgid "snap highlight"
 msgstr "amlygiad snap"
@@ -3562,9 +4458,6 @@ msgstr "Ffynhonnell sain"
 msgid "microphone recording"
 msgstr "Recordio meicroffon"
 
-msgid "Window previews"
-msgstr "Rhagolwgau ffenestr"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "Miniatiurau bar tasgau alt tab"
 
@@ -3598,9 +4491,6 @@ msgstr "recordydd sgrin gpu"
 msgid "printscreen keys"
 msgstr "allweddi printscreen"
 
-msgid "Share this desktop"
-msgstr "Rhannu'r desg hon"
-
 msgid "rdp connect server"
 msgstr "cysylltu gweinydd rdp"
 
@@ -3609,9 +4499,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "paru pin streamio gamestream"
-
-msgid "Connectivity"
-msgstr "Cysylltedd"
 
 msgid "rdp port web https"
 msgstr "porth rdp gwe https"
@@ -3636,6 +4523,13 @@ msgstr "sganio dogfen sane"
 
 msgid "printer network share"
 msgstr "rhannu rhwydwaith y printiwr"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"rendro bwrdd gwaith gpu amseru fframiau addasol mutter cyfradd adnewyddu ar "
+"unwaith hwyrni"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA gyrrwr"
@@ -3703,11 +4597,23 @@ msgstr "Methu mapio byffer dal"
 msgid "Unsupported capture transform"
 msgstr "Trawsnewidiad dal heb ei gefnogi"
 
+msgid "Cancelled"
+msgstr "Wedi'i ddileu"
+
 msgid "Capture timed out"
 msgstr "Daeth terfyn amser ar y dal"
 
-msgid "Start menu"
-msgstr "Menu Dechrau"
+msgid "Wayland disconnected"
+msgstr "Wayland wedi'i ddatgysylltu"
+
+msgid "All"
+msgstr "I gyd"
+
+msgid "Open containing folder"
+msgstr "Agor y ffolder sy'n cynnwys"
+
+msgid "Could not open folder"
+msgstr "Ni lwyddwyd i agor y ffolder"
 
 msgid "Favorites"
 msgstr "Hoffterau"
@@ -3733,16 +4639,6 @@ msgstr "Chwilio am gymwysiadau a ffeiliau"
 msgid "Try again"
 msgstr "Ceisio eto"
 
-msgid "All"
-msgstr "I gyd"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Ffeiliau"
-
-msgid "Files and folders"
-msgstr "Ffeiliau a phobloga"
-
 msgid "Applications and files"
 msgstr "Cymwysiadau a ffeiliau"
 
@@ -3752,14 +4648,8 @@ msgstr "Chwilio am gymwysiadau a ffeiliau…"
 msgid "Search applications…"
 msgstr "Chwilio am gymwysiadau…"
 
-msgid "New window"
-msgstr "ffenestr newydd"
-
-msgid "Open containing folder"
-msgstr "Agor y ffolder sy'n cynnwys"
-
-msgid "Searching…"
-msgstr "Yn chwilio…"
+msgid "Back to favorites"
+msgstr "yn ôl i'r hoffterau"
 
 msgid "File search unavailable"
 msgstr "Nid yw chwilio am ffeiliau ar gael"
@@ -3777,20 +4667,17 @@ msgstr "Yn llwytho cymwysiadau…"
 msgid "Search results"
 msgstr "Canlyniadau'r chwilio"
 
-msgid "Back to favorites"
-msgstr "yn ôl i'r hoffterau"
+msgid "No matching results"
+msgstr "Dim canlyniadau cyfatebol"
 
 msgid "No applications available"
 msgstr "Dim cymwysiadau ar gael"
 
-msgid "No matching results"
-msgstr "Dim canlyniadau cyfatebol"
+msgid "Terminal is not installed"
+msgstr "Nid yw'r derfynell wedi'i gosod"
 
 msgid "This application is no longer available"
 msgstr "Nid yw'r cais hwn ar gael mwyach"
-
-msgid "Could not open file"
-msgstr "Methwyd agor y ffeil"
 
 msgid "Home"
 msgstr "Cartref"
@@ -3808,29 +4695,17 @@ msgstr "Delweddau"
 msgid "Videos"
 msgstr "Fideos"
 
-msgid "Could not launch application"
-msgstr "Ni lwyddwyd i lansio'r cais"
-
-msgid "Terminal is not installed"
-msgstr "Nid yw'r derfynell wedi'i gosod"
-
-msgid "Could not open folder"
-msgstr "Ni lwyddwyd i agor y ffolder"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Nid yw'r ffolder hwn wedi'i ffurfweddu nac mae'n bodoli"
 
-msgid "Checking whether this action is available…"
-msgstr "Yn gwirio a yw'r weithred hon ar gael…"
+msgid "Log out?"
+msgstr "Allgofnodi?"
 
-msgid "Authorization may be required"
-msgstr "Efallai y bydd angen awdurdodiad"
+msgid "Restart?"
+msgstr "Ailgychwyn?"
 
-msgid "This action is unavailable on this system"
-msgstr "Nid yw'r weithred hon ar gael ar y system hon"
-
-msgid "Session manager unavailable"
-msgstr "Rheolwr sesiwn ar gael"
+msgid "Shut down?"
+msgstr "Cau i lawr?"
 
 msgid "Action could not be completed"
 msgstr "Ni lwyddwyd i gwblhau'r weithred"
@@ -3864,6 +4739,13 @@ msgstr "Gweithred pŵer ddim ar gael"
 
 msgid "Welcome"
 msgstr "Croeso"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Defnydd: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Cyfrinair Wi-Fi"
@@ -3903,12 +4785,6 @@ msgstr "Dim neges Samsung sy'n cyfateb"
 
 msgid "No recognized device response"
 msgstr "Dim ateb dyfais a adnabuwyd"
-
-msgid "Left"
-msgstr "Chwith"
-
-msgid "Right"
-msgstr "De"
 
 msgid "Case"
 msgstr "Cas"
@@ -4015,9 +4891,6 @@ msgstr "Cyfaint personol"
 
 msgid "Conversation awareness"
 msgstr "Ymwybyddiaeth o sgwrs"
-
-msgid "Adaptive"
-msgstr "Addasol"
 
 msgid "Noise control"
 msgstr "Rheoli sŵn"
@@ -4217,9 +5090,6 @@ msgstr "Arferol"
 msgid "Bass Boost"
 msgstr "Codi'r bas"
 
-msgid "Flat"
-msgstr "Plân"
-
 msgid "Unknown preset"
 msgstr "Rhagosodiad anhysbys"
 
@@ -4240,12 +5110,6 @@ msgstr "Cydweddu"
 
 msgid "Watch time"
 msgstr "Amser y cloc"
-
-msgid "Model"
-msgstr "Model"
-
-msgid "Manufacturer"
-msgstr "Gweithgynhyrchydd"
 
 msgid "HID++ request timed out"
 msgstr "Cais HID++ wedi cyrraedd terfyn amser"
@@ -4325,26 +5189,14 @@ msgstr "Sampl echelin"
 msgid "Input features"
 msgstr "Nodweddion mewnbwn"
 
-msgid "Blue"
-msgstr "Glas"
-
 msgid "Mint"
 msgstr "Mintys"
-
-msgid "Purple"
-msgstr "Porffor"
 
 msgid "Amber"
 msgstr "Ambr"
 
-msgid "Red"
-msgstr "Coch"
-
 msgid "Release"
 msgstr "Rhyddhau"
-
-msgid "Light"
-msgstr "Golau"
 
 msgid "Firm"
 msgstr "Caled"
@@ -4571,9 +5423,6 @@ msgstr "Mae newid sgrin arall yn disgwyl"
 msgid "Display event polling failed"
 msgstr "Methu arolu digwyddiadau sgrin"
 
-msgid "Wayland disconnected"
-msgstr "Wayland wedi'i ddatgysylltu"
-
 msgid "Output manager disappeared"
 msgstr "Rheolwr allbynnau wedi diflannu"
 
@@ -4697,6 +5546,12 @@ msgstr "Dim dyfais disgleirdeb rheoladwy"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Cadarnhad sgrin wedi dod i ben neu'n perthyn i ffenestr arall"
 
+msgid "The selected mouse is no longer available"
+msgstr "Nid yw’r llygoden a ddewiswyd ar gael mwyach"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Nid yw'r gosodiad hwn ar gael ar gyfer y math hwn o ddyfais"
+
 msgid "Invalid capture state"
 msgstr "Cyflwr dal annilys"
 
@@ -4721,6 +5576,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "Cyflwr gychwyn annilys"
+
+msgid "Invalid system response"
+msgstr "Ateb system annilys"
 
 msgid "Unknown brightness device"
 msgstr "Dyfais disgleirdeb anhysbys"
@@ -4766,6 +5624,9 @@ msgstr "Mae'r papur wal yn mynd y tu hwnt i'r terfyn 16 megapsel"
 
 msgid "Wallpaper worker failed"
 msgstr "Methodd gweithredydd y papur wal"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Mae'r byrddiad hwn yn cael ei ddefnyddio'n barod neu ddim ar gael."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Rhowch y PIN a ddangosir ar y ddyfais"
@@ -4902,6 +5763,9 @@ msgstr "Ffolder Lawrlwythiadau annilys"
 msgid "Request expired"
 msgstr "Cais wedi dod i ben"
 
+msgid "Receiving"
+msgstr "Yn derbyn"
+
 msgid "Pair this device first"
 msgstr "Parwch y ddyfais hon yn gyntaf"
 
@@ -4920,6 +5784,9 @@ msgstr "Ni wnaeth y ddyfais dderbyn y trosglwyddiad"
 msgid "Bluetooth turned off"
 msgstr "Diffoddwyd Bluetooth"
 
+msgid "Sending"
+msgstr "Yn anfon"
+
 msgid "Invalid transfer"
 msgstr "Trosglwyddiad annilys"
 
@@ -4932,17 +5799,32 @@ msgstr "Rhaid i faint y testun fod rhwng 80% a 200%"
 msgid "Text settings are unavailable"
 msgstr "Nid yw gosodiadau testun ar gael"
 
+msgid "Could not start the haptics service"
+msgstr "Ni lwyddwyd i gychwyn gwasanaeth haptig"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Agorwch Gosodiadau mewn sesiwn leol wedi'i datgloi"
+
+msgid "No haptic device connected"
+msgstr "Dim dyfais haptig wedi'i chysylltu"
+
+msgid "Haptics service busy"
+msgstr "Mae gwasanaeth haptig yn brysur"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Adnabodd proffil llygoden annilys"
+
+msgid "Invalid power limit state"
+msgstr "Cyflwr terfyn pŵer annilys"
+
+msgid "Could not read device power limits"
+msgstr "Methwyd darllen terfynau pŵer y ddyfais"
+
 msgid "Invalid Settings reply"
 msgstr "Ateb annilys y Gosodiadau"
 
-msgid "Invalid system response"
-msgstr "Ateb system annilys"
-
 msgid "Settings service is already running"
 msgstr "Mae gwasanaeth Gosodiadau eisoes yn rhedeg"
-
-msgid "The connection is no longer available"
-msgstr "Nid yw'r cysylltiad ar gael mwyach"
 
 msgid "Invalid ConnMan properties"
 msgstr "Priodweddau ConnMan annilys"
@@ -4963,6 +5845,13 @@ msgstr "Trowch Wi-Fi ymlaen cyn sganio"
 msgid "Connection disappeared"
 msgstr "Cysylltiad wedi diflannu"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Gwrthododd ConnMan {key} ar gyfer {name}. Efallai bod meysydd cynharach "
+"eisoes wedi'u cymhwyso; adolygwch y cysylltiad."
+
 msgid "Not a networking operation"
 msgstr "Nid gweithred rhwydwaith"
 
@@ -4975,6 +5864,12 @@ msgstr "Cais dilysu wedi dod i ben"
 msgid "Invalid desktop preferences"
 msgstr "Dewisiadau pen bwrdd annilys"
 
+msgid "Invalid window rule"
+msgstr "Rheol ffenestr annilys"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Byrddiad bysellfwrdd annilys neu ddyblyg"
+
 msgid "Missing parent directory"
 msgstr "Ffolder rhieni ar goll"
 
@@ -4983,6 +5878,12 @@ msgstr "Delwedd papur wal heb ei chefnogi"
 
 msgid "No connected display has a usable mode"
 msgstr "Nid oes gan unrhyw arddangosiad wedi'i gysylltu fodd defnyddiadwy"
+
+msgid "Limited connectivity"
+msgstr "Cysylltedd cyfyngedig"
+
+msgid "Disconnecting…"
+msgstr "Yn datgysylltu…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan ddim ar gael"
@@ -4997,47 +5898,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Nid yw VPN ar gael"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · cysylltedd cyfyngedig"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Yn cysylltu â {name}"
 
 msgid "Audio unavailable"
 msgstr "Sain ddim ar gael"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Sain"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Cyfaint {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batri {percent}% · yn gwefru"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batri {percent}% · yn rhyddhau gwefr"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batri {percent}% · wedi'i wefrnu'n llawn"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batri {percent}% · ddim yn gwefru"
 
 msgid "Battery level unavailable"
 msgstr "Lefel y batri ddim ar gael"
+
+msgid "Pointer speed is out of range"
+msgstr "Mae cyflymder y pwyntydd allan o'r ystod"
+
+msgid "Scroll speed is out of range"
+msgstr "Mae cyflymder sgrolio allan o'r ystod"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Defnyddiwch liw yn y fformat #RRGGBB."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Rhaid i'r tryloywder fod rhwng 0 a 100 y cant."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Mae angen cyferbyniad o leiaf 4.5:1 ar y testun ar bob arwyneb."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Dewiswch enw thema unigryw a phalet fersiwn 1."
+
+msgid "Invalid application selection"
+msgstr "Dewis cymwysiad annilys"
 
 msgid "Incomplete split"
 msgstr "Rhaniad anghyflawn"
@@ -5183,8 +6093,14 @@ msgstr "Graddfa, cyfeiriadedd neu safle sgrin annilys"
 msgid "Choose an advertised display mode"
 msgstr "Dewiswch fodd sgrin a hysbysebwyd"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Nid yw rheolaeth VRR ar gael ar y cyfansoddwr hwn"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Diffoddwch liw 6-bit cyn galluogi HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Nid yw'r modd lliw a geisir ar gael ar yr arddangosydd hwn"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Nid oes moddau Adaptive-Sync ar gael ar y cysylltiad hwn."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Rhaid i SSID gynnwys 1–32 o beis"
@@ -5221,6 +6137,12 @@ msgstr "Rhowch enw o hyd at 64 nod ar gysylltiad VPN"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Nid yw pen y VPN yn enw gwesteiwr na chyfeiriad dilys"
+
+msgid "{key} is not a valid value"
+msgstr "Nid yw {key} yn werth dilys"
+
+msgid "The configuration is missing {required}"
+msgstr "Mae {required} ar goll o'r cyfluniad"
 
 msgid "Not a VPN action"
 msgstr "Nid weithred VPN"
@@ -5265,6 +6187,24 @@ msgstr "Ni wnaeth y ddyfais dderbyn y trosglwyddiad"
 msgid "The boot partition is missing"
 msgstr "Mae’r rhaniad cychwyn ar goll"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Roedd disgwyl soced haptig wedi'i gysylltu sy'n eiddo i'r galwr"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Nid yw'r cnewyllyn sy'n rhedeg yn darparu hapteg UFlinux"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Rhyngwyneb cnewyllyn haptig UFlinux angydnaws"
+
+msgid "Invalid controller connection"
+msgstr "Cysylltiad rheolydd annilys"
+
+msgid "Too many active haptics endpoints"
+msgstr "Gormod o bennau haptig gweithredol"
+
+msgid "Cannot start the haptics worker"
+msgstr "Ni lwyddwyd i gychwyn gweithiwr haptig"
+
 msgid "Monitor worker is unavailable"
 msgstr "Gweithredydd y monitrodd ddim ar gael"
 
@@ -5289,6 +6229,9 @@ msgstr "Mae mynediad caledwedd monitrodd yn gofyn am root"
 msgid "Invalid monitor request"
 msgstr "Cais y monitrodd annilys"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Methodd gweithrediad y monitor ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Dychwelodd y monitrodd ystod disgleirdeb annilys"
 
@@ -5303,8 +6246,18 @@ msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
 "Nid yw'r monitrodd yn agor rheolydd ysgrifennadwy ar gyfer y nodwedd hon"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Adroddodd y monitor {actual} ar ôl ysgrifennu"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Mae'r gwerth y tu hwnt i ystod rheoli monitrodd a gefnogir"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Dim ymateb DDC/CI dros DisplayPort MST. Gwiriwch osodiad DDC/CI y monitor "
+"neu rhowch gynnig ar gysylltiad uniongyrchol."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Datgysylltwyd y monitrodd neu newidiodd ei hunaniaeth"
@@ -5321,11 +6274,17 @@ msgstr "Mae'r proffil yn cynnwys nodwedd monitrodd ddyblyg"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Mae'r proffil yn cynnwys nodwedd na ellir ei hadfer"
 
+msgid "VCP {code} is unavailable"
+msgstr "Nid yw VCP {code} ar gael"
+
 msgid "A driver operation is already running"
 msgstr "Mae gweithred yrrwr eisoes yn rhedeg"
 
 msgid "PC setup is not pending"
 msgstr "Nid yw sefydlu'r cyfrifiadur yn aros"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Methwyd darllen fersiwn cnewyllyn lansio'r gyrrydd graffeg"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Mae paratoi initramfs NVIDIA yn gofyn am root ar x86_64"
@@ -5333,11 +6292,18 @@ msgstr "Mae paratoi initramfs NVIDIA yn gofyn am root ar x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Cnewyllyn NVIDIA ar goll"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Nid oes modiwlau gosodedig cyfatebol gan y cnewyllyn cychwyn {version}"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Llwybr cyfluniad mkinitfs annilys"
 
 msgid "Invalid initramfs path"
 msgstr "Llwybr initramfs annilys"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Initramfs y gyrrydd graffeg ar goll"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Mae symud cofnodion gychwyn NVIDIA yn gofyn am root"
@@ -5357,6 +6323,21 @@ msgstr "Ni chynhyrchodd cynhyrchiadur y ddewislen gychwyn unrhyw gofnodion"
 msgid "The package database is unreadable"
 msgstr "Mae’r cronfa ddata pecynnau yn anlldadadwy"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Mae newid gyrryddion graffeg angomydd system x86_64 wedi'i gosod"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "Nid yw NVIDIA yn cefnogi pob card graffeg NVIDIA a ganfuwyd"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"Heb ei gymhwyso NVDRIVER ar gyfer pob card graffeg NVIDIA a ganfuwyd eto"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Mae'r gyrrydd graffeb a ddewiswyd ar gael dros dro o'r storfa pecynnu"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Methwyd canfod cofnod gychwyn NVIDIA Standard"
 
@@ -5374,6 +6355,12 @@ msgstr "Methodd darllen y mynediadau cychwyn."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Ni adroddodd y cnewyllyn am ddatgloi ar gyfer y GPU hwn"
+
+msgid "{executable} rejected the operation"
+msgstr "Gwrthododd {executable} y weithred"
+
+msgid "{executable} timed out"
+msgstr "Daeth amser {executable} i ben"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Nid oes rheol awdurdodi wedi’i diffinio ar gyfer y gweithred hon"
@@ -5455,6 +6442,42 @@ msgstr "Methu archwilio rhwystryddion pwer y system"
 
 msgid "A running application is blocking this power action"
 msgstr "Mae rhaglen yn rhedeg yn blocio'r weithred pwer hon"
+
+msgid "The driver refused the power limit"
+msgstr "Gwrthododd y gyrrydd y terfyn pŵer"
+
+msgid "Could not read back the power limit"
+msgstr "Methwyd ail-ddarllen y terfyn pŵer"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Nid yw'r caledwedd wedi cadw'r terfyn pŵer a ofynnwyd"
+
+msgid "Power limits are busy"
+msgstr "Mae terfynau pŵer yn brysur"
+
+msgid "This power limit is no longer available"
+msgstr "Nid yw'r terfyn pŵer hwn ar gael mwyach"
+
+msgid "There is no original power limit to restore"
+msgstr "Does dim terfyn pŵer gwreiddiol i’w adfer"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Mae’r terfyn pŵer a ofynnwyd y tu allan i’r ystod addasadwy"
+
+msgid "Could not save the original power limit"
+msgstr "Methwyd cadw'r terfyn pŵer gwreiddiol"
+
+msgid "The power management tool failed"
+msgstr "Methodd y offeryn rheoli pŵer"
+
+msgid "The power management tool timed out"
+msgstr "Arhosodd yr offeryn rheoli pŵer"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Nid yw'r gyrrydd Ryzen SMU ar gael"
+
+msgid "{name} is not a configured printer"
+msgstr "Nid yw {name} yn argraffydd wedi'i ffurfweddu"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Mae tudalen prawf CUPS ar goll o'r ddelwedd hon"
@@ -5587,6 +6610,12 @@ msgstr "Dewiswch broffil pŵer y system"
 msgid "Authorization is required to change the power profile"
 msgstr "Mae awdurdodiad yn ofynnol i newid y proffil pŵer"
 
+msgid "Change device power limits"
+msgstr "Newid terfynau pŵer y ddyfais"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Angen awdurdodiad i newid terfynau pŵer"
+
 msgid "Configure physical power-button behavior"
 msgstr "Ffurfweddu ymddygiad botwm pŵer corfforol"
 
@@ -5598,6 +6627,12 @@ msgstr "Rheoli cyfrifon defnyddwyr lleol"
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr "Mae angen cymeradwyaeth gweinyddwr i reoli cyfrifon defnyddwyr lleol"
+
+msgid "Change the sign-in theme"
+msgstr "Newid y thema mewngofnodi"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Mae angen cymeradwyaeth gweinyddwr i newid y thema mewngofnodi"
 
 msgid "Change the sign-in background"
 msgstr "Newid cefndir y mewngofnodi"
@@ -5644,6 +6679,9 @@ msgstr "Galluogi argraffu a sganio ac rheoli argraffwyr"
 msgid "Authentication is required to change printing settings"
 msgstr "Mae dilysu yn ofynnol i newid gosodiadau argraffu"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "Dewiswch gyrrydd graffeg ar gyfer GPU NVIDIA"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "Mae dilysu yn ofynnol i newid y gyrrwr graffeg"
 
@@ -5659,633 +6697,6 @@ msgstr "Troi Bluetooth ymlaen neu i ffwrdd"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Mae awdurdodiad yn ofynnol i newid Bluetooth pŵer"
 
-msgid "On-screen display"
-msgstr "Arddangos ar y sgrin"
-
-msgid "Built-in display"
-msgstr "Sgrin fewnol"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "ychwanegu dyfais paru sganio cysylltu dyfeisiau ffôn pen clustffonau radio canslo sŵn anc"
-
-msgid "Driver for the next boot"
-msgstr "Gyrrydd ar gyfer y lansio nesaf"
-
-msgid "Apply driver selection"
-msgstr "Cymhwyso dewis y gyrrydd"
-
-msgid "{driver} is in use."
-msgstr "Mae {driver} yn cael ei ddefnyddio."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Does dim gyrrydd graffeg wedi’i rwymo i’r cardiau NVIDIA a ganfuwyd."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "Nid yw NVIDIA yn cefnogi pob card graffeg NVIDIA a ganfuwyd."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "Heb ei gymhwyso NVDRIVER ar gyfer pob card graffeg NVIDIA a ganfuwyd eto."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "Mae NVDRIVER dros dro ar gael o'r storfa pecynnu."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "Mae NVDRIVER yn arbrofol. Mae'r cnewyllyn safonol ar gael yn Opsiynau uwch."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER fersiwn {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Graffeg etifeddiaeth NVIDIA"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "Dewiswch gyrrydd graffeg ar gyfer GPU NVIDIA"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Mae'r gyrrydd graffeb a ddewiswyd ar gael dros dro o'r storfa pecynnu"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Mae newid gyrryddion graffeg angomydd system x86_64 wedi'i gosod"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "Nid yw NVIDIA yn cefnogi pob card graffeg NVIDIA a ganfuwyd"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "Heb ei gymhwyso NVDRIVER ar gyfer pob card graffeg NVIDIA a ganfuwyd eto"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Methwyd darllen fersiwn cnewyllyn lansio'r gyrrydd graffeg"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Initramfs y gyrrydd graffeg ar goll"
-
-msgid "Mouse"
-msgstr "Llygoden"
-
-msgid "Touchpad"
-msgstr "Pad cyffwrdd"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "Tabled graffeg"
-
-msgid "No pointing devices connected"
-msgstr "Does dim dyfeisiau pwyntio wedi’u cysylltu"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Nid yw dyfeisiau pwyntio lleol ar gael yn y sesiwn hon"
-
-msgid "Pointer"
-msgstr "Pwyntydd"
-
-msgid "Device default"
-msgstr "Rhagosodiad dyfais"
-
-msgid "Acceleration profile"
-msgstr "Proffil cyflymu"
-
-msgid "Pointer speed"
-msgstr "Cyflymder y pwyntydd"
-
-msgid "Scrolling"
-msgstr "Sgrolio"
-
-msgid "Scroll speed"
-msgstr "Cyflymder sgrolio"
-
-msgid "Natural scrolling"
-msgstr "Sgrolio naturiol"
-
-msgid "Buttons and tapping"
-msgstr "Botymau a thapio"
-
-msgid "Left-handed buttons"
-msgstr "Botymau llaw chwith"
-
-msgid "Middle-click emulation"
-msgstr "Efelychu clic canol"
-
-msgid "Tap to click"
-msgstr "Tapiwch i glicio"
-
-msgid "Disable while typing"
-msgstr "Analluogi wrth deipio"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Nid yw'r gosodiad hwn ar gael ar gyfer y math hwn o ddyfais"
-
-msgid "Pointer speed is out of range"
-msgstr "Mae cyflymder y pwyntydd allan o'r ystod"
-
-msgid "Scroll speed is out of range"
-msgstr "Mae cyflymder sgrolio allan o'r ystod"
-
-msgid "Pointing Devices"
-msgstr "Dyfeisiau pwyntio"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "llygoden pad cyffwrdd trackpoint trackball graffeg tabled llusen cyflymu fflat addasol pwyntydd cyflymder sgrolio naturiol"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "Pecyn CPU {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "Terfyn pŵer {device}"
-
-msgid "Restore default"
-msgstr "Adfer y rhagosodiad"
-
-msgid "Restore original"
-msgstr "Adfer y gwreiddiol"
-
-msgid "Could not read device power limits"
-msgstr "Methwyd darllen terfynau pŵer y ddyfais"
-
-msgid "Power limits"
-msgstr "Terfynau pŵer"
-
-msgid "Checking device power limits…"
-msgstr "Gwirio terfynau pŵer y ddyfais…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "Canfuwyd dim terfynau pŵer addasadwy ar y system hon."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "Gall sefydlydd neu newid modd pŵer ailosod y terfynau hyn."
-
-msgid "Power limit"
-msgstr "Terfyn pŵer"
-
-msgid "Power limit device"
-msgstr "Dyfais terfyn pŵer"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp terfyn pŵer wat wat cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "Cyflwr terfyn pŵer annilys"
-
-msgid "The driver refused the power limit"
-msgstr "Gwrthododd y gyrrydd y terfyn pŵer"
-
-msgid "Could not read back the power limit"
-msgstr "Methwyd ail-ddarllen y terfyn pŵer"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Nid yw'r caledwedd wedi cadw'r terfyn pŵer a ofynnwyd"
-
-msgid "Power limits are busy"
-msgstr "Mae terfynau pŵer yn brysur"
-
-msgid "This power limit is no longer available"
-msgstr "Nid yw'r terfyn pŵer hwn ar gael mwyach"
-
-msgid "There is no original power limit to restore"
-msgstr "Does dim terfyn pŵer gwreiddiol i’w adfer"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Mae’r terfyn pŵer a ofynnwyd y tu allan i’r ystod addasadwy"
-
-msgid "Could not save the original power limit"
-msgstr "Methwyd cadw'r terfyn pŵer gwreiddiol"
-
-msgid "The power management tool failed"
-msgstr "Methodd y offeryn rheoli pŵer"
-
-msgid "The power management tool timed out"
-msgstr "Arhosodd yr offeryn rheoli pŵer"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Nid yw'r gyrrydd Ryzen SMU ar gael"
-
-msgid "Change device power limits"
-msgstr "Newid terfynau pŵer y ddyfais"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Angen awdurdodiad i newid terfynau pŵer"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "Mae'r llygoden hon yn rhannu'r gosodiadau rhagosodedig gan nad omod ei hadnabod yn wahanol."
-
-msgid "The selected mouse is no longer available"
-msgstr "Nid yw’r llygoden a ddewiswyd ar gael mwyach"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Adnabodd proffil llygoden annilys"
-
-msgid "Buttons"
-msgstr "Botymau"
-
-msgid "Use shared setting"
-msgstr "Defnyddio’r gosodiad a rennir"
-
-msgid "Connected mice"
-msgstr "Llygoden wedi’u cysylltu"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Symudwch ffenestri rhwng penbyrddau gyda Super+Ctrl+Shift+Left neu Right."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Rhoi mwy o amser CPU i'r cais gweithredol o dan lwyth, a diogelu cof fideo ar gyfer apiau sgrin lawn ar GPU-au a gefnogir."
-
-msgid "Slow"
-msgstr "Araf"
-
-msgid "Fast"
-msgstr "Cyflym"
-
-msgid "Show desktop"
-msgstr "Dangos y penbwrdd"
-
-msgid "Minimize window"
-msgstr "Lleihau'r ffenestr"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Pwyswch fo byrddiad newydd gyda Super, Ctrl neu Alt. Pwyswch Esc i'w ddiddymu."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Mae'r byrddiad hwnnw'n cael ei ddefnyddio'n barod. Rhowch gynnig ar gyfuniad arall."
-
-msgid "Window rules"
-msgstr "Rheolau ffenestri"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Dewiswch ble mae apiau'n agor. Mae'r rheol gyntaf sy'n cyfateb yn cael ei chymhwyso i bob ffenestr newydd."
-
-msgid "New Rule"
-msgstr "Rheol newydd"
-
-msgid "Remove rule"
-msgstr "Tynnu rheol"
-
-msgid "Default position"
-msgstr "Lleoliad rhagosodedig"
-
-msgid "Centered"
-msgstr "Wedi'i ganoli"
-
-msgid "Maximized"
-msgstr "Wedi'i faintio"
-
-msgid "Full screen"
-msgstr "Sgrin lawn"
-
-msgid "Always on top"
-msgstr "Ar y brig bob amser"
-
-msgid "New Window Rule"
-msgstr "Rheol ffenestr newydd"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Rhowch ID y cymwysiad neu ddosbarth ffenestr X11. Gadewch y meysydd dewisol yn wag i gyfateb unrhyw deitl neu arddangosydd."
-
-msgid "Application ID"
-msgstr "ID cymwysiad"
-
-msgid "Title contains"
-msgstr "Teitl yn cynnwys"
-
-msgid "Display connector"
-msgstr "Cysylltydd arddangosydd"
-
-msgid "Open as"
-msgstr "Agor fel"
-
-msgid "0 uses the current desktop"
-msgstr "Mae 0 yn defnyddio'r penbwrdd cyfredol"
-
-msgid "Add Rule"
-msgstr "Ychwanegu rheol"
-
-msgid "Power saving"
-msgstr "Arbed ynni"
-
-msgid "High performance"
-msgstr "Perfformiad uchel"
-
-msgid "Graphics cards"
-msgstr "Cardiau graffeg"
-
-msgid "Integrated graphics"
-msgstr "Graffeg integredig"
-
-msgid "Discrete graphics"
-msgstr "Graffeg neilltuol"
-
-msgid "Graphics processor"
-msgstr "Proesydd graffeg"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "Mae dewis angen dau neu fwy o gerdiau graffeg cydnaws. Mae cymwysiadau'n defnyddio rhagosodiad y system ar hyn o bryd."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Nid yw rhai gyrrwyr graffeg yn cefnogi dewis cardyn unigol."
-
-msgid "Application preferences"
-msgstr "Dewisiadau cymwysiadau"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "Cewch wared â'r ap yn llwyr ac ail-agor ef i ddefnyddio'i GPU ffafriol. Mae rhai apiau'n dewis eu cardyn graffeg eu hunain."
-
-msgid "Customized"
-msgstr "Wedi'i bersonoli"
-
-msgid "Search applications"
-msgstr "Chwilio am gymwysiadau"
-
-msgid "No matching applications"
-msgstr "Dim cymwysiadau cyfatebol"
-
-msgid "Reset to Automatic"
-msgstr "Ailosod i Awtomatig"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (defnyddiwr)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (system)"
-
-msgid "Native"
-msgstr "Brodorol"
-
-msgid "System default"
-msgstr "Rhagosodiad y system"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU ddim ar gael · Defnyddio Awtomatig"
-
-msgid "Specific GPU"
-msgstr "GPU penodol"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Mae'r cyfansoddwr yn rheoli mewnbwn y bin."
-
-msgid "UFLinux test page"
-msgstr "Tudalen brawf UFLinux"
-
-msgid "Teal"
-msgstr "Gwyrddlas"
-
-msgid "Green"
-msgstr "Gwyrdd"
-
-msgid "Yellow"
-msgstr "Melyn"
-
-msgid "Orange"
-msgstr "Oren"
-
-msgid "Pink"
-msgstr "Pinc"
-
-msgid "Slate"
-msgstr "Llechen"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Cymhwyswyd y thema. Ail-agorwch apiau a'r porwr i adnewyddu'r lliwiau."
-
-msgid "Accent color"
-msgstr "Lliw acen"
-
-msgid "Themes"
-msgstr "Themâu"
-
-msgid "Custom themes"
-msgstr "Themâu personol"
-
-msgid "Duplicate"
-msgstr "Eilgopi"
-
-msgid "Edit"
-msgstr "Golygu"
-
-msgid "Import…"
-msgstr "Mewnforio…"
-
-msgid "Export…"
-msgstr "Allforio…"
-
-msgid "Delete"
-msgstr "Dileu"
-
-msgid "Create theme"
-msgstr "Creu thema"
-
-msgid "Copy"
-msgstr "Copïo"
-
-msgid "Blur and transparency"
-msgstr "Aneglurder a thryloywder"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Mae cyferbyniad uchel yn analluogi lliwiau personol ac aneglurder dros dro."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Meddalu'r cefndir y tu ôl i banelau a'r rheolyddion a gefnogir."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Defnyddir cefndirodd solet nes bydd aneglurder caledwedd ar gael."
-
-msgid "Flatpak themes"
-msgstr "Themâu Flatpak"
-
-msgid "Restore default theme"
-msgstr "Adfer y thema ragosodedig"
-
-msgid "Delete this theme?"
-msgstr "Dileu'r thema hon?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Bydd y penbwrdd yn dychwelyd i'r palet rhagosodedig."
-
-msgid "UFlinux themes"
-msgstr "Themâu UFlinux"
-
-msgid "Choose a local file."
-msgstr "Dewiswch ffeil leol."
-
-msgid "Invalid theme file"
-msgstr "Ffeil thema annilys"
-
-msgid "Custom theme"
-msgstr "Thema bersonol"
-
-msgid "Dark"
-msgstr "Tywyll"
-
-msgid "View"
-msgstr "Golwg"
-
-msgid "Sidebar"
-msgstr "Bar ochr"
-
-msgid "Header bar"
-msgstr "Bar pennawd"
-
-msgid "Card"
-msgstr "Cerdyn"
-
-msgid "Save and apply"
-msgstr "Cadw a chymhwyso"
-
-msgid "That theme name is already in use."
-msgstr "Mae'r enw thema hwnnw'n cael ei ddefnyddio'n barod."
-
-msgid "The theme library is full."
-msgstr "Mae llyfrgell y themâu'n llawn."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Cymhwyso themâu i apiau Flatpak"
-
-msgid "No Flatpak apps installed."
-msgstr "Does dim apiau Flatpak wedi'u gosod."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "Ar gyfer steilio GTK 3 llawn, gosodwch y ddau thema adw-gtk3 Flatpak."
-
-msgid "Could not list Flatpak apps."
-msgstr "Ni lwyddwyd i restru apiau Flatpak."
-
-msgid "Sign-in theme"
-msgstr "Thema mewngofnodi"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "Yn cymhwyso i fewngofnodi lleol a Moonlight i bawb. Mae lliwiau personol yn cael eu copïo i'r ddyfais hon."
-
-msgid "Theme"
-msgstr "Thema"
-
-msgid "Sign-in theme saved"
-msgstr "Thema mewngofnodi wedi'i chadw"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Llusgwch ffenestr i ganol yr ymyl uchaf a'i rhyddhau dros deilsen. Llusgwch i ran arall o'r ymyl uchaf i'w maintio."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Gofod o amgylch ffenestri wedi'u snapio, mewn picselau rhesymegol"
-
-msgid "Resume recording"
-msgstr "Parhau i recordio"
-
-msgid "Software encoding"
-msgstr "Amgodio meddalwedd"
-
-msgid "High dynamic range (HDR)"
-msgstr "Ystod ddeinamig uchel (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "Lliw 6-bit (SDR yn unig)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Lleihau manwl gywirdeb lliw i ganiatau cydraniad uwch neu gyfradd adnewyddu uwch ar rai arddangosfeydd."
-
-msgid "Plugged in"
-msgstr "Wedi'i blygio i mewn"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu cymwysiadau graffeg cardyn arbed ynni perfformiad uchel integredig neilltuol graffeg prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "haptig dirgryniad synwyryddion gamepad gweinydd Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "lliwiau rhagosodiadau personol palet mewnforio allforio"
-
-msgid "highlight swatches"
-msgstr "acen samplau"
-
-msgid "effects translucent glass"
-msgstr "effeithiau tryloyw gwydr"
-
-msgid "application colors"
-msgstr "cymwysiadau lliwiau"
-
-msgid "login greeter colors"
-msgstr "mewngofnodi croeso lliwiau"
-
-msgid "This display supports SDR output only"
-msgstr "Mae'r arddangosydd hwn yn cefnogi allbwn SDR yn unig"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Mae'r byrddiad hwn yn cael ei ddefnyddio'n barod neu ddim ar gael."
-
-msgid "Could not start the haptics service"
-msgstr "Ni lwyddwyd i gychwyn gwasanaeth haptig"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Agorwch Gosodiadau mewn sesiwn leol wedi'i datgloi"
-
-msgid "No haptic device connected"
-msgstr "Dim dyfais haptig wedi'i chysylltu"
-
-msgid "Haptics service busy"
-msgstr "Mae gwasanaeth haptig yn brysur"
-
-msgid "Invalid window rule"
-msgstr "Rheol ffenestr annilys"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Byrddiad bysellfwrdd annilys neu ddyblyg"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "Defnyddiwch liw yn y fformat #RRGGBB."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Mae angen cyferbyniad o leiaf 4.5:1 ar y testun ar bob arwyneb."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Dewiswch enw thema unigryw a phalet fersiwn 1."
-
-msgid "Unknown theme or accent"
-msgstr "Thema neu acen anhysbys"
-
-msgid "Invalid application selection"
-msgstr "Dewis cymwysiad annilys"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Diffoddwch liw 6-bit cyn galluogi HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Nid yw'r modd lliw a geisir ar gael ar yr arddangosydd hwn"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Roedd disgwyl soced haptig wedi'i gysylltu sy'n eiddo i'r galwr"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Nid yw'r cnewyllyn sy'n rhedeg yn darparu hapteg UFlinux"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Rhyngwyneb cnewyllyn haptig UFlinux angydnaws"
-
-msgid "Invalid controller connection"
-msgstr "Cysylltiad rheolydd annilys"
-
-msgid "Too many active haptics endpoints"
-msgstr "Gormod o bennau haptig gweithredol"
-
-msgid "Cannot start the haptics worker"
-msgstr "Ni lwyddwyd i gychwyn gweithiwr haptig"
-
-msgid "Change the sign-in theme"
-msgstr "Newid y thema mewngofnodi"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "Mae angen cymeradwyaeth gweinyddwr i newid y thema mewngofnodi"
-
 msgid "Use a virtual haptic controller"
 msgstr "Defnyddio rheolydd haptig rhithwir"
 
@@ -6295,14 +6706,48 @@ msgstr "Mae angen awdurdodiad i greu rheolydd haptig rhithwir"
 msgid "UFlinux Settings"
 msgstr "Gosodiadau UFlinux"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Un ffenestr ar gyfer y cyfrifiadur cyfan: rhwydweithiau a VPN-au, arddangosfeydd a'u cyfraddau adnewyddu, dyfeisiau sain a chaledwedd Bluetooth, proffilau pŵer ac eitemau cychwyn, argraffu, penbyrddau o bell, a'r penbwrdd ei hun."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Un ffenestr ar gyfer y cyfrifiadur cyfan: rhwydweithiau a VPN-au, "
+"arddangosfeydd a'u cyfraddau adnewyddu, dyfeisiau sain a chaledwedd "
+"Bluetooth, proffilau pŵer ac eitemau cychwyn, argraffu, penbyrddau o bell, "
+"a'r penbwrdd ei hun."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Mae gwasanaeth Gosodiadau UFlinux yn cymhwyso pob newid ar unwaith wrth ei wneud, felly mae'r sgrin yn dangos beth mae'r cyfrifiadur yn ei wneud nawr, nid beth fydd yn ei wneud ar ôl ailgychwyn. Mae'r un ffenestr yn gweithio yn ystod gosod, lle mae'n gofyn dim ond y cwestiynau nad oes eu hangen ar gyfrifiadur wedi'i osod."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Mae gwasanaeth Gosodiadau UFlinux yn cymhwyso pob newid ar unwaith wrth ei "
+"wneud, felly mae'r sgrin yn dangos beth mae'r cyfrifiadur yn ei wneud nawr, "
+"nid beth fydd yn ei wneud ar ôl ailgychwyn. Mae'r un ffenestr yn gweithio yn "
+"ystod gosod, lle mae'n gofyn dim ond y cwestiynau nad oes eu hangen ar "
+"gyfrifiadur wedi'i osod."
 
 msgid "Audio"
 msgstr "Sain"
 
 msgid "First release shipped with UFlinux."
 msgstr "Y rhyddhad cyntaf a ddaeth gyda UFlinux."
+
+msgid "Screen not locked"
+msgstr "Nid yw'r sgrin wedi'i chloi"
+
+msgid "Log out to end this remote session."
+msgstr "Allgofnodwch i ddod â'r sesiwn bell hon i ben."
+
+msgid "The lock could not be acquired."
+msgstr "Methu cael y clo."
+
+#~ msgid "New Window"
+#~ msgstr "Ffenest newydd"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Nid yw rheolaeth VRR ar gael ar y cyfansoddwr hwn"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Mae'r arddangosydd hwn yn cefnogi allbwn SDR yn unig"

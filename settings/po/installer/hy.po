@@ -24,6 +24,9 @@ msgstr "Ինստալյատորի հարցումը չափազանց մեծ է"
 msgid "Another UFlinux installation is already running"
 msgstr "Մեկ այլ UFlinux տեղադրում արդեն ընթացքի մեջ է"
 
+msgid "Drive is in use"
+msgstr "Սկավառակը օգտագործվում է"
+
 msgid "Unsupported drive"
 msgstr "Անաջակցվող սկավառակ"
 
@@ -32,9 +35,6 @@ msgstr "Սկավառակը միայն ընթերցման է"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Սկավառակը պարունակում է մոնտաժված ֆայլային համակարգեր կամ live մեդիա"
-
-msgid "Drive is in use"
-msgstr "Սկավառակը օգտագործվում է"
 
 msgid "Could not verify drive availability"
 msgstr "Չհաջողվեց ստուգել սկավառակի հասանելիությունը"
@@ -92,6 +92,9 @@ msgstr "Համակարգի փաթեթների և բուտլոդերի տեղադ
 
 msgid "Finishing installation"
 msgstr "Տեղադրումը"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Չհաջողվեց անջատել տեղադրման ֆայլային համակարգը"
 
 msgid "Installation complete"
 msgstr "Տեղադրումն ավարտված է"
@@ -175,8 +178,8 @@ msgstr "PReP բաժին (8 MiB) և բութի ֆայլային համակարգ 
 msgid "New partitions"
 msgstr "Նոր բաժիններ"
 
-msgid "remaining space"
-msgstr "Մնացած տարածք"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM բարակ պահոցը (մնացել տարածություն)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Կանխատեսվող ազատ տարածքը տեղադրումից և swap-ից հետո"
@@ -193,15 +196,17 @@ msgstr "Ստեղնաշարի դասավորություն"
 msgid "Account"
 msgstr "Հաշիվ"
 
+msgid "Personalize your desktop"
+msgstr "Անհատականեծեկ ձեր աշխատասեղանը"
+
+msgid "Light"
+msgstr "Թեթև"
+
+msgid "Dark"
+msgstr "Մուգ"
+
 msgid "None"
 msgstr "Ոչ մի"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux-ը կտեղաբեռնի NVIDIA-ի վարորդը։ Վերագործարկեք կարգավորումից հետո՝ այն "
-"օգտագործելու համար։ Ստանդարտ kernel-ը մնում է հասանելի մեկնարկի ընտրացանկում։"
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -298,6 +303,44 @@ msgstr "Բաց թողնված ծրագրաշար"
 msgid "Could not install optional software"
 msgstr "Հնարավոր չեղավ տեղադրել ըստ ցանկության ծրագրաշարը"
 
+msgid "Photography & Design"
+msgstr "Լուսանկարչություն և դիզայն"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft և VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Էջադրում և հրատարակում"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft և PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Տեսանյութ, անիմացիա և ձայն"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft և LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft և OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD և արտադրություն"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft և MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft և Blender"
+
+msgid "Office and Productivity"
+msgstr "Գրասենյակ և արտադրողականություն"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft և NoteCraft"
+
 msgid "Development"
 msgstr "Մշակում"
 
@@ -382,6 +425,15 @@ msgstr "Գաղտնաբառ"
 msgid "Repeat password"
 msgstr "Կրկնիր գաղտնաբառը"
 
+msgid "Desktop layout"
+msgstr "Աշխատասեղանի դասավորություն"
+
+msgid "Theme"
+msgstr "Թեմա"
+
+msgid "Color mode"
+msgstr "Գույնի րեջիմ"
+
 msgid "No"
 msgstr "Ոչ"
 
@@ -448,6 +500,15 @@ msgstr "↑↓ Տեղափոխիր · ←→ Փոխիր · Enter/Space Ակտիվ
 msgid "English installer · selected language will be installed"
 msgstr "Անգլերեն տեղադրիչ · ընտրված լեզուն կտեղադրվի"
 
+msgid "The live session is required"
+msgstr "Պահանջում է ուղիղ նստաշրջանը"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui պահանջում է ինտերակտիվ տերմինալ"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Օգտագործում: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Փնտրում"
@@ -480,6 +541,9 @@ msgstr "Միացեք ցանցին"
 msgid "Network"
 msgstr "Ցանց"
 
+msgid "Steps"
+msgstr "քայլեր"
+
 msgid "Try UFlinux"
 msgstr "Փորձեք UFlinux"
 
@@ -489,11 +553,14 @@ msgstr "Ընդհանրապես զննեք աշխատանքային սեղանը�
 msgid "Installation details"
 msgstr "Տեղադրման մանրամասներ"
 
-msgid "Steps"
-msgstr "քայլեր"
-
 msgid "Return to installer"
 msgstr "Վե"
+
+msgid "Use defaults"
+msgstr "Ոգտագործել լռելյայն կարգավորումները"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Մուգ րեջիմ UFlinux դասավորությամբ եվ թեմամբ"
 
 msgid "Power"
 msgstr "Ուժ"
@@ -615,7 +682,6 @@ msgstr "Անմիացված"
 msgid "Remove"
 msgstr "Հեռացնել"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -628,6 +694,15 @@ msgstr "Հեռացնել այն VPN միջածումը?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Կարգավորմանը բածակայում է [Interface] արժեքը"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Կարգավորումում բրակայւմ է [Peer] արժեքը"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Կարգավորումը [Peer] վերջակետ չունի"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] վերջակետը հոստ չունի"
 
 msgid "Open"
 msgstr "Բացել"
@@ -644,7 +719,6 @@ msgstr "Կարգավորումը պետք է լինի UTF-8 տեքստ"
 msgid "The configuration file is too large"
 msgstr "Կարգավորումների ֆայլը չափազանց մեծ է"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -708,7 +782,6 @@ msgstr "Wi-Fi ցանցեր չեն գտնվել"
 msgid "No wired connections"
 msgstr "Մալուխային միացումներ չկան"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} ցանց և չ կա ցանկվաց"
@@ -717,7 +790,6 @@ msgstr[1] "{count} ցանցեր և չ են ցանկվաց"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi նույնականացում"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Միանալ {network}"
 
@@ -739,7 +811,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Միացւմ"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -817,7 +888,6 @@ msgstr "Լրացուցիչ երթուղիներ…"
 msgid "Forget this connection"
 msgstr "Մոռանալ այս միացումը"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -892,14 +962,12 @@ msgstr "Մետրիկա"
 msgid "Remove route"
 msgstr "Հեռացնել երթուղին"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} միջոցով {gateway} · մետրիկ {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Այս ինտերֆեյսի համա"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -915,6 +983,17 @@ msgstr "Ներմուծել վկայագիր կամ մասնավոր բանալի
 
 msgid "Cannot read certificate"
 msgstr "Չաջողվեծ յնտերծել սերտիֆիկատը"
+
+msgid "Certificate must be PEM text"
+msgstr "Սերտիֆիկատը պետք է լինի PEM տեքստ"
+
+msgid "Certificate file is too large"
+msgstr "Սերտիֆիկատի ֆայլը չափազանց մեծ է"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Հնարավոր չէ ներմուծել սերտիֆիկատը եվ բանալի; ողտագործել PEM ֆայլ, 128 KiB-ից "
+"փոքր"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Ձեռնարկություն Wi-Fi"
@@ -996,6 +1075,13 @@ msgstr "վորոնելւը արաջ միածրեծ Wi-Fi"
 msgid "Connection disappeared"
 msgstr "Միացումը ձախողվեց"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan-ը մերժեց {key} {name} համար. Արաջին դաշտերը արդեն կիրառված լինել են; "
+"վերանայեք միացումը."
+
 msgid "Not a networking operation"
 msgstr "ը ճեմ սետը գործոխուտյուն"
 
@@ -1008,6 +1094,12 @@ msgstr "Անհրաժեշտ է նույնականացում"
 msgid "Invalid desktop preferences"
 msgstr "Անվիրավալ դեսqտոպի պարամետերներ"
 
+msgid "Invalid window rule"
+msgstr "Պատուհանի անվավեր կանոն"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Ստեղնաշարի անվավեր կամ կրկնվող դյուրանցում"
+
 msgid "Missing parent directory"
 msgstr "պարակ տղտապանակը բրակայւմ ե"
 
@@ -1019,6 +1111,9 @@ msgstr "ուչ միացված ծւղադ չունի օգտագործող ռեժ�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Պատուահանը միջածըերը պետqը եը 0ը եվը 128ը պիկսելը միջըածը լինըել"
+
+msgid "Incoming"
+msgstr "Մուտքային"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth ծառայությունների որոնումը պահանջում է sdptool"
@@ -1086,6 +1181,15 @@ msgstr "Յնտրավ boot_menu-ի համար մենու կամ հիդդեն"
 msgid "Boot configuration has not been read yet"
 msgstr "Բերտմանի կոնfիգուրածիանը զբաղված ե"
 
+msgid "Limited connectivity"
+msgstr "Սահմանափակ միացվածություն"
+
+msgid "Disconnecting…"
+msgstr "Միացումը անջատվում է…"
+
+msgid "Unknown"
+msgstr "Անհայտ"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf-ը անհասանելի է"
 
@@ -1099,15 +1203,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ձայնը հասանելի չէ"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · սահմանափակ միացվածություն"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Միանում է {name}"
 
@@ -1117,31 +1218,35 @@ msgstr "Ձայնը հասանելի չէ"
 msgid "Sound muted"
 msgstr "Ձայն"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Ձայնի բարձրւնւտյւն {volume}%"
 
 msgid "External power"
 msgstr "Արտաքին էներգիա"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Մարտկոց {percent}% · լիցքավորվում է"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Մարտկոց {percent}% · դատարկվում է"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Մարտկոց {percent}% · լիովին լիցքավորված"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Մարտկոց {percent}% · չի լիցքավորվում"
 
 msgid "Battery level unavailable"
 msgstr "Մարտկոցի մակարդակը հասանելի չէ"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Վույ կարգավորումը հանդապես չի նայված է սարքի այս տեսագի համար"
+
+msgid "Pointer speed is out of range"
+msgstr "Մատյալի արագությունը չի գտնվում է մատամուշումներում"
+
+msgid "Scroll speed is out of range"
+msgstr "Ոլորման արագությունը չի գտնվում է մատամուշումներում"
 
 msgid "Incomplete split"
 msgstr "անավար բաժանւմ"
@@ -1290,8 +1395,14 @@ msgstr "Անվիրավալ եկմանի մաշտաբ, կորդնիվորում �
 msgid "Choose an advertised display mode"
 msgstr "Յնտրավ հայտարարված եկմանի րեջիմ"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRRը կարավարումը այսը կոմպոզիտորըովը ճիը հասըելինիը"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR-ն միացնելուց առաջ անջատեք 6-բիթանոց գույնը"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Պահանջված գունային ռեժիմն այս էկրանին հասանելի չէ"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Այս կապի համար Adaptive-Sync րեջիմները հասանելի չեն."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSIDը պետկ ե պակը 1-32 բայտ"
@@ -1328,6 +1439,12 @@ msgstr "Տված VPN միջնածման անոwն ամենաին 64 նիշան"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPNըըըը վորըեվողը հոստանունը կամ հասծելը ճի"
+
+msgid "{key} is not a valid value"
+msgstr "{key} վավեր արժեք չի"
+
+msgid "The configuration is missing {required}"
+msgstr "Կարգավորումում բրակայւմ է {required}"
 
 msgid "Not a VPN action"
 msgstr "ը ճեմ VPN գործոխուտյուն"
@@ -1395,6 +1512,9 @@ msgstr "Մոնիտորի շարը խոպհելուը պահանջվում ե ր�
 msgid "Invalid monitor request"
 msgstr "Ռեժիմն անվավեր է"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Մոնիտորի գործողությունը դաչողվեց ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Մոնիտորը այսը հարծը համարը գրեվը պովոխը կարավարիճը ճիը տառըծովում"
 
@@ -1408,8 +1528,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Մոնիտորը պատվըումը լուսըավորըմանը ճիը կիրծընավ"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Մոնիտորը գրցելից հետո հաղորդեց {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Արաջեվը դուրսը եը մոնիտորը ապարըկըվըածը միջածըիծ"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DDC/CI պատասխան չկա DisplayPort MST-ով. Ստուգեք մոնիտորի DDC/CI կարգավորումը "
+"կամ փորձեք ուղ միացում."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "մոնիտորը անջատւմ ե կամ դրը իննախնւտյւնե փոխվւմ ե"
@@ -1426,11 +1556,17 @@ msgstr "Պրոfիլը կարնը կարնըկըպնըվըածը մոնիտորը
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Պրոfիլը կարնը հարծը վորը վելընավը ճիը արվելը մտնըովը"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} անհասանելի է"
+
 msgid "A driver operation is already running"
 msgstr "Կարգավորումըիը շարույմը արդենը աշխատըումը ե"
 
 msgid "PC setup is not pending"
 msgstr "PC կարգավորումը ճկը սպանումը"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Հնարավոր չեք կարդալ գրաֆիկական սարքավորման բեռնման միջուկի տարբերակը"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs պատրաստելուը պահանջվում ե րոոտ x86_64-ում"
@@ -1438,11 +1574,17 @@ msgstr "NVIDIA initramfs պատրաստելուը պահանջվում ե րոո
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA կերնելը ճկը"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Բեռնման միջուկ {version} չունի համապատասխան տեղադրված մոդեվուլներ"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "ծառայությունը կամ ուղին անվավեր է"
 
 msgid "Invalid initramfs path"
 msgstr "ծառայությունը կամ ուղին անվավեր է"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Բացակայում է գրաֆիկական սարքավորման initramfs-ը"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA բերտմանի գործնագրը խոպհելուը պահանջվում ե րոոտ"
@@ -1462,6 +1604,24 @@ msgstr "Բովըիը մենուըիը գործնագրը ճիը սարը ելը"
 msgid "The package database is unreadable"
 msgstr "Փաթեթների շտեմարանը անընթեռնելի է"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Գրաֆիկական սարքավորումների փոխանակումը պահանջում է տեղադրված x86_64 համակարգ"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA-ը չի աջակցում հայտնաբերված բոլոր NVIDIA գրաֆիկական քարտերին։"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER-ը դեռևս որակավորված չէ հայտնաբերված բոլոր NVIDIA գրաֆիկական քարտերի "
+"համար։"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Ընտրված գրաֆիկական սարքավորումը ժամանակավորապես հասանելի չէ փաթեթների պահոցից"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard բերտմանի գործնագը ճգտնավ"
 
@@ -1479,6 +1639,12 @@ msgstr "Չհաջողվեց կարդալ բեռնման գրառումները։"
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Կորիզը չհաղորդեց այս GPU-ի ապաարգելափակում"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} մերժեց գործողությունը"
+
+msgid "{executable} timed out"
+msgstr "{executable} ժամկետը լրացել է"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Այս գործողության համար լիազորության կանոն չի սահմանվալ"
@@ -1565,6 +1731,42 @@ msgstr "Հնարավոր չէ ստուգել համակարգի սնուցման
 
 msgid "A running application is blocking this power action"
 msgstr "Գորտսող տրագրը խոճնդում ե սնուծման այս գործոխուտյունը"
+
+msgid "The driver refused the power limit"
+msgstr "Ջայրեն — Ուժ սահման չեն"
+
+msgid "Could not read back the power limit"
+msgstr "Ընթերցել — Ուժ սահման չկա"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Ապարատային — Ուժ սահման չեն"
+
+msgid "Power limits are busy"
+msgstr "Ուժ սահմաններ — չեն"
+
+msgid "This power limit is no longer available"
+msgstr "Այս ուժ սահմանը այլևս անհասանելի է"
+
+msgid "There is no original power limit to restore"
+msgstr "Բնօրինակ ուժ սահմանի վերականգնում չկա"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Ուժ սահմանը չի գտնվում է մատամուշումներում"
+
+msgid "Could not save the original power limit"
+msgstr "Չհաջովէց կարդալ բնօրինակ ուժ սահմանը պահպանել"
+
+msgid "The power management tool failed"
+msgstr "Սնուցման կառավարում ծրագիրը ձախողվեց"
+
+msgid "The power management tool timed out"
+msgstr "Սնուցման կառավարում ծրագիրը լրացել է"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU դրայվերը հասանելի չեն"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} կարգավորված տպիչ չի"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Այսը կարպըումը ճիը CUPS տեստըիը եջը"
@@ -1680,110 +1882,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Տեղադրիր UFlinux այս համակարգչում"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Վույ կարգավորումը հանդապես չի նայված է սարքի այս տեսագի համար"
+msgid "A PAM/elogind login session is required"
+msgstr "Պահանջում է PAM/elogind մուտքի նստաշրջանը"
 
-msgid "Pointer speed is out of range"
-msgstr "Մատյալի արագությունը չի գտնվում է մատամուշումներում"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Ուղիղ տեղադրիճը անսպասելի կանգավ. Աշխատասեղանը մեկնարկվում է."
 
-msgid "Scroll speed is out of range"
-msgstr "Ոլորման արագությունը չի գտնվում է մատամուշումներում"
+#~ msgid "remaining space"
+#~ msgstr "Մնացած տարածք"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Հնարավոր չեք կարդալ գրաֆիկական սարքավորման բեռնման միջուկի տարբերակը"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux-ը կտեղաբեռնի NVIDIA-ի վարորդը։ Վերագործարկեք կարգավորումից հետո՝ "
+#~ "այն օգտագործելու համար։ Ստանդարտ kernel-ը մնում է հասանելի մեկնարկի "
+#~ "ընտրացանկում։"
 
-msgid "Missing graphics driver initramfs"
-msgstr "Բացակայում է գրաֆիկական սարքավորման initramfs-ը"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Գրաֆիկական սարքավորումների փոխանակումը պահանջում է տեղադրված x86_64 համակարգ"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA-ը չի աջակցում հայտնաբերված բոլոր NVIDIA գրաֆիկական քարտերին։"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER-ը դեռևս որակավորված չէ հայտնաբերված բոլոր NVIDIA գրաֆիկական քարտերի համար։"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Ընտրված գրաֆիկական սարքավորումը ժամանակավորապես հասանելի չէ փաթեթների պահոցից"
-
-msgid "The driver refused the power limit"
-msgstr "Ջայրեն — Ուժ սահման չեն"
-
-msgid "Could not read back the power limit"
-msgstr "Ընթերցել — Ուժ սահման չկա"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Ապարատային — Ուժ սահման չեն"
-
-msgid "Power limits are busy"
-msgstr "Ուժ սահմաններ — չեն"
-
-msgid "This power limit is no longer available"
-msgstr "Այս ուժ սահմանը այլևս անհասանելի է"
-
-msgid "There is no original power limit to restore"
-msgstr "Բնօրինակ ուժ սահմանի վերականգնում չկա"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Ուժ սահմանը չի գտնվում է մատամուշումներում"
-
-msgid "Could not save the original power limit"
-msgstr "Չհաջովէց կարդալ բնօրինակ ուժ սահմանը պահպանել"
-
-msgid "The power management tool failed"
-msgstr "Սնուցման կառավարում ծրագիրը ձախողվեց"
-
-msgid "The power management tool timed out"
-msgstr "Սնուցման կառավարում ծրագիրը լրացել է"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU դրայվերը հասանելի չեն"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft և OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft և Blender"
-
-msgid "Photography & Design"
-msgstr "Լուսանկարչություն և դիզայն"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft և VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Էջադրում և հրատարակում"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft և PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Տեսանյութ, անիմացիա և ձայն"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft և LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD և արտադրություն"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft և MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Գրասենյակ և արտադրողականություն"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft և NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Պատուհանի անվավեր կանոն"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Ստեղնաշարի անվավեր կամ կրկնվող դյուրանցում"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR-ն միացնելուց առաջ անջատեք 6-բիթանոց գույնը"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Պահանջված գունային ռեժիմն այս էկրանին հասանելի չէ"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRRը կարավարումը այսը կոմպոզիտորըովը ճիը հասըելինիը"

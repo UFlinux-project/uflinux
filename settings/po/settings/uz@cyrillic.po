@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "Вазифалар панели"
 
+msgid "Desktop layout"
+msgstr "Иш столи жойлашўви"
+
 msgid "Search box"
 msgstr "Қидирув қутиси"
 
@@ -24,11 +27,23 @@ msgstr "Қидирув белгиси"
 msgid "Hidden"
 msgstr "Яширин"
 
+msgid "Search"
+msgstr "Қидириш"
+
+msgid "Overview button"
+msgstr "Тепадан кўриниш тугмаси"
+
+msgid "Show desktop button"
+msgstr "Иш столи тугмасини кўрсатиш"
+
 msgid "Current desktop"
 msgstr "Ҳозирги иш столи"
 
 msgid "All desktops"
 msgstr "Барча иш столлари"
+
+msgid "Running apps"
+msgstr "Ишлаётган дастурлар"
 
 msgid "Search in Start and the taskbar"
 msgstr "Бошлаш ва вазифалар панелида қидириш"
@@ -40,14 +55,36 @@ msgstr ""
 "Қидирув UFlinux Файлларни талаб қилади. Мазмун мосликлари фақат мазмун "
 "индекслаштириши йўлга қўйилган папкаларга чекланади."
 
+msgid "Show search in Start menu"
+msgstr "Бошлаш мениюсида қидирувни кўрсатиш"
+
+msgid "Include files"
+msgstr "Файлларни қўшиш"
+
+msgid "Include hidden files"
+msgstr "Яширин файлларни қўшиш"
+
+msgid "Search file contents"
+msgstr "Файл мазмунини қидириш"
+
 msgid "Virtual desktops"
 msgstr "Виртуал иш столлари"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Ойналарни Супер+Cтрл+Шифт+Лефт ёки Риғт билан иш столлари орасида кўчиринг."
 
 msgid "Dynamic"
 msgstr "Динамик"
 
 msgid "Single desktop"
 msgstr "Ягона иш столи"
+
+msgid "Desktops"
+msgstr "Иш столлари"
+
+msgid "Open Overview from a hot corner"
+msgstr "Иссиқ бурчакдан Тепадан кўринишни очинг"
 
 msgid "Top left"
 msgstr "Юқори чап"
@@ -61,8 +98,25 @@ msgstr "Пастки чап"
 msgid "Bottom right"
 msgstr "Пастки о‘нг"
 
+msgid "Hot corner"
+msgstr "Иссиқ бурчак"
+
 msgid "Corner delay (ms)"
 msgstr "Бурчак кечикishi (мс)"
+
+msgid "Performance"
+msgstr "Ишчанлик"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Фаол дастурга юклама пайтида кўпроқ CPU вақти беринг ва қўллаб-"
+"қувватланадиган GPUlarda тўлиқ экранли дастурлар учун видео хотирани ҳимоя "
+"қилинг."
+
+msgid "Prioritize the active app"
+msgstr "Фаол иловага устуворлик бериш"
 
 msgid "Motion"
 msgstr "Ҳаракат"
@@ -79,18 +133,256 @@ msgstr "Устида"
 msgid "Off"
 msgstr "Ўчган"
 
+msgid "Reduced motion"
+msgstr "Қисқартилган ҳаракат"
+
 msgid "Animations"
 msgstr "Анимациялар"
+
+msgid "Slow"
+msgstr "Секин"
+
+msgid "Standard"
+msgstr "Андоза"
+
+msgid "Fast"
+msgstr "Тез"
+
+msgid "Animation speed"
+msgstr "Анимация тезлиги"
+
+msgid "Open windows"
+msgstr "Окналарни очиш"
+
+msgid "Close windows"
+msgstr "Окналарни ёпиш"
+
+msgid "Minimize and restore"
+msgstr "Минимизация ва тиклаш"
+
+msgid "Switch desktops"
+msgstr "Иш жойларини алмаштириш"
+
+msgid "Overview"
+msgstr "Тепадан кўриниш"
+
+msgid "Move and resize windows"
+msgstr "Ойналарни коʻчириш ва оʻлчамини оʻзгартириш"
+
+msgid "Shell popups"
+msgstr "Қават поп-аплари"
+
+msgid "Show desktop"
+msgstr "Иш столини кўрсатиш"
+
+msgid "Window snapping"
+msgstr "Окноларни қисқа қилиш"
+
+msgid "Minimize window"
+msgstr "Ойнани кичрайтириш"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Файллар"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "Мосламалар"
+
+msgid "Keyboard shortcuts"
+msgstr "Клавиатура қисқалашлари"
+
+msgid "Restore Defaults"
+msgstr "Стандартларни тиклаш"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Супер, Cтрл ёки Алт иштирокида янги қисқалашма босинг. Бекор қилиш учун Эсc "
+"тугмасини босинг."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Бекор қилиш"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Бу қисқалашма аллақачон банд. Бошқа комбинацияни синаб кўринг."
+
+msgid "Window rules"
+msgstr "Ойна қоидалари"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Дастурлар қаерда очилишини танланг. Ҳар бир янги ойнага биринчи мос қоида "
+"қўлланади."
+
+msgid "New Rule"
+msgstr "Янги қоида"
+
+msgid "Remove rule"
+msgstr "Қоидани ўчириш"
+
+msgid "Desktop"
+msgstr "Иш столи"
+
+msgid "Default position"
+msgstr "Стандарт жойлашув"
+
+msgid "Centered"
+msgstr "Марказда"
+
+msgid "Maximized"
+msgstr "Катталаштирилган"
+
+msgid "Full screen"
+msgstr "Тўлиқ экран"
+
+msgid "Always on top"
+msgstr "Доимо устида"
+
+msgid "New Window Rule"
+msgstr "Янги ойна қоидаси"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Дастур идентификаторини ёки Х11 ойна синфини киритинг. Ихтиёрий майдонларни "
+"бўш қолдирсангиз, ҳар қандай сарлавҳа ёки дисплейга мос келади."
+
+msgid "Application ID"
+msgstr "Дастур идентификатори"
+
+msgid "Title contains"
+msgstr "Сарлавҳа таркибида"
+
+msgid "Display connector"
+msgstr "Дисплей улагичи"
+
+msgid "Open as"
+msgstr "Қандай очиш"
+
+msgid "0 uses the current desktop"
+msgstr "0 жорий иш столини ишлатади"
+
+msgid "Add Rule"
+msgstr "Қоида қўшиш"
+
+msgid "Power saving"
+msgstr "Қувват тежаш"
+
+msgid "High performance"
+msgstr "Юқори унумдорлик"
+
+msgid "Graphics cards"
+msgstr "График карталар"
+
+msgid "Integrated graphics"
+msgstr "Ўрнатилган графика"
+
+msgid "Discrete graphics"
+msgstr "Алоҳида графика"
+
+msgid "Graphics processor"
+msgstr "График протсессор"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU танлаш учун камида иккита мос график карта керак. Ҳозирда дастурлар "
+"тизим стандартидан фойдаланади."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr ""
+"Айрим графика драйверларида алоҳида картани танлаш қўллаб-қувватланмайди."
+
+msgid "Application preferences"
+msgstr "Дастур параметрлари"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Танланган GPU ишлатилиши учун дастурни бутунлай ёпиб, қайта очинг. Айрим "
+"дастурлар график картани ўзи танлайди."
+
+msgid "Customized"
+msgstr "Созланган"
+
+msgid "Search applications"
+msgstr "Дастурларни қидириш"
+
+msgid "No matching applications"
+msgstr "Мос дастур топилмади"
+
+msgid "Reset to Automatic"
+msgstr "Автоматикга қайтариш"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (фойдаланувчи)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (тизим)"
+
+msgid "Native"
+msgstr "Асл"
+
+msgid "System default"
+msgstr "Тизим стандарти"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU мавжуд эмас · Автоматик ишлатилмоқда"
+
+msgid "Specific GPU"
+msgstr "Аниқ GPU"
+
+msgid "Desktop rendering"
+msgstr "Иш столни кўрсатиш"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER бу афзалликни бекор қилади. Ўз танловингиздан "
+"фойдаланиш учун онсиз киринг."
+
+msgid "Adaptive (default)"
+msgstr "Мослашувчан (стандарт)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Тез орада"
+
+msgid "Frame scheduler"
+msgstr "Кадр режалаштиргич"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Mutter'нинг ички кадр вақтидан фойдаланинг."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Рендерлашни имкон борича эрта бошланг. Бу киритиш кечиқишини ошириши мумкин."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Вақтни ҳар бир экраннинг янгиланиш тезлигига мосланг ва тушиб қолган "
+"кадрлардан тикланг."
+
+msgid "Applications"
+msgstr "Дастурлар"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA Графика"
 
 msgid "Date & Time"
 msgstr "Сана ва вақт"
 
 msgid "Restore system defaults"
 msgstr "Тизимнинг стандарт созламаларини тиклаш"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Бекор қилиш"
 
 msgid "Apply"
 msgstr "Қўллаш"
@@ -175,6 +467,21 @@ msgstr "Ўқиш"
 msgid "Monitor information"
 msgstr "Монитор маълумотлари"
 
+msgid "Manufacturer"
+msgstr "Ишлаб чиқарувчи"
+
+msgid "Model"
+msgstr "Модель"
+
+msgid "Serial number"
+msgstr "Серия рақами"
+
+msgid "Connector"
+msgstr "Улаггич"
+
+msgid "Device"
+msgstr "Қурилма"
+
 msgid "MCCS version"
 msgstr "MCCS версияси"
 
@@ -192,6 +499,9 @@ msgstr "Иш столи аниқлиги ва янгиланиш тезлиги"
 
 msgid "Desktop variable refresh rate"
 msgstr "Иш столининг ўзгарувчан янгиланиш тезлиги"
+
+msgid "Unavailable on this connection"
+msgstr "Ушбу уланишда мавжуд эмас"
 
 msgid "Desktop HDR status"
 msgstr "Иш столининг HDR ҳолати"
@@ -246,7 +556,6 @@ msgstr "Ушбу профил бошқа монитор учун"
 msgid "Restore monitor profile?"
 msgstr "Монитор профили тиклансинми?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "Тиклаш тўхтагунча {applied} бошқарув элементи қўлланди. {error}"
 
@@ -271,6 +580,36 @@ msgstr "Графика драйвери"
 msgid "Install the NVIDIA driver"
 msgstr "NVIDIA драйверини ўрнатиш"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "Аниқланган NVIDIA карталарига ҳеч қандай графика драйвери боғланмаган."
+
+msgid "{driver} is in use."
+msgstr "{driver} ишлатилмоқда."
+
+msgid "Driver for the next boot"
+msgstr "Кеийнги юкланиш учун драйвер"
+
+msgid "Apply driver selection"
+msgstr "Драйвер танловини қўллаш"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA аниқланган ҳар бир NVIDIA графика картасини қўлламайди."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER аниқланган ҳар бир NVIDIA графика картаси учун ҳали малакаланмаган."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER пакет омборидан вақтинча мавжуд эмас."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr "NVDRIVER экспериментал. Стандарт ядро Илғор параметрларда мавжуд."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER версияси {version}"
+
 msgid "GPU unlock"
 msgstr "GPU қулфидан чиқариш"
 
@@ -290,6 +629,9 @@ msgstr "NVIDIA график картаси"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "NVIDIA очиқ ядро модулини қўллаб-қувватлайди"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Мерос NVIDIA графикаси"
 
 msgid "GPU unlock working"
 msgstr "GPU қулфини очиш ишламоқда"
@@ -319,7 +661,6 @@ msgstr "Драйверни олиб ташлаш ва стандарт ядро�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "Ушбу компьютерда NVIDIA график картаси топилмади."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -334,7 +675,6 @@ msgstr ""
 "NVIDIA график картаси топилди, аммо бу компьютер учун эълон қилинган NVIDIA "
 "драйвери йўқ."
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -354,28 +694,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Драйвер ўрнатилган. Якунлаш учун қайта ишга туширинг."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " {count} график картада"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " {count} график картада"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIA драйвери{version} ишлатилмоқда{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Драйвер ўрнатилган, аммо унинг ядро модуллари юкланмаган."
 
-#, rust-format
 msgid " version {version}"
 msgstr " версия {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveau'да қолиши керак бўлган карталар: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "PCI ID {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · қурилма ID {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -447,6 +788,9 @@ msgstr ""
 "Юклаш менюсида тиклаш режими, батафсил журнал билан ишга тушириш ва "
 "микродастур созламалари мавжуд."
 
+msgid "Show the boot menu"
+msgstr "Боот менюсини кўрсат"
+
 msgid "The menu will appear at the next restart."
 msgstr "Меню кейинги қайта ишга туширишда кўринади."
 
@@ -456,11 +800,9 @@ msgstr "Кейинги қайта ишга туширишда меню кўрс�
 msgid "The boot entries could not be read."
 msgstr "Юклаш ёзувларини ўқиб бўлмади."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Созланган: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -468,11 +810,91 @@ msgstr ""
 "Созланган: {state}. Тизим ҳали ҳам {running} вақтинчалик ечимлар билан "
 "ишлаяпти; ўзгаришни қўллаш учун қайта ишга туширинг."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr ""
 "Созланган: {state}. Тизим {running} вақтинчалик ечимлар билан ишлаяпти."
+
+msgid "Mouse"
+msgstr "Сичқон"
+
+msgid "Touchpad"
+msgstr "Сенсор панел"
+
+msgid "Trackpoint"
+msgstr "Траcкпоинт"
+
+msgid "Trackball"
+msgstr "Траcкбалл"
+
+msgid "Graphics Tablet"
+msgstr "Графика планшет"
+
+msgid "No pointing devices connected"
+msgstr "Улаганган кўрсаткич қурилмаси йўқ"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "Ушбу сеансда маҳаллий кўрсаткич қурилмалари мавжуд эмас"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Қалам киритишини композитор бошқаради."
+
+msgid "Connected mice"
+msgstr "Уланган сичқонлар"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"Ушбу сичқонни алоҳида аниқлаб бўлмагани учун стандарт созламалар ишлатилади."
+
+msgid "Pointer"
+msgstr "Курсор"
+
+msgid "Scrolling"
+msgstr "Айлантириш"
+
+msgid "Buttons and tapping"
+msgstr "Тугмалар ва босиш"
+
+msgid "Buttons"
+msgstr "Тугмалар"
+
+msgid "Flat"
+msgstr "Текис"
+
+msgid "Adaptive"
+msgstr "Мослашувчан"
+
+msgid "Device default"
+msgstr "Қурилма стандарт"
+
+msgid "Acceleration profile"
+msgstr "Тезланиш профили"
+
+msgid "Pointer speed"
+msgstr "Курсор тезлиги"
+
+msgid "Scroll speed"
+msgstr "Айлантириш тезлиги"
+
+msgid "Natural scrolling"
+msgstr "Табиий айлантириш"
+
+msgid "Left-handed buttons"
+msgstr "Чап қўллилар тугмалари"
+
+msgid "Middle-click emulation"
+msgstr "Ўртача босишни тақлид қилиш"
+
+msgid "Tap to click"
+msgstr "Босиш учун босинг"
+
+msgid "Disable while typing"
+msgstr "Ёзаётганда ўчириш"
+
+msgid "Use shared setting"
+msgstr "Умумий созламадан фойдаланиш"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -484,6 +906,34 @@ msgstr "Файллар ва ҳужжатлар"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "Ахборот воситалари"
+
+msgid "Web browser"
+msgstr "Веб-браузер"
+
+msgid "Email"
+msgstr "Электрон почта"
+
+msgid "File manager"
+msgstr "Файллар бошқарувчиси"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Матн"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Расмлар"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Мусиқа"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Видео"
 
 msgid "No application installed"
 msgstr "Ҳеч қандай дастур ўрнатилмаган"
@@ -540,7 +990,6 @@ msgstr "Тармоқ ва захира серверлар"
 msgid "No time server is currently configured."
 msgstr "Ҳозирча вақт сервери созланмаган."
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -549,6 +998,9 @@ msgstr ""
 "{servers}\n"
 "ConnMan аввал уланган тармоқ эълон қилган серверлардан, сўнг ўзининг "
 "созланган захира рўйхатидан фойдаланади."
+
+msgid "Automatic date and time"
+msgstr "Автоматик сана ва вақт"
 
 msgid "Time zone"
 msgstr "Вақт минтақаси"
@@ -576,6 +1028,15 @@ msgstr ""
 msgid "Local time"
 msgstr "Маҳаллий вақт"
 
+msgid "Hour"
+msgstr "Соат"
+
+msgid "Minute"
+msgstr "Минут"
+
+msgid "Second"
+msgstr "Секунд"
+
 msgid "Set date and time"
 msgstr "Сана ва вақтни белгилаш"
 
@@ -602,6 +1063,9 @@ msgstr "Планка"
 
 msgid "Style"
 msgstr "Услуб"
+
+msgid "Window previews"
+msgstr "Ойналарнинг кичик кўринишлари"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Вазифалар панелида ва Alt+Tab да миниатюраларни кўрсатиш."
@@ -685,7 +1149,6 @@ msgstr "бирорта принтер созланмаган"
 msgid "1 printer is configured"
 msgstr "1 принтер созланган"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} принтер созланган"
 
@@ -695,11 +1158,9 @@ msgstr "бирорта сканер аниқланмади"
 msgid "1 scanner detected"
 msgstr "1 сканер аниқланди"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} сканер аниқланди"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Чоп этиш ёқилган, {printers}, {scanners}."
 
@@ -737,6 +1198,9 @@ msgstr " · ишларни қабул қилмаяпти"
 msgid "Print test page"
 msgstr "Синаб босма саҳифасини чоп этиш"
 
+msgid "UFLinux test page"
+msgstr "UFLinux синов саҳифаси"
+
 msgid "Pause"
 msgstr "Пауза"
 
@@ -750,7 +1214,6 @@ msgstr "Анъанавий қилиш"
 msgid "Remove"
 msgstr "Олиб ташлаш"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -842,6 +1305,13 @@ msgstr "Манзил талаб қилинади"
 msgid "The address cannot contain spaces"
 msgstr "Манзилда бўш жой бўлмаслиги керак"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Манзил ipp://, https://, socket://, lpd://, smb://, dnssd:// ёки hp: билан "
+"бошланиши керак"
+
 msgid "Desktop sharing"
 msgstr "Иш юзи улаштириш"
 
@@ -884,7 +1354,6 @@ msgstr "Ҳолатни янгилаш"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight жуфтлаштириш PIN кодини қайтармади."
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -907,7 +1376,6 @@ msgstr "Moonlight ўчирилган"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Moonlight'дан фойдаланиш учун uflinux-rds-moonlight'ни ўрнатинг."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} манзилидан улаш сўрови"
 
@@ -917,19 +1385,20 @@ msgstr "Moonlight дастурида кўрсатилган PIN"
 msgid "Enter client PIN"
 msgstr "Мижоз дастурининг PIN кодини киритинг"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "{client} мижозининг рухсатини бекор қилиш"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Бу тизимда Масофавий иш столи хизмати ўрнатилмаган."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Масофавий иш столи ёқилган, {port} портида уланишларни қабул қилмоқда."
 
 msgid "Remote Desktop is off."
 msgstr "Масофавий иш столи ўчирилган."
+
+msgid "Share this desktop"
+msgstr "Ушбу иш юзаини улашиш"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1027,7 +1496,6 @@ msgstr "RemoteFXга рухсат бериш"
 msgid "Hardware acceleration"
 msgstr "Аппарат тежовчанлиги"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Қурилма кодлагичи топилди: {device}."
 
@@ -1068,7 +1536,6 @@ msgstr "Сессияни тугатиш"
 msgid "Native client"
 msgstr "Асл мижоз"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since}дан бери уланган"
 
@@ -1156,7 +1623,6 @@ msgstr "Орқа қисм"
 msgid "GPU screen recorder"
 msgstr "GPU экран ёзувчиси"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1178,9 +1644,6 @@ msgstr "Ёзувчи текширилмоқда…"
 msgid "Refresh"
 msgstr "Янгилаш"
 
-msgid "Keyboard shortcuts"
-msgstr "Клавиатура қисқалашлари"
-
 msgid "Open the capture tool"
 msgstr "Тасвирга олиш воситасини очиш"
 
@@ -1195,10 +1658,6 @@ msgstr "Матнни экранга автоматик мослаштириш"
 
 msgid "Align letters to pixels for small text"
 msgstr "Кичик матн учун ҳарфларни пикселларга текислаш"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Матн"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "Ўзгаришларни кўриш учун айрим иловаларни қайта очиш керак."
@@ -1228,8 +1687,290 @@ msgstr "Матнни кўриб чиқиш"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "Тез юрудиган жигарранг тулки дангаса итнинг устидан сакраб ўтади."
 
-msgid "Window snapping"
-msgstr "Окноларни қисқа қилиш"
+msgid "Blue"
+msgstr "Кўк"
+
+msgid "Teal"
+msgstr "Фируз"
+
+msgid "Green"
+msgstr "Яшил"
+
+msgid "Yellow"
+msgstr "Сариқ"
+
+msgid "Orange"
+msgstr "Тўқ сариқ"
+
+msgid "Red"
+msgstr "Қизил"
+
+msgid "Pink"
+msgstr "Пушти"
+
+msgid "Purple"
+msgstr "Сийоҳранг"
+
+msgid "Slate"
+msgstr "Шифер ранги"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr ""
+"Мавзу қўлланди. Рангларни янгилаш учун дастурлар ва браузерни қайта очинг."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Ўз ҳолига қайтариш"
+
+msgid "Accent color"
+msgstr "Урғу ранги"
+
+msgid "Themes"
+msgstr "Мавзулар"
+
+msgid "Custom themes"
+msgstr "Махсус мавзулар"
+
+msgid "Duplicate"
+msgstr "Нусха яратиш"
+
+msgid "Edit"
+msgstr "Таҳрирлаш"
+
+msgid "Import…"
+msgstr "Импорт қилиш…"
+
+msgid "Export…"
+msgstr "Экспорт қилиш…"
+
+msgid "Delete"
+msgstr "Ўчириш"
+
+msgid "Create theme"
+msgstr "Мавзу яратиш"
+
+msgid "Copy"
+msgstr "Нусха олиш"
+
+msgid "Blur and transparency"
+msgstr "Хиралик ва шаффофлик"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Юқори контраст вақтинча махсус ранглар ва хираликни ўчиради."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Ушбу мавзу доим тўлиқ фон ишлатади."
+
+msgid "This theme always uses transparency."
+msgstr "Ушбу мавзу доим шаффофлик ишлатади."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr ""
+"Панеллар ва қўллаб-қувватланадиган бошқарув элементлари ортидаги фонни "
+"юмшатинг."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Аппарат хиралиги мавжуд бўлгунига қадар ягона рангли фон ишлатилади."
+
+msgid "Flatpak themes"
+msgstr "Flatpak мавзулари"
+
+msgid "Restore default theme"
+msgstr "Стандарт мавзуни тиклаш"
+
+msgid "Delete this theme?"
+msgstr "Ушбу мавзу ўчирилсинми?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Иш столи стандарт палитрага қайтади."
+
+msgid "UFlinux themes"
+msgstr "UFlinux мавзулари"
+
+msgid "Choose a local file."
+msgstr "Маҳаллий файлни танланг."
+
+msgid "Invalid theme file"
+msgstr "Мавзу файли нотўғри"
+
+msgid "Custom theme"
+msgstr "Махсус мавзу"
+
+msgid "Name"
+msgstr "Ном"
+
+msgid "Follow system"
+msgstr "Тизимга бўйсуниш"
+
+msgid "Always on"
+msgstr "Доим ёқилган"
+
+msgid "Always off"
+msgstr "Доим ўчирилган"
+
+msgid "Transparency"
+msgstr "Шаффофлик"
+
+msgid "Light"
+msgstr "Ёрқин"
+
+msgid "Dark"
+msgstr "Қоронғи"
+
+msgid "Window"
+msgstr "Ойна"
+
+msgid "View"
+msgstr "Кўриниш"
+
+msgid "Sidebar"
+msgstr "Ён панел"
+
+msgid "Header bar"
+msgstr "Сарлавҳа панели"
+
+msgid "Card"
+msgstr "Карта"
+
+msgid "Window transparency (%)"
+msgstr "Ойна шаффофлиги (%)"
+
+msgid "Window background"
+msgstr "Ойна фони"
+
+msgid "Main content"
+msgstr "Асосий контент"
+
+msgid "Sidebar transparency (%)"
+msgstr "Ён панель шаффофлиги (%)"
+
+msgid "Header bars"
+msgstr "Сарлавҳа панеллари"
+
+msgid "Cards"
+msgstr "Карталар"
+
+msgid "Dialogs"
+msgstr "Диалоглар"
+
+msgid "Buttons and inputs"
+msgstr "Тўгмалар ва киритишлар"
+
+msgid "Desktop transparency (%)"
+msgstr "Иш столи шаффофлиги (%)"
+
+msgid "Start menu"
+msgstr "Бошлаш мениюси"
+
+msgid "Quick settings"
+msgstr "Тез созламалар"
+
+msgid "Menus and popovers"
+msgstr "Менйўлар ва қалқиб чиқўвчилар"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "Хабарнома"
+
+msgid "Volume and brightness"
+msgstr "Овоз баландлиги ва йорқинлик"
+
+msgid "Overview and snap layouts"
+msgstr "Ўмўмий коʻриниш ва йопиштириш жойлашўвлари"
+
+msgid "Lock and sign-in cards"
+msgstr "Қўлф ва кириш карталари"
+
+msgid "Reset transparency levels"
+msgstr "Шаффофлик даражаларини тиклаш"
+
+msgid "Save and apply"
+msgstr "Сақлаш ва қўллаш"
+
+msgid "That theme name is already in use."
+msgstr "Бу мавзу номи аллақачон банд."
+
+msgid "The theme library is full."
+msgstr "Мавзулар кутубхонаси тўлган."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Мавзуларни Flatpak дастурларига қўллаш"
+
+msgid "No Flatpak apps installed."
+msgstr "Ҳеч қандай Flatpak дастури ўрнатилмаган."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr ""
+"GTK 3 услублари тўлиқ ишлаши учун ҳар икки adw-гтк3 Flatpak мавзусини "
+"ўрнатинг."
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak дастурлари рўйхатини олишнинг иложи бўлмади."
+
+msgid "Sign-in theme"
+msgstr "Кириш экрани мавзуси"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Бу ҳамма учун маҳаллий ва Moonlight орқали киришга тааллуқли. Махсус ранглар "
+"ушбу қурилмага нусхаланади."
+
+msgid "Theme"
+msgstr "Мавзу"
+
+msgid "Sign-in theme saved"
+msgstr "Кириш экрани мавзуси сақланди"
+
+msgid "Desktop layout applied"
+msgstr "Иш столи жойлашўви қоʻлланди"
+
+msgid "Bottom"
+msgstr "Паст"
+
+msgid "Left"
+msgstr "Чап"
+
+msgid "Right"
+msgstr "Ўнг"
+
+msgid "Top"
+msgstr "Йўқори"
+
+msgid "Dock position"
+msgstr "Доcк жойлашўви"
+
+msgid "Taskbar position"
+msgstr "вазифалар панели жойлашўви"
+
+msgid "Automatically hide dock"
+msgstr "доcкни автоматик йашириш"
+
+msgid "Global menu"
+msgstr "Ўмўмий менйў"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Қо'ллаб-қўвватланадиган дастўр менйўларини йўқори панелда ко'рсатиш"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Ойнани юқорининг марказига суринг ва плитка устида қўийб юборинг. "
+"Катталаштириш учун юқори қирранинг бошқа жоийга суринг."
+
+msgid "Tiling flyout"
+msgstr "Қоплаш очилмаси"
+
+msgid "Show drag indicator"
+msgstr "Тортмоқ кўрсатгичини кўрсатиш"
+
+msgid "Placement preview"
+msgstr "Жойлаштириш режаси"
+
+msgid "Enable keyboard shortcut"
+msgstr "Клавиатура ёрлиҳини ёқиш"
 
 msgid "Low"
 msgstr "Паст"
@@ -1248,14 +1989,14 @@ msgstr "Фаоллаштириш сезгирлиги"
 msgid "Window gaps"
 msgstr "Ойналар орасидаги бўш жойлар"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Ёпиштирилган ойналар атрофидаги бўш жой, мантиқий пикселларда"
+
 msgid "Layouts"
 msgstr "Жойлашувлар"
 
 msgid "New Layout"
 msgstr "Янги жойлашув"
-
-msgid "Restore Defaults"
-msgstr "Стандартларни тиклаш"
 
 msgid "Restore default layouts and settings?"
 msgstr "Стандарт жойлашувлар ва созламалар тиклансинми?"
@@ -1266,7 +2007,9 @@ msgstr "Бу махсус макетларингизни олиб ташлайд
 msgid "Restore"
 msgstr "Тиклаш"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout} кўрсатиш"
+
 msgid "{layout} options"
 msgstr "{layout} вариантлари"
 
@@ -1278,6 +2021,12 @@ msgstr "Кейинроқ кўчириш"
 
 msgid "Delete layout?"
 msgstr "Тартиб ўчирилсинми?"
+
+msgid "Tile {number}"
+msgstr "Плитка {нўмбер}"
+
+msgid "Divider {number}"
+msgstr "Боʻлинўвчи {нўмбер}"
 
 msgid "Edit Layout"
 msgstr "Жойлашувни таҳрирлаш"
@@ -1298,10 +2047,6 @@ msgstr "Плитка ёки бўлинувчи"
 
 msgid "Divider position in percent"
 msgstr "Бўлинувчи жойлашуви фоизда"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Ўз ҳолига қайтариш"
 
 msgid "Merge"
 msgstr "Бирлаштириш"
@@ -1346,9 +2091,6 @@ msgstr "Кириш экранида фойдаланувчи ҳисоблари�
 
 msgid "Administrator"
 msgstr "Администратор"
-
-msgid "Standard"
-msgstr "Андоза"
 
 msgid "No local profile"
 msgstr "Маҳаллий профиль йўқ"
@@ -1452,7 +2194,6 @@ msgstr "Махфий сўзлар мос келмади."
 msgid "The current password is too long."
 msgstr "Жорий махфий сўз жуда узун."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1466,7 +2207,6 @@ msgstr "Ушбу файллар бутунлай ўчирилсинми?"
 msgid "Delete Files"
 msgstr "Файлларни ўчириш"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Администратор {path} жойидаги файлларни тиклаб бера олади."
 
@@ -1503,18 +2243,26 @@ msgstr "Башқа қидиришдан фойдаланиб кўринг."
 msgid "This setting is unavailable on this device."
 msgstr "Бу созлама бу қурилмада мавжуд эмас."
 
+msgid "Connectivity"
+msgstr "Уланувчанлик"
+
+msgid "Personalization"
+msgstr "Шахсийлаштириш"
+
+msgid "System"
+msgstr "Тизим"
+
 msgid "Applying…"
 msgstr "Қўллаш"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "Мосламалар"
 
 msgid "Search settings"
 msgstr "Созламаларни қидириш"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Дераза оралиқлари 0 дан 128 пиксгача бўлиши керак"
+
+msgid "Incoming"
+msgstr "Кирлаётган"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Блуетоотҳ хизматларини қидириш учун сдптоол керак"
@@ -1572,9 +2320,6 @@ msgstr "WebP"
 
 msgid "Screen"
 msgstr "Экран"
-
-msgid "Window"
-msgstr "Ойна"
 
 msgid "Area"
 msgstr "Майдон"
@@ -1709,6 +2454,9 @@ msgstr "Бу компьютер"
 msgid "Recycle Bin"
 msgstr "Чиқиндилар қутиси"
 
+msgid "Unknown theme or accent"
+msgstr "Мавзу ёки урғу номаълум"
+
 msgid "Text Document"
 msgstr "Матн ҳужжати"
 
@@ -1796,7 +2544,6 @@ msgstr "Фойдаланувчининг D-Bus сессияси мавжуд э�
 msgid "Applications could not be loaded"
 msgstr "Дастурлар юкланмади"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Созламалар очилмади: {error}"
 
@@ -1835,12 +2582,20 @@ msgstr "Файлларда кўрсатиш"
 msgid "Move to Trash"
 msgstr "Чиқиндилар қутисига олиб ташлаш"
 
+msgid "More"
+msgstr "Коʻпроқ"
+
+msgid "Missing panel name"
+msgstr "Панел номи йо'қ"
+
+msgid "Unknown panel: {panel}"
+msgstr "Номаʼлўм панел: {панел}"
+
 msgid "Desktop is shutting down"
 msgstr "Иш столи ёпилмоқда"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "Хабарнома"
+msgid "UFlinux Desktop"
+msgstr "Ўфлинўх Иш столи"
 
 msgid "Do Not Disturb"
 msgstr "Алдамаслик"
@@ -1863,16 +2618,83 @@ msgstr "Йиғиш"
 msgid "Mute banners from this app"
 msgstr "Бу илованинг баннерларини ўчириш"
 
+msgid "On-screen display"
+msgstr "Экранда кўрсатиш"
+
+msgid "Built-in display"
+msgstr "Ўрнатилган экран"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Товуш"
+
+msgid "Volume"
+msgstr "Овоз баландлиги"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Ёруғлик"
+
 msgid "Search apps and files"
 msgstr "Дастурлар ва файлларни қидириш"
 
 msgid "Search apps"
 msgstr "Дастурларни қидириш"
 
+msgid "Rename folder"
+msgstr "Папка номини оʻзгартириш"
+
+msgid "Back"
+msgstr "Орқага"
+
+msgid "Show applications"
+msgstr "Дастўрларни коʻрсатиш"
+
+msgid "New window"
+msgstr "Янги ойна"
+
+msgid "Unpin from taskbar"
+msgstr "Вазифа панелидан ажратиш"
+
+msgid "Pin to taskbar"
+msgstr "Вазифа панелига бекиштириш"
+
+msgid "Remove from folder"
+msgstr "Папжкадан о'чириш"
+
+msgid "Remove folder"
+msgstr "Папжкани о'чириш"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Files and folders"
+msgstr "Файллар ва папкалар"
+
+msgid "Could not open file"
+msgstr "Файлни очиб бўлмади"
+
+msgid "Searching…"
+msgstr "Қидириляпти..."
+
+msgid "No results"
+msgstr "Натижалар топилмади"
+
+msgid "Close"
+msgstr "Ёпиш"
+
+msgid "The application layout changed on disk"
+msgstr "Дастўр жойлашўви дискда оʻзгарган"
+
+msgid "Could not save application layout"
+msgstr "Дастўр жойлашўвини сақлаб бо'лмади"
+
+msgid "Application layout writer stopped"
+msgstr "Дастўр жойлашўви йозўвчиси тоʻхтади"
+
 msgid "Show 1 hidden icon"
 msgstr "1 яширилган белгини кўрсатиш"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Яширилган белгиларни кўрсатиш: {count}"
 
@@ -1882,26 +2704,19 @@ msgstr "Вазифалар панели загрузчикларини сақл�
 msgid "Application unavailable"
 msgstr "Илова мавжуд эмас"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id} топилмади. Қотириб қўйишни бекор қилиш учун белгисига сичқончанинг ўнг "
 "тугмасини босинг."
 
+msgid "Could not launch application"
+msgstr "Дастурни ишга тушириб бўлмади"
+
 msgid "Close window"
 msgstr "Ойнани ёпиш"
 
-msgid "New Window"
-msgstr "Янги ойна"
-
 msgid "Activate"
 msgstr "Фаоллаштириш"
-
-msgid "Unpin from taskbar"
-msgstr "Вазифа панелидан ажратиш"
-
-msgid "Pin to taskbar"
-msgstr "Вазифа панелига бекиштириш"
 
 msgid "Close all windows"
 msgstr "Барча ойналарни ёпиш"
@@ -1915,14 +2730,17 @@ msgstr "Бошлаш"
 msgid "Search (Super+S)"
 msgstr "Қидириш (Super+S)"
 
-msgid "Search"
-msgstr "Қидириш"
-
 msgid "Overview (Super+Tab)"
 msgstr "Тепадан кўриниш (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Иш столини кўрсат (Super+D)"
+
+msgid "Activities"
+msgstr "Ҳаракатлар"
+
+msgid "UFlinux Dock"
+msgstr "Ўфлинўх Доcк"
 
 msgid "Hidden icons"
 msgstr "Яширилган белгилар"
@@ -1933,7 +2751,6 @@ msgstr "Bluetooth ўчирилган"
 msgid "Bluetooth on"
 msgstr "Bluetooth ёқилган"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} уланган"
 
@@ -1949,14 +2766,26 @@ msgstr "Олдинги ойна"
 msgid "Next window"
 msgstr "Кейинги ойна"
 
-msgid "Stop recording"
-msgstr "Ёзувни тўхтатиш"
+msgid "Close {title}"
+msgstr "{титле} ойнасини йопиш"
+
+msgid "Preview of {title}"
+msgstr "{титле}ни ко'риб чиқиш"
 
 msgid "Pause recording"
 msgstr "Ёзувни паузага олиш"
 
+msgid "Stop recording"
+msgstr "Ёзувни тўхтатиш"
+
+msgid "Resume recording"
+msgstr "Ёзувни давом эттириш"
+
 msgid "Starting…"
 msgstr "Бошланиши…"
+
+msgid "Software encoding"
+msgstr "Дастурий кодлаш"
 
 msgid "Capture worker stopped"
 msgstr "Тасвирга олиш жараёни тўхтатилди"
@@ -1982,6 +2811,12 @@ msgstr "Юкланмоқда…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Кўрсаткич қурилмалари"
+
 msgid "Displays"
 msgstr "Дисплейлар"
 
@@ -1991,9 +2826,6 @@ msgstr "Товуш"
 
 msgid "Power"
 msgstr "Қувват"
-
-msgid "Performance"
-msgstr "Ишчанлик"
 
 msgid "Default Applications"
 msgstr "Стандарт дастурлар"
@@ -2008,9 +2840,6 @@ msgstr "Фойдаланувчилар"
 msgid "Appearance"
 msgstr "Ташқи кўриниши"
 
-msgid "Desktop"
-msgstr "Иш столи"
-
 msgid "Window Tiling"
 msgstr "Ойналарни жойлаштириш"
 
@@ -2019,9 +2848,6 @@ msgstr "Экранни олиб қўйиш"
 
 msgid "Remote Desktop"
 msgstr "Узоқдан иш юритадиган иш юритувчи"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA Графика"
 
 msgid "About"
 msgstr "Ҳақида"
@@ -2061,9 +2887,11 @@ msgstr ""
 "Созламалар хизматини ишга тушириб бўлмади. Сессия D-Bus'и ва хизмат пакетини "
 "текширинг."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "Иш столини авторизатсия қилиш агентини ишга тушириб бўлмади: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Уланиш энди мавжуд эмас"
 
 msgid "Loading settings…"
 msgstr "Созламалар юкланмоқда…"
@@ -2125,6 +2953,48 @@ msgstr "Қисман таржима қилинган · қолган матн и
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux таржима мавжуд бўлмаган жойларда инглизчадан фойдаланади"
 
+msgid "Invalid window list"
+msgstr "Ошна рољвати ното҃ри"
+
+msgid "Capture cancelled"
+msgstr "Экран расми бекор қилинди"
+
+msgid "Missing session object"
+msgstr "Сессия объекти йўқ"
+
+msgid "Missing stream object"
+msgstr "Оқим объекти йўқ"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire кадри мавжуд эмас"
+
+msgid "Invalid window crop"
+msgstr "Ойна кесуви ното'ғри"
+
+msgid "Frame exceeds capture limit"
+msgstr "Кадр олиш чегарасидан ошибди"
+
+msgid "Invalid window stride"
+msgstr "Ойна қадами нотўғри"
+
+msgid "Missing capture pipeline"
+msgstr "Тушириш канали йўқ"
+
+msgid "Missing frame sink"
+msgstr "Кадр қабул қилгич йўқ"
+
+msgid "No frame format"
+msgstr "Кадр формати йўқ"
+
+msgid "No frame"
+msgstr "Кадр йўқ"
+
+msgid "Invalid capture region"
+msgstr "Тушириш ҳудуди нотўғри"
+
+msgid "Truncated PipeWire frame"
+msgstr "ПайпВире кадри кесилган"
+
 msgid "Output"
 msgstr "Чиқариш"
 
@@ -2158,17 +3028,14 @@ msgstr "Чикиш ҳажми"
 msgid "Device profiles"
 msgstr "Қурилма профиллари"
 
-msgid "Applications"
-msgstr "Дастурлар"
-
 msgid "Applications using this device will appear here."
 msgstr "Ушбу қурилмадан фойдаланувчи дастурлар шу ерда кўринади."
 
 msgid "Mute application"
 msgstr "Дастурни овозсизлаштириш"
 
-msgid "Volume"
-msgstr "Овоз баландлиги"
+msgid "Mute"
+msgstr "Овозни ўчириш"
 
 msgid "Balance (left → right)"
 msgstr "Мувозанат (чап → ўнг)"
@@ -2181,9 +3048,6 @@ msgstr "Киритиш қурилмасини танланг"
 
 msgid "Choose output device"
 msgstr "Чиқариш қурилмасини танланг"
-
-msgid "Back"
-msgstr "Орқага"
 
 msgid "(selected)"
 msgstr "(танланган)"
@@ -2220,11 +3084,9 @@ msgstr "Радио ўчирилган · учоқ режимида эканли�
 msgid "No devices connected"
 msgstr "Урилган қурилмалар йўқ"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Урилган · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} та қурилма уланди"
@@ -2239,7 +3101,6 @@ msgstr "Қабул қилишни тўхтатиш"
 msgid "Receive Files"
 msgstr "Файлларни қабул қилиш"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device} билан жуфтланмоқда"
 
@@ -2315,12 +3176,8 @@ msgstr "Сарлавҳа ва олдиндан кўриш"
 msgid "Show"
 msgstr "Кўрсатиш"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Қурилма модули · {module}"
-
-msgid "Name"
-msgstr "Ном"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Rename"
@@ -2335,13 +3192,13 @@ msgstr "Қурилмага ишониш"
 msgid "Forget Device…"
 msgstr "Қурилмани унутиш…"
 
-msgid "Forget Device?"
-msgstr "Қурилмани унутасизми?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Бу жўрлаш ва сақланган параметрларни ўчиради. Қайта жўрлаш керак бўлади."
+
+msgid "Forget Device?"
+msgstr "Қурилмани унутасизми?"
 
 msgid "Forget Device"
 msgstr "Қурилмани унутиш"
@@ -2349,18 +3206,15 @@ msgstr "Қурилмани унутиш"
 msgid "Send via Bluetooth"
 msgstr "Bluetooth орқали юбориш"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} та файл учун уланган қурилмани танланг"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Аввал Bluetooth ни қўйинг ва қурилмани жўрланг."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · қувватланмоқда"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2378,9 +3232,6 @@ msgstr "Бирламчи қилиб белгилаш"
 
 msgid "Unmute"
 msgstr "Овозни ёқиш"
-
-msgid "Mute"
-msgstr "Овозни ўчириш"
 
 msgid "Refresh live readings"
 msgstr "Жонли ўқималарни янгилаш"
@@ -2421,7 +3272,6 @@ msgstr "Жўрлаш"
 msgid "Presets"
 msgstr "Тайёрланган параметрлар"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Охирги уланиш · {time}"
 
@@ -2527,6 +3377,11 @@ msgstr ""
 "параметр ўйнатиш оқилида қўлланилади. Улошув тайёрланган параметри охирги "
 "мос келадиган оқим ёпилганда қайтади."
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Ўшбў аниқлик ва йангилаш частотаси фақат битта йангилаш режимига "
+"рўхсатберади."
+
 msgid "Display layout"
 msgstr "Дисплей тартиби"
 
@@ -2573,6 +3428,26 @@ msgstr "Йўналиш"
 msgid "Variable refresh rate"
 msgstr "Ўзгарадиган янгиланиш частотаси"
 
+msgid "High dynamic range (HDR)"
+msgstr "Юқори динамик диапазон (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+"Ҳдр режими мавжўд емас. Дисплайпорт Мст йоқилган бо'лса, Сстни синабко'ринг."
+
+msgid "No HDR mode is available on this connection."
+msgstr "Ўшбў ўланишда мавжўд Ҳдр режими йо'қ."
+
+msgid "6-bit color (SDR only)"
+msgstr "6 битли ранг (фақат SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Айрим дисплейларда юқорироқ ўлчов ёки янгиланиш частотасига рухсат бериш "
+"учун ранг аниқлигини камайтириш."
+
 msgid "Position"
 msgstr "Жойлашув"
 
@@ -2585,14 +3460,9 @@ msgstr "Вертикал жойлашув"
 msgid "Apply display settings"
 msgstr "Дисплей созламаларини қўллаш"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Ёруғлик"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Бошқариладиган орқа ёруғлик ёки DDC/CI дисплей топилмади."
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2708,7 +3578,6 @@ msgstr "Алоқа қилиб бўлмади"
 msgid "Disconnected"
 msgstr "Уланиш узилган"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2722,6 +3591,15 @@ msgstr "Ушбу VPN уланиши олиб ташлансинми?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "Созламада [Interface] қиймати етишмаяпти"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "Созламада [пеер] қиймати йоʻқ"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Созламада [пеер] Ендпоинт йоʻқ"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[пеер] Ендпоинт қийматида ҳост йоʻқ"
+
 msgid "Import WireGuard configuration"
 msgstr "WireGuard созламасини импорт қилиш"
 
@@ -2734,7 +3612,6 @@ msgstr "Созлама UTF-8 матни бўлиши керак"
 msgid "The configuration file is too large"
 msgstr "Созлама файли жуда катта"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2792,7 +3669,6 @@ msgstr "Wi-Fi тarmoqlари топилмади"
 msgid "No wired connections"
 msgstr "Симли уланишлар йўқ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Яна {count} та тармоқ рўйхатда кўрсатилмаган"
@@ -2801,7 +3677,6 @@ msgstr[1] "Яна {count} та тармоқ рўйхатда кўрсатилм�
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификацияси"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} га уланиш"
 
@@ -2826,7 +3701,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Уланиш"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2903,7 +3777,6 @@ msgstr "Қўшимча йўллар…"
 msgid "Forget this connection"
 msgstr "Ушбу уланишни унутмоқ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -2979,14 +3852,12 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Йўлни олиб ташлаш"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} манзилига {gateway} орқали · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ушбу интерфейс учун фаол йўллар йўқ."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3002,6 +3873,17 @@ msgstr "Сертификат ёки махфий калидни импорт қ�
 
 msgid "Cannot read certificate"
 msgstr "Сертификатни ўқиб бўлмади"
+
+msgid "Certificate must be PEM text"
+msgstr "Сертификат Пем матни бо'лиши керак"
+
+msgid "Certificate file is too large"
+msgstr "Сертификат файли жўда катта"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Сертификат/клични ичга олиб бо'лмади; 128 Киб дан кичик Пем "
+"файлиданфойдаланинг"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоратив Wi-Fi"
@@ -3132,6 +4014,12 @@ msgstr ""
 "Ҳар бир амалгача дақиқалар. Ҳомол қилиш учун нолни ўрнатинг. Жонли сессия "
 "автоматик суспендияни ўтказиб юборади."
 
+msgid "Plugged in"
+msgstr "Тармоққа уланган"
+
+msgid "Battery"
+msgstr "Батарея"
+
 msgid "Dim backlight"
 msgstr "Орқа ёритишни хиралаштиринг"
 
@@ -3146,6 +4034,18 @@ msgstr "Уйқуга ўтиш бу тизимда мавжуд эмас."
 
 msgid "Apply inactivity settings"
 msgstr "Фаолсизлик параметрларини қўллаш"
+
+msgid "Checking whether this action is available…"
+msgstr "Бу амал мавжудлигини текширилмоқда…"
+
+msgid "Authorization may be required"
+msgstr "Авторизация талаб қилиниши мумкин"
+
+msgid "This action is unavailable on this system"
+msgstr "Бу амал бу тизимда мавжуд эмас"
+
+msgid "Session manager unavailable"
+msgstr "Сессия менежери мавжуд эмас"
 
 msgid "On battery"
 msgstr "Батареяда"
@@ -3165,6 +4065,47 @@ msgstr "Зарядланмоқда эмас"
 msgid "Unknown charge"
 msgstr "Номаълум заряд"
 
+msgid "CPU package {package}"
+msgstr "CPU пакети {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} қувват чегараси"
+
+msgid "Restore default"
+msgstr "Стандартни тиклаш"
+
+msgid "Restore original"
+msgstr "Аслини тиклаш"
+
+msgid "Power limits"
+msgstr "Қувват чегаралари"
+
+msgid "Checking device power limits…"
+msgstr "Қурилма қувват чегаралари текширилмоқда…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "Ушбу тизимда созланадиган қувват чегаралари топилмади."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"Firmware ёки қувват режимини ўзгартириш ушбу чегараларни тиклаши мумкин."
+
+msgid "Power limit"
+msgstr "Қувват чегараси"
+
+msgid "Power limit device"
+msgstr "Қувват чегараси қурилмаси"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"гпу дастурлар график карта қувват тежаш юқори унумдорлик ўрнатилган алоҳида "
+"графика приме оффлоад"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3173,8 +4114,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "симли LAN интернет DNS прокси IP манзил маршрутлар"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"қурилма қўшиш жуфтлаштириш сканерлаш уланиш қурилмалар наушник наушник радио "
+"шовқинни бекор қилиш анc"
+
 msgid "send transfer obex sharing"
 msgstr "OBEX орқали улашувни юбориш"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "ҳаптиcс тебраниш датчиклар гамепад сервер Ловенсе"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"сичқон сенсор панел траcкпоинт траcкбалл графика планшет қалам тезланиш "
+"текис мослашувчан курсор тезлик табиий айлантириш"
 
 msgid "wireguard import tunnel"
 msgstr "wireguard туннелини импорт қилиш"
@@ -3196,6 +4154,9 @@ msgstr "буриш айлантириш"
 
 msgid "vrr adaptive sync"
 msgstr "VRR мослашувчан синхронлаш"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "орқа ёритиш DDC"
@@ -3221,14 +4182,14 @@ msgstr "Дастур ҳажми"
 msgid "mixer stream playback"
 msgstr "Микшер оқими ижроси"
 
-msgid "Battery"
-msgstr "Батарея"
-
 msgid "charge energy"
 msgstr "заряд энергияси"
 
 msgid "saver balanced performance profile tlp"
 msgstr "тежовчи мувозанатли ишчанлик профили tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "тдп қувват чегараси ватт ватт cпу гпу рапл"
 
 msgid "press shutdown suspend"
 msgstr "босиш тўхтатиш ухлатиш"
@@ -3254,20 +4215,11 @@ msgstr "Ижро қилиш мениюси"
 msgid "boot recovery console firmware"
 msgstr "юклаш тиклаш консоль микродастур"
 
-msgid "Web browser"
-msgstr "Веб-браузер"
-
 msgid "internet http https"
 msgstr "интернет HTTP HTTPS"
 
-msgid "Email"
-msgstr "Электрон почта"
-
 msgid "mail mailto"
 msgstr "почта mailto"
-
-msgid "File manager"
-msgstr "Файллар бошқарувчиси"
 
 msgid "files folders directory"
 msgstr "файллар папкалар каталог"
@@ -3275,29 +4227,14 @@ msgstr "файллар папкалар каталог"
 msgid "editor documents"
 msgstr "редактор ҳужжатлар"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "кўрувчи ҳужжатлар"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Расмлар"
 
 msgid "photos pictures"
 msgstr "суратлар расмлар"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Мусиқа"
-
 msgid "player audio"
 msgstr "плеер аудио"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Видео"
 
 msgid "player movies"
 msgstr "плеер фильмлар"
@@ -3316,9 +4253,6 @@ msgstr "Регион, сана, рақам формати, валюта"
 
 msgid "keyboard layout variant input"
 msgstr "Клавиатура расмлаштириши, варианти, кириш"
-
-msgid "Automatic date and time"
-msgstr "Автоматик сана ва вақт"
 
 msgid "clock sntp synchronization sync"
 msgstr "Соат, SNTP, синхронлаш"
@@ -3352,6 +4286,21 @@ msgstr "кириш стена матоси расмлар кириш экран�
 msgid "theme dark light color scheme"
 msgstr "Туман, ёруқ, ранг режаси"
 
+msgid "colors presets custom palette import export"
+msgstr "ранглар созламалар махсус палитра импорт экспорт"
+
+msgid "highlight swatches"
+msgstr "урғу намуналари"
+
+msgid "effects translucent glass"
+msgstr "эффектлар шаффофлик шиша"
+
+msgid "application colors"
+msgstr "дастур ранглари"
+
+msgid "login greeter colors"
+msgstr "кириш экрани ранглари"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "шрифт матн силлиқлаш хинтинг табиий мувофиқ ўткир"
 
@@ -3367,65 +4316,44 @@ msgstr "Расм мослашуви"
 msgid "crop stretch tile"
 msgstr "Кесиш, чўзиш, қоплаш"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"вазифалар панели доcк жойлашўви автоматик йашириш ўмўмий менйў Ўфлинўхелевен "
+"Гате Гноме Ўбўнтў"
+
+msgid "animation snapping"
+msgstr "аниматсийа йопиштириш"
+
 msgid "files apps launcher box icon hidden"
 msgstr "файллар дастурлар лаунчер қутиси белгиси яширин"
-
-msgid "Show search in Start menu"
-msgstr "Бошлаш мениюсида қидирувни кўрсатиш"
 
 msgid "launcher box hide show"
 msgstr "ишга туширгич қидирув майдони яшириш кўрсатиш"
 
-msgid "Overview button"
-msgstr "Тепадан кўриниш тугмаси"
-
 msgid "windows spread super tab"
 msgstr "дерезалар тарқалиши super tab"
-
-msgid "Show desktop button"
-msgstr "Иш столи тугмасини кўрсатиш"
 
 msgid "minimize restore super d"
 msgstr "минимизация қайтариш super d"
 
-msgid "Running apps"
-msgstr "Ишлаётган дастурлар"
-
 msgid "current all taskbar workspaces"
 msgstr "ҳозирги барча вазифалар панели иш маконлари"
-
-msgid "Include files"
-msgstr "Файлларни қўшиш"
 
 msgid "documents folders index"
 msgstr "ҳужжатлар папкалар индекс"
 
-msgid "Include hidden files"
-msgstr "Яширин файлларни қўшиш"
-
 msgid "dotfiles"
 msgstr "нуқта файллар"
-
-msgid "Search file contents"
-msgstr "Файл мазмунини қидириш"
 
 msgid "index full text"
 msgstr "индекс тўлиқ матн"
 
-msgid "Desktops"
-msgstr "Иш столлари"
-
 msgid "dynamic single virtual workspaces"
 msgstr "динамик ягона виртуал иш маконлари"
 
-msgid "Open Overview from a hot corner"
-msgstr "Иссиқ бурчакдан Тепадан кўринишни очинг"
-
 msgid "overview mouse"
 msgstr "умумий кўриниш сичқонча"
-
-msgid "Hot corner"
-msgstr "Иссиқ бурчак"
 
 msgid "position top left right bottom"
 msgstr "жойлашув юқори чап о‘нг пастки"
@@ -3433,59 +4361,29 @@ msgstr "жойлашув юқори чап о‘нг пастки"
 msgid "delay milliseconds"
 msgstr "кечикиш миллисониялар"
 
-msgid "Reduced motion"
-msgstr "Қисқартилган ҳаракат"
-
 msgid "animation accessibility software rendering"
 msgstr "анимация қулайлик дастурий таъминот ижроси"
-
-msgid "Open windows"
-msgstr "Окналарни очиш"
 
 msgid "animations"
 msgstr "анимациялар"
 
-msgid "Close windows"
-msgstr "Окналарни ёпиш"
-
-msgid "Minimize and restore"
-msgstr "Минимизация ва тиклаш"
-
-msgid "Switch desktops"
-msgstr "Иш жойларини алмаштириш"
-
 msgid "workspace animation slide"
 msgstr "иш жойи анимацияси слайд"
-
-msgid "Overview"
-msgstr "Тепадан кўриниш"
 
 msgid "spread windows animation"
 msgstr "окналарни тарқатиш анимацияси"
 
-msgid "Shell popups"
-msgstr "Қават поп-аплари"
-
 msgid "menu animation"
 msgstr "меню анимацияси"
 
-msgid "Tiling flyout"
-msgstr "Қоплаш очилмаси"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "Ойналарни қоплаш, тортмоқ, юқори, ёрдамчи"
-
-msgid "Show drag indicator"
-msgstr "Тортмоқ кўрсатгичини кўрсатиш"
 
 msgid "window tiling guide"
 msgstr "Ойналарни қоплаш бошқарувчиси"
 
 msgid "tiling trigger"
 msgstr "Қоплаш тугдиргичи"
-
-msgid "Placement preview"
-msgstr "Жойлаштириш режаси"
 
 msgid "snap highlight"
 msgstr "Қоплаш ажратиб кўрсатиш"
@@ -3550,9 +4448,6 @@ msgstr "Аудио манбаи"
 msgid "microphone recording"
 msgstr "Микрофон ёзуви"
 
-msgid "Window previews"
-msgstr "Ойналарнинг кичик кўринишлари"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "Вазифалар панели миниатюралари, alt tab"
 
@@ -3586,9 +4481,6 @@ msgstr "gpu экран ёзувчиси"
 msgid "printscreen keys"
 msgstr "Print Screen тугмалар экран сурати"
 
-msgid "Share this desktop"
-msgstr "Ушбу иш юзаини улашиш"
-
 msgid "rdp connect server"
 msgstr "rdp серверга уланиш"
 
@@ -3597,9 +4489,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "GameStream PIN жуфтлаш оқим"
-
-msgid "Connectivity"
-msgstr "Уланувчанлик"
 
 msgid "rdp port web https"
 msgstr "RDP порт веб HTTPS"
@@ -3624,6 +4513,13 @@ msgstr "сканер ҳужжат sane"
 
 msgid "printer network share"
 msgstr "принтер тармоқ улашиш"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"гпў иш столини қайта ишлаш кадр частотаси мослашўвчан мўттер зўдликбилан "
+"йангилаш частотаси кечикиш"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA драйвер"
@@ -3691,11 +4587,23 @@ msgstr "Тасвирга олиш буферини хариталаб бўлма
 msgid "Unsupported capture transform"
 msgstr "Қўллаб-қувватланмайдиган тасвирга олиш ўзгартириши"
 
+msgid "Cancelled"
+msgstr "Бекор қилинди"
+
 msgid "Capture timed out"
 msgstr "Тасвирга олиш бўйича кутилган вақт тугади"
 
-msgid "Start menu"
-msgstr "Бошлаш мениюси"
+msgid "Wayland disconnected"
+msgstr "Wayland узилди"
+
+msgid "All"
+msgstr "Барча"
+
+msgid "Open containing folder"
+msgstr "Жойлашган папкани очиш"
+
+msgid "Could not open folder"
+msgstr "Папкани очиб бўлмади"
 
 msgid "Favorites"
 msgstr "Сараланганлар"
@@ -3722,16 +4630,6 @@ msgstr "Дастурлар ва файлларни қидириш"
 msgid "Try again"
 msgstr "Қайта уриниб кўринг"
 
-msgid "All"
-msgstr "Барча"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Файллар"
-
-msgid "Files and folders"
-msgstr "Файллар ва папкалар"
-
 msgid "Applications and files"
 msgstr "Дастурлар ва файллар"
 
@@ -3741,14 +4639,8 @@ msgstr "Дастурлар ва файлларни қидириш…"
 msgid "Search applications…"
 msgstr "Дастурларни қидириш…"
 
-msgid "New window"
-msgstr "Янги ойна"
-
-msgid "Open containing folder"
-msgstr "Жойлашган папкани очиш"
-
-msgid "Searching…"
-msgstr "Қидириляпти..."
+msgid "Back to favorites"
+msgstr "Сараланганларга қайтиш"
 
 msgid "File search unavailable"
 msgstr "Файл қидируви мавжуд эмас"
@@ -3767,20 +4659,17 @@ msgstr "Дастурлар юкланмоқда…"
 msgid "Search results"
 msgstr "Қидирув натижалари"
 
-msgid "Back to favorites"
-msgstr "Сараланганларга қайтиш"
+msgid "No matching results"
+msgstr "Мос натижалар топилмади"
 
 msgid "No applications available"
 msgstr "Мавжуд илова йўқ"
 
-msgid "No matching results"
-msgstr "Мос натижалар топилмади"
+msgid "Terminal is not installed"
+msgstr "Терминал ўрнатилмаган"
 
 msgid "This application is no longer available"
 msgstr "Бу дастур бундан буён мавжуд эмас"
-
-msgid "Could not open file"
-msgstr "Файлни очиб бўлмади"
 
 msgid "Home"
 msgstr "Уй"
@@ -3798,29 +4687,17 @@ msgstr "Расмлар"
 msgid "Videos"
 msgstr "Видеолар"
 
-msgid "Could not launch application"
-msgstr "Дастурни ишга тушириб бўлмади"
-
-msgid "Terminal is not installed"
-msgstr "Терминал ўрнатилмаган"
-
-msgid "Could not open folder"
-msgstr "Папкани очиб бўлмади"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Бу жилд созланмаган ёки мавжуд эмас"
 
-msgid "Checking whether this action is available…"
-msgstr "Бу амал мавжудлигини текширилмоқда…"
+msgid "Log out?"
+msgstr "Чиқилсинми?"
 
-msgid "Authorization may be required"
-msgstr "Авторизация талаб қилиниши мумкин"
+msgid "Restart?"
+msgstr "Қайта ишга тўширилсинми?"
 
-msgid "This action is unavailable on this system"
-msgstr "Бу амал бу тизимда мавжуд эмас"
-
-msgid "Session manager unavailable"
-msgstr "Сессия менежери мавжуд эмас"
+msgid "Shut down?"
+msgstr "Оʻчирилсинми?"
 
 msgid "Action could not be completed"
 msgstr "Амални тугатиб бўлмади"
@@ -3856,6 +4733,13 @@ msgstr "Қувват амали мавжуд эмас"
 
 msgid "Welcome"
 msgstr "Хуш келибсиз"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Ишлатиш: ўфлинўх-лоcксcреен --греетер | --моонлиғт | --лоcк | "
+"--превиеw[--привате]"
 
 msgid "Wi-Fi password"
 msgstr "Wi-Fi махфий сўзи"
@@ -3896,12 +4780,6 @@ msgstr "Мос Самсунг хабари йўқ"
 
 msgid "No recognized device response"
 msgstr "Тушунарли қурилма жавоби йўқ"
-
-msgid "Left"
-msgstr "Чап"
-
-msgid "Right"
-msgstr "Ўнг"
 
 msgid "Case"
 msgstr "Ғилоф"
@@ -4007,9 +4885,6 @@ msgstr "Шахсий овоз баландлиги"
 
 msgid "Conversation awareness"
 msgstr "Суҳбатни сезиш"
-
-msgid "Adaptive"
-msgstr "Мослашувчан"
 
 msgid "Noise control"
 msgstr "Шовқинни бошқариш"
@@ -4210,9 +5085,6 @@ msgstr "Асосий"
 msgid "Bass Boost"
 msgstr "Басни кучайтириш"
 
-msgid "Flat"
-msgstr "Текис"
-
 msgid "Unknown preset"
 msgstr "Номаълум тайёр созлама"
 
@@ -4233,12 +5105,6 @@ msgstr "Синхронлаш"
 
 msgid "Watch time"
 msgstr "Соат вақти"
-
-msgid "Model"
-msgstr "Модель"
-
-msgid "Manufacturer"
-msgstr "Ишлаб чиқарувчи"
 
 msgid "HID++ request timed out"
 msgstr "HID++ сўрови муддати тугади"
@@ -4318,26 +5184,14 @@ msgstr "Ўқ намунаси"
 msgid "Input features"
 msgstr "Киритиш имкониятлари"
 
-msgid "Blue"
-msgstr "Кўк"
-
 msgid "Mint"
 msgstr "Мийта"
-
-msgid "Purple"
-msgstr "Сийоҳранг"
 
 msgid "Amber"
 msgstr "Каҳрабо"
 
-msgid "Red"
-msgstr "Қизил"
-
 msgid "Release"
 msgstr "Қўйиб йубориш"
-
-msgid "Light"
-msgstr "Ёрқин"
 
 msgid "Firm"
 msgstr "Қаттиқ"
@@ -4566,9 +5420,6 @@ msgstr "Яна бир монитор ўзгариши кутилмоқда"
 msgid "Display event polling failed"
 msgstr "Монитор ҳодисаларини сўраш амалга ошмади"
 
-msgid "Wayland disconnected"
-msgstr "Wayland узилди"
-
 msgid "Output manager disappeared"
 msgstr "Чиқиш бошқарувчиси йўқолди"
 
@@ -4692,6 +5543,12 @@ msgstr "Бошқарилнадиган ёруғлик ёки DDC/CI экран �
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Монитор тасдиғи муддати ўтган ёки бошқа ойнага тегишли"
 
+msgid "The selected mouse is no longer available"
+msgstr "Танланган сичқон энди мавжуд эмас"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ушбу созланган ушбу қурилма тури учун мавжуд эмас"
+
 msgid "Invalid capture state"
 msgstr "Ёзиб олиш ҳолати нотўғри"
 
@@ -4716,6 +5573,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "Юклаш ҳолати нотўғри"
+
+msgid "Invalid system response"
+msgstr "Тизим жавоби нотўғри"
 
 msgid "Unknown brightness device"
 msgstr "Номаълум ёруғлик қурилмаси"
@@ -4761,6 +5621,9 @@ msgstr "Девор расми 16 мегепиксел хотира чегара�
 
 msgid "Wallpaper worker failed"
 msgstr "Фон расми ёрдамчиси хато берди"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Бу қисқалашма аллақачон банд ёки мавжуд эмас."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Қурилмада кўрсатилган ПИН кодини киритинг"
@@ -4898,6 +5761,9 @@ msgstr "Юкланганлар папкаси нотўғри"
 msgid "Request expired"
 msgstr "Сўров муддати ўтди"
 
+msgid "Receiving"
+msgstr "Қабўл қилиш"
+
 msgid "Pair this device first"
 msgstr "Аввал бу қурилмани жуфтланг"
 
@@ -4916,6 +5782,9 @@ msgstr "Қурилма узатишни қабул қилмади"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth ўчирилди"
 
+msgid "Sending"
+msgstr "Йўборилмоқда"
+
 msgid "Invalid transfer"
 msgstr "Узатиш нотўғри"
 
@@ -4928,17 +5797,32 @@ msgstr "Матн ўлчами 80% дан 200% гача бўлиши керак"
 msgid "Text settings are unavailable"
 msgstr "Матн созламалари мавжуд эмас"
 
+msgid "Could not start the haptics service"
+msgstr "Ҳаптиcс хизматини ишга тушириб бўлмади"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Созламаларни қулфи очилган маҳаллий сеансда очинг"
+
+msgid "No haptic device connected"
+msgstr "Ҳаптиcс қурилмаси уланмаган"
+
+msgid "Haptics service busy"
+msgstr "Ҳаптиcс хизмати банд"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Сичқон профили идентификатори нотўғри"
+
+msgid "Invalid power limit state"
+msgstr "Қувват чегараси ҳолати нотўғри"
+
+msgid "Could not read device power limits"
+msgstr "Қурилма қувват чегараларини ўқиб бўлмади"
+
 msgid "Invalid Settings reply"
 msgstr "Созламаларнинг нотўғри жавоби"
 
-msgid "Invalid system response"
-msgstr "Тизим жавоби нотўғри"
-
 msgid "Settings service is already running"
 msgstr "Созламалар хизмати аллақачон ишлаяпти"
-
-msgid "The connection is no longer available"
-msgstr "Уланиш энди мавжуд эмас"
 
 msgid "Invalid ConnMan properties"
 msgstr "ConnMan хусусиятлари нотўғри"
@@ -4960,6 +5844,13 @@ msgstr "Қидиришдан олдин Wi-Fi ни ёқинг"
 msgid "Connection disappeared"
 msgstr "Алоқа йўқолди"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Cоннман {наме} ўчўн {кей} қийматини рад етди. Олдинги майдонлар "
+"аллақачонқо'лланган бо'лиши мўмкин; ўланишни ко'риб чиқинг."
+
 msgid "Not a networking operation"
 msgstr "Бу тармоқ амали эмас"
 
@@ -4973,6 +5864,12 @@ msgstr "Аутентификация сўрови муддати ўтди"
 msgid "Invalid desktop preferences"
 msgstr "Иш столи параметрлари нотўғри"
 
+msgid "Invalid window rule"
+msgstr "Ойна қоидаси нотўғри"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Клавиатура қисқалмаси нотўғри ёки такрорланган"
+
 msgid "Missing parent directory"
 msgstr "Юқори папка етишмайди"
 
@@ -4981,6 +5878,12 @@ msgstr "Қўллаб-қувватланмайдиган девор расми"
 
 msgid "No connected display has a usable mode"
 msgstr "Уланган экранларнинг ҳеч бирида ишлатиш мумкин бўлган режим йўқ"
+
+msgid "Limited connectivity"
+msgstr "Чекланган ўланиш"
+
+msgid "Disconnecting…"
+msgstr "Ўланиш ўзилмоқда…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan мавжуд эмас"
@@ -4995,47 +5898,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN мавжуд эмас"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · чекланган уланиш"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · ВПН"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} га уланмоқда"
 
 msgid "Audio unavailable"
 msgstr "Овоз мавжуд емас"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Товуш"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Овоз баландлиги {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарейа {percent}% · зарйадланмоқда"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарейа {percent}% · зарйади камаймоқда"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарейа {percent}% · тўлиқ зарйадланган"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарейа {percent}% · зарйадланмайапти"
 
 msgid "Battery level unavailable"
 msgstr "Батарейа даражаси мавжуд емас"
+
+msgid "Pointer speed is out of range"
+msgstr "Курсор тезлиги чегарадан ташқарида"
+
+msgid "Scroll speed is out of range"
+msgstr "Айлантириш тезлиги чегарадан ташқарида"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "#RRGGBB форматидаги рангдан фойдаланинг."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Шаффофлик 0 билан 100 фоиз орасида боʻлиши керак."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Матн ҳар бир сиртда камида 4.5:1 контраст талаб қилади."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Ноёб мавзу номи ва 1-версияли палитра танланг."
+
+msgid "Invalid application selection"
+msgstr "Дастур танлови нотўғри"
 
 msgid "Incomplete split"
 msgstr "Бўлиниш тўлиқ эмас"
@@ -5183,8 +6095,14 @@ msgstr "Экран масштаби, йўналиши ёки жойлашуви 
 msgid "Choose an advertised display mode"
 msgstr "Эълон қилинган экран режимини танланг"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Ушбу композиторда VRR бошқаруви мавжуд эмас"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR ёқишдан олдин 6 битли рангни ўчиринг"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Сўралган ранг режими ушбу дисплейда мавжуд эмас"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ўшбў ўланишда мавжўд Адаптиве-сйнc режимлари йо'қ."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID таркибида 1–32 байт бўлиши керак"
@@ -5222,6 +6140,12 @@ msgstr "VPN уланишига энг кўпи билан 64 белгили но
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN нуқтаси тўғри хост номи ёки манзил эмас"
+
+msgid "{key} is not a valid value"
+msgstr "{кей} тоʻгʻри қиймат емас"
+
+msgid "The configuration is missing {required}"
+msgstr "Созламада {реқўиред} йоʻқ"
 
 msgid "Not a VPN action"
 msgstr "Бу VPN амали эмас"
@@ -5265,6 +6189,24 @@ msgstr "Қурилма узатишни қабул қилмади"
 msgid "The boot partition is missing"
 msgstr "Йуклаш бўлими йўқ"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Чаққувчига тегишли уланган ҳаптиcс сокети кутилган"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Ишлаётган ядро UFlinux ҳаптиcс имконини бермайди"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "UFlinux ҳаптиcс ядро интерфейси мос келмайди"
+
+msgid "Invalid controller connection"
+msgstr "Контроллер уланиши нотўғри"
+
+msgid "Too many active haptics endpoints"
+msgstr "Фаол ҳаптиcс нуқталари жуда кўп"
+
+msgid "Cannot start the haptics worker"
+msgstr "Ҳаптиcс ишчисини ишга тушириб бўлмади"
+
 msgid "Monitor worker is unavailable"
 msgstr "Экран ёрдамчиси мавжуд эмас"
 
@@ -5289,6 +6231,9 @@ msgstr "Экран аппаратурасига кириш учун root кер�
 msgid "Invalid monitor request"
 msgstr "Экран сўрови нотўғри"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Монитор оператсийаси бажарилмади ({статўс})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Экран ёрқинликнинг нотўғри оралиғини қайтарди"
 
@@ -5302,8 +6247,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Экран бу функция учун ёзиш мумкин бўлган бошқарув элементини бермайди"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Монитор йозишдан кейин {аcтўал} деб хабар берди"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Қиймат қўллаб-қувватланадиган экран бошқаруви оралиғидан ташқарида"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Дисплайпорт Мст орқали Ддc/cи жавоби йо'қ. Монитор Ддc/cи "
+"созламасинитекширинг йоки то'г'ридан-то'г'ри ўланишни синаб ко'ринг."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Монитор узилди ёки идентификатори ўзгарди"
@@ -5320,11 +6275,17 @@ msgstr "Профилда такрорланган экран функцияси 
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профилда тиклаб бўлмайдиган функция бор"
 
+msgid "VCP {code} is unavailable"
+msgstr "Вcп {cоде} мавжўд емас"
+
 msgid "A driver operation is already running"
 msgstr "Драйвер амали аллақачон бажарилмоқда"
 
 msgid "PC setup is not pending"
 msgstr "PC созлаши кутилаётган ҳолатда эмас"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Графика драйверининг юкланиш ядроси версиясини ўқиб бўлмади"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 да NVIDIA initramfs тайёрлаш учун root керак"
@@ -5332,11 +6293,17 @@ msgstr "x86_64 да NVIDIA initramfs тайёрлаш учун root керак"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA ядроси мавжуд эмас"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Йўкланўвчи йадро {версион} ўчўн мос оʻрнатилган модўллар йоʻқ"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs созлама йўли нотўғри"
 
 msgid "Invalid initramfs path"
 msgstr "initramfs йўли нотўғри"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Графика драйверининг инитрамфс етишмаяпти"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA юклаш ёзувларини кўчириш учун root керак"
@@ -5357,6 +6324,22 @@ msgstr "Юклаш менюси генератори бирорта ёзув ҳ�
 msgid "The package database is unreadable"
 msgstr "Пакетлар малумотлар базаси ўқиб бўлмайди"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Графика драйверларини алмаштириш ўрнатилган х86_64 тизимини талаб қилади"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA аниқланган ҳар бир NVIDIA графика картасини қўлламайди"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER аниқланган ҳар бир NVIDIA графика картаси учун ҳали малакаланмаган"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Танланган графика драйвери пакет омборидан вақтинча мавжуд эмас"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard юклаш ёзуви топилмади"
 
@@ -5374,6 +6357,12 @@ msgstr "Юклаш ёзувларини ўқиб бўлмади."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Йадро ушбу ГПУ учун блокдан чиқаришни хабар қилмади"
+
+msgid "{executable} rejected the operation"
+msgstr "{ехеcўтабле} оператсийани рад етди"
+
+msgid "{executable} timed out"
+msgstr "{ехеcўтабле} вақти тўгади"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ушбу амал учун рухсат қоидаси белгиланмаган"
@@ -5455,6 +6444,42 @@ msgstr "Тизим қувват ингибиторларини текшириб 
 
 msgid "A running application is blocking this power action"
 msgstr "Ишлаётган илова ушбу қувват амали тўсиб қўймоқда"
+
+msgid "The driver refused the power limit"
+msgstr "Драйвер қувват чегарасини рад этди"
+
+msgid "Could not read back the power limit"
+msgstr "Қувват чегарасини қайта ўқиб бўлмади"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Ускуна сўралган қувват чегарасини сақламади"
+
+msgid "Power limits are busy"
+msgstr "Қувват чегаралари банд"
+
+msgid "This power limit is no longer available"
+msgstr "Ушбу қувват чегараси энди мавжуд эмас"
+
+msgid "There is no original power limit to restore"
+msgstr "Тиклаш учун асл қувват чегараси йўқ"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Сўралган қувват чегараси созланадиган оралıқдан ташқарида"
+
+msgid "Could not save the original power limit"
+msgstr "Асл қувват чегарасини сақлаб бўлмади"
+
+msgid "The power management tool failed"
+msgstr "Қувватни бошқариш воситаси муваффақияциз"
+
+msgid "The power management tool timed out"
+msgstr "Қувватни бошқариш воситаси вақти тугади"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Рйзен SMU драйвери мавжуд эмас"
+
+msgid "{name} is not a configured printer"
+msgstr "{наме} созланган принтер емас"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Ушбу образда CUPS синов саҳифаси йўқ"
@@ -5588,6 +6613,12 @@ msgstr "Тизим қувват профилини танлаш"
 msgid "Authorization is required to change the power profile"
 msgstr "Қувват профилини ўзгартириш учун авторизация талаб қилинади"
 
+msgid "Change device power limits"
+msgstr "Қурилма қувват чегараларини ўзгартириш"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Қувват чегараларини ўзгартириш учун рухсат керак"
+
 msgid "Configure physical power-button behavior"
 msgstr "Жисмоний қувват тугмасининг ишлашини созлаш"
 
@@ -5603,6 +6634,12 @@ msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
 "Маҳаллий фойдаланувчи ҳисобларини бошқариш учун администратор тасдиғи талаб "
 "қилинади"
+
+msgid "Change the sign-in theme"
+msgstr "Кириш экрани мавзусини ўзгартириш"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Кириш экрани мавзусини ўзгартириш учун администратор тасдиқлаши керак"
 
 msgid "Change the sign-in background"
 msgstr "Кириш экран фонини ўзгартириш"
@@ -5654,6 +6691,9 @@ msgstr "Чоп этиш ва сканерлашни фаоллаштириш в�
 msgid "Authentication is required to change printing settings"
 msgstr "Чоп этиш созламаларини ўзгартириш учун аутентификация талаб қилинади"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "NVIDIA GPU учун графика драйверини танланг"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "График драйверини ўзгартириш учун аутентификация талаб қилинади"
 
@@ -5670,633 +6710,6 @@ msgstr "Bluetooth ни ёқиш ёки ўчириш"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetooth қувватини ўзгартириш учун авторизация талаб қилинади"
 
-msgid "On-screen display"
-msgstr "Экранда кўрсатиш"
-
-msgid "Built-in display"
-msgstr "Ўрнатилган экран"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "қурилма қўшиш жуфтлаштириш сканерлаш уланиш қурилмалар наушник наушник радио шовқинни бекор қилиш анc"
-
-msgid "Driver for the next boot"
-msgstr "Кеийнги юкланиш учун драйвер"
-
-msgid "Apply driver selection"
-msgstr "Драйвер танловини қўллаш"
-
-msgid "{driver} is in use."
-msgstr "{driver} ишлатилмоқда."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Аниқланган NVIDIA карталарига ҳеч қандай графика драйвери боғланмаган."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA аниқланган ҳар бир NVIDIA графика картасини қўлламайди."
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER аниқланган ҳар бир NVIDIA графика картаси учун ҳали малакаланмаган."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER пакет омборидан вақтинча мавжуд эмас."
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER экспериментал. Стандарт ядро Илғор параметрларда мавжуд."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER версияси {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Мерос NVIDIA графикаси"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "NVIDIA GPU учун графика драйверини танланг"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Танланган графика драйвери пакет омборидан вақтинча мавжуд эмас"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Графика драйверларини алмаштириш ўрнатилган х86_64 тизимини талаб қилади"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA аниқланган ҳар бир NVIDIA графика картасини қўлламайди"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER аниқланган ҳар бир NVIDIA графика картаси учун ҳали малакаланмаган"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Графика драйверининг юкланиш ядроси версиясини ўқиб бўлмади"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Графика драйверининг инитрамфс етишмаяпти"
-
-msgid "Mouse"
-msgstr "Сичқон"
-
-msgid "Touchpad"
-msgstr "Сенсор панел"
-
-msgid "Trackpoint"
-msgstr "Траcкпоинт"
-
-msgid "Trackball"
-msgstr "Траcкбалл"
-
-msgid "Graphics Tablet"
-msgstr "Графика планшет"
-
-msgid "No pointing devices connected"
-msgstr "Улаганган кўрсаткич қурилмаси йўқ"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Ушбу сеансда маҳаллий кўрсаткич қурилмалари мавжуд эмас"
-
-msgid "Pointer"
-msgstr "Курсор"
-
-msgid "Device default"
-msgstr "Қурилма стандарт"
-
-msgid "Acceleration profile"
-msgstr "Тезланиш профили"
-
-msgid "Pointer speed"
-msgstr "Курсор тезлиги"
-
-msgid "Scrolling"
-msgstr "Айлантириш"
-
-msgid "Scroll speed"
-msgstr "Айлантириш тезлиги"
-
-msgid "Natural scrolling"
-msgstr "Табиий айлантириш"
-
-msgid "Buttons and tapping"
-msgstr "Тугмалар ва босиш"
-
-msgid "Left-handed buttons"
-msgstr "Чап қўллилар тугмалари"
-
-msgid "Middle-click emulation"
-msgstr "Ўртача босишни тақлид қилиш"
-
-msgid "Tap to click"
-msgstr "Босиш учун босинг"
-
-msgid "Disable while typing"
-msgstr "Ёзаётганда ўчириш"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Ушбу созланган ушбу қурилма тури учун мавжуд эмас"
-
-msgid "Pointer speed is out of range"
-msgstr "Курсор тезлиги чегарадан ташқарида"
-
-msgid "Scroll speed is out of range"
-msgstr "Айлантириш тезлиги чегарадан ташқарида"
-
-msgid "Pointing Devices"
-msgstr "Кўрсаткич қурилмалари"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "сичқон сенсор панел траcкпоинт траcкбалл графика планшет қалам тезланиш текис мослашувчан курсор тезлик табиий айлантириш"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU пакети {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} қувват чегараси"
-
-msgid "Restore default"
-msgstr "Стандартни тиклаш"
-
-msgid "Restore original"
-msgstr "Аслини тиклаш"
-
-msgid "Could not read device power limits"
-msgstr "Қурилма қувват чегараларини ўқиб бўлмади"
-
-msgid "Power limits"
-msgstr "Қувват чегаралари"
-
-msgid "Checking device power limits…"
-msgstr "Қурилма қувват чегаралари текширилмоқда…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "Ушбу тизимда созланадиган қувват чегаралари топилмади."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "Firmware ёки қувват режимини ўзгартириш ушбу чегараларни тиклаши мумкин."
-
-msgid "Power limit"
-msgstr "Қувват чегараси"
-
-msgid "Power limit device"
-msgstr "Қувват чегараси қурилмаси"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "тдп қувват чегараси ватт ватт cпу гпу рапл"
-
-msgid "Invalid power limit state"
-msgstr "Қувват чегараси ҳолати нотўғри"
-
-msgid "The driver refused the power limit"
-msgstr "Драйвер қувват чегарасини рад этди"
-
-msgid "Could not read back the power limit"
-msgstr "Қувват чегарасини қайта ўқиб бўлмади"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Ускуна сўралган қувват чегарасини сақламади"
-
-msgid "Power limits are busy"
-msgstr "Қувват чегаралари банд"
-
-msgid "This power limit is no longer available"
-msgstr "Ушбу қувват чегараси энди мавжуд эмас"
-
-msgid "There is no original power limit to restore"
-msgstr "Тиклаш учун асл қувват чегараси йўқ"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Сўралган қувват чегараси созланадиган оралıқдан ташқарида"
-
-msgid "Could not save the original power limit"
-msgstr "Асл қувват чегарасини сақлаб бўлмади"
-
-msgid "The power management tool failed"
-msgstr "Қувватни бошқариш воситаси муваффақияциз"
-
-msgid "The power management tool timed out"
-msgstr "Қувватни бошқариш воситаси вақти тугади"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Рйзен SMU драйвери мавжуд эмас"
-
-msgid "Change device power limits"
-msgstr "Қурилма қувват чегараларини ўзгартириш"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Қувват чегараларини ўзгартириш учун рухсат керак"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "Ушбу сичқонни алоҳида аниқлаб бўлмагани учун стандарт созламалар ишлатилади."
-
-msgid "The selected mouse is no longer available"
-msgstr "Танланган сичқон энди мавжуд эмас"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Сичқон профили идентификатори нотўғри"
-
-msgid "Buttons"
-msgstr "Тугмалар"
-
-msgid "Use shared setting"
-msgstr "Умумий созламадан фойдаланиш"
-
-msgid "Connected mice"
-msgstr "Уланган сичқонлар"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Ойналарни Супер+Cтрл+Шифт+Лефт ёки Риғт билан иш столлари орасида кўчиринг."
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "Фаол дастурга юклама пайтида кўпроқ CPU вақти беринг ва қўллаб-қувватланадиган GPUlarda тўлиқ экранли дастурлар учун видео хотирани ҳимоя қилинг."
-
-msgid "Slow"
-msgstr "Секин"
-
-msgid "Fast"
-msgstr "Тез"
-
-msgid "Show desktop"
-msgstr "Иш столини кўрсатиш"
-
-msgid "Minimize window"
-msgstr "Ойнани кичрайтириш"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Супер, Cтрл ёки Алт иштирокида янги қисқалашма босинг. Бекор қилиш учун Эсc тугмасини босинг."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Бу қисқалашма аллақачон банд. Бошқа комбинацияни синаб кўринг."
-
-msgid "Window rules"
-msgstr "Ойна қоидалари"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "Дастурлар қаерда очилишини танланг. Ҳар бир янги ойнага биринчи мос қоида қўлланади."
-
-msgid "New Rule"
-msgstr "Янги қоида"
-
-msgid "Remove rule"
-msgstr "Қоидани ўчириш"
-
-msgid "Default position"
-msgstr "Стандарт жойлашув"
-
-msgid "Centered"
-msgstr "Марказда"
-
-msgid "Maximized"
-msgstr "Катталаштирилган"
-
-msgid "Full screen"
-msgstr "Тўлиқ экран"
-
-msgid "Always on top"
-msgstr "Доимо устида"
-
-msgid "New Window Rule"
-msgstr "Янги ойна қоидаси"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "Дастур идентификаторини ёки Х11 ойна синфини киритинг. Ихтиёрий майдонларни бўш қолдирсангиз, ҳар қандай сарлавҳа ёки дисплейга мос келади."
-
-msgid "Application ID"
-msgstr "Дастур идентификатори"
-
-msgid "Title contains"
-msgstr "Сарлавҳа таркибида"
-
-msgid "Display connector"
-msgstr "Дисплей улагичи"
-
-msgid "Open as"
-msgstr "Қандай очиш"
-
-msgid "0 uses the current desktop"
-msgstr "0 жорий иш столини ишлатади"
-
-msgid "Add Rule"
-msgstr "Қоида қўшиш"
-
-msgid "Power saving"
-msgstr "Қувват тежаш"
-
-msgid "High performance"
-msgstr "Юқори унумдорлик"
-
-msgid "Graphics cards"
-msgstr "График карталар"
-
-msgid "Integrated graphics"
-msgstr "Ўрнатилган графика"
-
-msgid "Discrete graphics"
-msgstr "Алоҳида графика"
-
-msgid "Graphics processor"
-msgstr "График протсессор"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU танлаш учун камида иккита мос график карта керак. Ҳозирда дастурлар тизим стандартидан фойдаланади."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Айрим графика драйверларида алоҳида картани танлаш қўллаб-қувватланмайди."
-
-msgid "Application preferences"
-msgstr "Дастур параметрлари"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "Танланган GPU ишлатилиши учун дастурни бутунлай ёпиб, қайта очинг. Айрим дастурлар график картани ўзи танлайди."
-
-msgid "Customized"
-msgstr "Созланган"
-
-msgid "Search applications"
-msgstr "Дастурларни қидириш"
-
-msgid "No matching applications"
-msgstr "Мос дастур топилмади"
-
-msgid "Reset to Automatic"
-msgstr "Автоматикга қайтариш"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (фойдаланувчи)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (тизим)"
-
-msgid "Native"
-msgstr "Асл"
-
-msgid "System default"
-msgstr "Тизим стандарти"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU мавжуд эмас · Автоматик ишлатилмоқда"
-
-msgid "Specific GPU"
-msgstr "Аниқ GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Қалам киритишини композитор бошқаради."
-
-msgid "UFLinux test page"
-msgstr "UFLinux синов саҳифаси"
-
-msgid "Teal"
-msgstr "Фируз"
-
-msgid "Green"
-msgstr "Яшил"
-
-msgid "Yellow"
-msgstr "Сариқ"
-
-msgid "Orange"
-msgstr "Тўқ сариқ"
-
-msgid "Pink"
-msgstr "Пушти"
-
-msgid "Slate"
-msgstr "Шифер ранги"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Мавзу қўлланди. Рангларни янгилаш учун дастурлар ва браузерни қайта очинг."
-
-msgid "Accent color"
-msgstr "Урғу ранги"
-
-msgid "Themes"
-msgstr "Мавзулар"
-
-msgid "Custom themes"
-msgstr "Махсус мавзулар"
-
-msgid "Duplicate"
-msgstr "Нусха яратиш"
-
-msgid "Edit"
-msgstr "Таҳрирлаш"
-
-msgid "Import…"
-msgstr "Импорт қилиш…"
-
-msgid "Export…"
-msgstr "Экспорт қилиш…"
-
-msgid "Delete"
-msgstr "Ўчириш"
-
-msgid "Create theme"
-msgstr "Мавзу яратиш"
-
-msgid "Copy"
-msgstr "Нусха олиш"
-
-msgid "Blur and transparency"
-msgstr "Хиралик ва шаффофлик"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Юқори контраст вақтинча махсус ранглар ва хираликни ўчиради."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Панеллар ва қўллаб-қувватланадиган бошқарув элементлари ортидаги фонни юмшатинг."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Аппарат хиралиги мавжуд бўлгунига қадар ягона рангли фон ишлатилади."
-
-msgid "Flatpak themes"
-msgstr "Flatpak мавзулари"
-
-msgid "Restore default theme"
-msgstr "Стандарт мавзуни тиклаш"
-
-msgid "Delete this theme?"
-msgstr "Ушбу мавзу ўчирилсинми?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Иш столи стандарт палитрага қайтади."
-
-msgid "UFlinux themes"
-msgstr "UFlinux мавзулари"
-
-msgid "Choose a local file."
-msgstr "Маҳаллий файлни танланг."
-
-msgid "Invalid theme file"
-msgstr "Мавзу файли нотўғри"
-
-msgid "Custom theme"
-msgstr "Махсус мавзу"
-
-msgid "Dark"
-msgstr "Қоронғи"
-
-msgid "View"
-msgstr "Кўриниш"
-
-msgid "Sidebar"
-msgstr "Ён панел"
-
-msgid "Header bar"
-msgstr "Сарлавҳа панели"
-
-msgid "Card"
-msgstr "Карта"
-
-msgid "Save and apply"
-msgstr "Сақлаш ва қўллаш"
-
-msgid "That theme name is already in use."
-msgstr "Бу мавзу номи аллақачон банд."
-
-msgid "The theme library is full."
-msgstr "Мавзулар кутубхонаси тўлган."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Мавзуларни Flatpak дастурларига қўллаш"
-
-msgid "No Flatpak apps installed."
-msgstr "Ҳеч қандай Flatpak дастури ўрнатилмаган."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "GTK 3 услублари тўлиқ ишлаши учун ҳар икки adw-гтк3 Flatpak мавзусини ўрнатинг."
-
-msgid "Could not list Flatpak apps."
-msgstr "Flatpak дастурлари рўйхатини олишнинг иложи бўлмади."
-
-msgid "Sign-in theme"
-msgstr "Кириш экрани мавзуси"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "Бу ҳамма учун маҳаллий ва Moonlight орқали киришга тааллуқли. Махсус ранглар ушбу қурилмага нусхаланади."
-
-msgid "Theme"
-msgstr "Мавзу"
-
-msgid "Sign-in theme saved"
-msgstr "Кириш экрани мавзуси сақланди"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "Ойнани юқорининг марказига суринг ва плитка устида қўийб юборинг. Катталаштириш учун юқори қирранинг бошқа жоийга суринг."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Ёпиштирилган ойналар атрофидаги бўш жой, мантиқий пикселларда"
-
-msgid "Resume recording"
-msgstr "Ёзувни давом эттириш"
-
-msgid "Software encoding"
-msgstr "Дастурий кодлаш"
-
-msgid "High dynamic range (HDR)"
-msgstr "Юқори динамик диапазон (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6 битли ранг (фақат SDR)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "Айрим дисплейларда юқорироқ ўлчов ёки янгиланиш частотасига рухсат бериш учун ранг аниқлигини камайтириш."
-
-msgid "Plugged in"
-msgstr "Тармоққа уланган"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "гпу дастурлар график карта қувват тежаш юқори унумдорлик ўрнатилган алоҳида графика приме оффлоад"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "ҳаптиcс тебраниш датчиклар гамепад сервер Ловенсе"
-
-msgid "colors presets custom palette import export"
-msgstr "ранглар созламалар махсус палитра импорт экспорт"
-
-msgid "highlight swatches"
-msgstr "урғу намуналари"
-
-msgid "effects translucent glass"
-msgstr "эффектлар шаффофлик шиша"
-
-msgid "application colors"
-msgstr "дастур ранглари"
-
-msgid "login greeter colors"
-msgstr "кириш экрани ранглари"
-
-msgid "This display supports SDR output only"
-msgstr "Ушбу дисплей фақат SDR чиқимини қўллаб-қувватлайди"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Бу қисқалашма аллақачон банд ёки мавжуд эмас."
-
-msgid "Could not start the haptics service"
-msgstr "Ҳаптиcс хизматини ишга тушириб бўлмади"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Созламаларни қулфи очилган маҳаллий сеансда очинг"
-
-msgid "No haptic device connected"
-msgstr "Ҳаптиcс қурилмаси уланмаган"
-
-msgid "Haptics service busy"
-msgstr "Ҳаптиcс хизмати банд"
-
-msgid "Invalid window rule"
-msgstr "Ойна қоидаси нотўғри"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Клавиатура қисқалмаси нотўғри ёки такрорланган"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "#RRGGBB форматидаги рангдан фойдаланинг."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Матн ҳар бир сиртда камида 4.5:1 контраст талаб қилади."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Ноёб мавзу номи ва 1-версияли палитра танланг."
-
-msgid "Unknown theme or accent"
-msgstr "Мавзу ёки урғу номаълум"
-
-msgid "Invalid application selection"
-msgstr "Дастур танлови нотўғри"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR ёқишдан олдин 6 битли рангни ўчиринг"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Сўралган ранг режими ушбу дисплейда мавжуд эмас"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Чаққувчига тегишли уланган ҳаптиcс сокети кутилган"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Ишлаётган ядро UFlinux ҳаптиcс имконини бермайди"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "UFlinux ҳаптиcс ядро интерфейси мос келмайди"
-
-msgid "Invalid controller connection"
-msgstr "Контроллер уланиши нотўғри"
-
-msgid "Too many active haptics endpoints"
-msgstr "Фаол ҳаптиcс нуқталари жуда кўп"
-
-msgid "Cannot start the haptics worker"
-msgstr "Ҳаптиcс ишчисини ишга тушириб бўлмади"
-
-msgid "Change the sign-in theme"
-msgstr "Кириш экрани мавзусини ўзгартириш"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "Кириш экрани мавзусини ўзгартириш учун администратор тасдиқлаши керак"
-
 msgid "Use a virtual haptic controller"
 msgstr "Виртуал ҳаптиcс контроллеридан фойдаланиш"
 
@@ -6306,14 +6719,47 @@ msgstr "Виртуал ҳаптиcс контроллери яратиш учу�
 msgid "UFlinux Settings"
 msgstr "UFlinux Созламалари"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "Бутун машина учун битта ойна: тармоқлар ва VPNlar, дисплейлар ва уларнинг янгиланиш частоталари, аудио қурилмалар ва Bluetooth ускунаси, қувват профиллари ва юклаш ёзувлари, чоп этиш, масофавий иш столи ва иш столининг ўзи."
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"Бутун машина учун битта ойна: тармоқлар ва VPNlar, дисплейлар ва уларнинг "
+"янгиланиш частоталари, аудио қурилмалар ва Bluetooth ускунаси, қувват "
+"профиллари ва юклаш ёзувлари, чоп этиш, масофавий иш столи ва иш столининг "
+"ўзи."
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "Ҳар бир ўзгаришни UFlinux созламалар хизмати бажарилиши билан қўллайди, шунинг учун экранда машинанинг ҳозир неча қилаётгани кўринади, қайта ишга тушганда қиладигани эмас. Худди шу ойна ўрнатиш пайтида ҳам ишлайди ва у ерда фақат ўрнатилган машина сўрамайдиган саволларни беради."
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"Ҳар бир ўзгаришни UFlinux созламалар хизмати бажарилиши билан қўллайди, "
+"шунинг учун экранда машинанинг ҳозир неча қилаётгани кўринади, қайта ишга "
+"тушганда қиладигани эмас. Худди шу ойна ўрнатиш пайтида ҳам ишлайди ва у "
+"ерда фақат ўрнатилган машина сўрамайдиган саволларни беради."
 
 msgid "Audio"
 msgstr "Аудио"
 
 msgid "First release shipped with UFlinux."
 msgstr "UFlinux билан бирга чиққан биринчи версия."
+
+msgid "Screen not locked"
+msgstr "Екран қўлланмади"
+
+msgid "Log out to end this remote session."
+msgstr "Ўзоқдан сессийани тўгатиш ўчўн чиқинг."
+
+msgid "The lock could not be acquired."
+msgstr "Қўлфни олиб боʻлмади."
+
+#~ msgid "New Window"
+#~ msgstr "Янги ойна"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Ушбу композиторда VRR бошқаруви мавжуд эмас"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Ушбу дисплей фақат SDR чиқимини қўллаб-қувватлайди"

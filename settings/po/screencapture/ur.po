@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ونڈوز کے خلا 0 سے 128 پکسلز کے درمیان ہونے چاہئیں"
 
+msgid "Incoming"
+msgstr "آ رہے ہیں"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth خدمات کی تلاش کے لیے sdptool درکار ہے"
 
@@ -69,6 +72,18 @@ msgstr "ونڈو"
 msgid "Area"
 msgstr "علاقہ"
 
+msgid "No audio"
+msgstr "بغیر آواز"
+
+msgid "System output"
+msgstr "سسٹم آؤٹ پٹ"
+
+msgid "Microphone"
+msgstr "مائیکروفون"
+
+msgid "System output and microphone"
+msgstr "سسٹم آؤٹ پٹ اور مائیکروفون"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver یا balanced یا performance چنیں"
 
@@ -90,14 +105,79 @@ msgstr "boot_menu کے لیے menu یا hidden چنیں"
 msgid "Boot configuration has not been read yet"
 msgstr "بوٹ ترتیبات مصروف ہیں"
 
+msgid "Missing video bus"
+msgstr "ویڈیو بس غائب ہے"
+
+msgid "Video pipeline timed out"
+msgstr "ویڈیو پائپ لائن کا وقت ختم"
+
+msgid "No video received"
+msgstr "کوئی ویڈیو موصول نہیں ہوئی"
+
+msgid "{program} is not installed"
+msgstr "{program} انسٹال نہیں ہے"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire رن ٹائم ڈائریکٹری غائب ہے"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire سے کنیکٹ نہیں ہو سکا: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "ریکارڈر شروع نہیں کیا جا سکا: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "ریکارڈر کوئی ویڈیو فائل نہیں بنا سکا"
+
+msgid "Recorder failed (exit {code})"
+msgstr "ریکارڈر ناکام (اخراج {code})"
 
 msgid "Recording was interrupted"
 msgstr "ریکارڈنگ روک دی گئی"
 
 msgid "Recorder exited before the request finished"
 msgstr "ریکارڈر درخواست مکمل ہونے سے پہلے بند ہو گیا"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ریکارڈر کا غیر متوقع جواب: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - اسکرین شاٹ اور اسکرین ریکارڈنگ\n"
+"\n"
+"استعمال:\n"
+"  uflinux-screencapture [options]                کیپچر انتخاب دکھائیں\n"
+"  uflinux-screencapture --screenshot [options]   اسکرین شاٹ لیں\n"
+"  uflinux-screencapture --record [options]       ریکارڈنگ شروع کریں\n"
+"\n"
+"اختیارات:\n"
+"  --target screen|window|area   کیپچر کا ہدف منتخب کریں (ڈیفالٹ: ترتیبات "
+"سے)\n"
+"  --delay SECONDS               کیپچر سے پہلے اضافی تاخیر (زیادہ سے زیادہ "
+"30)\n"
+"  --stop                        فعال ریکارڈنگ روکیں\n"
+"  --silent                      ناکامی پر اطلاع نہ دکھائیں\n"
+"  -h, --help                    یہ مدد دکھائیں\n"
+"\n"
+"اسکرین شاٹس اور ریکارڈنگز ترتیبات میں ترتیب دیا گیا فولڈر استعمال کرتی ہیں۔\n"
+"ٹاسک بار سے ریکارڈنگ کنٹرول کریں۔"
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "اسکرین کیپچر کے لیے Wayland سیشن درکار ہے جس میں layer shell ہو"
@@ -122,19 +202,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay کو ایک قدر درکار ہے"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "غلط تاخیر: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "تاخیر زیادہ سے زیادہ {max} سیکنڈ ہونی چاہیے"
 
 msgid "--target needs a value"
 msgstr "--target کو ایک قدر درکار ہے"
 
+msgid "unknown option: {option}"
+msgstr "نامعلوم آپشن: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target کو --screenshot یا --record درکار ہے"
+
+msgid "unknown target: {target}"
+msgstr "نامعلوم ہدف: {target}"
+
+msgid "Drag to select an area"
+msgstr "علاقہ منتخب کرنے کے لیے ڈریگ کریں"
 
 msgid "Start Recording"
 msgstr "ریکارڈنگ شروع کریں"
@@ -142,82 +229,14 @@ msgstr "ریکارڈنگ شروع کریں"
 msgid "Capture"
 msgstr "کچپ کریں"
 
+msgid "Display"
+msgstr "ڈسپلے"
+
 msgid "Screenshot"
 msgstr "اسکرین شاٹ"
 
 msgid "Record"
 msgstr "ریکارڈ کریں"
-
-msgid "Drag to select an area"
-msgstr "علاقہ منتخب کرنے کے لیے ڈریگ کریں"
-
-msgid "Finding windows…"
-msgstr "ونڈوز تلاش کی جا رہی ہیں…"
-
-msgid "Cancel"
-msgstr "منسوخ کریں"
-
-msgid "No windows available"
-msgstr "کوئی ونڈو دستیاب نہیں"
-
-msgid "Bad GetState reply"
-msgstr "GetState کا جواب درست نہیں ہے"
-
-msgid "Screen Capture"
-msgstr "اسکرین کچپ"
-
-msgid "Take a screenshot or record the screen"
-msgstr "اسکرین شاٹ لیں یا اسکرین ریکارڈ کریں"
-
-msgid "No audio"
-msgstr "بغیر آواز"
-
-msgid "System output"
-msgstr "سسٹم آؤٹ پٹ"
-
-msgid "Microphone"
-msgstr "مائیکروفون"
-
-msgid "System output and microphone"
-msgstr "سسٹم آؤٹ پٹ اور مائیکروفون"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - اسکرین شاٹ اور اسکرین ریکارڈنگ\n"
-"\n"
-"استعمال:\n"
-"  uflinux-screencapture [options]                کیپچر انتخاب دکھائیں\n"
-"  uflinux-screencapture --screenshot [options]   اسکرین شاٹ لیں\n"
-"  uflinux-screencapture --record [options]       ریکارڈنگ شروع کریں\n"
-"\n"
-"اختیارات:\n"
-"  --target screen|window|area   کیپچر کا ہدف منتخب کریں (ڈیفالٹ: ترتیبات سے)\n"
-"  --delay SECONDS               کیپچر سے پہلے اضافی تاخیر (زیادہ سے زیادہ 30)\n"
-"  --stop                        فعال ریکارڈنگ روکیں\n"
-"  --silent                      ناکامی پر اطلاع نہ دکھائیں\n"
-"  -h, --help                    یہ مدد دکھائیں\n"
-"\n"
-"اسکرین شاٹس اور ریکارڈنگز ترتیبات میں ترتیب دیا گیا فولڈر استعمال کرتی ہیں۔\n"
-"ٹاسک بار سے ریکارڈنگ کنٹرول کریں۔"
-
-msgid "Display"
-msgstr "ڈسپلے"
 
 msgid "Capture options"
 msgstr "کیپچر کے اختیارات"
@@ -230,3 +249,150 @@ msgstr "تاخیر (سیکنڈ)"
 
 msgid "Audio"
 msgstr "آڈیو"
+
+msgid "Cancel"
+msgstr "منسوخ کریں"
+
+msgid "Finding windows…"
+msgstr "ونڈوز تلاش کی جا رہی ہیں…"
+
+msgid "Window discovery was interrupted"
+msgstr "ونڈو کی تلاش میں رکاوٹ آئی"
+
+msgid "No windows available"
+msgstr "کوئی ونڈو دستیاب نہیں"
+
+msgid "Bad GetState reply"
+msgstr "GetState کا جواب درست نہیں ہے"
+
+msgid "A screen recording is already running"
+msgstr "اسکرین ریکارڈنگ پہلے ہی چل رہی ہے"
+
+msgid "Missing session object"
+msgstr "سیشن آبجیکٹ موجود نہیں"
+
+msgid "Missing display connector"
+msgstr "ڈسپلے کنیکٹر موجود نہیں"
+
+msgid "Missing stream object"
+msgstr "اسٹریم آبجیکٹ موجود نہیں"
+
+msgid "Capture source disappeared"
+msgstr "کیپچر کا ماخذ غائب ہو گیا"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire اسٹریم دستیاب نہیں"
+
+msgid "Missing video pipeline"
+msgstr "ویڈیو پائپ لائن موجود نہیں"
+
+msgid "Missing video output"
+msgstr "ویڈیو آؤٹ پٹ موجود نہیں"
+
+msgid "Missing crop filter"
+msgstr "کراپ فلٹر موجود نہیں"
+
+msgid "Missing video canvas"
+msgstr "ویڈیو کینوس موجود نہیں"
+
+msgid "Missing crop input"
+msgstr "کراپ اِن پٹ موجود نہیں"
+
+msgid "Untitled window"
+msgstr "بلا عنوان ونڈو"
+
+msgid "The selected window was closed"
+msgstr "منتخب کردہ ونڈو بند کر دی گئی"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP اسکرین شاٹ انکوڈ نہیں ہو سکا"
+
+msgid "Invalid window list"
+msgstr "ونڈو فہرست غیر معتبر ہے"
+
+msgid "Capture cancelled"
+msgstr "اسکرین شاٹ منسوخ کر دیا گیا"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire فریم دستیاب نہیں"
+
+msgid "Invalid window crop"
+msgstr "ونڈو کرپ نا درست ہے"
+
+msgid "Frame exceeds capture limit"
+msgstr "فریم کیپچر حد سے زیادہ ہے"
+
+msgid "Invalid window stride"
+msgstr "ونڈو اسٹرائڈ غلط ہے"
+
+msgid "Missing capture pipeline"
+msgstr "کیپچر پائپ لائن غائب ہے"
+
+msgid "Missing frame sink"
+msgstr "فریم سنک دستیاب نہیں"
+
+msgid "No frame format"
+msgstr "کوئی فریم فارمیٹ نہیں"
+
+msgid "No frame"
+msgstr "کوئی فریم نہیں"
+
+msgid "Invalid capture region"
+msgstr "کیپچر علاقہ غلط ہے"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire فریم کاٹ دیا گیا"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "اس کمپوزٹر پر ونڈو کیپچر دستیاب نہیں"
+
+msgid "Window capture unavailable"
+msgstr "ونڈو کیپچر دستیاب نہیں"
+
+msgid "Screen capture unavailable"
+msgstr "اسکرین کیپچر دستیاب نہیں"
+
+msgid "The selected screen is unavailable"
+msgstr "منتخب کردہ اسکرین دستیاب نہیں"
+
+msgid "Image capture unavailable"
+msgstr "امیج کیپچر دستیاب نہیں"
+
+msgid "Shared memory unavailable"
+msgstr "مشترکہ میموری دستیاب نہیں"
+
+msgid "Source exceeds capture size limit"
+msgstr "ماخذ کی جسامت کیپچر کی حد سے زیادہ ہے"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "ماخذ کم میموری پیش منظر کی حد سے زیادہ ہے"
+
+msgid "Unsupported capture format"
+msgstr "غیر معاون کیپچر فارمیٹ"
+
+msgid "Capture stopped"
+msgstr "کپچر رک گیا"
+
+msgid "Cannot allocate capture buffer"
+msgstr "کیپچر بفر مختص نہیں کیا جا سکتا"
+
+msgid "Cannot map capture buffer"
+msgstr "کیپچر بفر کا نقشہ نہیں بنایا جا سکتا"
+
+msgid "Unsupported capture transform"
+msgstr "غیر معاون کیپچر ٹرانسفارم"
+
+msgid "Cancelled"
+msgstr "منسوخ کر دیا گیا"
+
+msgid "Capture timed out"
+msgstr "کیپچر ٹائم آؤٹ ہو گیا"
+
+msgid "Wayland disconnected"
+msgstr "Wayland منقطع ہو گیا"
+
+msgid "Screen Capture"
+msgstr "اسکرین کچپ"
+
+msgid "Take a screenshot or record the screen"
+msgstr "اسکرین شاٹ لیں یا اسکرین ریکارڈ کریں"

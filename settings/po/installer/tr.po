@@ -24,6 +24,9 @@ msgstr "Kurulum programı isteği çok büyük"
 msgid "Another UFlinux installation is already running"
 msgstr "Zaten başka bir UFlinux kurulumu çalışıyor"
 
+msgid "Drive is in use"
+msgstr "Sürücü kullanımda"
+
 msgid "Unsupported drive"
 msgstr "Desteklenmeyen sürücü"
 
@@ -32,9 +35,6 @@ msgstr "Sürücü salt okunur"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Sürücüde bağlanmış dosya sistemleri veya canlı ortam var"
-
-msgid "Drive is in use"
-msgstr "Sürücü kullanımda"
 
 msgid "Could not verify drive availability"
 msgstr "Sürücü kullanılabilirliği doğrulanamadı"
@@ -92,6 +92,9 @@ msgstr "Sistem paketleri ve önyükleyici kuruluyor"
 
 msgid "Finishing installation"
 msgstr "Kurulum tamamlanıyor"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Kurulum dosya sistemi ayrılamadı"
 
 msgid "Installation complete"
 msgstr "Kurulum tamamlandı"
@@ -176,8 +179,8 @@ msgstr "PReP bölümü (8 MiB) ve önyükleme dosya sistemi (1 GiB)"
 msgid "New partitions"
 msgstr "Yeni bölümler"
 
-msgid "remaining space"
-msgstr "kalan alan"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM ince havuzu (kalan alan)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Kurulum ve takas alanı ayrıldıktan sonra tahmini boş alan"
@@ -194,16 +197,17 @@ msgstr "Klavye düzeni"
 msgid "Account"
 msgstr "Hesap"
 
+msgid "Personalize your desktop"
+msgstr "Masaüstünüzü kişiselleştirin"
+
+msgid "Light"
+msgstr "Açık"
+
+msgid "Dark"
+msgstr "Koyu"
+
 msgid "None"
 msgstr "Yok"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA sürücüsünü indirecektir. Kullanmak için kurulumdan sonra "
-"yeniden başlatın. Standart çekirdek, önyükleme menüsünde kullanılabilir "
-"durumda kalır."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -300,6 +304,44 @@ msgstr "Atlanan yazılımlar"
 msgid "Could not install optional software"
 msgstr "İsteğe bağlı yazılımlar kurulamadı"
 
+msgid "Photography & Design"
+msgstr "Fotoğrafçılık ve Tasarım"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ve VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Yerleşim ve Yayıncılık"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ve PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, Animasyon ve Ses"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ve LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ve OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD ve Üretim"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ve MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ve Blender"
+
+msgid "Office and Productivity"
+msgstr "Ofis ve Verimlilik"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ve NoteCraft"
+
 msgid "Development"
 msgstr "Geliştirme"
 
@@ -386,6 +428,15 @@ msgstr "Parola"
 msgid "Repeat password"
 msgstr "Parolayı tekrar girin"
 
+msgid "Desktop layout"
+msgstr "Masaüstü düzeni"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Renk modu"
+
 msgid "No"
 msgstr "Hayır"
 
@@ -453,6 +504,15 @@ msgstr "↑↓ Taşı · ←→ Değiştir · Enter/Boşluk Etkinleştir"
 msgid "English installer · selected language will be installed"
 msgstr "İngilizce kurulum · seçilen dil yüklenecek"
 
+msgid "The live session is required"
+msgstr "Canlı oturum gerekiyor"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui etkileşimli bir terminal gerektirir"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Kullanım: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Ara"
 
@@ -484,6 +544,9 @@ msgstr "Bir ağa bağlanın"
 msgid "Network"
 msgstr "Ağ"
 
+msgid "Steps"
+msgstr "Adımlar"
+
 msgid "Try UFlinux"
 msgstr "UFlinux'ı dene"
 
@@ -493,11 +556,14 @@ msgstr "UFlinux'ı kurmadan canlı masaüstünü keşfedin."
 msgid "Installation details"
 msgstr "Kurulum ayrıntıları"
 
-msgid "Steps"
-msgstr "Adımlar"
-
 msgid "Return to installer"
 msgstr "Yükleyiciye dön"
+
+msgid "Use defaults"
+msgstr "Varsayılanları kullan"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux düzeni ve temasıyla koyu mod"
 
 msgid "Power"
 msgstr "Güç"
@@ -621,7 +687,6 @@ msgstr "Bağlantı Kesildi"
 msgid "Remove"
 msgstr "Kaldır"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -634,6 +699,15 @@ msgstr "Bu VPN bağlantısı kaldırılsın mı?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Yapılandırmada [Interface] değeri eksik"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Yapılandırmada bir [Peer] değeri eksik"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Yapılandırmada [Peer] Endpoint yok"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint değerinde sunucu yok"
 
 msgid "Open"
 msgstr "Aç"
@@ -650,7 +724,6 @@ msgstr "Yapılandırma UTF-8 metin olmalıdır"
 msgid "The configuration file is too large"
 msgstr "Yapılandırma dosyası çok büyük"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -715,7 +788,6 @@ msgstr "Wi-Fi ağı bulunamadı"
 msgid "No wired connections"
 msgstr "Kablolu bağlantı yok"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Geriye kalan {count} ağ listede gösterilmiyor"
@@ -724,7 +796,6 @@ msgstr[1] "Geriye kalan {count} ağ listede gösterilmiyor"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi kimlik doğrulama"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}'a bağlan"
 
@@ -745,7 +816,6 @@ msgstr "Açık bir ağ için parolayı boş bırakın. Tam ağ adı gereklidir."
 msgid "Connection"
 msgstr "Bağlantı"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -822,7 +892,6 @@ msgstr "Ek yollar…"
 msgid "Forget this connection"
 msgstr "Bu bağlantıyı unut"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -897,14 +966,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Yolu kaldır"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} üzerinden {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Bu arayüz için etkin rota yok."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -920,6 +987,17 @@ msgstr "Sertifika veya özel anahtar içe aktar"
 
 msgid "Cannot read certificate"
 msgstr "Sertifika okunamıyor"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifika bir PEM metni olmalı"
+
+msgid "Certificate file is too large"
+msgstr "Sertifika dosyası çok büyük"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Sertifika/anahtar içe aktarılamıyor; 128 KiB'den küçük bir PEM dosyası "
+"kullanın"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Kurumsal Wi-Fi"
@@ -1003,6 +1081,13 @@ msgstr "Taramadan önce Wi-Fi'ı açın"
 msgid "Connection disappeared"
 msgstr "Bağlantı başarısız"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan {name} için {key} değerini reddetti. Önceki alanlar uygulanmış "
+"olabilir; bağlantıyı gözden geçirin."
+
 msgid "Not a networking operation"
 msgstr "Bu bir ağ işlemi değil"
 
@@ -1015,6 +1100,12 @@ msgstr "Kimlik Doğrulaması Gerekli"
 msgid "Invalid desktop preferences"
 msgstr "Geçersiz masaüstü tercihleri"
 
+msgid "Invalid window rule"
+msgstr "Geçersiz pencere kuralı"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Geçersiz veya yinelenen klavye kısayolu"
+
 msgid "Missing parent directory"
 msgstr "Üst klasör eksik"
 
@@ -1026,6 +1117,9 @@ msgstr "Bağlı ekranların hiçbirinde kullanılabilir mod yok"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Pencere aralıkları 0 ile 128 piksel arasında olmalıdır"
+
+msgid "Incoming"
+msgstr "Gelen"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth hizmetleri araması sdptool gerektirir"
@@ -1093,6 +1187,15 @@ msgstr "boot_menu için menu veya hidden seçin"
 msgid "Boot configuration has not been read yet"
 msgstr "Önyükleme yapılandırması meşgul"
 
+msgid "Limited connectivity"
+msgstr "Sınırlı bağlantı"
+
+msgid "Disconnecting…"
+msgstr "Bağlantı kesiliyor…"
+
+msgid "Unknown"
+msgstr "Bilinmeyen"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf kullanılamıyor"
 
@@ -1106,15 +1209,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ses kullanılamıyor"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · sınırlı bağlantı"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} bağlanılıyor"
 
@@ -1124,31 +1224,35 @@ msgstr "Ses kullanılamıyor"
 msgid "Sound muted"
 msgstr "Ses"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Ses düzeyi {volume}%"
 
 msgid "External power"
 msgstr "Harici güç"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Pil {percent}% · şarj oluyor"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Pil {percent}% · boşalıyor"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Pil {percent}% · tam dolu"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Pil {percent}% · şarj olmuyor"
 
 msgid "Battery level unavailable"
 msgstr "Pil düzeyi kullanılamıyor"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Bu ayar bu cihaz türü için kullanılamıyor"
+
+msgid "Pointer speed is out of range"
+msgstr "İşaretçi hızı aralık dışında"
+
+msgid "Scroll speed is out of range"
+msgstr "Kaydırma hızı aralık dışında"
 
 msgid "Incomplete split"
 msgstr "Eksik bölme"
@@ -1297,8 +1401,14 @@ msgstr "Geçersiz ekran ölçeği, yönü veya konumu"
 msgid "Choose an advertised display mode"
 msgstr "Yayınlanan bir ekran modu seçin"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR denetimi bu bileştiricide kullanılamıyor"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR'yi etkinleştirmeden önce 6 bit rengi kapatın"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "İstenen renk modu bu ekranda kullanılamıyor"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Bu bağlantıda kullanılabilecek Adaptive-Sync modları yok."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID 1–32 bayt olmalıdır"
@@ -1335,6 +1445,12 @@ msgstr "VPN bağlantısına en fazla 64 karakterlik bir ad verin"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN uç noktası geçerli bir makine adı veya adres değil"
+
+msgid "{key} is not a valid value"
+msgstr "{key} geçerli bir değer değil"
+
+msgid "The configuration is missing {required}"
+msgstr "Yapılandırmada {required} eksik"
 
 msgid "Not a VPN action"
 msgstr "Bu bir VPN eylemi değil"
@@ -1402,6 +1518,9 @@ msgstr "Ekran donanımına erişim root gerektirir"
 msgid "Invalid monitor request"
 msgstr "Geçersiz mod"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitör işlemi başarısız ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Ekran geçersiz bir parlaklık aralığı döndürdü"
 
@@ -1415,8 +1534,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Ekran bu özellik için yazılabilir bir denetim sunmuyor"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitör yazmadan sonra {actual} bildirdi"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Değer desteklenen ekran denetimi aralığının dışında"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST üzerinden DDC/CI yanıtı yok. Monitörün DDC/CI ayarını "
+"denetleyin ya da doğrudan bağlantı deneyin."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitörün bağı kesildi ya da kimliği değişti"
@@ -1433,11 +1562,17 @@ msgstr "Profil yinelenen bir ekran özelliği içeriyor"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profil geri yüklenemeyen bir özellik içeriyor"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} kullanılamıyor"
+
 msgid "A driver operation is already running"
 msgstr "Ayarlar servisi zaten çalışıyor"
 
 msgid "PC setup is not pending"
 msgstr "Bekleyen bir bilgisayar kurulumu yok"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Grafik sürücüsünün önyükleme çekirdeği sürümü okunamadı"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs'in hazırlanması x86_64 üzerinde root gerektirir"
@@ -1445,11 +1580,17 @@ msgstr "NVIDIA initramfs'in hazırlanması x86_64 üzerinde root gerektirir"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA çekirdeği eksik"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Önyükleme çekirdeği {version} için eşleşen kurulu modül yok"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Öğe servisi veya yolu geçersiz"
 
 msgid "Invalid initramfs path"
 msgstr "Öğe servisi veya yolu geçersiz"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Grafik sürücüsünün initramfs’i eksik"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA önyükleme girdilerinin taşınması root gerektirir"
@@ -1469,6 +1610,20 @@ msgstr "Önyükleme menüsü üreteci girdi üretmedi"
 msgid "The package database is unreadable"
 msgstr "Paket veritabanı okunamıyor"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Grafik sürücüsü değiştirmek kurulmuş bir x86_64 sistemi gerektirir"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA, algılanan her NVIDIA ekran kartını desteklemiyor"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER, algılanan her NVIDIA ekran kartı için henüz nitelendirilmedi"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Seçilen grafik sürücüsü paket deposunda geçici olarak kullanılamıyor"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard önyükleme girdisi bulunamadı"
 
@@ -1487,6 +1642,12 @@ msgstr "Önyükleme girdileri okunamadı."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Çekirdek bu GPU için bir kilit açma bildirmedi"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} işlemi reddetti"
+
+msgid "{executable} timed out"
+msgstr "{executable} zaman aşımına uğradı"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Bu işlem için bir yetkilendirme kuralı tanımlanmadı"
@@ -1572,6 +1733,42 @@ msgstr "Sistem güç engelleri incelenemedi"
 
 msgid "A running application is blocking this power action"
 msgstr "Çalışan bir uygulama bu güç eylemini engelliyor"
+
+msgid "The driver refused the power limit"
+msgstr "Sürücü güç sınırını reddetti"
+
+msgid "Could not read back the power limit"
+msgstr "Güç sınırı geri okunamadı"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Donanım istenen güç sınırını korumadı"
+
+msgid "Power limits are busy"
+msgstr "Güç sınırları meşgul"
+
+msgid "This power limit is no longer available"
+msgstr "Bu güç sınırı artık kullanılamıyor"
+
+msgid "There is no original power limit to restore"
+msgstr "Geri yüklenecek orijinal güç sınırı yok"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "İstenen güç sınırı ayarlanabilir aralık dışında"
+
+msgid "Could not save the original power limit"
+msgstr "Orijinal güç sınırı kaydedilemedi"
+
+msgid "The power management tool failed"
+msgstr "Güç yönetimi aracı başarısız oldu"
+
+msgid "The power management tool timed out"
+msgstr "Güç yönetimi aracı zaman aşımına uğradı"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU sürücüsü kullanılamıyor"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} yapılandırılmış bir yazıcı değil"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "CUPS test sayfası bu imajda eksik"
@@ -1687,110 +1884,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux'ı bu bilgisayara kur"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Bu ayar bu cihaz türü için kullanılamıyor"
+msgid "A PAM/elogind login session is required"
+msgstr "Bir PAM/elogind giriş oturumu gerekiyor"
 
-msgid "Pointer speed is out of range"
-msgstr "İşaretçi hızı aralık dışında"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Canlı kurulum beklenmedik şekilde sonlandı. Masaüstü başlatılıyor."
 
-msgid "Scroll speed is out of range"
-msgstr "Kaydırma hızı aralık dışında"
+#~ msgid "remaining space"
+#~ msgstr "kalan alan"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Grafik sürücüsünün önyükleme çekirdeği sürümü okunamadı"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA sürücüsünü indirecektir. Kullanmak için kurulumdan sonra "
+#~ "yeniden başlatın. Standart çekirdek, önyükleme menüsünde kullanılabilir "
+#~ "durumda kalır."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Grafik sürücüsünün initramfs’i eksik"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafik sürücüsü değiştirmek kurulmuş bir x86_64 sistemi gerektirir"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA, algılanan her NVIDIA ekran kartını desteklemiyor"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER, algılanan her NVIDIA ekran kartı için henüz nitelendirilmedi"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Seçilen grafik sürücüsü paket deposunda geçici olarak kullanılamıyor"
-
-msgid "The driver refused the power limit"
-msgstr "Sürücü güç sınırını reddetti"
-
-msgid "Could not read back the power limit"
-msgstr "Güç sınırı geri okunamadı"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Donanım istenen güç sınırını korumadı"
-
-msgid "Power limits are busy"
-msgstr "Güç sınırları meşgul"
-
-msgid "This power limit is no longer available"
-msgstr "Bu güç sınırı artık kullanılamıyor"
-
-msgid "There is no original power limit to restore"
-msgstr "Geri yüklenecek orijinal güç sınırı yok"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "İstenen güç sınırı ayarlanabilir aralık dışında"
-
-msgid "Could not save the original power limit"
-msgstr "Orijinal güç sınırı kaydedilemedi"
-
-msgid "The power management tool failed"
-msgstr "Güç yönetimi aracı başarısız oldu"
-
-msgid "The power management tool timed out"
-msgstr "Güç yönetimi aracı zaman aşımına uğradı"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU sürücüsü kullanılamıyor"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ve OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ve Blender"
-
-msgid "Photography & Design"
-msgstr "Fotoğrafçılık ve Tasarım"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ve VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Yerleşim ve Yayıncılık"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ve PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, Animasyon ve Ses"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ve LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD ve Üretim"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ve MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Ofis ve Verimlilik"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ve NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Geçersiz pencere kuralı"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Geçersiz veya yinelenen klavye kısayolu"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR'yi etkinleştirmeden önce 6 bit rengi kapatın"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "İstenen renk modu bu ekranda kullanılamıyor"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR denetimi bu bileştiricide kullanılamıyor"

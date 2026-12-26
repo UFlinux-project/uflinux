@@ -24,6 +24,9 @@ msgstr "Το αίτημα εγκαταστάτη είναι πολύ μεγάλ�
 msgid "Another UFlinux installation is already running"
 msgstr "Μια εγκατάσταση UFlinux εκτελείται ήδη"
 
+msgid "Drive is in use"
+msgstr "Η μονάδα χρησιμοποιείται"
+
 msgid "Unsupported drive"
 msgstr "Μη υποστηριζόμενη μονάδα"
 
@@ -32,9 +35,6 @@ msgstr "Η μονάδα είναι μόνο για ανάγνωση"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Η μονάδα περιέχει συνδεδεμένα συστήματα αρχείων ή ζωντανά μέσα"
-
-msgid "Drive is in use"
-msgstr "Η μονάδα χρησιμοποιείται"
 
 msgid "Could not verify drive availability"
 msgstr "Δεν ήταν δυνατή η επαλήθευση της διαθεσιμότητας της μονάδας"
@@ -96,6 +96,9 @@ msgstr "Εγκατάσταση συστημάτων πακέτων και φορ
 
 msgid "Finishing installation"
 msgstr "Ολοκλήρωση εγκατάστασης"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Δεν ήταν δυνατή η αποπροσάρτηση ενός συστήματος αρχείων εγκατάστασης"
 
 msgid "Installation complete"
 msgstr "Η εγκατάσταση ολοκληρώθηκε"
@@ -184,8 +187,8 @@ msgstr "Διαμέρισμα PReP (8 MiB) και σύστημα αρχείων �
 msgid "New partitions"
 msgstr "Νέα διαμερίσματα"
 
-msgid "remaining space"
-msgstr "εναπομείναντος χώρος"
+msgid "LVM thin pool (remaining space)"
+msgstr "Λεπτή δεξαμενή LVM (υπόλοιπος χώρος)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Εκτιμώμενος ελεύθερος χώρος μετά την εγκατάσταση και το swap"
@@ -203,16 +206,17 @@ msgstr "Διάταξη πληκτρολογίου"
 msgid "Account"
 msgstr "Λογαριασμός"
 
+msgid "Personalize your desktop"
+msgstr "Εξατοικίστε την επιφάνεια εργασίας σας"
+
+msgid "Light"
+msgstr "Φωτεινό"
+
+msgid "Dark"
+msgstr "Σκούρο"
+
 msgid "None"
 msgstr "Κανένα"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"Το UFLinux θα κατεβάσει τον οδηγό NVIDIA. Επανεκκινήστε μετά τη ρύθμιση για "
-"να τον χρησιμοποιήσετε. Ο προεπιλεγμένος πυρήνας παραμένει διαθέσιμος στο "
-"μενού εκκίνησης."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -312,6 +316,44 @@ msgstr "Παραλειφθέντα λογισμικά"
 msgid "Could not install optional software"
 msgstr "Δεν ήταν δυνατή η εγκατάσταση προαιρετικού λογισμικού"
 
+msgid "Photography & Design"
+msgstr "Φωτογραφία & Σχεδίαση"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft και VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Σελιδοποίηση και Εκδόσεις"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft και PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Βίντεο, Κινούμενα σχέδια και Ήχος"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft και LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft και OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD και Κατασκευή"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft και MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft και Blender"
+
+msgid "Office and Productivity"
+msgstr "Γραφείο και Παραγωγικότητα"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft και NoteCraft"
+
 msgid "Development"
 msgstr "Ανάπτυξη"
 
@@ -397,6 +439,15 @@ msgstr "Κωδικός πρόσβασης"
 msgid "Repeat password"
 msgstr "Επανάληψη κωδικού πρόσβασης"
 
+msgid "Desktop layout"
+msgstr "Διάταξη επιφάνειας εργασίας"
+
+msgid "Theme"
+msgstr "Θέμα"
+
+msgid "Color mode"
+msgstr "Χρωματικήλειτουργία"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Όχι"
@@ -467,6 +518,15 @@ msgstr "↑↓ Μετακίνηση · ←→ Αλλαγή · Enter/Χώρος �
 msgid "English installer · selected language will be installed"
 msgstr "Εγκαταστάτης στα Αγγλικά · η επιλεγμένη γλώσσα θα εγκατασταθεί"
 
+msgid "The live session is required"
+msgstr "Απαιτείται η ζωντανή συνεδρία"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "Το uflinux-installer-tui απαιτεί διαδραστικό τερματικό"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Χρήση: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Αναζήτηση"
@@ -501,6 +561,9 @@ msgstr "Σύνδεση σε δίκτυο"
 msgid "Network"
 msgstr "Δίκτυο"
 
+msgid "Steps"
+msgstr "Βήματα"
+
 msgid "Try UFlinux"
 msgstr "Δοκιμή του UFlinux"
 
@@ -511,11 +574,14 @@ msgstr ""
 msgid "Installation details"
 msgstr "Λεπτομέρειες εγκατάστασης"
 
-msgid "Steps"
-msgstr "Βήματα"
-
 msgid "Return to installer"
 msgstr "Επιστροφή στο πρόγραμμα εγκατάστασης"
+
+msgid "Use defaults"
+msgstr "Χρήσηπροεπιλογών"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Σκούρη λειτουργία με διάταξη και θέμα UFlinux"
 
 msgid "Power"
 msgstr "Τροφοδοσία"
@@ -641,7 +707,6 @@ msgstr "Αποσυνδεδεμένο"
 msgid "Remove"
 msgstr "Αφαίρεση"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -654,6 +719,15 @@ msgstr "Αφαίρεση αυτής της σύνδεσης VPN;?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Λείπει μια τιμή [Interface] από τη διαμόρφωση"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Λείπει μια τιμή [Peer] από τη διαμόρφωση"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Η διαμόρφωση δεν έχει τελικό σημείο [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Το τελικό σημείο [Peer] δεν έχει κεντρικό υπολογιστή"
 
 msgid "Open"
 msgstr "Άνοιγμα"
@@ -670,7 +744,6 @@ msgstr "Η διαμόρφωση πρέπει να είναι κείμενο UTF-
 msgid "The configuration file is too large"
 msgstr "Το αρχείο διαμόρφωσης είναι πολύ μεγάλο"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -680,8 +753,11 @@ msgstr ""
 msgid "Confirm VPN connection"
 msgstr "Επιβεβαίωση σύνδεσης VPN"
 
-msgid "Review the tunnel before saving. ConnMan stores it and connects on demand."
-msgstr "Εξετάστε τη σήραγγα πριν την αποθήκευση. Το ConnMan την αποθηκεύει και συνδέεται όταν ζητηθεί."
+msgid ""
+"Review the tunnel before saving. ConnMan stores it and connects on demand."
+msgstr ""
+"Εξετάστε τη σήραγγα πριν την αποθήκευση. Το ConnMan την αποθηκεύει και "
+"συνδέεται όταν ζητηθεί."
 
 msgid "Name"
 msgstr "Όνομα"
@@ -731,7 +807,6 @@ msgstr "Δεν βρέθηκαν δίκτυα Wi-Fi"
 msgid "No wired connections"
 msgstr "Καμία συρματική σύνδεση"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} ακόμη δίκτυο δεν παρατίθεται"
@@ -740,7 +815,6 @@ msgstr[1] "{count} ακόμη δίκτυα δεν παρατίθενται"
 msgid "Wi-Fi authentication"
 msgstr "Πιστοποίηση Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Σύνδεση στο {network}"
 
@@ -763,7 +837,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Σύνδεση"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -841,7 +914,6 @@ msgstr "Επιπλέον διαδρομές…"
 msgid "Forget this connection"
 msgstr "Ξεχάστε αυτή τη σύνδεση"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -919,14 +991,12 @@ msgstr "Μετρική"
 msgid "Remove route"
 msgstr "Αφαίρεση διαδρομής"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} μέσω {gateway} · μετρική {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Καμία ενεργή διαδρομή για αυτή τη διεπαφή."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -942,6 +1012,17 @@ msgstr "Εισαγωγή πιστοποιητικού ή ιδιωτικού κλ
 
 msgid "Cannot read certificate"
 msgstr "Δεν είναι δυνατή η ανάγνωση του πιστοποιητικού"
+
+msgid "Certificate must be PEM text"
+msgstr "Το πιστοποιητικό πρέπει να είναι κείμενο PEM"
+
+msgid "Certificate file is too large"
+msgstr "Το αρχείο πιστοποιητικού είναι πολύ μεγάλο"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Δεν είναι δυνατή η εισαγωγή πιστοποιητικού/κλειδιού· χρησιμοποιήστε αρχείο "
+"PEM μικρότερο από 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Επιχειρησιακό Wi-Fi"
@@ -1026,6 +1107,13 @@ msgstr "Ενεργοποιήστε το Wi-Fi πριν την αναζήτηση
 msgid "Connection disappeared"
 msgstr "Αποτυχία σύνδεσης"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Ο ConnMan απέρριψε το {key} για το {name}. Ίσως έχουν ήδη εφαρμοστεί "
+"προηγούμενα πεδία· ελέγξτε τη σύνδεση."
+
 msgid "Not a networking operation"
 msgstr "Δεν είναι δικτυακή λειτουργία"
 
@@ -1038,6 +1126,12 @@ msgstr "Απαιτείται πιστοποίηση"
 msgid "Invalid desktop preferences"
 msgstr "Μη έγκυρες προτιμήσεις επιφάνειας εργασίας"
 
+msgid "Invalid window rule"
+msgstr "Μη έγκυρος κανόνας παραθύρου"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Μη έγκυρος ή διπλότυπος συνδυασμός πλήκτρων"
+
 msgid "Missing parent directory"
 msgstr "Λείπει ο γονικός κατάλογος"
 
@@ -1049,6 +1143,9 @@ msgstr "Καμία συνδεδεμένη οθόνη δεν έχει χρήσι�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Τα κενά παραθύρων πρέπει να είναι μεταξύ 0 και 128 εικονοστοιχείων"
+
+msgid "Incoming"
+msgstr "Εισερχόμενα"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Η αναζήτηση υπηρεσιών Bluetooth απαιτεί το sdptool"
@@ -1116,6 +1213,15 @@ msgstr "Επιλέξτε menu ή hidden για το boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Η διαμόρφωση εκκίνησης είναι απασχολημένη"
 
+msgid "Limited connectivity"
+msgstr "Περιορισμένησυνδεσιμότητα"
+
+msgid "Disconnecting…"
+msgstr "Αποσύνδεση…"
+
+msgid "Unknown"
+msgstr "Άγνωστο"
+
 msgid "ConnMan unavailable"
 msgstr "Το Wolf δεν είναι διαθέσιμο"
 
@@ -1129,15 +1235,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ο ήχος δεν είναι διαθέσιμος"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · περιορισμένη συνδεσιμότητα"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Σύνδεση σε {name}"
 
@@ -1147,31 +1250,35 @@ msgstr "Μη διαθέσιμος ήχος"
 msgid "Sound muted"
 msgstr "Ήχος"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Ένταση ήχου {volume}%"
 
 msgid "External power"
 msgstr "Εξωτερική τροφοδοσία"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Μπαταρία {percent}% · φόρτιση"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Μπαταρία {percent}% · εκφόρτιση"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Μπαταρία {percent}% · πλήρως φορτισμένη"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Μπαταρία {percent}% · δεν φορτίζει"
 
 msgid "Battery level unavailable"
 msgstr "Μη διαθέσιμο επίπεδο μπαταρίας"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Αυτή η ρύθμιση δεν είναι διαθέσιμη για αυτόν τον τύπο συσκευής"
+
+msgid "Pointer speed is out of range"
+msgstr "Η ταχύτητα δείκτη είναι εκτός ορίων"
+
+msgid "Scroll speed is out of range"
+msgstr "Η ταχύτητα κύλισης είναι εκτός ορίων"
 
 msgid "Incomplete split"
 msgstr "Ελλιπής κατάτμηση"
@@ -1323,8 +1430,14 @@ msgstr "Μη έγκυρη κλίμακα, προσανατολισμός ή θέ
 msgid "Choose an advertised display mode"
 msgstr "Επιλέξτε μια προτεινόμενη λειτουργία οθόνης"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Ο χειρισμός VRR δεν είναι διαθέσιμος σε αυτόν τον συνθέτη"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Απενεργοποιήστε το χρώμα 6 bit πριν ενεργοποιήσετε το HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Η ζητούμενη λειτουργία χρώματος δεν είναι διαθέσιμη σε αυτή την οθόνη"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Δεν υπάρχουν διαθέσιμες λειτουργίες Adaptive-Sync σε αυτή τη σύνδεση."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Το SSID πρέπει να περιέχει 1–32 byte"
@@ -1361,6 +1474,12 @@ msgstr "Δώστε στη σύνδεση VPN όνομα έως 64 χαρακτή
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Το άκρο VPN δεν είναι έγκυρο όνομα κεντρικού υπολογιστή ή διεύθυνση"
+
+msgid "{key} is not a valid value"
+msgstr "Το {key} δεν είναι έγκυρη τιμή"
+
+msgid "The configuration is missing {required}"
+msgstr "Λείπει το {required} από τη διαμόρφωση"
 
 msgid "Not a VPN action"
 msgstr "Δεν είναι ενέργεια VPN"
@@ -1429,6 +1548,9 @@ msgstr "Η πρόσβαση στο υλικό της οθόνης απαιτεί
 msgid "Invalid monitor request"
 msgstr "Μη έγκυρη λειτουργία"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Η λειτουργία οθόνης απέτυχε ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Η οθόνη επέστρεψε μη έγκυρο εύρος φωτεινότητας"
 
@@ -1442,8 +1564,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Η οθόνη δεν παρέχει εγγράψιμο χειριστήριο για αυτήν τη δυνατότητα"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Η οθόνη ανέφερε {actual} μετά την εγγραφή"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Η τιμή είναι εκτός του υποστηριζόμενου εύρους χειρισμού οθόνης"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Δεν υπάρχει απόκριση DDC/CI μέσω DisplayPort MST. Ελέγξτε τη ρύθμιση DDC/CI "
+"της οθόνης ή δοκιμάστε μια απευθείας σύνδεση."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Η οθόνη αποσυνδέθηκε ή άλλαξε η ταυτότητά της"
@@ -1460,11 +1592,19 @@ msgstr "Το προφίλ περιέχει διπλότυπη δυνατότητ
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Το προφίλ περιέχει δυνατότητα που δεν μπορεί να αποκατασταθεί"
 
+msgid "VCP {code} is unavailable"
+msgstr "Το VCP {code} δεν είναι διαθέσιμο"
+
 msgid "A driver operation is already running"
 msgstr "Η υπηρεσία Ρυθμίσεων εκτελείται ήδη"
 
 msgid "PC setup is not pending"
 msgstr "Η ρύθμιση του υπολογιστή δεν εκκρεμεί"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"Δεν ήταν δυνατή η ανάγνωση της έκδοσης του πυρήνα εκκίνησης του οδηγού "
+"γραφικών"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Η προετοιμασία του initramfs NVIDIA απαιτεί root σε x86_64"
@@ -1472,11 +1612,18 @@ msgstr "Η προετοιμασία του initramfs NVIDIA απαιτεί root 
 msgid "The NVIDIA kernel is missing"
 msgstr "Λείπει ο πυρήνας της NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Ο πυρήνας εκκίνησης {version} δεν έχει αντίστοιχες εγκατεστημένες μονάδες"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Μη έγκυρη υπηρεσία ή διαδρομή στοιχείου"
 
 msgid "Invalid initramfs path"
 msgstr "Μη έγκυρη υπηρεσία ή διαδρομή στοιχείου"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Λείπει το initramfs του οδηγού γραφικών"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Η μετανάστευση των εγγραφών εκκίνησης NVIDIA απαιτεί root"
@@ -1496,6 +1643,23 @@ msgstr "Ο δημιουργός μενού εκκίνησης δεν παρήγ�
 msgid "The package database is unreadable"
 msgstr "Η βάση δεδομένων πακέτων δεν είναι αναγνώσιμη"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Η εναλλαγή οδηγών γραφικών απαιτεί εγκατεστημένο σύστημα x86_64"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "Το NVIDIA δεν υποστηρίζει κάθε εντοπισμένη κάρτα γραφικών NVIDIA"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"Το NVDRIVER δεν έχει πιστοποιηθεί για κάθε εντοπισμένη κάρτα γραφικών NVIDIA"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Ο επιλεγμένος οδηγός γραφικών είναι προσωρινά μη διαθέσιμος από το "
+"αποθετήριο πακέτων"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Δεν ήταν δυνατή η εύρεση της εγγραφής εκκίνησης NVIDIA Standard"
 
@@ -1514,6 +1678,12 @@ msgstr "Δεν ήταν δυνατή η ανάγνωση των εγγραφών
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Ο πυρήνας δεν ανέφερε ξεκλείδωμα για αυτή την GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "Ο {executable} απέρριψε τη λειτουργία"
+
+msgid "{executable} timed out"
+msgstr "Ο {executable} ξεπέρασε το χρονικό όριο"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Δεν έχει οριστεί κανόνας εξουσιοδότησης για αυτήν την ενέργεια"
@@ -1603,6 +1773,42 @@ msgstr "Δεν είναι δυνατή η εξέταση των αναστολώ
 msgid "A running application is blocking this power action"
 msgstr "Μια εκτελούμενη εφαρμογή εμποδίζει αυτήν την ενέργεια ισχύος"
 
+msgid "The driver refused the power limit"
+msgstr "Ο οδηγός απέρριψε το όριο ισχύος"
+
+msgid "Could not read back the power limit"
+msgstr "Δεν ήταν δυνατή η επαναφορά ανάγνωσης του ορίου"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Το υλικό δεν διατήρησε το ζητούμενο όριο ισχύος"
+
+msgid "Power limits are busy"
+msgstr "Τα όρια ισχύος είναι απασχολημένα"
+
+msgid "This power limit is no longer available"
+msgstr "Το όριο ισχύος δεν είναι πλέον διαθέσιμο"
+
+msgid "There is no original power limit to restore"
+msgstr "Δεν υπάρχει αρχικό όριο ισχύος για επαναφορά"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Το ζητούμενο όριο ισχύος είναι εκτός του ρυθμίσιμου πεδίου"
+
+msgid "Could not save the original power limit"
+msgstr "Δεν ήταν δυνατή η αποθήκευση του αρχικού ορίου ισχύος"
+
+msgid "The power management tool failed"
+msgstr "Το εργαλείο διαχείρισης ισχύος απέτυχε"
+
+msgid "The power management tool timed out"
+msgstr "Λήξη χρονικού ορίου του εργαλείου διαχείρισης ισχύος"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ο οδηγός Ryzen SMU δεν είναι διαθέσιμος"
+
+msgid "{name} is not a configured printer"
+msgstr "Ο {name} δεν είναι διαμορφωμένος εκτυπωτής"
+
 msgid "The CUPS test page is missing from this image"
 msgstr "Λείπει η σελίδα δοκιμής CUPS από αυτήν την εικόνα"
 
@@ -1624,7 +1830,8 @@ msgid "Choose a supported device address from the list"
 msgstr "Επιλέξτε μια υποστηριζόμενη διεύθυνση συσκευής από τη λίστα"
 
 msgid "Could not grant the printing service administrator access"
-msgstr "Δεν ήταν δυνατή η παραχώρηση πρόσβασης διαχειριστή στην υπηρεσία εκτύπωσης"
+msgstr ""
+"Δεν ήταν δυνατή η παραχώρηση πρόσβασης διαχειριστή στην υπηρεσία εκτύπωσης"
 
 msgid "CUPS rejected the printer. Check the address and try again."
 msgstr ""
@@ -1723,110 +1930,24 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Εγκατάσταση του UFlinux σε αυτόν τον υπολογιστή"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Αυτή η ρύθμιση δεν είναι διαθέσιμη για αυτόν τον τύπο συσκευής"
+msgid "A PAM/elogind login session is required"
+msgstr "Απαιτείται συνεδρία σύνδεσης PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Η ταχύτητα δείκτη είναι εκτός ορίων"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Το πρόγραμμα ζωντανής εγκατάστασης τερματίστηκε απροσδόκητα. Εκκίνηση της "
+"επιφάνειας εργασίας."
 
-msgid "Scroll speed is out of range"
-msgstr "Η ταχύτητα κύλισης είναι εκτός ορίων"
+#~ msgid "remaining space"
+#~ msgstr "εναπομείναντος χώρος"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Δεν ήταν δυνατή η ανάγνωση της έκδοσης του πυρήνα εκκίνησης του οδηγού γραφικών"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "Το UFLinux θα κατεβάσει τον οδηγό NVIDIA. Επανεκκινήστε μετά τη ρύθμιση "
+#~ "για να τον χρησιμοποιήσετε. Ο προεπιλεγμένος πυρήνας παραμένει διαθέσιμος "
+#~ "στο μενού εκκίνησης."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Λείπει το initramfs του οδηγού γραφικών"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Η εναλλαγή οδηγών γραφικών απαιτεί εγκατεστημένο σύστημα x86_64"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "Το NVIDIA δεν υποστηρίζει κάθε εντοπισμένη κάρτα γραφικών NVIDIA"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "Το NVDRIVER δεν έχει πιστοποιηθεί για κάθε εντοπισμένη κάρτα γραφικών NVIDIA"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Ο επιλεγμένος οδηγός γραφικών είναι προσωρινά μη διαθέσιμος από το αποθετήριο πακέτων"
-
-msgid "The driver refused the power limit"
-msgstr "Ο οδηγός απέρριψε το όριο ισχύος"
-
-msgid "Could not read back the power limit"
-msgstr "Δεν ήταν δυνατή η επαναφορά ανάγνωσης του ορίου"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Το υλικό δεν διατήρησε το ζητούμενο όριο ισχύος"
-
-msgid "Power limits are busy"
-msgstr "Τα όρια ισχύος είναι απασχολημένα"
-
-msgid "This power limit is no longer available"
-msgstr "Το όριο ισχύος δεν είναι πλέον διαθέσιμο"
-
-msgid "There is no original power limit to restore"
-msgstr "Δεν υπάρχει αρχικό όριο ισχύος για επαναφορά"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Το ζητούμενο όριο ισχύος είναι εκτός του ρυθμίσιμου πεδίου"
-
-msgid "Could not save the original power limit"
-msgstr "Δεν ήταν δυνατή η αποθήκευση του αρχικού ορίου ισχύος"
-
-msgid "The power management tool failed"
-msgstr "Το εργαλείο διαχείρισης ισχύος απέτυχε"
-
-msgid "The power management tool timed out"
-msgstr "Λήξη χρονικού ορίου του εργαλείου διαχείρισης ισχύος"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ο οδηγός Ryzen SMU δεν είναι διαθέσιμος"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft και OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft και Blender"
-
-msgid "Photography & Design"
-msgstr "Φωτογραφία & Σχεδίαση"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft και VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Σελιδοποίηση και Εκδόσεις"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft και PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Βίντεο, Κινούμενα σχέδια και Ήχος"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft και LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD και Κατασκευή"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft και MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Γραφείο και Παραγωγικότητα"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft και NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Μη έγκυρος κανόνας παραθύρου"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Μη έγκυρος ή διπλότυπος συνδυασμός πλήκτρων"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Απενεργοποιήστε το χρώμα 6 bit πριν ενεργοποιήσετε το HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Η ζητούμενη λειτουργία χρώματος δεν είναι διαθέσιμη σε αυτή την οθόνη"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Ο χειρισμός VRR δεν είναι διαθέσιμος σε αυτόν τον συνθέτη"

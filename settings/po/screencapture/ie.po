@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Li intervallus inter fenestres deve esser inter 0 e 128 pixels"
 
+msgid "Incoming"
+msgstr "Venent"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Li sercha de services Bluetooth require sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Fenestra"
 msgid "Area"
 msgstr "Area"
 
+msgid "No audio"
+msgstr "Nul audio"
+
+msgid "System output"
+msgstr "Output del sistema"
+
+msgid "Microphone"
+msgstr "Microfon"
+
+msgid "System output and microphone"
+msgstr "Output del sistema e microfon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Selecte power-saver, balanced o performance"
 
@@ -91,14 +106,80 @@ msgstr "Selecte menu o hidden por boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Li configuration de boot es ocupat"
 
+msgid "Missing video bus"
+msgstr "Video-bus manca"
+
+msgid "Video pipeline timed out"
+msgstr "Video pipeline ne timed"
+
+msgid "No video received"
+msgstr "No video recivet"
+
+msgid "{program} is not installed"
+msgstr "{program} ne es installat"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Li PipeWire runtime directorie manca"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Ne posse connecta se a PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Ne posse startar li recorder: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Li registratore ne hat scriptet alcun video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Li recorder ne successet (exit {code})"
 
 msgid "Recording was interrupted"
 msgstr "Li registration hat esset interruptet"
 
 msgid "Recorder exited before the request finished"
 msgstr "Le registrator ha exitate ante que le petition finiva"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Responsa inexpectate del registratore: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - capturas e registrationes de ecran\n"
+"\n"
+"Usation:\n"
+"  uflinux-screencapture [options]                Monstrar li selector de "
+"captura\n"
+"  uflinux-screencapture --screenshot [options]   Prender un captura de "
+"ecran\n"
+"  uflinux-screencapture --record [options]       Iniciar un registration\n"
+"\n"
+"Optiones:\n"
+"  --target screen|window|area   Selecter li object de captura (predefinit: "
+"ex parametres)\n"
+"  --delay SECONDS               Retarde extra ante capturar (max 30)\n"
+"  --stop                        Arrestar li registration activ\n"
+"  --silent                      Ne monstrar notification al defecto\n"
+"  -h, --help                    Monstrar ti adjuta\n"
+"\n"
+"Capturas de ecran e registrationes usa li dossier configurat in Parametres.\n"
+"Controla li registration del barra de taches."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Li captura de ecran besonia un session Wayland con layer shell"
@@ -121,19 +202,26 @@ msgstr "Salvante como MP4, quia nulle hardware-codificator WebM es disponibil."
 msgid "--delay needs a value"
 msgstr "--delay necessita un valor"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "retardo invalide: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "le retardo debe esser al maxime {max} secundas"
 
 msgid "--target needs a value"
 msgstr "--target necessita un valor"
 
+msgid "unknown option: {option}"
+msgstr "option íconosset: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target necessita --screenshot o --record"
+
+msgid "unknown target: {target}"
+msgstr "destination íconosset: {target}"
+
+msgid "Drag to select an area"
+msgstr "Trahe pro seliger un area"
 
 msgid "Start Recording"
 msgstr "Comenciar le Registration"
@@ -141,82 +229,14 @@ msgstr "Comenciar le Registration"
 msgid "Capture"
 msgstr "Capturar"
 
+msgid "Display"
+msgstr "Monitoro"
+
 msgid "Screenshot"
 msgstr "Captura de ecran"
 
 msgid "Record"
 msgstr "Registrar"
-
-msgid "Drag to select an area"
-msgstr "Trahe pro seliger un area"
-
-msgid "Finding windows…"
-msgstr "Cercar le fenestras…"
-
-msgid "Cancel"
-msgstr "Anullar"
-
-msgid "No windows available"
-msgstr "Nulle fenestras disponibile"
-
-msgid "Bad GetState reply"
-msgstr "Mal responsa de GetState"
-
-msgid "Screen Capture"
-msgstr "Captura de ecran"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Far un captura de ecran o registrar le ecran"
-
-msgid "No audio"
-msgstr "Nul audio"
-
-msgid "System output"
-msgstr "Output del sistema"
-
-msgid "Microphone"
-msgstr "Microfon"
-
-msgid "System output and microphone"
-msgstr "Output del sistema e microfon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - capturas e registrationes de ecran\n"
-"\n"
-"Usation:\n"
-"  uflinux-screencapture [options]                Monstrar li selector de captura\n"
-"  uflinux-screencapture --screenshot [options]   Prender un captura de ecran\n"
-"  uflinux-screencapture --record [options]       Iniciar un registration\n"
-"\n"
-"Optiones:\n"
-"  --target screen|window|area   Selecter li object de captura (predefinit: ex parametres)\n"
-"  --delay SECONDS               Retarde extra ante capturar (max 30)\n"
-"  --stop                        Arrestar li registration activ\n"
-"  --silent                      Ne monstrar notification al defecto\n"
-"  -h, --help                    Monstrar ti adjuta\n"
-"\n"
-"Capturas de ecran e registrationes usa li dossier configurat in Parametres.\n"
-"Controla li registration del barra de taches."
-
-msgid "Display"
-msgstr "Monitoro"
 
 msgid "Capture options"
 msgstr "Optiones de captura"
@@ -229,3 +249,150 @@ msgstr "Retarde (secondes)"
 
 msgid "Audio"
 msgstr "Audio"
+
+msgid "Cancel"
+msgstr "Anullar"
+
+msgid "Finding windows…"
+msgstr "Cercar le fenestras…"
+
+msgid "Window discovery was interrupted"
+msgstr "Li discoverta de fenestras esset interruptet"
+
+msgid "No windows available"
+msgstr "Nulle fenestras disponibile"
+
+msgid "Bad GetState reply"
+msgstr "Mal responsa de GetState"
+
+msgid "A screen recording is already running"
+msgstr "Un registration de ecran es jam in execution"
+
+msgid "Missing session object"
+msgstr "Object de session manca"
+
+msgid "Missing display connector"
+msgstr "Connector del monitoro manca"
+
+msgid "Missing stream object"
+msgstr "Object de flux manca"
+
+msgid "Capture source disappeared"
+msgstr "Li fonte de captura hat disparit"
+
+msgid "PipeWire stream unavailable"
+msgstr "Fluxo de PipeWire ídisponibil"
+
+msgid "Missing video pipeline"
+msgstr "Fluxo de video manca"
+
+msgid "Missing video output"
+msgstr "Exeada de video manca"
+
+msgid "Missing crop filter"
+msgstr "Filtro de recortar manca"
+
+msgid "Missing video canvas"
+msgstr "Canvas de video manca"
+
+msgid "Missing crop input"
+msgstr "Input de recortar manca"
+
+msgid "Untitled window"
+msgstr "Fenestre sin titul"
+
+msgid "The selected window was closed"
+msgstr "Li select fenetre esset cluset"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Ne posset codificar li captura de ecran WebP"
+
+msgid "Invalid window list"
+msgstr "Lista de fenestres índissim"
+
+msgid "Capture cancelled"
+msgstr "Capture annulat"
+
+msgid "PipeWire frame unavailable"
+msgstr "Cadra de PipeWire ne dispabil"
+
+msgid "Invalid window crop"
+msgstr "Índissim fenestr-tusa"
+
+msgid "Frame exceeds capture limit"
+msgstr "Li cadra excede li capture-límite"
+
+msgid "Invalid window stride"
+msgstr "Passu del fenastre índial"
+
+msgid "Missing capture pipeline"
+msgstr "Li capture pipeline manca"
+
+msgid "Missing frame sink"
+msgstr "Li cadre-receptor manca"
+
+msgid "No frame format"
+msgstr "Ni un cadre-format"
+
+msgid "No frame"
+msgstr "Ni un cadre"
+
+msgid "Invalid capture region"
+msgstr "Ínvalid capture region"
+
+msgid "Truncated PipeWire frame"
+msgstr "Truncat PipeWire cadre"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Li captura de fenestres ne es disponibil sur ti compositor"
+
+msgid "Window capture unavailable"
+msgstr "Li captura de fenestres ne es disponibil"
+
+msgid "Screen capture unavailable"
+msgstr "Li captura de ecran ne es disponibil"
+
+msgid "The selected screen is unavailable"
+msgstr "Li select ecran ne es disponibil"
+
+msgid "Image capture unavailable"
+msgstr "Li captura de images ne es disponibil"
+
+msgid "Shared memory unavailable"
+msgstr "Li memorie compartit ne es disponibil"
+
+msgid "Source exceeds capture size limit"
+msgstr "Li fonte supera li limine de grandore de captura"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Li fonte supera li limine de previsualisation in bass memorie"
+
+msgid "Unsupported capture format"
+msgstr "Ne suportat formato de captura"
+
+msgid "Capture stopped"
+msgstr "Captura arrestat"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Li buffer de captura ne posse esser assignat"
+
+msgid "Cannot map capture buffer"
+msgstr "Li buffer de captura ne posse esser mappat"
+
+msgid "Unsupported capture transform"
+msgstr "Ne suportat transformation de captura"
+
+msgid "Cancelled"
+msgstr "Cancellate"
+
+msgid "Capture timed out"
+msgstr "Li captura expirat"
+
+msgid "Wayland disconnected"
+msgstr "Wayland se desconectó"
+
+msgid "Screen Capture"
+msgstr "Captura de ecran"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Far un captura de ecran o registrar le ecran"

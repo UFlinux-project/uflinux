@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Iɣbel gar yiswafen ilaq ad yili ger 0 ar 128 n yikilaten"
 
+msgid "Incoming"
+msgstr "Id-meddlen"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Anadi n wuɣlanen Bluetooth yesra sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Tasutla"
 msgid "Area"
 msgstr "Tadrimt"
 
+msgid "No audio"
+msgstr "Ulac uṭiṭ"
+
+msgid "System output"
+msgstr "Tuffɣa n unagraw"
+
+msgid "Microphone"
+msgstr "Asawaḍ"
+
+msgid "System output and microphone"
+msgstr "Tuffɣa n unagraw d usawaḍ"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Fren aḥraz n tezmert, ameskan neɣ tarira"
 
@@ -91,14 +106,79 @@ msgstr "Fren menu neɣ hidden i boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Iɣewwaren n usebdadu n uɛebbiɛel"
 
+msgid "Missing video bus"
+msgstr "Yettxuṣ uselkim n tvidiwt"
+
+msgid "Video pipeline timed out"
+msgstr "Amahil n tvidiwt yesserwi"
+
+msgid "No video received"
+msgstr "Ur tvidiwt yettwadden"
+
+msgid "{program} is not installed"
+msgstr "{program} ur yettwasbeddeḍ ara"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Yettxuṣ umudal n uselkem n PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Ulac m' ara yeqqen ɣer PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Ulac m' ara ibdu umagras: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Amaggaḍ ur yaru ula d tavidyut"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Umemmad n umagras: {code}"
 
 msgid "Recording was interrupted"
 msgstr "Asekles yettwaqeb"
 
 msgid "Recorder exited before the request finished"
 msgstr "Amsawel n usnulfu yuɣer ɣef tɣawsiwt"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Tiririt n umseksles ur neṛǧu: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - tuṭṭfiwin n wegdil d usekles n wegdil\n"
+"\n"
+"Aseqdec:\n"
+"  uflinux-screencapture [options]                Sken afren n tuṭṭfa\n"
+"  uflinux-screencapture --screenshot [options]   Ṭṭef tugna n wegdil\n"
+"  uflinux-screencapture --record [options]       Senker asekles\n"
+"\n"
+"Iɣewwaren:\n"
+"  --target screen|window|area   Fren tameṭṭut n tuṭṭfa (amezwer: seg "
+"yiɣewwaren)\n"
+"  --delay SECONDS               Taswiɛt-nniḍen send tuṭṭfa (ar 30)\n"
+"  --stop                        Seḥbes asekles urmiden\n"
+"  --silent                      Ur d-tettaka ara isallen mi ara yili uccuḥu\n"
+"  -h, --help                    Sken tallelt-a\n"
+"\n"
+"Tuṭṭfiwin n wegdil d usekles ttseqdacen akaram i yettwaswalen deg "
+"Iɣewwaren.\n"
+"Welles asekles seg ufeggag n twuriwin."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Tuṭṭfa n ugdil tesra session n Wayland s layer shell"
@@ -122,19 +202,26 @@ msgstr "Asekles s MP4 acku ulac amesengel arruman n WebM."
 msgid "--delay needs a value"
 msgstr "--delay yebɣa aḍris"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "tanzagt mačči tameɣtut: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "tanzagt ilaq ad ur tɛeddi ara {max} n tasinin"
 
 msgid "--target needs a value"
 msgstr "--target yebɣa aḍris"
 
+msgid "unknown option: {option}"
+msgstr "Isefrak ur nettuussin: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target yebɣa --screenshot neɣ --record"
+
+msgid "unknown target: {target}"
+msgstr "Aḥric ur nettuussin: {target}"
+
+msgid "Drag to select an area"
+msgstr "Sseɛreḍ ad teframed tadrimt"
 
 msgid "Start Recording"
 msgstr "Bdu usnulfu"
@@ -143,84 +230,15 @@ msgstr "Bdu usnulfu"
 msgid "Capture"
 msgstr "Ṭṭef"
 
+msgid "Display"
+msgstr "Agdil"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Tuṭṭfa n ugdil"
 
 msgid "Record"
 msgstr "Sulfu"
-
-msgid "Drag to select an area"
-msgstr "Sseɛreḍ ad teframed tadrimt"
-
-msgid "Finding windows…"
-msgstr "Tafant n tisuṭliwin…"
-
-msgid "Cancel"
-msgstr "Ssekked"
-
-msgid "No windows available"
-msgstr "Ulac tisuṭliwin i d-yettwafren"
-
-msgid "Bad GetState reply"
-msgstr "Tasutla n GetState ur d-yekcem ara"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Tuṭṭfa n ugdil"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Rnu tuṭṭfa n ugdil neɣ ssekked usnulfu n ugdil"
-
-msgid "No audio"
-msgstr "Ulac uṭiṭ"
-
-msgid "System output"
-msgstr "Tuffɣa n unagraw"
-
-msgid "Microphone"
-msgstr "Asawaḍ"
-
-msgid "System output and microphone"
-msgstr "Tuffɣa n unagraw d usawaḍ"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - tuṭṭfiwin n wegdil d usekles n wegdil\n"
-"\n"
-"Aseqdec:\n"
-"  uflinux-screencapture [options]                Sken afren n tuṭṭfa\n"
-"  uflinux-screencapture --screenshot [options]   Ṭṭef tugna n wegdil\n"
-"  uflinux-screencapture --record [options]       Senker asekles\n"
-"\n"
-"Iɣewwaren:\n"
-"  --target screen|window|area   Fren tameṭṭut n tuṭṭfa (amezwer: seg yiɣewwaren)\n"
-"  --delay SECONDS               Taswiɛt-nniḍen send tuṭṭfa (ar 30)\n"
-"  --stop                        Seḥbes asekles urmiden\n"
-"  --silent                      Ur d-tettaka ara isallen mi ara yili uccuḥu\n"
-"  -h, --help                    Sken tallelt-a\n"
-"\n"
-"Tuṭṭfiwin n wegdil d usekles ttseqdacen akaram i yettwaswalen deg Iɣewwaren.\n"
-"Welles asekles seg ufeggag n twuriwin."
-
-msgid "Display"
-msgstr "Agdil"
 
 msgid "Capture options"
 msgstr "Iɣewwaren n tuṭṭfa"
@@ -233,3 +251,151 @@ msgstr "Taswiɛt (tasinin)"
 
 msgid "Audio"
 msgstr "Uṭiṭ"
+
+msgid "Cancel"
+msgstr "Ssekked"
+
+msgid "Finding windows…"
+msgstr "Tafant n tisuṭliwin…"
+
+msgid "Window discovery was interrupted"
+msgstr "Aṭṭaf n tsutla yebder"
+
+msgid "No windows available"
+msgstr "Ulac tisuṭliwin i d-yettwafren"
+
+msgid "Bad GetState reply"
+msgstr "Tasutla n GetState ur d-yekcem ara"
+
+msgid "A screen recording is already running"
+msgstr "Asekles n ugdil la iteddu yakan"
+
+msgid "Missing session object"
+msgstr "Ulac afriḍ n tuqqna"
+
+msgid "Missing display connector"
+msgstr "Ulac ameqqi n wannar"
+
+msgid "Missing stream object"
+msgstr "Ulac afriḍ n ugeffag"
+
+msgid "Capture source disappeared"
+msgstr "Aɣbalu n tuṭṭfa yettwakkes"
+
+msgid "PipeWire stream unavailable"
+msgstr "Ulac ageffag n PipeWire"
+
+msgid "Missing video pipeline"
+msgstr "Ulac uẓum n uvidyu"
+
+msgid "Missing video output"
+msgstr "Ulac tuffɣa n uvidyu"
+
+msgid "Missing crop filter"
+msgstr "Ulac imseddu n useqqel"
+
+msgid "Missing video canvas"
+msgstr "Ulac akanvas n uvidyu"
+
+msgid "Missing crop input"
+msgstr "Ulac anekcum n useqqel"
+
+msgid "Untitled window"
+msgstr "Tasutla war azwel"
+
+msgid "The selected window was closed"
+msgstr "Tfest i yettwafrenen tmedal"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Ur nezmir ara ad nseḍtu tuṭṭfa n wegdil WebP"
+
+msgid "Invalid window list"
+msgstr "Tabdirt n yizwan mačči d tameɣtut"
+
+msgid "Capture cancelled"
+msgstr "Tilelli n tekwira"
+
+msgid "PipeWire frame unavailable"
+msgstr "Afriḍ n udfil n PipeWire ulac"
+
+msgid "Invalid window crop"
+msgstr "Amagref n uzwel mačči d tameɣtut"
+
+msgid "Frame exceeds capture limit"
+msgstr "Udfil n tekwirt iɛedda talast"
+
+msgid "Invalid window stride"
+msgstr "Aḍfar n uselkim d aramec"
+
+msgid "Missing capture pipeline"
+msgstr "Yettxuṣ uẓum n tuṭṭfa"
+
+msgid "Missing frame sink"
+msgstr "Yettxuṣ ameqqran n tfuɣa"
+
+msgid "No frame format"
+msgstr "Ur iḍfar n tfarut"
+
+msgid "No frame"
+msgstr "Ur tfarut"
+
+msgid "Invalid capture region"
+msgstr "Agemmuḍ n tuṭṭfa d aramec"
+
+msgid "Truncated PipeWire frame"
+msgstr "Aselkim n PipeWire yezga"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Tuṭṭfa n tfest ur telli ara ɣef usebdad-a"
+
+msgid "Window capture unavailable"
+msgstr "Tuṭṭfa n tfest ur telli ara"
+
+msgid "Screen capture unavailable"
+msgstr "Tuṭṭfa n ugdil ur telli ara"
+
+msgid "The selected screen is unavailable"
+msgstr "Agdil i yettwafrenen ur yelli ara"
+
+msgid "Image capture unavailable"
+msgstr "Tuṭṭfa n tugniwin ur telli ara"
+
+msgid "Shared memory unavailable"
+msgstr "Tadukla telast ur telli ara"
+
+msgid "Source exceeds capture size limit"
+msgstr "Aɣbalu iɛedda talast n teɣzi n uṭṭef"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Aɣbalu iɛedda talast n tannayt s tmiment tamecṭuḥt"
+
+msgid "Unsupported capture format"
+msgstr "Amasal n uṭṭef ur yettusefraken ara"
+
+msgid "Capture stopped"
+msgstr "Tuṭṭfa tḥebbes"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Ur nezmir ara ad nseḥḥeḍ buffer n uṭṭef"
+
+msgid "Cannot map capture buffer"
+msgstr "Ur nezmir ara ad nmeqqel buffer n uṭṭef"
+
+msgid "Unsupported capture transform"
+msgstr "Asnifel n uṭṭef ur yettusefraken ara"
+
+msgid "Cancelled"
+msgstr "Yettwasemmet"
+
+msgid "Capture timed out"
+msgstr "Akud n uṭṭef ifuk"
+
+msgid "Wayland disconnected"
+msgstr "Wayland yettwagdel useqqen"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Tuṭṭfa n ugdil"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Rnu tuṭṭfa n ugdil neɣ ssekked usnulfu n ugdil"

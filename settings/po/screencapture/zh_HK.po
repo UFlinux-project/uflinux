@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "視窗間距必須介於 0 到 128 像素之間"
 
+msgid "Incoming"
+msgstr "傳入中"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "尋找藍牙服務需要 sdptool"
 
@@ -70,6 +73,18 @@ msgstr "視窗"
 msgid "Area"
 msgstr "區域"
 
+msgid "No audio"
+msgstr "無音訊"
+
+msgid "System output"
+msgstr "系統輸出"
+
+msgid "Microphone"
+msgstr "麥克風"
+
+msgid "System output and microphone"
+msgstr "系統輸出和麥克風"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "請選擇 power-saver、balanced 或 performance"
 
@@ -91,8 +106,32 @@ msgstr "請為 boot_menu 選擇 menu 或 hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "開機設定值忙碌中"
 
+msgid "Missing video bus"
+msgstr "缺少影像匯流排"
+
+msgid "Video pipeline timed out"
+msgstr "影像管線逾時"
+
+msgid "No video received"
+msgstr "未收到影像"
+
+msgid "{program} is not installed"
+msgstr "未安裝 {program}"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "缺少 PipeWire 執行期目錄"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "無法連線至 PipeWire：{error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "無法啟動錄製器：{error}"
+
 msgid "Recorder did not write any video"
 msgstr "錄影程式未寫出任何影片"
+
+msgid "Recorder failed (exit {code})"
+msgstr "錄製器失敗（結束碼 {code}）"
 
 msgid "Recording was interrupted"
 msgstr "錄製被中斷"
@@ -100,88 +139,8 @@ msgstr "錄製被中斷"
 msgid "Recorder exited before the request finished"
 msgstr "錄影程式在完成要求前已結束"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "螢幕擷取需要支援 layer shell 的 Wayland 工作階段"
-
-msgid "No screen available"
-msgstr "沒有可用的螢幕"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture failed"
-msgstr "擷取失敗"
-
-msgid "Capture was interrupted"
-msgstr "擷取被中斷"
-
-msgid "Screen recording"
-msgstr "螢幕錄製"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "因無可用的 WebM 硬體編碼器，正儲存為 MP4。"
-
-msgid "--delay needs a value"
-msgstr "--delay 必須指定數值"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "延遲無效：{value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "延遲不得超過 {max} 秒"
-
-msgid "--target needs a value"
-msgstr "--target 必須指定值"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target 必須與 --screenshot 或 --record 一起使用"
-
-msgid "Start Recording"
-msgstr "開始錄影"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Capture"
-msgstr "擷取"
-
-msgid "Screenshot"
-msgstr "螢幕截圖"
-
-msgid "Record"
-msgstr "錄影"
-
-msgid "Drag to select an area"
-msgstr "拖動以選擇區域"
-
-msgid "Finding windows…"
-msgstr "正在尋找視窗…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "取消"
-
-msgid "No windows available"
-msgstr "沒有可用的視窗"
-
-msgid "Bad GetState reply"
-msgstr "GetState 回覆無效"
-
-msgid "Screen Capture"
-msgstr "擷取螢幕畫面"
-
-msgid "Take a screenshot or record the screen"
-msgstr "拍攝螢幕截圖或錄製螢幕畫面"
-
-msgid "No audio"
-msgstr "無音訊"
-
-msgid "System output"
-msgstr "系統輸出"
-
-msgid "Microphone"
-msgstr "麥克風"
-
-msgid "System output and microphone"
-msgstr "系統輸出和麥克風"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "錄影器的非預期回覆：{reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -192,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -218,8 +178,64 @@ msgstr ""
 "螢幕快照和錄影使用設定中指定的資料夾。\n"
 "在工作列控制錄影。"
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "螢幕擷取需要支援 layer shell 的 Wayland 工作階段"
+
+msgid "No screen available"
+msgstr "沒有可用的螢幕"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture failed"
+msgstr "擷取失敗"
+
+msgid "Capture was interrupted"
+msgstr "擷取被中斷"
+
+msgid "Screen recording"
+msgstr "螢幕錄製"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "因無可用的 WebM 硬體編碼器，正儲存為 MP4。"
+
+msgid "--delay needs a value"
+msgstr "--delay 必須指定數值"
+
+msgid "invalid delay: {value}"
+msgstr "延遲無效：{value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "延遲不得超過 {max} 秒"
+
+msgid "--target needs a value"
+msgstr "--target 必須指定值"
+
+msgid "unknown option: {option}"
+msgstr "未知選項：{option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target 必須與 --screenshot 或 --record 一起使用"
+
+msgid "unknown target: {target}"
+msgstr "未知目標：{target}"
+
+msgid "Drag to select an area"
+msgstr "拖動以選擇區域"
+
+msgid "Start Recording"
+msgstr "開始錄影"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Capture"
+msgstr "擷取"
+
 msgid "Display"
 msgstr "顯示器"
+
+msgid "Screenshot"
+msgstr "螢幕截圖"
+
+msgid "Record"
+msgstr "錄影"
 
 msgid "Capture options"
 msgstr "擷取選項"
@@ -232,3 +248,151 @@ msgstr "延遲（秒）"
 
 msgid "Audio"
 msgstr "音訊"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "取消"
+
+msgid "Finding windows…"
+msgstr "正在尋找視窗…"
+
+msgid "Window discovery was interrupted"
+msgstr "視窗探索已中斷"
+
+msgid "No windows available"
+msgstr "沒有可用的視窗"
+
+msgid "Bad GetState reply"
+msgstr "GetState 回覆無效"
+
+msgid "A screen recording is already running"
+msgstr "已有螢幕錄製進行中"
+
+msgid "Missing session object"
+msgstr "缺少工作階段物件"
+
+msgid "Missing display connector"
+msgstr "缺少顯示器介面"
+
+msgid "Missing stream object"
+msgstr "缺少串流物件"
+
+msgid "Capture source disappeared"
+msgstr "擷取來源已消失"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire 串流無法使用"
+
+msgid "Missing video pipeline"
+msgstr "缺少影片管線"
+
+msgid "Missing video output"
+msgstr "缺少影片輸出"
+
+msgid "Missing crop filter"
+msgstr "缺少裁切濾鏡"
+
+msgid "Missing video canvas"
+msgstr "缺少影片畫布"
+
+msgid "Missing crop input"
+msgstr "缺少裁切輸入"
+
+msgid "Untitled window"
+msgstr "未命名視窗"
+
+msgid "The selected window was closed"
+msgstr "所選視窗已關閉"
+
+msgid "Could not encode WebP screenshot"
+msgstr "無法編碼 WebP 螢幕快照"
+
+msgid "Invalid window list"
+msgstr "視窗清單無效"
+
+msgid "Capture cancelled"
+msgstr "已取消擷取"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire 影格無法使用"
+
+msgid "Invalid window crop"
+msgstr "視窗擷取區域無效"
+
+msgid "Frame exceeds capture limit"
+msgstr "影格超出擷取上限"
+
+msgid "Invalid window stride"
+msgstr "視窗間距無效"
+
+msgid "Missing capture pipeline"
+msgstr "缺少擷取管線"
+
+msgid "Missing frame sink"
+msgstr "缺少影格接收端"
+
+msgid "No frame format"
+msgstr "無影格格式"
+
+msgid "No frame"
+msgstr "無影格"
+
+msgid "Invalid capture region"
+msgstr "擷取區域無效"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire 影格被截斷"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "此合成器無法使用視窗擷取"
+
+msgid "Window capture unavailable"
+msgstr "視窗擷取無法使用"
+
+msgid "Screen capture unavailable"
+msgstr "螢幕擷取無法使用"
+
+msgid "The selected screen is unavailable"
+msgstr "所選螢幕無法使用"
+
+msgid "Image capture unavailable"
+msgstr "影像擷取無法使用"
+
+msgid "Shared memory unavailable"
+msgstr "共用記憶體無法使用"
+
+msgid "Source exceeds capture size limit"
+msgstr "來源超出擷取大小限制"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "來源超出低記憶體預覽限制"
+
+msgid "Unsupported capture format"
+msgstr "不支援的擷取格式"
+
+msgid "Capture stopped"
+msgstr "擷取已停止"
+
+msgid "Cannot allocate capture buffer"
+msgstr "無法配置擷取緩衝區"
+
+msgid "Cannot map capture buffer"
+msgstr "無法對應擷取緩衝區"
+
+msgid "Unsupported capture transform"
+msgstr "不支援的擷取轉換"
+
+msgid "Cancelled"
+msgstr "已取消"
+
+msgid "Capture timed out"
+msgstr "擷取逾時"
+
+msgid "Wayland disconnected"
+msgstr "Wayland 已中斷連線"
+
+msgid "Screen Capture"
+msgstr "擷取螢幕畫面"
+
+msgid "Take a screenshot or record the screen"
+msgstr "拍攝螢幕截圖或錄製螢幕畫面"

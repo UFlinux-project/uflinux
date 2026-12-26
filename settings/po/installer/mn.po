@@ -24,6 +24,9 @@ msgstr "Инсталляторын хүсэлт хэт том"
 msgid "Another UFlinux installation is already running"
 msgstr "Өөр UFlinux суулгалт аль хэдийн явагдаж байна"
 
+msgid "Drive is in use"
+msgstr "Диск ашиглагдаж байна"
+
 msgid "Unsupported drive"
 msgstr "Дэмжлэггүй диск"
 
@@ -32,9 +35,6 @@ msgstr "Диск нь зөвхөн унших боломжтой"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Дискэнд суулгагдсан файл систем эсвэл амьд медиа байна"
-
-msgid "Drive is in use"
-msgstr "Диск ашиглагдаж байна"
 
 msgid "Could not verify drive availability"
 msgstr "Дискийн боломжит байдлыг баталгаажуулах боломжгүй болсон"
@@ -94,6 +94,9 @@ msgstr "Системийн пакетүүд болон ачаалах загва
 
 msgid "Finishing installation"
 msgstr "Суулгалтыг дуусгаж байна"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Суулгалтын файлын системийг салгаж чадсангүй"
 
 msgid "Installation complete"
 msgstr "Суулгалт дууссан"
@@ -179,8 +182,8 @@ msgstr "PReP хуваарилалт (8 MiB) болон ачаалах файлы
 msgid "New partitions"
 msgstr "Шинэ хуваарилалтууд"
 
-msgid "remaining space"
-msgstr "Үлдсэн зай"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM нимгэн сан (үлдэгдэл зай)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Суулгалт болон swap-ийн дараах таамагласан чөлөөт зай"
@@ -198,15 +201,17 @@ msgstr "Гарын байрлал"
 msgid "Account"
 msgstr "Тооцооны данс"
 
+msgid "Personalize your desktop"
+msgstr "Ажлын ширээгээ өөртөө тохируул"
+
+msgid "Light"
+msgstr "Гэрэлт"
+
+msgid "Dark"
+msgstr "Харанхуй"
+
 msgid "None"
 msgstr "Алга (none)"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux нь NVIDIA драйверыг татаж авна. Ашиглахын тулд тохируулгын дараа "
-"дахин эхлүүлнэ. Анхны kernel нь эхлэлтийн цэсэнд байх боломжтой хэвээр байна."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -305,6 +310,45 @@ msgstr "Өнгөрүүлсэн програм хангамж"
 msgid "Could not install optional software"
 msgstr "Сонголтоор суулгах боломжтой програм хангамжийг суулгаж чадсангүй"
 
+msgid "Photography & Design"
+msgstr "Зураг авалт болон дизайн"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft болон VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Байрлал болон хэвлэн нийтлэл"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft болон PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Видео, анимаци болон аудио"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft болон LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr ""
+"FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft болон OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD болон үйлдвэрлэл"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft болон MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft болон Blender"
+
+msgid "Office and Productivity"
+msgstr "Оффис болон бүтээмж"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft болон NoteCraft"
+
 msgid "Development"
 msgstr "Хөгжүүлэлт"
 
@@ -389,6 +433,15 @@ msgstr "Нууц үг"
 msgid "Repeat password"
 msgstr "Нууц үгийг дахин бич"
 
+msgid "Desktop layout"
+msgstr "Десктопын зохион байгуулалт"
+
+msgid "Theme"
+msgstr "Загвар"
+
+msgid "Color mode"
+msgstr "Өнгөний горим"
+
 msgid "No"
 msgstr "Үгүй"
 
@@ -455,6 +508,15 @@ msgstr "↑↓ Шилжүүл · ←→ Өөрчлөх · Enter/Space Идэвх
 msgid "English installer · selected language will be installed"
 msgstr "Англи хэлний инсталлятор · сонгосон хэл нь суулгагдана"
 
+msgid "The live session is required"
+msgstr "Шууд сесс шаардлагатай"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui интерактив терминал шаарддаг"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Хэрэглээ: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Хайх"
@@ -487,6 +549,9 @@ msgstr "Сүлжээнд холбогдох"
 msgid "Network"
 msgstr "Сүлжээ"
 
+msgid "Steps"
+msgstr "Алхамууд"
+
 msgid "Try UFlinux"
 msgstr "UFlinux-ийг туршиж үз"
 
@@ -496,11 +561,14 @@ msgstr "UFlinux суулгалгүйгээр амьд десктопыг үзэ�
 msgid "Installation details"
 msgstr "Суулгалтын дэлгэрэнгүй мэдээлэл"
 
-msgid "Steps"
-msgstr "Алхамууд"
-
 msgid "Return to installer"
 msgstr "Инсталлятор руу буцах"
+
+msgid "Use defaults"
+msgstr "Анхдагч утга ашиглах"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux зохион байгуулалт, загвартай харанхуй горим"
 
 msgid "Power"
 msgstr "Хүч"
@@ -623,7 +691,6 @@ msgstr "Салсан"
 msgid "Remove"
 msgstr "Устга"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -636,6 +703,15 @@ msgstr "Энэ VPN холболтыг устгах уу?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "[Interface] утга тохиргоонд байхгүй"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Тохиргоонд [Peer] утга дутуу байна"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Тохиргоонд [Peer] төгсгөлийн цэг байхгүй"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] төгсгөлийн цэгт хост байхгүй"
 
 msgid "Open"
 msgstr "Нээх"
@@ -652,7 +728,6 @@ msgstr "Тохиргоо UTF-8 текст байх ёстой"
 msgid "The configuration file is too large"
 msgstr "Тохиргооны файл хэтэрхий том"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -717,7 +792,6 @@ msgstr "Wi-Fi сүлжээ олдоогүй"
 msgid "No wired connections"
 msgstr "Утасны холболт байхгүй"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Өөр {count} сүлжээ жагсаалтад ораагүй"
@@ -726,7 +800,6 @@ msgstr[1] "Өөр {count} сүлжээ жагсаалтад ораагүй"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi баталгаажуулалт"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-тэй холбогдох"
 
@@ -749,7 +822,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Холболт"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -827,7 +899,6 @@ msgstr "Нэмэлт замууд…"
 msgid "Forget this connection"
 msgstr "Энэ холболтыг март"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,14 +973,12 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Замыг устгах"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway}-ээр · метрик {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Энэ интерфейсийн хувьд идэвхтэй зам байхгүй."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -925,6 +994,16 @@ msgstr "Гэрчилгээ эсвэл хувийн түлхүүр импортл
 
 msgid "Cannot read certificate"
 msgstr "Гэрчилгээг унших боломжгүй"
+
+msgid "Certificate must be PEM text"
+msgstr "Гэрчилгээ PEM текст байх ёстой"
+
+msgid "Certificate file is too large"
+msgstr "Гэрчилгээний файл хэтэрхий том"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Гэрчилгээ/түлхүүрийг импортлож чадахгүй; 128 KiB-ээс бага PEM файл ашигла"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Аж ахуйн нэгж Wi-Fi"
@@ -1006,6 +1085,13 @@ msgstr "Скан хийхээс өмнө Wi-Fi-г асаана уу"
 msgid "Connection disappeared"
 msgstr "Холболт бүтэлгүйтсэн"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan {name}-ийн хувьд {key}-г няцаав. Өмнөх талбарууд аль хэдийн "
+"хэрэглэгдсэн байж болзошгүй; холболтыг шалгана уу."
+
 msgid "Not a networking operation"
 msgstr "Сүлжээний үйлдэл биш"
 
@@ -1018,6 +1104,12 @@ msgstr "Баталгаажуулалт шаардлагатай"
 msgid "Invalid desktop preferences"
 msgstr "Ажлын ширээний тохиргоо буруу"
 
+msgid "Invalid window rule"
+msgstr "Буруу цонхны дүрэм"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Буруу эсвэл давхардсан гарын товчлол"
+
 msgid "Missing parent directory"
 msgstr "Эцэг хавтас алга"
 
@@ -1029,6 +1121,9 @@ msgstr "Холбогдсон аль дэлгэцэд ч ашиглаж боло�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Цонхны завсар 0-ээс 128 пикселийн хооронд байх ёстой"
+
+msgid "Incoming"
+msgstr "Орох"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth үйлчилгээ хайхад sdptool шаардагдана"
@@ -1096,6 +1191,15 @@ msgstr "boot_menu menu эсвэл hidden сонгоно уу"
 msgid "Boot configuration has not been read yet"
 msgstr "Ачаалах тохиргоо завгүй байна"
 
+msgid "Limited connectivity"
+msgstr "Хязгаарлагдмал холболт"
+
+msgid "Disconnecting…"
+msgstr "Гарч байна…"
+
+msgid "Unknown"
+msgstr "Үл мэдэгдэх"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf боломжгүй"
 
@@ -1109,15 +1213,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Аудио боломжгүй"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · хязгаарлагдмал холболт"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}- холбогдож байна"
 
@@ -1127,31 +1228,35 @@ msgstr "Дуу боломжгүй"
 msgid "Sound muted"
 msgstr "Аудио"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Дууны чимээ {volume}%"
 
 msgid "External power"
 msgstr "Гадаад тэжээл"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарей {percent}% · цэнэглэж байна"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарей {percent}% · цэнэг алдаж байна"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарей {percent}% · бүрэн цэнэглэгдсэн"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарей {percent}% · цэнэглэгдэхгүй байна"
 
 msgid "Battery level unavailable"
 msgstr "Батарейны түвшин боломжгүй"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Энэ тохиргоо энэ төрлийн төхөөрөмжид боломжгүй"
+
+msgid "Pointer speed is out of range"
+msgstr "Курсорын хурд мужид биш"
+
+msgid "Scroll speed is out of range"
+msgstr "Гүйлгэх хурд мужид биш"
 
 msgid "Incomplete split"
 msgstr "Хуваалт бүрэн биш"
@@ -1300,8 +1405,14 @@ msgstr "Дэлгэцийн хэмжээ, чиглэл эсвэл байрлал 
 msgid "Choose an advertised display mode"
 msgstr "Санал болгож буй дэлгэцийн горим сонгоно уу"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Энэ нэгтгэгчид VRR хяналт байхгүй"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR-ийг идэвхжүүлэхээс өмнө 6-бит өнгийг унтраа"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Хүссэн өнгөний горим энэ дэлгэц дээр боломжгүй"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Энэ холболтод Adaptive-Sync горим боломжгүй."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID 1–32 байт агуулах ёстой"
@@ -1338,6 +1449,12 @@ msgstr "VPN холболтод 64 тэмдэгтийн нэр өгнө үү"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN сүүлийн цэг зөв хостын нэр эсвэл хаяг биш"
+
+msgid "{key} is not a valid value"
+msgstr "{key} нь хүчинтэй утга биш"
+
+msgid "The configuration is missing {required}"
+msgstr "Тохиргоонд {required} дутуу байна"
 
 msgid "Not a VPN action"
 msgstr "VPN үйлдэл биш"
@@ -1405,6 +1522,9 @@ msgstr "Мониторын аппарат руу нэвтрэхэд root хэр�
 msgid "Invalid monitor request"
 msgstr "Горим буруу"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Мониторын үйлдэл амжилтгүй ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Монитор буруу гэрэлтүүлгийн муж илгээв"
 
@@ -1418,8 +1538,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Монитор энэ боломжийн бичих хяналт өгдөггүй"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Бичлэгийн дараа монитор {actual} гэж мэдэгдлээ"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Утга дэмжигдсэн мониторын хяналтын мужид орохгүй"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST-аар DDC/CI хариу ирэхгүй байна. Мониторын DDC/CI тохиргоог "
+"шалга эсвэл шууд холболт туршиж үзээрэй."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Монитор салсан эсвэл танигч өөрчлөгдсөн"
@@ -1436,11 +1566,17 @@ msgstr "Профайлд давхардсан мониторын боломж б
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профайлд сэргээх боломжгүй боломж байна"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} боломжгүй"
+
 msgid "A driver operation is already running"
 msgstr "Тохиргооны үйлчилгээ аль хэдийн ажиллаж байна"
 
 msgid "PC setup is not pending"
 msgstr "Компьютерийн тохиргоо хүлээгдэж буйгүй"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "График драйверын ачаалалтын цөмын хувилбарыг уншихгүй байна"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 дээр NVIDIA initramfs бэлтгэхэд root хэрэгтэй"
@@ -1448,11 +1584,17 @@ msgstr "x86_64 дээр NVIDIA initramfs бэлтгэхэд root хэрэгтэ�
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA цөм алга"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Ачаалах цөм {version}-д тохирох суулгагдсан модуль байхгүй"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Буруу элементийн үйлчилгээ эсвэл зам"
 
 msgid "Invalid initramfs path"
 msgstr "Буруу элементийн үйлчилгээ эсвэл зам"
+
+msgid "Missing graphics driver initramfs"
+msgstr "График драйверын initramfs алга"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA ачаалалтын бичлэгийг шилжүүлэхэд root хэрэгтэй"
@@ -1472,6 +1614,20 @@ msgstr "Ачаалалтын цэс үүсгэгч бичлэг үүсгээгү
 msgid "The package database is unreadable"
 msgstr "Багцын мэдээллийн сан уншихын аргагүй"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "График драйвер солихын тулд суулгасан x86_64 систем шаардлагатай"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA олдсон бүх NVIDIA график карт дэмждэггүй"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER олдсон бүр NVIDIA график картанд хараахан батлагдаагүй байна"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Сонгосон график драйвер багцын сангаас түр боломжгүй"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard ачаалалтын бичлэг олдсонгүй"
 
@@ -1489,6 +1645,12 @@ msgstr "Ачаалах бичлэгүүдийг уншиж чадсангүй."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Энэ GPU-ийн тайлтыг цөм мэдэгдээгүй"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} үйлдлийг татгалзав"
+
+msgid "{executable} timed out"
+msgstr "{executable}-ийн хугацаа өнгөрсөн"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Энэ үйлдэлд зөвшөөрлийн дүрэм тодорхойлоогүй байна"
@@ -1574,6 +1736,42 @@ msgstr "Системийн тэжээлийн хориглолуудыг шал�
 
 msgid "A running application is blocking this power action"
 msgstr "Ажиллаж буй програм энэ тэжээлийн үйлдлийг хааж байна"
+
+msgid "The driver refused the power limit"
+msgstr "Драйвер хүчний хязгаарыг татгалзав"
+
+msgid "Could not read back the power limit"
+msgstr "Хүчний хязгаарыг дахин уншихгүй байна"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Төхөөрөмж хүссэн хүчний хязгаарыг барьсангүй"
+
+msgid "Power limits are busy"
+msgstr "Хүчний хязгаарууд завгүй"
+
+msgid "This power limit is no longer available"
+msgstr "Энэ хүчний хязгаар даахгүй байна"
+
+msgid "There is no original power limit to restore"
+msgstr "Буцаах анхны хүчний хязгаар алга"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Хүссэн хүчний хязгаар тохируулах мужид алга"
+
+msgid "Could not save the original power limit"
+msgstr "Анхны хүчний хязгаарыг хадгалж чадсангүй"
+
+msgid "The power management tool failed"
+msgstr "Хүчний удирдлагын хэрэгсэл амжилтгүй"
+
+msgid "The power management tool timed out"
+msgstr "Хүчний удирдлагын хэрэгслийн хугацаа дууссан"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU драйвер боломжгүй"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} нь тохируулагдсан принтер биш"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Энэ дүрслэлээс CUPS тестийн хуудас алга"
@@ -1688,110 +1886,22 @@ msgstr "Хэрэглэгч устгагдсан ч зарим файл /home/.uf
 msgid "Install UFlinux on this computer"
 msgstr "Энэ компьютерт UFlinux суулга"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Энэ тохиргоо энэ төрлийн төхөөрөмжид боломжгүй"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind нэвтрэлтийн сесс шаардлагатай"
 
-msgid "Pointer speed is out of range"
-msgstr "Курсорын хурд мужид биш"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Шууд суулгагч гэнэт гарлаа. Ажлын ширээг эхлүүлж байна."
 
-msgid "Scroll speed is out of range"
-msgstr "Гүйлгэх хурд мужид биш"
+#~ msgid "remaining space"
+#~ msgstr "Үлдсэн зай"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "График драйверын ачаалалтын цөмын хувилбарыг уншихгүй байна"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux нь NVIDIA драйверыг татаж авна. Ашиглахын тулд тохируулгын дараа "
+#~ "дахин эхлүүлнэ. Анхны kernel нь эхлэлтийн цэсэнд байх боломжтой хэвээр "
+#~ "байна."
 
-msgid "Missing graphics driver initramfs"
-msgstr "График драйверын initramfs алга"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "График драйвер солихын тулд суулгасан x86_64 систем шаардлагатай"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA олдсон бүх NVIDIA график карт дэмждэггүй"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER олдсон бүр NVIDIA график картанд хараахан батлагдаагүй байна"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Сонгосон график драйвер багцын сангаас түр боломжгүй"
-
-msgid "The driver refused the power limit"
-msgstr "Драйвер хүчний хязгаарыг татгалзав"
-
-msgid "Could not read back the power limit"
-msgstr "Хүчний хязгаарыг дахин уншихгүй байна"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Төхөөрөмж хүссэн хүчний хязгаарыг барьсангүй"
-
-msgid "Power limits are busy"
-msgstr "Хүчний хязгаарууд завгүй"
-
-msgid "This power limit is no longer available"
-msgstr "Энэ хүчний хязгаар даахгүй байна"
-
-msgid "There is no original power limit to restore"
-msgstr "Буцаах анхны хүчний хязгаар алга"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Хүссэн хүчний хязгаар тохируулах мужид алга"
-
-msgid "Could not save the original power limit"
-msgstr "Анхны хүчний хязгаарыг хадгалж чадсангүй"
-
-msgid "The power management tool failed"
-msgstr "Хүчний удирдлагын хэрэгсэл амжилтгүй"
-
-msgid "The power management tool timed out"
-msgstr "Хүчний удирдлагын хэрэгслийн хугацаа дууссан"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU драйвер боломжгүй"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft болон OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft болон Blender"
-
-msgid "Photography & Design"
-msgstr "Зураг авалт болон дизайн"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft болон VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Байрлал болон хэвлэн нийтлэл"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft болон PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Видео, анимаци болон аудио"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft болон LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD болон үйлдвэрлэл"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft болон MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Оффис болон бүтээмж"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft болон NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Буруу цонхны дүрэм"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Буруу эсвэл давхардсан гарын товчлол"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR-ийг идэвхжүүлэхээс өмнө 6-бит өнгийг унтраа"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Хүссэн өнгөний горим энэ дэлгэц дээр боломжгүй"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Энэ нэгтгэгчид VRR хяналт байхгүй"

@@ -25,6 +25,9 @@ msgstr "Instalētāja pieprasījums ir pārāk liels"
 msgid "Another UFlinux installation is already running"
 msgstr "Cita UFlinux instalācija jau notiek"
 
+msgid "Drive is in use"
+msgstr "Disks ir lietojumā"
+
 msgid "Unsupported drive"
 msgstr "Nepiemērots disks"
 
@@ -33,9 +36,6 @@ msgstr "Disks ir tikai lasāms"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Diskā ir pievienotas failu sistēmas vai darba medijs"
-
-msgid "Drive is in use"
-msgstr "Disks ir lietojumā"
 
 msgid "Could not verify drive availability"
 msgstr "Nevarēja pārbaudīt diska pieejamību"
@@ -93,6 +93,9 @@ msgstr "Sistēmas pakotu un dibinātāja instalēšana"
 
 msgid "Finishing installation"
 msgstr "Instalācijas pabeigšana"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Nevarēja atmontēt instalācijas failu sistēmu"
 
 msgid "Installation complete"
 msgstr "Instalācija pabeigta"
@@ -179,8 +182,8 @@ msgstr "PReP partīcija (8 MiB) un palaišanas failu sistēma (1 GiB)"
 msgid "New partitions"
 msgstr "Jaunas partīcijas"
 
-msgid "remaining space"
-msgstr "atlikušais brīvais vietas apjoms"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM plānais pūls (atlikusī vieta)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Aptuvenais brīvais vietas apjoms pēc instalācijas un apmaiņas vietas"
@@ -198,15 +201,17 @@ msgstr "Tastatūras izkārtojums"
 msgid "Account"
 msgstr "Konts"
 
+msgid "Personalize your desktop"
+msgstr "Pielāgojiet darbvirsmu"
+
+msgid "Light"
+msgstr "Gaišs"
+
+msgid "Dark"
+msgstr "Tumšs"
+
 msgid "None"
 msgstr "Nekas"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux lejupielādēs NVIDIA draiveri. Pēc iestatīšanas restartējiet, lai to "
-"izmantotu. Standarta kodols paliek pieejams palaišanas izvēlnē."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -304,6 +309,44 @@ msgstr "Izlaistā programmatūra"
 msgid "Could not install optional software"
 msgstr "Nevarēja instalēt papildu programmatūru"
 
+msgid "Photography & Design"
+msgstr "Fotogrāfija un dizains"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft un VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Izklājums un publicēšana"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft un PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animācija un audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft un LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft un OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD un izgatavošana"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft un MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft un Blender"
+
+msgid "Office and Productivity"
+msgstr "Birojs un produktivitāte"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft un NoteCraft"
+
 msgid "Development"
 msgstr "Izstrāde"
 
@@ -390,6 +433,15 @@ msgstr "Parole"
 msgid "Repeat password"
 msgstr "Atkārtot paroli"
 
+msgid "Desktop layout"
+msgstr "Darbvirsmas izkārtojums"
+
+msgid "Theme"
+msgstr "Tēma"
+
+msgid "Color mode"
+msgstr "Krāsu režīms"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Nē"
@@ -460,6 +512,15 @@ msgstr "↑↓ Pārvietot · ←→ Mainīt · Enter/Atstarpe Aktivizēt"
 msgid "English installer · selected language will be installed"
 msgstr "Angļu valodas instalators · tiks instalēta izvēlētie valoda"
 
+msgid "The live session is required"
+msgstr "Nepieciešama tiešā sesija"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui nepieciešams interaktīvs terminālis"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Lietošana: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Meklēt"
@@ -493,6 +554,9 @@ msgstr "Pievienoties tīklam"
 msgid "Network"
 msgstr "Tīkls"
 
+msgid "Steps"
+msgstr "Soļi"
+
 msgid "Try UFlinux"
 msgstr "Izmēģināt UFlinux"
 
@@ -502,11 +566,14 @@ msgstr "Izpētiet dzīvo darbvietu, neinstalējot UFlinux."
 msgid "Installation details"
 msgstr "Instalācijas detaļas"
 
-msgid "Steps"
-msgstr "Soļi"
-
 msgid "Return to installer"
 msgstr "Atgriezties instalētājā"
+
+msgid "Use defaults"
+msgstr "Izmantot noklusējuma"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tumšais režīms ar UFlinux izkārtojumu un motīvu"
 
 msgid "Power"
 msgstr "Barošana"
@@ -631,7 +698,6 @@ msgstr "Atvienots"
 msgid "Remove"
 msgstr "Izņemt"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -644,6 +710,15 @@ msgstr "Izņemt šo VPN savienojumu?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigurācijā trūkst [Interface] vērtības"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigurācijā trūkst [Peer] vērtības"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurācijā nav [Peer] galapunkta"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] galapunktam nav resursdatora"
 
 msgid "Open"
 msgstr "Atvērt"
@@ -660,7 +735,6 @@ msgstr "Konfigurācijai jābūt UTF-8 tekstam"
 msgid "The configuration file is too large"
 msgstr "Konfigurācijas fails ir pārāk liels"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -724,7 +798,6 @@ msgstr "Nav atrasts neviens Wi-Fi tīkls"
 msgid "No wired connections"
 msgstr "Nav vadu savienojumu"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Vēl {count} tīklu nav sarakstā"
@@ -734,7 +807,6 @@ msgstr[2] "Vēl {count} tīkli nav sarakstā"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi autentifikācija"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Savienoties ar {network}"
 
@@ -757,7 +829,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Savienojums"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -835,7 +906,6 @@ msgstr "Papildu maršruti…"
 msgid "Forget this connection"
 msgstr "Aizmirst šo savienojumu"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -910,14 +980,12 @@ msgstr "Metrika"
 msgid "Remove route"
 msgstr "Izņemt maršrutu"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} caur {gateway} · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Nav aktīvu maršrutu šai saskarnei."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -933,6 +1001,17 @@ msgstr "Importēt sertifikātu vai privāto atslēgu"
 
 msgid "Cannot read certificate"
 msgstr "Nevar nolasīt sertifikātu"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikātam jābūt PEM tekstam"
+
+msgid "Certificate file is too large"
+msgstr "Sertifikāta fails ir pārāk liels"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nevar importēt sertifikātu/atslēgu; izmantojiet PEM failu, kas ir mazāks par "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Uzņēmuma Wi-Fi"
@@ -1016,6 +1095,13 @@ msgstr "Pirms meklēšanas ieslēdziet Wi-Fi"
 msgid "Connection disappeared"
 msgstr "Savienojums neizdevās"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan noraidīja {key} vērtību savienojumam {name}. Iepriekšējie lauki, "
+"iespējams, jau ir piemēroti; pārskatiet savienojumu."
+
 msgid "Not a networking operation"
 msgstr "Nav tīkla darbība"
 
@@ -1028,6 +1114,12 @@ msgstr "Nepieciešama autentifikācija"
 msgid "Invalid desktop preferences"
 msgstr "Nederīgas darbvirsmas preferences"
 
+msgid "Invalid window rule"
+msgstr "Nederīgs logu noteikums"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Nederīga vai dublējoša tastatūras saīsne"
+
 msgid "Missing parent directory"
 msgstr "Trūkst vecāku mapes"
 
@@ -1039,6 +1131,9 @@ msgstr "Nevienam pievienotajam displejam nav lietojama režīma"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Logu atstatumiem ir jābūt no 0 līdz 128 pikseļiem"
+
+msgid "Incoming"
+msgstr "Ienākošie"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth pakalpojumu meklēšanai ir nepieciešams sdptool"
@@ -1106,6 +1201,15 @@ msgstr "Parametrā boot_menu izvēlieties menu vai hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Startēšanas konfigurācija ir aizņemta"
 
+msgid "Limited connectivity"
+msgstr "Ierobežota savienojamība"
+
+msgid "Disconnecting…"
+msgstr "Notiek atvienošanās…"
+
+msgid "Unknown"
+msgstr "Nezināms"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf nav pieejams"
 
@@ -1119,15 +1223,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Skaņa nav pieejama"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ierobežots savienojums"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Pievienojas {name}"
 
@@ -1137,31 +1238,35 @@ msgstr "Skaņa nav pieejama"
 msgid "Sound muted"
 msgstr "Skaņa"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Skaļums {volume}%"
 
 msgid "External power"
 msgstr "Ārējā barošana"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Akumulators {percent}% · tiek uzlādēts"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Akumulators {percent}% · tiek izlādēts"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Akumulators {percent}% · pilnībā uzlādēts"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Akumulators {percent}% · nelādējas"
 
 msgid "Battery level unavailable"
 msgstr "Akumulatora līmenis nav pieejams"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Šis iestatījums nav pieejams šim ierīces tipam"
+
+msgid "Pointer speed is out of range"
+msgstr "Kursora ātrums ir ārpus diapazona"
+
+msgid "Scroll speed is out of range"
+msgstr "Ritināšanas ātrums ir ārpus diapazona"
 
 msgid "Incomplete split"
 msgstr "Nepilnīgs sadalījums"
@@ -1313,8 +1418,14 @@ msgstr "Nederīgs displeja mērogs, orientācija vai novietojums"
 msgid "Choose an advertised display mode"
 msgstr "Izvēlieties publicēto displeja režīmu"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "VRR vadīkla šajā kompozitorā nav pieejama"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Izslēdziet 6 bitu krāsu, pirms iespējojat HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Pieprasītais krāsu režīms šajā displejā nav pieejams"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Šim savienojumam nav pieejams neviens Adaptive-Sync režīms."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID ir jāsatur 1–32 baiti"
@@ -1351,6 +1462,12 @@ msgstr "VPN savienojuma nosaukumam jābūt ne garākam par 64 rakstzīmēm"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN beigu punkts nav derīgs resursdatora nosaukums vai adrese"
+
+msgid "{key} is not a valid value"
+msgstr "{key} nav derīga vērtība"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfigurācijā trūkst {required}"
 
 msgid "Not a VPN action"
 msgstr "Nav VPN darbība"
@@ -1419,6 +1536,9 @@ msgstr "Piekļuvei monitora aparatūrai ir nepieciešams root"
 msgid "Invalid monitor request"
 msgstr "Nederīgs režīms"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitora darbība neizdevās ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitors atgrieza nederīgu spilgtuma diapazonu"
 
@@ -1432,8 +1552,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitoram šai funkcijai nav rakstāmas vadīklas"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Pēc ierakstīšanas monitors ziņoja {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Vērtība ir ārpus atbalstītā monitora vadīklas diapazona"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST savienojumā nav DDC/CI atbildes. Pārbaudiet monitora DDC/CI "
+"iestatījumu vai izmēģiniet tiešu savienojumu."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitors tika atvienots vai mainījās tā identitāte"
@@ -1450,11 +1580,17 @@ msgstr "Profilā ir atkārtota monitora funkcija"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profilā ir funkcija, ko nevar atjaunot"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} nav pieejams"
+
 msgid "A driver operation is already running"
 msgstr "Iestatījumu serviss jau darbojas"
 
 msgid "PC setup is not pending"
 msgstr "Datora iestatīšana nav gaidāma"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nevarēja nolasīt grafikas draivera startēšanas kodola versiju"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs sagatavošanai uz x86_64 ir nepieciešams root"
@@ -1462,11 +1598,17 @@ msgstr "NVIDIA initramfs sagatavošanai uz x86_64 ir nepieciešams root"
 msgid "The NVIDIA kernel is missing"
 msgstr "Trūkst NVIDIA kodola"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Startēšanas kodolam {version} nav atbilstošu instalētu moduļu"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Nederīga vienuma pakalpojums vai ceļš"
 
 msgid "Invalid initramfs path"
 msgstr "Nederīga vienuma pakalpojums vai ceļš"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Trūkst grafikas draivera initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA startēšanas ierakstu pārvietošanai ir nepieciešams root"
@@ -1486,6 +1628,21 @@ msgstr "Startēšanas izvēlnes ģenerators neizveidoja nevienu ierakstu"
 msgid "The package database is unreadable"
 msgstr "Pakotņu datubāze nav nolasāma"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Grafikas draiveru maiņai ir nepieciešama instalēta x86_64 sistēma"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA neatbalsta katru noteikto NVIDIA grafikas karti"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER vēl nav kvalificēts katrai noteiktajai NVIDIA grafikas kartei"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Izvēlētais grafikas draiveris pagaidām nav pieejams no pakotņu repozitorija"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nevarēja atrast NVIDIA Standard startēšanas ierakstu"
 
@@ -1503,6 +1660,12 @@ msgstr "Neizdevās nolasīt startēšanas ierakstus."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kodols nepaziņoja par šī GPU atbloķēšanu"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} noraidīja darbību"
+
+msgid "{executable} timed out"
+msgstr "{executable} taimauts"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Šai darbībai nav definēts atļaujas noteikums"
@@ -1589,6 +1752,42 @@ msgstr "Nevarēja pārbaudīt sistēmas barošanas inhibitorus"
 
 msgid "A running application is blocking this power action"
 msgstr "Darbojošies lietojumprogramma bloķē šo barošanas darbību"
+
+msgid "The driver refused the power limit"
+msgstr "Draiveris noraidīja jaudas ierobežojumu"
+
+msgid "Could not read back the power limit"
+msgstr "Nevarēja atkārtoti nolasīt jaudas ierobežojumu"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Aparatūra nesaglabāja pieprasīto jaudas ierobežojumu"
+
+msgid "Power limits are busy"
+msgstr "Jaudas ierobežojumi ir aizņemti"
+
+msgid "This power limit is no longer available"
+msgstr "Šis jaudas ierobežojums vairs nav pieejams"
+
+msgid "There is no original power limit to restore"
+msgstr "Nav sākotnējā jaudas ierobežojuma atjaunošanai"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Pieprasītais jaudas ierobežojums ir ārpus regulējamā diapazona"
+
+msgid "Could not save the original power limit"
+msgstr "Nevarēja saglabāt sākotnējo jaudas ierobežojumu"
+
+msgid "The power management tool failed"
+msgstr "Jaudas pārvaldības rīks neizdevās"
+
+msgid "The power management tool timed out"
+msgstr "Jaudas pārvaldības rīkam beidzās laiks"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU draiveris nav pieejams"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} nav konfigurēts printeris"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Šajā attēlā trūkst CUPS testa lapas"
@@ -1705,110 +1904,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Instalēt UFlinux šajā datorā"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Šis iestatījums nav pieejams šim ierīces tipam"
+msgid "A PAM/elogind login session is required"
+msgstr "Nepieciešama PAM/elogind pieteikšanās sesija"
 
-msgid "Pointer speed is out of range"
-msgstr "Kursora ātrums ir ārpus diapazona"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Tiešais instalētājs negaidīti aizvērās. Tiek palaista darbvirsma."
 
-msgid "Scroll speed is out of range"
-msgstr "Ritināšanas ātrums ir ārpus diapazona"
+#~ msgid "remaining space"
+#~ msgstr "atlikušais brīvais vietas apjoms"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nevarēja nolasīt grafikas draivera startēšanas kodola versiju"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux lejupielādēs NVIDIA draiveri. Pēc iestatīšanas restartējiet, lai "
+#~ "to izmantotu. Standarta kodols paliek pieejams palaišanas izvēlnē."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Trūkst grafikas draivera initramfs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafikas draiveru maiņai ir nepieciešama instalēta x86_64 sistēma"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA neatbalsta katru noteikto NVIDIA grafikas karti"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER vēl nav kvalificēts katrai noteiktajai NVIDIA grafikas kartei"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Izvēlētais grafikas draiveris pagaidām nav pieejams no pakotņu repozitorija"
-
-msgid "The driver refused the power limit"
-msgstr "Draiveris noraidīja jaudas ierobežojumu"
-
-msgid "Could not read back the power limit"
-msgstr "Nevarēja atkārtoti nolasīt jaudas ierobežojumu"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Aparatūra nesaglabāja pieprasīto jaudas ierobežojumu"
-
-msgid "Power limits are busy"
-msgstr "Jaudas ierobežojumi ir aizņemti"
-
-msgid "This power limit is no longer available"
-msgstr "Šis jaudas ierobežojums vairs nav pieejams"
-
-msgid "There is no original power limit to restore"
-msgstr "Nav sākotnējā jaudas ierobežojuma atjaunošanai"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Pieprasītais jaudas ierobežojums ir ārpus regulējamā diapazona"
-
-msgid "Could not save the original power limit"
-msgstr "Nevarēja saglabāt sākotnējo jaudas ierobežojumu"
-
-msgid "The power management tool failed"
-msgstr "Jaudas pārvaldības rīks neizdevās"
-
-msgid "The power management tool timed out"
-msgstr "Jaudas pārvaldības rīkam beidzās laiks"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU draiveris nav pieejams"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft un OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft un Blender"
-
-msgid "Photography & Design"
-msgstr "Fotogrāfija un dizains"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft un VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Izklājums un publicēšana"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft un PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, animācija un audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft un LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD un izgatavošana"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft un MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Birojs un produktivitāte"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft un NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Nederīgs logu noteikums"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Nederīga vai dublējoša tastatūras saīsne"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Izslēdziet 6 bitu krāsu, pirms iespējojat HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Pieprasītais krāsu režīms šajā displejā nav pieejams"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "VRR vadīkla šajā kompozitorā nav pieejama"

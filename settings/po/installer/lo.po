@@ -24,6 +24,9 @@ msgstr "ຄຳຮ້ອງຂໍຕິດຕັ້ງໃຫຍ່ເກີນໄ
 msgid "Another UFlinux installation is already running"
 msgstr "UFlinux ການຕິດຕັ້ງອີກອັນໜຶ່ງກຳລັງເຮັດວຽກຢູ່ແລ້ວ"
 
+msgid "Drive is in use"
+msgstr "ໄດຣວກຳລັງຖືກໃຊ້ຢູ່"
+
 msgid "Unsupported drive"
 msgstr "ໄດຣວທີ່ບໍ່ໄດ້ຮັບການສະໜັບສະໜູນ"
 
@@ -32,9 +35,6 @@ msgstr "ໄດຣວເປັນແບບອ່ານເທົ່ານັ້ນ
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "ໄດຣວມີລະບົບໄຟລ໌ທີ່ຕິດຕັ້ງແລ້ວ ຫຼື ມີມີເດຍລອດ"
-
-msgid "Drive is in use"
-msgstr "ໄດຣວກຳລັງຖືກໃຊ້ຢູ່"
 
 msgid "Could not verify drive availability"
 msgstr "ບໍ່ສາມາດກວດສອບຄວາມພ້ອມໃຊ້ງານຂອງໄດຣວໄດ້"
@@ -92,6 +92,9 @@ msgstr "ການຕິດຕັ້ງແພັກເກັດລະບົບ �
 
 msgid "Finishing installation"
 msgstr "ການສຳເລັດການຕິດຕັ້"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "ຖອນການເມົານໄຟລ໌ລະບົບຂອງການຕິດຕັ້ງບໍ່ໄດ້"
 
 msgid "Installation complete"
 msgstr "ການຕິດຕ"
@@ -176,8 +179,8 @@ msgstr "PReP ແບ່ງພື້ນທີ່ (8 MiB) ແລະ ລະບົບ
 msgid "New partitions"
 msgstr "ແບ່ງພື້ນທີ່ໃໝ່"
 
-msgid "remaining space"
-msgstr "ພື້ນທີ່ທີ່ເຫຼືອ"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM thin pool (ພື້ນທີ່ເຫຼືອ)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "ພື້ນທີ່ຫວ່າງຄາດຄະເນຫຼັງການຕິດຕັ້ງ ແລະ swap"
@@ -194,15 +197,17 @@ msgstr "ການຈັດວາງແປ້ນພິມ"
 msgid "Account"
 msgstr "ບັນຊີ"
 
+msgid "Personalize your desktop"
+msgstr "ປັບແຕ່ງເດັສທັອບຂອງທ່ານ"
+
+msgid "Light"
+msgstr "ສະວ່າງ"
+
+msgid "Dark"
+msgstr "ມືດ"
+
 msgid "None"
 msgstr "ບໍ່ມີ"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux ຈະດາວໂຫຼດໄດເວີ NVIDIA. ເປີດໃໝ່ລະບົບຫຼັງຈາກຕັ້ງຄ່າເພື່ອໃຊ້ມັນ. Kernel "
-"ມາດຕະຖານຍັງຄົງມີຢູ່ໃນເມນູການເປີດໂຕ."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -291,6 +296,44 @@ msgstr "ຊອບແວທີ່ຂ້າມໄປ"
 msgid "Could not install optional software"
 msgstr "ບໍ່ສາມາດຕິດຕັ້ງຊອບແວເລືອກໄດ້"
 
+msgid "Photography & Design"
+msgstr "ຖ່າຍຮູບ ແລະ ອອກແບບ"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ແລະ VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "ຈັດໜ້າ ແລະ ຈັດພິມ"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ແລະ PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ວິດີໂອ, ອະນິເມຊັນ ແລະ ສຽງ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ແລະ LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ແລະ OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD ແລະ ການຜະລິດ"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ແລະ MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ແລະ Blender"
+
+msgid "Office and Productivity"
+msgstr "ຫ້ອງການ ແລະ ຜົນງານ"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ແລະ NoteCraft"
+
 msgid "Development"
 msgstr "ການພັດທະນາ"
 
@@ -377,6 +420,15 @@ msgstr "ລະຫັດຜ່ານ"
 msgid "Repeat password"
 msgstr "ລາຍລະອຽດລະຫັດຜ່ານອີກຄັ້ງ"
 
+msgid "Desktop layout"
+msgstr "ໂຄງຮ່າງເດັສທັອບ"
+
+msgid "Theme"
+msgstr "ທີມ"
+
+msgid "Color mode"
+msgstr "ໂໝດສີ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "ບໍ່"
@@ -447,6 +499,15 @@ msgstr "↑↓ ຍ້າຍ · ←→ ປ່ຽນ · Enter/Space ເປີດ�
 msgid "English installer · selected language will be installed"
 msgstr "ຕົວຕິດຕັ້ງພາສາອັງກິດ · ພາສາທີ່ເລືອກແລ້ວຈະຖືກຕິດຕັ້ງ"
 
+msgid "The live session is required"
+msgstr "ຕ້ອງມີເຊສຊັນລະບົບສົດ"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui ຕ້ອງມີເທີມິນອລແບບໂຕ້ຕອບ"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "ການນຳໃຊ້: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "ຄົ້ນ​ຫາ"
 
@@ -478,6 +539,9 @@ msgstr "ເຊື່ອມຕໍ່ກັບເຄືອຂ່າຍ"
 msgid "Network"
 msgstr "ເຄືອ​ຂ່າຍ"
 
+msgid "Steps"
+msgstr "ຂັ້ນຕອນ"
+
 msgid "Try UFlinux"
 msgstr "ລອງ UFlinux"
 
@@ -487,11 +551,14 @@ msgstr "ສຳຫຼວດໜ້າຈໍເຮັດວຽກແບບລອດ
 msgid "Installation details"
 msgstr "ລາຍລະອຽດການ"
 
-msgid "Steps"
-msgstr "ຂັ້ນຕອນ"
-
 msgid "Return to installer"
 msgstr "ກັບໄປຫາໂປຣແກຣມຕິດຕັ້ງ"
+
+msgid "Use defaults"
+msgstr "ໃຊ້ຄ່າເລີ່ມຕົ້ນ"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "ໂໝດມືດພ້ອມໂຄງຮ່າງ ແລະ ທີມ UFlinux"
 
 msgid "Power"
 msgstr "ພະລັງງານ"
@@ -614,7 +681,6 @@ msgstr "ຕັດການເຊື່ອມຕໍ່"
 msgid "Remove"
 msgstr "ລົບ​ອອກ"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -626,6 +692,15 @@ msgstr "ລົບການເຊື່ອມຕໍ່ VPN ນີ້ອອກ?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "ການຕັ້ງຄ່າຂາດຄ່າ [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "ການຕັ້ງຄ່າຂາດຄ່າ [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ການຕັ້ງຄ່າບໍ່ມີ [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint ບໍ່ມີໂຮສ"
 
 msgid "Open"
 msgstr "ເປີດ"
@@ -642,7 +717,6 @@ msgstr "ການຕັ້ງຄ່າຕ້ອງເປັນຂໍ້ຄວາ
 msgid "The configuration file is too large"
 msgstr "ໄຟລ໌ການຕັ້ງຄ່າໃຫຍ່ເກີນໄປ"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -703,7 +777,6 @@ msgstr "ບໍ່ພົບເຄືອຂ່າຍ Wi-Fi"
 msgid "No wired connections"
 msgstr "ບໍ່ມີການເຊື່ອມຕໍ່ດ້ວຍສາຍ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ຍັງມີເຄືອຂ່າຍ {count} ອີກບໍ່ໄດ້ສະແດງໃນລາຍຊື່"
@@ -711,7 +784,6 @@ msgstr[0] "ຍັງມີເຄືອຂ່າຍ {count} ອີກບໍ່ໄ
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ການຢືນຢັນຕົວຕົນ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "ເຊື່ອມຕໍ່ກັບ {network}"
 
@@ -732,7 +804,6 @@ msgstr "ປະໄວ້ລະຫັດຜ່ານໃຫ້ຫວ່າງສຳ
 msgid "Connection"
 msgstr "ການເຊື່ອມຕໍ່"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -807,7 +878,6 @@ msgstr "ເສັ້ນທາງເພີ່ມເຕີມ…"
 msgid "Forget this connection"
 msgstr "ລືມການເຊື່ອມຕໍ່ນີ້"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -880,14 +950,12 @@ msgstr "ເມຕຣິກ"
 msgid "Remove route"
 msgstr "ລຶບເສັ້ນທາງ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} ຜ່ານ {gateway} · ເມຕຣິກ {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ບໍ່ມີເສັ"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -903,6 +971,15 @@ msgstr "ນຳເຂົ້າໃບຢັ້ງຢືນ ຫຼື ກະແຈ�
 
 msgid "Cannot read certificate"
 msgstr "ອ່ານໃບຢັ້ງຢືນບໍ່ໄດ້"
+
+msgid "Certificate must be PEM text"
+msgstr "ໃບຢັ້ງຢືນຕ້ອງເປັນຂໍ້ຄວາມ PEM"
+
+msgid "Certificate file is too large"
+msgstr "ໄຟລ໌ໃບຢັ້ງຢືນໃຫຍ່ເກີນໄປ"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "ນຳເຂົ້າໃບຢັ້ງຢືນ/ກຸນແຈບໍ່ໄດ້ ໃຫ້ໃຊ້ໄຟລ໌ PEM ທີ່ນ້ອຍກວ່າ 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "ອົງກອນ Wi-Fi"
@@ -983,6 +1060,13 @@ msgstr "ເປີດ Wi-Fi ກ່ອນຄົ້ນຫາ"
 msgid "Connection disappeared"
 msgstr "ການເຊື່ອມຕໍ່ລົ້ມເຫຼວ"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ປະຕິເສດ {key} ສຳລັບ {name}. ຊ່ອງກ່ອນໜ້ານີ້ອາດຖືກນຳໃຊ້ແລ້ວ "
+"ກະລຸນາກວດສອບການເຊື່ອມຕໍ່."
+
 msgid "Not a networking operation"
 msgstr "ບໍ່ແມ່ນການປະຕິບັດງານເຄືອຂ່າຍ"
 
@@ -995,6 +1079,12 @@ msgstr "ຕ້ອງການການຢືນຢັນຕົວຕົນ"
 msgid "Invalid desktop preferences"
 msgstr "ຄ່າທີ່ມັດຂອງເດັສທ໋ອບບໍ່ຖືກຕ້ອງ"
 
+msgid "Invalid window rule"
+msgstr "ກົດລະບຽບໜ້າຕ່າງບໍ່ຖືກຕ້ອງ"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "ປຸ່ມລັດແປ້ນພິມບໍ່ຖືກ ຫຼື ຊ້ຳກັນ"
+
 msgid "Missing parent directory"
 msgstr "ຂາດໂຟນເດີຫຼັກ"
 
@@ -1006,6 +1096,9 @@ msgstr "ບໍ່ມີຈໍໜ້າທີ່ເຊື່ອມຕໍ່ຢູ
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ຊ່ອງຫວ່າງລະຫວ່າງໜ້າຕ່າງຕ້ອງຢູ່ລະຫວ່າງ 0 ຫາ 128 ພິກເຊວ"
+
+msgid "Incoming"
+msgstr "ກຳລັງເຂົ້າມາ"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "ການຄົ້ນຫາບໍລິການ Bluetooth ຕ້ອງການ sdptool"
@@ -1073,6 +1166,15 @@ msgstr "ເລືອກ boot_menu ເປັນ menu ຫຼື hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "ການຕັ້ງຄ່າເລີ່ມລະບົບກຳລັງບ່າວໜ້າຍ"
 
+msgid "Limited connectivity"
+msgstr "ການເຊື່ອມຕໍ່ຈຳກັດ"
+
+msgid "Disconnecting…"
+msgstr "ກຳລັງຕັດການເຊື່ອມຕໍ່…"
+
+msgid "Unknown"
+msgstr "ບໍ່ຮູ້ຈັກ"
+
 msgid "ConnMan unavailable"
 msgstr "ບໍ່ສາມາດໃຊ້ Wolf ໄດ້"
 
@@ -1084,15 +1186,12 @@ msgstr "ບໍ່ພົບເຄືອຂ່າຍທີ່ເຊື່ອງ. �
 msgid "VPN is unavailable"
 msgstr "ບໍ່ສາມາດໃຊ້ສຽງໄດ້"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · ການເຊື່ອມຕໍ່ຈຳກັດ"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "ກຳລັງເຊື່ອມຕໍ່ກັບ {name}"
 
@@ -1102,31 +1201,35 @@ msgstr "ບໍ່ມີອໍໂດິໂອ"
 msgid "Sound muted"
 msgstr "ສຽງ"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ລະດັບສຽງ {volume}%"
 
 msgid "External power"
 msgstr "ພະລັງງານຈາກພາ"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ແບັດ {percent}% · ກຳລັງສາກ"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ແບັດ {percent}% · ກຳລັງຄາຍ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ແບັດ {percent}% · ສາເຕັມແລ້ວ"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ແບັດ {percent}% · ບໍ່ສາກ"
 
 msgid "Battery level unavailable"
 msgstr "ບໍ່ມີລະດັບແບັດເຕີຣີ"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ການຕັ້ງຄ່ານີ້ໃຊ້ບໍ່ໄດ້ສຳລັບຊະນິດອຸປະກອນນີ້"
+
+msgid "Pointer speed is out of range"
+msgstr "ຄວາມໄວຕົວຊີ້ນອກເໜືອຂອບເຂດ"
+
+msgid "Scroll speed is out of range"
+msgstr "ຄວາມໄວເລື່ອນນອກເໜືອຂອບເຂດ"
 
 msgid "Incomplete split"
 msgstr "ການແບ່ງບໍ່ຄົບ"
@@ -1275,8 +1378,14 @@ msgstr "ອັດຕາສ່ວນ ທິດທາງ ຫຼື ຕຳແໜ່
 msgid "Choose an advertised display mode"
 msgstr "ເລືອກໂໝດຈໍໜ້າທີ່ໂຄສະນາ"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "ການຄວບຄຸມ VRR ບໍ່ມີໃນ compositor ນີ້"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "ປິດສີ 6 ບິດກ່ອນເປີດ HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "ໂໝດສີທີ່ຮ້ອງຂໍໃຊ້ບໍ່ໄດ້ກັບຈໍນີ້"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "ບໍ່ມີໂໝດ Adaptive-Sync ໃຫ້ໃຊ້ໃນການເຊື່ອມຕໍ່ນີ້."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID ຕ້ອງມີ 1–32 ໄບຕ໌"
@@ -1313,6 +1422,12 @@ msgstr "ໃຫ້ຊື່ການເຊື່ອມຕໍ່ VPN ບໍ່ເ�
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "ຈຸດສຸດທ້າຍ VPN ບໍ່ແມ່ນຊື່ເຮືອນ ຫຼື ທີ່ຢູ່ທີ່ຖືກຕ້ອງ"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ບໍ່ແມ່ນຄ່າທີ່ຖືກຕ້ອງ"
+
+msgid "The configuration is missing {required}"
+msgstr "ການຕັ້ງຄ່າຂາດ {required}"
 
 msgid "Not a VPN action"
 msgstr "ບໍ່ແມ່ນການກະທຳ VPN"
@@ -1380,6 +1495,9 @@ msgstr "ການເຂົ້າເຖິງຮາດແວມອນິເຕີ
 msgid "Invalid monitor request"
 msgstr "ໂໝດບໍ່ຖືກຕ້ອງ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "ການເຮັດວຽກກັບໜ້າຈໍລົ້ມເຫຼວ ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "ມອນິເຕີສົ່ງຄວາມສະຫວ່າງທີ່ບໍ່ຖືກຕ້ອງ"
 
@@ -1391,8 +1509,18 @@ msgstr "ຈໍບໍ່ໄດ້ສົ່ງລາຍຊື່ຄວາມສາ
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ມອນິເຕີບໍ່ໄດ້ເປີດການຄວບຄຸມທີ່ຂຽນໄດ້ສຳລັບຟັງຊັນນີ້"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "ຫຼັງຈາກຂຽນ ໜ້າຈໍລາຍງານ {actual}"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "ຄ່ານີ້ຢູ່ນອກຂອບເຂດທີ່ຮອງຮັບຂອງການຄວບຄຸມມອນິເຕີ"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"ບໍ່ມີການຕອບກັບ DDC/CI ຜ່ານ DisplayPort MST. ກວດສອບການຕັ້ງຄ່າ DDC/CI ຂອງໜ້າຈໍ "
+"ຫຼື ລອງເຊື່ອມຕໍ່ໂດຍກົງ."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "ມອນິເຕີຖືກຕັດການເຊື່ອມຕໍ່ ຫຼື ເອກະລັກປ່ຽນແປງ"
@@ -1409,11 +1537,17 @@ msgstr "ໂປຣໄຟລ໌ມີຟັງຊັນມອນິເຕີຊ້
 msgid "The profile contains a feature that cannot be restored"
 msgstr "ໂປຣໄຟລ໌ມີຟັງຊັນທີ່ກູ້ຄືນບໍ່ໄດ້"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ບໍ່ມີໃຫ້ໃຊ້"
+
 msgid "A driver operation is already running"
 msgstr "ບໍລິການຕັ້ງຄ່າກຳລັງເຮັດວຽກຢູ່ແລ້ວ"
 
 msgid "PC setup is not pending"
 msgstr "ການກະກຽມ PC ບໍ່ໄດ້ຄ້າງຢູ່"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "ບໍ່ສາມາດອ່ານເວີຊັນໂຄງສ້າງເປີດຂອງຄົນຂັບກຣາຟິກໄດ້"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "ການກະກຽມ NVIDIA initramfs ຕ້ອງໃຊ້ root ເທິງ x86_64"
@@ -1421,11 +1555,17 @@ msgstr "ການກະກຽມ NVIDIA initramfs ຕ້ອງໃຊ້ root ເ
 msgid "The NVIDIA kernel is missing"
 msgstr "ຂາດ kernel NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "ເຄີເນລເລີ່ມເຄື່ອງ {version} ບໍ່ມີໂມດູນທີ່ຕິດຕັ້ງທີ່ກົງກັນ"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "ບໍລິການ ຫຼື ເສັ້ນທາງຂອງລາຍການບໍ່ຖືກຕ້ອງ"
 
 msgid "Invalid initramfs path"
 msgstr "ບໍລິການ ຫຼື ເສັ້ນທາງຂອງລາຍການບໍ່ຖືກຕ້ອງ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "ຂາດ initramfs ຂອງຄົນຂັບກຣາຟິກ"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "ການຍ້າຍລາຍການເລີ່ມລະບົບ NVIDIA ຕ້ອງໃຊ້ root"
@@ -1445,6 +1585,20 @@ msgstr "ຕົວສ້າງເມນູເລີ່ມລະບົບບໍ່
 msgid "The package database is unreadable"
 msgstr "ຖານຂໍ້ມູນແພັກເກດອ່ານບໍ່ໄດ້"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "ການສະຫຼັບຄົນຂັບກຣາຟິກຕ້ອງການລະບົບ x86_64 ທີ່ຕິດຕັ້ງແລ້ວ"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ບໍ່ສະໜັບສະໜູນທຸກບັດກຣາຟິກ NVIDIA ທີ່ກວດພົບ"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER ຍັງບໍ່ໄດ້ຮັບການຢັ້ງຢືນສຳລັບທຸກບັດກຣາຟິກ NVIDIA ທີ່ກວດພົບ"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "ຄົນຂັບກຣາຟິກທີ່ເລືອກ ບໍ່ສາມາດເຂົ້າເຖິງໄດ້ຊົ່ວຄາວຈາກຄັງແພັກເຈດ"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "ບໍ່ພົບລາຍການເລີ່ມລະບົບ NVIDIA Standard"
 
@@ -1462,6 +1616,12 @@ msgstr "ອ່ານລາຍການເລີ່ມຕົ້ນບໍ່ໄດ
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ເຄີເນວບໍ່ໄດ້ລາຍງານການປົດລັອດສຳລັບ GPU ນີ້"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ປະຕິເສດການດຳເນີນງານ"
+
+msgid "{executable} timed out"
+msgstr "{executable} ໝົດເວລາ"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ບໍ່ມີກົດເກນການອະນຸມັດສຳລັບການດຳເນີນການນີ້"
@@ -1545,6 +1705,42 @@ msgstr "ບໍ່ສາມາດກວດສອບການຫ້າມພະລ
 
 msgid "A running application is blocking this power action"
 msgstr "ແອັບພລິເຄຊັນທີ່ກຳລັງເຮັດວຽກກຳລັງກີດຂວາງການກະທຳພະລັງງານນີ້"
+
+msgid "The driver refused the power limit"
+msgstr "ຄົນຂັບໄດ້ປະຕິເສດຈຳກັດພະລັງງານ"
+
+msgid "Could not read back the power limit"
+msgstr "ບໍ່ສາມາດອ່ານຈຳກັດພະລັງງານຄືນ"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "ຮາດແວບໍ່ໄດ້ຮັກສາຈຳກັດພະລັງງານທີ່ຮ້ອງຂໍ"
+
+msgid "Power limits are busy"
+msgstr "ຈຳກັດພະລັງງານກຳລັງຊ່ວຍ"
+
+msgid "This power limit is no longer available"
+msgstr "ຈຳກັດພະລັງງານນີ້ບໍ່ມີອີກແລ້ວ"
+
+msgid "There is no original power limit to restore"
+msgstr "ບໍ່ມີຈຳກັດພະລັງງານເດີມເພື່ອຟື້ນຟູ້"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "ຈຳກັດພະລັງງານທີ່ຮ້ອງຂໍນອກເໜືອຂອບເຂດທີ່ປັບໄດ້"
+
+msgid "Could not save the original power limit"
+msgstr "ບໍ່ສາມາດບັນທຶກຈຳກັດພະລັງງານເດີມ"
+
+msgid "The power management tool failed"
+msgstr "ເຄື່ອງມືຈັດການພະລັງງານລົ້ມເຫຼວ"
+
+msgid "The power management tool timed out"
+msgstr "ເຄື່ອງມືຈັດການພະລັງງານໝົດເວລາ"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "ຄົນຂັບ Ryzen SMU ໃຊ້ບໍ່ໄດ້"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ບໍ່ແມ່ນເຄື່ອງພິມທີ່ຕັ້ງຄ່າໄວ້"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "ໜ້າທົດສອບ CUPS ຂາດໄປຈາກອິເມດຈ໌ນີ້"
@@ -1651,110 +1847,21 @@ msgstr "ລົບຜູ້ໃຊ້ອອກແລ້ວ, ແຕ່ຍັງເ�
 msgid "Install UFlinux on this computer"
 msgstr "ຕິດຕັ້ງ UFlinux ໃສ່ຄອມພິວເຕີນີ້"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ການຕັ້ງຄ່ານີ້ໃຊ້ບໍ່ໄດ້ສຳລັບຊະນິດອຸປະກອນນີ້"
+msgid "A PAM/elogind login session is required"
+msgstr "ຕ້ອງມີເຊສຊັນເຂົ້າສູ່ລະບົບ PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "ຄວາມໄວຕົວຊີ້ນອກເໜືອຂອບເຂດ"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "ຕົວຕິດຕັ້ງລະບົບຊົ່ວຄາວອອກຢ່າງບໍ່ຄາດຄະເນ. ກຳລັງເປີດເດັສທັອບ."
 
-msgid "Scroll speed is out of range"
-msgstr "ຄວາມໄວເລື່ອນນອກເໜືອຂອບເຂດ"
+#~ msgid "remaining space"
+#~ msgstr "ພື້ນທີ່ທີ່ເຫຼືອ"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "ບໍ່ສາມາດອ່ານເວີຊັນໂຄງສ້າງເປີດຂອງຄົນຂັບກຣາຟິກໄດ້"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux ຈະດາວໂຫຼດໄດເວີ NVIDIA. ເປີດໃໝ່ລະບົບຫຼັງຈາກຕັ້ງຄ່າເພື່ອໃຊ້ມັນ. Kernel "
+#~ "ມາດຕະຖານຍັງຄົງມີຢູ່ໃນເມນູການເປີດໂຕ."
 
-msgid "Missing graphics driver initramfs"
-msgstr "ຂາດ initramfs ຂອງຄົນຂັບກຣາຟິກ"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "ການສະຫຼັບຄົນຂັບກຣາຟິກຕ້ອງການລະບົບ x86_64 ທີ່ຕິດຕັ້ງແລ້ວ"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ບໍ່ສະໜັບສະໜູນທຸກບັດກຣາຟິກ NVIDIA ທີ່ກວດພົບ"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ຍັງບໍ່ໄດ້ຮັບການຢັ້ງຢືນສຳລັບທຸກບັດກຣາຟິກ NVIDIA ທີ່ກວດພົບ"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "ຄົນຂັບກຣາຟິກທີ່ເລືອກ ບໍ່ສາມາດເຂົ້າເຖິງໄດ້ຊົ່ວຄາວຈາກຄັງແພັກເຈດ"
-
-msgid "The driver refused the power limit"
-msgstr "ຄົນຂັບໄດ້ປະຕິເສດຈຳກັດພະລັງງານ"
-
-msgid "Could not read back the power limit"
-msgstr "ບໍ່ສາມາດອ່ານຈຳກັດພະລັງງານຄືນ"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "ຮາດແວບໍ່ໄດ້ຮັກສາຈຳກັດພະລັງງານທີ່ຮ້ອງຂໍ"
-
-msgid "Power limits are busy"
-msgstr "ຈຳກັດພະລັງງານກຳລັງຊ່ວຍ"
-
-msgid "This power limit is no longer available"
-msgstr "ຈຳກັດພະລັງງານນີ້ບໍ່ມີອີກແລ້ວ"
-
-msgid "There is no original power limit to restore"
-msgstr "ບໍ່ມີຈຳກັດພະລັງງານເດີມເພື່ອຟື້ນຟູ້"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "ຈຳກັດພະລັງງານທີ່ຮ້ອງຂໍນອກເໜືອຂອບເຂດທີ່ປັບໄດ້"
-
-msgid "Could not save the original power limit"
-msgstr "ບໍ່ສາມາດບັນທຶກຈຳກັດພະລັງງານເດີມ"
-
-msgid "The power management tool failed"
-msgstr "ເຄື່ອງມືຈັດການພະລັງງານລົ້ມເຫຼວ"
-
-msgid "The power management tool timed out"
-msgstr "ເຄື່ອງມືຈັດການພະລັງງານໝົດເວລາ"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "ຄົນຂັບ Ryzen SMU ໃຊ້ບໍ່ໄດ້"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ແລະ OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ແລະ Blender"
-
-msgid "Photography & Design"
-msgstr "ຖ່າຍຮູບ ແລະ ອອກແບບ"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ແລະ VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "ຈັດໜ້າ ແລະ ຈັດພິມ"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ແລະ PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "ວິດີໂອ, ອະນິເມຊັນ ແລະ ສຽງ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ແລະ LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD ແລະ ການຜະລິດ"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ແລະ MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ຫ້ອງການ ແລະ ຜົນງານ"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ແລະ NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "ກົດລະບຽບໜ້າຕ່າງບໍ່ຖືກຕ້ອງ"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "ປຸ່ມລັດແປ້ນພິມບໍ່ຖືກ ຫຼື ຊ້ຳກັນ"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "ປິດສີ 6 ບິດກ່ອນເປີດ HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "ໂໝດສີທີ່ຮ້ອງຂໍໃຊ້ບໍ່ໄດ້ກັບຈໍນີ້"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "ການຄວບຄຸມ VRR ບໍ່ມີໃນ compositor ນີ້"

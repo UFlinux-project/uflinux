@@ -67,8 +67,31 @@ msgstr "Näppäimistön asettelu"
 msgid "Account"
 msgstr "Tili"
 
+msgid "Personalize your desktop"
+msgstr "Mukauta työpöytääsi"
+
+msgid "Light"
+msgstr "Vaalea"
+
+msgid "Dark"
+msgstr "Tumma"
+
 msgid "None"
 msgstr "Ei mitään"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux lataa NVIDIA-ajurin. Käynnistä järjestelmä uudelleen asennuksen"
+"jälkeen käyttääksesi sitä. Alkuperäinen ydin pysyy saatavilla"
+"käynnistysvalikossa."
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "Ei yhteyttä. Asenna NVIDIA-ajuri myöhemmin Asetuksista."
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA-näytönohjain havaittu"
 
 msgid "Invalid user name"
 msgstr "Virheellinen käyttäjätunnus"
@@ -139,6 +162,44 @@ msgstr "Ohitettu ohjelmisto"
 
 msgid "Could not install optional software"
 msgstr "Valinnaista ohjelmistoa ei voitu asentaa"
+
+msgid "Photography & Design"
+msgstr "Valokuvaus & suunnittelu"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ja VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Asettelu ja julkaiseminen"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ja PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, animaatio ja ääni"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ja LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ja OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D-CAD ja valmistus"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ja MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ja Blender"
+
+msgid "Office and Productivity"
+msgstr "Toimisto ja tuottavuus"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ja NoteCraft"
 
 msgid "Development"
 msgstr "Kehitys"
@@ -226,6 +287,15 @@ msgstr "Salasana"
 msgid "Repeat password"
 msgstr "Toista salasana"
 
+msgid "Desktop layout"
+msgstr "Työpöydän asettelu"
+
+msgid "Theme"
+msgstr "Teema"
+
+msgid "Color mode"
+msgstr "Väritila"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "Takaisin"
@@ -265,6 +335,12 @@ msgid ""
 msgstr ""
 "Käyttöönotto jatkuu englanniksi. Työpöydällä käytetään valitsemaasi kieltä."
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui vaatii vuorovaikutteisen päätteen"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Käyttö: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Haku"
 
@@ -282,6 +358,12 @@ msgstr "Näppäimistön asettelu ei ole käytettävissä"
 
 msgid "Sign in with your new account to continue."
 msgstr "Jatka kirjautumalla uudella tililläsi."
+
+msgid "Use defaults"
+msgstr "Käytä oletuksia"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tumma tila UFlinux-asettelulla ja -teemalla"
 
 msgid "UFlinux Setup"
 msgstr "UFlinuxin käyttöönotto"
@@ -428,7 +510,6 @@ msgstr "Yhteys katkaistu"
 msgid "Remove"
 msgstr "Poista"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -441,6 +522,15 @@ msgstr "Poistetaanko tämä VPN-yhteys?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Kokoonpanosta puuttuu [Interface]-arvo"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Määrityksestä puuttuu [Peer]-arvo"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Määrityksestä puuttuu [Peer]-päätepiste"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer]-päätepisteeltä puuttuu isäntä"
 
 msgid "Open"
 msgstr "Avaa"
@@ -457,7 +547,6 @@ msgstr "Kokoonpanon on oltava UTF-8-tekstiä"
 msgid "The configuration file is too large"
 msgstr "Kokoonpanotiedosto on liian suuri"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -522,7 +611,6 @@ msgstr "Wi-Fi-verkkoyhteyksiä ei löytynyt"
 msgid "No wired connections"
 msgstr "Ei kaapeliliittymiä"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} verkko lisää ei ole luettelossa"
@@ -531,7 +619,6 @@ msgstr[1] "{count} verkkoa lisää ei ole luettelossa"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi-todennus"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Yhdistä {network}:een"
 
@@ -553,7 +640,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Yhteys"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -630,7 +716,6 @@ msgstr "Lisäreitit…"
 msgid "Forget this connection"
 msgstr "Unohda tämä yhteys"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -705,14 +790,12 @@ msgstr "Mittari"
 msgid "Remove route"
 msgstr "Poista reitti"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} reitin {gateway} kautta · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ei aktiivisia reittejä tälle liitännäiselle."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -728,6 +811,16 @@ msgstr "Tuo varmenne tai yksityinen avain"
 
 msgid "Cannot read certificate"
 msgstr "Varnetta ei voi lukea"
+
+msgid "Certificate must be PEM text"
+msgstr "Varmenteen on oltava PEM-tekstiä"
+
+msgid "Certificate file is too large"
+msgstr "Varmennetiedosto on liian suuri"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Varmennetta tai avainta ei voi tuoda; käytä alle 128 KiB:n PEM-tiedostoa"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Yritys Wi-Fi"
@@ -782,38 +875,27 @@ msgstr "Jatka käyttöönottoa alkuperäisellä käyttäjätunnuksella"
 msgid "Choose a user name that is not already in use"
 msgstr "Valitse käyttäjätunnus, joka ei ole vielä käytössä"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ja OBS Studio"
+msgid "Limited connectivity"
+msgstr "Rajoitettu yhteys"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ja Blender"
+msgid "Disconnecting…"
+msgstr "Katkaistaan yhteyttä…"
 
-msgid "Photography & Design"
-msgstr "Valokuvaus & suunnittelu"
+msgid "Unknown"
+msgstr "Tuntematon"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ja VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan ei ole käytettävissä"
 
-msgid "Layout and Publishing"
-msgstr "Asettelu ja julkaiseminen"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"Piilotettua verkkoa ei löytynyt. Tarkista sen nimi, signaali ja radion tila"
+"ja hae uudelleen."
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ja PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN ei ole käytettävissä"
 
-msgid "Video, Animation and Audio"
-msgstr "Video, animaatio ja ääni"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ja LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D-CAD ja valmistus"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ja MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Toimisto ja tuottavuus"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ja NoteCraft"
+msgid "Not a networking operation"
+msgstr "Ei verkkotoiminto"

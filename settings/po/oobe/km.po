@@ -67,8 +67,31 @@ msgstr "ការរៀបចំក្តារចុច"
 msgid "Account"
 msgstr "គណនី"
 
+msgid "Personalize your desktop"
+msgstr "ប្ដូរផ្ទៃតុរបស់អ្នកតាមបំណង"
+
+msgid "Light"
+msgstr "ភ្លឺ"
+
+msgid "Dark"
+msgstr "ងងឹត"
+
 msgid "None"
 msgstr "គ្មាន"
+
+msgid ""
+"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
+"stock kernel stays available in the boot menu."
+msgstr ""
+"UFLinux នឹងទាញយក driver NVIDIA។"
+"ចាប់ផ្តើមឡើងវិញបន្ទាប់ពីការកំណត់ដើម្បីប្រើប្រាស់វា។ Kernel"
+"ដើមនៅតែមាននៅក្នុងម៉ឺនុយចាប់ផ្តើម។"
+
+msgid "Offline. Install the NVIDIA driver later in Settings."
+msgstr "អហ្វឡាញ។ សូមដំឡើង NVIDIA driver នៅពេលក្រោយក្នុង Settings។"
+
+msgid "NVIDIA graphics detected"
+msgstr "NVIDIA រកឃើញក្រាហ្វិក"
 
 msgid "Invalid user name"
 msgstr "ឈ្មោះអ្នកប្រើមិនត្រឹមត្រូវ"
@@ -134,6 +157,44 @@ msgstr "កម្មវិធីត្រូវបានរំលង"
 
 msgid "Could not install optional software"
 msgstr "មិនអាចដំឡើងកម្មវិធីជម្រើសបានទេ"
+
+msgid "Photography & Design"
+msgstr "ថតរូប និងរចនា"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft និង VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "ការរៀបចំទំព័រ និងការបោះពុម្ពផ្សាយ"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft និង PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "វីដេអូ ចលនា និងសំឡេង"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft និង LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft និង OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD និងការផលិត"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft និង MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft និង Blender"
+
+msgid "Office and Productivity"
+msgstr "ការិយាល័យ និងប្រសិទ្ធភាពការងារ"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft និង NoteCraft"
 
 msgid "Development"
 msgstr "ការអភិវឌ្ឍ"
@@ -223,6 +284,15 @@ msgstr "ពាក្យសម្ងាត់"
 msgid "Repeat password"
 msgstr "បញ្ចូលពាក្យសម្ងាត់ម្តងទៀត"
 
+msgid "Desktop layout"
+msgstr "ការរៀបចំតុ"
+
+msgid "Theme"
+msgstr "រូបរាង"
+
+msgid "Color mode"
+msgstr "របៀបពណ៌"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Back"
 msgstr "ថយក្រោយ"
@@ -262,6 +332,12 @@ msgid ""
 "Setup will continue in English. Your desktop will use the selected language."
 msgstr "ការកំណត់នឹងបន្តជាភាសាអង់គ្លេស។ ផ្ទៃតុរបស់អ្នកនឹងប្រើភាសាដែលបានជ្រើសរើស។"
 
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui ត្រូវការស្ថានីយអន្តរកម្ម"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "ការប្រើប្រាស់: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "ស្វែងរក"
@@ -280,6 +356,12 @@ msgstr "ការរៀបចំក្តារចុចម"
 
 msgid "Sign in with your new account to continue."
 msgstr "ចូលគណនីថ្មីរបស់អ្នក ដើម្បីបន្ត។"
+
+msgid "Use defaults"
+msgstr "ប្រើលំនាំដើម"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "របៀបងងឹតជាមួយការរៀបចំ និងរូបរាង UFlinux"
 
 msgid "UFlinux Setup"
 msgstr "UFlinux ការកំណត់"
@@ -425,7 +507,6 @@ msgstr "បាន​ផ្ដាច់"
 msgid "Remove"
 msgstr "យកចេញ"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -438,6 +519,15 @@ msgstr "យកការភ្ជាប់ VPN នេះចេញ?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "ការកំណត់ខ្វះតម្លៃ [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "ការកំណត់ខ្វះតម្លៃ [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ការកំណត់គ្មាន [Peer] Endpoint ទេ"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint គ្មានម៉ាស៊ីនទេ"
 
 msgid "Open"
 msgstr "បើក"
@@ -454,7 +544,6 @@ msgstr "ការកំណត់ត្រូវតែជាអក្សរ UTF-8
 msgid "The configuration file is too large"
 msgstr "ឯកសារការកំណត់ធំពេក"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -515,7 +604,6 @@ msgstr "មិនបានរកឃើញបណ្តាញ Wi-Fi ទេ"
 msgid "No wired connections"
 msgstr "គ្មានការតភ្ជាប់ខ្សែ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង្ហាញក្នុងបញ្ជី"
@@ -523,7 +611,6 @@ msgstr[0] "មានបណ្តាញ {count} ទៀតមិនបានបង
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ការផ្ទៀងផ្ទាត់អត្តសញ្ញាណ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "ភ្ជាប់ទៅ {network}"
 
@@ -544,7 +631,6 @@ msgstr "ទុកពាក្យសម្ងាត់ឱ្យទទេសម្
 msgid "Connection"
 msgstr "ការតភ្ជាប់"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -620,7 +706,6 @@ msgstr "ផ្លូវបន្ថែម…"
 msgid "Forget this connection"
 msgstr "បំភ្លេចការភ្ជាប់នេះ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -695,14 +780,12 @@ msgstr "ម៉ែត្រ"
 msgid "Remove route"
 msgstr "លុបផ្លូវ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} តាមរយៈ {gateway} · មេទ្រិក {metric}"
 
 msgid "No active routes for this interface."
 msgstr "គ្មានផ្លូវសកម្មសម្រាប់អ៊ីនធឺហ្វេសនេះទ"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -718,6 +801,15 @@ msgstr "នាំចូលវិញ្ញាបនបត្រ ឬកូនស�
 
 msgid "Cannot read certificate"
 msgstr "មិនអាចអានវិញ្ញាបនបត្របានទេ"
+
+msgid "Certificate must be PEM text"
+msgstr "វិញ្ញាបនបត្រត្រូវតែជាអក្សរ PEM"
+
+msgid "Certificate file is too large"
+msgstr "ឯកសារវិញ្ញាបនបត្រធំពេក"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "មិនអាចនាំចូលវិញ្ញាបនបត្រ/សោទេ សូមប្រើឯកសារ PEM តូចជាង 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "អេនធើព្រាយស៍ Wi-Fi"
@@ -772,38 +864,27 @@ msgstr "បន្តការកំណត់ជាមួយឈ្មោះអ្
 msgid "Choose a user name that is not already in use"
 msgstr "ជ្រើសរើស"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft និង OBS Studio"
+msgid "Limited connectivity"
+msgstr "ការតភ្ជាប់មានកម្រិត"
 
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft និង Blender"
+msgid "Disconnecting…"
+msgstr "កំពុងដកការតភ្ជាប់…"
 
-msgid "Photography & Design"
-msgstr "ថតរូប និងរចនា"
+msgid "Unknown"
+msgstr "មិន​ស្គាល់"
 
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft និង VectorCraft"
+msgid "ConnMan unavailable"
+msgstr "ConnMan មិនអាចប្រើបាន"
 
-msgid "Layout and Publishing"
-msgstr "ការរៀបចំទំព័រ និងការបោះពុម្ពផ្សាយ"
+msgid ""
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
+msgstr ""
+"រកមិនឃើញបណ្តាញលាក់ទេ។ សូមពិនិត្យឈ្មោះ សញ្ញា និងស្ថានភាពរ៉ាដីយ៉ូ"
+"ហើយស្កេនម្ដងទៀត។"
 
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft និង PDFCraft"
+msgid "VPN is unavailable"
+msgstr "VPN មិនអាចប្រើបាន"
 
-msgid "Video, Animation and Audio"
-msgstr "វីដេអូ ចលនា និងសំឡេង"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft និង LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD និងការផលិត"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft និង MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ការិយាល័យ និងប្រសិទ្ធភាពការងារ"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft និង NoteCraft"
+msgid "Not a networking operation"
+msgstr "មិនមែនជាប្រតិបត្តិការបណ្ដាញ"

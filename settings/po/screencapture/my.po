@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ပြတင်းပေါက်ကွာဟမှုများသည် 0 မှ 128 ပစ်ဆယ်အတွင်း ဖြစ်ရမည်"
 
+msgid "Incoming"
+msgstr "ဝင်ရောက်နေသည်"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth ဝန်ဆောင်မှုရှာဖွေရန် sdptool လိုအပ်သည်"
 
@@ -70,6 +73,18 @@ msgstr "ဝင်းဒိုး"
 msgid "Area"
 msgstr "အပိုင်း"
 
+msgid "No audio"
+msgstr "အသံမပါ"
+
+msgid "System output"
+msgstr "စနစ်ထွက်ရှိမှု"
+
+msgid "Microphone"
+msgstr "မိုက်ခရိုဖုန်း"
+
+msgid "System output and microphone"
+msgstr "စနစ်ထွက်ရှိမှုနှင့် မိုက်ခရိုဖုန်း"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "စွမ်းအားချွေတာ၊ မျှတ၊ စွမ်းဆောင်ရည် ရွေးချယ်ပါ"
 
@@ -91,8 +106,32 @@ msgstr "boot_menu အတွက် menu သို့ hidden ရွေးချယ
 msgid "Boot configuration has not been read yet"
 msgstr "ဘွတ်တင်စီစဉ်မှု မလွတ်လပ်သေးပါ"
 
+msgid "Missing video bus"
+msgstr "ဗီဒီယိုဘတ်စ်မရှိ"
+
+msgid "Video pipeline timed out"
+msgstr "ဗီဒီယိုလိုင်း အချိန်ပြည့်"
+
+msgid "No video received"
+msgstr "ဗီဒီယိုလက်ခံရမရှိ"
+
+msgid "{program} is not installed"
+msgstr "{program} ကို မထည့်သွင်းထားပါ"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire လည်ပတ်ရေးလမ်းညွှန်မရှိ"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire သို့ ချိတ်ဆက်၍မရပါ: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "မှတ်တမ်းစက်မစတင်နိုင်: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "မှတ်တမ်းတင်ကိရိယာက ဗီဒီယိုကို မရေးသားခဲ့ပါ"
+
+msgid "Recorder failed (exit {code})"
+msgstr "မှတ်တမ်းစက်မအောင်မြင် (ထွက် {code})"
 
 msgid "Recording was interrupted"
 msgstr "မှတ်တမ်းတင်မှု နှောင့်ယှက်ခံရသည်"
@@ -100,86 +139,8 @@ msgstr "မှတ်တမ်းတင်မှု နှောင့်ယှ�
 msgid "Recorder exited before the request finished"
 msgstr "တောင်းဆိုမှုပြီးဆုံးမီမှာပဲ Recorder ရပ်တန့်သွားသည်"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "ဖန်သားပြင် ဖမ်းယူရန် layer shell ပါသော Wayland session လိုအပ်သည်"
-
-msgid "No screen available"
-msgstr "ဖန်သားပြင် မရှိပါ"
-
-msgid "Capture failed"
-msgstr "ဖမ်းယူမှု မအောင်မြင်ပါ"
-
-msgid "Capture was interrupted"
-msgstr "ဖမ်းယူမှု နှောင့်ယှက်ခံရသည်"
-
-msgid "Screen recording"
-msgstr "မျက်နှာပြင် ဗီဒီယိုဖမ်းယူခြင်း"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr "WebM hardware encoder မရှိသောကြောင့် MP4 အဖြစ် သိမ်းဆည်းနေသည်။"
-
-msgid "--delay needs a value"
-msgstr "--delay အတွက် တန်ဖိုးတစ်ခု လိုအပ်သည်"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "မမှန်သော နှောင့်နှေးမှု: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "နှောင့်နှေးမှုသည် {max} စက္ကန့်ထက် မများရ"
-
-msgid "--target needs a value"
-msgstr "--target အတွက် တန်ဖိုးတစ်ခု လိုအပ်သည်"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target အတွက် --screenshot သို့မဟုတ် --record လိုအပ်သည်"
-
-msgid "Start Recording"
-msgstr "မှတ်တမ်းတင်ခြင်းစတင်သည်"
-
-msgid "Capture"
-msgstr "ဖမ်းယူသည်"
-
-msgid "Screenshot"
-msgstr "စကရင်ရှော့"
-
-msgid "Record"
-msgstr "မှတ်တမ်းတင်သည်"
-
-msgid "Drag to select an area"
-msgstr "အပိုင်းရွေးချယ်ရန် ဆွဲယူပါ"
-
-msgid "Finding windows…"
-msgstr "ဝင်းဒိုးများရှာဖွေနေသည်…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ပယ်ဖျက်"
-
-msgid "No windows available"
-msgstr "ဝင်းဒိုးများမရှိပါ"
-
-msgid "Bad GetState reply"
-msgstr "GetState ပြန်လည်ဖြေကြားမှု မှားယွင်းသည်"
-
-msgid "Screen Capture"
-msgstr "ဖန်သားပြင် ဖမ်းယူခြင်း"
-
-msgid "Take a screenshot or record the screen"
-msgstr "စကရင်ရှော့တစ်ခုဖမ်းယူပါ သို့မဟုတ် ဖန်သားပြင်ကို မှတ်တမ်းတင်ပါ"
-
-msgid "No audio"
-msgstr "အသံမပါ"
-
-msgid "System output"
-msgstr "စနစ်ထွက်ရှိမှု"
-
-msgid "Microphone"
-msgstr "မိုက်ခရိုဖုန်း"
-
-msgid "System output and microphone"
-msgstr "စနစ်ထွက်ရှိမှုနှင့် မိုက်ခရိုဖုန်း"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "အသံဖမ်းစက်၏ မမျှော်လင့်ထားသော တုံ့ပြန်ချက်: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -190,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -216,8 +178,62 @@ msgstr ""
 "ဖန်သားပြင်ရိုက်ချက်များနှင့် ဖမ်းယူမှုများသည် သတ်မှတ်ချက်များတွင် သတ်မှတ်ထားသော ဖိုင်တွန်းကို သုံးသည်။\n"
 "ဖမ်းယူခြင်းကို တာ့စ်ဘားမှ ထိန်းချုပ်ပါ။"
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "ဖန်သားပြင် ဖမ်းယူရန် layer shell ပါသော Wayland session လိုအပ်သည်"
+
+msgid "No screen available"
+msgstr "ဖန်သားပြင် မရှိပါ"
+
+msgid "Capture failed"
+msgstr "ဖမ်းယူမှု မအောင်မြင်ပါ"
+
+msgid "Capture was interrupted"
+msgstr "ဖမ်းယူမှု နှောင့်ယှက်ခံရသည်"
+
+msgid "Screen recording"
+msgstr "မျက်နှာပြင် ဗီဒီယိုဖမ်းယူခြင်း"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr "WebM hardware encoder မရှိသောကြောင့် MP4 အဖြစ် သိမ်းဆည်းနေသည်။"
+
+msgid "--delay needs a value"
+msgstr "--delay အတွက် တန်ဖိုးတစ်ခု လိုအပ်သည်"
+
+msgid "invalid delay: {value}"
+msgstr "မမှန်သော နှောင့်နှေးမှု: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "နှောင့်နှေးမှုသည် {max} စက္ကန့်ထက် မများရ"
+
+msgid "--target needs a value"
+msgstr "--target အတွက် တန်ဖိုးတစ်ခု လိုအပ်သည်"
+
+msgid "unknown option: {option}"
+msgstr "မသိသော ရွေးချယ်စရာ: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target အတွက် --screenshot သို့မဟုတ် --record လိုအပ်သည်"
+
+msgid "unknown target: {target}"
+msgstr "မသိသော ပစ်မှတ်: {target}"
+
+msgid "Drag to select an area"
+msgstr "အပိုင်းရွေးချယ်ရန် ဆွဲယူပါ"
+
+msgid "Start Recording"
+msgstr "မှတ်တမ်းတင်ခြင်းစတင်သည်"
+
+msgid "Capture"
+msgstr "ဖမ်းယူသည်"
+
 msgid "Display"
 msgstr "ဖန်သားပြင်"
+
+msgid "Screenshot"
+msgstr "စကရင်ရှော့"
+
+msgid "Record"
+msgstr "မှတ်တမ်းတင်သည်"
 
 msgid "Capture options"
 msgstr "ဖမ်းယူရေး ရွေးချယ်စရာများ"
@@ -230,3 +246,152 @@ msgstr "နောက်ကျချိန် (စက္ကန့်)"
 
 msgid "Audio"
 msgstr "အသံ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ပယ်ဖျက်"
+
+msgid "Finding windows…"
+msgstr "ဝင်းဒိုးများရှာဖွေနေသည်…"
+
+msgid "Window discovery was interrupted"
+msgstr "ဝင်းဒိုး ရှာဖွေမှု ပြတ်တောက်သွားသည်"
+
+msgid "No windows available"
+msgstr "ဝင်းဒိုးများမရှိပါ"
+
+msgid "Bad GetState reply"
+msgstr "GetState ပြန်လည်ဖြေကြားမှု မှားယွင်းသည်"
+
+msgid "A screen recording is already running"
+msgstr "မျက်နှာပြင် ဗီဒီယိုဖမ်းယူမှု တစ်ခု စတင်ထားပြီးဖြစ်သည်"
+
+msgid "Missing session object"
+msgstr "session object မရှိပါ"
+
+msgid "Missing display connector"
+msgstr "ဖန်သားပြင် ကွန်နက်တာ မပါဝင်"
+
+msgid "Missing stream object"
+msgstr "stream object မရှိပါ"
+
+msgid "Capture source disappeared"
+msgstr "ဖမ်းယူရေး အရင်းအမြစ် ပျောက်သွားသည်"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire စီးကြောင်း အသုံးမပြုနိုင်ပါ"
+
+msgid "Missing video pipeline"
+msgstr "ဗီဒီယို လိုင်းမရှိပါ"
+
+msgid "Missing video output"
+msgstr "ဗီဒီယို အထွက် မပါဝင်"
+
+msgid "Missing crop filter"
+msgstr "ဖြတ်တောက်မှု ဖီတာ မပါဝင်"
+
+msgid "Missing video canvas"
+msgstr "ဗီဒီယို ကင်းဗတ်စ် မပါဝင်"
+
+msgid "Missing crop input"
+msgstr "ဖြတ်တောက်မှု အဝင် မပါဝင်"
+
+msgid "Untitled window"
+msgstr "ခေါင်းစဉ်မဲ့ ဝင်းဒိုး"
+
+msgid "The selected window was closed"
+msgstr "ရွေးချယ်ထားသော ဝင်းဒိုး ပိတ်သွားပြီ"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP စခရင်ရိုက်ပုံကို ကုဒ်လုပ်၍မရပါ"
+
+msgid "Invalid window list"
+msgstr "အပြန်ပါတွေါ်ပေါင်ပေါ"
+
+msgid "Capture cancelled"
+msgstr "ဖမ်းယူမှုကို ပယ်ဖျက်ပါပြီ"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire frame မရရှိပါ"
+
+msgid "Invalid window crop"
+msgstr "ပြတင်းပေါက် ဖြတ်တောက်မှု မမှန်ပါ"
+
+msgid "Frame exceeds capture limit"
+msgstr "ဖမ်းယူမှု ဘောင်သည် ကန့်သတ်ချက်လွန်နေသည်"
+
+msgid "Invalid window stride"
+msgstr "မမှန်သောဝင်းဒိုး အဆင့်"
+
+msgid "Missing capture pipeline"
+msgstr "ဖမ်းယူရေး လိုင်းမရှိပါ"
+
+msgid "Missing frame sink"
+msgstr "ဖရိမ် လက်ခံရေးမရှိ"
+
+msgid "No frame format"
+msgstr "ဖရိမ် ပုံစံမရှိ"
+
+msgid "No frame"
+msgstr "ဖရိမ်မရှိ"
+
+msgid "Invalid capture region"
+msgstr "မမှန်သော ဖမ်းယူရေးနယ်"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire ဖရိမ်ဖြတ်တောက်"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "ဤကွန်ပိုဇီတာတွင် ဝင်းဒိုး ဖမ်းယူမှု မရရှိနိုင်ပါ"
+
+msgid "Window capture unavailable"
+msgstr "ဝင်းဒိုး ဖမ်းယူမှု မရရှိနိုင်ပါ"
+
+msgid "Screen capture unavailable"
+msgstr "ဖန်သားပြင် ဖမ်းယူမှု မရရှိနိုင်ပါ"
+
+msgid "The selected screen is unavailable"
+msgstr "ရွေးချယ်ထားသော ဖန်သားပြင် မရရှိနိုင်ပါ"
+
+msgid "Image capture unavailable"
+msgstr "ပုံ ဖမ်းယူမှု မရရှိနိုင်ပါ"
+
+msgid "Shared memory unavailable"
+msgstr "မျှဝေထားသော မှတ်ဉာဏ် မရရှိနိုင်ပါ"
+
+msgid "Source exceeds capture size limit"
+msgstr "အရင်းအမြစ်သည် ဖမ်းယူမှုအရွယ်အစား ကန့်သတ်ချက်ထက် ကျော်လွန်နေသည်"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr ""
+"အရင်းအမြစ်သည် မှတ်ဉာဏ်နိမ့် ကြိုတင်ကြည့်ရှုမှု ကန့်သတ်ချက်ထက် ကျော်လွန်နေသည်"
+
+msgid "Unsupported capture format"
+msgstr "ပံ့ပိုးမထားသော ဖမ်းယူမှုပုံစံ"
+
+msgid "Capture stopped"
+msgstr "ဖမ်းယူမှု ရပ်တန့်သွားသည်"
+
+msgid "Cannot allocate capture buffer"
+msgstr "ဖမ်းယူမှုဘပ်ဖာကို ခွဲဝေမှုမပေးနိုင်ပါ"
+
+msgid "Cannot map capture buffer"
+msgstr "ဖမ်းယူမှုဘပ်ဖာကို ချိတ်ဆက်မှုမပြုနိုင်ပါ"
+
+msgid "Unsupported capture transform"
+msgstr "ပံ့ပိုးမထားသော ဖမ်းယူမှု ပြောင်းလဲမှု"
+
+msgid "Cancelled"
+msgstr "ပယ်ဖျက်လိုက်သည်"
+
+msgid "Capture timed out"
+msgstr "ဖမ်းယူမှု အချိန်ကုန်"
+
+msgid "Wayland disconnected"
+msgstr "Wayland ပြတ်တောက်သွားပြီ"
+
+msgid "Screen Capture"
+msgstr "ဖန်သားပြင် ဖမ်းယူခြင်း"
+
+msgid "Take a screenshot or record the screen"
+msgstr "စကရင်ရှော့တစ်ခုဖမ်းယူပါ သို့မဟုတ် ဖန်သားပြင်ကို မှတ်တမ်းတင်ပါ"

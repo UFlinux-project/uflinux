@@ -24,6 +24,9 @@ msgstr "Ўрнатувчи сўрови хўра катта"
 msgid "Another UFlinux installation is already running"
 msgstr "Бирор UFlinux ўрнатиши аллақачон ишламоқда"
 
+msgid "Drive is in use"
+msgstr "Дискдан фойдаланилмоқда"
+
 msgid "Unsupported drive"
 msgstr "Қўллаб-қувватланмайдиган диск"
 
@@ -33,9 +36,6 @@ msgstr "Диск фақат ўқилиш учун"
 msgid "Drive contains mounted filesystems or live media"
 msgstr ""
 "Дискда ўрнатилган файл тизимлари ёки жонли оммавий маълумотлар сақлагичи бор"
-
-msgid "Drive is in use"
-msgstr "Дискдан фойдаланилмоқда"
 
 msgid "Could not verify drive availability"
 msgstr "Диск мавжудлигини тасдиқлаб бўлмади"
@@ -95,6 +95,9 @@ msgstr "Тизим пакетлари ва бутлоадер ўрнатиляп
 
 msgid "Finishing installation"
 msgstr "Ўрнатиш тугалланмоқда"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "О'рнатиш файл тизимини ажратиб бо'лмади"
 
 msgid "Installation complete"
 msgstr "Ўрнатиш тугалланди"
@@ -179,8 +182,8 @@ msgstr "PReP бўлими (8 MiB) ва юклаш файл тизими (1 GiB)"
 msgid "New partitions"
 msgstr "Янги бўлинишлар"
 
-msgid "remaining space"
-msgstr "қолган жой"
+msgid "LVM thin pool (remaining space)"
+msgstr "Лвм ингичка ҳавўзаси (қолган жой)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Ўрнатиш ва алмашинувдан кейинги баҳоланган бўш жой"
@@ -197,15 +200,17 @@ msgstr "Клавиатура тартиби"
 msgid "Account"
 msgstr "Ҳисоб"
 
+msgid "Personalize your desktop"
+msgstr "Иш столингизни шахсийлаштиринг"
+
+msgid "Light"
+msgstr "Ёрқин"
+
+msgid "Dark"
+msgstr "Қоронғи"
+
 msgid "None"
 msgstr "Йўқ"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA ҳайдовчисини юклаб олади. Ундан фойдаланиш учун созлангандан "
-"кейин қайта ишга туширинг. Стандарт ядро юклаш менюсида мавжуд бўлиб қолади."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -304,6 +309,44 @@ msgstr "Ўтказиб юборилган дастурий таъминот"
 msgid "Could not install optional software"
 msgstr "Ихтийрий дастурий таъминотни ўрнатиб бўлмади"
 
+msgid "Photography & Design"
+msgstr "Фотография & Дизайн"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft ва VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Тартиб ва нашр"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft ва PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Видео, Анимация ва Аудио"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ва LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ва OBS Студио"
+
+msgid "3D CAD and Fabrication"
+msgstr "3Д CAD ва ишлаб чиқариш"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ва MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ва Блендер"
+
+msgid "Office and Productivity"
+msgstr "Офис ва унумдорлик"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft ва NoteCraft"
+
 msgid "Development"
 msgstr "Дастурлаш"
 
@@ -389,6 +432,15 @@ msgstr "Махфий сўз"
 msgid "Repeat password"
 msgstr "Махфий сўзни такрорлаш"
 
+msgid "Desktop layout"
+msgstr "Иш столи жойлашўви"
+
+msgid "Theme"
+msgstr "Мавзу"
+
+msgid "Color mode"
+msgstr "Ранг режими"
+
 msgid "No"
 msgstr "Йўқ"
 
@@ -457,6 +509,15 @@ msgstr "↑↓ Суриш · ←→ Ўзгартириш · Enter/Space Фаол
 msgid "English installer · selected language will be installed"
 msgstr "Инглиз тилидаги ўрнатиш дастури · танланган тил ўрнатилади"
 
+msgid "The live session is required"
+msgstr "Жонли сессийа керак"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "ўфлинўх-инсталлер-тўи интерактив терминални талаб қилади"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Ишлатиш: ўфлинўх-инсталлер-тўи"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Қидириш"
@@ -490,6 +551,9 @@ msgstr "Тармоққа уланиш"
 msgid "Network"
 msgstr "Тармоқ"
 
+msgid "Steps"
+msgstr "Босқичлар"
+
 msgid "Try UFlinux"
 msgstr "UFlinux ни синанг"
 
@@ -499,11 +563,14 @@ msgstr "UFlinux ни ўрнатмасдан жонли иш юзаини кўр�
 msgid "Installation details"
 msgstr "Ўрнатиш тафсилотлари"
 
-msgid "Steps"
-msgstr "Босқичлар"
-
 msgid "Return to installer"
 msgstr "Ўрнаткичга қайтиш"
+
+msgid "Use defaults"
+msgstr "Стандарт қийматлардан фойдаланиш"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Ўфлинўх жойлашўви ва мавзўсидаги қоронгʻи режим"
 
 msgid "Power"
 msgstr "Қувват"
@@ -626,7 +693,6 @@ msgstr "Уланиш узилган"
 msgid "Remove"
 msgstr "Олиб ташлаш"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -639,6 +705,15 @@ msgstr "Ушбу VPN уланиши олиб ташлансинми?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Конфигуратсияда [Interface] қиймати йўқ"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Созламада [пеер] қиймати йоʻқ"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Созламада [пеер] Ендпоинт йоʻқ"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[пеер] Ендпоинт қийматида ҳост йоʻқ"
 
 msgid "Open"
 msgstr "Очиш"
@@ -655,7 +730,6 @@ msgstr "Конфигуратсия UTF-8 матн бўлиши керак"
 msgid "The configuration file is too large"
 msgstr "Конфигуратсия файли жуда катта"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -720,7 +794,6 @@ msgstr "Wi-Fi тarmoqlари топилмади"
 msgid "No wired connections"
 msgstr "Симли уланишлар йўқ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Яна {count} та тармоқ рўйхатда кўрсатилмаган"
@@ -729,7 +802,6 @@ msgstr[1] "Яна {count} та тармоқ рўйхатда кўрсатилм�
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi аутентификацияси"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} га уланиш"
 
@@ -751,7 +823,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Уланиш"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -829,7 +900,6 @@ msgstr "Қўшимча йўллар…"
 msgid "Forget this connection"
 msgstr "Ушбу уланишни унутмоқ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -904,14 +974,12 @@ msgstr "Метрик"
 msgid "Remove route"
 msgstr "Йўлни олиб ташлаш"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} манзилига {gateway} орқали · метрика {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Ушбу интерфейс учун фаол йўллар йўқ."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -927,6 +995,17 @@ msgstr "Сертификат ёки махфий калидни импорт қ�
 
 msgid "Cannot read certificate"
 msgstr "Сертификатни ўқиб бўлмади"
+
+msgid "Certificate must be PEM text"
+msgstr "Сертификат Пем матни бо'лиши керак"
+
+msgid "Certificate file is too large"
+msgstr "Сертификат файли жўда катта"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Сертификат/клични ичга олиб бо'лмади; 128 Киб дан кичик Пем "
+"файлиданфойдаланинг"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Корпоратив Wi-Fi"
@@ -1009,6 +1088,13 @@ msgstr "Қидиришдан олдин Wi-Fi ни ёқинг"
 msgid "Connection disappeared"
 msgstr "Алоқа қилиб бўлмади"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Cоннман {наме} ўчўн {кей} қийматини рад етди. Олдинги майдонлар "
+"аллақачонқо'лланган бо'лиши мўмкин; ўланишни ко'риб чиқинг."
+
 msgid "Not a networking operation"
 msgstr "Бу тармоқ амали эмас"
 
@@ -1021,6 +1107,12 @@ msgstr "Ҳақиқийлигини текшириш талаб қилинади"
 msgid "Invalid desktop preferences"
 msgstr "Иш столи параметрлари нотўғри"
 
+msgid "Invalid window rule"
+msgstr "Ойна қоидаси нотўғри"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Клавиатура қисқалмаси нотўғри ёки такрорланган"
+
 msgid "Missing parent directory"
 msgstr "Юқори папка етишмайди"
 
@@ -1032,6 +1124,9 @@ msgstr "Уланган экранларнинг ҳеч бирида ишлати
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Дераза оралиқлари 0 дан 128 пиксгача бўлиши керак"
+
+msgid "Incoming"
+msgstr "Кирлаётган"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Блуетоотҳ хизматларини қидириш учун сдптоол керак"
@@ -1099,6 +1194,15 @@ msgstr "boot_menu учун menu ёки hidden ни танланг"
 msgid "Boot configuration has not been read yet"
 msgstr "Юклаш конфигуратсияси банд"
 
+msgid "Limited connectivity"
+msgstr "Чекланган ўланиш"
+
+msgid "Disconnecting…"
+msgstr "Ўланиш ўзилмоқда…"
+
+msgid "Unknown"
+msgstr "Номаълум"
+
 msgid "ConnMan unavailable"
 msgstr "ConnMan мавжуд эмас"
 
@@ -1112,15 +1216,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN мавжуд эмас"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · чекланган уланиш"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · ВПН"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} га уланмоқда"
 
@@ -1130,31 +1231,35 @@ msgstr "Овоз мавжуд емас"
 msgid "Sound muted"
 msgstr "Товуш"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Овоз баландлиги {volume}%"
 
 msgid "External power"
 msgstr "Ташқи қувват"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарейа {percent}% · зарйадланмоқда"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарейа {percent}% · зарйади камаймоқда"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарейа {percent}% · тўлиқ зарйадланган"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарейа {percent}% · зарйадланмайапти"
 
 msgid "Battery level unavailable"
 msgstr "Батарейа даражаси мавжуд емас"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Ушбу созланган ушбу қурилма тури учун мавжуд эмас"
+
+msgid "Pointer speed is out of range"
+msgstr "Курсор тезлиги чегарадан ташқарида"
+
+msgid "Scroll speed is out of range"
+msgstr "Айлантириш тезлиги чегарадан ташқарида"
 
 msgid "Incomplete split"
 msgstr "Бўлиниш тўлиқ эмас"
@@ -1305,8 +1410,14 @@ msgstr "Экран масштаби, йўналиши ёки жойлашуви 
 msgid "Choose an advertised display mode"
 msgstr "Эълон қилинган экран режимини танланг"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Ушбу композиторда VRR бошқаруви мавжуд эмас"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR ёқишдан олдин 6 битли рангни ўчиринг"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Сўралган ранг режими ушбу дисплейда мавжуд эмас"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Ўшбў ўланишда мавжўд Адаптиве-сйнc режимлари йо'қ."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID таркибида 1–32 байт бўлиши керак"
@@ -1343,6 +1454,12 @@ msgstr "VPN уланишига энг кўпи билан 64 белгили но
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN нуқтаси тўғри хост номи ёки манзил эмас"
+
+msgid "{key} is not a valid value"
+msgstr "{кей} тоʻгʻри қиймат емас"
+
+msgid "The configuration is missing {required}"
+msgstr "Созламада {реқўиред} йоʻқ"
 
 msgid "Not a VPN action"
 msgstr "Бу VPN амали эмас"
@@ -1410,6 +1527,9 @@ msgstr "Экран аппаратурасига кириш учун root кер�
 msgid "Invalid monitor request"
 msgstr "Экран сўрови нотўғри"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Монитор оператсийаси бажарилмади ({статўс})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Экран ёрқинликнинг нотўғри оралиғини қайтарди"
 
@@ -1423,8 +1543,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Экран бу функция учун ёзиш мумкин бўлган бошқарув элементини бермайди"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Монитор йозишдан кейин {аcтўал} деб хабар берди"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Қиймат қўллаб-қувватланадиган экран бошқаруви оралиғидан ташқарида"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Дисплайпорт Мст орқали Ддc/cи жавоби йо'қ. Монитор Ддc/cи "
+"созламасинитекширинг йоки то'г'ридан-то'г'ри ўланишни синаб ко'ринг."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Монитор узилди ёки идентификатори ўзгарди"
@@ -1441,11 +1571,17 @@ msgstr "Профилда такрорланган экран функцияси 
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профилда тиклаб бўлмайдиган функция бор"
 
+msgid "VCP {code} is unavailable"
+msgstr "Вcп {cоде} мавжўд емас"
+
 msgid "A driver operation is already running"
 msgstr "Драйвер амали аллақачон бажарилмоқда"
 
 msgid "PC setup is not pending"
 msgstr "PC созлаши кутилаётган ҳолатда эмас"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Графика драйверининг юкланиш ядроси версиясини ўқиб бўлмади"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 да NVIDIA initramfs тайёрлаш учун root керак"
@@ -1453,11 +1589,17 @@ msgstr "x86_64 да NVIDIA initramfs тайёрлаш учун root керак"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA ядроси мавжуд эмас"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Йўкланўвчи йадро {версион} ўчўн мос оʻрнатилган модўллар йоʻқ"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs созлама йўли нотўғри"
 
 msgid "Invalid initramfs path"
 msgstr "initramfs йўли нотўғри"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Графика драйверининг инитрамфс етишмаяпти"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA юклаш ёзувларини кўчириш учун root керак"
@@ -1478,6 +1620,22 @@ msgstr "Юклаш менюси генератори бирорта ёзув ҳ�
 msgid "The package database is unreadable"
 msgstr "Пакетлар малумотлар базаси ўқиб бўлмайди"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Графика драйверларини алмаштириш ўрнатилган х86_64 тизимини талаб қилади"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA аниқланган ҳар бир NVIDIA графика картасини қўлламайди"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER аниқланган ҳар бир NVIDIA графика картаси учун ҳали малакаланмаган"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Танланган графика драйвери пакет омборидан вақтинча мавжуд эмас"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard юклаш ёзуви топилмади"
 
@@ -1495,6 +1653,12 @@ msgstr "Юклаш ёзувларини ўқиб бўлмади."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Йадро ушбу ГПУ учун блокдан чиқаришни хабар қилмади"
+
+msgid "{executable} rejected the operation"
+msgstr "{ехеcўтабле} оператсийани рад етди"
+
+msgid "{executable} timed out"
+msgstr "{ехеcўтабле} вақти тўгади"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ушбу амал учун рухсат қоидаси белгиланмаган"
@@ -1582,6 +1746,42 @@ msgstr "Тизим қувват ингибиторларини текшириб 
 
 msgid "A running application is blocking this power action"
 msgstr "Ишлаётган илова ушбу қувват амали тўсиб қўймоқда"
+
+msgid "The driver refused the power limit"
+msgstr "Драйвер қувват чегарасини рад этди"
+
+msgid "Could not read back the power limit"
+msgstr "Қувват чегарасини қайта ўқиб бўлмади"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Ускуна сўралган қувват чегарасини сақламади"
+
+msgid "Power limits are busy"
+msgstr "Қувват чегаралари банд"
+
+msgid "This power limit is no longer available"
+msgstr "Ушбу қувват чегараси энди мавжуд эмас"
+
+msgid "There is no original power limit to restore"
+msgstr "Тиклаш учун асл қувват чегараси йўқ"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Сўралган қувват чегараси созланадиган оралıқдан ташқарида"
+
+msgid "Could not save the original power limit"
+msgstr "Асл қувват чегарасини сақлаб бўлмади"
+
+msgid "The power management tool failed"
+msgstr "Қувватни бошқариш воситаси муваффақияциз"
+
+msgid "The power management tool timed out"
+msgstr "Қувватни бошқариш воситаси вақти тугади"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Рйзен SMU драйвери мавжуд эмас"
+
+msgid "{name} is not a configured printer"
+msgstr "{наме} созланган принтер емас"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Ушбу образда CUPS синов саҳифаси йўқ"
@@ -1702,110 +1902,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux ни шу компьютерга ўрнатиш"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Ушбу созланган ушбу қурилма тури учун мавжуд эмас"
+msgid "A PAM/elogind login session is required"
+msgstr "Пам/елогинд кириш сеанси керак"
 
-msgid "Pointer speed is out of range"
-msgstr "Курсор тезлиги чегарадан ташқарида"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Жонли о'рнатўвчи кўтилмаганда чиқиб кетди. Иш столи ишга тўширилмоқда."
 
-msgid "Scroll speed is out of range"
-msgstr "Айлантириш тезлиги чегарадан ташқарида"
+#~ msgid "remaining space"
+#~ msgstr "қолган жой"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Графика драйверининг юкланиш ядроси версиясини ўқиб бўлмади"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA ҳайдовчисини юклаб олади. Ундан фойдаланиш учун "
+#~ "созлангандан кейин қайта ишга туширинг. Стандарт ядро юклаш менюсида "
+#~ "мавжуд бўлиб қолади."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Графика драйверининг инитрамфс етишмаяпти"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Графика драйверларини алмаштириш ўрнатилган х86_64 тизимини талаб қилади"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA аниқланган ҳар бир NVIDIA графика картасини қўлламайди"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER аниқланган ҳар бир NVIDIA графика картаси учун ҳали малакаланмаган"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Танланган графика драйвери пакет омборидан вақтинча мавжуд эмас"
-
-msgid "The driver refused the power limit"
-msgstr "Драйвер қувват чегарасини рад этди"
-
-msgid "Could not read back the power limit"
-msgstr "Қувват чегарасини қайта ўқиб бўлмади"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Ускуна сўралган қувват чегарасини сақламади"
-
-msgid "Power limits are busy"
-msgstr "Қувват чегаралари банд"
-
-msgid "This power limit is no longer available"
-msgstr "Ушбу қувват чегараси энди мавжуд эмас"
-
-msgid "There is no original power limit to restore"
-msgstr "Тиклаш учун асл қувват чегараси йўқ"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Сўралган қувват чегараси созланадиган оралıқдан ташқарида"
-
-msgid "Could not save the original power limit"
-msgstr "Асл қувват чегарасини сақлаб бўлмади"
-
-msgid "The power management tool failed"
-msgstr "Қувватни бошқариш воситаси муваффақияциз"
-
-msgid "The power management tool timed out"
-msgstr "Қувватни бошқариш воситаси вақти тугади"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Рйзен SMU драйвери мавжуд эмас"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft ва OBS Студио"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft ва Блендер"
-
-msgid "Photography & Design"
-msgstr "Фотография & Дизайн"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft ва VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Тартиб ва нашр"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft ва PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Видео, Анимация ва Аудио"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft ва LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3Д CAD ва ишлаб чиқариш"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft ва MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Офис ва унумдорлик"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft ва NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Ойна қоидаси нотўғри"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Клавиатура қисқалмаси нотўғри ёки такрорланган"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR ёқишдан олдин 6 битли рангни ўчиринг"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Сўралган ранг режими ушбу дисплейда мавжуд эмас"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Ушбу композиторда VRR бошқаруви мавжуд эмас"

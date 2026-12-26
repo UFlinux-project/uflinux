@@ -24,6 +24,9 @@ msgstr "Gurşylyş soragy gaty uly"
 msgid "Another UFlinux installation is already running"
 msgstr "Başga UFlinux gurşylyşy eýýäm işleýär"
 
+msgid "Drive is in use"
+msgstr "Disk ulanylýar"
+
 msgid "Unsupported drive"
 msgstr "Gözegiň disk"
 
@@ -32,9 +35,6 @@ msgstr "Disk diňe okap üçin"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Diskde goşulan ýazgy ulgamlary ýa-da işleýän media bar"
-
-msgid "Drive is in use"
-msgstr "Disk ulanylýar"
 
 msgid "Could not verify drive availability"
 msgstr "Diskiň elýeterliligi tassyklap bolmady"
@@ -92,6 +92,9 @@ msgstr "Ulgam paketleri we işletme ýükleýji gurşylýar"
 
 msgid "Finishing installation"
 msgstr "Gurşylyş tamamlanýar"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Gurluşyk faýl ulgamyny aýryp bolmady"
 
 msgid "Installation complete"
 msgstr "Gurşylyş tamamlandy"
@@ -174,8 +177,8 @@ msgstr "PReP bölümi (8 MiB) we boot faýl ulgamy (1 GiB)"
 msgid "New partitions"
 msgstr "Täze bölümler"
 
-msgid "remaining space"
-msgstr "galan boşluk"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM inçe howdany (galan ýer)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Ornuna goýulandan we swapdan soňra baha berilen boşluk"
@@ -192,15 +195,17 @@ msgstr "Klaviatura düzümi"
 msgid "Account"
 msgstr "Hasap"
 
+msgid "Personalize your desktop"
+msgstr "Iş stolyňyzy şahsylandyryň"
+
+msgid "Light"
+msgstr "Açyk"
+
+msgid "Dark"
+msgstr "Garaňky"
+
 msgid "None"
 msgstr "Ýok"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA driverini göçürip alar. Ony ulanmak üçin gurulmadan soň "
-"gaýtadan başladyp. Standart ýadro ýüklenme menýusynda elýeterli galýar."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -297,6 +302,44 @@ msgstr "Öňe geçirilen programmalary"
 msgid "Could not install optional software"
 msgstr "Ihtiyary programmalary ornaşdyryp bolmady"
 
+msgid "Photography & Design"
+msgstr "Fotosurat we dizaýn"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft we VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Sahypa düzümi we neşir"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft we PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Wideo, animasiýa we ses"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft we LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft we OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD we önümçilik"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft we MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft we Blender"
+
+msgid "Office and Productivity"
+msgstr "Ofis we öndürijilik"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft we NoteCraft"
+
 msgid "Development"
 msgstr "Ösüş"
 
@@ -381,6 +424,15 @@ msgstr "Parol"
 msgid "Repeat password"
 msgstr "Paroly gaýtalap ýazyň"
 
+msgid "Desktop layout"
+msgstr "Iş stoly düzümi"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Reňk tertibi"
+
 msgid "No"
 msgstr "Ýok"
 
@@ -447,6 +499,15 @@ msgstr "↑↓ Hereket · ←→ Üýtgetmek · Enter/Space Işletmek"
 msgid "English installer · selected language will be installed"
 msgstr "Inglis dilindäki gurujy · saýlanan dil gurlar"
 
+msgid "The live session is required"
+msgstr "Janly otururgy talap edilýär"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui interaktiw terminal talap edýär"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Ulanylyşy: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Gözlemek"
 
@@ -478,6 +539,9 @@ msgstr "Tora birleşiň"
 msgid "Network"
 msgstr "Şebeke"
 
+msgid "Steps"
+msgstr "Ädimler"
+
 msgid "Try UFlinux"
 msgstr "UFlinux-y synamak"
 
@@ -487,11 +551,14 @@ msgstr "UFlinux-y gurmançylykda jyns iş stoluňy synamak."
 msgid "Installation details"
 msgstr "Gurmak jikme-jiklikleri"
 
-msgid "Steps"
-msgstr "Ädimler"
-
 msgid "Return to installer"
 msgstr "Gurnaýja dolanmak"
+
+msgid "Use defaults"
+msgstr "Stand bahalary ulanyň"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux düzümi we temasy bilen garaňky tertip"
 
 msgid "Power"
 msgstr "Güýç"
@@ -614,7 +681,6 @@ msgstr "Aýryldy"
 msgid "Remove"
 msgstr "Çykar"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -627,6 +693,15 @@ msgstr "Bu VPN birikmesi aýrylsynmy?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Sazlamada [Interface] bahasy ýok"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Sazlamada bir [Peer] bahasy ýok"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Sazlamada [Peer] Endpoint ýok"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint bahasynda serwer ýok"
 
 msgid "Open"
 msgstr "Aç"
@@ -643,7 +718,6 @@ msgstr "Sazlama UTF-8 tekst görnüşinde bolmaly"
 msgid "The configuration file is too large"
 msgstr "Sazlama faýly örän uly"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -708,7 +782,6 @@ msgstr "Wi-Fi şebekeleri tapylyp bilmedi"
 msgid "No wired connections"
 msgstr "Simli birleşmeler ýok"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Ýene {count} tor sanawda görkezilmedi"
@@ -717,7 +790,6 @@ msgstr[1] "Ýene {count} tor sanawda görkezilmedi"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi tassyklamasy"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-a birleş"
 
@@ -738,7 +810,6 @@ msgstr "Açyk şebeka üçin paroly boş goýuň. Doly şebeka ady talap edilý�
 msgid "Connection"
 msgstr "Birikme"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -815,7 +886,6 @@ msgstr "Goşmaça marşrutlar…"
 msgid "Forget this connection"
 msgstr "Bu baglanyşygy ýatdan çykaryň"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -890,14 +960,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Marşrudy aýyrmak"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} arkaly · metrika {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Bu interfeýs üçin işjeň marşrutlar ýok."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -913,6 +981,16 @@ msgstr "Sertifikat ýa-da hususy açary import etmek"
 
 msgid "Cannot read certificate"
 msgstr "Sertifikat okalmaýar"
+
+msgid "Certificate must be PEM text"
+msgstr "Sertifikat PEM teksti bolmaly"
+
+msgid "Certificate file is too large"
+msgstr "Sertifikat faýly gaty uly"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Sertifikat/açary import edip bolmady; 128 KiB-den kiçi PEM faýly ulanyň"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Korporatiw Wi-Fi"
@@ -994,6 +1072,13 @@ msgstr "Gözlemezden öň Wi-Fi-y açyň"
 msgid "Connection disappeared"
 msgstr "Birleşme ýeterlik däl"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan {name} üçin {key} bahasyny ret etdi. Öňki meýdanlar eýýäm ulanylan "
+"bolmagy mümkin; birikleri gözden geçiriň."
+
 msgid "Not a networking operation"
 msgstr "Bu tor amaly däl"
 
@@ -1006,6 +1091,12 @@ msgstr "Sertifikasiýa talap edilýär"
 msgid "Invalid desktop preferences"
 msgstr "Nädogry işçi meýdany saýlawlary"
 
+msgid "Invalid window rule"
+msgstr "Penjire düzgüni nädogry"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Klawiatura gysga ýoly nädogry ýa-da gaýtalanýar"
+
 msgid "Missing parent directory"
 msgstr "Ene katalog ýok"
 
@@ -1017,6 +1108,9 @@ msgstr "Birleşdirilen ekranlaryň hiç birinde ulanyp boljak režim ýok"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Penjire aralyklary 0 bilen 128 piksel aralygynda bolmaly"
+
+msgid "Incoming"
+msgstr "Gelýän"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth hyzmatlaryny gözlemek sdptool talap edýär"
@@ -1084,6 +1178,15 @@ msgstr "boot_menu üçin menu ýa-da hidden saýlaň"
 msgid "Boot configuration has not been read yet"
 msgstr "Ýükleniş sazlamagy işlenýär"
 
+msgid "Limited connectivity"
+msgstr "Çäkli birikme"
+
+msgid "Disconnecting…"
+msgstr "Birikme kesilýär…"
+
+msgid "Unknown"
+msgstr "Natanyş"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf elýeterli däl"
 
@@ -1097,15 +1200,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Ses elýeterli däl"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · çäkli birikme"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} birikdirilýär"
 
@@ -1115,31 +1215,35 @@ msgstr "Ses elýeterli däl"
 msgid "Sound muted"
 msgstr "Ses"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Ses derejesi {volume}%"
 
 msgid "External power"
 msgstr "Daşarky energiýa çeşmesi"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batareýa {percent}% · zarýad alýar"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batareýa {percent}% · zarýadyny ýitirýär"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batareýa {percent}% · doly zarýadlanan"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batareýa {percent}% · zarýad almaýar"
 
 msgid "Battery level unavailable"
 msgstr "Batareýa derejesi elýeterli däl"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Bu sazlam bu enjam görnüşi üçin elýeterli däl"
+
+msgid "Pointer speed is out of range"
+msgstr "Kursor tizligi aralykdan daşarda"
+
+msgid "Scroll speed is out of range"
+msgstr "Aýlamak tizligi aralykdan daşarda"
 
 msgid "Incomplete split"
 msgstr "Doly däl bölmek"
@@ -1288,8 +1392,14 @@ msgstr "Nädogry ekran ölçegi, ugrukdyrylyşy ýa-da ýerleşişi"
 msgid "Choose an advertised display mode"
 msgstr "Yglan edilen ekran režimini saýlaň"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Bu kompozitorda VRR dolandyryşy elýeterli däl"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR-i açmazdan öň 6 bitli reňki öçüriň"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Soralan reňk düzgüni bu ekranda elýeterli däl"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Bu birikmede elýeterli Adaptive-Sync tertibi ýok."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID 1–32 baýt bolmaly"
@@ -1326,6 +1436,12 @@ msgstr "VPN birikmesine 64 simwola çenli ad beriň"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN ujy dogry host ady ýa-da adres däl"
+
+msgid "{key} is not a valid value"
+msgstr "{key} dogry baha däl"
+
+msgid "The configuration is missing {required}"
+msgstr "Sazlamada {required} ýok"
 
 msgid "Not a VPN action"
 msgstr "Bu VPN hereketi däl"
@@ -1393,6 +1509,9 @@ msgstr "Monitor enjamyna giriş root talap edýär"
 msgid "Invalid monitor request"
 msgstr "Režim nädogry"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Monitor amaly şowsuz boldy ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor nädogry ýagtylyk aralygyny gaýtardy"
 
@@ -1406,8 +1525,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor bu aýratynlyk üçin ýazyp bolýan dolandyryş hödürlemeýär"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitor ýazgydan soň {actual} habar berdi"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Baha goldanylýan monitor dolandyryş aralygyndan daşarda"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST arkaly DDC/CI jogaby ýok. Monitoryň DDC/CI sazlamasyny "
+"barlaň ýa-da göni birikmä synanyşyň."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitor aýryldy ýa-da onuň kimligi üýtgedi"
@@ -1424,11 +1553,17 @@ msgstr "Profil monitor aýratynlygynyň gaýtalanmasyny saklaýar"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profil dikeldip bolmaýan aýratynlygy saklaýar"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} elýeterli däl"
+
 msgid "A driver operation is already running"
 msgstr "Sazlamalar hyzmaty eýýäm işleýär"
 
 msgid "PC setup is not pending"
 msgstr "Kompýuter sazlamagy garaşmaýar"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Grafik sürüjisiniň ýüklemek ýadrosynyň wersiýasyny okap bolmady"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs taýýarlamak x86_64-de root talap edýär"
@@ -1436,11 +1571,17 @@ msgstr "NVIDIA initramfs taýýarlamak x86_64-de root talap edýär"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA kerneli ýok"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "{version} ýüklenýän ýadrosy üçin laýyk gurlan modullar ýok"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Element hyzmaty ýa-da ýoly nädogry"
 
 msgid "Invalid initramfs path"
 msgstr "Element hyzmaty ýa-da ýoly nädogry"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Grafik sürüjisiniň initramfs-i ýetirşil"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA ýükleniş ýazgylaryny göçürmek root talap edýär"
@@ -1460,6 +1601,21 @@ msgstr "Ýükleniş menýusy döredijisi hiç hili ýazgy döretmedi"
 msgid "The package database is unreadable"
 msgstr "Gaplar maglumat bazasy okap bilinmeýär"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Grafik sürüjilerini çalşyrmak gurlan x86_64 ulgamyny talap edýär"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA tapylan her bir NVIDIA grafik kartasyny goldamaýar"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER tapylan her bir NVIDIA grafik kartasy üçin entek hünärmenleşmedi"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Saýlanan grafik sürüjisi paket amalyndan wagtlaýyn elýeterli däl"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard ýükleniş ýazgysy tapylmady"
 
@@ -1477,6 +1633,12 @@ msgstr "Ýüklenme ýazgylaryny okap bolmady."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Ýadro bu GPU üçin açylmagy habar bermedi"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} amaly ret etdi"
+
+msgid "{executable} timed out"
+msgstr "{executable}-yň wagty gutardy"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Bu amal üçin ygtyýarnama düzgüni kesgitlenmedik"
@@ -1562,6 +1724,42 @@ msgstr "Ulgamyň kuwwat inhibitorlaryny barlap bolmady"
 
 msgid "A running application is blocking this power action"
 msgstr "Işleýän programma bu kuwwat hereketini böwetleýär"
+
+msgid "The driver refused the power limit"
+msgstr "Süriji kuwwat çägini ret etdi"
+
+msgid "Could not read back the power limit"
+msgstr "Kuwwat çägini yzyna okap bolmady"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Enjam soralan kuwwat çägini saklamady"
+
+msgid "Power limits are busy"
+msgstr "Kuwwat çäkleri başga"
+
+msgid "This power limit is no longer available"
+msgstr "Bu kuwwat çägi indi elýeterli däl"
+
+msgid "There is no original power limit to restore"
+msgstr "Dikeltmek üçin asyl kuwwat çägi ýok"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Soralan kuwwat çägi sazlanýan aralykdan daşarda"
+
+msgid "Could not save the original power limit"
+msgstr "Asyl kuwwat çägini saklap bolmady"
+
+msgid "The power management tool failed"
+msgstr "Kuwwat dolandyryş guraly şowsuz"
+
+msgid "The power management tool timed out"
+msgstr "Kuwwat dolandyryş guralynyň wagty gutardy"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU sürijisi elýeterli däl"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} sazlanan çap ediji däl"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Bu obrazda CUPS synag sahypasy ýok"
@@ -1671,110 +1869,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux-i bu kompyuterde gurmak"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Bu sazlam bu enjam görnüşi üçin elýeterli däl"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind giriş oturagy talap edilýär"
 
-msgid "Pointer speed is out of range"
-msgstr "Kursor tizligi aralykdan daşarda"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Janly gurluşykçy garaşylmadyk ýagdaýda çykdy. Iş stoly başladylýar."
 
-msgid "Scroll speed is out of range"
-msgstr "Aýlamak tizligi aralykdan daşarda"
+#~ msgid "remaining space"
+#~ msgstr "galan boşluk"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Grafik sürüjisiniň ýüklemek ýadrosynyň wersiýasyny okap bolmady"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA driverini göçürip alar. Ony ulanmak üçin gurulmadan soň "
+#~ "gaýtadan başladyp. Standart ýadro ýüklenme menýusynda elýeterli galýar."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Grafik sürüjisiniň initramfs-i ýetirşil"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Grafik sürüjilerini çalşyrmak gurlan x86_64 ulgamyny talap edýär"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA tapylan her bir NVIDIA grafik kartasyny goldamaýar"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER tapylan her bir NVIDIA grafik kartasy üçin entek hünärmenleşmedi"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Saýlanan grafik sürüjisi paket amalyndan wagtlaýyn elýeterli däl"
-
-msgid "The driver refused the power limit"
-msgstr "Süriji kuwwat çägini ret etdi"
-
-msgid "Could not read back the power limit"
-msgstr "Kuwwat çägini yzyna okap bolmady"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Enjam soralan kuwwat çägini saklamady"
-
-msgid "Power limits are busy"
-msgstr "Kuwwat çäkleri başga"
-
-msgid "This power limit is no longer available"
-msgstr "Bu kuwwat çägi indi elýeterli däl"
-
-msgid "There is no original power limit to restore"
-msgstr "Dikeltmek üçin asyl kuwwat çägi ýok"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Soralan kuwwat çägi sazlanýan aralykdan daşarda"
-
-msgid "Could not save the original power limit"
-msgstr "Asyl kuwwat çägini saklap bolmady"
-
-msgid "The power management tool failed"
-msgstr "Kuwwat dolandyryş guraly şowsuz"
-
-msgid "The power management tool timed out"
-msgstr "Kuwwat dolandyryş guralynyň wagty gutardy"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU sürijisi elýeterli däl"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft we OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft we Blender"
-
-msgid "Photography & Design"
-msgstr "Fotosurat we dizaýn"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft we VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Sahypa düzümi we neşir"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft we PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Wideo, animasiýa we ses"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft we LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD we önümçilik"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft we MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Ofis we öndürijilik"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft we NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Penjire düzgüni nädogry"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Klawiatura gysga ýoly nädogry ýa-da gaýtalanýar"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR-i açmazdan öň 6 bitli reňki öçüriň"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Soralan reňk düzgüni bu ekranda elýeterli däl"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Bu kompozitorda VRR dolandyryşy elýeterli däl"

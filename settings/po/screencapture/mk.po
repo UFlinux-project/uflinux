@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Разликите меѓу прозорците мора да бидат помеѓу 0 и 128 пиксели"
 
+msgid "Incoming"
+msgstr "Дојдовни"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Барањето Bluetooth услуги бара sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Прозор"
 msgid "Area"
 msgstr "Подрачје"
 
+msgid "No audio"
+msgstr "Без аудио"
+
+msgid "System output"
+msgstr "Системски излез"
+
+msgid "Microphone"
+msgstr "Микрофон"
+
+msgid "System output and microphone"
+msgstr "Системски излез и микрофон"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Изберете заштеда на енергија, балансирано или перформанси"
 
@@ -91,14 +106,80 @@ msgstr "Изберете boot_menu menu или hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Конфигурацијата за подигање е зафатена"
 
+msgid "Missing video bus"
+msgstr "Недостасува видео автобус"
+
+msgid "Video pipeline timed out"
+msgstr "Истече времето за видео цевка"
+
+msgid "No video received"
+msgstr "Нема примено видео"
+
+msgid "{program} is not installed"
+msgstr "{program} не е инсталиран"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Недостасува директориумот на PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Не може да се поврзе со PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Не може да се стартува снимателот: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Снимачот не запиша ниедно видео"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Снимателот не успеа (излез {code})"
 
 msgid "Recording was interrupted"
 msgstr "Снимањето на екранот е прекинато"
 
 msgid "Recorder exited before the request finished"
 msgstr "Снимачот излезе пред да заврши барањето"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Неочекуван одговор од снимачот: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - слики од екранот и снимање на екранот\n"
+"\n"
+"Употреба:\n"
+"  uflinux-screencapture [options]                Прикажи го изборникот за "
+"снимање\n"
+"  uflinux-screencapture --screenshot [options]   Направи слика од екранот\n"
+"  uflinux-screencapture --record [options]       Започни снимање\n"
+"\n"
+"Опции:\n"
+"  --target screen|window|area   Избери цел за снимање (стандардно: од "
+"Поставки)\n"
+"  --delay SECONDS               Дополнително одложување пред снимање (макс. "
+"30)\n"
+"  --stop                        Запри го активното снимање\n"
+"  --silent                      Не прикажувај известување при неуспех\n"
+"  -h, --help                    Прикажи ја оваа помош\n"
+"\n"
+"Сликите од екранот и снимките ја користат папката поставена во Поставки.\n"
+"Управувајте со снимањето од лентата со задачи."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Снимањето на екранот бара сесија на Wayland со layer shell"
@@ -121,19 +202,26 @@ msgstr "Се зачувува како MP4 бидејќи нема достап�
 msgid "--delay needs a value"
 msgstr "--delay бара вредност"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "неважечко доцнење: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "доцнењето смее да биде најмногу {max} секунди"
 
 msgid "--target needs a value"
 msgstr "--target бара вредност"
 
+msgid "unknown option: {option}"
+msgstr "непозната опција: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target бара --screenshot или --record"
+
+msgid "unknown target: {target}"
+msgstr "непозната цел: {target}"
+
+msgid "Drag to select an area"
+msgstr "Влечете за да изберете подрачје"
 
 msgid "Start Recording"
 msgstr "Започни снимање"
@@ -141,83 +229,14 @@ msgstr "Започни снимање"
 msgid "Capture"
 msgstr "Сними"
 
+msgid "Display"
+msgstr "Екран"
+
 msgid "Screenshot"
 msgstr "Слика од екранот"
 
 msgid "Record"
 msgstr "Сними"
-
-msgid "Drag to select an area"
-msgstr "Влечете за да изберете подрачје"
-
-msgid "Finding windows…"
-msgstr "Се бараат прозорци…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Откажи"
-
-msgid "No windows available"
-msgstr "Нема достапни прозорци"
-
-msgid "Bad GetState reply"
-msgstr "Лош одговор на GetState"
-
-msgid "Screen Capture"
-msgstr "Снимање на екранот"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Направи слика од екранот или снимете го екранот"
-
-msgid "No audio"
-msgstr "Без аудио"
-
-msgid "System output"
-msgstr "Системски излез"
-
-msgid "Microphone"
-msgstr "Микрофон"
-
-msgid "System output and microphone"
-msgstr "Системски излез и микрофон"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - слики од екранот и снимање на екранот\n"
-"\n"
-"Употреба:\n"
-"  uflinux-screencapture [options]                Прикажи го изборникот за снимање\n"
-"  uflinux-screencapture --screenshot [options]   Направи слика од екранот\n"
-"  uflinux-screencapture --record [options]       Започни снимање\n"
-"\n"
-"Опции:\n"
-"  --target screen|window|area   Избери цел за снимање (стандардно: од Поставки)\n"
-"  --delay SECONDS               Дополнително одложување пред снимање (макс. 30)\n"
-"  --stop                        Запри го активното снимање\n"
-"  --silent                      Не прикажувај известување при неуспех\n"
-"  -h, --help                    Прикажи ја оваа помош\n"
-"\n"
-"Сликите од екранот и снимките ја користат папката поставена во Поставки.\n"
-"Управувајте со снимањето од лентата со задачи."
-
-msgid "Display"
-msgstr "Екран"
 
 msgid "Capture options"
 msgstr "Опции за снимање"
@@ -230,3 +249,151 @@ msgstr "Одложување (секунди)"
 
 msgid "Audio"
 msgstr "Аудио"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Откажи"
+
+msgid "Finding windows…"
+msgstr "Се бараат прозорци…"
+
+msgid "Window discovery was interrupted"
+msgstr "Откривањето на прозорите е прекинато"
+
+msgid "No windows available"
+msgstr "Нема достапни прозорци"
+
+msgid "Bad GetState reply"
+msgstr "Лош одговор на GetState"
+
+msgid "A screen recording is already running"
+msgstr "Снимањето на екранот веќе се извршува"
+
+msgid "Missing session object"
+msgstr "Недостасува објект на сесијата"
+
+msgid "Missing display connector"
+msgstr "Недостасува конектор на екран"
+
+msgid "Missing stream object"
+msgstr "Недостасува објект на протокот"
+
+msgid "Capture source disappeared"
+msgstr "Изворот на снимањето исчезна"
+
+msgid "PipeWire stream unavailable"
+msgstr "Протокот на PipeWire е недостапен"
+
+msgid "Missing video pipeline"
+msgstr "Недостасува видео цевка"
+
+msgid "Missing video output"
+msgstr "Недостасува видео излез"
+
+msgid "Missing crop filter"
+msgstr "Недостасува филтер за искршување"
+
+msgid "Missing video canvas"
+msgstr "Недостасува видео платно"
+
+msgid "Missing crop input"
+msgstr "Недостасува влез за искршување"
+
+msgid "Untitled window"
+msgstr "Прозор без наслов"
+
+msgid "The selected window was closed"
+msgstr "Избраниот прозорец е затворен"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Не може да се кодира сликата од екранот во WebP"
+
+msgid "Invalid window list"
+msgstr "Невалидна листа на прозорци"
+
+msgid "Capture cancelled"
+msgstr "Сликата е откажана"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire кадарот е недостапен"
+
+msgid "Invalid window crop"
+msgstr "Неважечки исечок на прозорец"
+
+msgid "Frame exceeds capture limit"
+msgstr "Кадарот го надминува ограничувањето"
+
+msgid "Invalid window stride"
+msgstr "Невалиден чекор на прозорец"
+
+msgid "Missing capture pipeline"
+msgstr "Недостасува цевката за фаќање"
+
+msgid "Missing frame sink"
+msgstr "Недостасува приемникот на кадри"
+
+msgid "No frame format"
+msgstr "Нема формат на кадри"
+
+msgid "No frame"
+msgstr "Нема кадар"
+
+msgid "Invalid capture region"
+msgstr "Невалиден регион на фаќање"
+
+msgid "Truncated PipeWire frame"
+msgstr "Скратен PipeWire кадар"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Снимањето на прозорецот е недостапно на овој композитор"
+
+msgid "Window capture unavailable"
+msgstr "Снимањето на прозорецот е недостапно"
+
+msgid "Screen capture unavailable"
+msgstr "Снимањето на екранот е недостапно"
+
+msgid "The selected screen is unavailable"
+msgstr "Избраниот приказ е недостапен"
+
+msgid "Image capture unavailable"
+msgstr "Снимањето на сликата е недостапно"
+
+msgid "Shared memory unavailable"
+msgstr "Споделената меморија е недостапна"
+
+msgid "Source exceeds capture size limit"
+msgstr "Изворот ја надминува границата за големина на снимање"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Изворот ја надминува границата за преглед со малку меморија"
+
+msgid "Unsupported capture format"
+msgstr "Неподдржан формат на снимање"
+
+msgid "Capture stopped"
+msgstr "Снимањето е запрено"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Не може да се додели бафер за снимање"
+
+msgid "Cannot map capture buffer"
+msgstr "Не може да се мапира баферот за снимање"
+
+msgid "Unsupported capture transform"
+msgstr "Неподдржана трансформација на снимање"
+
+msgid "Cancelled"
+msgstr "Откажано"
+
+msgid "Capture timed out"
+msgstr "Снимањето истече"
+
+msgid "Wayland disconnected"
+msgstr "Врската со Wayland е прекината"
+
+msgid "Screen Capture"
+msgstr "Снимање на екранот"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Направи слика од екранот или снимете го екранот"

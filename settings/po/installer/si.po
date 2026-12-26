@@ -24,6 +24,9 @@ msgstr "ස්ථාපක ඉල්ලීම ඉතා විශාලය"
 msgid "Another UFlinux installation is already running"
 msgstr "තවත් UFlinux ස්ථාපනයක් දැනටමත් ක්‍රියාත්මක වෙමින් පවතී"
 
+msgid "Drive is in use"
+msgstr "ධාවකය භාවිතයේ පවතී"
+
 msgid "Unsupported drive"
 msgstr "සහාය නොලබන ධාවකය"
 
@@ -32,9 +35,6 @@ msgstr "ධාවකය කියවීමට පමණක් වේ"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "ධාවකයේ සවි කර ඇති ෆයර්ස්ටෙම් හෝ ලයිව් මීඩියා අඩංගු වේ"
-
-msgid "Drive is in use"
-msgstr "ධාවකය භාවිතයේ පවතී"
 
 msgid "Could not verify drive availability"
 msgstr "ධාවකයේ ලබාගත හැකියාව තහවුරු කළ නොහැක"
@@ -92,6 +92,9 @@ msgstr "පද්ධති ඇසුරුම් සහ බූට්ලෝඩර
 
 msgid "Finishing installation"
 msgstr "ස්ථාපනය අවසන්"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "ස්ථාපන ගොනු පද්ධතියක් ගලවා ගත නොහැකි විය"
 
 msgid "Installation complete"
 msgstr "ස්ථාපනය අවසන්"
@@ -175,8 +178,8 @@ msgstr "PReP ප්‍රිෂන් (8 MiB) සහ බූට් ෆයිල�
 msgid "New partitions"
 msgstr "නව ප්‍රිෂන්"
 
-msgid "remaining space"
-msgstr "ඉතිරි ඉඩ"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM තින් සංචිතය (ඉතිරි ඉඩ)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "ස්ථාපනය සහ swap කිරීමෙන් පසු ඇස්තමේන්තුගත නිදහස් ඉඩ"
@@ -193,15 +196,17 @@ msgstr "යතුරුපුවරු වින්‍යාසය"
 msgid "Account"
 msgstr "ගිණුම"
 
+msgid "Personalize your desktop"
+msgstr "ඔබේ වැඩතලය පුද්ගලීකරණය කරන්න"
+
+msgid "Light"
+msgstr "එළිය"
+
+msgid "Dark"
+msgstr "අඳුරු"
+
 msgid "None"
 msgstr "කිසිවක් නැත"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA ධාවකය බාගත කරයි. එය භාවිතා කිරීමට සැකසුමෙන් පසු නැවත ආරම්භ කරන්න. මුල් "
-"කාernel ආරම්භ මෙනුවේ ලබා ගත හැකිව පවතී."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -294,6 +299,44 @@ msgstr "ඉවත් කළ මෘදුකාංගය"
 msgid "Could not install optional software"
 msgstr "විකල්ප මෘදුකාංගය ස්ථාපනය කළ නොහැක"
 
+msgid "Photography & Design"
+msgstr "ඡායාරූපකරණය & නිර්මාණකරණය"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft සහ VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "පිටු සැකැස්ම සහ ප්‍රකාශනය"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft සහ PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "වීඩියෝ, චලිත සිතුවම් සහ ශ්‍රව්‍ය"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft සහ LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft සහ OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD සහ නිෂ්පාදනය"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft සහ MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft සහ Blender"
+
+msgid "Office and Productivity"
+msgstr "කාර්යාලීය සහ ඵලදායීත්වය"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft සහ NoteCraft"
+
 msgid "Development"
 msgstr "සංවර්ධනය"
 
@@ -378,6 +421,15 @@ msgstr "මුරපදය"
 msgid "Repeat password"
 msgstr "මුරපදය නැවත ලියන්න"
 
+msgid "Desktop layout"
+msgstr "වැඩතල වින්‍යාසය"
+
+msgid "Theme"
+msgstr "තේමාව"
+
+msgid "Color mode"
+msgstr "වර්ණ ප්‍රකාරය"
+
 msgid "No"
 msgstr "නැත"
 
@@ -444,6 +496,15 @@ msgstr "↑↓ චලනය කරන්න · ←→ වෙනස් කරන�
 msgid "English installer · selected language will be installed"
 msgstr "ඉංග්‍රීසි ඉන්ස්ටෝලර් · තෝරාගත් භාෂාව ස්ථාපනය කරනු ලැබේ"
 
+msgid "The live session is required"
+msgstr "සජීවී සැසියක් අවශ්‍ය වේ"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui සඳහා අන්තර්ක්‍රියාකාරී ටර්මිනලයක් අවශ්‍ය වේ"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "භාවිතය: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "සොයන්න"
 
@@ -475,6 +536,9 @@ msgstr "ජාලයකට සම්බන්ධ වන්න"
 msgid "Network"
 msgstr "ජාලය"
 
+msgid "Steps"
+msgstr "පියවර"
+
 msgid "Try UFlinux"
 msgstr "UFlinux උත්සාහ කරන්න"
 
@@ -484,11 +548,14 @@ msgstr "UFlinux ස්ථාප"
 msgid "Installation details"
 msgstr "ස්ථාපන විස්තර"
 
-msgid "Steps"
-msgstr "පියවර"
-
 msgid "Return to installer"
 msgstr "ස්ථාපකයට ආපසු යන්න"
+
+msgid "Use defaults"
+msgstr "පෙරනිමි භාවිත කරන්න"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux වින්‍යාසය සහ තේමාව සමඟ අඳුරු ප්‍රකාරය"
 
 msgid "Power"
 msgstr "බලය"
@@ -609,7 +676,6 @@ msgstr "විසන්ධිත"
 msgid "Remove"
 msgstr "ඉවත් කරන්න"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -622,6 +688,15 @@ msgstr "මෙම VPN සම්බන්ධතාව ඉවත් කරන්�
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "වින්‍යාසයේ [Interface] අගයක් නොමැත"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "වින්‍යාසයේ [Peer] අගයක් නොමැත"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "වින්‍යාසයේ [Peer] Endpoint නොමැත"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint හි සත්කාරකයක් නැත"
 
 msgid "Open"
 msgstr "විවෘත කරන්න"
@@ -638,7 +713,6 @@ msgstr "වින්‍යාසය UTF-8 පෙළක් විය යුතු
 msgid "The configuration file is too large"
 msgstr "වින්‍යාස ගොනුව විශාල වැඩිය"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -700,7 +774,6 @@ msgstr "Wi-Fi ජාල සොයා නොගන්නා ලදී"
 msgid "No wired connections"
 msgstr "වයර් සම්බන්ධතා"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "තවත් ජාල {count}ක් ලැයිස්තුවේ නැත"
@@ -709,7 +782,6 @@ msgstr[1] "තවත් ජාල {count}ක් ලැයිස්තුවේ �
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi සත්‍යාපනය"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} වෙත සම්බන්ධ වන්න"
 
@@ -730,7 +802,6 @@ msgstr "විවෘත ජාලයක් සඳහා මුරපදය ත�
 msgid "Connection"
 msgstr "සම්බන්ධතාව"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -805,7 +876,6 @@ msgstr "අමතර මාර්ග…"
 msgid "Forget this connection"
 msgstr "මෙම සම්බන්ධතාවය මතක නොතබන්න"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -880,14 +950,12 @@ msgstr "මෙට්‍රික්"
 msgid "Remove route"
 msgstr "මාර්ගය ඉවත් කිරීම"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} හරහා · මිනුම් {metric}"
 
 msgid "No active routes for this interface."
 msgstr "මෙම අතුරුමුහුණත සඳහා සක්‍රීය මාර්ග නොමැත."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -903,6 +971,15 @@ msgstr "සහතිකය හෝ පෞද්ගලික යතුර ආය�
 
 msgid "Cannot read certificate"
 msgstr "සහතිකය කියවිය නොහැක"
+
+msgid "Certificate must be PEM text"
+msgstr "සහතිකය PEM පෙළක් විය යුතුය"
+
+msgid "Certificate file is too large"
+msgstr "සහතික ගොනුව විශාල වැඩියි"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "සහතිකය/යතුර ආයාත කළ නොහැක; 128 KiB ට වඩා කුඩා PEM ගොනුවක් භාවිත කරන්න"
 
 msgid "Enterprise Wi-Fi"
 msgstr "ව්‍යාපාරය Wi-Fi"
@@ -984,6 +1061,13 @@ msgstr "ස්කෑන් කිරීමට පෙර Wi-Fi ක්‍රිය
 msgid "Connection disappeared"
 msgstr "සම්බන්ධතාව අසාර්ථක විය"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"{name} සඳහා {key} ConnMan විසින් ප්‍රතික්ෂේප කරන ලදී. පෙර ක්ෂේත්‍ර දැනටමත් "
+"යෙදී තිබිය හැක; සම්බන්ධතාව පරීක්ෂා කරන්න."
+
 msgid "Not a networking operation"
 msgstr "මෙය ජාල මෙහෙයුමක් නොවේ"
 
@@ -996,6 +1080,12 @@ msgstr "සත්‍යාපනය අවශ්‍යයි"
 msgid "Invalid desktop preferences"
 msgstr "වැරදි ඩෙස්ක්ටොප් මනාප"
 
+msgid "Invalid window rule"
+msgstr "වලංගු නොවන වින්ඩෝ නීතියකි"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "වලංගු නොවන හෝ දහරිත යතුරුපුවරු කෙටිමඟකි"
+
 msgid "Missing parent directory"
 msgstr "මව් ෆෝල්ඩරය නොමැත"
 
@@ -1007,6 +1097,9 @@ msgstr "සම්බන්ධිත තිරවලින් එකකටවත�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "කවුළු අවකාශ 0 සිට 128 පික්සල් දක්වා විය යුතුය"
+
+msgid "Incoming"
+msgstr "පැමිණෙන"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth සේවා සෙවීම sdptool අවශ්‍ය වේ"
@@ -1074,6 +1167,15 @@ msgstr "boot_menu menu හෝ hidden තෝරන්න"
 msgid "Boot configuration has not been read yet"
 msgstr "බූට් වින්‍යාසය ව්‍යස්තයි"
 
+msgid "Limited connectivity"
+msgstr "සීමිත සම්බන්ධතාව"
+
+msgid "Disconnecting…"
+msgstr "විසන්ධි වෙමින්…"
+
+msgid "Unknown"
+msgstr "නොදන්නා"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ලබා ගත නොහැක"
 
@@ -1087,15 +1189,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "ශ්‍රව්‍ය ලබාගත නොහැක"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · සීමිත සම්බන්ධතාව"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} වෙත සම්බන්ධ වෙමින්"
 
@@ -1105,31 +1204,35 @@ msgstr "ශ්‍රව්‍ය නොමැත"
 msgid "Sound muted"
 msgstr "ශබ්දය"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "හඬ පරිමාව {volume}%"
 
 msgid "External power"
 msgstr "බාහිර බලය"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "බැටරිය {percent}% · ආරෝපණය වෙමින්"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "බැටරිය {percent}% · විසර්ජනය වෙමින්"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "බැටරිය {percent}% · සම්පූර්ණයෙන් ආරෝපිතයි"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "බැටරිය {percent}% · ආරෝපණය නොවේ"
 
 msgid "Battery level unavailable"
 msgstr "බැටරි මට්ටම නොමැත"
+
+msgid "This setting is unavailable for this device type"
+msgstr "මෙම සැකසුම මෙම උපාංග වර්ගය සඳහා ලබා ගත නොහැක"
+
+msgid "Pointer speed is out of range"
+msgstr "දර්ශක වේගය පරාසයෙන් පිටතයි"
+
+msgid "Scroll speed is out of range"
+msgstr "අනුචලන වේගය පරාසයෙන් පිටතයි"
 
 msgid "Incomplete split"
 msgstr "අසම්පූර්ණ බෙදීම"
@@ -1278,8 +1381,14 @@ msgstr "වැරදි තිර පරිමාණය, දිශාව හෝ 
 msgid "Choose an advertised display mode"
 msgstr "නිවේදනය කෙරෙන තිර ප්‍රකාරය තෝරන්න"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "මෙම සංයෝජකයේ VRR පාලනය නොමැත"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR සක්‍රීය කිරීමට පෙර බිට් 6 වර්ණ අක්‍රීය කරන්න"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "ඉල්ලූ වර්ණ ප්‍රකාරය මෙම ප්‍රදර්ශනයේ ලබා ගත නොහැක"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "මෙම සම්බන්ධතාවයේ Adaptive-Sync ප්‍රකාර නොමැත."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID හි බයිට් 1–32ක් තිබිය යුතුය"
@@ -1316,6 +1425,12 @@ msgstr "VPN සම්බන්ධතාවට අක්ෂර 64ක් දක්
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN අග ලක්ෂ්‍යය වලංගු සත්කාරක නාමයක් හෝ ලිපිනයක් නොවේ"
+
+msgid "{key} is not a valid value"
+msgstr "{key} වලංගු අගයක් නොවේ"
+
+msgid "The configuration is missing {required}"
+msgstr "වින්‍යාසයේ {required} නොමැත"
 
 msgid "Not a VPN action"
 msgstr "මෙය VPN ක්‍රියාවක් නොවේ"
@@ -1383,6 +1498,9 @@ msgstr "නිරීක්ෂක දෘඩාංග ප්‍රවේශයට 
 msgid "Invalid monitor request"
 msgstr "ප්‍රකාරය වලංගු නොවේ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "මොනිටර මෙහෙයුම අසාර්ථක විය ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "නිරීක්ෂකය වැරදි දීප්ති පරාසයක් ලබා දුන්නේය"
 
@@ -1394,8 +1512,18 @@ msgstr "තිරය සම්පූර්ණ හැකියා ලැයිස
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "නිරීක්ෂකය මෙම අංගය සඳහා ලිවිය හැකි පාලකයක් හෙළි නොකරයි"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "ලිවීමෙන් පසු මොනිටරය {actual} වාර්තා කළේය"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "අගය සහාය දෙන නිරීක්ෂක පාලන පරාසයෙන් පිටතය"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST හරහා DDC/CI ප්‍රතිචාරයක් නැත. මොනිටරයේ DDC/CI සැකසුම පරීක්ෂා "
+"කරන්න හෝ සෘජු සම්බන්ධතාවයක් උත්සාහ කරන්න."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "නිරීක්ෂකය විසන්ධි විය හෝ එහි හැඳුනුම වෙනස් විය"
@@ -1412,11 +1540,17 @@ msgstr "පැතිකඩේ දහරිත නිරීක්ෂක අංග
 msgid "The profile contains a feature that cannot be restored"
 msgstr "පැතිකඩේ ප්‍රතිස්ථාපනය කළ නොහැකි අංගයක් ඇත"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ලබාගත නොහැක"
+
 msgid "A driver operation is already running"
 msgstr "සැකසුම් සේවාව දැනටමත් ධාවනය වේ"
 
 msgid "PC setup is not pending"
 msgstr "පරිගණක සකස් කිරීම පොරොත්තුවෙන් නැත"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "ග්‍රැෆික්ස් රියදුරු බූට් කර්නල අනුවාදය කියවීමට නොහැකි විය"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 හි NVIDIA initramfs සූදානම් කිරීමට root අවශ්‍යයි"
@@ -1424,11 +1558,17 @@ msgstr "x86_64 හි NVIDIA initramfs සූදානම් කිරීමට 
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA න්‍යෂ්ටිය නැත"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "බූට් කර්නලය {version} ට ගැළපෙන ස්ථාපිත මොඩියුල නොමැත"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "අයිතම සේවාව හෝ පථය වලංගු නොවේ"
 
 msgid "Invalid initramfs path"
 msgstr "අයිතම සේවාව හෝ පථය වලංගු නොවේ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "ග්‍රැෆික්ස් රියදුරු initramfs අස්ථානගත වී ඇත"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA බූට් ප්‍රවේශ ගෙනයාමට root අවශ්‍යයි"
@@ -1448,6 +1588,20 @@ msgstr "බූට් මෙනු උත්පාදකය ප්‍රවේශ
 msgid "The package database is unreadable"
 msgstr "පැකේජ දත්ත සමුදාය කියවිය නොහැක"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "ග්‍රැෆික්ස් රියදුරු සැලසුම් කිරීමට ස්ථාපිත x86_64 පද්ධතියක් අවශ්‍යයි"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක්ම සහාය දක්වන්නේ නැත"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක් සඳහාම තවම සුදුසුකම් ලබා නැත"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "තෝරාගත් ග්‍රැෆික්ස් රියදුරු පැකේජ ගබඩාවෙන් තාවකාලිකව ලබාගත නොහැක"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard බූට් ප්‍රවේශය හමු නොවීය"
 
@@ -1465,6 +1619,12 @@ msgstr "ආරම්භක ඇතුළත් කිරීම් කියවි
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "මෙම GPU සඳහා කර්නලය අගුළුහැරීමක් වාර්තා කළේ නැත"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} මෙහෙයුම ප්‍රතික්ෂේප කළේය"
+
+msgid "{executable} timed out"
+msgstr "{executable} කල් ඉකුත් විය"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "මෙම මෙහෙයුම සඳහා බලය නියමයක් නිර්වචනය කර නැත"
@@ -1550,6 +1710,42 @@ msgstr "පද්ධති බල අවහිරකරුවන් පරීක
 
 msgid "A running application is blocking this power action"
 msgstr "ධාවනය වන යොදවම මෙම බල ක්‍රියාව අවහිර කරයි"
+
+msgid "The driver refused the power limit"
+msgstr "රියදුරු බල සීමාව ප්‍රතික්ෂේප කළා"
+
+msgid "Could not read back the power limit"
+msgstr "බල සීමාව නැවත කියවීමට නොහැකි විය"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr " hardware ඉල්ලූ බල සීමාව රඳවා නොගත්තේය"
+
+msgid "Power limits are busy"
+msgstr "බල සීමා ව්‍යස්තයි"
+
+msgid "This power limit is no longer available"
+msgstr "මෙම බල සීමාව දැන් ලබා ගත නොහැක"
+
+msgid "There is no original power limit to restore"
+msgstr "ප්‍රතිස්ථාපනයට මුල් බල සීමාවක් නොමැත"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "ඉල්ලූ බල සීමාව සකස් කළ හැකි පරාසයෙන් පිටතය"
+
+msgid "Could not save the original power limit"
+msgstr "මුල් බල සීමාව සුරැකීමට නොහැකි විය"
+
+msgid "The power management tool failed"
+msgstr "බල කළමනාකරණ මෙවලම අසාර්ථකයි"
+
+msgid "The power management tool timed out"
+msgstr "බල කළමනාකරණ මෙවලම කාලය අවසන්"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU රියදුරු ලබා ගත නොහැක"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} වින්‍යාස කළ මුද්‍රණ යන්ත්‍රයක් නොවේ"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "මෙම රූපයේ CUPS පරීක්ෂණ පිටුව නැත"
@@ -1656,110 +1852,21 @@ msgstr "පරිශීලකයා ඉවත් කළ නමුත් සම�
 msgid "Install UFlinux on this computer"
 msgstr "මෙම පරිගණකයේ UFlinux ස්ථාපනය"
 
-msgid "This setting is unavailable for this device type"
-msgstr "මෙම සැකසුම මෙම උපාංග වර්ගය සඳහා ලබා ගත නොහැක"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind පිවිසුම් සැසියක් අවශ්‍ය වේ"
 
-msgid "Pointer speed is out of range"
-msgstr "දර්ශක වේගය පරාසයෙන් පිටතයි"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "සජීවී ස්ථාපකය අනපේක්ෂිත ලෙස පිටවිය. වැඩතලය ආරම්භ කරමින්."
 
-msgid "Scroll speed is out of range"
-msgstr "අනුචලන වේගය පරාසයෙන් පිටතයි"
+#~ msgid "remaining space"
+#~ msgstr "ඉතිරි ඉඩ"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "ග්‍රැෆික්ස් රියදුරු බූට් කර්නල අනුවාදය කියවීමට නොහැකි විය"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA ධාවකය බාගත කරයි. එය භාවිතා කිරීමට සැකසුමෙන් පසු නැවත ආරම්භ කරන්න. "
+#~ "මුල් කාernel ආරම්භ මෙනුවේ ලබා ගත හැකිව පවතී."
 
-msgid "Missing graphics driver initramfs"
-msgstr "ග්‍රැෆික්ස් රියදුරු initramfs අස්ථානගත වී ඇත"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "ග්‍රැෆික්ස් රියදුරු සැලසුම් කිරීමට ස්ථාපිත x86_64 පද්ධතියක් අවශ්‍යයි"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක්ම සහාය දක්වන්නේ නැත"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER හඳුනාගත් සෑම NVIDIA ග්‍රැෆික්ස් කාඩ්පතක් සඳහාම තවම සුදුසුකම් ලබා නැත"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "තෝරාගත් ග්‍රැෆික්ස් රියදුරු පැකේජ ගබඩාවෙන් තාවකාලිකව ලබාගත නොහැක"
-
-msgid "The driver refused the power limit"
-msgstr "රියදුරු බල සීමාව ප්‍රතික්ෂේප කළා"
-
-msgid "Could not read back the power limit"
-msgstr "බල සීමාව නැවත කියවීමට නොහැකි විය"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr " hardware ඉල්ලූ බල සීමාව රඳවා නොගත්තේය"
-
-msgid "Power limits are busy"
-msgstr "බල සීමා ව්‍යස්තයි"
-
-msgid "This power limit is no longer available"
-msgstr "මෙම බල සීමාව දැන් ලබා ගත නොහැක"
-
-msgid "There is no original power limit to restore"
-msgstr "ප්‍රතිස්ථාපනයට මුල් බල සීමාවක් නොමැත"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "ඉල්ලූ බල සීමාව සකස් කළ හැකි පරාසයෙන් පිටතය"
-
-msgid "Could not save the original power limit"
-msgstr "මුල් බල සීමාව සුරැකීමට නොහැකි විය"
-
-msgid "The power management tool failed"
-msgstr "බල කළමනාකරණ මෙවලම අසාර්ථකයි"
-
-msgid "The power management tool timed out"
-msgstr "බල කළමනාකරණ මෙවලම කාලය අවසන්"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU රියදුරු ලබා ගත නොහැක"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft සහ OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft සහ Blender"
-
-msgid "Photography & Design"
-msgstr "ඡායාරූපකරණය & නිර්මාණකරණය"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft සහ VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "පිටු සැකැස්ම සහ ප්‍රකාශනය"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft සහ PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "වීඩියෝ, චලිත සිතුවම් සහ ශ්‍රව්‍ය"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft සහ LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD සහ නිෂ්පාදනය"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft සහ MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "කාර්යාලීය සහ ඵලදායීත්වය"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft සහ NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "වලංගු නොවන වින්ඩෝ නීතියකි"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "වලංගු නොවන හෝ දහරිත යතුරුපුවරු කෙටිමඟකි"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR සක්‍රීය කිරීමට පෙර බිට් 6 වර්ණ අක්‍රීය කරන්න"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "ඉල්ලූ වර්ණ ප්‍රකාරය මෙම ප්‍රදර්ශනයේ ලබා ගත නොහැක"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "මෙම සංයෝජකයේ VRR පාලනය නොමැත"

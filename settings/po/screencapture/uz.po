@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Deraza oraliqlari 0 dan 128 piksgacha boʻlishi kerak"
 
+msgid "Incoming"
+msgstr "Kirayotgan"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth xizmatlarini qidirish uchun sdptool kerak"
 
@@ -70,6 +73,18 @@ msgstr "Oyna"
 msgid "Area"
 msgstr "Hudud"
 
+msgid "No audio"
+msgstr "Audio yoʻq"
+
+msgid "System output"
+msgstr "Tizim chiqimi"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Tizim chiqimi va mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "power-saver, balanced yoki performance ni tanlang"
 
@@ -91,14 +106,79 @@ msgstr "boot_menu uchun menu yoki hidden ni tanlang"
 msgid "Boot configuration has not been read yet"
 msgstr "Yuklash konfiguratsiyasi band"
 
+msgid "Missing video bus"
+msgstr "Video avtobusi yo'q"
+
+msgid "Video pipeline timed out"
+msgstr "Video kanali vaqti tugadi"
+
+msgid "No video received"
+msgstr "Video qabul qilinmadi"
+
+msgid "{program} is not installed"
+msgstr "{program} oʻrnatilmagan"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire ish vaqti katalogi yo'q"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "PipeWire'ga ulanib bo'lmadi: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Yozuvchini ishga tushirib bo'lmadi: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Yozuvchi hech qanday video yozmadi"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Yozuvchi amalga oshmadi (chiqish {code})"
 
 msgid "Recording was interrupted"
 msgstr "Yozuv jarayoni uzildi"
 
 msgid "Recorder exited before the request finished"
 msgstr "Yozuvchi so‘rov tugashidan oldin chiqdi"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Yozuvchining kutilmagan javobi: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ekran surati va ekran yozuvi\n"
+"\n"
+"Foydalanish:\n"
+"  uflinux-screencapture [options]                Olish oynasini ochish\n"
+"  uflinux-screencapture --screenshot [options]   Ekran surati olish\n"
+"  uflinux-screencapture --record [options]       Yozuvni boshlash\n"
+"\n"
+"Parametrlar:\n"
+"  --target screen|window|area   Olish obyektini tanlash (standart: "
+"sozlamalardan)\n"
+"  --delay SECONDS               Olishdan oldin qoʻshimcha kechiktirish (maks "
+"30)\n"
+"  --stop                        Faol yozuvni toʻxtatish\n"
+"  --silent                      Xatoda bildirishnoma koʻrsatmaslik\n"
+"  -h, --help                    Ushbu yordamni koʻrsatish\n"
+"\n"
+"Ekran suratlari va yozuvlar Sozlamalarda belgilangan papkadan foydalanadi.\n"
+"Yozuvni vazifalar panelidan boshqaring."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Ekranni qoʻlga olish uchun layer shell bilan Wayland sessiyasi kerak"
@@ -123,19 +203,26 @@ msgstr ""
 msgid "--delay needs a value"
 msgstr "--delay uchun qiymat kerak"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "nosoz kechiktirish: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "kechiktirish eng ko‘pi bilan {max} soniya bo‘lishi kerak"
 
 msgid "--target needs a value"
 msgstr "--target uchun qiymat kerak"
 
+msgid "unknown option: {option}"
+msgstr "nomaʼlum parametr: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target uchun --screenshot yoki --record kerak"
+
+msgid "unknown target: {target}"
+msgstr "nomaʼlum maqsad: {target}"
+
+msgid "Drag to select an area"
+msgstr "Hududni tanlash uchun torting"
 
 msgid "Start Recording"
 msgstr "Yozuvni boshlash"
@@ -144,84 +231,15 @@ msgstr "Yozuvni boshlash"
 msgid "Capture"
 msgstr "Qoʻlga olish"
 
+msgid "Display"
+msgstr "Displey"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Skrinshot"
 
 msgid "Record"
 msgstr "Yozish"
-
-msgid "Drag to select an area"
-msgstr "Hududni tanlash uchun torting"
-
-msgid "Finding windows…"
-msgstr "Oynalar qidirilmoqda…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Bekor qilish"
-
-msgid "No windows available"
-msgstr "Mavjud oynalar yo‘q"
-
-msgid "Bad GetState reply"
-msgstr "GetState javobi noto‘g‘ri"
-
-msgid "Screen Capture"
-msgstr "Ekranni tasvirga olish"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Skrinshot olish yoki ekranni yozib olish"
-
-msgid "No audio"
-msgstr "Audio yoʻq"
-
-msgid "System output"
-msgstr "Tizim chiqimi"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Tizim chiqimi va mikrofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ekran surati va ekran yozuvi\n"
-"\n"
-"Foydalanish:\n"
-"  uflinux-screencapture [options]                Olish oynasini ochish\n"
-"  uflinux-screencapture --screenshot [options]   Ekran surati olish\n"
-"  uflinux-screencapture --record [options]       Yozuvni boshlash\n"
-"\n"
-"Parametrlar:\n"
-"  --target screen|window|area   Olish obyektini tanlash (standart: sozlamalardan)\n"
-"  --delay SECONDS               Olishdan oldin qoʻshimcha kechiktirish (maks 30)\n"
-"  --stop                        Faol yozuvni toʻxtatish\n"
-"  --silent                      Xatoda bildirishnoma koʻrsatmaslik\n"
-"  -h, --help                    Ushbu yordamni koʻrsatish\n"
-"\n"
-"Ekran suratlari va yozuvlar Sozlamalarda belgilangan papkadan foydalanadi.\n"
-"Yozuvni vazifalar panelidan boshqaring."
-
-msgid "Display"
-msgstr "Displey"
 
 msgid "Capture options"
 msgstr "Olish parametrlari"
@@ -234,3 +252,151 @@ msgstr "Kechiktirish (soniya)"
 
 msgid "Audio"
 msgstr "Audio"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Bekor qilish"
+
+msgid "Finding windows…"
+msgstr "Oynalar qidirilmoqda…"
+
+msgid "Window discovery was interrupted"
+msgstr "Oyna qidiruvi toʻxtatildi"
+
+msgid "No windows available"
+msgstr "Mavjud oynalar yo‘q"
+
+msgid "Bad GetState reply"
+msgstr "GetState javobi noto‘g‘ri"
+
+msgid "A screen recording is already running"
+msgstr "Ekran yozuvi allaqachon ishlayapti"
+
+msgid "Missing session object"
+msgstr "Sessiya obyekti yo'q"
+
+msgid "Missing display connector"
+msgstr "Displey ulagichi yo'q"
+
+msgid "Missing stream object"
+msgstr "Oqim obyekti yo'q"
+
+msgid "Capture source disappeared"
+msgstr "Tasvirga olish manbasi yoʻqolib ketdi"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire oqimi mavjud emas"
+
+msgid "Missing video pipeline"
+msgstr "Video kanali yo'q"
+
+msgid "Missing video output"
+msgstr "Video chiqishi yo'q"
+
+msgid "Missing crop filter"
+msgstr "Kesish filtri yo'q"
+
+msgid "Missing video canvas"
+msgstr "Video yuzasi yo'q"
+
+msgid "Missing crop input"
+msgstr "Kesish kirishi yo'q"
+
+msgid "Untitled window"
+msgstr "Nomisiz oyna"
+
+msgid "The selected window was closed"
+msgstr "Tanlangan oyna yopildi"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Skrinshotni WebP formatida kodlab bo'lmadi"
+
+msgid "Invalid window list"
+msgstr "Oyna ro'yxati noto'g'ri"
+
+msgid "Capture cancelled"
+msgstr "Ekran rasmi bekor qilindi"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire kadri mavjud emas"
+
+msgid "Invalid window crop"
+msgstr "Oyna kesuvi noto'g'ri"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadr olish chegarasidan oshdi"
+
+msgid "Invalid window stride"
+msgstr "Oyna qadami noto'g'ri"
+
+msgid "Missing capture pipeline"
+msgstr "Tushirish kanali yo'q"
+
+msgid "Missing frame sink"
+msgstr "Kadr qabul qilgich yo'q"
+
+msgid "No frame format"
+msgstr "Kadr formati yo'q"
+
+msgid "No frame"
+msgstr "Kadr yo'q"
+
+msgid "Invalid capture region"
+msgstr "Tushirish hududi noto'g'ri"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire kadri kesilgan"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Ushbu kompozitorda oyna tasvirga olish mavjud emas"
+
+msgid "Window capture unavailable"
+msgstr "Oyna tasvirga olish mavjud emas"
+
+msgid "Screen capture unavailable"
+msgstr "Ekran tasvirga olish mavjud emas"
+
+msgid "The selected screen is unavailable"
+msgstr "Tanlangan ekran mavjud emas"
+
+msgid "Image capture unavailable"
+msgstr "Rasm tasvirga olish mavjud emas"
+
+msgid "Shared memory unavailable"
+msgstr "Umumiy xotira mavjud emas"
+
+msgid "Source exceeds capture size limit"
+msgstr "Manba tasvirga olish hajmi chegarasidan oshdi"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Manba kam xotirali koʻrib chiqish chegarasidan oshdi"
+
+msgid "Unsupported capture format"
+msgstr "Qoʻllab-quvvatlanmaydigan tasvirga olish formati"
+
+msgid "Capture stopped"
+msgstr "Qoʻlga olish toʻxtatildi"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Tasvirga olish buferi uchun joy ajratib boʻlmadi"
+
+msgid "Cannot map capture buffer"
+msgstr "Tasvirga olish buferini xaritalab boʻlmadi"
+
+msgid "Unsupported capture transform"
+msgstr "Qoʻllab-quvvatlanmaydigan tasvirga olish oʻzgartirishi"
+
+msgid "Cancelled"
+msgstr "Bekor qilindi"
+
+msgid "Capture timed out"
+msgstr "Tasvirga olish boʻyicha kutilgan vaqt tugadi"
+
+msgid "Wayland disconnected"
+msgstr "Wayland uzildi"
+
+msgid "Screen Capture"
+msgstr "Ekranni tasvirga olish"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Skrinshot olish yoki ekranni yozib olish"

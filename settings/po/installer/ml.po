@@ -24,6 +24,9 @@ msgstr "ഇൻസ്റ്റാളർ അഭ്യർത്ഥന വളരെ 
 msgid "Another UFlinux installation is already running"
 msgstr "മറ്റൊരു UFlinux ഇൻസ്റ്റലേഷൻ ഇതിനകം പ്രവർത്തിക്കുകയാണ്"
 
+msgid "Drive is in use"
+msgstr "ഡ്രൈവ് ഉപയോഗത്തിലാണ്"
+
 msgid "Unsupported drive"
 msgstr "പിന്തുണയില്ലാത്ത ഡ്രൈവ്"
 
@@ -32,9 +35,6 @@ msgstr "ഡ്രൈവ് റീഡ്-ഓൺ്ലി ആണ്"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "ഡ്രൈവിൽ മൗണ്ട് ചെയ്ത ഫയൽസിസ്റ്റങ്ങളോ ലൈവ് മീഡിയോയോ ഉണ്ട്"
-
-msgid "Drive is in use"
-msgstr "ഡ്രൈവ് ഉപയോഗത്തിലാണ്"
 
 msgid "Could not verify drive availability"
 msgstr "ഡ്രൈവിന്റെ ലഭ്യത സ്ഥിരീകരിക്കാൻ കഴിഞ്ഞില്ല"
@@ -92,6 +92,9 @@ msgstr "സിസ്റ്റം പാക്കേജുകളും ബൂട�
 
 msgid "Finishing installation"
 msgstr "ഇ"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "ഇൻസ്റ്റാളേഷൻ ഫയൽസിസ്റ്റം അൺമൗണ്ട് ചെയ്യാനായില്ല"
 
 msgid "Installation complete"
 msgstr "ഇൻസ്റ്റലേഷൻ പൂർത്തിയായി"
@@ -176,8 +179,8 @@ msgstr "PReP പാർട്ടിഷൻ (8 MiB) കൂടാതെ ബൂട്
 msgid "New partitions"
 msgstr "പുതിയ പാർട്ടിഷനുകൾ"
 
-msgid "remaining space"
-msgstr "ബാക്കിയുള്ള സ്ഥലം"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM തിൻ പൂൾ (ശേഷിക്കുന്ന സ്ഥലം)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "ഇൻസ്റ്റാളേഷനും സ്വാപ്പും കഴിഞ്ഞ ശേഷമുള്ള കണക്കാക്കിയ ഫ്രീ സ്ഥലം"
@@ -195,15 +198,17 @@ msgstr "കീബോർഡ് ലേഔട്ട്"
 msgid "Account"
 msgstr "അക്കൗണ്ട്"
 
+msgid "Personalize your desktop"
+msgstr "നിങ്ങളുടെ ഡെസ്ക്ടോപ്പ് വ്യക്തിഗതമാക്കുക"
+
+msgid "Light"
+msgstr "വെളിച്ചം"
+
+msgid "Dark"
+msgstr "ഇരുണ്ട"
+
 msgid "None"
 msgstr "ഒന്നുമില്ല"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA ഡ്രൈവർ ഡൗൺലോഡ് ചെയ്യും. ഇത് ഉപയോഗിക്കാൻ സെറ്റപ്പിന് ശേഷം പുനരാരംഭിക്കുക. "
-"ബൂട്ട് മെനുവിൽ സ്റ്റോക്ക് കേർണൽ ലഭ്യമായി തുടരുന്നു."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -298,6 +303,46 @@ msgstr "ഒഴിവാക്കിയ സോഫ്റ്റ്വെയർ"
 msgid "Could not install optional software"
 msgstr "ഓപ്ഷണൽ സോഫ്റ്റ്വെയർ ഇൻസ്റ്റാൾ ചെയ്യാൻ കഴിഞ്ഞില്ല"
 
+msgid "Photography & Design"
+msgstr "ഫോട്ടോഗ്രഫിയും ഡിസൈനും"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft, VectorCraft എന്നിവ"
+
+msgid "Layout and Publishing"
+msgstr "ലേഔട്ടും പ്രകാശനവും"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft, PDFCraft എന്നിവ"
+
+msgid "Video, Animation and Audio"
+msgstr "വീഡിയോ, ആനിമേഷനും ഓഡിയോയും"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft എന്നിവ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr ""
+"FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft, OBS Studio എന്നിവ"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CADയും നിർമ്മിതിയും"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft എന്നിവ"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft, Blender "
+"എന്നിവ"
+
+msgid "Office and Productivity"
+msgstr "ഓഫീസും ഉൽപ്പാദനക്ഷമതയും"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft, NoteCraft എന്നിവ"
+
 msgid "Development"
 msgstr "ഡെവലപ്മെന്റ്"
 
@@ -384,6 +429,15 @@ msgstr "രഹസ്യവാക്ക്"
 msgid "Repeat password"
 msgstr "പാസ്വേഡ് ആവർത്തിക്കുക"
 
+msgid "Desktop layout"
+msgstr "ഡെസ്ക്ടോപ്പ് ലേഔട്ട്"
+
+msgid "Theme"
+msgstr "തീം"
+
+msgid "Color mode"
+msgstr "കളർ മോഡ്"
+
 msgid "No"
 msgstr "ഇല്ല"
 
@@ -454,6 +508,15 @@ msgstr "↑↓ മാറ്റുക · ←→ മാറ്റുക · Enter/Sp
 msgid "English installer · selected language will be installed"
 msgstr "ഇംഗ്ലീഷ് ഇൻസ്റ്റളർ · തിരഞ്ഞെടുത്ത ഭാഷ ഇൻസ്റ്റാൾ ചെയ്യപ്പെടും"
 
+msgid "The live session is required"
+msgstr "ലൈവ് സെഷൻ ആവശ്യമാണ്"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui-ക്ക് ഇന്ററാക്ടീവ് ടെർമിനൽ ആവശ്യമാണ്"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "ഉപയോഗം: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "തിരയൽ"
 
@@ -485,6 +548,9 @@ msgstr "ഒരു നെറ്റ്വർക്കിലേക്ക് ബന�
 msgid "Network"
 msgstr "ശൃംഖല"
 
+msgid "Steps"
+msgstr "ഘട്ടങ്ങൾ"
+
 msgid "Try UFlinux"
 msgstr "UFlinux ശ്രമിക്കുക"
 
@@ -494,11 +560,14 @@ msgstr "UFlinux ഇൻസ്റ്റാൾ ചെയ്യാതെ ലൈവ�
 msgid "Installation details"
 msgstr "ഇൻസ്റ്റലേഷൻ വിശദാംശങ്ങൾ"
 
-msgid "Steps"
-msgstr "ഘട്ടങ്ങൾ"
-
 msgid "Return to installer"
 msgstr "ഇൻസ്റ്റളർവിലേക്ക് മടങ്ങുക"
+
+msgid "Use defaults"
+msgstr "ഡിഫോൾട്ടുകൾ ഉപയോഗിക്കുക"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux ലേഔട്ടും തീമും ഉള്ള ഡാർക്ക് മോഡ്"
 
 msgid "Power"
 msgstr "പവർ"
@@ -622,7 +691,6 @@ msgstr "വിച്ഛേദിച്ചിരിക്കുന്നു"
 msgid "Remove"
 msgstr "നീക്കം ചെയ്യുക"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -635,6 +703,15 @@ msgstr "ഈ VPN ബന്ധം നീക്കം ചെയ്യണോ?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "ക്രമീകരണത്തിൽ [Interface] വില ഇല്ല"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "ക്രമീകരണത്തിൽ [Peer] മൂല്യം ഇല്ല"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ക്രമീകരണത്തിൽ [Peer] Endpoint ഇല്ല"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint-ന് ഹോസ്റ്റ് ഇല്ല"
 
 msgid "Open"
 msgstr "തുറക്കുക"
@@ -651,7 +728,6 @@ msgstr "ക്രമീകരണം UTF-8 ടെക്സ്റ്റ് ആയ�
 msgid "The configuration file is too large"
 msgstr "ക്രമീകരണ ഫയൽ വളരെ വലുതാണ്"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -715,7 +791,6 @@ msgstr "യാതൊരു Wi-Fi നെറ്റ്വർക്കുകളു�
 msgid "No wired connections"
 msgstr "യാതൊരു വയർഡ് കണക്ഷനുകളുമില്ല"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} നെറ്റ്‌വർക്ക് കൂടി പട്ടികയിൽ ഇല്ല"
@@ -724,7 +799,6 @@ msgstr[1] "{count} നെറ്റ്‌വർക്കുകൾ കൂടി �
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi പ്രമാണ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}-ലേക്ക് ബന്ധിപ്പിക്കുക"
 
@@ -745,7 +819,6 @@ msgstr "ഓപ്പൺ നെറ്റ്വർക്കിന് പാസ്�
 msgid "Connection"
 msgstr "ബന്ധനം"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -820,7 +893,6 @@ msgstr "അധിക റൂട്ടുകൾ…"
 msgid "Forget this connection"
 msgstr "ഈ കണക്ഷൻ മറക്കുക"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -895,14 +967,12 @@ msgstr "മെട്രിക്"
 msgid "Remove route"
 msgstr "റൂട്ട് നീക്കം ചെയ്യുക"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} വഴി · മെട്രിക് {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ഈ ഇന്റർഫേസിന് യാതൊരു ആക്ടീവ് റൂട്ടുകളുമില്ല."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -918,6 +988,17 @@ msgstr "സർട്ടിഫിക്കറ്റോ പ്രൈവറ്റ�
 
 msgid "Cannot read certificate"
 msgstr "സർട്ടിഫിക്കറ്റ് വായിക്കാൻ കഴിഞ്ഞില്ല"
+
+msgid "Certificate must be PEM text"
+msgstr "സർട്ടിഫിക്കറ്റ് PEM ടെക്സ്റ്റ് ആയിരിക്കണം"
+
+msgid "Certificate file is too large"
+msgstr "സർട്ടിഫിക്കറ്റ് ഫയൽ വളരെ വലുതാണ്"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"സർട്ടിഫിക്കറ്റ്/കീ ഇറക്കുമതി ചെയ്യാനാവില്ല; 128 KiB-ൽ താഴെയുള്ള PEM ഫയൽ "
+"ഉപയോഗിക്കുക"
 
 msgid "Enterprise Wi-Fi"
 msgstr "എൻടർപ്രൈസ് Wi-Fi"
@@ -999,6 +1080,13 @@ msgstr "സ്കാൻ ചെയ്യുന്നതിന് മുൻപ് 
 msgid "Connection disappeared"
 msgstr "കണക്ഷന്‍ പരാജയപ്പെട്ടു"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"{name}-നുള്ള {key} ConnMan നിരസിച്ചു. മുമ്പത്തെ ഫീൽഡുകൾ ഇതിനകം "
+"പ്രയോഗിച്ചിട്ടുണ്ടാകാം; കണക്ഷൻ പരിശോധിക്കുക."
+
 msgid "Not a networking operation"
 msgstr "നെറ്റ്‌വർക്കിംഗ് പ്രവർത്തനമല്ല"
 
@@ -1011,6 +1099,12 @@ msgstr "സ്ഥിരീകരണം ആവശ്യമാണ്"
 msgid "Invalid desktop preferences"
 msgstr "അസാധുവായ ഡെസ്ക്ടോപ്പ് തിരഞ്ഞെടുപ്പുകൾ"
 
+msgid "Invalid window rule"
+msgstr "അസാധുവായ ജാലക നിയമം"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "അസാധുവായതോ ഇരട്ടിയോ ആയ കീബോർഡ് ഷോർട്കട്ട്"
+
 msgid "Missing parent directory"
 msgstr "പേരെന്റ് ഫോൾഡർ നഷ്ടപ്പെട്ടു"
 
@@ -1022,6 +1116,9 @@ msgstr "ബന്ധിപ്പിച്ച ഡിസ്പ്ലേകളി�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "വിൻഡോ ഇടവേളകൾ 0 മുതൽ 128 പിക്സൽ വരെ ആയിരിക്കണം"
+
+msgid "Incoming"
+msgstr "വരുന്നത്"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth സേവന തിരയലിന് sdptool ആവശ്യമാണ്"
@@ -1089,6 +1186,15 @@ msgstr "boot_menu menu അല്ലെങ്കിൽ hidden തിരഞ്ഞ�
 msgid "Boot configuration has not been read yet"
 msgstr "ബൂട്ട് ക്രമീകരണം തിരക്കിലാണ്"
 
+msgid "Limited connectivity"
+msgstr "പരിമിതമായ കണക്ടിവിറ്റി"
+
+msgid "Disconnecting…"
+msgstr "വിച്ഛേദിക്കുന്നു…"
+
+msgid "Unknown"
+msgstr "അപരിചിതം"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf ലഭ്യമല്ല"
 
@@ -1102,15 +1208,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "ഓഡിയോ ലഭ്യമല്ല"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · പരിമിതമായ കണക്ടിവിറ്റി"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name}-ലേക്ക് ബന്ധിപ്പിക്കുന്നു"
 
@@ -1120,31 +1223,35 @@ msgstr "ഓഡിയോ ലഭ്യമല്ല"
 msgid "Sound muted"
 msgstr "ശബ്ദം"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "വോള്യം {volume}%"
 
 msgid "External power"
 msgstr "ബാഹ്യ വൈദ്യുതി"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ബാറ്ററി {percent}% · ചാർജ് ചെയ്യുന്നു"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ബാറ്ററി {percent}% · ഡിസ്ചാർജ് ചെയ്യുന്നു"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ബാറ്ററി {percent}% · പൂർണ്ണമായും ചാർജ് ചെയ്തു"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ബാറ്ററി {percent}% · ചാർജ് ചെയ്യുന്നില്ല"
 
 msgid "Battery level unavailable"
 msgstr "ബാറ്ററി നില ലഭ്യമല്ല"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ഈ ക്രമീകരണം ഈ ഉപകരണ തരത്തിന് ലഭ്യമല്ല"
+
+msgid "Pointer speed is out of range"
+msgstr "പോയിന്ററുടെ വേഗം പരിധിക്ക് പുറത്ത്"
+
+msgid "Scroll speed is out of range"
+msgstr "സ്ക്രോൾ വേഗം പരിധിക്ക് പുറത്ത്"
 
 msgid "Incomplete split"
 msgstr "പൂർത്തിയാകാത്ത വിഭജനം"
@@ -1293,8 +1400,14 @@ msgstr "അസാധുവായ ഡിസ്പ്ലേ സ്കെയിൽ,
 msgid "Choose an advertised display mode"
 msgstr "വാഗ്ദാനം ചെയ്യുന്ന ഡിസ്പ്ലേ മോഡ് തിരഞ്ഞെടുക്കുക"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "ഈ കംപോസിറ്ററിൽ VRR നിയന്ത്രണം ലഭ്യമല്ല"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR പ്രവർത്തനസജ്ജമാക്കുന്നതിന് മുൻപ് 6-ബിറ്റ് നിറം ഓഫ് ചെയ്യുക"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "അഭ്യർത്ഥിച്ച നിറ മോഡ് ഈ ഡിസ്പ്ലേയിൽ ലഭ്യമല്ല"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "ഈ കണക്ഷനിൽ Adaptive-Sync മോഡുകൾ ലഭ്യമല്ല."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID-യിൽ 1–32 ബൈറ്റുകൾ ഉണ്ടായിരിക്കണം"
@@ -1331,6 +1444,12 @@ msgstr "VPN കണക്ഷന് 64 അക്ഷരങ്ങൾ വരെയു
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN എൻഡ്‌പോയിന്റ് സാധുവായ ഹോസ്റ്റ് നാമമോ വിലാസമോ അല്ല"
+
+msgid "{key} is not a valid value"
+msgstr "{key} സാധുവായ മൂല്യമല്ല"
+
+msgid "The configuration is missing {required}"
+msgstr "ക്രമീകരണത്തിൽ {required} ഇല്ല"
 
 msgid "Not a VPN action"
 msgstr "VPN പ്രവർത്തനമല്ല"
@@ -1398,6 +1517,9 @@ msgstr "മോണിറ്റർ ഹാർഡ്‌വെയർ ആക്‌സ�
 msgid "Invalid monitor request"
 msgstr "സാധുവായ മോഡ് അല്ല"
 
+msgid "Monitor operation failed ({status})"
+msgstr "മോണിറ്റർ പ്രവർത്തനം പരാജയപ്പെട്ടു ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "അസാധുവായ തെളിച്ച പരിധിയാണ് മോണിറ്റർ നൽകിയത്"
 
@@ -1411,8 +1533,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ഈ സൗകര്യത്തിന് എഴുതാവുന്ന നിയന്ത്രണം മോണിറ്റർ നൽകുന്നില്ല"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "എഴുതിയതിന് ശേഷം മോണിറ്റർ {actual} എന്ന് റിപ്പോർട്ട് ചെയ്തു"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "മൂല്യം പിന്തുണയ്ക്കുന്ന മോണിറ്റർ നിയന്ത്രണ പരിധിക്ക് പുറത്താണ്"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST വഴി DDC/CI പ്രതികരണമില്ല. മോണിറ്ററിന്റെ DDC/CI ക്രമീകരണം "
+"പരിശോധിക്കുക അല്ലെങ്കിൽ നേരിട്ടുള്ള കണക്ഷൻ പരീക്ഷിക്കുക."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "മോണിറ്റർ വിച്ഛേദിക്കപ്പെട്ടു അല്ലെങ്കിൽ അതിന്റെ തിരിച്ചറിയൽ മാറി"
@@ -1429,11 +1561,17 @@ msgstr "പ്രൊഫൈലിൽ ഇരട്ട മോണിറ്റർ സ
 msgid "The profile contains a feature that cannot be restored"
 msgstr "പുനഃസ്ഥാപിക്കാനാവാത്ത സൗകര്യം പ്രൊഫൈലിലുണ്ട്"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} ലഭ്യമല്ല"
+
 msgid "A driver operation is already running"
 msgstr "ക്രമീകരണ സേവനം പ്രവർത്തിക്കുന്നുണ്ട്"
 
 msgid "PC setup is not pending"
 msgstr "PC സജ്ജീകരണം നിലവിൽ ഇല്ല"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "ഗ്രാഫിക്സ് ഡ്രൈവറിന്റെ ബൂട്ട് കേർണൽ പതിപ്പ് വായിക്കാൻ കഴിഞ്ഞില്ല"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64-ൽ NVIDIA initramfs ഒരുക്കാൻ root വേണം"
@@ -1441,11 +1579,18 @@ msgstr "x86_64-ൽ NVIDIA initramfs ഒരുക്കാൻ root വേണം"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA കേർണൽ ഇല്ല"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"ബൂട്ട് കേർണൽ {version}-നു പൊരുത്തപ്പെടുന്ന ഇൻസ്റ്റാൾ ചെയ്ത മൊഡ്യൂളുകളില്ല"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "അസാധുവായ ഇന സേവനം അല്ലെങ്കിൽ പാത്ത്"
 
 msgid "Invalid initramfs path"
 msgstr "അസാധുവായ ഇന സേവനം അല്ലെങ്കിൽ പാത്ത്"
+
+msgid "Missing graphics driver initramfs"
+msgstr "ഗ്രാഫിക്സ് ഡ്രൈവറിന്റെ initramfs നഷ്ടപ്പെട്ടു"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA ബൂട്ട് എൻട്രികൾ മാറ്റാൻ root വേണം"
@@ -1465,6 +1610,21 @@ msgstr "ബൂട്ട് മെനു ജനറേറ്റർ എൻട്ര
 msgid "The package database is unreadable"
 msgstr "പാക്കേജ് ഡാറ്റാബേസ് വായിക്കാനാകാത്തത്"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "ഗ്രാഫിക്സ് ഡ്രൈവർ മാറ്റം ഒരു ഇൻസ്റ്റാൾ ചെയ്ത x86_64 സിസ്റ്റം ആവശ്യമാണ്"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "കണ്ടെത്തിയ എല്ലാ NVIDIA ഗ്രാഫിക്സ് കാർഡുകളും NVIDIA പിന്തുണയ്ക്കുന്നില്ല"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"കണ്ടെത്തിയ എല്ലാ NVIDIA ഗ്രാഫിക്സ് കാർഡുകൾക്കുമായി NVDRIVER ഇതുവരെ യോഗ്യത നേടിയിട്ടില്ല"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "തിരഞ്ഞെടുത്ത ഗ്രാഫിക്സ് ഡ്രൈവർ പാക്കേജ് റിപ്പോസിറ്ററിയിൽ താൽക്കാലികമായി ലഭ്യമല്ല"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard ബൂട്ട് എൻട്രി കണ്ടെത്താനായില്ല"
 
@@ -1482,6 +1642,12 @@ msgstr "ബൂട്ട് എൻട്രികൾ വായിക്കാൻ 
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ഈ GPU-ക്കായി കേർണൽ അൺലോക്ക് റിപ്പോർട്ട് ചെയ്തില്ല"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} പ്രവർത്തനം നിരസിച്ചു"
+
+msgid "{executable} timed out"
+msgstr "{executable} സമയം കഴിഞ്ഞു"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ഈ പ്രവർത്തനത്തിന് അംഗീകാര നിയമം നിർവചിച്ചിട്ടില്ല"
@@ -1568,6 +1734,42 @@ msgstr "സിസ്റ്റം പവർ ഇൻഹിബിറ്ററുക�
 
 msgid "A running application is blocking this power action"
 msgstr "പ്രവർത്തിക്കുന്ന ഒരു ആപ്ലിക്കേഷൻ ഈ പവർ പ്രവർത്തനം തടയുന്നു"
+
+msgid "The driver refused the power limit"
+msgstr "ഡ്രൈവർ പവർ പരിധി നിരസിച്ചു"
+
+msgid "Could not read back the power limit"
+msgstr "പവർ പരിധി വീണ്ടും വായിക്കാൻ കഴിഞ്ഞില്ല"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "ഹാർഡ്‌വെയറിന് അഭ്യർത്ഥിച്ച പവർ പരിധി നിലനിർത്താനായില്ല"
+
+msgid "Power limits are busy"
+msgstr "പവർ പരിധികൾ തിരക്കിലാണ്"
+
+msgid "This power limit is no longer available"
+msgstr "ഈ പവർ പരിധി ഇനി ലഭ്യമല്ല"
+
+msgid "There is no original power limit to restore"
+msgstr "പുനഃസ്ഥാപിക്കാനായി യഥാർത്ഥ പവർ പരിധിയൊന്നുമില്ല"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "അഭ്യർത്ഥിച്ച പവർ പരിധി ക്രമീകരിക്കാവുന്ന പരിധിക്കു പുറത്താണ്"
+
+msgid "Could not save the original power limit"
+msgstr "യഥാർത്ഥ പവർ പരിധി സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല"
+
+msgid "The power management tool failed"
+msgstr "പവർ മാനേജ്‌മെന്റ് ഉപകരണം പരാജയപ്പെട്ടു"
+
+msgid "The power management tool timed out"
+msgstr "പവർ മാനേജ്‌മെന്റ് ഉപകരണത്തിന് സമയം കഴിഞ്ഞു"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU ഡ്രൈവർ ലഭ്യമല്ല"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} ക്രമീകരിച്ച പ്രിന്ററല്ല"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "ഈ ഇമേജിൽ CUPS പരീക്ഷണ പേജ് ഇല്ല"
@@ -1682,110 +1884,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "ഈ കമ്പ്യൂട്ടറിൽ UFlinux ഇൻസ്റ്റാൾ ചെയ്യുക"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ഈ ക്രമീകരണം ഈ ഉപകരണ തരത്തിന് ലഭ്യമല്ല"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind ലോഗിൻ സെഷൻ ആവശ്യമാണ്"
 
-msgid "Pointer speed is out of range"
-msgstr "പോയിന്ററുടെ വേഗം പരിധിക്ക് പുറത്ത്"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"ലൈവ് ഇൻസ്റ്റാളർ അപ്രതീക്ഷിതമായി പുറത്തുകടന്നു. ഡെസ്ക്ടോപ്പ് ആരംഭിക്കുന്നു."
 
-msgid "Scroll speed is out of range"
-msgstr "സ്ക്രോൾ വേഗം പരിധിക്ക് പുറത്ത്"
+#~ msgid "remaining space"
+#~ msgstr "ബാക്കിയുള്ള സ്ഥലം"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "ഗ്രാഫിക്സ് ഡ്രൈവറിന്റെ ബൂട്ട് കേർണൽ പതിപ്പ് വായിക്കാൻ കഴിഞ്ഞില്ല"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA ഡ്രൈവർ ഡൗൺലോഡ് ചെയ്യും. ഇത് ഉപയോഗിക്കാൻ സെറ്റപ്പിന് ശേഷം "
+#~ "പുനരാരംഭിക്കുക. ബൂട്ട് മെനുവിൽ സ്റ്റോക്ക് കേർണൽ ലഭ്യമായി തുടരുന്നു."
 
-msgid "Missing graphics driver initramfs"
-msgstr "ഗ്രാഫിക്സ് ഡ്രൈവറിന്റെ initramfs നഷ്ടപ്പെട്ടു"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "ഗ്രാഫിക്സ് ഡ്രൈവർ മാറ്റം ഒരു ഇൻസ്റ്റാൾ ചെയ്ത x86_64 സിസ്റ്റം ആവശ്യമാണ്"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "കണ്ടെത്തിയ എല്ലാ NVIDIA ഗ്രാഫിക്സ് കാർഡുകളും NVIDIA പിന്തുണയ്ക്കുന്നില്ല"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "കണ്ടെത്തിയ എല്ലാ NVIDIA ഗ്രാഫിക്സ് കാർഡുകൾക്കുമായി NVDRIVER ഇതുവരെ യോഗ്യത നേടിയിട്ടില്ല"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "തിരഞ്ഞെടുത്ത ഗ്രാഫിക്സ് ഡ്രൈവർ പാക്കേജ് റിപ്പോസിറ്ററിയിൽ താൽക്കാലികമായി ലഭ്യമല്ല"
-
-msgid "The driver refused the power limit"
-msgstr "ഡ്രൈവർ പവർ പരിധി നിരസിച്ചു"
-
-msgid "Could not read back the power limit"
-msgstr "പവർ പരിധി വീണ്ടും വായിക്കാൻ കഴിഞ്ഞില്ല"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "ഹാർഡ്‌വെയറിന് അഭ്യർത്ഥിച്ച പവർ പരിധി നിലനിർത്താനായില്ല"
-
-msgid "Power limits are busy"
-msgstr "പവർ പരിധികൾ തിരക്കിലാണ്"
-
-msgid "This power limit is no longer available"
-msgstr "ഈ പവർ പരിധി ഇനി ലഭ്യമല്ല"
-
-msgid "There is no original power limit to restore"
-msgstr "പുനഃസ്ഥാപിക്കാനായി യഥാർത്ഥ പവർ പരിധിയൊന്നുമില്ല"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "അഭ്യർത്ഥിച്ച പവർ പരിധി ക്രമീകരിക്കാവുന്ന പരിധിക്കു പുറത്താണ്"
-
-msgid "Could not save the original power limit"
-msgstr "യഥാർത്ഥ പവർ പരിധി സംരക്ഷിക്കാൻ കഴിഞ്ഞില്ല"
-
-msgid "The power management tool failed"
-msgstr "പവർ മാനേജ്‌മെന്റ് ഉപകരണം പരാജയപ്പെട്ടു"
-
-msgid "The power management tool timed out"
-msgstr "പവർ മാനേജ്‌മെന്റ് ഉപകരണത്തിന് സമയം കഴിഞ്ഞു"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU ഡ്രൈവർ ലഭ്യമല്ല"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft, OBS Studio എന്നിവ"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft, Blender എന്നിവ"
-
-msgid "Photography & Design"
-msgstr "ഫോട്ടോഗ്രഫിയും ഡിസൈനും"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft, VectorCraft എന്നിവ"
-
-msgid "Layout and Publishing"
-msgstr "ലേഔട്ടും പ്രകാശനവും"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft, PDFCraft എന്നിവ"
-
-msgid "Video, Animation and Audio"
-msgstr "വീഡിയോ, ആനിമേഷനും ഓഡിയോയും"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft എന്നിവ"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CADയും നിർമ്മിതിയും"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft എന്നിവ"
-
-msgid "Office and Productivity"
-msgstr "ഓഫീസും ഉൽപ്പാദനക്ഷമതയും"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft, NoteCraft എന്നിവ"
-
-msgid "Invalid window rule"
-msgstr "അസാധുവായ ജാലക നിയമം"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "അസാധുവായതോ ഇരട്ടിയോ ആയ കീബോർഡ് ഷോർട്കട്ട്"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR പ്രവർത്തനസജ്ജമാക്കുന്നതിന് മുൻപ് 6-ബിറ്റ് നിറം ഓഫ് ചെയ്യുക"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "അഭ്യർത്ഥിച്ച നിറ മോഡ് ഈ ഡിസ്പ്ലേയിൽ ലഭ്യമല്ല"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "ഈ കംപോസിറ്ററിൽ VRR നിയന്ത്രണം ലഭ്യമല്ല"

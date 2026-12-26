@@ -27,6 +27,9 @@ msgstr "Masyadong malaki ang installer request"
 msgid "Another UFlinux installation is already running"
 msgstr "May tumatakbo nang husto na UFlinux installation"
 
+msgid "Drive is in use"
+msgstr "Ginagamit ang drive"
+
 msgid "Unsupported drive"
 msgstr "Hindi suportadong drive"
 
@@ -35,9 +38,6 @@ msgstr "Ang drive ay read-only"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "May nakamontadong filesystem o live media ang drive"
-
-msgid "Drive is in use"
-msgstr "Ginagamit ang drive"
 
 msgid "Could not verify drive availability"
 msgstr "Hindi ma-verify ang pagkakaroon ng drive"
@@ -95,6 +95,9 @@ msgstr "Ina-install ang mga system packages at bootloader"
 
 msgid "Finishing installation"
 msgstr "Pinupunan ang installation"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Hindi ma-unmount ang filesystem ng instalasyon"
 
 msgid "Installation complete"
 msgstr "Tapos na ang installation"
@@ -181,8 +184,8 @@ msgstr "PReP partition (8 MiB) at boot filesystem (1 GiB)"
 msgid "New partitions"
 msgstr "Mga bagong partition"
 
-msgid "remaining space"
-msgstr "natitirang espasyo"
+msgid "LVM thin pool (remaining space)"
+msgstr "Manipis na pool ng LVM (natitirang espasyo)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Tinatayang malayang espasyo pagkatapos ng pag-install at swap"
@@ -199,15 +202,17 @@ msgstr "Layout ng Keyboard"
 msgid "Account"
 msgstr "Account"
 
+msgid "Personalize your desktop"
+msgstr "I-personalize ang desktop mo"
+
+msgid "Light"
+msgstr "Magaan"
+
+msgid "Dark"
+msgstr "Madilim"
+
 msgid "None"
 msgstr "Wala"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"I-download ng UFLinux ang NVIDIA driver. I-restart pagkatapos ng setup upang "
-"gamitin ito. Mananatiling available ang stock kernel sa boot menu."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -306,6 +311,44 @@ msgstr "Nalaktawang software"
 msgid "Could not install optional software"
 msgstr "Hindi ma-install ang optional na software"
 
+msgid "Photography & Design"
+msgstr "Potograpiya at Disenyo"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft at VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Layout at Paglalathala"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft at PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, Animasyon at Audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft at LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft at OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD at Paggawa"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft at MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft at Blender"
+
+msgid "Office and Productivity"
+msgstr "Opisina at Produktibidad"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft at NoteCraft"
+
 msgid "Development"
 msgstr "Pagpapaunlad"
 
@@ -390,6 +433,15 @@ msgstr "Password"
 msgid "Repeat password"
 msgstr "Ulitin ang password"
 
+msgid "Desktop layout"
+msgstr "Layout ng desktop"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Mode ng kulay"
+
 msgid "No"
 msgstr "Hindi"
 
@@ -458,6 +510,15 @@ msgstr "↑↓ Igalaw · ←→ Palitan · Enter/Space I-activate"
 msgid "English installer · selected language will be installed"
 msgstr "English installer · ang napiling wika ang i-install"
 
+msgid "The live session is required"
+msgstr "Kailangan ng live session"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "Nangangailangan ang uflinux-installer-tui ng interactive na terminal"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Paggamit: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Hanapin"
 
@@ -490,6 +551,9 @@ msgstr "Kumonekta sa isang network"
 msgid "Network"
 msgstr "Network"
 
+msgid "Steps"
+msgstr "Mga hakbang"
+
 msgid "Try UFlinux"
 msgstr "Subukan ang UFlinux"
 
@@ -499,11 +563,14 @@ msgstr "Tuklasin ang live desktop nang hindi i-install ang UFlinux."
 msgid "Installation details"
 msgstr "Mga detalye ng installation"
 
-msgid "Steps"
-msgstr "Mga hakbang"
-
 msgid "Return to installer"
 msgstr "Bumalik sa installer"
+
+msgid "Use defaults"
+msgstr "Gamitin ang default"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Dark mode na may layout at tema ng UFlinux"
 
 msgid "Power"
 msgstr "Mga opsyon sa kuryente"
@@ -625,7 +692,6 @@ msgstr "Hindi nakonekta"
 msgid "Remove"
 msgstr "Alisin"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -638,6 +704,15 @@ msgstr "Alisin ang koneksyong VPN na ito?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Walang value para sa [Interface] sa configuration"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Kulang ang [Peer] na value sa configuration"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Walang [Peer] Endpoint ang configuration"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Walang host ang [Peer] Endpoint"
 
 msgid "Open"
 msgstr "Buksan"
@@ -654,7 +729,6 @@ msgstr "Dapat UTF-8 text ang configuration"
 msgid "The configuration file is too large"
 msgstr "Masyadong malaki ang configuration file"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -719,7 +793,6 @@ msgstr "Walang natagpuang Wi-Fi networks"
 msgid "No wired connections"
 msgstr "Walang wired connection"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} pang network ang hindi nakalista"
@@ -728,7 +801,6 @@ msgstr[1] "{count} pang network ang hindi nakalista"
 msgid "Wi-Fi authentication"
 msgstr "Pagpapatunay sa Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Kumonekta sa {network}"
 
@@ -751,7 +823,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Koneksyon"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -828,7 +899,6 @@ msgstr "Mga karagdagang ruta…"
 msgid "Forget this connection"
 msgstr "Kalimutan ang koneksyong ito"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -903,14 +973,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Alisin ang ruta"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} sa pamamagitan ng {gateway} · metriko {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Walang aktibong ruta para sa interface na ito."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -926,6 +994,17 @@ msgstr "I-import ang certificate o private key"
 
 msgid "Cannot read certificate"
 msgstr "Hindi mabasa ang sertipiko"
+
+msgid "Certificate must be PEM text"
+msgstr "Kailangang text na PEM ang sertipiko"
+
+msgid "Certificate file is too large"
+msgstr "Masyadong malaki ang file ng sertipiko"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Hindi ma-import ang certificate/key; gumamit ng PEM file na mas maliit sa "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi para sa organisasyon"
@@ -1008,6 +1087,13 @@ msgstr "I-on ang Wi-Fi bago mag-scan"
 msgid "Connection disappeared"
 msgstr "Hindi nakonekta"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Tinanggihan ng ConnMan ang {key} para sa {name}. Baka na-apply na ang mga "
+"naunang field; suriin ang koneksyon."
+
 msgid "Not a networking operation"
 msgstr "Hindi ito networking operation"
 
@@ -1020,6 +1106,12 @@ msgstr "Kailangan ng Pagpapatunay"
 msgid "Invalid desktop preferences"
 msgstr "Di-wastong kagustuhan sa desktop"
 
+msgid "Invalid window rule"
+msgstr "Di-wastong panuntunan ng window"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Di-wasto o dobleng keyboard shortcut"
+
 msgid "Missing parent directory"
 msgstr "Kulang ang parent directory"
 
@@ -1031,6 +1123,9 @@ msgstr "Walang nakakonektang display na may magagamit na mode"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Ang puwang ng bintana ay dapat nasa pagitan ng 0 at 128 pixel"
+
+msgid "Incoming"
+msgstr "Papasok"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Kailangan ng sdptool sa paghanap ng serbisyo ng Bluetooth"
@@ -1098,6 +1193,15 @@ msgstr "Pumili ng boot_menu menu o hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Abala ang boot configuration"
 
+msgid "Limited connectivity"
+msgstr "Limitadong koneksyon"
+
+msgid "Disconnecting…"
+msgstr "Dinidiskonekta…"
+
+msgid "Unknown"
+msgstr "Hindi alam"
+
 msgid "ConnMan unavailable"
 msgstr "Hindi magamit ang Wolf"
 
@@ -1111,15 +1215,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Hindi available ang audio"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · limitadong koneksiyon"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Kumokonekta sa {name}"
 
@@ -1129,31 +1230,35 @@ msgstr "Walang available na audio"
 msgid "Sound muted"
 msgstr "Tunog"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Lakas ng tunog {volume}%"
 
 msgid "External power"
 msgstr "Panlabas na suplay ng kuryente"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Baterya {percent}% · nagcha-charge"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Baterya {percent}% · nagdi-discharge"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Baterya {percent}% · puno na"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Baterya {percent}% · hindi nagcha-charge"
 
 msgid "Battery level unavailable"
 msgstr "Walang available na antas ng baterya"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Hindi available ang setting na ito para sa device type na ito"
+
+msgid "Pointer speed is out of range"
+msgstr "Wala sa saklaw ang bilis ng pointer"
+
+msgid "Scroll speed is out of range"
+msgstr "Wala sa saklaw ang bilis ng pag-scroll"
 
 msgid "Incomplete split"
 msgstr "Di-kumpletong paghahati"
@@ -1304,8 +1409,14 @@ msgstr "Di-wastong scale, orientasyon o posisyon ng display"
 msgid "Choose an advertised display mode"
 msgstr "Pumili ng iniaanunsyong display mode"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Hindi available ang kontrol ng VRR sa compositor na ito"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "I-off ang 6-bit na kulay bago i-enable ang HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Hindi available sa display na ito ang hiniling na color mode"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Walang available na Adaptive-Sync mode sa koneksyon na ito."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "Ang SSID ay dapat may 1–32 byte"
@@ -1342,6 +1453,12 @@ msgstr "Bigyan ng pangalan na hanggang 64 karakter ang VPN connection"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Ang VPN endpoint ay hindi wastong host name o address"
+
+msgid "{key} is not a valid value"
+msgstr "Hindi wastong value ang {key}"
+
+msgid "The configuration is missing {required}"
+msgstr "Kulang ang {required} sa configuration"
 
 msgid "Not a VPN action"
 msgstr "Hindi ito VPN action"
@@ -1410,6 +1527,9 @@ msgstr "Kailangan ng root para ma-access ang monitor hardware"
 msgid "Invalid monitor request"
 msgstr "Di-wastong mode"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Nabig ang operasyon ng monitor ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Bumigay ang monitor ng di-wastong hanay ng liwanag"
 
@@ -1424,8 +1544,18 @@ msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
 "Hindi nag-aalok ang monitor ng maisusulat na kontrol para sa katangiang ito"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Iniuulat ng monitor ang {actual} pagkatapos isulat"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Nasa labas ng sinusuportahang hanay ng kontrol ng monitor ang halaga"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Walang tugon ng DDC/CI sa DisplayPort MST. Suriin ang setting ng monitor na "
+"DDC/CI o subukan ang direktang koneksyon."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Naihiwalay ang monitor o nagbago ang pagkakakilanlan nito"
@@ -1442,11 +1572,17 @@ msgstr "May dobleng katangian ng monitor ang profile"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "May katangian ang profile na hindi maibalik"
 
+msgid "VCP {code} is unavailable"
+msgstr "Hindi available ang VCP {code}"
+
 msgid "A driver operation is already running"
 msgstr "Tumatakbo na ang Settings service"
 
 msgid "PC setup is not pending"
 msgstr "Hindi nakabinbin ang setup ng PC"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Hindi mabasa ang bersyon ng boot kernel ng graphics driver"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Kailangan ng root sa x86_64 para ihanda ang NVIDIA initramfs"
@@ -1454,11 +1590,17 @@ msgstr "Kailangan ng root sa x86_64 para ihanda ang NVIDIA initramfs"
 msgid "The NVIDIA kernel is missing"
 msgstr "Kulang ang kernel ng NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Walang katugmang installed na modules ang boot kernel {version}"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Di-wastong serbisyo o path ng item"
 
 msgid "Invalid initramfs path"
 msgstr "Di-wastong serbisyo o path ng item"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Kulang ang initramfs ng graphics driver"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Kailangan ng root para ilipat ang mga NVIDIA boot entry"
@@ -1478,6 +1620,27 @@ msgstr "Walang nagawa na entry ang boot menu generator"
 msgid "The package database is unreadable"
 msgstr "Di-mabasa ang database ng package"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Ang pagpalit ng graphics driver ay nangangailangan ng naka-install na x86_64 "
+"system"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr ""
+"Hindi sinusuportahan ng NVIDIA ang lahat ng natukoy na NVIDIA graphics card"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"Hindi pa kwalipikado ang NVDRIVER para sa lahat ng natukoy na NVIDIA "
+"graphics card"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Pansamantalang hindi available ang napiling graphics driver mula sa package "
+"repository"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Hindi mahanap ang NVIDIA Standard boot entry"
 
@@ -1495,6 +1658,12 @@ msgstr "Hindi mabasa ang mga entry sa pag-boot."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Hindi iniulat ng kernel ang pag-unlock para sa GPU na ito"
+
+msgid "{executable} rejected the operation"
+msgstr "Tinanggihan ng {executable} ang operasyon"
+
+msgid "{executable} timed out"
+msgstr "Timed out ang {executable}"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Walang nakatakdang tuntunin ng awtorisasyon para sa operasyong ito"
@@ -1582,6 +1751,42 @@ msgstr "Hindi ma-inspect ang mga inhibitor ng power ng sistema"
 
 msgid "A running application is blocking this power action"
 msgstr "May gumaganang application na humaharang sa power action na ito"
+
+msgid "The driver refused the power limit"
+msgstr "Tinanggihan ng driver ang power limit"
+
+msgid "Could not read back the power limit"
+msgstr "Hindi mabasa pabalik ang power limit"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Hindi napanatili ng hardware ang hinihingong power limit"
+
+msgid "Power limits are busy"
+msgstr "Abala ang mga power limit"
+
+msgid "This power limit is no longer available"
+msgstr "Wala na ang power limit na ito"
+
+msgid "There is no original power limit to restore"
+msgstr "Walang orihinal na power limit na ibabalik"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Ang hinihingong power limit ay wala sa adjustable na saklaw"
+
+msgid "Could not save the original power limit"
+msgstr "Hindi ma-save ang orihinal na power limit"
+
+msgid "The power management tool failed"
+msgstr "Nabigo ang power management tool"
+
+msgid "The power management tool timed out"
+msgstr "Natapos ang oras ng power management tool"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Hindi available ang Ryzen SMU driver"
+
+msgid "{name} is not a configured printer"
+msgstr "Hindi naka-configure na printer ang {name}"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Kulang ang test page ng CUPS sa imaheng ito"
@@ -1699,110 +1904,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "I-install ang UFlinux sa kompyuter na ito"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Hindi available ang setting na ito para sa device type na ito"
+msgid "A PAM/elogind login session is required"
+msgstr "Kailangan ng login session na PAM/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Wala sa saklaw ang bilis ng pointer"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Biglang tumigil ang live installer. Sinisimulan ang desktop."
 
-msgid "Scroll speed is out of range"
-msgstr "Wala sa saklaw ang bilis ng pag-scroll"
+#~ msgid "remaining space"
+#~ msgstr "natitirang espasyo"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Hindi mabasa ang bersyon ng boot kernel ng graphics driver"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "I-download ng UFLinux ang NVIDIA driver. I-restart pagkatapos ng setup "
+#~ "upang gamitin ito. Mananatiling available ang stock kernel sa boot menu."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Kulang ang initramfs ng graphics driver"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Ang pagpalit ng graphics driver ay nangangailangan ng naka-install na x86_64 system"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "Hindi sinusuportahan ng NVIDIA ang lahat ng natukoy na NVIDIA graphics card"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "Hindi pa kwalipikado ang NVDRIVER para sa lahat ng natukoy na NVIDIA graphics card"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Pansamantalang hindi available ang napiling graphics driver mula sa package repository"
-
-msgid "The driver refused the power limit"
-msgstr "Tinanggihan ng driver ang power limit"
-
-msgid "Could not read back the power limit"
-msgstr "Hindi mabasa pabalik ang power limit"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Hindi napanatili ng hardware ang hinihingong power limit"
-
-msgid "Power limits are busy"
-msgstr "Abala ang mga power limit"
-
-msgid "This power limit is no longer available"
-msgstr "Wala na ang power limit na ito"
-
-msgid "There is no original power limit to restore"
-msgstr "Walang orihinal na power limit na ibabalik"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Ang hinihingong power limit ay wala sa adjustable na saklaw"
-
-msgid "Could not save the original power limit"
-msgstr "Hindi ma-save ang orihinal na power limit"
-
-msgid "The power management tool failed"
-msgstr "Nabigo ang power management tool"
-
-msgid "The power management tool timed out"
-msgstr "Natapos ang oras ng power management tool"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Hindi available ang Ryzen SMU driver"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft at OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft at Blender"
-
-msgid "Photography & Design"
-msgstr "Potograpiya at Disenyo"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft at VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Layout at Paglalathala"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft at PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, Animasyon at Audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft at LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD at Paggawa"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft at MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Opisina at Produktibidad"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft at NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Di-wastong panuntunan ng window"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Di-wasto o dobleng keyboard shortcut"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "I-off ang 6-bit na kulay bago i-enable ang HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Hindi available sa display na ito ang hiniling na color mode"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Hindi available ang kontrol ng VRR sa compositor na ito"

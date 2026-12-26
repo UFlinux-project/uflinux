@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Akende vahekaugused peavad olema vahemikus 0 kuni 128 pikslit"
 
+msgid "Incoming"
+msgstr "Sissetulev"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetoothi teenuste otsing vajab programmi sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Aken"
 msgid "Area"
 msgstr "Ala"
 
+msgid "No audio"
+msgstr "Heli puudub"
+
+msgid "System output"
+msgstr "Süsteemi väljund"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Süsteemi väljund ja mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Vali voolusääst, tasakaalustatud või jõudlus"
 
@@ -91,8 +106,32 @@ msgstr "Vali boot_menu väärtuseks menu või hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Alglaadimise seadistus on hõivatud"
 
+msgid "Missing video bus"
+msgstr "Videobuss puudub"
+
+msgid "Video pipeline timed out"
+msgstr "Videokanali ajaotsik saabunud"
+
+msgid "No video received"
+msgstr "Pole videot vastu võetud"
+
+msgid "{program} is not installed"
+msgstr "{program} pole paigaldatud"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire käivituse kataloog puudub"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Salvesti ebaõnnestus (väljumine {code})"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Salvestit ei saa käivitada: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Salvestaja ei kirjutanud ühtegi videot"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Salvesti tõrge (väljumine {code})"
 
 msgid "Recording was interrupted"
 msgstr "Salvestamine katkestati"
@@ -100,87 +139,8 @@ msgstr "Salvestamine katkestati"
 msgid "Recorder exited before the request finished"
 msgstr "Salvestaja lõpetas töö enne, kui taotlus lõpetati"
 
-msgid "Screen capture requires a Wayland session with layer shell"
-msgstr "Ekraani salvestamine nõuab Waylandi sessiooni layer shell-iga"
-
-msgid "No screen available"
-msgstr "Ühtegi ekraani pole saadaval"
-
-msgid "Capture failed"
-msgstr "Ekraani püüdmine ebaõnnestus"
-
-msgid "Capture was interrupted"
-msgstr "Püüdmine katkestati"
-
-msgid "Screen recording"
-msgstr "Ekraani salvestamine"
-
-msgid "Saving as MP4 because no WebM hardware encoder is available."
-msgstr ""
-"Salvestamine MP4 vormingusse, kuna WebM riistvaraline kodeerija pole "
-"saadaval."
-
-msgid "--delay needs a value"
-msgstr "--delay vajab väärtust"
-
-#, rust-format
-msgid "invalid delay: {value}"
-msgstr "vigane viivitus: {value}"
-
-#, rust-format
-msgid "delay must be at most {max} seconds"
-msgstr "viivitus peab olema kuni {max} sekundit"
-
-msgid "--target needs a value"
-msgstr "--target vajab väärtust"
-
-msgid "--target needs --screenshot or --record"
-msgstr "--target vajab --screenshot või --record"
-
-msgid "Start Recording"
-msgstr "Salvestuse algus"
-
-msgid "Capture"
-msgstr "Salvesta"
-
-msgid "Screenshot"
-msgstr "Ekraanipilt"
-
-msgid "Record"
-msgstr "Salvesta"
-
-msgid "Drag to select an area"
-msgstr "Lohista ala valimiseks"
-
-msgid "Finding windows…"
-msgstr "Akende otsimine…"
-
-msgid "Cancel"
-msgstr "Tühista"
-
-msgid "No windows available"
-msgstr "Akende pole saadaval"
-
-msgid "Bad GetState reply"
-msgstr "Vale GetState vastus"
-
-msgid "Screen Capture"
-msgstr "Ekraani salvestamine"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Tee ekraanipilt või salvesta ekraan"
-
-msgid "No audio"
-msgstr "Heli puudub"
-
-msgid "System output"
-msgstr "Süsteemi väljund"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Süsteemi väljund ja mikrofon"
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Salvesti ootamatu vastus: {reply}"
 
 msgid ""
 "uflinux-screencapture - screenshot and screen recording\n"
@@ -191,7 +151,8 @@ msgid ""
 "  uflinux-screencapture --record [options]       Start a recording\n"
 "\n"
 "Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
 "  --delay SECONDS               Extra delay before capturing (max 30)\n"
 "  --stop                        Stop the active recording\n"
 "  --silent                      Do not show a notification on failure\n"
@@ -217,8 +178,64 @@ msgstr ""
 "Ekraanipildid ja salvestused kasutavad sätetes määratud kausta.\n"
 "Salvestusi juhitakse tegumiribalt."
 
+msgid "Screen capture requires a Wayland session with layer shell"
+msgstr "Ekraani salvestamine nõuab Waylandi sessiooni layer shell-iga"
+
+msgid "No screen available"
+msgstr "Ühtegi ekraani pole saadaval"
+
+msgid "Capture failed"
+msgstr "Ekraani püüdmine ebaõnnestus"
+
+msgid "Capture was interrupted"
+msgstr "Püüdmine katkestati"
+
+msgid "Screen recording"
+msgstr "Ekraani salvestamine"
+
+msgid "Saving as MP4 because no WebM hardware encoder is available."
+msgstr ""
+"Salvestamine MP4 vormingusse, kuna WebM riistvaraline kodeerija pole "
+"saadaval."
+
+msgid "--delay needs a value"
+msgstr "--delay vajab väärtust"
+
+msgid "invalid delay: {value}"
+msgstr "vigane viivitus: {value}"
+
+msgid "delay must be at most {max} seconds"
+msgstr "viivitus peab olema kuni {max} sekundit"
+
+msgid "--target needs a value"
+msgstr "--target vajab väärtust"
+
+msgid "unknown option: {option}"
+msgstr "tundmatu suvand: {option}"
+
+msgid "--target needs --screenshot or --record"
+msgstr "--target vajab --screenshot või --record"
+
+msgid "unknown target: {target}"
+msgstr "tundmatu sihtmärk: {target}"
+
+msgid "Drag to select an area"
+msgstr "Lohista ala valimiseks"
+
+msgid "Start Recording"
+msgstr "Salvestuse algus"
+
+msgid "Capture"
+msgstr "Salvesta"
+
 msgid "Display"
 msgstr "Ekraan"
+
+msgid "Screenshot"
+msgstr "Ekraanipilt"
+
+msgid "Record"
+msgstr "Salvesta"
 
 msgid "Capture options"
 msgstr "Püüdmise valikud"
@@ -231,3 +248,150 @@ msgstr "Viivitus (sekundit)"
 
 msgid "Audio"
 msgstr "Heli"
+
+msgid "Cancel"
+msgstr "Tühista"
+
+msgid "Finding windows…"
+msgstr "Akende otsimine…"
+
+msgid "Window discovery was interrupted"
+msgstr "Akende tuvastamine katkestati"
+
+msgid "No windows available"
+msgstr "Akende pole saadaval"
+
+msgid "Bad GetState reply"
+msgstr "Vale GetState vastus"
+
+msgid "A screen recording is already running"
+msgstr "Ekraanisalvestus juba käib"
+
+msgid "Missing session object"
+msgstr "Seansi objekt puudub"
+
+msgid "Missing display connector"
+msgstr "Ekraani ühenduslüli puudub"
+
+msgid "Missing stream object"
+msgstr "Voo objekt puudub"
+
+msgid "Capture source disappeared"
+msgstr "Hõiveallikas kadus"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire voog pole saadaval"
+
+msgid "Missing video pipeline"
+msgstr "Videotoru puudub"
+
+msgid "Missing video output"
+msgstr "Videoväljund puudub"
+
+msgid "Missing crop filter"
+msgstr "Kärpimisfilter puudub"
+
+msgid "Missing video canvas"
+msgstr "Videolõuend puudub"
+
+msgid "Missing crop input"
+msgstr "Kärpimise sisend puudub"
+
+msgid "Untitled window"
+msgstr "Pealkirjata aken"
+
+msgid "The selected window was closed"
+msgstr "Valitud aken on suletud"
+
+msgid "Could not encode WebP screenshot"
+msgstr "WebP-ekraanipilti ei saanud kodeerida"
+
+msgid "Invalid window list"
+msgstr "Kehtetu aknaloend"
+
+msgid "Capture cancelled"
+msgstr "Tõmmise tühistamine"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire'i kaader pole saadaval"
+
+msgid "Invalid window crop"
+msgstr "Akna lõige on vigane"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kaader ületab püüdmise piirangu"
+
+msgid "Invalid window stride"
+msgstr "Sobimatu akna samm"
+
+msgid "Missing capture pipeline"
+msgstr "Salvestus kanal puudub"
+
+msgid "Missing frame sink"
+msgstr "Sihtkoht kaadrite jaoks puudub"
+
+msgid "No frame format"
+msgstr "Pole kaadri formaati"
+
+msgid "No frame"
+msgstr "Pole kaadrit"
+
+msgid "Invalid capture region"
+msgstr "Sobimatu salvestuspiirkond"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire kaader on katkestatud"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Akna püüdmine ei ole selles komposiitoris saadaval"
+
+msgid "Window capture unavailable"
+msgstr "Akna püüdmine pole saadaval"
+
+msgid "Screen capture unavailable"
+msgstr "Ekraani püüdmine pole saadaval"
+
+msgid "The selected screen is unavailable"
+msgstr "Valitud ekraan pole saadaval"
+
+msgid "Image capture unavailable"
+msgstr "Pildi püüdmine pole saadaval"
+
+msgid "Shared memory unavailable"
+msgstr "Jagatud mälu pole saadaval"
+
+msgid "Source exceeds capture size limit"
+msgstr "Allikas ületab püüdmise suuruse piiri"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Allikas ületab vähese mäluga eelvaate piiri"
+
+msgid "Unsupported capture format"
+msgstr "Toetamata püüdmisformaat"
+
+msgid "Capture stopped"
+msgstr "Püüdmine on peatunud"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Püüdmise puhvrit ei saa eraldada"
+
+msgid "Cannot map capture buffer"
+msgstr "Püüdmise puhvrit ei saa kaardistada"
+
+msgid "Unsupported capture transform"
+msgstr "Toetamata püüdmisteisendus"
+
+msgid "Cancelled"
+msgstr "Tühistatud"
+
+msgid "Capture timed out"
+msgstr "Püüdmine aegus"
+
+msgid "Wayland disconnected"
+msgstr "Wayland on lahutatud"
+
+msgid "Screen Capture"
+msgstr "Ekraani salvestamine"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Tee ekraanipilt või salvesta ekraan"

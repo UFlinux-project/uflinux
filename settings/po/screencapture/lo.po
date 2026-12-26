@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ຊ່ອງຫວ່າງລະຫວ່າງໜ້າຕ່າງຕ້ອງຢູ່ລະຫວ່າງ 0 ຫາ 128 ພິກເຊວ"
 
+msgid "Incoming"
+msgstr "ກຳລັງເຂົ້າມາ"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "ການຄົ້ນຫາບໍລິການ Bluetooth ຕ້ອງການ sdptool"
 
@@ -69,6 +72,18 @@ msgstr "ໜ່ວຍ"
 msgid "Area"
 msgstr "ພື້ນທີ່"
 
+msgid "No audio"
+msgstr "ບໍ່ມີສຽງ"
+
+msgid "System output"
+msgstr "ສຽງອອກລະບົບ"
+
+msgid "Microphone"
+msgstr "ໄມໂຄຣໂຟນ"
+
+msgid "System output and microphone"
+msgstr "ສຽງອອກລະບົບ ແລະ ໄມໂຄຣໂຟນ"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "ເລືອກ ປະຢັດພະລັງງານ ພົງດຸນ ຫຼື ປະສິດທິພາບ"
 
@@ -90,14 +105,84 @@ msgstr "ເລືອກ boot_menu ເປັນ menu ຫຼື hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "ການຕັ້ງຄ່າເລີ່ມລະບົບກຳລັງບ່າວໜ້າຍ"
 
+msgid "Missing video bus"
+msgstr "ຂາດຖະໜົນວີດີໂອ"
+
+msgid "Video pipeline timed out"
+msgstr "ເວລາໂຄງການວີດີໂອໝົດແລ້ວ"
+
+msgid "No video received"
+msgstr "ບໍ່ໄດ້ຮັບວີດີໂອ"
+
+msgid "{program} is not installed"
+msgstr "ບໍ່ໄດ້ຕິດຕັ້ງ {program}"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "ຂາດໂຟລເດີນຳ PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "ບໍ່ສາມາດເຊື່ອມຕໍ່ PipeWire ໄດ້: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "ບໍ່ສາມາດເລີ່ມຕົວບັນທຶກ: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "ໂປຣແກຣມບັນທຶກບໍ່ໄດ້ຂຽນວີດີໂອເລີຍ"
+
+msgid "Recorder failed (exit {code})"
+msgstr "ຕົວບັນທຶກບໍ່ຜ່ານ (ອອກ {code})"
 
 msgid "Recording was interrupted"
 msgstr "ການບັນທຶກໜ້າຈໍຖືກຢຸດກາງຄັນ"
 
 msgid "Recorder exited before the request finished"
 msgstr "ໂປຣແກຣມຈັບພາບສິ້ນສຸດລົງກ່ອນທີ່ການຮ້ອງຂໍຈະສຳເລັດ"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "ການຕອບກັບຂອງຕົວບັນທຶກທີ່ບໍ່ຄາດຄິດ: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - ພາບໜ້າຈໍ ແລະ ການບັນທຶກໜ້າຈໍ\n"
+"\n"
+"ການໃຊ້ງານ:\n"
+"                                                   uflinux-screencapture "
+"[options]                ສະແດງຕົວເລືອກການຈັບພາບ\n"
+"                                                   uflinux-screencapture --"
+"screenshot [options]   ຖ່າຍພາບໜ້າຈໍ\n"
+"                                                   uflinux-screencapture --"
+"record [options]       ເລີ່ມບັນທຶກ\n"
+"\n"
+"ຕົວເລືອກ:\n"
+"                                   --target screen|window|area   "
+"ເລືອກເປົ້າໝາຍຈັບພາບ (ຄ່າທຳນຽມ: ຈາກການຕັ້ງຄ່າ)\n"
+"                                   --delay SECONDS               "
+"ລ່າຊ້າເພີ່ມເຕີມກ່ອນຈັບພາບ (ສູງສຸດ 30)\n"
+"                                   --stop                        "
+"ຢຸດການບັນທຶກທີ່ກຳລັງໃຊ້ງານ\n"
+"                                   --silent                      "
+"ບໍ່ສະແດງການແຈ້ງເຕືອນເມື່ອລົ້ມເຫຼວ\n"
+"                                   -h, --help                    ສະແດງວິທີໃຊ້ນີ້\n"
+"\n"
+"ພາບໜ້າຈໍ ແລະ ວິດີໂອທີ່ບັນທຶກ ໃຊ້ໂຟນເດີທີ່ກຳນົດໃນ ການຕັ້ງຄ່າ.\n"
+"ຄວບຄຸມການບັນທຶກຈາກແຖບໜ້າວຽກ."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "ການຈັບພາບໜ້າຈໍຕ້ອງການເຊສຊັນ Wayland ທີ່ມີ layer shell"
@@ -121,19 +206,26 @@ msgstr "ກຳລັງບັນທຶກເປັນ MP4 ເນື່ອງຈ�
 msgid "--delay needs a value"
 msgstr "--delay ຕ້ອງການຄ່າ"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "ຊ່ວງເວລາຊ້າບໍ່ຖືກຕ້ອງ: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "ຄ່າຊ້າຕ້ອງບໍ່ເກີນ {max} ວິນາທີ"
 
 msgid "--target needs a value"
 msgstr "--target ຕ້ອງການຄ່າ"
 
+msgid "unknown option: {option}"
+msgstr "ບໍ່ຮູ້ຈັກຕົວເລືອກ: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target ຕ້ອງການ --screenshot ຫຼື --record"
+
+msgid "unknown target: {target}"
+msgstr "ເປົ້າໝາຍບໍ່ຮູ້ຈັກ: {target}"
+
+msgid "Drag to select an area"
+msgstr "ລາກເພື່ອເລືອກພື້ນທີ່"
 
 msgid "Start Recording"
 msgstr "ເລີ່ມການຈັບພາບ"
@@ -142,85 +234,15 @@ msgstr "ເລີ່ມການຈັບພາບ"
 msgid "Capture"
 msgstr "ບັນທຶກ"
 
+msgid "Display"
+msgstr "ຈໍສະແດງຜົນ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "ຮູບໜ້າຈໍ"
 
 msgid "Record"
 msgstr "ຈັບພາບ"
-
-msgid "Drag to select an area"
-msgstr "ລາກເພື່ອເລືອກພື້ນທີ່"
-
-msgid "Finding windows…"
-msgstr "ກຳລັງຊອກຫາໜ່ວຍ…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "ຍົກເລີກ"
-
-msgid "No windows available"
-msgstr "ບໍ່ມີໜ່ວຍໃຫ້ໃຊ້"
-
-msgid "Bad GetState reply"
-msgstr "ຄຳຕອບຈາກ GetState ບໍ່ຖືກຕ້ອງ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "ການຈັບພາບໜ້າຈໍ"
-
-msgid "Take a screenshot or record the screen"
-msgstr "ຈັບຮູບໜ້າຈໍ ຫຼື ຈັບພາບໜ້າຈໍ"
-
-msgid "No audio"
-msgstr "ບໍ່ມີສຽງ"
-
-msgid "System output"
-msgstr "ສຽງອອກລະບົບ"
-
-msgid "Microphone"
-msgstr "ໄມໂຄຣໂຟນ"
-
-msgid "System output and microphone"
-msgstr "ສຽງອອກລະບົບ ແລະ ໄມໂຄຣໂຟນ"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - ພາບໜ້າຈໍ ແລະ ການບັນທຶກໜ້າຈໍ\n"
-"\n"
-"ການໃຊ້ງານ:\n"
-"                                                   uflinux-screencapture [options]                ສະແດງຕົວເລືອກການຈັບພາບ\n"
-"                                                   uflinux-screencapture --screenshot [options]   ຖ່າຍພາບໜ້າຈໍ\n"
-"                                                   uflinux-screencapture --record [options]       ເລີ່ມບັນທຶກ\n"
-"\n"
-"ຕົວເລືອກ:\n"
-"                                   --target screen|window|area   ເລືອກເປົ້າໝາຍຈັບພາບ (ຄ່າທຳນຽມ: ຈາກການຕັ້ງຄ່າ)\n"
-"                                   --delay SECONDS               ລ່າຊ້າເພີ່ມເຕີມກ່ອນຈັບພາບ (ສູງສຸດ 30)\n"
-"                                   --stop                        ຢຸດການບັນທຶກທີ່ກຳລັງໃຊ້ງານ\n"
-"                                   --silent                      ບໍ່ສະແດງການແຈ້ງເຕືອນເມື່ອລົ້ມເຫຼວ\n"
-"                                   -h, --help                    ສະແດງວິທີໃຊ້ນີ້\n"
-"\n"
-"ພາບໜ້າຈໍ ແລະ ວິດີໂອທີ່ບັນທຶກ ໃຊ້ໂຟນເດີທີ່ກຳນົດໃນ ການຕັ້ງຄ່າ.\n"
-"ຄວບຄຸມການບັນທຶກຈາກແຖບໜ້າວຽກ."
-
-msgid "Display"
-msgstr "ຈໍສະແດງຜົນ"
 
 msgid "Capture options"
 msgstr "ຕົວເລືອກການຈັບພາບ"
@@ -233,3 +255,152 @@ msgstr "ລ່າຊ້າ (ວິນາທີ)"
 
 msgid "Audio"
 msgstr "ສຽງ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "ຍົກເລີກ"
+
+msgid "Finding windows…"
+msgstr "ກຳລັງຊອກຫາໜ່ວຍ…"
+
+msgid "Window discovery was interrupted"
+msgstr "ການຄົ້ນຫາປ່ອງຢ້ຽມຖືກຂັດຂວາງ"
+
+msgid "No windows available"
+msgstr "ບໍ່ມີໜ່ວຍໃຫ້ໃຊ້"
+
+msgid "Bad GetState reply"
+msgstr "ຄຳຕອບຈາກ GetState ບໍ່ຖືກຕ້ອງ"
+
+msgid "A screen recording is already running"
+msgstr "ກຳລັງມີການບັນທຶກໜ້າຈໍເຮັດວຽກຢູ່ແລ້ວ"
+
+msgid "Missing session object"
+msgstr "ບໍ່ພົບວັດຖຸຂອງວາລະ"
+
+msgid "Missing display connector"
+msgstr "ຂາດຕົວເຊື່ອມຕໍ່ຈໍ"
+
+msgid "Missing stream object"
+msgstr "ບໍ່ພົບວັດຖຸຂອງກະແສ"
+
+msgid "Capture source disappeared"
+msgstr "ແຫຼ່ງຈັບພາບຫາຍໄປ"
+
+msgid "PipeWire stream unavailable"
+msgstr "ສະຕຣີມ PipeWire ບໍ່ມີໃຫ້ໃຊ້"
+
+msgid "Missing video pipeline"
+msgstr "ຂາດໂຄງຮ່າງວິດີໂອ"
+
+msgid "Missing video output"
+msgstr "ຂາດຂໍ້ມູນອອກວິດີໂອ"
+
+msgid "Missing crop filter"
+msgstr "ຂາດຕົວກອງຕັດພາບ"
+
+msgid "Missing video canvas"
+msgstr "ຂາດຜ້າໃຈບຸນວິດີໂອ"
+
+msgid "Missing crop input"
+msgstr "ຂາດອິນພຸດຕັດພາບ"
+
+msgid "Untitled window"
+msgstr "ປ່ອງຢ້ຽມບໍ່ມີຊື່"
+
+msgid "The selected window was closed"
+msgstr "ໜ້າຕ່າງທີ່ເລືອກໄດ້ປິດໄປແລ້ວ"
+
+msgid "Could not encode WebP screenshot"
+msgstr "ບັນທຶກພາບໜ້າຈໍ WebP ບໍ່ໄດ້"
+
+msgid "Invalid window list"
+msgstr "ລາຍການປ່ອງຢ້ຽມບໍ່ຖືກຕ້ອງ"
+
+msgid "Capture cancelled"
+msgstr "ການຈັບພາບຖືກຍົກເລີກ"
+
+msgid "PipeWire frame unavailable"
+msgstr "ບໍ່ພົບໂຟຣມ PipeWire"
+
+msgid "Invalid window crop"
+msgstr "ການຕັດຂອບປ່ອງຢ້ຽມບໍ່ຖືກຕ້ອງ"
+
+msgid "Frame exceeds capture limit"
+msgstr "ໂຟຣມເກີນຂອບເຂດການຈັບພາບ"
+
+msgid "Invalid window stride"
+msgstr "ຂັ້ນຕອນຂອງໜ້າຕ່າງບໍ່ຖືກຕ້ອງ"
+
+msgid "Missing capture pipeline"
+msgstr "ຂາດໂຄງການຈັບໜ້າຈໍ"
+
+msgid "Missing frame sink"
+msgstr "ຂາດຕົວຮັບໂຟຣມ"
+
+msgid "No frame format"
+msgstr "ບໍ່ມີຮູບແບບໂຟຣມ"
+
+msgid "No frame"
+msgstr "ບໍ່ມີໂຟຣມ"
+
+msgid "Invalid capture region"
+msgstr "ເຂດຈັບໜ້າຈໍບໍ່ຖືກຕ້ອງ"
+
+msgid "Truncated PipeWire frame"
+msgstr "ໂຟຣມ PipeWire ຖືກຕັດ"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "ການຈັບພາບໜ້າຕ່າງບໍ່ມີໃນ compositor ນີ້"
+
+msgid "Window capture unavailable"
+msgstr "ການຈັບພາບໜ້າຕ່າງໃຊ້ບໍ່ໄດ້"
+
+msgid "Screen capture unavailable"
+msgstr "ການຈັບພາບໜ້າຈໍໃຊ້ບໍ່ໄດ້"
+
+msgid "The selected screen is unavailable"
+msgstr "ໜ້າຈໍທີ່ເລືອກໃຊ້ບໍ່ໄດ້"
+
+msgid "Image capture unavailable"
+msgstr "ການຈັບພາບຮູບພາບໃຊ້ບໍ່ໄດ້"
+
+msgid "Shared memory unavailable"
+msgstr "ໜ່ວຍຄວາມຈໍາຮ່ວມໃຊ້ບໍ່ໄດ້"
+
+msgid "Source exceeds capture size limit"
+msgstr "ແຫຼ່ງຂໍ້ມູນກວ້າງເກີນຂີດຈຳກັດຂະໜາດການບັນທຶກ"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "ແຫຼ່ງຂໍ້ມູນກວ້າງເກີນຂີດຈຳກັດການເບິ່ງລ່ວງໜ້າແບບໃຊ້ໜ່ວຍຄວາມຈຳໜ້ອຍ"
+
+msgid "Unsupported capture format"
+msgstr "ຮູບແບບການຈັບພາບທີ່ບໍ່ຮອງຮັບ"
+
+msgid "Capture stopped"
+msgstr "ການຈັບພາບຖືກຢຸດ"
+
+msgid "Cannot allocate capture buffer"
+msgstr "ບໍ່ສາມາດຈອງບັບເຟີການບັນທຶກໄດ້"
+
+msgid "Cannot map capture buffer"
+msgstr "ບໍ່ສາມາດເຊື່ອມບັບເຟີການບັນທຶກໄດ້"
+
+msgid "Unsupported capture transform"
+msgstr "ການແປງການຈັບພາບທີ່ບໍ່ຮອງຮັບ"
+
+msgid "Cancelled"
+msgstr "ຍົກເລີກແລ້ວ"
+
+msgid "Capture timed out"
+msgstr "ການຈັບພາບໝົດເວລາ"
+
+msgid "Wayland disconnected"
+msgstr "Wayland ຖືກຕັດການເຊື່ອມຕໍ່"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "ການຈັບພາບໜ້າຈໍ"
+
+msgid "Take a screenshot or record the screen"
+msgstr "ຈັບຮູບໜ້າຈໍ ຫຼື ຈັບພາບໜ້າຈໍ"

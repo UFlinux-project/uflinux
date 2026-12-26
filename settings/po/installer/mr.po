@@ -24,6 +24,9 @@ msgstr "इन्स्टॉलर विनंती खूप मोठी �
 msgid "Another UFlinux installation is already running"
 msgstr "दुसरी UFlinux स्थापना आधीच चालू आहे"
 
+msgid "Drive is in use"
+msgstr "ड्राइव्ह वापरात आहे"
+
 msgid "Unsupported drive"
 msgstr "असमर्थित ड्राइव्ह"
 
@@ -32,9 +35,6 @@ msgstr "ड्राइव्ह फक्त वाचनासाठी आह
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "ड्राइव्हमध्ये माउंट केलेली फाइलसिस्टम किंवा लाइव्ह मीडिया आहे"
-
-msgid "Drive is in use"
-msgstr "ड्राइव्ह वापरात आहे"
 
 msgid "Could not verify drive availability"
 msgstr "ड्राइव्हची उपलब्धता सत्यापित करता आली नाही"
@@ -92,6 +92,9 @@ msgstr "सिस्टम पॅकेजेस आणि बूटलोडर
 
 msgid "Finishing installation"
 msgstr "इन्स्टॉलेशन पूर्ण करत आहे"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "इन्स्टॉलेशनचे फाइलसिस्टम अमाउंट करता आले नाही"
 
 msgid "Installation complete"
 msgstr "इन्स्टॉलेशन पूर्ण झाले"
@@ -176,8 +179,8 @@ msgstr "PReP पार्टिशन (8 MiB) आणि बूट फाइल�
 msgid "New partitions"
 msgstr "नवीन पार्टिशन"
 
-msgid "remaining space"
-msgstr "उर्वरित जागा"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM थिन पूल (उरलेली जागा)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "इन्स्टॉलेशन आणि स्वॅपनंतरची अंदाजित मोकळी जागा"
@@ -195,15 +198,17 @@ msgstr "कीबोर्ड लेआउट"
 msgid "Account"
 msgstr "खाते"
 
+msgid "Personalize your desktop"
+msgstr "तुमचे डेस्कटॉप वैयक्तिक करा"
+
+msgid "Light"
+msgstr "उजळ"
+
+msgid "Dark"
+msgstr "गडद"
+
 msgid "None"
 msgstr "काहिच नाही"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA ड्रायव्हर डाउनलोड करेल. वापरण्यासाठी सेटअपनंतर रीस्टार्ट करा. स्टॉक "
-"कर्नल बूट मेनूमध्ये उपलब्ध राहतो."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -297,6 +302,44 @@ msgstr "सॉफ्टवेअर वगळले"
 msgid "Could not install optional software"
 msgstr "ऐच्छिक सॉफ्टवेअर इन्स्टॉल करता आले नाही"
 
+msgid "Photography & Design"
+msgstr "छायाचित्रण आणि डिझाइन"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft आणि VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "मांडणी आणि प्रकाशन"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft आणि PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "व्हिडिओ, ॲनिमेशन आणि ऑडिओ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft आणि LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft आणि OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD आणि निर्मिती"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft आणि MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft आणि Blender"
+
+msgid "Office and Productivity"
+msgstr "कार्यालय आणि उत्पादकता"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft आणि NoteCraft"
+
 msgid "Development"
 msgstr "डेव्हलपमेंट"
 
@@ -383,6 +426,15 @@ msgstr "पासवर्ड"
 msgid "Repeat password"
 msgstr "पासवर्ड पुन्हा लिहा"
 
+msgid "Desktop layout"
+msgstr "डेस्कटॉप मांडणी"
+
+msgid "Theme"
+msgstr "थीम"
+
+msgid "Color mode"
+msgstr "रंग मोड"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "नाही"
@@ -454,6 +506,15 @@ msgstr "↑↓ हलवा · ←→ बदला · Enter/Space सक्र�
 msgid "English installer · selected language will be installed"
 msgstr "इंग्रजी इन्स्टॉलर · निवडलेली भाषा इन्स्टॉल केली जाईल"
 
+msgid "The live session is required"
+msgstr "लाइव्ह सत्र आवश्यक आहे"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui ला परस्परसंवादी टर्मिनल आवश्यक आहे"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "वापर: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "शोधा"
@@ -486,6 +547,9 @@ msgstr "नेटवर्कशी कनेक्ट होऊन"
 msgid "Network"
 msgstr "नेटवर्क"
 
+msgid "Steps"
+msgstr "पायऱ्या"
+
 msgid "Try UFlinux"
 msgstr "UFlinux वापरून पहा"
 
@@ -495,11 +559,14 @@ msgstr "UFlinux इन्स्टॉल न करता लाइव्ह ड
 msgid "Installation details"
 msgstr "इन्स्टॉलेशन तपशील"
 
-msgid "Steps"
-msgstr "पायऱ्या"
-
 msgid "Return to installer"
 msgstr "इन्स्टॉलरवर परत जा"
+
+msgid "Use defaults"
+msgstr "डीफॉल्ट वापरा"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux मांडणी आणि थीमसह गडद मोड"
 
 msgid "Power"
 msgstr "पावर"
@@ -623,7 +690,6 @@ msgstr "कनेक्शन तुटले"
 msgid "Remove"
 msgstr "नष्ट करा"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -636,6 +702,15 @@ msgstr "ही VPN कनेक्शन काढून टाकायची?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "[Interface] मूल्य संरचनेतून सापडत नाही"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "संरचनेत [Peer] मूल्य नाही"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "संरचनेत [Peer] एंडपॉइंट नाही"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] एंडपॉइंटमध्ये होस्ट नाही"
 
 msgid "Open"
 msgstr "उघडा"
@@ -652,7 +727,6 @@ msgstr "संरचना UTF-8 मजकूर असली पाहिजे
 msgid "The configuration file is too large"
 msgstr "संरचना फाइल खूप मोठी आहे"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -714,7 +788,6 @@ msgstr "Wi-Fi नेटवर्क सापडली नाहीत"
 msgid "No wired connections"
 msgstr "कोणतीही वायर्ड कनेक्शन्स नाहीत"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} नेटवर्क अजून यादीत नाही"
@@ -723,7 +796,6 @@ msgstr[1] "{count} नेटवर्क्स अजून यादीत न�
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi प्रमाणीकरण"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} शी कनेक्ट करा"
 
@@ -744,7 +816,6 @@ msgstr "ओपन नेटवर्कसाठी पासवर्ड रि
 msgid "Connection"
 msgstr "कनेक्शन"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -820,7 +891,6 @@ msgstr "अतिरिक्त मार्ग…"
 msgid "Forget this connection"
 msgstr "हे कनेक्शन विसरा"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -895,14 +965,12 @@ msgstr "मेट्रिक"
 msgid "Remove route"
 msgstr "मार्ग काढून टाका"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} {gateway} द्वारे · मेट्रिक {metric}"
 
 msgid "No active routes for this interface."
 msgstr "या इंटरफेससाठी कोणतेही सक्रिय मार्ग नाहीत."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -918,6 +986,15 @@ msgstr "प्रमाणपत्र किंवा खाजगी की �
 
 msgid "Cannot read certificate"
 msgstr "प्रमाणपत्र वाचता आले नाही"
+
+msgid "Certificate must be PEM text"
+msgstr "प्रमाणपत्र PEM गद्य असले पाहिजे"
+
+msgid "Certificate file is too large"
+msgstr "प्रमाणपत्र फाइल खूप मोठी आहे"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "प्रमाणपत्र/की आयात करता येत नाही; 128 KiB पेक्षा लहान PEM फाइल वापरा"
 
 msgid "Enterprise Wi-Fi"
 msgstr "एंटरप्राइज Wi-Fi"
@@ -999,6 +1076,13 @@ msgstr "स्कॅन करण्यापूर्वी Wi-Fi चालू 
 msgid "Connection disappeared"
 msgstr "जोडणी अपयशी"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ने {name} साठी {key} नाकारले. आधीचे फील्ड लागू झाले असू शकतात; "
+"कनेक्शन तपासा."
+
 msgid "Not a networking operation"
 msgstr "जाळे कार्य नाही"
 
@@ -1011,6 +1095,12 @@ msgstr "ओळख पटवणे आवश्यक"
 msgid "Invalid desktop preferences"
 msgstr "अवैध डेस्कटॉप प्राधान्ये"
 
+msgid "Invalid window rule"
+msgstr "अवैध विंडो नियम"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "अवैध किंवा डुप्लिकेट कीबोर्ड शॉर्टकट"
+
 msgid "Missing parent directory"
 msgstr "मूळ फोल्डर गहाळ आहे"
 
@@ -1022,6 +1112,9 @@ msgstr "कोणत्याही जोडलेल्या डिस्प�
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "विंडो अंतरे 0 ते 128 पिक्सेल दरम्यान असली पाहिजेत"
+
+msgid "Incoming"
+msgstr "आवक"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth सेवा शोधण्यासाठी sdptool आवश्यक आहे"
@@ -1089,6 +1182,15 @@ msgstr "boot_menu साठी menu किंवा hidden निवडा"
 msgid "Boot configuration has not been read yet"
 msgstr "बूट संरचना व्यस्त आहे"
 
+msgid "Limited connectivity"
+msgstr "मर्यादित कनेक्टिव्हिटी"
+
+msgid "Disconnecting…"
+msgstr "डिस्कनेक्ट होत आहे…"
+
+msgid "Unknown"
+msgstr "अपरिचित"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf अनुपलब्ध"
 
@@ -1101,15 +1203,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "ऑडिओ अनुपलब्ध आहे"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · मर्यादित कनेक्टिव्हिटी"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} शी जोडत आहे"
 
@@ -1119,31 +1218,35 @@ msgstr "ऑडिओ उपलब्ध नाही"
 msgid "Sound muted"
 msgstr "आवाज"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "आवाज {volume}%"
 
 msgid "External power"
 msgstr "बाह्य पॉवर"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "बॅटरी {percent}% · चार्ज होत आहे"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "बॅटरी {percent}% · डिस्चार्ज होत आहे"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "बॅटरी {percent}% · पूर्ण चार्ज"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "बॅटरी {percent}% · चार्ज होत नाही"
 
 msgid "Battery level unavailable"
 msgstr "बॅटरी पातळी उपलब्ध नाही"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ही सेटिंग या उपकरण प्रकारासाठी उपलब्ध नाही"
+
+msgid "Pointer speed is out of range"
+msgstr "पॉइंटर वेग श्रेणीबाहेर"
+
+msgid "Scroll speed is out of range"
+msgstr "स्क्रोल वेग श्रेणीबाहेर"
 
 msgid "Incomplete split"
 msgstr "अपूर्ण विभाजन"
@@ -1292,8 +1395,14 @@ msgstr "अवैध प्रदर्शन प्रमाण, दिशा �
 msgid "Choose an advertised display mode"
 msgstr "जाहिर केलेला प्रदर्शन मोड निवडा"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "या कंपोझिटरवर VRR नियंत्रण उपलब्ध नाही"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR सुरू करण्यापूर्वी 6-बिट रंग बंद करा"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "विनंती केलेला रंग मोड या डिस्प्लेवर उपलब्ध नाही"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "या कनेक्शनसाठी कोणतेही Adaptive-Sync मोड उपलब्ध नाहीत."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID मध्ये 1–32 बाइट असले पाहिजेत"
@@ -1330,6 +1439,12 @@ msgstr "VPN जोडणीला कमाल 64 अक्षरांचे �
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN एंडपॉइंट वैध यजमान नाव किंवा पत्ता नाही"
+
+msgid "{key} is not a valid value"
+msgstr "{key} हे वैध मूल्य नाही"
+
+msgid "The configuration is missing {required}"
+msgstr "संरचनेत {required} नाही"
 
 msgid "Not a VPN action"
 msgstr "VPN क्रिया नाही"
@@ -1397,6 +1512,9 @@ msgstr "निरीक्षक हार्डवेअर प्रवेश�
 msgid "Invalid monitor request"
 msgstr "अवैध मोड"
 
+msgid "Monitor operation failed ({status})"
+msgstr "मॉनिटर क्रिया अयशस्वी ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "निरीक्षकाने अवैध तेजस्विता श्रेणी परत केली"
 
@@ -1408,8 +1526,18 @@ msgstr "मॉनिटरने संपूर्ण क्षमता या
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "या वैशिष्ट्यासाठी निरीक्षक लिहिले जाणारे नियंत्रण देत नाही"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "लिहिल्यानंतर मॉनिटरने {actual} नोंदवले"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "मूल्य समर्थित निरीक्षक नियंत्रण श्रेणीबाहेर आहे"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST वर DDC/CI प्रतिसाद नाही. मॉनिटरची DDC/CI सेटिंग तपासा किंवा "
+"थेट कनेक्शन वापरून पहा."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "मॉनिटर डिस्कनेक्ट झाला किंवा त्याची ओळख बदलली"
@@ -1426,11 +1554,17 @@ msgstr "प्रोफाइलमध्ये दुहेरी निरी�
 msgid "The profile contains a feature that cannot be restored"
 msgstr "प्रोफाइलमध्ये असे वैशिष्ट्य जे पूर्ववत करता येत नाही"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} अनुपलब्ध आहे"
+
 msgid "A driver operation is already running"
 msgstr "सेटिंग्ज सेवा आधीच चालू आहे"
 
 msgid "PC setup is not pending"
 msgstr "संगणक सेटअप प्रलंबित नाही"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "ग्राफिक्स ड्रायव्हर बूट कर्नल आवृत्ती वाचता आली नाही"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "x86_64 वर NVIDIA initramfs तयार करण्यासाठी root हवा"
@@ -1438,11 +1572,17 @@ msgstr "x86_64 वर NVIDIA initramfs तयार करण्यासाठ�
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA कर्नेल सापडत नाही"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "बूट कर्नेल {version} साठी जुळणारी इन्स्टॉल केलेली मॉड्यूल नाहीत"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "अवैध घटक सेवा किंवा मार्ग"
 
 msgid "Invalid initramfs path"
 msgstr "अवैध घटक सेवा किंवा मार्ग"
+
+msgid "Missing graphics driver initramfs"
+msgstr "ग्राफिक्स ड्रायव्हर initramfs गहाळ"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA बूट नोंदी स्थानांतरित करण्यासाठी root हवा"
@@ -1462,6 +1602,20 @@ msgstr "बूट मेनू निर्मात्याने नोंद
 msgid "The package database is unreadable"
 msgstr "पॅकेज डेटाबेस वाचता येत नाही"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "ग्राफिक्स ड्रायव्हर बदलण्यासाठी इन्स्टॉल केलेले x86_64 सिस्टम आवश्यक आहे"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA सापडलेल्या प्रत्येक NVIDIA ग्राफिक्स कार्डला पाठिंबा देत नाही"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER अद्याप सापडलेल्या प्रत्येक NVIDIA ग्राफिक्स कार्डसाठी đủरक्षित नाही"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "निवडलेला ग्राफिक्स ड्रायव्हर पॅकेज रेपॉजिटरीमध्ये तात्पुरते अनुपलब्ध आहे"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard बूट नोंद सापडली नाही"
 
@@ -1479,6 +1633,12 @@ msgstr "बूट नोंदी वाचता आल्या नाही�
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "कर्नलने या GPU साठी अनलॉक कळवले नाही"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ने क्रिया नाकारली"
+
+msgid "{executable} timed out"
+msgstr "{executable} चा वेळ संपला"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "या कार्यासाठी अधिकार नियम परिभाषित केलेला नाही"
@@ -1563,6 +1723,42 @@ msgstr "सिस्टम ऊर्जा प्रतिबंधक तपा
 
 msgid "A running application is blocking this power action"
 msgstr "चालू असलेले अनुप्रयोग ही ऊर्जा क्रिया रोखत आहे"
+
+msgid "The driver refused the power limit"
+msgstr "ड्रायव्हरने पॉवर मर्यादा नाकारली"
+
+msgid "Could not read back the power limit"
+msgstr "पॉवर मर्यादा परत वाचता आली नाही"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "हार्डवेअरने विनंती केलेली पॉवर मर्यादा ठेवली नाही"
+
+msgid "Power limits are busy"
+msgstr "पॉवर मर्यादा व्यस्त आहेत"
+
+msgid "This power limit is no longer available"
+msgstr "ही पॉवर मर्यादा आता उपलब्ध नाही"
+
+msgid "There is no original power limit to restore"
+msgstr "पुनर्स्युजित करण्यासाठी मूळ पॉवर मर्यादा नाही"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "विनंती केलेली पॉवर मर्यादा समायोज्य श्रेणीबाहेर"
+
+msgid "Could not save the original power limit"
+msgstr "मूळ पॉवर मर्यादा जतन करता आली नाही"
+
+msgid "The power management tool failed"
+msgstr "पॉवर व्यवस्थापन साधन अयशस्वी"
+
+msgid "The power management tool timed out"
+msgstr "पॉवर व्यवस्थापन साधनाची वेळ संपली"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU ड्रायव्हर अनुपलब्ध"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} हे संरचित केलेले छपाईयंत्र नाही"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "या प्रतिमेत CUPS चाचणी पान नाही"
@@ -1669,110 +1865,21 @@ msgstr "वापरकर्ता काढला, पण काही फा�
 msgid "Install UFlinux on this computer"
 msgstr "या संगणकावर UFlinux इन्स्टॉल करा"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ही सेटिंग या उपकरण प्रकारासाठी उपलब्ध नाही"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind प्रवेश सत्र आवश्यक आहे"
 
-msgid "Pointer speed is out of range"
-msgstr "पॉइंटर वेग श्रेणीबाहेर"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "लाइव्ह इन्स्टॉलर अप्रत्याशितपणे बंद झाला. डेस्कटॉप सुरू होत आहे."
 
-msgid "Scroll speed is out of range"
-msgstr "स्क्रोल वेग श्रेणीबाहेर"
+#~ msgid "remaining space"
+#~ msgstr "उर्वरित जागा"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "ग्राफिक्स ड्रायव्हर बूट कर्नल आवृत्ती वाचता आली नाही"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA ड्रायव्हर डाउनलोड करेल. वापरण्यासाठी सेटअपनंतर रीस्टार्ट करा. स्टॉक "
+#~ "कर्नल बूट मेनूमध्ये उपलब्ध राहतो."
 
-msgid "Missing graphics driver initramfs"
-msgstr "ग्राफिक्स ड्रायव्हर initramfs गहाळ"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "ग्राफिक्स ड्रायव्हर बदलण्यासाठी इन्स्टॉल केलेले x86_64 सिस्टम आवश्यक आहे"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA सापडलेल्या प्रत्येक NVIDIA ग्राफिक्स कार्डला पाठिंबा देत नाही"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER अद्याप सापडलेल्या प्रत्येक NVIDIA ग्राफिक्स कार्डसाठी đủरक्षित नाही"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "निवडलेला ग्राफिक्स ड्रायव्हर पॅकेज रेपॉजिटरीमध्ये तात्पुरते अनुपलब्ध आहे"
-
-msgid "The driver refused the power limit"
-msgstr "ड्रायव्हरने पॉवर मर्यादा नाकारली"
-
-msgid "Could not read back the power limit"
-msgstr "पॉवर मर्यादा परत वाचता आली नाही"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "हार्डवेअरने विनंती केलेली पॉवर मर्यादा ठेवली नाही"
-
-msgid "Power limits are busy"
-msgstr "पॉवर मर्यादा व्यस्त आहेत"
-
-msgid "This power limit is no longer available"
-msgstr "ही पॉवर मर्यादा आता उपलब्ध नाही"
-
-msgid "There is no original power limit to restore"
-msgstr "पुनर्स्युजित करण्यासाठी मूळ पॉवर मर्यादा नाही"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "विनंती केलेली पॉवर मर्यादा समायोज्य श्रेणीबाहेर"
-
-msgid "Could not save the original power limit"
-msgstr "मूळ पॉवर मर्यादा जतन करता आली नाही"
-
-msgid "The power management tool failed"
-msgstr "पॉवर व्यवस्थापन साधन अयशस्वी"
-
-msgid "The power management tool timed out"
-msgstr "पॉवर व्यवस्थापन साधनाची वेळ संपली"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU ड्रायव्हर अनुपलब्ध"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft आणि OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft आणि Blender"
-
-msgid "Photography & Design"
-msgstr "छायाचित्रण आणि डिझाइन"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft आणि VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "मांडणी आणि प्रकाशन"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft आणि PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "व्हिडिओ, ॲनिमेशन आणि ऑडिओ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft आणि LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD आणि निर्मिती"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft आणि MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "कार्यालय आणि उत्पादकता"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft आणि NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "अवैध विंडो नियम"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "अवैध किंवा डुप्लिकेट कीबोर्ड शॉर्टकट"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR सुरू करण्यापूर्वी 6-बिट रंग बंद करा"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "विनंती केलेला रंग मोड या डिस्प्लेवर उपलब्ध नाही"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "या कंपोझिटरवर VRR नियंत्रण उपलब्ध नाही"

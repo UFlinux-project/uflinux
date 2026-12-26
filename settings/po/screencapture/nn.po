@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Mellomrom i vindauge må vere mellom 0 og 128 pikslar"
 
+msgid "Incoming"
+msgstr "Innkommande"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Søk etter Bluetooth-tenester krev sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Vindauge"
 msgid "Area"
 msgstr "Område"
 
+msgid "No audio"
+msgstr "Ingen lyd"
+
+msgid "System output"
+msgstr "Systemutgang"
+
+msgid "Microphone"
+msgstr "Mikrofon"
+
+msgid "System output and microphone"
+msgstr "Systemutgang og mikrofon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Vel straumsparar, balansert eller yting"
 
@@ -91,14 +106,78 @@ msgstr "Vel menu eller hidden for boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Oppstartsoppsettet er oppteke"
 
+msgid "Missing video bus"
+msgstr "Videobuss manglar"
+
+msgid "Video pipeline timed out"
+msgstr "Videorøyr-tida er ute"
+
+msgid "No video received"
+msgstr "Ikkje noko video motteke"
+
+msgid "{program} is not installed"
+msgstr "{program} er ikkje installert"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "PipeWire-katalogen manglar"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Kan ikje kopla til PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Kan ikje starta opptakaren: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Opptaksprogrammet skreiv ikkje nokon video"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Opptakaren feila (utgang {code})"
 
 msgid "Recording was interrupted"
 msgstr "Videoopptaket blei avbrote"
 
 msgid "Recorder exited before the request finished"
 msgstr "Opptakaren avslutta før forespurnaden var ferdig"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Uventa svar frå opptaksprogrammet: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - skjerbilete og skjermopptak\n"
+"\n"
+"Bruk:\n"
+"  uflinux-screencapture [options]                Vis opptaksvelgaren\n"
+"  uflinux-screencapture --screenshot [options]   Ta eit skjerbilete\n"
+"  uflinux-screencapture --record [options]       Start eit opptak\n"
+"\n"
+"Val:\n"
+"  --target screen|window|area   Vel kva som skal takast opp (standard: frå "
+"innstillingane)\n"
+"  --delay SECONDS               Ekstra ventetid før opptaket (maks 30)\n"
+"  --stop                        Stopp det aktive opptaket\n"
+"  --silent                      Ikkje vis ei varsling ved feil\n"
+"  -h, --help                    Vis denne hjelpa\n"
+"\n"
+"Skjerbilete og opptak brukar mappa som er vald i Innstillingar.\n"
+"Styr opptaket frå oppgåvelinja."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Skjerropptak krev ein Wayland-økt med layer shell"
@@ -122,19 +201,26 @@ msgstr "Lagrar som MP4 fordi ingen WebM-hardwarekoder er tilgjengeleg."
 msgid "--delay needs a value"
 msgstr "--delay krev ein verdi"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "ugyldig forseinking: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "forsinkinga må vere på mest {max} sekund"
 
 msgid "--target needs a value"
 msgstr "--target krev ein verdi"
 
+msgid "unknown option: {option}"
+msgstr "ukjent val: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "--target krev --screenshot eller --record"
+
+msgid "unknown target: {target}"
+msgstr "ukjent mål: {target}"
+
+msgid "Drag to select an area"
+msgstr "Dra for å velje eit område"
 
 msgid "Start Recording"
 msgstr "Start opptak"
@@ -143,84 +229,14 @@ msgstr "Start opptak"
 msgid "Capture"
 msgstr "Fang"
 
+msgid "Display"
+msgstr "Skjerm"
+
 msgid "Screenshot"
 msgstr "Skjermbilete"
 
 msgid "Record"
 msgstr "Opptak"
-
-msgid "Drag to select an area"
-msgstr "Dra for å velje eit område"
-
-msgid "Finding windows…"
-msgstr "Søk etter vindauge…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Avbryt"
-
-msgid "No windows available"
-msgstr "Ingen vindauge tilgjengelege"
-
-msgid "Bad GetState reply"
-msgstr "Ugyldig svar frå GetState"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Skjermopptak"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Ta eit skjermbilete eller opptak av skjermen"
-
-msgid "No audio"
-msgstr "Ingen lyd"
-
-msgid "System output"
-msgstr "Systemutgang"
-
-msgid "Microphone"
-msgstr "Mikrofon"
-
-msgid "System output and microphone"
-msgstr "Systemutgang og mikrofon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - skjerbilete og skjermopptak\n"
-"\n"
-"Bruk:\n"
-"  uflinux-screencapture [options]                Vis opptaksvelgaren\n"
-"  uflinux-screencapture --screenshot [options]   Ta eit skjerbilete\n"
-"  uflinux-screencapture --record [options]       Start eit opptak\n"
-"\n"
-"Val:\n"
-"  --target screen|window|area   Vel kva som skal takast opp (standard: frå innstillingane)\n"
-"  --delay SECONDS               Ekstra ventetid før opptaket (maks 30)\n"
-"  --stop                        Stopp det aktive opptaket\n"
-"  --silent                      Ikkje vis ei varsling ved feil\n"
-"  -h, --help                    Vis denne hjelpa\n"
-"\n"
-"Skjerbilete og opptak brukar mappa som er vald i Innstillingar.\n"
-"Styr opptaket frå oppgåvelinja."
-
-msgid "Display"
-msgstr "Skjerm"
 
 msgid "Capture options"
 msgstr "Opptaksval"
@@ -233,3 +249,152 @@ msgstr "Ventetid (sekund)"
 
 msgid "Audio"
 msgstr "Lyd"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Avbryt"
+
+msgid "Finding windows…"
+msgstr "Søk etter vindauge…"
+
+msgid "Window discovery was interrupted"
+msgstr "Oppdaging av vindauge ble avbroten"
+
+msgid "No windows available"
+msgstr "Ingen vindauge tilgjengelege"
+
+msgid "Bad GetState reply"
+msgstr "Ugyldig svar frå GetState"
+
+msgid "A screen recording is already running"
+msgstr "Det køyrer allereie eit skjermopptak"
+
+msgid "Missing session object"
+msgstr "Sesjonsobjekt manglar"
+
+msgid "Missing display connector"
+msgstr "Skjermtilkopling manglar"
+
+msgid "Missing stream object"
+msgstr "Straumobjekt manglar"
+
+msgid "Capture source disappeared"
+msgstr "Opptakskilden forsvann"
+
+msgid "PipeWire stream unavailable"
+msgstr "PipeWire-strøm utilgjengeleg"
+
+msgid "Missing video pipeline"
+msgstr "Videorøyr manglar"
+
+msgid "Missing video output"
+msgstr "Videoutgang manglar"
+
+msgid "Missing crop filter"
+msgstr "Beskjæringsfilter manglar"
+
+msgid "Missing video canvas"
+msgstr "Videolerret manglar"
+
+msgid "Missing crop input"
+msgstr "Beskjæringsinndata manglar"
+
+msgid "Untitled window"
+msgstr "Namnlaust vindauge"
+
+msgid "The selected window was closed"
+msgstr "Det valde vindauget blei lukka"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Kunne ikkje kode skjermbiletet som WebP"
+
+msgid "Invalid window list"
+msgstr "Ugyldig vinduga"
+
+msgid "Capture cancelled"
+msgstr "Skjermbilete avbroten"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire-bilete utilgjengeleg"
+
+msgid "Invalid window crop"
+msgstr "Ugyldig vindusutklipp"
+
+msgid "Frame exceeds capture limit"
+msgstr "Biletet overstig optaksgrensa"
+
+msgid "Invalid window stride"
+msgstr "Ugyldig vindaugslag"
+
+msgid "Missing capture pipeline"
+msgstr "Opptaksrøyr manglar"
+
+msgid "Missing frame sink"
+msgstr "Bilemottakar manglar"
+
+msgid "No frame format"
+msgstr "Ingen bileteformat"
+
+msgid "No frame"
+msgstr "Ikkje noko bilete"
+
+msgid "Invalid capture region"
+msgstr "Ugyldig opptaksområde"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire-bilete er forkorta"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Opptak av vindauge er ikkje tilgjengeleg i denne komposittoren"
+
+msgid "Window capture unavailable"
+msgstr "Opptak av vindauge er ikkje tilgjengeleg"
+
+msgid "Screen capture unavailable"
+msgstr "Skjermopptak er ikkje tilgjengeleg"
+
+msgid "The selected screen is unavailable"
+msgstr "Den valde skjermen er utilgjengeleg"
+
+msgid "Image capture unavailable"
+msgstr "Opptak av bilete er ikkje tilgjengeleg"
+
+msgid "Shared memory unavailable"
+msgstr "Delt minne er utilgjengeleg"
+
+msgid "Source exceeds capture size limit"
+msgstr "Kjelda overstig storleiksgrensa for opptak"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Kjelda overstig grensa for førehandsvising med lite minne"
+
+msgid "Unsupported capture format"
+msgstr "Ustødd opptaksformat"
+
+msgid "Capture stopped"
+msgstr "Opptaket stoppa"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Kan ikkje tildele opptaksbuffer"
+
+msgid "Cannot map capture buffer"
+msgstr "Kan ikkje knyte opptaksbuffer"
+
+msgid "Unsupported capture transform"
+msgstr "Ustødd opptakstransformasjon"
+
+msgid "Cancelled"
+msgstr "Avbroten"
+
+msgid "Capture timed out"
+msgstr "Opptaket fekk tidsavbrot"
+
+msgid "Wayland disconnected"
+msgstr "Wayland kopla frå"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Skjermopptak"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Ta eit skjermbilete eller opptak av skjermen"

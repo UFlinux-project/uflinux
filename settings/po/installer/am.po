@@ -25,6 +25,9 @@ msgstr "የኢንስቶለር ጥያቄው በጣም ትልቅ ነው"
 msgid "Another UFlinux installation is already running"
 msgstr "ሌላ UFlinux መጫኛ አስቀድሞ እየሰራ ነው"
 
+msgid "Drive is in use"
+msgstr "ድራይቩ ጥቅም ላይ ነው"
+
 msgid "Unsupported drive"
 msgstr "ድጋፍ የሌለው ድራይቭ"
 
@@ -33,9 +36,6 @@ msgstr "ድራይቩ ለንባብ ብቻ ነው"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "ድራይቩ የተገጠሙ ፋይል ሲስተሞች ወይም ላይቭ ሚዲያ ይዟል"
-
-msgid "Drive is in use"
-msgstr "ድራይቩ ጥቅም ላይ ነው"
 
 msgid "Could not verify drive availability"
 msgstr "የድራይቩን ተገኝነት ማረጋገጥ አልተቻለም"
@@ -93,6 +93,9 @@ msgstr "የሲስተም ጥቅሎችን እና ቡተለርን መጫን"
 
 msgid "Finishing installation"
 msgstr "ተከላውን በማጠናቀቅ"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "አንድን የተጫነ የፋይል ስርዓት መነጠል አልተቻለም"
 
 msgid "Installation complete"
 msgstr "መጫኑ ተጠናቀቀ"
@@ -175,8 +178,8 @@ msgstr "PReP ፓርቲሽን (8 MiB) እና የቡት ፋይል ሲስተም (1 
 msgid "New partitions"
 msgstr "አዳዲስ ፓርቲሽኖች"
 
-msgid "remaining space"
-msgstr "ቀሪ ቦታ"
+msgid "LVM thin pool (remaining space)"
+msgstr "ቀጭን የLVM ማጠራቀሚያ (የቀረ ቦታ)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "ከመጫን እና ከswap በኋላ የሚገመተው ነፃ ቦታ"
@@ -193,15 +196,17 @@ msgstr "የኪቦርድ አቀማመጥ"
 msgid "Account"
 msgstr "መለያ"
 
+msgid "Personalize your desktop"
+msgstr "ዴስክቶፕዎን ያስጌጡ"
+
+msgid "Light"
+msgstr "ብሩህ"
+
+msgid "Dark"
+msgstr "ጨለማ"
+
 msgid "None"
 msgstr "ምንም"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux የ NVIDIA ዳራይቭርን ያውርዳል። ለመጠቀም ከማዋቀር በኋላ ዳግም ያስጀምሩ። የድንጋይ ከርነል በማስጀመሪያ "
-"ምናሌ ላይ ተገኝቶ ይቀጥላል።"
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -291,6 +296,44 @@ msgstr "የተተወ ሶፍትዌር"
 msgid "Could not install optional software"
 msgstr "አማራጭ ሶፍትዌር መጫን አልተቻለም"
 
+msgid "Photography & Design"
+msgstr "ፎቶግራፍና ዲዛይን"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft እና VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "አቀማመጥ እና ህትመት"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft እና PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "ቪዲዮ፣ አኒሜሽን እና ድምፅ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft እና LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft እና OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD እና ማምረት"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft እና MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft እና Blender"
+
+msgid "Office and Productivity"
+msgstr "ቢሮ እና ምርታማነት"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft እና NoteCraft"
+
 msgid "Development"
 msgstr "ልማት"
 
@@ -375,6 +418,15 @@ msgstr "የይለፍ ቃል"
 msgid "Repeat password"
 msgstr "የይለፍ ቃልን ድግምር"
 
+msgid "Desktop layout"
+msgstr "የሴረግ አቀማመጥ"
+
+msgid "Theme"
+msgstr "ጭብጥ"
+
+msgid "Color mode"
+msgstr "የቀለም ሁነታ"
+
 msgid "No"
 msgstr "አይ"
 
@@ -441,6 +493,15 @@ msgstr "↑↓ አንቀሳቅስ · ←→ ቀይር · Enter/Space አንቃ"
 msgid "English installer · selected language will be installed"
 msgstr "የእንግሊዝኛ ኢንስቶለር · የ"
 
+msgid "The live session is required"
+msgstr "ቀጥታ ክፍለ ጊዜ ያስፈልጋል"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui መስተጋብር የሚቻልበት ተርሚናል ይፈልጋል"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "አጠቃቀም፦ uflinux-installer-tui"
+
 msgid "Search"
 msgstr "ፍለግ"
 
@@ -472,6 +533,9 @@ msgstr "ከኔትወርክ ጋር ተገናኝ"
 msgid "Network"
 msgstr "ኔትወርክ"
 
+msgid "Steps"
+msgstr "ደረጃዎች"
+
 msgid "Try UFlinux"
 msgstr "UFlinux ሞክር"
 
@@ -481,11 +545,14 @@ msgstr "UFlinux ሳትጫን የላይቭ ዴስክቶፕን መርምር።"
 msgid "Installation details"
 msgstr "የጫና ዝርዝሮች"
 
-msgid "Steps"
-msgstr "ደረጃዎች"
-
 msgid "Return to installer"
 msgstr "ወደ ኢንስቶለር ተመለስ"
+
+msgid "Use defaults"
+msgstr "ነባሪዎችን ተጠቀም"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "የUFlinux አቀማመጥና ጭብጥ ያለው ጨለማ ሁነታ"
 
 msgid "Power"
 msgstr "ኃይል"
@@ -606,7 +673,6 @@ msgstr "ተለያየ"
 msgid "Remove"
 msgstr "አስወግድ (_R)"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -617,6 +683,15 @@ msgstr "ይህን VPN ግንኙነት አስወግድ?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "ቅንብሩ ላይ [Interface] ዋጋ ይጎድለዋል"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "በቅንብሩ ውስጥ የ[Peer] እሴት ጎድሏል"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "ቅንብሩ የ[Peer] መጨረሻ ነጥብ የለውም"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "የ[Peer] መጨረሻ ነጥብ አስተናጋጅ የለውም"
 
 msgid "Open"
 msgstr "ክፈት"
@@ -633,7 +708,6 @@ msgstr "ቅንብሩ UTF-8 ጽሑፍ መሆን አለበት"
 msgid "The configuration file is too large"
 msgstr "የቅንብር ፋይሉ በጣም ትልቅ ነው"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -694,7 +768,6 @@ msgstr "ምንም Wi-Fi ኔትወርኮች አልተገኙም"
 msgid "No wired connections"
 msgstr "የሽቦ ግንኙነቶች የሉም"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ተጨማሪ {count} ኔትወርክ አልተካተተም"
@@ -703,7 +776,6 @@ msgstr[1] "ተጨማሪ {count} ኔትወርኮች አልተካተቱም"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ማረጋገጫ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "ከ{network} ጋር ተገናኝ"
 
@@ -724,7 +796,6 @@ msgstr "ለክፍት ኔትወርክ የይለፍ ቃሉን ባዶ አትተው�
 msgid "Connection"
 msgstr "ግንኙነት"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -799,7 +870,6 @@ msgstr "ተጨማሪ መንገዶች…"
 msgid "Forget this connection"
 msgstr "ይህን ግንኙነት ርህራሄ"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -874,14 +944,12 @@ msgstr "ሜትሪክ"
 msgid "Remove route"
 msgstr "መንገድ ያስወግድ"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} በ{gateway} በኩል · መለኪያ {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ለዚህ በይነገጽ ንቁ መንገዶች የሉም።"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -897,6 +965,15 @@ msgstr "ሰርተፊኬት ወይም የግላዊ ቁልፍ ይመግቡ"
 
 msgid "Cannot read certificate"
 msgstr "ሰርተፊኬቱን ማንበብ አልተቻለም"
+
+msgid "Certificate must be PEM text"
+msgstr "ሰርተፊኬቱ የPEM ጽሑፍ መሆን አለበት"
+
+msgid "Certificate file is too large"
+msgstr "የሰርተፊኬት ፋይሉ በጣም ትልቅ ነው"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "የሰርተፊኬቱን/ቁልፉን ማስመጣት አልተቻለም፤ ከ128 KiB በታች የPEM ፋይል ይጠቀሙ"
 
 msgid "Enterprise Wi-Fi"
 msgstr "ኢንተርፕራይዝ Wi-Fi"
@@ -976,6 +1053,13 @@ msgstr "ከመቃኘትዎ በፊት Wi-Fi ያብሉ"
 msgid "Connection disappeared"
 msgstr "ግንኙነቱ አልተሳካም"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ለ{name} {key}ን ውድቅ አድርጓል። ቀደምት መስኮች አስቀድመው ተተግብረው ሊሆኑ ይችላሉ፤ አገናኙን "
+"ይገምግሙ።"
+
 msgid "Not a networking operation"
 msgstr "የአውታረ መረብ ተግባር አይደለም"
 
@@ -988,6 +1072,12 @@ msgstr "ማረጋገጫ ያስፈልጋል"
 msgid "Invalid desktop preferences"
 msgstr "ልክ ያልሆኑ የዴስክቶፕ ምርጫዎች"
 
+msgid "Invalid window rule"
+msgstr "ልክ ያልሆነ የመስኮት ደንብ"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "ልክ ያልሆነ ወይም ድጋሚ የቁልፍ ሰሌዳ አቋራጭ"
+
 msgid "Missing parent directory"
 msgstr "ወላጅ አቃፊ ጠፍቷል"
 
@@ -999,6 +1089,9 @@ msgstr "የተገናኘ ማሳያ ጠቃሚ ሁነታ የለውም"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "የመስኮት ክፍተቶች በ0 እና በ128 ፒክሰል መካከል መሆን አለባቸው"
+
+msgid "Incoming"
+msgstr "ገቢ"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "የብሉቱዝ አገልግሎት ፍለጋ sdptool ይፈልጋል"
@@ -1066,6 +1159,15 @@ msgstr "boot_menu menu ወይም hidden ይምረጡ"
 msgid "Boot configuration has not been read yet"
 msgstr "የማስጀመሪያ ቅንብር ስራ ላይ ነው"
 
+msgid "Limited connectivity"
+msgstr "የተገደበ ግንኙነት"
+
+msgid "Disconnecting…"
+msgstr "በመንጠል ላይ…"
+
+msgid "Unknown"
+msgstr "ያልታወቀ"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf አልተገኘም"
 
@@ -1077,15 +1179,12 @@ msgstr "የተደበቀ ኔትወርክ አልተገኘም። ስሙን፣ ም�
 msgid "VPN is unavailable"
 msgstr "ኦዲዮ አይገኝም"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · የተገደበ ግንኙነት"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "ከ{name} ጋር በመገናኘት ላይ"
 
@@ -1095,31 +1194,35 @@ msgstr "ኦዲዮ አይገኝም"
 msgid "Sound muted"
 msgstr "ድምፅ"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "ድምጽ {volume}%"
 
 msgid "External power"
 msgstr "ውጫዊ ኃይል"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "ባትሪ {percent}% · በመሙላት ላይ"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "ባትሪ {percent}% · በመውጣት ላይ"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "ባትሪ {percent}% · ሙሉ በሙሉ ተሞልቷል"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "ባትሪ {percent}% · አይሞላም"
 
 msgid "Battery level unavailable"
 msgstr "የባትሪ ደረጃ አይገኝም"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ይህ ቅንብር ለዚህ የመሣሪያ ዓይነት አይገኝም"
+
+msgid "Pointer speed is out of range"
+msgstr "የማመልከቻ ፍጥነት ከክልል ውጭ ነው"
+
+msgid "Scroll speed is out of range"
+msgstr "የመሸብለል ፍጥነት ከክልል ውጭ ነው"
 
 msgid "Incomplete split"
 msgstr "ያልተጠናቀቀ መከፋፈል"
@@ -1268,8 +1371,14 @@ msgstr "ልክ ያልሆነ የማሳያ አሃዝ፣ አቀማመጥ ወይም 
 msgid "Choose an advertised display mode"
 msgstr "የቀረበ የማሳያ ሁነታ ይምረጡ"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "የVRR መቆጣጠሪያ በዚህ ኮምፖዚተር ላይ አይገኝም"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR ከማንቃት በፊት 6-ቢት ቀለምን አጥፋ"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "የተጠየቀው የቀለም ሁነታ በዚህ ማሳያ ላይ አይገኝም"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "በዚህ ማገናኛ ላይ ምንም የAdaptive-Sync ሁነቶች የሉም።"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID በውስጡ 1–32 ባይቶች ሊኖሩት ይገባል"
@@ -1306,6 +1415,12 @@ msgstr "ለVPN አገናኙ እስከ 64 ፊደላት ያለው ስም ይስጡ
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "የVPN መጨረሻው ልክ ያለው የአስተናጋጅ ስም ወይም አድራሻ አይደለም"
+
+msgid "{key} is not a valid value"
+msgstr "{key} ትክክለኛ ዋጋ አይደለም"
+
+msgid "The configuration is missing {required}"
+msgstr "በቅንብሩ ውስጥ {required} ጎድሏል"
 
 msgid "Not a VPN action"
 msgstr "የVPN እርምጃ አይደለም"
@@ -1373,6 +1488,9 @@ msgstr "የማሳያ አካል መዳረሻ root ይጠይቃል"
 msgid "Invalid monitor request"
 msgstr "ልክ ያልሆነ ሁነታ"
 
+msgid "Monitor operation failed ({status})"
+msgstr "የሞኒተር ተግባር አልተሳካም ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "ማሳያው ልክ ያልሆነ የብሩህነት ክልል መልሷል"
 
@@ -1384,8 +1502,18 @@ msgstr "ክትትል ማሳያው ሙሉ የችል አዝማሚያ ዝርዝር 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ማሳያው ለዚህ ባህሪ ሊጻፍ የሚችል መቆጣጠሪያ አያቀርብም"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "ሞኒተሩ ከጽሑፉ በኋላ {actual} ተዘግቧል"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "እሴቱ ከተደገፈው የማሳያ መቆጣጠሪያ ክልል ውጭ ነው"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"በDisplayPort MST ላይ ምንም የDDC/CI ምላሽ የለም። የሞኒተሩን የDDC/CI ቅንብር ያረጋግጡ ወይም ቀጥተኛ "
+"ግንኙነት ይሞክሩ።"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "ማሳያው ተለይቷል ወይም መታወቂያው ተቀይሯል"
@@ -1402,11 +1530,17 @@ msgstr "መገለጫው የተደጋገመ የማሳያ ባህሪ ይዟል"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "መገለጫው ሊመለስ የማይችል ባህሪ ይዟል"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} አይገኝም"
+
 msgid "A driver operation is already running"
 msgstr "የቅንብሮች አገልግሎት አስቀድሞ እየሰራ ነው"
 
 msgid "PC setup is not pending"
 msgstr "የPC ዝግጅት በመጠባበቅ ላይ አይደለም"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "የግራፊክስ አሽከርካሪ ማስጀመሪያ ከርነል ስሪት ማንበብ አልተቻለም"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "የNVIDIA initramfs ማዘጋጀት በx86_64 root ይጠይቃል"
@@ -1414,11 +1548,17 @@ msgstr "የNVIDIA initramfs ማዘጋጀት በx86_64 root ይጠይቃል"
 msgid "The NVIDIA kernel is missing"
 msgstr "የNVIDIA ኒውክሊየስ ጠፍቷል"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "የማስነሻ ኮርነል {version} ተጣጣሚ የተጫኑ ሞጁሎች የሉትም"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "ልክ ያልሆነ የእቃ አገልግሎት ወይም አድራሻ"
 
 msgid "Invalid initramfs path"
 msgstr "ልክ ያልሆነ የእቃ አገልግሎት ወይም አድራሻ"
+
+msgid "Missing graphics driver initramfs"
+msgstr "የጠፋ የግራፊክስ አሽከርካሪ initramfs"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "የNVIDIA የማስጀመሪያ ዝርዝሮችን ማዛወር root ይጠይቃል"
@@ -1438,6 +1578,20 @@ msgstr "የማስጀመሪያ ዝርዝር ሠሪው ምንም ዝርዝር አ�
 msgid "The package database is unreadable"
 msgstr "የጥቅል መረጃ ማከማቻው ማንበብ አይቻልም"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "የግራፊክስ አሽከርካሪ መቀያየር የተጫነ x86_64 ስርዓት ይጠይቃል"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA ሁሉንም የተገኙ NVIDIA ግራፊክስ ካርዶች አይደግፍም።"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER ለተገኙት NVIDIA ግራፊክስ ካርዶች ሁሉ አልተረጋገጠም።"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "የተመረጠው የግራፊክስ አሽከርካሪ ለጊዜው ከጥቅልል መጋዘን አይገኝም"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "የNVIDIA Standard የማስጀመሪያ ዝርዝር ማግኘት አልተቻለም"
 
@@ -1455,6 +1609,12 @@ msgstr "የማስነሻ ዝርዝሮችን ማንበብ አልተቻለም።"
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ከርነሉ ለዚህ GPU ነፃ ማውጣት አልዘገበም"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ክንዉድሉን ውድቅ አደረገው"
+
+msgid "{executable} timed out"
+msgstr "ለ{executable} ጊዜ አልቋል"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ለዚህ ተግባር ፍቃድ ደንብ አልተወሰነም"
@@ -1538,6 +1698,42 @@ msgstr "የስርዓት ኃይል አግዳሮቶችን መመርመር አል�
 
 msgid "A running application is blocking this power action"
 msgstr "አንድ እየሰራ ያለ መተግበሪያ ይህን የኃይል እርምጃ እያገደ ነው"
+
+msgid "The driver refused the power limit"
+msgstr "አሽከርካሪው የኃይል ገደቡን ውድቅ አደረገው"
+
+msgid "Could not read back the power limit"
+msgstr "የኃይል ገደቡን መልሶ ማንበብ አልተቻለም"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "ሃርድዌየር የተጠየቀውን የኃይል ገደብ አልጠበቀም"
+
+msgid "Power limits are busy"
+msgstr "የኃይል ገደቦች ቢዝ ናቸው"
+
+msgid "This power limit is no longer available"
+msgstr "ይህ የኃይል ገደብ ወደፊት አይገኝም"
+
+msgid "There is no original power limit to restore"
+msgstr "ለማስገኘት ምንም የመጀመሪያ የኃይል ገደብ የለም"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "የተጠየቀው የኃይል ገደብ ከሚስተካከለው ክልል ውጭ ነው"
+
+msgid "Could not save the original power limit"
+msgstr "የመጀመሪያውን የኃይል ገደብ መጠበቅ አልተቻለም"
+
+msgid "The power management tool failed"
+msgstr "የኃይል አስተዳደሪያው መሣሪያ ወድቋል"
+
+msgid "The power management tool timed out"
+msgstr "የኃይል አስተዳደሪያ መሣሪያ ጊዜ አልቋል"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "ሆ Ryzen SMU አሽከርካሪ አይገኝም"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} የተዘጋጀ ማተሚያ አይደለም"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "የCUPS የፈተና ገጽ በዚህ ምስል ውስጥ ጠፍቷል"
@@ -1644,110 +1840,21 @@ msgstr "ተጠቃሚው ተወግዷል፣ ግን አንዳንድ ፋይሎች �
 msgid "Install UFlinux on this computer"
 msgstr "UFlinux በ"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ይህ ቅንብር ለዚህ የመሣሪያ ዓይነት አይገኝም"
+msgid "A PAM/elogind login session is required"
+msgstr "የPAM/elogind መግቢያ ክፍለ ጊዜ ያስፈልጋል"
 
-msgid "Pointer speed is out of range"
-msgstr "የማመልከቻ ፍጥነት ከክልል ውጭ ነው"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "ቀጥታ ተካይ ባልተጠበቀ ሁኔታ ወጥቷል። ዴስክቶፕ እየተጀመረ ነው።"
 
-msgid "Scroll speed is out of range"
-msgstr "የመሸብለል ፍጥነት ከክልል ውጭ ነው"
+#~ msgid "remaining space"
+#~ msgstr "ቀሪ ቦታ"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "የግራፊክስ አሽከርካሪ ማስጀመሪያ ከርነል ስሪት ማንበብ አልተቻለም"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux የ NVIDIA ዳራይቭርን ያውርዳል። ለመጠቀም ከማዋቀር በኋላ ዳግም ያስጀምሩ። የድንጋይ ከርነል "
+#~ "በማስጀመሪያ ምናሌ ላይ ተገኝቶ ይቀጥላል።"
 
-msgid "Missing graphics driver initramfs"
-msgstr "የጠፋ የግራፊክስ አሽከርካሪ initramfs"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "የግራፊክስ አሽከርካሪ መቀያየር የተጫነ x86_64 ስርዓት ይጠይቃል"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA ሁሉንም የተገኙ NVIDIA ግራፊክስ ካርዶች አይደግፍም።"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER ለተገኙት NVIDIA ግራፊክስ ካርዶች ሁሉ አልተረጋገጠም።"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "የተመረጠው የግራፊክስ አሽከርካሪ ለጊዜው ከጥቅልል መጋዘን አይገኝም"
-
-msgid "The driver refused the power limit"
-msgstr "አሽከርካሪው የኃይል ገደቡን ውድቅ አደረገው"
-
-msgid "Could not read back the power limit"
-msgstr "የኃይል ገደቡን መልሶ ማንበብ አልተቻለም"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "ሃርድዌየር የተጠየቀውን የኃይል ገደብ አልጠበቀም"
-
-msgid "Power limits are busy"
-msgstr "የኃይል ገደቦች ቢዝ ናቸው"
-
-msgid "This power limit is no longer available"
-msgstr "ይህ የኃይል ገደብ ወደፊት አይገኝም"
-
-msgid "There is no original power limit to restore"
-msgstr "ለማስገኘት ምንም የመጀመሪያ የኃይል ገደብ የለም"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "የተጠየቀው የኃይል ገደብ ከሚስተካከለው ክልል ውጭ ነው"
-
-msgid "Could not save the original power limit"
-msgstr "የመጀመሪያውን የኃይል ገደብ መጠበቅ አልተቻለም"
-
-msgid "The power management tool failed"
-msgstr "የኃይል አስተዳደሪያው መሣሪያ ወድቋል"
-
-msgid "The power management tool timed out"
-msgstr "የኃይል አስተዳደሪያ መሣሪያ ጊዜ አልቋል"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "ሆ Ryzen SMU አሽከርካሪ አይገኝም"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft እና OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft እና Blender"
-
-msgid "Photography & Design"
-msgstr "ፎቶግራፍና ዲዛይን"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft እና VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "አቀማመጥ እና ህትመት"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft እና PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "ቪዲዮ፣ አኒሜሽን እና ድምፅ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft እና LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD እና ማምረት"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft እና MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ቢሮ እና ምርታማነት"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft እና NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "ልክ ያልሆነ የመስኮት ደንብ"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "ልክ ያልሆነ ወይም ድጋሚ የቁልፍ ሰሌዳ አቋራጭ"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR ከማንቃት በፊት 6-ቢት ቀለምን አጥፋ"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "የተጠየቀው የቀለም ሁነታ በዚህ ማሳያ ላይ አይገኝም"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "የVRR መቆጣጠሪያ በዚህ ኮምፖዚተር ላይ አይገኝም"

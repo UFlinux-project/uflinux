@@ -24,6 +24,9 @@ msgstr "ఇన్‌స్టాలర్ అభ్యర్థన చాలా 
 msgid "Another UFlinux installation is already running"
 msgstr "మరొక UFlinux ఇన్‌స్టాలేషన్ ఇప్పటికే నడుస్తోంది"
 
+msgid "Drive is in use"
+msgstr "డ్రైవ్ వినియోగంలో ఉంది"
+
 msgid "Unsupported drive"
 msgstr "మద్దతు లేని డ్రైవ్"
 
@@ -32,9 +35,6 @@ msgstr "డ్రైవ్ రీడ్-ఓన్లీ"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "డ్రైవ్‌లో మౌంట్ చేయబడిన ఫైల్‌సిస్టమ్‌లు లేదా లైవ్ మీడియా ఉన్నాయి"
-
-msgid "Drive is in use"
-msgstr "డ్రైవ్ వినియోగంలో ఉంది"
 
 msgid "Could not verify drive availability"
 msgstr "డ్రైవ్ అందుబాటును ధృవీకరించలేకపోయాము"
@@ -92,6 +92,9 @@ msgstr "సిస్టమ్ ప్యాకేజీలు మరియు బ
 
 msgid "Finishing installation"
 msgstr "ఇన్‌స్టాలేషన్ పూర్తి చేయడం"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "ఇన్‌స్టాలేషన్ ఫైల్‌సిస్టమ్‌ను అన్‌మౌంట్ చేయడం సాధ్యపడలేదు"
 
 msgid "Installation complete"
 msgstr "ఇన్‌స్టాలేషన్ పూర్తయింది"
@@ -176,8 +179,8 @@ msgstr "PReP పార్టిషన్ (8 MiB) మరియు బూట్ �
 msgid "New partitions"
 msgstr "కొత్త పార్టిషన్లు"
 
-msgid "remaining space"
-msgstr "మిగిలిన స్థలం"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM థిన్ పూల్ (మిగిలిన స్థలం)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "ఇన్‌స్టాలేషన్ మరియు స్వాప్ తర్వాత అంచనా వేయబడిన ఖాళీ స్థలం"
@@ -195,15 +198,17 @@ msgstr "కీబోర్డ్ లేఅవుట్"
 msgid "Account"
 msgstr "ఖాతా"
 
+msgid "Personalize your desktop"
+msgstr "మీ డెస్క్‌టాప్‌ను వ్యక్తిగతీకరించండి"
+
+msgid "Light"
+msgstr "లైట్"
+
+msgid "Dark"
+msgstr "చీకటి"
+
 msgid "None"
 msgstr "ఏదీకాదు"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux NVIDIA డ్రైవర్‌ను డౌన్‌లోడ్ చేస్తుంది. దానిని ఉపయోగించడానికి సెటప్ తర్వాత రీస్టార్ట్ చేయండి. బూట్ "
-"మెనూలో స్టాక్ కర్నెల్ అందుబాటులోనే ఉంటుంది."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -295,6 +300,45 @@ msgstr "వదిలివేయబడిన సాఫ్ట్‌వేర్"
 msgid "Could not install optional software"
 msgstr "ఐచ్ఛిక సాఫ్ట్‌వేర్‌ను ఇన్‌స్టాల్ చేయలేకపోయాము"
 
+msgid "Photography & Design"
+msgstr "ఫోటోగ్రఫీ మరియు రూపకల్పన"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft మరియు VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "లేఅవుట్ మరియు ప్రచురణ"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft మరియు PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "వీడియో, యానిమేషన్ మరియు ఆడియో"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft మరియు LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr ""
+"FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft మరియు OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD మరియు తయారీ"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft మరియు MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft మరియు Blender"
+
+msgid "Office and Productivity"
+msgstr "ఆఫీస్ మరియు ఉత్పాదకత"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft మరియు NoteCraft"
+
 msgid "Development"
 msgstr "డెవలప్‌మెంట్"
 
@@ -381,6 +425,15 @@ msgstr "సంకేతపదం"
 msgid "Repeat password"
 msgstr "పాస్‌వర్డ్‌ను మళ్లీ నమోదు చేయండి"
 
+msgid "Desktop layout"
+msgstr "డెస్క్‌టాప్ లేఅవుట్"
+
+msgid "Theme"
+msgstr "థీమ్"
+
+msgid "Color mode"
+msgstr "రంగు మోడ్"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "కాదు"
@@ -452,6 +505,15 @@ msgstr "↑↓ కదలండి · ←→ మ"
 msgid "English installer · selected language will be installed"
 msgstr "ఇంగ్లీష్ ఇన్‌స్టాలర్ · ఎంచుకున్న భాష ఇన్‌స్టాల్ చేయబడుతుంది"
 
+msgid "The live session is required"
+msgstr "లైవ్ సెషన్ అవసరం"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tuiకి ఇంటరాక్టివ్ టెర్మినల్ అవసరం"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "వినియోగం: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "శోధించు"
 
@@ -483,6 +545,9 @@ msgstr "నెట్‌వర్క్‌కు కనెక్ట్ అవ్�
 msgid "Network"
 msgstr "నెట్‌వర్క్"
 
+msgid "Steps"
+msgstr "దశలు"
+
 msgid "Try UFlinux"
 msgstr "ప్రయత్నించు UFlinux"
 
@@ -492,11 +557,14 @@ msgstr "UFlinux ఇన్‌స్టాల్ చేయకుండా లై�
 msgid "Installation details"
 msgstr "ఇన్‌స్టాలేషన్ వివరాలు"
 
-msgid "Steps"
-msgstr "దశలు"
-
 msgid "Return to installer"
 msgstr "ఇన్‌స్టాలర్‌కు తిరిగి వెళ్లండి"
+
+msgid "Use defaults"
+msgstr "డిఫాల్ట్‌లు వాడండి"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux లేఅవుట్ మరియు థీమ్‌తో డార్క్ మోడ్"
 
 msgid "Power"
 msgstr "విద్యుత్"
@@ -619,7 +687,6 @@ msgstr "డిస్‌కనెక్ట్ అయింది"
 msgid "Remove"
 msgstr "తీసివేయి"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -632,6 +699,15 @@ msgstr "ఈ VPN కనెక్షన్‌ను తీసివేయాలా
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "కాన్ఫిగరేషన్‌లో [Interface] విలువ లేదు"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "కాన్ఫిగరేషన్‌లో [Peer] విలువ లేదు"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "కాన్ఫిగరేషన్‌లో [Peer] Endpoint లేదు"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpointలో హోస్ట్ లేదు"
 
 msgid "Open"
 msgstr "తెరువు"
@@ -648,7 +724,6 @@ msgstr "కాన్ఫిగరేషన్ UTF-8 పాఠ్యంగా ఉ�
 msgid "The configuration file is too large"
 msgstr "కాన్ఫిగరేషన్ ఫైల్ చాలా పెద్దది"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -709,7 +784,6 @@ msgstr "ఏ Wi-Fi నెట్‌వర్క్‌లు కనుగొనబ�
 msgid "No wired connections"
 msgstr "వైర్డ్ కనెక్షన్లు లేవు"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "మరో {count} నెట్‌వర్క్ జాబితాలో లేదు"
@@ -718,7 +792,6 @@ msgstr[1] "మరో {count} నెట్‌వర్క్‌లు జాబ�
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi ప్రామాణీకరణ"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network}కి కనెక్ట్ అవ్వండి"
 
@@ -739,7 +812,6 @@ msgstr "ఓపెన్ నెట్‌వర్క్ కోసం పాస్
 msgid "Connection"
 msgstr "అనుసంధానం"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -814,7 +886,6 @@ msgstr "అదనపు మార్గాలు…"
 msgid "Forget this connection"
 msgstr "ఈ కనెక్షన్‌ను మరచిపోండి"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -889,14 +960,12 @@ msgstr "మెట్రిక్"
 msgid "Remove route"
 msgstr "మార్గాన్ని తొలగించు"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} ద్వారా {gateway} · మెట్రిక్ {metric}"
 
 msgid "No active routes for this interface."
 msgstr "ఈ ఇంటర్‌ఫేస్‌కు యాక్టివ్ మార్గాలు లేవు."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -912,6 +981,17 @@ msgstr "సర్టిఫికెట్ లేదా ప్రైవేట్ 
 
 msgid "Cannot read certificate"
 msgstr "ధృవపత్రం చదవలేకపోయాము"
+
+msgid "Certificate must be PEM text"
+msgstr "సర్టిఫికెట్ PEM టెక్స్ట్ అయి ఉండాలి"
+
+msgid "Certificate file is too large"
+msgstr "సర్టిఫికెట్ ఫైల్ చాలా పెద్దది"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"సర్టిఫికెట్/కీని దిగుమతి చేయడం సాధ్యం కాదు; 128 KiB కంటే చిన్న PEM ఫైల్‌ను "
+"ఉపయోగించండి"
 
 msgid "Enterprise Wi-Fi"
 msgstr "ఎంటర్‌ప్రైజ్ Wi-Fi"
@@ -992,6 +1072,13 @@ msgstr "స్కాన్ చేయడానికి ముందు Wi-Fi ఆ
 msgid "Connection disappeared"
 msgstr "అనుసంధానం విఫలమైంది"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"{name} కోసం {key}ను ConnMan తిరస్కరించింది. మునుపటి ఫీల్డ్‌లు ఇప్పటికే అమలై "
+"ఉండవచ్చు; కనెక్షన్‌ను సమీక్షించండి."
+
 msgid "Not a networking operation"
 msgstr "నెట్‌వర్క్ ఆపరేషన్ కాదు"
 
@@ -1004,6 +1091,12 @@ msgstr "ప్రామాణీకరణ అవసరం"
 msgid "Invalid desktop preferences"
 msgstr "చెల్లని డెస్క్‌టాప్ ప్రాధాన్యతలు"
 
+msgid "Invalid window rule"
+msgstr "చెల్లని విండో నియమం"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "చెల్లని లేదా నకలు కీబోర్డ్ షార్ట్కట్"
+
 msgid "Missing parent directory"
 msgstr "పేరెంట్ ఫోల్డర్ లేదు"
 
@@ -1015,6 +1108,9 @@ msgstr "కనెక్ట్ అయిన ప్రదర్శనలలో ద
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "విండో గ్యాప్‌లు 0 నుండి 128 పిక్సెల్ల మధ్య ఉండాలి"
+
+msgid "Incoming"
+msgstr "వస్తున్న"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth సేవల శోధనకు sdptool అవసరం"
@@ -1082,6 +1178,15 @@ msgstr "boot_menu కోసం menu లేదా hidden ఎంచుకోండ
 msgid "Boot configuration has not been read yet"
 msgstr "బూట్ కాన్ఫిగరేషన్ బిజీగా ఉంది"
 
+msgid "Limited connectivity"
+msgstr "పరిమిత కనెక్టివిటీ"
+
+msgid "Disconnecting…"
+msgstr "డిస్‌కనెక్ట్ అవుతోంది…"
+
+msgid "Unknown"
+msgstr "తెలియని"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf అందుబాటులో లేదు"
 
@@ -1093,15 +1198,12 @@ msgstr "దాచిన నెట్‌వర్క్‌ను కనుగొ�
 msgid "VPN is unavailable"
 msgstr "ఆడియో అందుబాటులో లేదు"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · పరిమిత కనెక్టివిటీ"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} కు కనెక్ట్ అవుతోంది"
 
@@ -1111,31 +1213,35 @@ msgstr "ఆడియో అందుబాటులో లేదు"
 msgid "Sound muted"
 msgstr "శబ్దము"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "శబ్ద స్థాయి {volume}%"
 
 msgid "External power"
 msgstr "బాహ్య పవర్"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "బ్యాటరీ {percent}% · ఛార్జ్ అవుతోంది"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "బ్యాటరీ {percent}% · డిస్ఛార్జ్ అవుతోంది"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "బ్యాటరీ {percent}% · పూర్తిగా ఛార్జ్"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "బ్యాటరీ {percent}% · ఛార్జ్ కావడం లేదు"
 
 msgid "Battery level unavailable"
 msgstr "బ్యాటరీ స్థాయి అందుబాటులో లేదు"
+
+msgid "This setting is unavailable for this device type"
+msgstr "ఈ సెట్టింగ్ ఈ పరికర రకానికి అందుబాటులో లేదు"
+
+msgid "Pointer speed is out of range"
+msgstr "పాయింటర్ వేగం పరిధిలో లేదు"
+
+msgid "Scroll speed is out of range"
+msgstr "స్క్రోల్ వేగం పరిధిలో లేదు"
 
 msgid "Incomplete split"
 msgstr "అసంపూర్ణ విభజన"
@@ -1284,8 +1390,14 @@ msgstr "చెల్లని స్క్రీన్ స్కేల్, ద�
 msgid "Choose an advertised display mode"
 msgstr "ప్రకటించబడిన స్క్రీన్ మోడ్‌ను ఎంచుకోండి"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "ఈ కంపోజిటర్‌లో VRR నియంత్రణ అందుబాటులో లేదు"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR ను చేతనం చేయకముందు 6-బిట్ రంగును అచేతనం చేయండి"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "కోరిన రంగు మోడ్ ఈ ప్రదర్శనలో అందుబాటులో లేదు"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "ఈ కనెక్షన్‌లో Adaptive-Sync మోడ్‌లు అందుబాటులో లేవు."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID లో 1–32 బైట్లు ఉండాలి"
@@ -1322,6 +1434,12 @@ msgstr "VPN కనెక్షన్‌కు 64 అక్షరాల పేర
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN ఎండ్‌పాయింట్ చెల్లుబాటు అయ్యే హోస్ట్ పేరు లేదా చిరునామా కాదు"
+
+msgid "{key} is not a valid value"
+msgstr "{key} చెల్లుబాటు అయ్యే విలువ కాదు"
+
+msgid "The configuration is missing {required}"
+msgstr "కాన్ఫిగరేషన్‌లో {required} లేదు"
 
 msgid "Not a VPN action"
 msgstr "VPN చర్య కాదు"
@@ -1389,6 +1507,9 @@ msgstr "మానిటర్ హార్డ్‌వేర్ ప్రాప�
 msgid "Invalid monitor request"
 msgstr "చెల్లని మోడ్"
 
+msgid "Monitor operation failed ({status})"
+msgstr "మోనిటర్ ఆపరేషన్ విఫలమైంది ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "మానిటర్ చెల్లని ప్రకాశ పరిధిని ఇచ్చింది"
 
@@ -1400,8 +1521,18 @@ msgstr "మానిటర్ పూర్తి సామర్థ్యాల 
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "ఈ ఫీచర్‌కు మానిటర్ రాయదగిన నియంత్రణను ఇవ్వడం లేదు"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "వ్రాసిన తర్వాత మోనిటర్ {actual} అని నివేదించింది"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "విలువ మద్దతు ఉన్న మానిటర్ నియంత్రణ పరిధికి బయట ఉంది"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST ద్వారా DDC/CI స్పందన లేదు. మోనిటర్ DDC/CI సెట్టింగ్‌ను తనిఖీ "
+"చేయండి లేదా నేరుగా కనెక్ట్ చేయడానికి ప్రయత్నించండి."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "మానిటర్ డిస్‌కనెక్ట్ అయింది లేదా దాని గుర్తింపు మారింది"
@@ -1418,11 +1549,17 @@ msgstr "ప్రొఫైల్‌లో నకలు మానిటర్ ఫ
 msgid "The profile contains a feature that cannot be restored"
 msgstr "ప్రొఫైల్‌లో పునరుద్ధరించలేని ఫీచర్ ఉంది"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} అందుబాటులో లేదు"
+
 msgid "A driver operation is already running"
 msgstr "సెట్టింగ్‌ల సేవ ఇప్పటికే నడుస్తోంది"
 
 msgid "PC setup is not pending"
 msgstr "PC సెటప్ పెండింగ్‌లో లేదు"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "గ్రాఫిక్స్ డ్రైవర్ బూట్ కర్నల్ వెర్షన్ చదవలేకపోయింది"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIA initramfs సిద్ధం చేయడానికి x86_64 పై root అవసరం"
@@ -1430,11 +1567,17 @@ msgstr "NVIDIA initramfs సిద్ధం చేయడానికి x86_64 �
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA కర్నల్ లేదు"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "బూట్ కెర్నల్ {version}కు సరిపోలే ఇన్‌స్టాల్ చేసిన మాడ్యూల్స్ లేవు"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "చెల్లని ఐటమ్ సేవ లేదా పాత్"
 
 msgid "Invalid initramfs path"
 msgstr "చెల్లని ఐటమ్ సేవ లేదా పాత్"
+
+msgid "Missing graphics driver initramfs"
+msgstr "గ్రాఫిక్స్ డ్రైవర్ initramfs లేదు"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIA బూట్ ఎంట్రీల తరలింపుకు root అవసరం"
@@ -1454,6 +1597,20 @@ msgstr "బూట్ మెనూ జనరేటర్ ఎంట్రీలన
 msgid "The package database is unreadable"
 msgstr "ప్యాకేజీ డేటాబేస్ చదవలేనిది"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "గ్రాఫిక్స్ డ్రైవర్ మార్పుకు ఇన్‌స్టాల్ చేసిన x86_64 వ్యవస్థ అవసరం"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "గుర్తించబడిన ప్రతి NVIDIA గ్రాఫిక్స్ కార్డ్‌కు NVIDIA మద్దతు లేదు"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "గుర్తించబడిన ప్రతి NVIDIA గ్రాఫిక్స్ కార్డ్ కోసం NVDRIVER ఇంకా అర్హత సాధించలేదు"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "ఎంచుకున్న గ్రాఫిక్స్ డ్రైవర్ ప్యాకేజీ రిపోజిటరీలో తాత్కాలికంగా అందుబాటులో లేదు"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standard బూట్ ఎంట్రీ దొరకలేదు"
 
@@ -1471,6 +1628,12 @@ msgstr "బూట్ ఎంట్రీలను చదవడం సాధ్య
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "ఈ GPU కోసం కర్నల్ అన్‌లాక్ నివేదించలేదు"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ఆపరేషన్‌ను తిరస్కరించింది"
+
+msgid "{executable} timed out"
+msgstr "{executable} సమయం ముగిసింది"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "ఈ ఆపరేషన్‌కు అనుమతి నియమం నిర్వచించబడలేదు"
@@ -1554,6 +1717,42 @@ msgstr "సిస్టమ్ పవర్ ఇన్హిబిటర్లన�
 
 msgid "A running application is blocking this power action"
 msgstr "నడుస్తున్న అప్లికేషన్ ఈ పవర్ చర్యను అడ్డుకుంటోంది"
+
+msgid "The driver refused the power limit"
+msgstr "డ్రైవర్ పవర్ పరిమితిని తిరస్కరించింది"
+
+msgid "Could not read back the power limit"
+msgstr "పవర్ పరిమితిని తిరిగి చదవలేకపోయింది"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "హార్డ్‌వేర్ అభ్యర్థించిన పవర్ పరిమితిని నిలువలేదు"
+
+msgid "Power limits are busy"
+msgstr "పవర్ పరిమితులు బిజీలో ఉన్నాయి"
+
+msgid "This power limit is no longer available"
+msgstr "ఈ పవర్ పరిమితి ఇక అందుబాటులో లేదు"
+
+msgid "There is no original power limit to restore"
+msgstr "పునరుద్ధరించడానికి మూల పవర్ పరిమితి లేదు"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "అభ్యర్థించిన పవర్ పరిమితి సర్దుబాటు చేయదగిన పరిధిలో లేదు"
+
+msgid "Could not save the original power limit"
+msgstr "మూల పవర్ పరిమితిని భద్రపరచలేకపోయింది"
+
+msgid "The power management tool failed"
+msgstr "పవర్ నిర్వహణ సాధనం విఫలమైంది"
+
+msgid "The power management tool timed out"
+msgstr "పవర్ నిర్వహణ సాధనానికి సమయం ముగిసింది"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU డ్రైవర్ అందుబాటులో లేదు"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} కాన్ఫిగర్ చేసిన ప్రింటర్ కాదు"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "ఈ ఇమేజ్‌లో CUPS పరీక్ష పేజీ లేదు"
@@ -1660,110 +1859,22 @@ msgstr "యూజర్ తీసివేయబడ్డారు, కానీ
 msgid "Install UFlinux on this computer"
 msgstr "ఈ కంప్యూటర్‌లో UFlinux ఇన్‌స్టాల్ చేయి"
 
-msgid "This setting is unavailable for this device type"
-msgstr "ఈ సెట్టింగ్ ఈ పరికర రకానికి అందుబాటులో లేదు"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind లాగిన్ సెషన్ అవసరం"
 
-msgid "Pointer speed is out of range"
-msgstr "పాయింటర్ వేగం పరిధిలో లేదు"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"లైవ్ ఇన్‌స్టాలర్ అనూహ్యంగా నిష్క్రమించింది. డెస్క్‌టాప్‌ను ప్రారంభిస్తోంది."
 
-msgid "Scroll speed is out of range"
-msgstr "స్క్రోల్ వేగం పరిధిలో లేదు"
+#~ msgid "remaining space"
+#~ msgstr "మిగిలిన స్థలం"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "గ్రాఫిక్స్ డ్రైవర్ బూట్ కర్నల్ వెర్షన్ చదవలేకపోయింది"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux NVIDIA డ్రైవర్‌ను డౌన్‌లోడ్ చేస్తుంది. దానిని ఉపయోగించడానికి సెటప్ తర్వాత రీస్టార్ట్ చేయండి. బూట్ "
+#~ "మెనూలో స్టాక్ కర్నెల్ అందుబాటులోనే ఉంటుంది."
 
-msgid "Missing graphics driver initramfs"
-msgstr "గ్రాఫిక్స్ డ్రైవర్ initramfs లేదు"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "గ్రాఫిక్స్ డ్రైవర్ మార్పుకు ఇన్‌స్టాల్ చేసిన x86_64 వ్యవస్థ అవసరం"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "గుర్తించబడిన ప్రతి NVIDIA గ్రాఫిక్స్ కార్డ్‌కు NVIDIA మద్దతు లేదు"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "గుర్తించబడిన ప్రతి NVIDIA గ్రాఫిక్స్ కార్డ్ కోసం NVDRIVER ఇంకా అర్హత సాధించలేదు"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "ఎంచుకున్న గ్రాఫిక్స్ డ్రైవర్ ప్యాకేజీ రిపోజిటరీలో తాత్కాలికంగా అందుబాటులో లేదు"
-
-msgid "The driver refused the power limit"
-msgstr "డ్రైవర్ పవర్ పరిమితిని తిరస్కరించింది"
-
-msgid "Could not read back the power limit"
-msgstr "పవర్ పరిమితిని తిరిగి చదవలేకపోయింది"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "హార్డ్‌వేర్ అభ్యర్థించిన పవర్ పరిమితిని నిలువలేదు"
-
-msgid "Power limits are busy"
-msgstr "పవర్ పరిమితులు బిజీలో ఉన్నాయి"
-
-msgid "This power limit is no longer available"
-msgstr "ఈ పవర్ పరిమితి ఇక అందుబాటులో లేదు"
-
-msgid "There is no original power limit to restore"
-msgstr "పునరుద్ధరించడానికి మూల పవర్ పరిమితి లేదు"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "అభ్యర్థించిన పవర్ పరిమితి సర్దుబాటు చేయదగిన పరిధిలో లేదు"
-
-msgid "Could not save the original power limit"
-msgstr "మూల పవర్ పరిమితిని భద్రపరచలేకపోయింది"
-
-msgid "The power management tool failed"
-msgstr "పవర్ నిర్వహణ సాధనం విఫలమైంది"
-
-msgid "The power management tool timed out"
-msgstr "పవర్ నిర్వహణ సాధనానికి సమయం ముగిసింది"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU డ్రైవర్ అందుబాటులో లేదు"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft మరియు OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft మరియు Blender"
-
-msgid "Photography & Design"
-msgstr "ఫోటోగ్రఫీ మరియు రూపకల్పన"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft మరియు VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "లేఅవుట్ మరియు ప్రచురణ"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft మరియు PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "వీడియో, యానిమేషన్ మరియు ఆడియో"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft మరియు LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD మరియు తయారీ"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft మరియు MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "ఆఫీస్ మరియు ఉత్పాదకత"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft మరియు NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "చెల్లని విండో నియమం"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "చెల్లని లేదా నకలు కీబోర్డ్ షార్ట్కట్"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR ను చేతనం చేయకముందు 6-బిట్ రంగును అచేతనం చేయండి"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "కోరిన రంగు మోడ్ ఈ ప్రదర్శనలో అందుబాటులో లేదు"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "ఈ కంపోజిటర్‌లో VRR నియంత్రణ అందుబాటులో లేదు"

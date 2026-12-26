@@ -10,7 +10,8 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n == 1 ? 0 : n % 10 >= 2 && n % 10 <= 4 && "
+"(n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Deny Access"
 msgstr "Odmów dostępu"
@@ -39,12 +40,36 @@ msgstr "Anuluj"
 msgid "Open"
 msgstr "_Otwórz"
 
-#, rust-format
 msgid "Select an application to open the file \"%{filename}\""
 msgstr "Proszę wybrać program do otwarcia pliku „%{filename}”."
 
 msgid "Select an application to open"
 msgstr "Wybierz program do otwarcia"
+
+msgid "Share a screenshot?"
+msgstr "Udostępnić zrzut ekranu?"
+
+msgid ""
+"The app will receive an image of your primary display, including any visible "
+"windows."
+msgstr ""
+"Aplikacja otrzyma obraz głównego ekranu, wraz ze wszystkimi widocznymi "
+"oknami."
+
+msgid "Share Screenshot"
+msgstr "Udostępnij zrzut ekranu"
+
+msgid "Pick a Color"
+msgstr "Wybierz kolor"
+
+msgid "Select a pixel to share its color."
+msgstr "Zaznacz piksel, aby udostępnić jego kolor."
+
+msgid "Allow global shortcuts?"
+msgstr "Zezwolić na skróty globalne?"
+
+msgid "Allow"
+msgstr "Zezwól"
 
 msgid "Create Web Application"
 msgstr "Utworzenie programu WWW"
@@ -52,11 +77,9 @@ msgstr "Utworzenie programu WWW"
 msgid "Create Application"
 msgstr "Utworzenie programu WWW"
 
-#, rust-format
 msgid "%{app_id} wants to create a web application."
 msgstr "%{app_id} chce utworzyć program WWW."
 
-#, rust-format
 msgid "%{app_id} wants to create an application."
 msgstr "%{app_id} chce utworzyć program."
 
@@ -65,6 +88,27 @@ msgstr "_Utwórz"
 
 msgid "Name"
 msgstr "Imię i nazwisko"
+
+msgid "Share Your Screen"
+msgstr "Udostępnij ekran"
+
+msgid "An application"
+msgstr "Aplikacja"
+
+msgid "Choose what to share."
+msgstr "Wybierz, co udostępnić."
+
+msgid "Remember this selection"
+msgstr "Zapamiętaj ten wybór"
+
+msgid "Share"
+msgstr "Udział"
+
+msgid "Untitled Window"
+msgstr "Okno bez tytułu"
+
+msgid "New Virtual Display"
+msgstr "Nowy ekran wirtualny"
 
 msgid "Unknown device"
 msgstr "Nieznane urządzenie"
@@ -78,15 +122,8 @@ msgstr "Zezwól na dostęp USB"
 msgid "_Allow"
 msgstr "Zezwól"
 
-#, rust-format
 msgid "%{app_id} wants to access the following USB devices"
 msgstr "Aplikacja %{app_id} chce dostępu do tych urządzeń USB"
 
-msgid "The app will receive an image of your primary display, including any visible windows."
-msgstr "Aplikacja otrzyma obraz głównego ekranu, wraz ze wszystkimi widocznymi oknami."
-
-msgid "Pick a Color"
-msgstr "Wybierz kolor"
-
-msgid "Select a pixel to share its color."
-msgstr "Zaznacz piksel, aby udostępnić jego kolor."
+msgid "Serial number: {serial}"
+msgstr "Numer seryjny: {serial}"

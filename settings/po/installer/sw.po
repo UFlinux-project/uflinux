@@ -24,6 +24,9 @@ msgstr "Ombi la usakinishaji ni kubwa mno"
 msgid "Another UFlinux installation is already running"
 msgstr "Usakinishaji mwingine UFlinux tayari unafanyika"
 
+msgid "Drive is in use"
+msgstr "Drive inatumika"
+
 msgid "Unsupported drive"
 msgstr "Drive isiyoungwa mkono"
 
@@ -32,9 +35,6 @@ msgstr "Drive ni ya kusoma tu"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Drive ina mifumo ya faili iliyowekwa au media ya live"
-
-msgid "Drive is in use"
-msgstr "Drive inatumika"
 
 msgid "Could not verify drive availability"
 msgstr "Haikuwezekana kuthibitisha upatikanaji wa drive"
@@ -93,6 +93,9 @@ msgstr "Kuweka paketi za mfumo na bootloader"
 
 msgid "Finishing installation"
 msgstr "Kumaliza usakinishaji"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Haikuwezekana kutenganisha mfumo wa faili wa usakinishaji"
 
 msgid "Installation complete"
 msgstr "Usakinishaji umekamilika"
@@ -179,8 +182,8 @@ msgstr "PReP sehemu (8 MiB) na mfumo wa faili wa uanzishaji (1 GiB)"
 msgid "New partitions"
 msgstr "Mgawanyiko mipya"
 
-msgid "remaining space"
-msgstr "Nafasi iliyobaki"
+msgid "LVM thin pool (remaining space)"
+msgstr "Bwawa nyembamba la LVM (nafasi iliyobaki)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Takriban nafasi huru baada ya usakinishaji na swap"
@@ -197,15 +200,17 @@ msgstr "Mpangilio wa kibodi"
 msgid "Account"
 msgstr "Akaunti"
 
+msgid "Personalize your desktop"
+msgstr "Pangia desktop yako kivyako"
+
+msgid "Light"
+msgstr "Mwanga"
+
+msgid "Dark"
+msgstr "Giza"
+
 msgid "None"
 msgstr "Hakuna"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux itapakua NVIDIA driver. Anzisha upya baada ya usanidi ili kuitumia. "
-"Kernel ya awali inabaki inapatikana kwenye menyu ya boot."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -304,6 +309,44 @@ msgstr "Programu ilipitwa"
 msgid "Could not install optional software"
 msgstr "Haikuwezekana kuweka programu za hiari"
 
+msgid "Photography & Design"
+msgstr "Picha na Ubunifu"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft na VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Mpangilio na Uchapishaji"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft na PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, Uhuishaji na Sauti"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft na LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft na OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD ya 3D na Utengenezaji"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft na MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft na Blender"
+
+msgid "Office and Productivity"
+msgstr "Ofisi na Uzalishaji"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft na NoteCraft"
+
 msgid "Development"
 msgstr "Maendeleo"
 
@@ -390,6 +433,15 @@ msgstr "Nenosiri"
 msgid "Repeat password"
 msgstr "Rudia nenosiri"
 
+msgid "Desktop layout"
+msgstr "Mpangilio wa desktop"
+
+msgid "Theme"
+msgstr "Mada"
+
+msgid "Color mode"
+msgstr "Hali ya rangi"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Hapana"
@@ -459,6 +511,15 @@ msgstr "↑↓ Hamisha · ←→ Badilisha · Enter/Nafasi Washa"
 msgid "English installer · selected language will be installed"
 msgstr "Msakinishaji wa Kiingereza · lugha iliyochaguliwa itasakinishwa"
 
+msgid "The live session is required"
+msgstr "Kipindi cha moja kwa moja kinahitajika"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui inahitaji terminali ya maingiliano"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Matumizi: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "Tafuta"
@@ -491,6 +552,9 @@ msgstr "Unganisha kwenye mtandao"
 msgid "Network"
 msgstr "Mtandao"
 
+msgid "Steps"
+msgstr "Hatua"
+
 msgid "Try UFlinux"
 msgstr "Jaribu UFlinux"
 
@@ -500,11 +564,14 @@ msgstr "Chunguza desktop ya moja kwa moja bila kuweka UFlinux."
 msgid "Installation details"
 msgstr "Maelezo ya usakinishaji"
 
-msgid "Steps"
-msgstr "Hatua"
-
 msgid "Return to installer"
 msgstr "Rudi kwa msakinishaji"
+
+msgid "Use defaults"
+msgstr "Tumia chaguo-msingi"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Hali ya giza kwa mpangilio na mada ya UFlinux"
 
 msgid "Power"
 msgstr "Nguvu"
@@ -627,7 +694,6 @@ msgstr "Imetenganishwa"
 msgid "Remove"
 msgstr "Ondoa"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -640,6 +706,15 @@ msgstr "Uondoe muunganisho huu wa VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Usanidi hauna thamani ya [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Usanidi hauna thamani ya [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Usanidi hauna kikomo cha [Peer]"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Kikomo cha [Peer] haina mwenyeji"
 
 msgid "Open"
 msgstr "Fungua"
@@ -656,7 +731,6 @@ msgstr "Usanidi lazima uwe maandishi ya UTF-8"
 msgid "The configuration file is too large"
 msgstr "Faili ya usanidi ni kubwa mno"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -721,7 +795,6 @@ msgstr "Hakuna mitandao Wi-Fi iliyopatikana"
 msgid "No wired connections"
 msgstr "Hakuna miunganisho ya waya"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Mitandao {count} zaidi haijaorodheshwa"
@@ -730,7 +803,6 @@ msgstr[1] "Mitandao {count} zaidi haijaorodheshwa"
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi uthibitishaji"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Unganisha kwenye {network}"
 
@@ -752,7 +824,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Muunganiko"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -830,7 +901,6 @@ msgstr "Njia za ziada…"
 msgid "Forget this connection"
 msgstr "Sahau muunganisho huu"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -905,14 +975,12 @@ msgstr "Kipimo"
 msgid "Remove route"
 msgstr "Ondoa njia"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} kupitia {gateway} · metric {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Hakuna njia zinazofanya kazi kwa kiolesura hiki."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -928,6 +996,16 @@ msgstr "Unganisha cheti au funguo ya faragha"
 
 msgid "Cannot read certificate"
 msgstr "Cheti hakisomeki"
+
+msgid "Certificate must be PEM text"
+msgstr "Cheti lazima kiwe maandishi ya PEM"
+
+msgid "Certificate file is too large"
+msgstr "Faili la cheti ni kubwa sana"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Haiwezi kuingiza cheti/funguo; tumia faili la PEM ndogo kuliko 128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi ya Biashara"
@@ -1009,6 +1087,13 @@ msgstr "Washa Wi-Fi kabla ya kutafuta"
 msgid "Connection disappeared"
 msgstr "Muunganisho umeshindwa"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan ilikataa {key} kwa {name}. Sehemu za awali zinaweza kuwa zimetumika "
+"tayari; angalia muunganisho."
+
 msgid "Not a networking operation"
 msgstr "Si operesheni ya mtandao"
 
@@ -1021,6 +1106,12 @@ msgstr "Uthibitishaji Unahitajika"
 msgid "Invalid desktop preferences"
 msgstr "Mapendeleo batili ya desktop"
 
+msgid "Invalid window rule"
+msgstr "Kanuni batili ya dirisha"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Kihariri batili au kiliyorudiwa cha kibodi"
+
 msgid "Missing parent directory"
 msgstr "Folda asili inakosekana"
 
@@ -1032,6 +1123,9 @@ msgstr "Hakuna skrini iliyounganishwa yenye hali inayoweza kutumika"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Mapengo ya madirisha lazima yawe kati ya pikseli 0 na 128"
+
+msgid "Incoming"
+msgstr "Inayoingia"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Utafutaji wa huduma za Bluetooth unahitaji sdptool"
@@ -1099,6 +1193,15 @@ msgstr "Chagua boot_menu menu au hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Mipangilio ya kuanzisha inashughulishwa"
 
+msgid "Limited connectivity"
+msgstr "Muunganisho uliopunguzwa"
+
+msgid "Disconnecting…"
+msgstr "Inakatika…"
+
+msgid "Unknown"
+msgstr "Haijulikani"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf haipatikani"
 
@@ -1112,15 +1215,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Sauti haipatikani"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · muunganisho uliopunguzwa"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Inaunganisha kwa {name}"
 
@@ -1130,31 +1230,35 @@ msgstr "Sauti haipatikani"
 msgid "Sound muted"
 msgstr "Sauti"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Kiwango cha sauti {volume}%"
 
 msgid "External power"
 msgstr "Nishati ya nje"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Betri {percent}% · inachajiwa"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Betri {percent}% · inatoa chaji"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Betri {percent}% · imejaa"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Betri {percent}% · hachajiwi"
 
 msgid "Battery level unavailable"
 msgstr "Kiwango cha betri hakipatikani"
+
+msgid "This setting is unavailable for this device type"
+msgstr "kipangili hiki hakipatikani kwa aina hii ya kifaa"
+
+msgid "Pointer speed is out of range"
+msgstr "mwendo wa kishoria uko nje ya kipimo"
+
+msgid "Scroll speed is out of range"
+msgstr "mwendo wa kusogeza uko nje ya kipimo"
 
 msgid "Incomplete split"
 msgstr "Mgawanyo haujakamilika"
@@ -1304,8 +1408,14 @@ msgstr "Ukubwa, mwelekeo au nafasi batili ya skrini"
 msgid "Choose an advertised display mode"
 msgstr "Chagua hali ya skrini iliyotangazwa"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Kidhibiti cha VRR haupatikani kwenye kompozita hii"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Zima rangi ya biti 6 kabla ya kuwasha HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Hali ya rangi iliyombwa haipatikani kwenye onyesho hili"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Hakuna hali za Adaptive-Sync zinazopatikana kwa muunganisho huu."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID lazima iwe na baiti 1–32"
@@ -1342,6 +1452,12 @@ msgstr "Ipe muunganisho wa VPN jina la hadi herufi 64"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Nukta ya mwisho ya VPN si jina sahihi la mwenyeji wala anwani"
+
+msgid "{key} is not a valid value"
+msgstr "{key} si thamani halali"
+
+msgid "The configuration is missing {required}"
+msgstr "Usanidi hauna {required}"
 
 msgid "Not a VPN action"
 msgstr "Si kitendo cha VPN"
@@ -1409,6 +1525,9 @@ msgstr "Ufikiaji wa hardware ya skrini unahitaji root"
 msgid "Invalid monitor request"
 msgstr "Hali si sahihi"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Operesheni ya monitori imeshindwa ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Skrini imerudisha ukanda batili wa mwangaza"
 
@@ -1422,8 +1541,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Skrini haitoi kidhibiti kinachoandikika kwa kipengele hiki"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Skrini iliripoti {actual} baada ya kuandika"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Thamani iko nje ya ukanda wa vidhibiti vya skrini vinavyoungwa mkono"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Hakuna jibu la DDC/CI kupitia DisplayPort MST. Angalia mipangilio ya DDC/CI "
+"ya skrini au jaribu muunganisho wa moja kwa moja."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitori imetenganishwa au utambulisho wake umebadilika"
@@ -1440,11 +1569,17 @@ msgstr "Wasifu una kipengele kiliyorudiwa cha skrini"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Wasifu una kipengele ambacho hakiwezi kurudishwa"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} haipatikani"
+
 msgid "A driver operation is already running"
 msgstr "Huduma ya Mipangilio tayari inafanya kazi"
 
 msgid "PC setup is not pending"
 msgstr "Usanidi wa kompyuta hausubiri"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "haikuweza kusoma toleo la koko la uanzishaji la kiendeshi cha picha"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Kuandaa initramfs ya NVIDIA kunahitaji root kwenye x86_64"
@@ -1452,11 +1587,18 @@ msgstr "Kuandaa initramfs ya NVIDIA kunahitaji root kwenye x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Kiini cha NVIDIA kinakosekana"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Kernel ya kuwasha {version} haina moduli zilizosakinishwa zinazolingana"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Huduma au njia ya kipengele si sahihi"
 
 msgid "Invalid initramfs path"
 msgstr "Huduma au njia ya kipengele si sahihi"
+
+msgid "Missing graphics driver initramfs"
+msgstr "inakosa initramfs ya kiendeshi cha picha"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Kuhamisha ingizo za kuanzisha za NVIDIA kunahitaji root"
@@ -1476,6 +1618,24 @@ msgstr "Kizalishaji cha menyu ya kuanzisha hakutoa ingizo yoyote"
 msgid "The package database is unreadable"
 msgstr "Hifadhidata ya kifurushi haisomeki"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"kubadilisha viendeshi vya picha kunahitaji mfumo uliosakinishwa wa x86_64"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA haisaidii kila kadi ya picha ya NVIDIA iliyogunduliwa"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER haijathibitishwa kwa kila kadi ya picha ya NVIDIA iliyogunduliwa"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"kiendeshi cha picha kilichochaguliwa hakipatikani kwa muda kutoka hazina ya "
+"vifurushi"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Ingizo la kuanzisha la NVIDIA Standard halikupatikana"
 
@@ -1493,6 +1653,12 @@ msgstr "Maingizo ya kuwasha mfumo hayakuweza kusomwa."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kiini hakiripoti ufunguzi wa GPU hii"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} ilikataa operesheni"
+
+msgid "{executable} timed out"
+msgstr "Muda wa {executable} umeisha"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Hakuna kanuni ya idhini iliyowekwa kwa operesheni hii"
@@ -1579,6 +1745,43 @@ msgstr "Haikuwezekana kukagua vizuizi vya nguvu vya mfumo"
 
 msgid "A running application is blocking this power action"
 msgstr "Programu inayofanya kazi inazuia kitendo hiki cha nguvu"
+
+msgid "The driver refused the power limit"
+msgstr "kiendeshi kilikataa kikomo cha nguvu"
+
+msgid "Could not read back the power limit"
+msgstr "haikuweza kusoma tena kikomo cha nguvu"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "hardware haikushikilia kikomo cha nguvu kilichoombwa"
+
+msgid "Power limits are busy"
+msgstr "vikomo vya nguvu vimekaa"
+
+msgid "This power limit is no longer available"
+msgstr "hiki kikomo cha nguvu hakipo tena"
+
+msgid "There is no original power limit to restore"
+msgstr "hakuna kikomo cha asili cha nguvu kurejesha"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr ""
+"kikomo cha nguvu kilichoombwa kiko nje ya kipimo kinachoweza kubadilishwa"
+
+msgid "Could not save the original power limit"
+msgstr "haikuweza kuhifadhi kikomo cha asili cha nguvu"
+
+msgid "The power management tool failed"
+msgstr "zana ya usimamizi wa nguvu imeshindwa"
+
+msgid "The power management tool timed out"
+msgstr "zana ya usimamizi wa nguvu imekwisha muda"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "kiendeshi cha Ryzen SMU hakipatikani"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} si kichapishi kilichosanidiwa"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Ukurasa wa majaribio wa CUPS unakosekana kwenye picha hii"
@@ -1695,110 +1898,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Sakinisha UFlinux kwenye kompyuta hii"
 
-msgid "This setting is unavailable for this device type"
-msgstr "kipangili hiki hakipatikani kwa aina hii ya kifaa"
+msgid "A PAM/elogind login session is required"
+msgstr "Kipindi cha kuingia cha PAM/elogind kinahitajika"
 
-msgid "Pointer speed is out of range"
-msgstr "mwendo wa kishoria uko nje ya kipimo"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Kisakinishaji cha moja kwa moja kilisitisha ghafla. Inaanzisha desktop."
 
-msgid "Scroll speed is out of range"
-msgstr "mwendo wa kusogeza uko nje ya kipimo"
+#~ msgid "remaining space"
+#~ msgstr "Nafasi iliyobaki"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "haikuweza kusoma toleo la koko la uanzishaji la kiendeshi cha picha"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux itapakua NVIDIA driver. Anzisha upya baada ya usanidi ili "
+#~ "kuitumia. Kernel ya awali inabaki inapatikana kwenye menyu ya boot."
 
-msgid "Missing graphics driver initramfs"
-msgstr "inakosa initramfs ya kiendeshi cha picha"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "kubadilisha viendeshi vya picha kunahitaji mfumo uliosakinishwa wa x86_64"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA haisaidii kila kadi ya picha ya NVIDIA iliyogunduliwa"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER haijathibitishwa kwa kila kadi ya picha ya NVIDIA iliyogunduliwa"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "kiendeshi cha picha kilichochaguliwa hakipatikani kwa muda kutoka hazina ya vifurushi"
-
-msgid "The driver refused the power limit"
-msgstr "kiendeshi kilikataa kikomo cha nguvu"
-
-msgid "Could not read back the power limit"
-msgstr "haikuweza kusoma tena kikomo cha nguvu"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "hardware haikushikilia kikomo cha nguvu kilichoombwa"
-
-msgid "Power limits are busy"
-msgstr "vikomo vya nguvu vimekaa"
-
-msgid "This power limit is no longer available"
-msgstr "hiki kikomo cha nguvu hakipo tena"
-
-msgid "There is no original power limit to restore"
-msgstr "hakuna kikomo cha asili cha nguvu kurejesha"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "kikomo cha nguvu kilichoombwa kiko nje ya kipimo kinachoweza kubadilishwa"
-
-msgid "Could not save the original power limit"
-msgstr "haikuweza kuhifadhi kikomo cha asili cha nguvu"
-
-msgid "The power management tool failed"
-msgstr "zana ya usimamizi wa nguvu imeshindwa"
-
-msgid "The power management tool timed out"
-msgstr "zana ya usimamizi wa nguvu imekwisha muda"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "kiendeshi cha Ryzen SMU hakipatikani"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft na OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft na Blender"
-
-msgid "Photography & Design"
-msgstr "Picha na Ubunifu"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft na VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Mpangilio na Uchapishaji"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft na PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, Uhuishaji na Sauti"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft na LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD ya 3D na Utengenezaji"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft na MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Ofisi na Uzalishaji"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft na NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Kanuni batili ya dirisha"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Kihariri batili au kiliyorudiwa cha kibodi"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Zima rangi ya biti 6 kabla ya kuwasha HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Hali ya rangi iliyombwa haipatikani kwenye onyesho hili"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Kidhibiti cha VRR haupatikani kwenye kompozita hii"

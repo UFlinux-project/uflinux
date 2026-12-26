@@ -25,6 +25,9 @@ msgstr "Zapyt ustalavalnika zanadta vialiki"
 msgid "Another UFlinux installation is already running"
 msgstr "Užo vykonvajecca inšaja ustalavannie UFlinux"
 
+msgid "Drive is in use"
+msgstr "Dysk vykarystoŭvajecca"
+
 msgid "Unsupported drive"
 msgstr "Dysk nie padtrymlivajecca"
 
@@ -33,9 +36,6 @@ msgstr "Dysk tolki dla čytannia"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Na dysku josć zmantavanyja fajłavyja sistemy abo nośbit žyvoj sistemy"
-
-msgid "Drive is in use"
-msgstr "Dysk vykarystoŭvajecca"
 
 msgid "Could not verify drive availability"
 msgstr "Niemahčyma pravieryć dastupnasć dyska"
@@ -93,6 +93,9 @@ msgstr "Ustalavannie sistemnych pakietaŭ i zahruzačnika"
 
 msgid "Finishing installation"
 msgstr "Zaviaršennie ustalavannia"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Nje ŭdalosja admantavac fajlavuju sistemu ŭstaljavannja"
 
 msgid "Installation complete"
 msgstr "Ustalavannie zavieršana"
@@ -181,8 +184,8 @@ msgstr "Razdzieł PReP (8 MiB) i boot-fajłavaja sistema (1 GiB)"
 msgid "New partitions"
 msgstr "Novyja razdzieły"
 
-msgid "remaining space"
-msgstr "zastaŭsia prastora"
+msgid "LVM thin pool (remaining space)"
+msgstr "Tonki pul Lvm (zastalaja prastora)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Prybliznaja svabodnaja prastora pasla ustalavannia i swap"
@@ -199,16 +202,17 @@ msgstr "Raskładka kłavijatury"
 msgid "Account"
 msgstr "Rachunak"
 
+msgid "Personalize your desktop"
+msgstr "Pjersanalizujcje pracoŭny stol"
+
+msgid "Light"
+msgstr "Svietłaja"
+
+msgid "Dark"
+msgstr "Ciomnaja"
+
 msgid "None"
 msgstr "Niama"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux zahruścić drajvier NVIDIA. Perahruście systemicu paslia naładki, kab "
-"vykarystoŭvać jaho. Standartnaje jadro zastajecca dostupnym u mieniu "
-"zahruzki."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -307,6 +311,44 @@ msgstr "Prapuščanaje prahramnaje zabiespiačennie"
 msgid "Could not install optional software"
 msgstr "Nie atrymałasia ŭstalavać dadatkovaje prahramnaje zabiespiačennie"
 
+msgid "Photography & Design"
+msgstr "Fatahrafija i dyzajn"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft i VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Viorstka i vydannie"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft i PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Videa, animacyja i aŭdyja"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft i LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft i OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD i vytvorčasci"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft i MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft i Blender"
+
+msgid "Office and Productivity"
+msgstr "Ofis i pradukcyjnasci"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft i NoteCraft"
+
 msgid "Development"
 msgstr "Raspracoŭka"
 
@@ -393,6 +435,15 @@ msgstr "Parol"
 msgid "Repeat password"
 msgstr "Paŭtarycie parol"
 
+msgid "Desktop layout"
+msgstr "Kampanoŭka pracoŭnaha stala"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Kaljarovy režym"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "Nie"
@@ -463,6 +514,15 @@ msgstr "↑↓ Pieramiaščennie · ←→ Zmianić · Enter/Prabieł Aktyŭnava
 msgid "English installer · selected language will be installed"
 msgstr "Instalatar na anhlijskaj · vybranaja mova budzie ŭstalavana"
 
+msgid "The live session is required"
+msgstr "Patrabujecca žyvaja sjesija"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui patrabuje interaktyŭnaha terminala"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Vykarystannje: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Pošuk"
 
@@ -496,6 +556,9 @@ msgstr "Padklučycca da sieci"
 msgid "Network"
 msgstr "Sietka"
 
+msgid "Steps"
+msgstr "Kroki"
+
 msgid "Try UFlinux"
 msgstr "Pasprabavać UFlinux"
 
@@ -505,11 +568,14 @@ msgstr "Dasledujcie žyvy pracoŭny stoł biez ustalavannia UFlinux."
 msgid "Installation details"
 msgstr "Detali ŭstalavannia"
 
-msgid "Steps"
-msgstr "Kroki"
-
 msgid "Return to installer"
 msgstr "Viarnucca da prahramy ŭstalavańnia"
+
+msgid "Use defaults"
+msgstr "Vykarystac pradvyznačanyja"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Cjomny režym z kampanoŭkaj i temaj Uflinux"
 
 msgid "Power"
 msgstr "Zažyvańnie"
@@ -634,7 +700,6 @@ msgstr "Adkłiučana"
 msgid "Remove"
 msgstr "Vydalić"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -647,6 +712,15 @@ msgstr "Vydalić hetaje złučennie VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "U kanfihuracyi adsutničaje značennie [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "U kanfihuracyi adsutničaje značennje [peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "U kanfihuracyi njama [peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "U [peer] Endpoint njama vuzla"
 
 msgid "Open"
 msgstr "Adkryć"
@@ -663,7 +737,6 @@ msgstr "Kanfihuracyja pavinna być tekstam UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fajł kanfihuracyi zanadta vialiki"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -727,7 +800,6 @@ msgstr "Sietki Wi-Fi nie znojdzieny"
 msgid "No wired connections"
 msgstr "Niemaje pravadnych złučenniaŭ"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Jašče {count} sietka nie pakazana ŭ spisie"
@@ -737,7 +809,6 @@ msgstr[2] "Jašče {count} sietak nie pakazana ŭ spisie"
 msgid "Wi-Fi authentication"
 msgstr "Aŭtentyfikacyja Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Padklučycca da {network}"
 
@@ -759,7 +830,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Złučennie"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -836,7 +906,6 @@ msgstr "Dadatkovyja maršruty…"
 msgid "Forget this connection"
 msgstr "Zabić hetaje padklučennie"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -912,14 +981,12 @@ msgstr "Metryka"
 msgid "Remove route"
 msgstr "Vydalić maršrut"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} praz {gateway} · mietryka {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Niemaje aktyŭnych maršrutaŭ dla hetaha interfiejsu."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -935,6 +1002,17 @@ msgstr "Impartavać siertyfikat abo pryvatny kluč"
 
 msgid "Cannot read certificate"
 msgstr "Nie ŭdajecca pračytać siertyfikat"
+
+msgid "Certificate must be PEM text"
+msgstr "Sjertyfikat pavinjen byc tekstam Pem"
+
+msgid "Certificate file is too large"
+msgstr "Fajl sjertyfikata zanadta vjaliki"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Nje ŭdalosja impartavac sjertyfikat/ključ; vykarystoŭvajcje fajl Pem "
+"pamjerammjenš za 128 Kib"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Karparatyŭnaja sietka Wi-Fi"
@@ -1019,6 +1097,13 @@ msgstr "Uklučycie Wi-Fi pierad skanavanniem"
 msgid "Connection disappeared"
 msgstr "Nie ŭdałosia złučycca"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"Connman adchiliŭ {key} dlja {name}. Papjarednija polja ŭžo mahli byc "
+"užytyja;pravjercje padključennje."
+
 msgid "Not a networking operation"
 msgstr "Nie sietkavaja apieracyja"
 
@@ -1031,6 +1116,12 @@ msgstr "Patrabujecca pravierka sapraŭdnasci"
 msgid "Invalid desktop preferences"
 msgstr "Niapravilnyja nałady pracoŭnaha stała"
 
+msgid "Invalid window rule"
+msgstr "Niapravilʼnaje pravila akna"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Niapravilʼnaje abo paŭtornaje spalučennie klaviš"
+
 msgid "Missing parent directory"
 msgstr "Adsutničaje baćkauski kataloh"
 
@@ -1042,6 +1133,9 @@ msgstr "Nivodny padłučany dysplej nie maje prydatnaha režyma"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Adlehłasci pamiž aknami pavinny być ad 0 da 128 piksielaŭ"
+
+msgid "Incoming"
+msgstr "Uvahodnyja"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Dłia pošuku słužbaŭ Bluetooth patrabujecca sdptool"
@@ -1109,6 +1203,15 @@ msgstr "Dla boot_menu vybierycie menu abo hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Kanfihuracyja zahruzki zaniataja"
 
+msgid "Limited connectivity"
+msgstr "Abmježavanaje padključennje"
+
+msgid "Disconnecting…"
+msgstr "Adključennje…"
+
+msgid "Unknown"
+msgstr "Nieviadoma"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf niedastupny"
 
@@ -1122,15 +1225,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Huk niedastupny"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · abmiežavanaje złučennie"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Złučennie z {name}"
 
@@ -1140,31 +1240,35 @@ msgstr "Aŭdyja niedastupnaje"
 msgid "Sound muted"
 msgstr "Huk"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Hučnasc {volume}%"
 
 msgid "External power"
 msgstr "Zniešniaje enierhazabiespiačennie"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Batareja {percent}% · zaradžajecca"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Batareja {percent}% · razradžajecca"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Batareja {percent}% · poŭna zaradžana"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Batareja {percent}% · nie zaradžajecca"
 
 msgid "Battery level unavailable"
 msgstr "Uzrovien zaradu batarei niedastupny"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Hetaja nalada niedastupnaja dlia hetaha typu prylad"
+
+msgid "Pointer speed is out of range"
+msgstr "Chutkascʼ kursora pa-za dyjapazonam"
+
+msgid "Scroll speed is out of range"
+msgstr "Chutkascʼ prakrutki pa-za dyjapazonam"
 
 msgid "Incomplete split"
 msgstr "Niepoŭny padzieł"
@@ -1315,8 +1419,14 @@ msgstr "Niapravilny maštab, aryjentacyja abo stanovišča dyspleja"
 msgid "Choose an advertised display mode"
 msgstr "Vybierycie prapanavany režym dyspleja"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Kiravannie VRR niedastupna ŭ hetaha kampazitara"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Adkliučycie 6-bitny kolier pierad ukliučenniem HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Zapytany režym kolieru niedastupny na hetym dyspliei"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "U hetym padključenni njedastupnyja režymy Adaptive-sync."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID pavinien zmiaščać 1–32 bajty"
@@ -1353,6 +1463,12 @@ msgstr "Dajcie złučenniu VPN nazvu da 64 simvałaŭ"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Kancavy punkt VPN — nie sapraŭdnaje imia chosta abo adras"
+
+msgid "{key} is not a valid value"
+msgstr "{key} — njasapraŭdnaje značennje"
+
+msgid "The configuration is missing {required}"
+msgstr "U kanfihuracyi adsutničaje {required}"
 
 msgid "Not a VPN action"
 msgstr "Nie dziejannie VPN"
@@ -1422,6 +1538,9 @@ msgstr "Dostup da aparatnaha zabiespiačennia manitora patrabuje root"
 msgid "Invalid monitor request"
 msgstr "Niasapraŭdny režym"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Nje ŭdalosja vykanac apjeracyju z manitoram ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Manitor viarnuŭ niapravilny dyjapazon jarkasci"
 
@@ -1435,8 +1554,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Manitor nie daje zapisvalnaha kiravannia dla hetaj funkcyi"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Manitor pavjedamiŭ {actual} paslja zapisu"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Značennie pa-za padtrymlivajemym dyjapazonam kiravannia manitora"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Njama adkazu Ddc/ci praz Displayport Mst. Pravjercje naladu Ddc/ci manitora "
+"abopasprabujcje pramaje padključennje."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitor adklučyŭsia abo źmianiŭsia jahony identyfikator"
@@ -1453,11 +1582,17 @@ msgstr "Profil zmiaščaje dubl funkcyi manitora"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profil zmiaščaje funkcyju, jakuju nielha adnavić"
 
+msgid "VCP {code} is unavailable"
+msgstr "Vcp {code} njedastupny"
+
 msgid "A driver operation is already running"
 msgstr "Słužba naład užo pracuje"
 
 msgid "PC setup is not pending"
 msgstr "Nałada PK nie čakaje vykanannia"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nie ŭdalosia pračytacʼ viersiju zahruzačnaha jadra drajviera hrafiki"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Padrychtoŭka initramfs NVIDIA patrabuje root na x86_64"
@@ -1465,11 +1600,18 @@ msgstr "Padrychtoŭka initramfs NVIDIA patrabuje root na x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Adsutničaje jadro NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr ""
+"Dlja zahruzačnaha jadra {version} njama adpavjednych ustaljavanych moduljaŭ"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Niapravilnaja słužba ci šlach elemienta"
 
 msgid "Invalid initramfs path"
 msgstr "Niapravilnaja słužba ci šlach elemienta"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Nie chapaje initramfs drajviera hrafiki"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Pieranos zapisaŭ zahruzki NVIDIA patrabuje root"
@@ -1489,6 +1631,23 @@ msgstr "Hienieratar mieniu zahruzki nie stvaryŭ zapisaŭ"
 msgid "The package database is unreadable"
 msgstr "Baza danych pakietaŭ nie čytajecca"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"Pierakliučennie drajvieraŭ hrafiki patrabuje ŭstaliavanuju sistemu x86_64"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA padtrymlivaje nie ŭsie vyjaŭlienyja karty hrafiki NVIDIA"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER pakulʼ nie siertyfikavany dlia ŭsich vyjaŭlienych hrafičnych kart "
+"NVIDIA"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Vybrany drajvier hrafiki časova niedastupny ŭ repazitary pakietaŭ"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Nie ŭdałosia znajsci zapis zahruzki NVIDIA Standard"
 
@@ -1506,6 +1665,12 @@ msgstr "Nie ŭdałosia pračytać zapisy zahruzki."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "JAdro nie paviedamiła ab razbłakiroŭcy hetaha GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} adchiliŭ apjeracyju"
+
+msgid "{executable} timed out"
+msgstr "Čas čakannja {executable} zakončyŭsja"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Dla hetaj apieracyi nie vyznačana praviła aŭtaryzacyi"
@@ -1593,6 +1758,43 @@ msgstr "Nie ŭdajecca ahladzieć sistemnyja inhibitary siłkavannia"
 
 msgid "A running application is blocking this power action"
 msgstr "Zapuščanaje prykładannie błakuje heta dziejannie siłkavannia"
+
+msgid "The driver refused the power limit"
+msgstr "Drajvier admoviŭ abmiežavannie mahutnasci"
+
+msgid "Could not read back the power limit"
+msgstr "Nie ŭdalosia paŭtorna pračytacʼ abmiežavannie mahutnasci"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Abstaliavannie nie zachavala zapatrabavanaje abmiežavannie"
+
+msgid "Power limits are busy"
+msgstr "Abmiežavanni mahutnasci zaniatyja"
+
+msgid "This power limit is no longer available"
+msgstr "Hetaje abmiežavannie mahutnasci ŭžo niedastupnaje"
+
+msgid "There is no original power limit to restore"
+msgstr "Niama aryhinnaha abmiežavannia mahutnasci dlia adnaŭliennia"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr ""
+"Zapatrabavanaje abmiežavannie mahutnasci pa-za rehuliavalʼnym dyjapazonam"
+
+msgid "Could not save the original power limit"
+msgstr "Nie ŭdalosia zachavacʼ aryhinnaje abmiežavannie mahutnasci"
+
+msgid "The power management tool failed"
+msgstr "Srodak kiravannia mahutnasci nie spracavaŭ"
+
+msgid "The power management tool timed out"
+msgstr "Srodak kiravannia mahutnasci pieravysiŭ čas"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Drajvier Ryzen SMU niedastupny"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} nje z'jaŭljajecca naladžanym pryntaram"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "U hetym vobrazy adsutničaje testavaja staronka CUPS"
@@ -1713,110 +1915,23 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Ustalavać UFlinux na hetym kamputary"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Hetaja nalada niedastupnaja dlia hetaha typu prylad"
+msgid "A PAM/elogind login session is required"
+msgstr "Patrabujecca sjeans uvachodu Pam/elogind"
 
-msgid "Pointer speed is out of range"
-msgstr "Chutkascʼ kursora pa-za dyjapazonam"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr ""
+"Live-ustanoŭščyk nječakana zavjaršyŭ pracu. Zapuskajecca pracoŭny stol."
 
-msgid "Scroll speed is out of range"
-msgstr "Chutkascʼ prakrutki pa-za dyjapazonam"
+#~ msgid "remaining space"
+#~ msgstr "zastaŭsia prastora"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nie ŭdalosia pračytacʼ viersiju zahruzačnaha jadra drajviera hrafiki"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux zahruścić drajvier NVIDIA. Perahruście systemicu paslia naładki, "
+#~ "kab vykarystoŭvać jaho. Standartnaje jadro zastajecca dostupnym u mieniu "
+#~ "zahruzki."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Nie chapaje initramfs drajviera hrafiki"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Pierakliučennie drajvieraŭ hrafiki patrabuje ŭstaliavanuju sistemu x86_64"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA padtrymlivaje nie ŭsie vyjaŭlienyja karty hrafiki NVIDIA"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER pakulʼ nie siertyfikavany dlia ŭsich vyjaŭlienych hrafičnych kart NVIDIA"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Vybrany drajvier hrafiki časova niedastupny ŭ repazitary pakietaŭ"
-
-msgid "The driver refused the power limit"
-msgstr "Drajvier admoviŭ abmiežavannie mahutnasci"
-
-msgid "Could not read back the power limit"
-msgstr "Nie ŭdalosia paŭtorna pračytacʼ abmiežavannie mahutnasci"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Abstaliavannie nie zachavala zapatrabavanaje abmiežavannie"
-
-msgid "Power limits are busy"
-msgstr "Abmiežavanni mahutnasci zaniatyja"
-
-msgid "This power limit is no longer available"
-msgstr "Hetaje abmiežavannie mahutnasci ŭžo niedastupnaje"
-
-msgid "There is no original power limit to restore"
-msgstr "Niama aryhinnaha abmiežavannia mahutnasci dlia adnaŭliennia"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Zapatrabavanaje abmiežavannie mahutnasci pa-za rehuliavalʼnym dyjapazonam"
-
-msgid "Could not save the original power limit"
-msgstr "Nie ŭdalosia zachavacʼ aryhinnaje abmiežavannie mahutnasci"
-
-msgid "The power management tool failed"
-msgstr "Srodak kiravannia mahutnasci nie spracavaŭ"
-
-msgid "The power management tool timed out"
-msgstr "Srodak kiravannia mahutnasci pieravysiŭ čas"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Drajvier Ryzen SMU niedastupny"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft i OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft i Blender"
-
-msgid "Photography & Design"
-msgstr "Fatahrafija i dyzajn"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft i VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Viorstka i vydannie"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft i PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Videa, animacyja i aŭdyja"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft i LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD i vytvorčasci"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft i MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Ofis i pradukcyjnasci"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft i NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Niapravilʼnaje pravila akna"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Niapravilʼnaje abo paŭtornaje spalučennie klaviš"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Adkliučycie 6-bitny kolier pierad ukliučenniem HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Zapytany režym kolieru niedastupny na hetym dyspliei"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Kiravannie VRR niedastupna ŭ hetaha kampazitara"

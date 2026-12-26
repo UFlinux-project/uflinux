@@ -24,6 +24,9 @@ msgstr "Permintaan pemasang terlalu besar"
 msgid "Another UFlinux installation is already running"
 msgstr "Pemasangan UFlinux lain sedang berjalan"
 
+msgid "Drive is in use"
+msgstr "Peranti sedang digunakan"
+
 msgid "Unsupported drive"
 msgstr "Peranti tidak disokong"
 
@@ -32,9 +35,6 @@ msgstr "Peranti adalah baca-hanya"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Peranti mengandungi sistem fail yang dipasang atau media langsung"
-
-msgid "Drive is in use"
-msgstr "Peranti sedang digunakan"
 
 msgid "Could not verify drive availability"
 msgstr "Tidak dapat mengesahkan ketersediaan peranti"
@@ -92,6 +92,9 @@ msgstr "Memasang pakej sistem dan pemuat but"
 
 msgid "Finishing installation"
 msgstr "Menyudahkan pemasangan"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "Tidak dapat mengahenti cantum sistem fail pemasangan"
 
 msgid "Installation complete"
 msgstr "Pemasangan selesai"
@@ -178,8 +181,8 @@ msgstr "Bahagian PReP (8 MiB) dan sistem fail but (1 GiB)"
 msgid "New partitions"
 msgstr "Bahagian baharu"
 
-msgid "remaining space"
-msgstr "ruang baki"
+msgid "LVM thin pool (remaining space)"
+msgstr "Kolam nipis LVM (ruang berbaki)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "Anggaran ruang kosong selepas pemasangan dan pertukaran"
@@ -196,15 +199,17 @@ msgstr "Susun atur papan kekunci"
 msgid "Account"
 msgstr "Akaun"
 
+msgid "Personalize your desktop"
+msgstr "Peribadikan desktop anda"
+
+msgid "Light"
+msgstr "Cerah"
+
+msgid "Dark"
+msgstr "Gelap"
+
 msgid "None"
 msgstr "Tiada"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinux akan memuat turun pemacu NVIDIA. Mulakan semula selepas persediaan "
-"untuk menggunakannya. Kernel asal kekal tersedia dalam menu but."
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -302,6 +307,44 @@ msgstr "Perisian dilangkau"
 msgid "Could not install optional software"
 msgstr "Gagal memasang perisian pilihan"
 
+msgid "Photography & Design"
+msgstr "Fotografi dan Reka Bentuk"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft, LightCraft dan VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "Susun Atur dan Penerbitan"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft, FigCraft dan PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "Video, Animasi dan Audio"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft dan LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft dan OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "CAD 3D dan Pembuatan"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft dan MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft dan Blender"
+
+msgid "Office and Productivity"
+msgstr "Pejabat dan Produktiviti"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft, GridCraft, DeckCraft dan NoteCraft"
+
 msgid "Development"
 msgstr "Pembangunan"
 
@@ -387,6 +430,15 @@ msgstr "Kata laluan"
 msgid "Repeat password"
 msgstr "Ulang kata laluan"
 
+msgid "Desktop layout"
+msgstr "Susun atur desktop"
+
+msgid "Theme"
+msgstr "Tema"
+
+msgid "Color mode"
+msgstr "Mod warna"
+
 msgid "No"
 msgstr "Tidak"
 
@@ -457,6 +509,15 @@ msgstr "↑↓ Pindah · ←→ Tukar · Enter/Ruang Aktifkan"
 msgid "English installer · selected language will be installed"
 msgstr "Pemasang Inggeris · bahasa yang dipilih akan dipasang"
 
+msgid "The live session is required"
+msgstr "Sesi langsung diperlukan"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui memerlukan terminal interaktif"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "Penggunaan: uflinux-installer-tui"
+
 msgid "Search"
 msgstr "Gelintar"
 
@@ -489,6 +550,9 @@ msgstr "Sambung ke rangkaian"
 msgid "Network"
 msgstr "Rangkaian"
 
+msgid "Steps"
+msgstr "Langkah"
+
 msgid "Try UFlinux"
 msgstr "Cuba UFlinux"
 
@@ -498,11 +562,14 @@ msgstr "Terokai desktop langsung tanpa memasang UFlinux."
 msgid "Installation details"
 msgstr "Butiran pemasangan"
 
-msgid "Steps"
-msgstr "Langkah"
-
 msgid "Return to installer"
 msgstr "Kembali ke pemasang"
+
+msgid "Use defaults"
+msgstr "Guna lalai"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Mod gelap dengan susun atur dan tema UFlinux"
 
 msgid "Power"
 msgstr "Kuasa"
@@ -626,7 +693,6 @@ msgstr "Terputus"
 msgid "Remove"
 msgstr "Buang"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -639,6 +705,15 @@ msgstr "Buang sambungan VPN ini?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "Konfigurasi tidak mempunyai nilai [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "Konfigurasi tiada nilai [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "Konfigurasi tiada Titik Sekutu ([Peer])"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "Titik Sekutu ([Peer]) tiada hos"
 
 msgid "Open"
 msgstr "Buka"
@@ -655,7 +730,6 @@ msgstr "Konfigurasi mesti teks UTF-8"
 msgid "The configuration file is too large"
 msgstr "Fail konfigurasi terlalu besar"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -719,7 +793,6 @@ msgstr "Tiada rangkaian Wi-Fi ditemui"
 msgid "No wired connections"
 msgstr "Tiada sambungan wayar"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "{count} rangkaian lagi tidak disenaraikan"
@@ -727,7 +800,6 @@ msgstr[0] "{count} rangkaian lagi tidak disenaraikan"
 msgid "Wi-Fi authentication"
 msgstr "pengesahan Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Sambung ke {network}"
 
@@ -750,7 +822,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Sambungan"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -827,7 +898,6 @@ msgstr "Laluan tambahan…"
 msgid "Forget this connection"
 msgstr "Lupakan sambungan ini"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -902,14 +972,12 @@ msgstr "Metrik"
 msgid "Remove route"
 msgstr "Buang laluan"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} melalui {gateway} · metrik {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Tiada laluan aktif untuk antara muka ini."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -925,6 +993,17 @@ msgstr "Import sijil atau kunci persendirian"
 
 msgid "Cannot read certificate"
 msgstr "Tidak dapat membaca sijil"
+
+msgid "Certificate must be PEM text"
+msgstr "Sijil mestilah teks PEM"
+
+msgid "Certificate file is too large"
+msgstr "Fail sijil terlalu besar"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Tidak dapat mengimport sijil/kunci; gunakan fail PEM lebih kecil daripada "
+"128 KiB"
 
 msgid "Enterprise Wi-Fi"
 msgstr "Wi-Fi korporat"
@@ -1007,6 +1086,13 @@ msgstr "Hidupkan Wi-Fi sebelum mengimbas"
 msgid "Connection disappeared"
 msgstr "Sambungan gagal"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan menolak {key} untuk {name}. Medan sebelumnya mungkin telah dipakai; "
+"semak sambungan."
+
 msgid "Not a networking operation"
 msgstr "Bukan operasi rangkaian"
 
@@ -1019,6 +1105,12 @@ msgstr "Pengesahihan Diperlukan"
 msgid "Invalid desktop preferences"
 msgstr "Keutamaan desktop tidak sah"
 
+msgid "Invalid window rule"
+msgstr "Peraturan tetingkap tidak sah"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Pintasan papan kekunci tidak sah atau pendua"
+
 msgid "Missing parent directory"
 msgstr "Direktori induk hilang"
 
@@ -1030,6 +1122,9 @@ msgstr "Tiada paparan bersambung yang mempunyai mod boleh guna"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Jurang tetingkap mesti antara 0 dengan 128 piksel"
+
+msgid "Incoming"
+msgstr "Masuk"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Carian perkhidmatan Bluetooth memerlukan sdptool"
@@ -1097,6 +1192,15 @@ msgstr "Pilih menu atau hidden untuk boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Konfigurasi but sibuk"
 
+msgid "Limited connectivity"
+msgstr "Ketersambungan terhad"
+
+msgid "Disconnecting…"
+msgstr "Memutuskan sambungan…"
+
+msgid "Unknown"
+msgstr "Tidak diketahui"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf tidak tersedia"
 
@@ -1110,15 +1214,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "Audio tidak tersedia"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · konektiviti terhad"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Menyambung ke {name}"
 
@@ -1128,31 +1229,35 @@ msgstr "Audio tiada"
 msgid "Sound muted"
 msgstr "Bunyi"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Kelantangan {volume}%"
 
 msgid "External power"
 msgstr "Kuasa luaran"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Bateri {percent}% · sedang dicas"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Bateri {percent}% · sedang disahaskan"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Bateri {percent}% · penuh dicas"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Bateri {percent}% · tidak dicas"
 
 msgid "Battery level unavailable"
 msgstr "Tahap bateri tiada"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Tetapan ini tidak tersedia untuk jenis peranti ini"
+
+msgid "Pointer speed is out of range"
+msgstr "Kelajuan penunjuk di luar julat"
+
+msgid "Scroll speed is out of range"
+msgstr "Kelajuan leretan di luar julat"
 
 msgid "Incomplete split"
 msgstr "Pecahan tidak lengkap"
@@ -1301,8 +1406,14 @@ msgstr "Skala, orientasi atau kedudukan paparan tidak sah"
 msgid "Choose an advertised display mode"
 msgstr "Pilih mod paparan yang diumumkan"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Kawalan VRR tidak tersedia pada kompositor ini"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Matikan warna 6-bit sebelum mendayakan HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Mod warna yang diminta tidak tersedia pada paparan ini"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "Tiada mod Adaptive-Sync tersedia pada sambungan ini."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID mesti mengandungi 1–32 bait"
@@ -1339,6 +1450,12 @@ msgstr "Beri sambungan VPN nama sehingga 64 aksara"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Titik akhir VPN bukan nama hos atau alamat yang sah"
+
+msgid "{key} is not a valid value"
+msgstr "{key} bukan nilai sah"
+
+msgid "The configuration is missing {required}"
+msgstr "Konfigurasi tiada {required}"
 
 msgid "Not a VPN action"
 msgstr "Bukan tindakan VPN"
@@ -1406,6 +1523,9 @@ msgstr "Akses perkakasan monitor memerlukan root"
 msgid "Invalid monitor request"
 msgstr "Mod tidak sah"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Operasi monitor gagal ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Monitor mengembalikan julat kecerahan tidak sah"
 
@@ -1419,8 +1539,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Monitor tidak mendedahkan kawalan boleh tulis untuk ciri ini"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Monitor melaporkan {actual} selepas penulisan"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Nilai di luar julat kawalan monitor yang disokong"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Tiada respons DDC/CI melalui DisplayPort MST. Semak tetapan DDC/CI monitor "
+"atau cuba sambungan terus."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Monitor diputuskan atau identitinya berubah"
@@ -1437,11 +1567,17 @@ msgstr "Profil mengandungi ciri monitor pendua"
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Profil mengandungi ciri yang tidak dapat dipulihkan"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} tidak tersedia"
+
 msgid "A driver operation is already running"
 msgstr "Perkhidmatan tetapan sudah berjalan"
 
 msgid "PC setup is not pending"
 msgstr "Persediaan PC tidak tertangguh"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Tidak dapat membaca versi kernel but pemandu grafik"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Menyediakan initramfs NVIDIA memerlukan root pada x86_64"
@@ -1449,11 +1585,17 @@ msgstr "Menyediakan initramfs NVIDIA memerlukan root pada x86_64"
 msgid "The NVIDIA kernel is missing"
 msgstr "Kernel NVIDIA tiada"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Kernel but {version} tiada modul sepadan yang dipasang"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Perkhidmatan atau laluan item tidak sah"
 
 msgid "Invalid initramfs path"
 msgstr "Perkhidmatan atau laluan item tidak sah"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Initramfs pemandu grafik hilang"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Memindahkan entri but NVIDIA memerlukan root"
@@ -1473,6 +1615,23 @@ msgstr "Penjana menu but tidak menghasilkan sebarang entri"
 msgid "The package database is unreadable"
 msgstr "Pangkalan data pakej tidak terbaca"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Penukaran pemandu grafik memerlukan sistem x86_64 yang dipasang"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA tidak menyokong setiap kad grafik NVIDIA yang dikesan"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER belum dikelayakkan untuk setiap kad grafik NVIDIA yang dikesan"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"Pemandu grafik terpilih tidak tersedia buat sementara daripada repositori "
+"pakej"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Entri but NVIDIA Standard tidak dapat ditemui"
 
@@ -1490,6 +1649,12 @@ msgstr "Entri but tidak dapat dibaca."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Kernel tidak melaporkan buka kunci untuk GPU ini"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} menolak operasi"
+
+msgid "{executable} timed out"
+msgstr "{executable} tamat masa"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Tiada peraturan kebenaran ditetapkan untuk operasi ini"
@@ -1576,6 +1741,42 @@ msgstr "Gagal memeriksa penghambat kuasa sistem"
 
 msgid "A running application is blocking this power action"
 msgstr "Aplikasi yang sedang berjalan menyekat tindakan kuasa ini"
+
+msgid "The driver refused the power limit"
+msgstr "Pemandu menolak had kuasa"
+
+msgid "Could not read back the power limit"
+msgstr "Tidak dapat membaca semula had kuasa"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Perkakasan tidak mengekalkan had kuasa yang diminta"
+
+msgid "Power limits are busy"
+msgstr "Had kuasa sedang sibuk"
+
+msgid "This power limit is no longer available"
+msgstr "Had kuasa ini tidak lagi tersedia"
+
+msgid "There is no original power limit to restore"
+msgstr "Tiada had kuasa asal untuk dipulihkan"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Had kuasa yang diminta berada di luar julat boleh laras"
+
+msgid "Could not save the original power limit"
+msgstr "Tidak dapat menyimpan had kuasa asal"
+
+msgid "The power management tool failed"
+msgstr "Alat pengurusan kuasa gagal"
+
+msgid "The power management tool timed out"
+msgstr "Alat pengurusan kuasa tamat masa"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Pemandu Ryzen SMU tidak tersedia"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} bukan pencetak yang dikonfigurasi"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Halaman ujian CUPS tiada dalam imej ini"
@@ -1693,110 +1894,22 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Pasang UFlinux pada komputer ini"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Tetapan ini tidak tersedia untuk jenis peranti ini"
+msgid "A PAM/elogind login session is required"
+msgstr "Sesi log masuk PAM/elogind diperlukan"
 
-msgid "Pointer speed is out of range"
-msgstr "Kelajuan penunjuk di luar julat"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "Pemasang langsung keluar secara tidak dijangka. Melancarkan desktop."
 
-msgid "Scroll speed is out of range"
-msgstr "Kelajuan leretan di luar julat"
+#~ msgid "remaining space"
+#~ msgstr "ruang baki"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Tidak dapat membaca versi kernel but pemandu grafik"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinux akan memuat turun pemacu NVIDIA. Mulakan semula selepas "
+#~ "persediaan untuk menggunakannya. Kernel asal kekal tersedia dalam menu "
+#~ "but."
 
-msgid "Missing graphics driver initramfs"
-msgstr "Initramfs pemandu grafik hilang"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Penukaran pemandu grafik memerlukan sistem x86_64 yang dipasang"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA tidak menyokong setiap kad grafik NVIDIA yang dikesan"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER belum dikelayakkan untuk setiap kad grafik NVIDIA yang dikesan"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Pemandu grafik terpilih tidak tersedia buat sementara daripada repositori pakej"
-
-msgid "The driver refused the power limit"
-msgstr "Pemandu menolak had kuasa"
-
-msgid "Could not read back the power limit"
-msgstr "Tidak dapat membaca semula had kuasa"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Perkakasan tidak mengekalkan had kuasa yang diminta"
-
-msgid "Power limits are busy"
-msgstr "Had kuasa sedang sibuk"
-
-msgid "This power limit is no longer available"
-msgstr "Had kuasa ini tidak lagi tersedia"
-
-msgid "There is no original power limit to restore"
-msgstr "Tiada had kuasa asal untuk dipulihkan"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Had kuasa yang diminta berada di luar julat boleh laras"
-
-msgid "Could not save the original power limit"
-msgstr "Tidak dapat menyimpan had kuasa asal"
-
-msgid "The power management tool failed"
-msgstr "Alat pengurusan kuasa gagal"
-
-msgid "The power management tool timed out"
-msgstr "Alat pengurusan kuasa tamat masa"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Pemandu Ryzen SMU tidak tersedia"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft dan OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft dan Blender"
-
-msgid "Photography & Design"
-msgstr "Fotografi dan Reka Bentuk"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft, LightCraft dan VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "Susun Atur dan Penerbitan"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft, FigCraft dan PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "Video, Animasi dan Audio"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft dan LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "CAD 3D dan Pembuatan"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft dan MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "Pejabat dan Produktiviti"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft, GridCraft, DeckCraft dan NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "Peraturan tetingkap tidak sah"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Pintasan papan kekunci tidak sah atau pendua"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Matikan warna 6-bit sebelum mendayakan HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Mod warna yang diminta tidak tersedia pada paparan ini"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Kawalan VRR tidak tersedia pada kompositor ini"

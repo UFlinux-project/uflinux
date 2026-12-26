@@ -16,6 +16,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Adlehłasci pamiž aknami pavinny być ad 0 da 128 piksielaŭ"
 
+msgid "Incoming"
+msgstr "Uvahodnyja"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Dłia pošuku słužbaŭ Bluetooth patrabujecca sdptool"
 
@@ -71,6 +74,18 @@ msgstr "Akno"
 msgid "Area"
 msgstr "Vobłaść"
 
+msgid "No audio"
+msgstr "Biez aŭdyja"
+
+msgid "System output"
+msgstr "Sistemny vychad"
+
+msgid "Microphone"
+msgstr "Mikrafon"
+
+msgid "System output and microphone"
+msgstr "Sistemny vychad i mikrafon"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Vybierycie power-saver, balanced abo performance"
 
@@ -92,14 +107,79 @@ msgstr "Dla boot_menu vybierycie menu abo hidden"
 msgid "Boot configuration has not been read yet"
 msgstr "Kanfihuracyja zahruzki zaniataja"
 
+msgid "Missing video bus"
+msgstr "Adsničaje video-shyna"
+
+msgid "Video pipeline timed out"
+msgstr "Čas video-patoku vyjšaŭ"
+
+msgid "No video received"
+msgstr "Video nie atrymana"
+
+msgid "{program} is not installed"
+msgstr "{program} nje ŭstaljavany"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Adsutničaje katalog vykanańnia PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Nie ŭdałosia padklučycca da PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Nie ŭdałosia pačać zapis: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Zapisvałnik nie zapisaŭ videa"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Zapis nie ŭdaŭsia (vyjście {code})"
 
 msgid "Recording was interrupted"
 msgstr "Zapis pierarvany"
 
 msgid "Recorder exited before the request finished"
 msgstr "Prahrama zapisu zavieršyła pracy da vykanannia zapytu"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Nječakany adkaz zapisvalnika: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - zdymak ekrana i zapis ekrana\n"
+"\n"
+"Vykarystannie:\n"
+"  uflinux-screencapture [options]                Pakazacʼ vybar zachopu\n"
+"  uflinux-screencapture --screenshot [options]   Zrabicʼ zdymak ekrana\n"
+"  uflinux-screencapture --record [options]       Pačacʼ zapis\n"
+"\n"
+"Paramietry:\n"
+"  --target screen|window|area   Vybracʼ metavy ab'jekt zachopu "
+"(pradvyznačana: z nalad)\n"
+"  --delay SECONDS               Dadatkovaja zatrymka pierad zachopam (maks "
+"30)\n"
+"  --stop                        Spynicʼ biahučy zapis\n"
+"  --silent                      Nie pakazvacʼ apaviaščennie pry pamylcy\n"
+"  -h, --help                    Pakazacʼ hetuju daviedku\n"
+"\n"
+"Zdymki i zapisy vykarystoŭvajucʼ papku, zadadzienuju ŭ naladach.\n"
+"Kirujcie zapisam z paneli zadač."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Dłia zachopu ekrana patrabujecca siesija Wayland z layer shell"
@@ -123,19 +203,26 @@ msgstr "Zachavańnie jak MP4, bo nie ma hardvarnaha enkodera WebM."
 msgid "--delay needs a value"
 msgstr "Dla --delay treba paznačyć značeńnie"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "niasapraŭdnaja zatrymka: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "zatrymka nie pavinna pieravyšać {max} siekund"
 
 msgid "--target needs a value"
 msgstr "Dla --target treba paznačyć značeńnie"
 
+msgid "unknown option: {option}"
+msgstr "njevjadomaja opcyja: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "Razam z --target treba paznačyć --screenshot abo --record"
+
+msgid "unknown target: {target}"
+msgstr "njevjadomaja meta: {target}"
+
+msgid "Drag to select an area"
+msgstr "Pieraciahnicie kursor, kab vybrać vobłaść"
 
 msgid "Start Recording"
 msgstr "Pačać zapis"
@@ -144,83 +231,15 @@ msgstr "Pačać zapis"
 msgid "Capture"
 msgstr "Zniać"
 
+msgid "Display"
+msgstr "Dyspliej"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Zdymak ekrana"
 
 msgid "Record"
 msgstr "Zapis"
-
-msgid "Drag to select an area"
-msgstr "Pieraciahnicie kursor, kab vybrać vobłaść"
-
-msgid "Finding windows…"
-msgstr "Pošuk aknaŭ…"
-
-msgid "Cancel"
-msgstr "Skasavać"
-
-msgid "No windows available"
-msgstr "Akny niedastupnyja"
-
-msgid "Bad GetState reply"
-msgstr "Niapraviĺny adkaz GetState"
-
-msgid "Screen Capture"
-msgstr "Zachop ekrana"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Zrabić zdymak ekrana abo zapisać ekran"
-
-msgid "No audio"
-msgstr "Biez aŭdyja"
-
-msgid "System output"
-msgstr "Sistemny vychad"
-
-msgid "Microphone"
-msgstr "Mikrafon"
-
-msgid "System output and microphone"
-msgstr "Sistemny vychad i mikrafon"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - zdymak ekrana i zapis ekrana\n"
-"\n"
-"Vykarystannie:\n"
-"  uflinux-screencapture [options]                Pakazacʼ vybar zachopu\n"
-"  uflinux-screencapture --screenshot [options]   Zrabicʼ zdymak ekrana\n"
-"  uflinux-screencapture --record [options]       Pačacʼ zapis\n"
-"\n"
-"Paramietry:\n"
-"  --target screen|window|area   Vybracʼ metavy ab'jekt zachopu (pradvyznačana: z nalad)\n"
-"  --delay SECONDS               Dadatkovaja zatrymka pierad zachopam (maks 30)\n"
-"  --stop                        Spynicʼ biahučy zapis\n"
-"  --silent                      Nie pakazvacʼ apaviaščennie pry pamylcy\n"
-"  -h, --help                    Pakazacʼ hetuju daviedku\n"
-"\n"
-"Zdymki i zapisy vykarystoŭvajucʼ papku, zadadzienuju ŭ naladach.\n"
-"Kirujcie zapisam z paneli zadač."
-
-msgid "Display"
-msgstr "Dyspliej"
 
 msgid "Capture options"
 msgstr "Paramietry zachopu"
@@ -233,3 +252,152 @@ msgstr "Zatrymka (siekundy)"
 
 msgid "Audio"
 msgstr "Aŭdyja"
+
+msgid "Cancel"
+msgstr "Skasavać"
+
+msgid "Finding windows…"
+msgstr "Pošuk aknaŭ…"
+
+msgid "Window discovery was interrupted"
+msgstr "Pošuk akon pjerarvany"
+
+msgid "No windows available"
+msgstr "Akny niedastupnyja"
+
+msgid "Bad GetState reply"
+msgstr "Niapraviĺny adkaz GetState"
+
+msgid "A screen recording is already running"
+msgstr "Zapis ekrana ŭžo vykonvajecca"
+
+msgid "Missing session object"
+msgstr "Niama ab'ekta sieansa"
+
+msgid "Missing display connector"
+msgstr "Adsutničaje raz'jom dyspljeja"
+
+msgid "Missing stream object"
+msgstr "Niama ab'ekta patoku"
+
+msgid "Capture source disappeared"
+msgstr "Krynica zachopu znikla"
+
+msgid "PipeWire stream unavailable"
+msgstr "Patok Pipewire njedastupny"
+
+msgid "Missing video pipeline"
+msgstr "Adsutničaje videakanal"
+
+msgid "Missing video output"
+msgstr "Adsutničaje videavychod"
+
+msgid "Missing crop filter"
+msgstr "Adsutničaje filtr abrazannja"
+
+msgid "Missing video canvas"
+msgstr "Adsutničaje videapalatno"
+
+msgid "Missing crop input"
+msgstr "Adsutničaje ŭvachod abrazannja"
+
+msgid "Untitled window"
+msgstr "Akno bjez nazvy"
+
+msgid "The selected window was closed"
+msgstr "Vybranaje akno było zakryta"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Nje ŭdalosja zakadziravac zdymak ekrana ŭ Webp"
+
+msgid "Invalid window list"
+msgstr "Nypraviĺny spis akon"
+
+msgid "Capture cancelled"
+msgstr "Zahop admianiena"
+
+msgid "PipeWire frame unavailable"
+msgstr "Kadr PipeWire niadstupny"
+
+msgid "Invalid window crop"
+msgstr "Nypraviĺny zrez akna"
+
+msgid "Frame exceeds capture limit"
+msgstr "Kadr peravyšaje limit zahopu"
+
+msgid "Invalid window stride"
+msgstr "Niapravilny krok akna"
+
+msgid "Missing capture pipeline"
+msgstr "Adsutničaje kanal zachopu"
+
+msgid "Missing frame sink"
+msgstr "Adsutničaje pryjemnik kadraŭ"
+
+msgid "No frame format"
+msgstr "Niama farmatu kadra"
+
+msgid "No frame"
+msgstr "Niama kadra"
+
+msgid "Invalid capture region"
+msgstr "Niapravilnaje zachoplenaje area"
+
+msgid "Truncated PipeWire frame"
+msgstr "Kadr PipeWire abrazany"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Zachop akna niedastupny ŭ hetaha kampazitara"
+
+msgid "Window capture unavailable"
+msgstr "Zachop akna niedastupny"
+
+msgid "Screen capture unavailable"
+msgstr "Zachop ekrana niedastupny"
+
+msgid "The selected screen is unavailable"
+msgstr "Vybrany ekran niedastupny"
+
+msgid "Image capture unavailable"
+msgstr "Zachop vyjaŭ niedastupny"
+
+msgid "Shared memory unavailable"
+msgstr "Supolnaja pamiać niedastupnaja"
+
+msgid "Source exceeds capture size limit"
+msgstr "Krynica pieravyšaje abmiežavannie pamieru zachopu"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr ""
+"Krynica pieravyšaje abmiežavannie papiaredniaha prahladu pry niechvatcy"
+"pamiaci"
+
+msgid "Unsupported capture format"
+msgstr "Niepadtrymlivajemy farmat zachopu"
+
+msgid "Capture stopped"
+msgstr "Zachop spynieny"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Nie ŭdałosia vyłučyć bufier zachopu"
+
+msgid "Cannot map capture buffer"
+msgstr "Nie ŭdałosia adlustravać bufier zachopu"
+
+msgid "Unsupported capture transform"
+msgstr "Niepadtrymlivajemaje pieraŭtvarennie zachopu"
+
+msgid "Cancelled"
+msgstr "Skasavany"
+
+msgid "Capture timed out"
+msgstr "Čas zachopu skončyŭsia"
+
+msgid "Wayland disconnected"
+msgstr "Wayland adklučany"
+
+msgid "Screen Capture"
+msgstr "Zachop ekrana"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Zrabić zdymak ekrana abo zapisać ekran"

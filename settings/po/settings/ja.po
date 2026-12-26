@@ -15,6 +15,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr "タスクバー"
 
+msgid "Desktop layout"
+msgstr "デスクトップレイアウト"
+
 msgid "Search box"
 msgstr "検索ボックス"
 
@@ -24,11 +27,23 @@ msgstr "検索アイコン"
 msgid "Hidden"
 msgstr "非表示"
 
+msgid "Search"
+msgstr "検索"
+
+msgid "Overview button"
+msgstr "ウィンドウ一覧ボタン"
+
+msgid "Show desktop button"
+msgstr "デスクトップ表示ボタン"
+
 msgid "Current desktop"
 msgstr "現在のデスクトップ"
 
 msgid "All desktops"
 msgstr "すべてのデスクトップ"
+
+msgid "Running apps"
+msgstr "実行中のアプリ"
 
 msgid "Search in Start and the taskbar"
 msgstr "スタートとタスクバーで検索"
@@ -40,14 +55,36 @@ msgstr ""
 "検索には UFlinux ファイルが必要です。ファイルの内容は、内容のインデックス作成"
 "が有効なフォルダー内のみ検索します。"
 
+msgid "Show search in Start menu"
+msgstr "スタートメニューに検索を表示する"
+
+msgid "Include files"
+msgstr "ファイルを含める"
+
+msgid "Include hidden files"
+msgstr "隠しファイルを含める"
+
+msgid "Search file contents"
+msgstr "ファイルコンテンツを検索"
+
 msgid "Virtual desktops"
 msgstr "仮想デスクトップ"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Super+Ctrl+Shift+左または右で、ウィンドウを仮想デスクトップ間へ移動します。"
 
 msgid "Dynamic"
 msgstr "動的"
 
 msgid "Single desktop"
 msgstr "単一デスクトップ"
+
+msgid "Desktops"
+msgstr "デスクトップ"
+
+msgid "Open Overview from a hot corner"
+msgstr "ホットコーナーからウィンドウ一覧を開く"
 
 msgid "Top left"
 msgstr "左上"
@@ -61,8 +98,25 @@ msgstr "左下"
 msgid "Bottom right"
 msgstr "右下"
 
+msgid "Hot corner"
+msgstr "ホットコーナー"
+
 msgid "Corner delay (ms)"
 msgstr "コーナー遅延 (ms)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Performance"
+msgstr "パフォーマンス"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"負荷がかかっているときにアクティブなアプリへ多くの CPU 時間を割り当て、対応 "
+"GPU では全画面アプリ用にビデオメモリを保護します。"
+
+msgid "Prioritize the active app"
+msgstr "アクティブなアプリを優先"
 
 msgid "Motion"
 msgstr "モーション"
@@ -82,8 +136,244 @@ msgstr "オン"
 msgid "Off"
 msgstr "オフ"
 
+msgid "Reduced motion"
+msgstr "モーションを軽減"
+
 msgid "Animations"
 msgstr "アニメーション"
+
+msgid "Slow"
+msgstr "低速"
+
+msgid "Standard"
+msgstr "標準"
+
+msgid "Fast"
+msgstr "高速"
+
+msgid "Animation speed"
+msgstr "アニメーションの速度"
+
+msgid "Open windows"
+msgstr "ウィンドウを開く"
+
+msgid "Close windows"
+msgstr "ウィンドウを閉じる"
+
+msgid "Minimize and restore"
+msgstr "最小化と復元"
+
+msgid "Switch desktops"
+msgstr "デスクトップの切り替え"
+
+msgid "Overview"
+msgstr "ウィンドウ一覧"
+
+msgid "Move and resize windows"
+msgstr "ウィンドウの移動とサイズ変更"
+
+msgid "Shell popups"
+msgstr "シェルポップアップ"
+
+msgid "Show desktop"
+msgstr "デスクトップを表示"
+
+msgid "Window snapping"
+msgstr "ウィンドウのスナップ"
+
+msgid "Minimize window"
+msgstr "ウィンドウを最小化"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "ファイル"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "設定"
+
+msgid "Keyboard shortcuts"
+msgstr "キーボードショートカット"
+
+msgid "Restore Defaults"
+msgstr "既定値を復元"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Super、Ctrl、Alt を使った新しいショートカットを押してください。Esc で取り消せ"
+"ます。"
+
+msgid "Cancel"
+msgstr "キャンセル"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr ""
+"このショートカットは既に使われています。別の組み合わせを試してください。"
+
+msgid "Window rules"
+msgstr "ウィンドウのルール"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"アプリを開く位置を選択します。最初に一致したルールが新しいウィンドウに適用さ"
+"れます。"
+
+msgid "New Rule"
+msgstr "新しいルール"
+
+msgid "Remove rule"
+msgstr "ルールを削除"
+
+msgid "Desktop"
+msgstr "デスクトップ"
+
+msgid "Default position"
+msgstr "既定の位置"
+
+msgid "Centered"
+msgstr "中央"
+
+msgid "Maximized"
+msgstr "最大化"
+
+msgid "Full screen"
+msgstr "全画面"
+
+msgid "Always on top"
+msgstr "常に手前に表示"
+
+msgid "New Window Rule"
+msgstr "新しいウィンドウのルール"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"アプリケーション ID または X11 ウィンドウ クラスを入力します。省略できる項目"
+"を空にすると、すべてのタイトルやディスプレイに一致します。"
+
+msgid "Application ID"
+msgstr "アプリケーション ID"
+
+msgid "Title contains"
+msgstr "タイトルに次を含む"
+
+msgid "Display connector"
+msgstr "ディスプレイのコネクタ"
+
+msgid "Open as"
+msgstr "開く方法"
+
+msgid "0 uses the current desktop"
+msgstr "0 は現在のデスクトップを使用します"
+
+msgid "Add Rule"
+msgstr "ルールを追加"
+
+msgid "Power saving"
+msgstr "省電力"
+
+msgid "High performance"
+msgstr "高パフォーマンス"
+
+msgid "Graphics cards"
+msgstr "グラフィックカード"
+
+msgid "Integrated graphics"
+msgstr "内蔵グラフィックス"
+
+msgid "Discrete graphics"
+msgstr "ディスクリートグラフィックス"
+
+msgid "Graphics processor"
+msgstr "グラフィックプロセッサー"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"GPU の選択には 2 つ以上の対応するグラフィックカードが必要です。現在、アプリは"
+"システム既定値を使用しています。"
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "一部のグラフィックドライバーでは個々のカードの選択に対応していません。"
+
+msgid "Application preferences"
+msgstr "アプリの設定"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"優先する GPU を使うには、アプリを完全に終了して開き直してください。一部のアプ"
+"リは自身のグラフィックカードを自分で選びます。"
+
+msgid "Customized"
+msgstr "カスタム設定"
+
+msgid "Search applications"
+msgstr "アプリを検索"
+
+msgid "No matching applications"
+msgstr "一致するアプリはありません"
+
+msgid "Reset to Automatic"
+msgstr "自動にリセット"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (ユーザー)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (システム)"
+
+msgid "Native"
+msgstr "ネイティブ"
+
+msgid "System default"
+msgstr "システム既定値"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU は利用できません · 自動を使用"
+
+msgid "Specific GPU"
+msgstr "特定の GPU"
+
+msgid "Desktop rendering"
+msgstr "デスクトップの描画"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr "UFLINUX_FRAME_SCHEDULER はこの設定を上書きします。選択を反映するには変数を設定せずにサインインしてください。"
+
+msgid "Adaptive (default)"
+msgstr "アダプティブ (既定)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "即時"
+
+msgid "Frame scheduler"
+msgstr "フレームスケジューラ"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Mutter 内蔵のフレームタイミングを使用します。"
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr "レンダリングはできるだけ早く開始します。これにより入力遅延が増えることがあります。"
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr "各ディスプレイのリフレッシュレートにタイミングを合わせ、取り逃したフレームから復帰します。"
+
+msgid "Applications"
+msgstr "アプリケーション"
+
+msgid "NVIDIA Graphics"
+msgstr "NVIDIA グラフィック"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Date & Time"
@@ -91,9 +381,6 @@ msgstr "日付と時刻"
 
 msgid "Restore system defaults"
 msgstr "システム既定値を復元"
-
-msgid "Cancel"
-msgstr "キャンセル"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -182,6 +469,21 @@ msgstr "読み取り"
 msgid "Monitor information"
 msgstr "モニタ情報"
 
+msgid "Manufacturer"
+msgstr "製造元"
+
+msgid "Model"
+msgstr "モデル"
+
+msgid "Serial number"
+msgstr "シリアルナンバー"
+
+msgid "Connector"
+msgstr "接続端子"
+
+msgid "Device"
+msgstr "デバイス"
+
 msgid "MCCS version"
 msgstr "MCCS バージョン"
 
@@ -199,6 +501,9 @@ msgstr "デスクトップの解像度とリフレッシュレート"
 
 msgid "Desktop variable refresh rate"
 msgstr "デスクトップの可変リフレッシュレート"
+
+msgid "Unavailable on this connection"
+msgstr "この接続では利用できません"
 
 msgid "Desktop HDR status"
 msgstr "デスクトップの HDR 状態"
@@ -251,7 +556,6 @@ msgstr "このプロファイルは別のモニター用です"
 msgid "Restore monitor profile?"
 msgstr "モニターのプロファイルを復元しますか?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr "復元が停止する前に{applied}個のコントロールを適用しました。{error}"
 
@@ -276,6 +580,40 @@ msgstr "グラフィックドライバー"
 msgid "Install the NVIDIA driver"
 msgstr "NVIDIA ドライバーをインストール"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr ""
+"検出された NVIDIA カードにグラフィック ドライバーがバインドされていません。"
+
+msgid "{driver} is in use."
+msgstr "{driver} を使用中です。"
+
+msgid "Driver for the next boot"
+msgstr "次回起動時のドライバー"
+
+msgid "Apply driver selection"
+msgstr "ドライバーの選択を適用"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr ""
+"NVIDIA は検出されたすべての NVIDIA グラフィック カードに対応していません。"
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER は検出されたすべての NVIDIA グラフィック カードで認定されていませ"
+"ん。"
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER はパッケージリポジトリで一時的に利用できません。"
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER は実験的です。標準カーネルは「詳細オプション」で利用できます。"
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER バージョン {version}"
+
 msgid "GPU unlock"
 msgstr "GPU ロック解除"
 
@@ -294,6 +632,9 @@ msgstr "NVIDIA グラフィックカード"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "NVIDIA のオープンカーネルモジュールに対応"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "レガシー NVIDIA グラフィックス"
 
 msgid "GPU unlock working"
 msgstr "GPU ロック解除が動作しています"
@@ -323,7 +664,6 @@ msgstr "ドライバーを削除して標準カーネルに戻す"
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "このマシンでは NVIDIA グラフィックカードが検出されませんでした。"
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
@@ -338,7 +678,6 @@ msgstr ""
 "NVIDIA グラフィックカードが検出されましたが、このコンピューター向けの NVIDIA "
 "ドライバーは公開されていません。"
 
-#, rust-format
 msgid ""
 "Your NVIDIA graphics card predates the Turing generation, so the open kernel "
 "module does not support it. UFlinux recommends staying on the open-source "
@@ -359,15 +698,12 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "ドライバーはインストール済みです。再起動して完了してください。"
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " （グラフィックスカード{count}枚）"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " （グラフィックスカード{count}枚）"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "NVIDIAドライバー{version}を使用中です{cards}。"
 
@@ -376,13 +712,17 @@ msgstr ""
 "ドライバーはインストールされていますが、カーネルモジュールが読み込まれていま"
 "せん。"
 
-#, rust-format
 msgid " version {version}"
 msgstr " バージョン{version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " nouveauを使い続ける必要があるカード: {ids}。"
+
+msgid "PCI ID {device}"
+msgstr "PCI ID {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · デバイス ID {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -453,6 +793,9 @@ msgstr ""
 "ブートメニューから、リカバリ、詳細な起動、ファームウェア設定にアクセスできま"
 "す。"
 
+msgid "Show the boot menu"
+msgstr "ブートメニューを表示"
+
 msgid "The menu will appear at the next restart."
 msgstr "メニューは次回再起動時に表示されます。"
 
@@ -462,11 +805,9 @@ msgstr "次回の再起動ではメニューは表示されません。"
 msgid "The boot entries could not be read."
 msgstr "ブートエントリーを読み取れませんでした。"
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "設定済み: {state}。{detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
@@ -474,10 +815,89 @@ msgstr ""
 "設定済み: {state}。システムは引き続き回避策{running}を適用して動作していま"
 "す。変更を適用するには再起動してください。"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "設定済み: {state}。システムは回避策{running}を適用して動作しています。"
+
+msgid "Mouse"
+msgstr "マウス"
+
+msgid "Touchpad"
+msgstr "タッチパッド"
+
+msgid "Trackpoint"
+msgstr "トラックポイント"
+
+msgid "Trackball"
+msgstr "トラックボール"
+
+msgid "Graphics Tablet"
+msgstr "グラフィック タブレット"
+
+msgid "No pointing devices connected"
+msgstr "ポインティング デバイスが接続されていません"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "このセッションではローカルのポインティング デバイスは使用できません"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "スタイラス入力はコンポジターが管理します。"
+
+msgid "Connected mice"
+msgstr "接続されているマウス"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr "このマウスは個別に識別できないため、既定の設定を共有します。"
+
+msgid "Pointer"
+msgstr "ポインター"
+
+msgid "Scrolling"
+msgstr "スクロール"
+
+msgid "Buttons and tapping"
+msgstr "ボタンとタップ"
+
+msgid "Buttons"
+msgstr "ボタン"
+
+msgid "Flat"
+msgstr "フラット"
+
+msgid "Adaptive"
+msgstr "適応型"
+
+msgid "Device default"
+msgstr "デバイスの既定値"
+
+msgid "Acceleration profile"
+msgstr "アクセラレーション プロファイル"
+
+msgid "Pointer speed"
+msgstr "ポインターの速度"
+
+msgid "Scroll speed"
+msgstr "スクロール速度"
+
+msgid "Natural scrolling"
+msgstr "ネイティブ スクロール"
+
+msgid "Left-handed buttons"
+msgstr "左利き用ボタン"
+
+msgid "Middle-click emulation"
+msgstr "中クリックのエミュレート"
+
+msgid "Tap to click"
+msgstr "タップでクリック"
+
+msgid "Disable while typing"
+msgstr "入力中は無効化"
+
+msgid "Use shared setting"
+msgstr "共有設定を使用"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -489,6 +909,34 @@ msgstr "ファイルとドキュメント"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "メディア"
+
+msgid "Web browser"
+msgstr "ウェブブラウザー"
+
+msgid "Email"
+msgstr "メール"
+
+msgid "File manager"
+msgstr "ファイルマネージャー"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "テキスト"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "画像"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "ミュージック"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "動画"
 
 msgid "No application installed"
 msgstr "アプリケーションがインストールされていません"
@@ -545,7 +993,6 @@ msgstr "ネットワークとフォールバックサーバー"
 msgid "No time server is currently configured."
 msgstr "時刻サーバーが設定されていません。"
 
-#, rust-format
 msgid ""
 "{servers}\n"
 "ConnMan uses servers announced by the connected network first, then its "
@@ -554,6 +1001,9 @@ msgstr ""
 "{servers}\n"
 "ConnManはまず接続中のネットワークから通知されたサーバーを使い、次に設定済みの"
 "フォールバックリストを使います。"
+
+msgid "Automatic date and time"
+msgstr "日付と時刻の自動設定"
 
 msgid "Time zone"
 msgstr "タイムゾーン"
@@ -579,6 +1029,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "ローカル時刻"
+
+msgid "Hour"
+msgstr "時"
+
+msgid "Minute"
+msgstr "分"
+
+msgid "Second"
+msgstr "秒"
 
 msgid "Set date and time"
 msgstr "日付と時刻を設定"
@@ -607,6 +1066,9 @@ msgstr "並べる"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "スタイル"
+
+msgid "Window previews"
+msgstr "ウィンドウプレビュー"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "タスクバーと Alt+Tab にサムネイルを表示します。"
@@ -691,7 +1153,6 @@ msgstr "プリンターは設定されていません"
 msgid "1 printer is configured"
 msgstr "プリンターを 1 台設定済み"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "{count} 台のプリンターを設定済み"
 
@@ -701,11 +1162,9 @@ msgstr "スキャナーは検出されていません"
 msgid "1 scanner detected"
 msgstr "スキャナーを 1 台検出"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "{count} 台のスキャナーを検出"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "印刷は有効です。{printers}、{scanners}。"
 
@@ -745,6 +1204,9 @@ msgstr " · ジョブを受け付けていません"
 msgid "Print test page"
 msgstr "テストページを印刷"
 
+msgid "UFLinux test page"
+msgstr "UFLinux テストページ"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "一時停止"
@@ -760,7 +1222,6 @@ msgstr "デフォルトにする"
 msgid "Remove"
 msgstr "削除"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -854,6 +1315,12 @@ msgstr "アドレスを入力してください"
 msgid "The address cannot contain spaces"
 msgstr "アドレスにスペースは使用できません"
 
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"アドレスは ipp://、https://、socket://、lpd://、smb://、dnssd://、hp: のいずれかで始まる必要があります。"
+
 msgid "Desktop sharing"
 msgstr "デスクトップ共有"
 
@@ -899,7 +1366,6 @@ msgstr "ステータスを更新"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight からペアリング用 PIN が返されませんでした。"
 
-#, rust-format
 msgid ""
 "Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
 "{code}."
@@ -923,7 +1389,6 @@ msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr ""
 "Moonlight を使用するには uflinux-rds-moonlight をインストールしてください。"
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "{client} からペアリング要求があります"
 
@@ -933,7 +1398,6 @@ msgstr "Moonlight に表示された PIN"
 msgid "Enter client PIN"
 msgstr "Enter クライアントの PIN"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "クライアント {client} の信頼を取り消す"
 
@@ -941,13 +1405,15 @@ msgid "The Remote Desktop service is not installed on this system."
 msgstr ""
 "リモートデスクトップ サービスがこのシステムにインストールされていません。"
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "リモートデスクトップは有効で、ポート{port}で接続を受け付けています。"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "リモートデスクトップはオフです。"
+
+msgid "Share this desktop"
+msgstr "このデスクトップを共有する"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -1044,7 +1510,6 @@ msgstr "RemoteFX を許可"
 msgid "Hardware acceleration"
 msgstr "ハードウェアアクセラレーション"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "ハードウェア エンコーダーを検出しました: {device}。"
 
@@ -1084,7 +1549,6 @@ msgstr "セッションを終了"
 msgid "Native client"
 msgstr "ネイティブ クライアント"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · {since}前に接続"
 
@@ -1175,7 +1639,6 @@ msgstr "バックエンド"
 msgid "GPU screen recorder"
 msgstr "GPU 画面収録"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1200,9 +1663,6 @@ msgstr "レコーダーを確認しています…"
 msgid "Refresh"
 msgstr "更新"
 
-msgid "Keyboard shortcuts"
-msgstr "キーボードショートカット"
-
 msgid "Open the capture tool"
 msgstr "キャプチャツールを開く"
 
@@ -1217,10 +1677,6 @@ msgstr "テキストをディスプレイに自動的に合わせる"
 
 msgid "Align letters to pixels for small text"
 msgstr "小さなテキストをピクセルに揃える"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "テキスト"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "変更を反映するには、一部のアプリケーションを開き直す必要があります。"
@@ -1251,8 +1707,288 @@ msgstr "テキストのプレビュー"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "素早い茶色のキツネが怠惰な犬を飛び越える。"
 
-msgid "Window snapping"
-msgstr "ウィンドウのスナップ"
+msgid "Blue"
+msgstr "青"
+
+msgid "Teal"
+msgstr "ティール"
+
+msgid "Green"
+msgstr "緑"
+
+msgid "Yellow"
+msgstr "黄"
+
+msgid "Orange"
+msgstr "オレンジ"
+
+msgid "Red"
+msgstr "赤"
+
+msgid "Pink"
+msgstr "ピンク"
+
+msgid "Purple"
+msgstr "パープル"
+
+msgid "Slate"
+msgstr "スレート"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "テーマを適用しました。アプリとブラウザーを開き直すと色が更新されます。"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "元に戻す"
+
+msgid "Accent color"
+msgstr "アクセントカラー"
+
+msgid "Themes"
+msgstr "テーマ"
+
+msgid "Custom themes"
+msgstr "カスタムテーマ"
+
+msgid "Duplicate"
+msgstr "複製"
+
+msgid "Edit"
+msgstr "編集"
+
+msgid "Import…"
+msgstr "インポート…"
+
+msgid "Export…"
+msgstr "エクスポート…"
+
+msgid "Delete"
+msgstr "削除"
+
+msgid "Create theme"
+msgstr "テーマを作成"
+
+msgid "Copy"
+msgstr "コピー"
+
+msgid "Blur and transparency"
+msgstr "ぼかしと透明感"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "ハイコントラストでは、カスタムの色とぼかしが一時的に無効になります。"
+
+msgid "This theme always uses solid backgrounds."
+msgstr "このテーマは常に不透明な背景を使用します。"
+
+msgid "This theme always uses transparency."
+msgstr "このテーマは常に透明性を使用します。"
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "パネルと対応するコントロールの後ろの背景を柔らかくします。"
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr ""
+"ハードウェアのぼかしが利用できるようになるまで、単色の背景を使用します。"
+
+msgid "Flatpak themes"
+msgstr "Flatpak のテーマ"
+
+msgid "Restore default theme"
+msgstr "既定のテーマに戻す"
+
+msgid "Delete this theme?"
+msgstr "このテーマを削除しますか?"
+
+msgid "The desktop will return to the default palette."
+msgstr "デスクトップは既定のカラーパレットに戻ります。"
+
+msgid "UFlinux themes"
+msgstr "UFlinux テーマ"
+
+msgid "Choose a local file."
+msgstr "ローカルのファイルを選択してください。"
+
+msgid "Invalid theme file"
+msgstr "無効なテーマファイル"
+
+msgid "Custom theme"
+msgstr "カスタムテーマ"
+
+msgid "Name"
+msgstr "名前"
+
+msgid "Follow system"
+msgstr "システムに従う"
+
+msgid "Always on"
+msgstr "常にオン"
+
+msgid "Always off"
+msgstr "常にオフ"
+
+msgid "Transparency"
+msgstr "透明性"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
+msgid "Window"
+msgstr "ウィンドウ"
+
+msgid "View"
+msgstr "表示"
+
+msgid "Sidebar"
+msgstr "サイドバー"
+
+msgid "Header bar"
+msgstr "ヘッダーバー"
+
+msgid "Card"
+msgstr "カード"
+
+msgid "Window transparency (%)"
+msgstr "ウィンドウの透明性 (%)"
+
+msgid "Window background"
+msgstr "ウィンドウの背景"
+
+msgid "Main content"
+msgstr "メインコンテンツ"
+
+msgid "Sidebar transparency (%)"
+msgstr "サイドバーの透明性 (%)"
+
+msgid "Header bars"
+msgstr "タイトルバー"
+
+msgid "Cards"
+msgstr "カード"
+
+msgid "Dialogs"
+msgstr "ダイアログ"
+
+msgid "Buttons and inputs"
+msgstr "ボタンと入力欄"
+
+msgid "Desktop transparency (%)"
+msgstr "デスクトップの透明性 (%)"
+
+msgid "Start menu"
+msgstr "スタートメニュー"
+
+msgid "Quick settings"
+msgstr "クイック設定"
+
+msgid "Menus and popovers"
+msgstr "メニューとポップオーバー"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "通知"
+
+msgid "Volume and brightness"
+msgstr "音量と明るさ"
+
+msgid "Overview and snap layouts"
+msgstr "概要とスナップレイアウト"
+
+msgid "Lock and sign-in cards"
+msgstr "ロックとサインインカード"
+
+msgid "Reset transparency levels"
+msgstr "透明度を既定値に戻す"
+
+msgid "Save and apply"
+msgstr "保存して適用"
+
+msgid "That theme name is already in use."
+msgstr "そのテーマ名は既に使われています。"
+
+msgid "The theme library is full."
+msgstr "テーマライブラリが満杯です。"
+
+msgid "Apply themes to Flatpak apps"
+msgstr "テーマを Flatpak アプリに適用"
+
+msgid "No Flatpak apps installed."
+msgstr "Flatpak アプリはインストールされていません。"
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr ""
+"GTK 3 の完全なスタイルにするには、adw-gtk3 の Flatpak テーマを両方インストー"
+"ルしてください。"
+
+msgid "Could not list Flatpak apps."
+msgstr "Flatpak アプリを一覧表示できませんでした。"
+
+msgid "Sign-in theme"
+msgstr "ログイン画面のテーマ"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"すべてのユーザーのローカルと Moonlight のログインに適用されます。カスタムの色"
+"はこのデバイスにコピーされます。"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Sign-in theme saved"
+msgstr "ログイン画面のテーマを保存しました"
+
+msgid "Desktop layout applied"
+msgstr "デスクトップレイアウトを適用しました"
+
+msgid "Bottom"
+msgstr "下"
+
+msgid "Left"
+msgstr "左"
+
+msgid "Right"
+msgstr "右"
+
+msgid "Top"
+msgstr "上"
+
+msgid "Dock position"
+msgstr "dock位置"
+
+msgid "Taskbar position"
+msgstr "タスクバー位置"
+
+msgid "Automatically hide dock"
+msgstr "dockを自動的に隠す"
+
+msgid "Global menu"
+msgstr "グローバルメニュー"
+
+msgid "Show supported application menus in the top panel"
+msgstr "対応アプリケーションのメニューをトップパネルに表示する"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"ウィンドウを上部中央にドラッグして、タイルの上に離します。上辺の別の箇所にド"
+"ラッグすると最大化します。"
+
+msgid "Tiling flyout"
+msgstr "タイル表示、フライアウト"
+
+msgid "Show drag indicator"
+msgstr "ドラッグインジケーターの表示"
+
+msgid "Placement preview"
+msgstr "配置プレビュー"
+
+msgid "Enable keyboard shortcut"
+msgstr "キーボード ショートカットを有効にする"
 
 msgid "Low"
 msgstr "低"
@@ -1269,14 +2005,14 @@ msgstr "アクティベーション感度"
 msgid "Window gaps"
 msgstr "ウィンドウ間隔"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "スナップしたウィンドウの周りの余白 (論理ピクセル)"
+
 msgid "Layouts"
 msgstr "レイアウト"
 
 msgid "New Layout"
 msgstr "新規レイアウト"
-
-msgid "Restore Defaults"
-msgstr "既定値を復元"
 
 msgid "Restore default layouts and settings?"
 msgstr "既定のレイアウトと設定を復元しますか？"
@@ -1288,7 +2024,9 @@ msgstr "カスタムレイアウトは削除されます。"
 msgid "Restore"
 msgstr "復元"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "{layout} を表示"
+
 msgid "{layout} options"
 msgstr "{layout} のオプション"
 
@@ -1300,6 +2038,12 @@ msgstr "より後ろに移動"
 
 msgid "Delete layout?"
 msgstr "このレイアウトを削除しますか?"
+
+msgid "Tile {number}"
+msgstr "タイル {number}"
+
+msgid "Divider {number}"
+msgstr "区切り線 {number}"
 
 msgid "Edit Layout"
 msgstr "レイアウトを編集"
@@ -1320,10 +2064,6 @@ msgstr "タイルまたは区切り線"
 
 msgid "Divider position in percent"
 msgstr "区切り線の位置（パーセント）"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "元に戻す"
 
 msgid "Merge"
 msgstr "マージ"
@@ -1368,9 +2108,6 @@ msgstr "ログイン画面にユーザーアカウントを表示しない"
 
 msgid "Administrator"
 msgstr "管理者"
-
-msgid "Standard"
-msgstr "標準"
 
 msgid "No local profile"
 msgstr "ローカルプロフィールはありません"
@@ -1473,7 +2210,6 @@ msgstr "パスワードが一致しません。"
 msgid "The current password is too long."
 msgstr "現在のパスワードは長すぎます。"
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1487,7 +2223,6 @@ msgstr "これらのファイルを完全に削除しますか?"
 msgid "Delete Files"
 msgstr "ファイルを削除"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "管理者は {path} からファイルを復元できます。"
 
@@ -1525,13 +2260,18 @@ msgstr "他のキーワードを試してください。"
 msgid "This setting is unavailable on this device."
 msgstr "この設定はこのデバイスでは使用できません。"
 
+msgid "Connectivity"
+msgstr "接続性"
+
+msgid "Personalization"
+msgstr "個人設定"
+
+msgid "System"
+msgstr "システム"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "適用"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "設定"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1539,6 +2279,9 @@ msgstr "設定を検索"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ウィンドウの間隔は0から128ピクセルの間である必要があります"
+
+msgid "Incoming"
+msgstr "受信中"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth サービスの検索には sdptool が必要です"
@@ -1597,9 +2340,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "画面"
-
-msgid "Window"
-msgstr "ウィンドウ"
 
 msgid "Area"
 msgstr "領域"
@@ -1737,6 +2477,9 @@ msgstr "このコンピューター"
 msgid "Recycle Bin"
 msgstr "ごみ箱"
 
+msgid "Unknown theme or accent"
+msgstr "不明なテーマまたはアクセントカラー"
+
 msgid "Text Document"
 msgstr "テキストドキュメント"
 
@@ -1824,7 +2567,6 @@ msgstr "ユーザーの D-Bus セッションがありません"
 msgid "Applications could not be loaded"
 msgstr "アプリケーションを読み込めませんでした"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "設定を開けませんでした: {error}"
 
@@ -1866,12 +2608,20 @@ msgstr "“ファイル”で表示"
 msgid "Move to Trash"
 msgstr "ゴミ箱へ移動する"
 
+msgid "More"
+msgstr "その他"
+
+msgid "Missing panel name"
+msgstr "パネル名がありません"
+
+msgid "Unknown panel: {panel}"
+msgstr "不明なパネル: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "デスクトップを終了しています"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "通知"
+msgid "UFlinux Desktop"
+msgstr "UFlinux デスクトップ"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1896,16 +2646,84 @@ msgstr "折りたたむ"
 msgid "Mute banners from this app"
 msgstr "このアプリのバナーをミュート"
 
+msgid "On-screen display"
+msgstr "スクリーン表示"
+
+msgid "Built-in display"
+msgstr "内蔵ディスプレイ"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "サウンド"
+
+msgid "Volume"
+msgstr "音量"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "明るさ"
+
 msgid "Search apps and files"
 msgstr "アプリケーションとファイルを検索"
 
 msgid "Search apps"
 msgstr "アプリを検索"
 
+msgid "Rename folder"
+msgstr "フォルダー名を変更"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "戻る"
+
+msgid "Show applications"
+msgstr "アプリケーションを表示"
+
+msgid "New window"
+msgstr "新しいウィンドウ"
+
+msgid "Unpin from taskbar"
+msgstr "タスクバーからピン留め解除"
+
+msgid "Pin to taskbar"
+msgstr "タスクバーにピン留め"
+
+msgid "Remove from folder"
+msgstr "フォルダーから削除"
+
+msgid "Remove folder"
+msgstr "フォルダーを削除"
+
+msgid "Folder"
+msgstr "フォルダー"
+
+msgid "Files and folders"
+msgstr "ファイルとフォルダ"
+
+msgid "Could not open file"
+msgstr "ファイルを開けませんでした"
+
+msgid "Searching…"
+msgstr "検索中…"
+
+msgid "No results"
+msgstr "結果なし"
+
+msgid "Close"
+msgstr "閉じる"
+
+msgid "The application layout changed on disk"
+msgstr "ディスク上のアプリケーションレイアウトが変更されました"
+
+msgid "Could not save application layout"
+msgstr "アプリケーションレイアウトを保存できませんでした"
+
+msgid "Application layout writer stopped"
+msgstr "アプリケーションレイアウトの書き込みが停止しました"
+
 msgid "Show 1 hidden icon"
 msgstr "非表示アイコン 1 個を表示"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "{count} 個の非表示アイコンを表示"
 
@@ -1915,26 +2733,19 @@ msgstr "タスクバーのランチャーを保存できませんでした"
 msgid "Application unavailable"
 msgstr "アプリケーションを利用できません"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "{id}が見つかりません。ピン留めを解除するにはアイコンを右クリックしてくださ"
 "い。"
 
+msgid "Could not launch application"
+msgstr "アプリケーションを起動できませんでした"
+
 msgid "Close window"
 msgstr "ウィンドウを閉じる"
 
-msgid "New Window"
-msgstr "新しいウィンドウ"
-
 msgid "Activate"
 msgstr "アクティベート"
-
-msgid "Unpin from taskbar"
-msgstr "タスクバーからピン留め解除"
-
-msgid "Pin to taskbar"
-msgstr "タスクバーにピン留め"
 
 msgid "Close all windows"
 msgstr "すべてのウィンドウを閉じる"
@@ -1948,14 +2759,17 @@ msgstr "スタート"
 msgid "Search (Super+S)"
 msgstr "検索 (Super+S)"
 
-msgid "Search"
-msgstr "検索"
-
 msgid "Overview (Super+Tab)"
 msgstr "ウィンドウ一覧 (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "デスクトップを表示 (Super+D)"
+
+msgid "Activities"
+msgstr "アクティビティ"
+
+msgid "UFlinux Dock"
+msgstr "UFlinux Dock"
 
 msgid "Hidden icons"
 msgstr "非表示アイコン"
@@ -1966,7 +2780,6 @@ msgstr "Bluetooth オフ"
 msgid "Bluetooth on"
 msgstr "Bluetooth オン"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} 台接続中"
 
@@ -1983,14 +2796,26 @@ msgstr "前のウィンドウ"
 msgid "Next window"
 msgstr "次のウィンドウ"
 
-msgid "Stop recording"
-msgstr "録画を停止"
+msgid "Close {title}"
+msgstr "{title} を閉じる"
+
+msgid "Preview of {title}"
+msgstr "{title} のプレビュー"
 
 msgid "Pause recording"
 msgstr "録画を一時停止"
 
+msgid "Stop recording"
+msgstr "録画を停止"
+
+msgid "Resume recording"
+msgstr "録画を続行"
+
 msgid "Starting…"
 msgstr "開始しています…"
+
+msgid "Software encoding"
+msgstr "ソフトウェアエンコード"
 
 msgid "Capture worker stopped"
 msgstr "キャプチャのワーカーが停止しました"
@@ -2017,6 +2842,12 @@ msgstr "読み込み中…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "ポインティング デバイス"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "ディスプレイ"
@@ -2028,10 +2859,6 @@ msgstr "サウンド"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "電源"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Performance"
-msgstr "パフォーマンス"
 
 msgid "Default Applications"
 msgstr "既定のアプリケーション"
@@ -2046,9 +2873,6 @@ msgstr "ユーザー"
 msgid "Appearance"
 msgstr "外観"
 
-msgid "Desktop"
-msgstr "デスクトップ"
-
 msgid "Window Tiling"
 msgstr "ウィンドウタイル"
 
@@ -2059,9 +2883,6 @@ msgstr "画面キャプチャ"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "リモートデスクトップ"
-
-msgid "NVIDIA Graphics"
-msgstr "NVIDIA グラフィック"
 
 msgid "About"
 msgstr "情報"
@@ -2101,9 +2922,11 @@ msgstr ""
 "設定サービスを開始できませんでした。セッションの D-Bus とサービスパッケージを"
 "確認してください。"
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr "デスクトップ認証エージェントを起動できませんでした: {error}"
+
+msgid "The connection is no longer available"
+msgstr "接続はもう利用できません"
 
 msgid "Loading settings…"
 msgstr "設定を読み込み中…"
@@ -2167,6 +2990,48 @@ msgstr "部分的に翻訳済み · 英語フォールバック"
 msgid "UFlinux will use English where translations are unavailable"
 msgstr "UFlinux は翻訳が利用できない場合に英語を使用します"
 
+msgid "Invalid window list"
+msgstr "ウィンドウ一覧が無効です"
+
+msgid "Capture cancelled"
+msgstr "キャプチャを取り消しました"
+
+msgid "Missing session object"
+msgstr "セッションオブジェクトがありません"
+
+msgid "Missing stream object"
+msgstr "ストリームオブジェクトがありません"
+
+msgid "PipeWire frame unavailable"
+msgstr "PipeWire フレームを利用できません"
+
+msgid "Invalid window crop"
+msgstr "ウィンドウの切り抜きが無効です"
+
+msgid "Frame exceeds capture limit"
+msgstr "フレームがキャプチャ上限を超えています"
+
+msgid "Invalid window stride"
+msgstr "ウィンドウのストライドが無効です"
+
+msgid "Missing capture pipeline"
+msgstr "キャプチャパイプラインがありません"
+
+msgid "Missing frame sink"
+msgstr "フレームシンクがありません"
+
+msgid "No frame format"
+msgstr "フレーム形式がありません"
+
+msgid "No frame"
+msgstr "フレームがありません"
+
+msgid "Invalid capture region"
+msgstr "キャプチャ領域が無効です"
+
+msgid "Truncated PipeWire frame"
+msgstr "PipeWire フレームが切り詰められています"
+
 msgid "Output"
 msgstr "出力"
 
@@ -2200,17 +3065,14 @@ msgstr "出力音量"
 msgid "Device profiles"
 msgstr "デバイスプロファイル"
 
-msgid "Applications"
-msgstr "アプリケーション"
-
 msgid "Applications using this device will appear here."
 msgstr "このデバイスを使用するアプリケーションがここに表示されます。"
 
 msgid "Mute application"
 msgstr "アプリケーションをミュート"
 
-msgid "Volume"
-msgstr "音量"
+msgid "Mute"
+msgstr "ミュート"
 
 msgid "Balance (left → right)"
 msgstr "バランス（左 → 右）"
@@ -2224,10 +3086,6 @@ msgstr "入力デバイスを選択"
 
 msgid "Choose output device"
 msgstr "出力デバイスを選択"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "戻る"
 
 msgid "(selected)"
 msgstr "(選択済み)"
@@ -2262,11 +3120,9 @@ msgstr "無線オフ · 機内モードを確認"
 msgid "No devices connected"
 msgstr "接続されたデバイスがありません"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "接続済み · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "{count} 台のデバイスが接続されています"
@@ -2280,7 +3136,6 @@ msgstr "受信を停止"
 msgid "Receive Files"
 msgstr "ファイルを受信"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "{device} とペアリング中"
 
@@ -2358,12 +3213,8 @@ msgstr "タイトルとプレビュー"
 msgid "Show"
 msgstr "表示"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "デバイスモジュール · {module}"
-
-msgid "Name"
-msgstr "名前"
 
 msgid "Rename"
 msgstr "名前を変更"
@@ -2377,13 +3228,13 @@ msgstr "デバイスを信頼"
 msgid "Forget Device…"
 msgstr "デバイスを忘れる…"
 
-msgid "Forget Device?"
-msgstr "デバイスを忘れますか？"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "ペアリングと保存された設定が削除されます。再度ペアリングする必要があります。"
+
+msgid "Forget Device?"
+msgstr "デバイスを忘れますか？"
 
 msgid "Forget Device"
 msgstr "デバイスを忘れる"
@@ -2391,18 +3242,15 @@ msgstr "デバイスを忘れる"
 msgid "Send via Bluetooth"
 msgstr "Bluetoothで送信"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "{count} 個のファイルのペアリング済みデバイスを選択してください"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Bluetoothをオンにして、先にデバイスをペアリングしてください。"
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · 充電中"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2420,9 +3268,6 @@ msgstr "既定に設定"
 
 msgid "Unmute"
 msgstr "ミュート解除"
-
-msgid "Mute"
-msgstr "ミュート"
 
 msgid "Refresh live readings"
 msgstr "ライブ読み取り値を更新"
@@ -2463,7 +3308,6 @@ msgstr "ペアリング"
 msgid "Presets"
 msgstr "プリセット"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "最終接続 · {time}"
 
@@ -2569,6 +3413,9 @@ msgstr ""
 "は、再生が開始されたときに適用されます。接続プリセットは、最後の一致するスト"
 "リームが閉じられたときに復元されます。"
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr "この解像度とリフレッシュレートでは、リフレッシュモードは 1 つだけ使用できます。"
+
 msgid "Display layout"
 msgstr "ディスプレイレイアウト"
 
@@ -2616,6 +3463,25 @@ msgstr "向き"
 msgid "Variable refresh rate"
 msgstr "可変リフレッシュレート"
 
+msgid "High dynamic range (HDR)"
+msgstr "ハイダイナミックレンジ (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr "利用可能な HDR モードがありません。DisplayPort MST が有効な場合は SST を試してください。"
+
+msgid "No HDR mode is available on this connection."
+msgstr "この接続では HDR モードを利用できません。"
+
+msgid "6-bit color (SDR only)"
+msgstr "6bit カラー (SDR のみ)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"色の精度を下げて、一部のディスプレイでより高い解像度やリフレッシュレートを使"
+"用できるようにします。"
+
 msgid "Position"
 msgstr "位置"
 
@@ -2628,16 +3494,11 @@ msgstr "垂直位置"
 msgid "Apply display settings"
 msgstr "ディスプレイ設定を適用"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "明るさ"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr ""
 "制御可能なバックライト、または DDC/CI 対応ディスプレイは検出されませんでし"
 "た。"
 
-#, rust-format
 msgid ""
 "The previous configuration returns automatically in {count} second if you do "
 "not confirm."
@@ -2747,7 +3608,6 @@ msgstr "接続失敗"
 msgid "Disconnected"
 msgstr "切断されました"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -2761,6 +3621,15 @@ msgstr "この VPN 接続を削除しますか?"
 msgid "The configuration is missing a [Interface] value"
 msgstr "設定に[Interface]の値がありません"
 
+msgid "The configuration is missing a [Peer] value"
+msgstr "設定に [Peer] の値がありません"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "設定に [Peer] Endpoint がありません"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint にホストがありません"
+
 msgid "Import WireGuard configuration"
 msgstr "WireGuard 設定をインポート"
 
@@ -2773,7 +3642,6 @@ msgstr "設定はUTF-8テキストである必要があります"
 msgid "The configuration file is too large"
 msgstr "設定ファイルが大きすぎます"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2830,7 +3698,6 @@ msgstr "Wi-Fiネットワークが見つかりません"
 msgid "No wired connections"
 msgstr "有線接続がありません"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ほか {count} 件のネットワークは一覧に表示されていません"
@@ -2838,7 +3705,6 @@ msgstr[0] "ほか {count} 件のネットワークは一覧に表示されてい
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 認証"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} に接続"
 
@@ -2864,7 +3730,6 @@ msgstr ""
 msgid "Connection"
 msgstr "接続"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2941,7 +3806,6 @@ msgstr "追加ルート…"
 msgid "Forget this connection"
 msgstr "この接続を忘れる"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3018,14 +3882,12 @@ msgstr "メトリック"
 msgid "Remove route"
 msgstr "ルートを削除"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · メトリック {metric}"
 
 msgid "No active routes for this interface."
 msgstr "このインターフェースにはアクティブなルートがありません。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3041,6 +3903,15 @@ msgstr "証明書または秘密鍵をインポート"
 
 msgid "Cannot read certificate"
 msgstr "証明書を読み取れません"
+
+msgid "Certificate must be PEM text"
+msgstr "証明書は PEM テキストである必要があります"
+
+msgid "Certificate file is too large"
+msgstr "証明書ファイルが大きすぎます"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "証明書/鍵をインポートできません。128 KiB 未満の PEM ファイルを使用してください"
 
 msgid "Enterprise Wi-Fi"
 msgstr "エンタープライズ Wi-Fi"
@@ -3172,6 +4043,13 @@ msgstr ""
 "各操作までの時間を分単位で設定します。0 にすると無効になります。ライブセッ"
 "ションでは自動サスペンドは行われません。"
 
+msgid "Plugged in"
+msgstr "AC 電源接続時"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Battery"
+msgstr "バッテリー"
+
 msgid "Dim backlight"
 msgstr "バックライトを暗くする"
 
@@ -3186,6 +4064,18 @@ msgstr "このシステムではスリープが利用できません。"
 
 msgid "Apply inactivity settings"
 msgstr "無操作設定を適用"
+
+msgid "Checking whether this action is available…"
+msgstr "この操作が利用可能かどうかを確認中…"
+
+msgid "Authorization may be required"
+msgstr "認証が必要になる場合があります"
+
+msgid "This action is unavailable on this system"
+msgstr "この操作はこのシステムでは利用できません"
+
+msgid "Session manager unavailable"
+msgstr "セッションマネージャーが利用できません"
 
 msgid "On battery"
 msgstr "バッテリ駆動時"
@@ -3205,6 +4095,48 @@ msgstr "充電していません"
 msgid "Unknown charge"
 msgstr "充電状態不明"
 
+msgid "CPU package {package}"
+msgstr "CPU パッケージ {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "{device} の電力制限"
+
+msgid "Restore default"
+msgstr "既定値に戻す"
+
+msgid "Restore original"
+msgstr "元の値に戻す"
+
+msgid "Power limits"
+msgstr "電力制限"
+
+msgid "Checking device power limits…"
+msgstr "デバイスの電力制限を確認しています…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "このシステムでは調整可能な電力制限が見つかりませんでした。"
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"ファームウェアや電源モードの変更により、これらの制限がリセットされることがあ"
+"ります。"
+
+msgid "Power limit"
+msgstr "電力制限"
+
+msgid "Power limit device"
+msgstr "電力制限デバイス"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu アプリ グラフィック カード 電力 節約 高 パフォーマンス 内蔵 ディスクリー"
+"ト グラフィックス prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3214,8 +4146,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "有線 LAN インターネット DNS プロキシ IP アドレス 経路"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"デバイス追加 ペアリング スキャン 接続 デバイス ヘッドホン イヤホン ノイズキャ"
+"ンセリング anc"
+
 msgid "send transfer obex sharing"
 msgstr "送信 転送 OBEX 共有"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "ハプティクス 振動 センサー ゲームパッド サーバー Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"マウス タッチパッド トラックポイント トラックボール グラフィック タブレット "
+"スタイラス アクセラレーション フラット 適応型 ポインター 速度 自然 スクロール"
 
 msgid "wireguard import tunnel"
 msgstr "WireGuard インポート トンネル"
@@ -3237,6 +4186,9 @@ msgstr "回転 回転させる"
 
 msgid "vrr adaptive sync"
 msgstr "VRR アダプティブシンク"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "バックライト DDC"
@@ -3262,15 +4214,14 @@ msgstr "アプリケーション音量"
 msgid "mixer stream playback"
 msgstr "ミキサー ストリーム 再生"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Battery"
-msgstr "バッテリー"
-
 msgid "charge energy"
 msgstr "充電 エネルギー"
 
 msgid "saver balanced performance profile tlp"
 msgstr "セーバー バランス パフォーマンス プロファイル tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp 電力制限 ワット ワット cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "押下 シャットダウン スリープ"
@@ -3294,20 +4245,11 @@ msgstr "起動メニュー"
 msgid "boot recovery console firmware"
 msgstr "ブート 回復 コンソール ファームウェア"
 
-msgid "Web browser"
-msgstr "ウェブブラウザー"
-
 msgid "internet http https"
 msgstr "インターネット HTTP HTTPS"
 
-msgid "Email"
-msgstr "メール"
-
 msgid "mail mailto"
 msgstr "メール mailto"
-
-msgid "File manager"
-msgstr "ファイルマネージャー"
 
 msgid "files folders directory"
 msgstr "ファイル、フォルダー、ディレクトリ"
@@ -3315,29 +4257,14 @@ msgstr "ファイル、フォルダー、ディレクトリ"
 msgid "editor documents"
 msgstr "エディター、ドキュメント"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "ビューア、ドキュメント"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "画像"
 
 msgid "photos pictures"
 msgstr "写真、画像"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "ミュージック"
-
 msgid "player audio"
 msgstr "プレイヤー、オーディオ"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "動画"
 
 msgid "player movies"
 msgstr "プレイヤー、ムービー"
@@ -3356,9 +4283,6 @@ msgstr "地域、日付、数値形式、通貨"
 
 msgid "keyboard layout variant input"
 msgstr "キーボードレイアウト、バリアント、入力"
-
-msgid "Automatic date and time"
-msgstr "日付と時刻の自動設定"
 
 msgid "clock sntp synchronization sync"
 msgstr "時計 SNTP 時刻同期"
@@ -3391,6 +4315,21 @@ msgstr "ログイン 壁紙 画像 グリーター"
 msgid "theme dark light color scheme"
 msgstr "テーマ、ダーク、ライト、カラースキーム"
 
+msgid "colors presets custom palette import export"
+msgstr "色 プリセット カスタム パレット インポート エクスポート"
+
+msgid "highlight swatches"
+msgstr "ハイライト スウォッチ"
+
+msgid "effects translucent glass"
+msgstr "効果 半透明 ガラス"
+
+msgid "application colors"
+msgstr "アプリ 色"
+
+msgid "login greeter colors"
+msgstr "ログイン グリーター 色"
+
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "フォント テキスト スムージング ヒンティング 自然 バランス シャープ"
 
@@ -3406,65 +4345,42 @@ msgstr "画像のフィット"
 msgid "crop stretch tile"
 msgstr "トリミング、ストレッチ、タイル"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr "タスクバー dock 位置 自動的に隠す グローバルメニュー UFlinux Eleven Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "アニメーション スナップ"
+
 msgid "files apps launcher box icon hidden"
 msgstr "ファイル アプリ ランチャー ボックス アイコン 非表示"
-
-msgid "Show search in Start menu"
-msgstr "スタートメニューに検索を表示する"
 
 msgid "launcher box hide show"
 msgstr "ランチャー 検索ボックス 非表示 表示"
 
-msgid "Overview button"
-msgstr "ウィンドウ一覧ボタン"
-
 msgid "windows spread super tab"
 msgstr "ウィンドウ 展開 Super Tab"
-
-msgid "Show desktop button"
-msgstr "デスクトップ表示ボタン"
 
 msgid "minimize restore super d"
 msgstr "最小化 復元 Super D"
 
-msgid "Running apps"
-msgstr "実行中のアプリ"
-
 msgid "current all taskbar workspaces"
 msgstr "現在 すべて タスクバー ワークスペース"
-
-msgid "Include files"
-msgstr "ファイルを含める"
 
 msgid "documents folders index"
 msgstr "ドキュメント フォルダー インデックス"
 
-msgid "Include hidden files"
-msgstr "隠しファイルを含める"
-
 msgid "dotfiles"
 msgstr "ドットファイル"
-
-msgid "Search file contents"
-msgstr "ファイルコンテンツを検索"
 
 msgid "index full text"
 msgstr "インデックス フルテキスト"
 
-msgid "Desktops"
-msgstr "デスクトップ"
-
 msgid "dynamic single virtual workspaces"
 msgstr "動的 単一 仮想 ワークスペース"
 
-msgid "Open Overview from a hot corner"
-msgstr "ホットコーナーからウィンドウ一覧を開く"
-
 msgid "overview mouse"
 msgstr "ウィンドウ一覧 マウス"
-
-msgid "Hot corner"
-msgstr "ホットコーナー"
 
 msgid "position top left right bottom"
 msgstr "位置 上 左 右 下"
@@ -3472,59 +4388,29 @@ msgstr "位置 上 左 右 下"
 msgid "delay milliseconds"
 msgstr "遅延 ミリ秒"
 
-msgid "Reduced motion"
-msgstr "モーションを軽減"
-
 msgid "animation accessibility software rendering"
 msgstr "アニメーション アクセシビリティ ソフトウェアレンダリング"
-
-msgid "Open windows"
-msgstr "ウィンドウを開く"
 
 msgid "animations"
 msgstr "アニメーション"
 
-msgid "Close windows"
-msgstr "ウィンドウを閉じる"
-
-msgid "Minimize and restore"
-msgstr "最小化と復元"
-
-msgid "Switch desktops"
-msgstr "デスクトップの切り替え"
-
 msgid "workspace animation slide"
 msgstr "ワークスペースアニメーションスライド"
-
-msgid "Overview"
-msgstr "ウィンドウ一覧"
 
 msgid "spread windows animation"
 msgstr "ウィンドウ一覧 展開 アニメーション"
 
-msgid "Shell popups"
-msgstr "シェルポップアップ"
-
 msgid "menu animation"
 msgstr "メニューアニメーション"
 
-msgid "Tiling flyout"
-msgstr "タイル表示、フライアウト"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "スナップレイアウト、ウィンドウ、ドラッグ、上部、アシスタント"
-
-msgid "Show drag indicator"
-msgstr "ドラッグインジケーターの表示"
 
 msgid "window tiling guide"
 msgstr "ウィンドウタイル表示ガイド"
 
 msgid "tiling trigger"
 msgstr "タイル表示トリガー"
-
-msgid "Placement preview"
-msgstr "配置プレビュー"
 
 msgid "snap highlight"
 msgstr "スナップハイライト"
@@ -3590,9 +4476,6 @@ msgstr "オーディオソース"
 msgid "microphone recording"
 msgstr "マイク 録画"
 
-msgid "Window previews"
-msgstr "ウィンドウプレビュー"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "タスクバー サムネイル Alt+Tab"
 
@@ -3627,9 +4510,6 @@ msgstr "GPU スクリーンレコーダー"
 msgid "printscreen keys"
 msgstr "Print Screen キー スクリーンショット"
 
-msgid "Share this desktop"
-msgstr "このデスクトップを共有する"
-
 msgid "rdp connect server"
 msgstr "RDP 接続 サーバー"
 
@@ -3638,9 +4518,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "GameStream PIN ペアリング ストリーミング"
-
-msgid "Connectivity"
-msgstr "接続性"
 
 msgid "rdp port web https"
 msgstr "RDP ポート ウェブ HTTPS"
@@ -3665,6 +4542,11 @@ msgstr "スキャン ドキュメント SANE"
 
 msgid "printer network share"
 msgstr "プリンター ネットワーク共有"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr "GPU デスクトップ描画 フレームペーシング アダプティブ mutter 即時 リフレッシュレート レイテンシ"
 
 msgid "NVIDIA driver"
 msgstr "NVIDIA ドライバー"
@@ -3734,11 +4616,23 @@ msgstr "キャプチャバッファをマッピングできません"
 msgid "Unsupported capture transform"
 msgstr "対応していないキャプチャ変換"
 
+msgid "Cancelled"
+msgstr "キャンセルしました"
+
 msgid "Capture timed out"
 msgstr "キャプチャがタイムアウトしました"
 
-msgid "Start menu"
-msgstr "スタートメニュー"
+msgid "Wayland disconnected"
+msgstr "Wayland の接続が切れました"
+
+msgid "All"
+msgstr "すべて"
+
+msgid "Open containing folder"
+msgstr "含まれるフォルダを開く"
+
+msgid "Could not open folder"
+msgstr "フォルダを開けませんでした"
 
 msgid "Favorites"
 msgstr "お気に入り"
@@ -3765,16 +4659,6 @@ msgstr "アプリケーションとファイルを検索"
 msgid "Try again"
 msgstr "再試行"
 
-msgid "All"
-msgstr "すべて"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "ファイル"
-
-msgid "Files and folders"
-msgstr "ファイルとフォルダ"
-
 msgid "Applications and files"
 msgstr "アプリケーションとファイル"
 
@@ -3784,14 +4668,8 @@ msgstr "アプリケーションとファイルを検索…"
 msgid "Search applications…"
 msgstr "アプリケーションを検索…"
 
-msgid "New window"
-msgstr "新しいウィンドウ"
-
-msgid "Open containing folder"
-msgstr "含まれるフォルダを開く"
-
-msgid "Searching…"
-msgstr "検索中…"
+msgid "Back to favorites"
+msgstr "お気に入りに戻る"
 
 msgid "File search unavailable"
 msgstr "ファイル検索が利用できません"
@@ -3809,20 +4687,17 @@ msgstr "アプリケーションを読み込み中…"
 msgid "Search results"
 msgstr "検索結果"
 
-msgid "Back to favorites"
-msgstr "お気に入りに戻る"
+msgid "No matching results"
+msgstr "一致する結果がありません"
 
 msgid "No applications available"
 msgstr "利用可能なアプリケーションがありません"
 
-msgid "No matching results"
-msgstr "一致する結果がありません"
+msgid "Terminal is not installed"
+msgstr "ターミナルがインストールされていません"
 
 msgid "This application is no longer available"
 msgstr "このアプリケーションはもう利用できません"
-
-msgid "Could not open file"
-msgstr "ファイルを開けませんでした"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Home"
@@ -3841,29 +4716,17 @@ msgstr "画像"
 msgid "Videos"
 msgstr "動画"
 
-msgid "Could not launch application"
-msgstr "アプリケーションを起動できませんでした"
-
-msgid "Terminal is not installed"
-msgstr "ターミナルがインストールされていません"
-
-msgid "Could not open folder"
-msgstr "フォルダを開けませんでした"
-
 msgid "This folder is not configured or does not exist"
 msgstr "このフォルダは設定されていません、または存在しません"
 
-msgid "Checking whether this action is available…"
-msgstr "この操作が利用可能かどうかを確認中…"
+msgid "Log out?"
+msgstr "ログアウトしますか?"
 
-msgid "Authorization may be required"
-msgstr "認証が必要になる場合があります"
+msgid "Restart?"
+msgstr "再起動しますか?"
 
-msgid "This action is unavailable on this system"
-msgstr "この操作はこのシステムでは利用できません"
-
-msgid "Session manager unavailable"
-msgstr "セッションマネージャーが利用できません"
+msgid "Shut down?"
+msgstr "シャットダウンしますか?"
 
 msgid "Action could not be completed"
 msgstr "操作を完了できませんでした"
@@ -3899,6 +4762,13 @@ msgstr "電源操作は利用できません"
 
 msgid "Welcome"
 msgstr "ようこそ"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"使用法: uflinux-lockscreen --greeter | --moonlight | --lock | --preview "
+"[--private]"
 
 msgid "Wi-Fi password"
 msgstr "Wi-Fi パスワード"
@@ -3938,12 +4808,6 @@ msgstr "一致する Samsung メッセージがありません"
 
 msgid "No recognized device response"
 msgstr "認識できるデバイス応答がありません"
-
-msgid "Left"
-msgstr "左"
-
-msgid "Right"
-msgstr "右"
 
 msgid "Case"
 msgstr "ケース"
@@ -4051,9 +4915,6 @@ msgstr "個人別音量"
 
 msgid "Conversation awareness"
 msgstr "会話検出"
-
-msgid "Adaptive"
-msgstr "適応型"
 
 msgid "Noise control"
 msgstr "ノイズコントロール"
@@ -4256,9 +5117,6 @@ msgstr "標準"
 msgid "Bass Boost"
 msgstr "低音を強調"
 
-msgid "Flat"
-msgstr "フラット"
-
 msgid "Unknown preset"
 msgstr "不明なプリセットです"
 
@@ -4279,12 +5137,6 @@ msgstr "同期"
 
 msgid "Watch time"
 msgstr "ウォッチの時刻"
-
-msgid "Model"
-msgstr "モデル"
-
-msgid "Manufacturer"
-msgstr "製造元"
 
 msgid "HID++ request timed out"
 msgstr "HID++ リクエストがタイムアウトしました"
@@ -4365,26 +5217,14 @@ msgstr "軸のサンプル"
 msgid "Input features"
 msgstr "入力機能"
 
-msgid "Blue"
-msgstr "青"
-
 msgid "Mint"
 msgstr "ミント"
-
-msgid "Purple"
-msgstr "パープル"
 
 msgid "Amber"
 msgstr "アンバー"
 
-msgid "Red"
-msgstr "赤"
-
 msgid "Release"
 msgstr "ゆるめ"
-
-msgid "Light"
-msgstr "ライト"
 
 msgid "Firm"
 msgstr "強"
@@ -4611,9 +5451,6 @@ msgstr "別のディスプレイ変更が保留中です"
 msgid "Display event polling failed"
 msgstr "ディスプレイイベントの確認に失敗しました"
 
-msgid "Wayland disconnected"
-msgstr "Wayland の接続が切れました"
-
 msgid "Output manager disappeared"
 msgstr "出力マネージャーが消失しました"
 
@@ -4738,6 +5575,12 @@ msgstr ""
 msgid "Display confirmation expired or belongs to another window"
 msgstr "ディスプレイの確認期限が切れたか、別のウィンドウのものです"
 
+msgid "The selected mouse is no longer available"
+msgstr "選択したマウスは現在使用できません"
+
+msgid "This setting is unavailable for this device type"
+msgstr "この設定はこのデバイス種別では使用できません"
+
 msgid "Invalid capture state"
 msgstr "キャプチャ状態が無効です"
 
@@ -4762,6 +5605,9 @@ msgstr ""
 
 msgid "Invalid boot state"
 msgstr "ブート状態が無効です"
+
+msgid "Invalid system response"
+msgstr "システムの応答が無効です"
 
 msgid "Unknown brightness device"
 msgstr "不明な明るさデバイスです"
@@ -4807,6 +5653,9 @@ msgstr "壁紙が 16 メガピクセルのメモリ上限を超えています"
 
 msgid "Wallpaper worker failed"
 msgstr "壁紙のワーカーが失敗しました"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "このショートカットは既に使われているか、使用できません。"
 
 msgid "Enter the PIN shown on the device"
 msgstr "デバイスに表示されている PIN を入力してください"
@@ -4943,6 +5792,9 @@ msgstr "ダウンロードフォルダが無効です"
 msgid "Request expired"
 msgstr "リクエストの期限が切れました"
 
+msgid "Receiving"
+msgstr "受信中"
+
 msgid "Pair this device first"
 msgstr "このデバイスを先にペアリングしてください"
 
@@ -4961,6 +5813,9 @@ msgstr "デバイスが転送を受け付けませんでした"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth がオフになりました"
 
+msgid "Sending"
+msgstr "送信中"
+
 msgid "Invalid transfer"
 msgstr "転送が無効です"
 
@@ -4973,17 +5828,32 @@ msgstr "テキストのサイズは 80% から 200% の間でなければなり�
 msgid "Text settings are unavailable"
 msgstr "テキストの設定を使用できません"
 
+msgid "Could not start the haptics service"
+msgstr "ハプティクス サービスを開始できませんでした"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "ロックされていないローカルセッションで設定を開いてください"
+
+msgid "No haptic device connected"
+msgstr "ハプティクス デバイスが接続されていません"
+
+msgid "Haptics service busy"
+msgstr "ハプティクス サービスは使用中です"
+
+msgid "Invalid mouse profile identifier"
+msgstr "マウス プロファイルの識別子が無効です"
+
+msgid "Invalid power limit state"
+msgstr "電力制限の状態が無効です"
+
+msgid "Could not read device power limits"
+msgstr "デバイスの電力制限を読み込めませんでした"
+
 msgid "Invalid Settings reply"
 msgstr "設定からの応答が無効です"
 
-msgid "Invalid system response"
-msgstr "システムの応答が無効です"
-
 msgid "Settings service is already running"
 msgstr "設定サービスはすでに実行中です"
-
-msgid "The connection is no longer available"
-msgstr "接続はもう利用できません"
 
 msgid "Invalid ConnMan properties"
 msgstr "ConnMan のプロパティが無効です"
@@ -5005,6 +5875,11 @@ msgstr "スキャンする前に Wi-Fi をオンにしてください"
 msgid "Connection disappeared"
 msgstr "接続が消失しました"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr "ConnMan が {name} の {key} を拒否しました。それ以前の項目が適用済みの場合があります。接続を確認してください。"
+
 msgid "Not a networking operation"
 msgstr "ネットワークの操作ではありません"
 
@@ -5018,6 +5893,12 @@ msgstr "認証リクエストの期限が切れました"
 msgid "Invalid desktop preferences"
 msgstr "デスクトップの設定が無効です"
 
+msgid "Invalid window rule"
+msgstr "無効なウィンドウのルール"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "無効または重複したキーボードショートカット"
+
 msgid "Missing parent directory"
 msgstr "親フォルダがありません"
 
@@ -5026,6 +5907,12 @@ msgstr "対応していない壁紙の画像です"
 
 msgid "No connected display has a usable mode"
 msgstr "接続中のディスプレイに使用可能なモードがありません"
+
+msgid "Limited connectivity"
+msgstr "制限された接続"
+
+msgid "Disconnecting…"
+msgstr "切断中…"
 
 msgid "ConnMan unavailable"
 msgstr "ConnMan が利用できません"
@@ -5040,47 +5927,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN が利用できません"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 接続制限あり"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} に接続中"
 
 msgid "Audio unavailable"
 msgstr "音声を利用できません"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "サウンド"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "バッテリ {percent}% · 充電中"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "バッテリ {percent}% · 放電中"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "バッテリ {percent}% · 満充電"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "バッテリ {percent}% · 充電されていません"
 
 msgid "Battery level unavailable"
 msgstr "バッテリー残量を取得できません"
+
+msgid "Pointer speed is out of range"
+msgstr "ポインターの速度が範囲外です"
+
+msgid "Scroll speed is out of range"
+msgstr "スクロール速度が範囲外です"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "#RRGGBB 形式の色を使用してください。"
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "透明度は 0～100% でなければなりません。"
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "テキストはすべての面で少なくとも 4.5:1 のコントラストが必要です。"
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "一意のテーマ名とバージョン 1 のカラーパレットを選択してください。"
+
+msgid "Invalid application selection"
+msgstr "無効なアプリの選択"
 
 msgid "Incomplete split"
 msgstr "分割が不完全です"
@@ -5227,8 +6123,14 @@ msgstr "ディスプレイのスケール、向き、位置が無効です"
 msgid "Choose an advertised display mode"
 msgstr "通知されているディスプレイモードを選択してください"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "このコンポジターではVRR制御を利用できません"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR を有効にする前に 6bit カラーを無効にしてください"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "要求されたカラーモードはこのディスプレイでは使用できません"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "この接続では Adaptive-Sync モードを利用できません。"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSIDは1–32バイトである必要があります"
@@ -5266,6 +6168,12 @@ msgstr "VPN接続に最大64文字の名前を付けてください"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPNのエンドポイントは有効なホスト名またはアドレスではありません"
+
+msgid "{key} is not a valid value"
+msgstr "{key} は有効な値ではありません"
+
+msgid "The configuration is missing {required}"
+msgstr "設定に {required} がありません"
 
 msgid "Not a VPN action"
 msgstr "VPNの操作ではありません"
@@ -5309,6 +6217,24 @@ msgstr "デバイスが転送を受け付けませんでした"
 msgid "The boot partition is missing"
 msgstr "ブートパーティションがありません"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "呼び出し元が所有する接続済みのハプティクス ソケットが必要です"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "実行中のカーネルは UFlinux ハプティクスを提供していません"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "UFlinux ハプティクスのカーネルインターフェースが互換性ありません"
+
+msgid "Invalid controller connection"
+msgstr "無効なコントローラーの接続"
+
+msgid "Too many active haptics endpoints"
+msgstr "アクティブなハプティクス エンドポイントが多すぎます"
+
+msgid "Cannot start the haptics worker"
+msgstr "ハプティクス ワーカーを開始できません"
+
 msgid "Monitor worker is unavailable"
 msgstr "モニターのワーカーが利用できません"
 
@@ -5333,6 +6259,9 @@ msgstr "モニターのハードウェアアクセスにはroot権限が必要�
 msgid "Invalid monitor request"
 msgstr "モニターの要求が無効です"
 
+msgid "Monitor operation failed ({status})"
+msgstr "モニター操作に失敗しました ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "モニターが無効な明度の範囲を返しました"
 
@@ -5346,8 +6275,17 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "モニターはこの機能の書き込み可能な制御を公開していません"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "書き込み後、モニターは {actual} を報告しました"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "値が対応しているモニターの制御範囲外です"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST 経由で DDC/CI の応答がありません。モニターの DDC/CI 設定を確認するか、直接接続を試してください。"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "モニターが切断されたか、識別子が変更されました"
@@ -5364,11 +6302,18 @@ msgstr "プロファイルに重複したモニターの機能が含まれてい
 msgid "The profile contains a feature that cannot be restored"
 msgstr "プロファイルに復元できない機能が含まれています"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} は利用できません"
+
 msgid "A driver operation is already running"
 msgstr "ドライバー操作がすでに実行中です"
 
 msgid "PC setup is not pending"
 msgstr "PCのセットアップは保留されていません"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"グラフィック ドライバーの起動カーネルのバージョンを読み込めませんでした"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIAのinitramfsの準備にはx86_64でroot権限が必要です"
@@ -5376,11 +6321,17 @@ msgstr "NVIDIAのinitramfsの準備にはx86_64でroot権限が必要です"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIAのカーネルがありません"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "起動カーネル {version} に一致するインストール済みモジュールがありません"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs 設定のパスが無効です"
 
 msgid "Invalid initramfs path"
 msgstr "initramfs のパスが無効です"
+
+msgid "Missing graphics driver initramfs"
+msgstr "グラフィック ドライバーの initramfs がありません"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIAのブートエントリの移行にはroot権限が必要です"
@@ -5400,6 +6351,25 @@ msgstr "ブートメニューのジェネレーターがエントリを生成し
 msgid "The package database is unreadable"
 msgstr "パッケージデータベースを読み取れません"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"グラフィック ドライバーの切り替えにはインストール済みの x86_64 システムが必要"
+"です"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr ""
+"NVIDIA は検出されたすべての NVIDIA グラフィック カードに対応していません"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER は検出されたすべての NVIDIA グラフィック カードで認定されていません"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"選択したグラフィック ドライバーはパッケージリポジトリで一時的に利用できません"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standardのブートエントリが見つかりません"
 
@@ -5417,6 +6387,12 @@ msgstr "ブートエントリーを読み取れませんでした。"
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "カーネルはこの GPU の解除を報告しませんでした"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} が操作を拒否しました"
+
+msgid "{executable} timed out"
+msgstr "{executable} がタイムアウトしました"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "この操作に対する認可ルールが定義されていません"
@@ -5498,6 +6474,42 @@ msgstr "システムの電源インヒビターを検査できません"
 
 msgid "A running application is blocking this power action"
 msgstr "別のアプリがこの電源操作をブロックしています"
+
+msgid "The driver refused the power limit"
+msgstr "ドライバーが電力制限を拒否しました"
+
+msgid "Could not read back the power limit"
+msgstr "電力制限を読み返せませんでした"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "要求された電力制限がハードウェアで保持されませんでした"
+
+msgid "Power limits are busy"
+msgstr "電力制限は使用中です"
+
+msgid "This power limit is no longer available"
+msgstr "この電力制限は現在使用できません"
+
+msgid "There is no original power limit to restore"
+msgstr "復元元の電力制限がありません"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "要求された電力制限は調整可能な範囲外です"
+
+msgid "Could not save the original power limit"
+msgstr "元の電力制限を保存できませんでした"
+
+msgid "The power management tool failed"
+msgstr "電力管理ツールが失敗しました"
+
+msgid "The power management tool timed out"
+msgstr "電力管理ツールがタイムアウトしました"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU ドライバーは使用できません"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} は設定済みのプリンターではありません"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "このイメージにCUPSのテストページが含まれていません"
@@ -5630,6 +6642,12 @@ msgstr "システムの電力プロファイルを選択"
 msgid "Authorization is required to change the power profile"
 msgstr "電力プロファイルを変更するには認証が必要です"
 
+msgid "Change device power limits"
+msgstr "デバイスの電力制限を変更"
+
+msgid "Authorization is required to change device power limits"
+msgstr "電力制限の変更には認可が必要です"
+
 msgid "Configure physical power-button behavior"
 msgstr "物理的な電源ボタンの動作を設定"
 
@@ -5641,6 +6659,12 @@ msgstr "ローカルユーザーアカウントを管理"
 
 msgid "Administrator approval is required to manage local user accounts"
 msgstr "ローカルユーザーアカウントを管理するには管理者の承認が必要です"
+
+msgid "Change the sign-in theme"
+msgstr "ログイン画面のテーマを変更"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "ログイン画面のテーマを変更するには管理者の承認が必要です"
 
 msgid "Change the sign-in background"
 msgstr "ログイン画面の背景を変更"
@@ -5685,6 +6709,9 @@ msgstr "印刷とスキャンを有効にし、プリンターを管理します
 msgid "Authentication is required to change printing settings"
 msgstr "印刷設定を変更するには認証が必要です"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "NVIDIA GPU のグラフィック ドライバーを選択"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "グラフィックドライバーを変更するには認証が必要です"
 
@@ -5700,633 +6727,6 @@ msgstr "Bluetoothをオンまたはオフにします"
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Bluetoothの電源を変更するには認可が必要です"
 
-msgid "On-screen display"
-msgstr "スクリーン表示"
-
-msgid "Built-in display"
-msgstr "内蔵ディスプレイ"
-
-msgid "add device pair scan connect devices headphones earbuds radio noise cancelling anc"
-msgstr "デバイス追加 ペアリング スキャン 接続 デバイス ヘッドホン イヤホン ノイズキャンセリング anc"
-
-msgid "Driver for the next boot"
-msgstr "次回起動時のドライバー"
-
-msgid "Apply driver selection"
-msgstr "ドライバーの選択を適用"
-
-msgid "{driver} is in use."
-msgstr "{driver} を使用中です。"
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "検出された NVIDIA カードにグラフィック ドライバーがバインドされていません。"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA は検出されたすべての NVIDIA グラフィック カードに対応していません。"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr "NVDRIVER は検出されたすべての NVIDIA グラフィック カードで認定されていません。"
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER はパッケージリポジトリで一時的に利用できません。"
-
-msgid "NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr "NVDRIVER は実験的です。標準カーネルは「詳細オプション」で利用できます。"
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER バージョン {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "レガシー NVIDIA グラフィックス"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "NVIDIA GPU のグラフィック ドライバーを選択"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "選択したグラフィック ドライバーはパッケージリポジトリで一時的に利用できません"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "グラフィック ドライバーの切り替えにはインストール済みの x86_64 システムが必要です"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA は検出されたすべての NVIDIA グラフィック カードに対応していません"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER は検出されたすべての NVIDIA グラフィック カードで認定されていません"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "グラフィック ドライバーの起動カーネルのバージョンを読み込めませんでした"
-
-msgid "Missing graphics driver initramfs"
-msgstr "グラフィック ドライバーの initramfs がありません"
-
-msgid "Mouse"
-msgstr "マウス"
-
-msgid "Touchpad"
-msgstr "タッチパッド"
-
-msgid "Trackpoint"
-msgstr "トラックポイント"
-
-msgid "Trackball"
-msgstr "トラックボール"
-
-msgid "Graphics Tablet"
-msgstr "グラフィック タブレット"
-
-msgid "No pointing devices connected"
-msgstr "ポインティング デバイスが接続されていません"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "このセッションではローカルのポインティング デバイスは使用できません"
-
-msgid "Pointer"
-msgstr "ポインター"
-
-msgid "Device default"
-msgstr "デバイスの既定値"
-
-msgid "Acceleration profile"
-msgstr "アクセラレーション プロファイル"
-
-msgid "Pointer speed"
-msgstr "ポインターの速度"
-
-msgid "Scrolling"
-msgstr "スクロール"
-
-msgid "Scroll speed"
-msgstr "スクロール速度"
-
-msgid "Natural scrolling"
-msgstr "ネイティブ スクロール"
-
-msgid "Buttons and tapping"
-msgstr "ボタンとタップ"
-
-msgid "Left-handed buttons"
-msgstr "左利き用ボタン"
-
-msgid "Middle-click emulation"
-msgstr "中クリックのエミュレート"
-
-msgid "Tap to click"
-msgstr "タップでクリック"
-
-msgid "Disable while typing"
-msgstr "入力中は無効化"
-
-msgid "This setting is unavailable for this device type"
-msgstr "この設定はこのデバイス種別では使用できません"
-
-msgid "Pointer speed is out of range"
-msgstr "ポインターの速度が範囲外です"
-
-msgid "Scroll speed is out of range"
-msgstr "スクロール速度が範囲外です"
-
-msgid "Pointing Devices"
-msgstr "ポインティング デバイス"
-
-msgid "mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat adaptive pointer speed natural scrolling"
-msgstr "マウス タッチパッド トラックポイント トラックボール グラフィック タブレット スタイラス アクセラレーション フラット 適応型 ポインター 速度 自然 スクロール"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "CPU パッケージ {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "{device} の電力制限"
-
-msgid "Restore default"
-msgstr "既定値に戻す"
-
-msgid "Restore original"
-msgstr "元の値に戻す"
-
-msgid "Could not read device power limits"
-msgstr "デバイスの電力制限を読み込めませんでした"
-
-msgid "Power limits"
-msgstr "電力制限"
-
-msgid "Checking device power limits…"
-msgstr "デバイスの電力制限を確認しています…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "このシステムでは調整可能な電力制限が見つかりませんでした。"
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr "ファームウェアや電源モードの変更により、これらの制限がリセットされることがあります。"
-
-msgid "Power limit"
-msgstr "電力制限"
-
-msgid "Power limit device"
-msgstr "電力制限デバイス"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp 電力制限 ワット ワット cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "電力制限の状態が無効です"
-
-msgid "The driver refused the power limit"
-msgstr "ドライバーが電力制限を拒否しました"
-
-msgid "Could not read back the power limit"
-msgstr "電力制限を読み返せませんでした"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "要求された電力制限がハードウェアで保持されませんでした"
-
-msgid "Power limits are busy"
-msgstr "電力制限は使用中です"
-
-msgid "This power limit is no longer available"
-msgstr "この電力制限は現在使用できません"
-
-msgid "There is no original power limit to restore"
-msgstr "復元元の電力制限がありません"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "要求された電力制限は調整可能な範囲外です"
-
-msgid "Could not save the original power limit"
-msgstr "元の電力制限を保存できませんでした"
-
-msgid "The power management tool failed"
-msgstr "電力管理ツールが失敗しました"
-
-msgid "The power management tool timed out"
-msgstr "電力管理ツールがタイムアウトしました"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU ドライバーは使用できません"
-
-msgid "Change device power limits"
-msgstr "デバイスの電力制限を変更"
-
-msgid "Authorization is required to change device power limits"
-msgstr "電力制限の変更には認可が必要です"
-
-msgid "This mouse shares the default settings because it cannot be identified separately."
-msgstr "このマウスは個別に識別できないため、既定の設定を共有します。"
-
-msgid "The selected mouse is no longer available"
-msgstr "選択したマウスは現在使用できません"
-
-msgid "Invalid mouse profile identifier"
-msgstr "マウス プロファイルの識別子が無効です"
-
-msgid "Buttons"
-msgstr "ボタン"
-
-msgid "Use shared setting"
-msgstr "共有設定を使用"
-
-msgid "Connected mice"
-msgstr "接続されているマウス"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr "Super+Ctrl+Shift+左または右で、ウィンドウを仮想デスクトップ間へ移動します。"
-
-msgid "Give the active app more CPU time under load and protect video memory for full-screen apps on supported GPUs."
-msgstr "負荷がかかっているときにアクティブなアプリへ多くの CPU 時間を割り当て、対応 GPU では全画面アプリ用にビデオメモリを保護します。"
-
-msgid "Slow"
-msgstr "低速"
-
-msgid "Fast"
-msgstr "高速"
-
-msgid "Show desktop"
-msgstr "デスクトップを表示"
-
-msgid "Minimize window"
-msgstr "ウィンドウを最小化"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr "Super、Ctrl、Alt を使った新しいショートカットを押してください。Esc で取り消せます。"
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "このショートカットは既に使われています。別の組み合わせを試してください。"
-
-msgid "Window rules"
-msgstr "ウィンドウのルール"
-
-msgid "Choose where apps open. The first matching rule applies to each new window."
-msgstr "アプリを開く位置を選択します。最初に一致したルールが新しいウィンドウに適用されます。"
-
-msgid "New Rule"
-msgstr "新しいルール"
-
-msgid "Remove rule"
-msgstr "ルールを削除"
-
-msgid "Default position"
-msgstr "既定の位置"
-
-msgid "Centered"
-msgstr "中央"
-
-msgid "Maximized"
-msgstr "最大化"
-
-msgid "Full screen"
-msgstr "全画面"
-
-msgid "Always on top"
-msgstr "常に手前に表示"
-
-msgid "New Window Rule"
-msgstr "新しいウィンドウのルール"
-
-msgid "Enter the application ID or X11 window class. Leave optional fields blank to match any title or display."
-msgstr "アプリケーション ID または X11 ウィンドウ クラスを入力します。省略できる項目を空にすると、すべてのタイトルやディスプレイに一致します。"
-
-msgid "Application ID"
-msgstr "アプリケーション ID"
-
-msgid "Title contains"
-msgstr "タイトルに次を含む"
-
-msgid "Display connector"
-msgstr "ディスプレイのコネクタ"
-
-msgid "Open as"
-msgstr "開く方法"
-
-msgid "0 uses the current desktop"
-msgstr "0 は現在のデスクトップを使用します"
-
-msgid "Add Rule"
-msgstr "ルールを追加"
-
-msgid "Power saving"
-msgstr "省電力"
-
-msgid "High performance"
-msgstr "高パフォーマンス"
-
-msgid "Graphics cards"
-msgstr "グラフィックカード"
-
-msgid "Integrated graphics"
-msgstr "内蔵グラフィックス"
-
-msgid "Discrete graphics"
-msgstr "ディスクリートグラフィックス"
-
-msgid "Graphics processor"
-msgstr "グラフィックプロセッサー"
-
-msgid "GPU selection requires two or more compatible graphics cards. Applications currently use the system default."
-msgstr "GPU の選択には 2 つ以上の対応するグラフィックカードが必要です。現在、アプリはシステム既定値を使用しています。"
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "一部のグラフィックドライバーでは個々のカードの選択に対応していません。"
-
-msgid "Application preferences"
-msgstr "アプリの設定"
-
-msgid "Fully quit and reopen an app to use its preferred GPU. Some apps choose their own graphics card."
-msgstr "優先する GPU を使うには、アプリを完全に終了して開き直してください。一部のアプリは自身のグラフィックカードを自分で選びます。"
-
-msgid "Customized"
-msgstr "カスタム設定"
-
-msgid "Search applications"
-msgstr "アプリを検索"
-
-msgid "No matching applications"
-msgstr "一致するアプリはありません"
-
-msgid "Reset to Automatic"
-msgstr "自動にリセット"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (ユーザー)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (システム)"
-
-msgid "Native"
-msgstr "ネイティブ"
-
-msgid "System default"
-msgstr "システム既定値"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU は利用できません · 自動を使用"
-
-msgid "Specific GPU"
-msgstr "特定の GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "スタイラス入力はコンポジターが管理します。"
-
-msgid "UFLinux test page"
-msgstr "UFLinux テストページ"
-
-msgid "Teal"
-msgstr "ティール"
-
-msgid "Green"
-msgstr "緑"
-
-msgid "Yellow"
-msgstr "黄"
-
-msgid "Orange"
-msgstr "オレンジ"
-
-msgid "Pink"
-msgstr "ピンク"
-
-msgid "Slate"
-msgstr "スレート"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "テーマを適用しました。アプリとブラウザーを開き直すと色が更新されます。"
-
-msgid "Accent color"
-msgstr "アクセントカラー"
-
-msgid "Themes"
-msgstr "テーマ"
-
-msgid "Custom themes"
-msgstr "カスタムテーマ"
-
-msgid "Duplicate"
-msgstr "複製"
-
-msgid "Edit"
-msgstr "編集"
-
-msgid "Import…"
-msgstr "インポート…"
-
-msgid "Export…"
-msgstr "エクスポート…"
-
-msgid "Delete"
-msgstr "削除"
-
-msgid "Create theme"
-msgstr "テーマを作成"
-
-msgid "Copy"
-msgstr "コピー"
-
-msgid "Blur and transparency"
-msgstr "ぼかしと透明感"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "ハイコントラストでは、カスタムの色とぼかしが一時的に無効になります。"
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "パネルと対応するコントロールの後ろの背景を柔らかくします。"
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "ハードウェアのぼかしが利用できるようになるまで、単色の背景を使用します。"
-
-msgid "Flatpak themes"
-msgstr "Flatpak のテーマ"
-
-msgid "Restore default theme"
-msgstr "既定のテーマに戻す"
-
-msgid "Delete this theme?"
-msgstr "このテーマを削除しますか?"
-
-msgid "The desktop will return to the default palette."
-msgstr "デスクトップは既定のカラーパレットに戻ります。"
-
-msgid "UFlinux themes"
-msgstr "UFlinux テーマ"
-
-msgid "Choose a local file."
-msgstr "ローカルのファイルを選択してください。"
-
-msgid "Invalid theme file"
-msgstr "無効なテーマファイル"
-
-msgid "Custom theme"
-msgstr "カスタムテーマ"
-
-msgid "Dark"
-msgstr "ダーク"
-
-msgid "View"
-msgstr "表示"
-
-msgid "Sidebar"
-msgstr "サイドバー"
-
-msgid "Header bar"
-msgstr "ヘッダーバー"
-
-msgid "Card"
-msgstr "カード"
-
-msgid "Save and apply"
-msgstr "保存して適用"
-
-msgid "That theme name is already in use."
-msgstr "そのテーマ名は既に使われています。"
-
-msgid "The theme library is full."
-msgstr "テーマライブラリが満杯です。"
-
-msgid "Apply themes to Flatpak apps"
-msgstr "テーマを Flatpak アプリに適用"
-
-msgid "No Flatpak apps installed."
-msgstr "Flatpak アプリはインストールされていません。"
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "GTK 3 の完全なスタイルにするには、adw-gtk3 の Flatpak テーマを両方インストールしてください。"
-
-msgid "Could not list Flatpak apps."
-msgstr "Flatpak アプリを一覧表示できませんでした。"
-
-msgid "Sign-in theme"
-msgstr "ログイン画面のテーマ"
-
-msgid "Applies to local and Moonlight sign-in for everyone. Custom colors are copied to this device."
-msgstr "すべてのユーザーのローカルと Moonlight のログインに適用されます。カスタムの色はこのデバイスにコピーされます。"
-
-msgid "Theme"
-msgstr "テーマ"
-
-msgid "Sign-in theme saved"
-msgstr "ログイン画面のテーマを保存しました"
-
-msgid "Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize."
-msgstr "ウィンドウを上部中央にドラッグして、タイルの上に離します。上辺の別の箇所にドラッグすると最大化します。"
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "スナップしたウィンドウの周りの余白 (論理ピクセル)"
-
-msgid "Resume recording"
-msgstr "録画を続行"
-
-msgid "Software encoding"
-msgstr "ソフトウェアエンコード"
-
-msgid "High dynamic range (HDR)"
-msgstr "ハイダイナミックレンジ (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6bit カラー (SDR のみ)"
-
-msgid "Reduce color precision to allow higher resolutions or refresh rates on some displays."
-msgstr "色の精度を下げて、一部のディスプレイでより高い解像度やリフレッシュレートを使用できるようにします。"
-
-msgid "Plugged in"
-msgstr "AC 電源接続時"
-
-msgid "gpu applications graphics card power saving high performance integrated discrete graphics prime offload"
-msgstr "gpu アプリ グラフィック カード 電力 節約 高 パフォーマンス 内蔵 ディスクリート グラフィックス prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "ハプティクス 振動 センサー ゲームパッド サーバー Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "色 プリセット カスタム パレット インポート エクスポート"
-
-msgid "highlight swatches"
-msgstr "ハイライト スウォッチ"
-
-msgid "effects translucent glass"
-msgstr "効果 半透明 ガラス"
-
-msgid "application colors"
-msgstr "アプリ 色"
-
-msgid "login greeter colors"
-msgstr "ログイン グリーター 色"
-
-msgid "This display supports SDR output only"
-msgstr "このディスプレイは SDR 出力のみ対応しています"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "このショートカットは既に使われているか、使用できません。"
-
-msgid "Could not start the haptics service"
-msgstr "ハプティクス サービスを開始できませんでした"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "ロックされていないローカルセッションで設定を開いてください"
-
-msgid "No haptic device connected"
-msgstr "ハプティクス デバイスが接続されていません"
-
-msgid "Haptics service busy"
-msgstr "ハプティクス サービスは使用中です"
-
-msgid "Invalid window rule"
-msgstr "無効なウィンドウのルール"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "無効または重複したキーボードショートカット"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "#RRGGBB 形式の色を使用してください。"
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "テキストはすべての面で少なくとも 4.5:1 のコントラストが必要です。"
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "一意のテーマ名とバージョン 1 のカラーパレットを選択してください。"
-
-msgid "Unknown theme or accent"
-msgstr "不明なテーマまたはアクセントカラー"
-
-msgid "Invalid application selection"
-msgstr "無効なアプリの選択"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR を有効にする前に 6bit カラーを無効にしてください"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "要求されたカラーモードはこのディスプレイでは使用できません"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "呼び出し元が所有する接続済みのハプティクス ソケットが必要です"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "実行中のカーネルは UFlinux ハプティクスを提供していません"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "UFlinux ハプティクスのカーネルインターフェースが互換性ありません"
-
-msgid "Invalid controller connection"
-msgstr "無効なコントローラーの接続"
-
-msgid "Too many active haptics endpoints"
-msgstr "アクティブなハプティクス エンドポイントが多すぎます"
-
-msgid "Cannot start the haptics worker"
-msgstr "ハプティクス ワーカーを開始できません"
-
-msgid "Change the sign-in theme"
-msgstr "ログイン画面のテーマを変更"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "ログイン画面のテーマを変更するには管理者の承認が必要です"
-
 msgid "Use a virtual haptic controller"
 msgstr "仮想ハプティクス コントローラーを使用する"
 
@@ -6336,14 +6736,46 @@ msgstr "仮想ハプティクス コントローラーを作成するには認�
 msgid "UFlinux Settings"
 msgstr "UFlinux 設定"
 
-msgid "One window for the machine: networks and VPNs, displays and their refresh rates, audio devices and Bluetooth hardware, power profiles and the boot entries, printing, remote desktop and the desktop itself."
-msgstr "コンピューター全体を 1 つのウィンドウで: ネットワークと VPN、ディスプレイとそのリフレッシュレート、オーディオ機器と Bluetooth ハードウェア、電源プロフィールとブートエントリー、印刷、リモートデスクトップ、そしてデスクトップ自体。"
+msgid ""
+"One window for the machine: networks and VPNs, displays and their refresh "
+"rates, audio devices and Bluetooth hardware, power profiles and the boot "
+"entries, printing, remote desktop and the desktop itself."
+msgstr ""
+"コンピューター全体を 1 つのウィンドウで: ネットワークと VPN、ディスプレイとそ"
+"のリフレッシュレート、オーディオ機器と Bluetooth ハードウェア、電源プロフィー"
+"ルとブートエントリー、印刷、リモートデスクトップ、そしてデスクトップ自体。"
 
-msgid "Every change is applied by the UFlinux settings service as it is made, so the screen shows what the machine now does rather than what it will do after a restart. The same window runs during installation, where it asks only the questions an installed machine does not need to ask."
-msgstr "すべての変更は UFlinux の設定サービスによって行われた直後に適用されるため、画面は再起動後に何をするかではなく、今このコンピューターが何をしているかを表示します。同じウィンドウはインストール中にも使われ、インストール済みのコンピューターでは不要な質問だけを尋ねます。"
+msgid ""
+"Every change is applied by the UFlinux settings service as it is made, so "
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
+msgstr ""
+"すべての変更は UFlinux の設定サービスによって行われた直後に適用されるため、画"
+"面は再起動後に何をするかではなく、今このコンピューターが何をしているかを表示"
+"します。同じウィンドウはインストール中にも使われ、インストール済みのコン"
+"ピューターでは不要な質問だけを尋ねます。"
 
 msgid "Audio"
 msgstr "オーディオ"
 
 msgid "First release shipped with UFlinux."
 msgstr "UFlinux と同時に公開された最初のリリース。"
+
+msgid "Screen not locked"
+msgstr "画面はロックされていません"
+
+msgid "Log out to end this remote session."
+msgstr "このリモートセッションを終了するにはログアウトしてください。"
+
+msgid "The lock could not be acquired."
+msgstr "ロックを取得できませんでした。"
+
+#~ msgid "New Window"
+#~ msgstr "新しいウィンドウ"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "このコンポジターではVRR制御を利用できません"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "このディスプレイは SDR 出力のみ対応しています"

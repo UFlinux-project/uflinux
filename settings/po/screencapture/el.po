@@ -15,6 +15,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Τα κενά παραθύρων πρέπει να είναι μεταξύ 0 και 128 εικονοστοιχείων"
 
+msgid "Incoming"
+msgstr "Εισερχόμενα"
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Η αναζήτηση υπηρεσιών Bluetooth απαιτεί το sdptool"
 
@@ -70,6 +73,18 @@ msgstr "Παράθυρο"
 msgid "Area"
 msgstr "Περιοχή"
 
+msgid "No audio"
+msgstr "Χωρίς ήχο"
+
+msgid "System output"
+msgstr "Έξοδος συστήματος"
+
+msgid "Microphone"
+msgstr "Μικρόφωνο"
+
+msgid "System output and microphone"
+msgstr "Έξοδος συστήματος και μικρόφωνο"
+
 msgid "Choose power-saver, balanced or performance"
 msgstr "Επιλέξτε εξοικονόμηση ενέργειας, ισορροπημένη ή απόδοση"
 
@@ -91,14 +106,81 @@ msgstr "Επιλέξτε menu ή hidden για το boot_menu"
 msgid "Boot configuration has not been read yet"
 msgstr "Η διαμόρφωση εκκίνησης είναι απασχολημένη"
 
+msgid "Missing video bus"
+msgstr "Λείπει ο κεντρικός δίαυλος βίντεο"
+
+msgid "Video pipeline timed out"
+msgstr "Λήξη χρονικού ορίου αλυσίδας βίντεο"
+
+msgid "No video received"
+msgstr "Δεν ελήφθη βίντεο"
+
+msgid "{program} is not installed"
+msgstr "Το {program} δεν είναι εγκατεστημένο"
+
+msgid "Missing PipeWire runtime directory"
+msgstr "Λείπει ο κατάλογος εκτέλεσης του PipeWire"
+
+msgid "Cannot connect to PipeWire: {error}"
+msgstr "Δεν είναι δυνατή η σύνδεση στο PipeWire: {error}"
+
+msgid "Cannot start recorder: {error}"
+msgstr "Δεν είναι δυνατή η εκκίνηση του καταγραφέα: {error}"
+
 msgid "Recorder did not write any video"
 msgstr "Ο καταγραφέας δεν έγραψε κανένα βίντεο"
+
+msgid "Recorder failed (exit {code})"
+msgstr "Ο καταγραφέας απέτυχε (έξοδος {code})"
 
 msgid "Recording was interrupted"
 msgstr "Η εγγραφή οθόνης διακόπηκε"
 
 msgid "Recorder exited before the request finished"
 msgstr "Ο καταγραφέας τερμάτισε πριν ολοκληρωθεί το αίτημα"
+
+msgid "Unexpected recorder reply: {reply}"
+msgstr "Μη αναμενόμενη απάντηση του προγράμματος εγγραφής: {reply}"
+
+msgid ""
+"uflinux-screencapture - screenshot and screen recording\n"
+"\n"
+"Usage:\n"
+"  uflinux-screencapture [options]                Show the capture chooser\n"
+"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
+"  uflinux-screencapture --record [options]       Start a recording\n"
+"\n"
+"Options:\n"
+"  --target screen|window|area   Choose a capture target (default: from "
+"settings)\n"
+"  --delay SECONDS               Extra delay before capturing (max 30)\n"
+"  --stop                        Stop the active recording\n"
+"  --silent                      Do not show a notification on failure\n"
+"  -h, --help                    Show this help\n"
+"\n"
+"Screenshots and recordings use the folder configured in Settings.\n"
+"Control recording from the taskbar."
+msgstr ""
+"uflinux-screencapture - στιγμιότυπο οθόνης και εγγραφή οθόνης\n"
+"\n"
+"Χρήση:\n"
+"  uflinux-screencapture [options]                Εμφάνιση επιλογέα λήψης\n"
+"  uflinux-screencapture --screenshot [options]   Λήψη στιγμιότυπου οθόνης\n"
+"  uflinux-screencapture --record [options]       Έναρξη εγγραφής\n"
+"\n"
+"Επιλογές:\n"
+"  --target screen|window|area   Επιλογή στόχου λήψης (προεπιλογή: από τις "
+"ρυθμίσεις)\n"
+"  --delay SECONDS               Πρόσθετη καθυστέρηση πριν από τη λήψη (μέγ. "
+"30)\n"
+"  --stop                        Διακοπή της ενεργής εγγραφής\n"
+"  --silent                      Να μην εμφανίζεται ειδοποίηση σε περίπτωση "
+"αποτυχίας\n"
+"  -h, --help                    Εμφάνιση αυτής της βοήθειας\n"
+"\n"
+"Τα στιγμιότυπα και οι εγγραφές χρησιμοποιούν τον φάκελο που έχει οριστεί "
+"στις ρυθμίσεις.\n"
+"Οι εγγραφές ελέγχονται από τη γραμμή εργασιών."
 
 msgid "Screen capture requires a Wayland session with layer shell"
 msgstr "Η αποτύπωση οθόνης απαιτεί συνεδρία Wayland με layer shell"
@@ -122,19 +204,26 @@ msgstr "Αποθήκευση ως MP4 επειδή δεν διατίθεται �
 msgid "--delay needs a value"
 msgstr "Το --delay απαιτεί μια τιμή"
 
-#, rust-format
 msgid "invalid delay: {value}"
 msgstr "μη έγκυρη καθυστέρηση: {value}"
 
-#, rust-format
 msgid "delay must be at most {max} seconds"
 msgstr "η καθυστέρηση πρέπει να είναι το πολύ {max} δευτερόλεπτα"
 
 msgid "--target needs a value"
 msgstr "Το --target απαιτεί μια τιμή"
 
+msgid "unknown option: {option}"
+msgstr "άγνωστη επιλογή: {option}"
+
 msgid "--target needs --screenshot or --record"
 msgstr "Το --target απαιτεί --screenshot ή --record"
+
+msgid "unknown target: {target}"
+msgstr "άγνωστος προορισμός: {target}"
+
+msgid "Drag to select an area"
+msgstr "Σύρετε για να επιλέξετε μια περιοχή"
 
 msgid "Start Recording"
 msgstr "Έναρξη Καταγραφής"
@@ -143,85 +232,15 @@ msgstr "Έναρξη Καταγραφής"
 msgid "Capture"
 msgstr "Αποτύπωση"
 
+msgid "Display"
+msgstr "Οθόνη"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Screenshot"
 msgstr "Στιγμιότυπο οθόνης"
 
 msgid "Record"
 msgstr "Καταγραφή"
-
-msgid "Drag to select an area"
-msgstr "Σύρετε για να επιλέξετε μια περιοχή"
-
-msgid "Finding windows…"
-msgstr "Αναζήτηση παραθύρων…"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Cancel"
-msgstr "Ακύρωση"
-
-msgid "No windows available"
-msgstr "Δεν υπάρχουν διαθέσιμα παράθυρα"
-
-msgid "Bad GetState reply"
-msgstr "Λανθασμένη απάντηση GetState"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Screen Capture"
-msgstr "Αποτύπωση Οθόνης"
-
-msgid "Take a screenshot or record the screen"
-msgstr "Λήψη στιγμιότυπου οθόνης ή καταγραφή οθόνης"
-
-msgid "No audio"
-msgstr "Χωρίς ήχο"
-
-msgid "System output"
-msgstr "Έξοδος συστήματος"
-
-msgid "Microphone"
-msgstr "Μικρόφωνο"
-
-msgid "System output and microphone"
-msgstr "Έξοδος συστήματος και μικρόφωνο"
-
-msgid ""
-"uflinux-screencapture - screenshot and screen recording\n"
-"\n"
-"Usage:\n"
-"  uflinux-screencapture [options]                Show the capture chooser\n"
-"  uflinux-screencapture --screenshot [options]   Take a screenshot\n"
-"  uflinux-screencapture --record [options]       Start a recording\n"
-"\n"
-"Options:\n"
-"  --target screen|window|area   Choose a capture target (default: from settings)\n"
-"  --delay SECONDS               Extra delay before capturing (max 30)\n"
-"  --stop                        Stop the active recording\n"
-"  --silent                      Do not show a notification on failure\n"
-"  -h, --help                    Show this help\n"
-"\n"
-"Screenshots and recordings use the folder configured in Settings.\n"
-"Control recording from the taskbar."
-msgstr ""
-"uflinux-screencapture - στιγμιότυπο οθόνης και εγγραφή οθόνης\n"
-"\n"
-"Χρήση:\n"
-"  uflinux-screencapture [options]                Εμφάνιση επιλογέα λήψης\n"
-"  uflinux-screencapture --screenshot [options]   Λήψη στιγμιότυπου οθόνης\n"
-"  uflinux-screencapture --record [options]       Έναρξη εγγραφής\n"
-"\n"
-"Επιλογές:\n"
-"  --target screen|window|area   Επιλογή στόχου λήψης (προεπιλογή: από τις ρυθμίσεις)\n"
-"  --delay SECONDS               Πρόσθετη καθυστέρηση πριν από τη λήψη (μέγ. 30)\n"
-"  --stop                        Διακοπή της ενεργής εγγραφής\n"
-"  --silent                      Να μην εμφανίζεται ειδοποίηση σε περίπτωση αποτυχίας\n"
-"  -h, --help                    Εμφάνιση αυτής της βοήθειας\n"
-"\n"
-"Τα στιγμιότυπα και οι εγγραφές χρησιμοποιούν τον φάκελο που έχει οριστεί στις ρυθμίσεις.\n"
-"Οι εγγραφές ελέγχονται από τη γραμμή εργασιών."
-
-msgid "Display"
-msgstr "Οθόνη"
 
 msgid "Capture options"
 msgstr "Επιλογές εγγραφής"
@@ -234,3 +253,152 @@ msgstr "Καθυστέρηση (δευτερόλεπτα)"
 
 msgid "Audio"
 msgstr "Ήχος"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Cancel"
+msgstr "Ακύρωση"
+
+msgid "Finding windows…"
+msgstr "Αναζήτηση παραθύρων…"
+
+msgid "Window discovery was interrupted"
+msgstr "Η ανακάλυψη παραθύρων διακόπηκε"
+
+msgid "No windows available"
+msgstr "Δεν υπάρχουν διαθέσιμα παράθυρα"
+
+msgid "Bad GetState reply"
+msgstr "Λανθασμένη απάντηση GetState"
+
+msgid "A screen recording is already running"
+msgstr "Εκτελείται ήδη εγγραφή οθόνης"
+
+msgid "Missing session object"
+msgstr "Λείπει το αντικείμενο συνεδρίας"
+
+msgid "Missing display connector"
+msgstr "Λείπει ο σύνδεσμος οθόνης"
+
+msgid "Missing stream object"
+msgstr "Λείπει το αντικείμενο ροής"
+
+msgid "Capture source disappeared"
+msgstr "Η πηγή αποτύπωσης εξαφανίστηκε"
+
+msgid "PipeWire stream unavailable"
+msgstr "Η ροή PipeWire δεν είναι διαθέσιμη"
+
+msgid "Missing video pipeline"
+msgstr "Λείπει η αλυσίδα βίντεο"
+
+msgid "Missing video output"
+msgstr "Λείπει η έξοδος βίντεο"
+
+msgid "Missing crop filter"
+msgstr "Λείπει το φίλτρο κοπής"
+
+msgid "Missing video canvas"
+msgstr "Λείπει ο καμβάς βίντεο"
+
+msgid "Missing crop input"
+msgstr "Λείπει η είσοδος κοπής"
+
+msgid "Untitled window"
+msgstr "Παράθυρο χωρίς τίτλο"
+
+msgid "The selected window was closed"
+msgstr "Το επιλεγμένο παράθυρο έκλεισε"
+
+msgid "Could not encode WebP screenshot"
+msgstr "Δεν ήταν δυνατή η κωδικοποίηση του στιγμιότυπου οθόνης WebP"
+
+msgid "Invalid window list"
+msgstr "Μη έγκυρη λίστα παραθύρων"
+
+msgid "Capture cancelled"
+msgstr "Η σύλληψη ακυρώθηκε"
+
+msgid "PipeWire frame unavailable"
+msgstr "Καρέ PipeWire μη διαθέσιμο"
+
+msgid "Invalid window crop"
+msgstr "Μη έγκυρη περικοπή παραθύρου"
+
+msgid "Frame exceeds capture limit"
+msgstr "Το καρέ ξεπερνά το όριο σύλληψης"
+
+msgid "Invalid window stride"
+msgstr "Μη έγκυρο βήμα παραθύρου"
+
+msgid "Missing capture pipeline"
+msgstr "Λείπει η αλυσίδα καταγραφής"
+
+msgid "Missing frame sink"
+msgstr "Λείπει ο προορισμός καρέ"
+
+msgid "No frame format"
+msgstr "Δεν υπάρχει μορφή καρέ"
+
+msgid "No frame"
+msgstr "Δεν υπάρχει καρέ"
+
+msgid "Invalid capture region"
+msgstr "Μη έγκυρη περιοχή καταγραφής"
+
+msgid "Truncated PipeWire frame"
+msgstr "Το καρέ του PipeWire περικόπηκε"
+
+msgid "Window capture is unavailable on this compositor"
+msgstr "Η λήψη παραθύρων δεν είναι διαθέσιμη σε αυτόν τον συνθέτη"
+
+msgid "Window capture unavailable"
+msgstr "Η λήψη παραθύρων δεν είναι διαθέσιμη"
+
+msgid "Screen capture unavailable"
+msgstr "Η αποτύπωση οθόνης δεν είναι διαθέσιμη"
+
+msgid "The selected screen is unavailable"
+msgstr "Η επιλεγμένη οθόνη δεν είναι διαθέσιμη"
+
+msgid "Image capture unavailable"
+msgstr "Η λήψη εικόνων δεν είναι διαθέσιμη"
+
+msgid "Shared memory unavailable"
+msgstr "Η κοινόχρηστη μνήμη δεν είναι διαθέσιμη"
+
+msgid "Source exceeds capture size limit"
+msgstr "Η πηγή ξεπερνά το όριο μεγέθους αποτύπωσης"
+
+msgid "Source exceeds low-memory preview limit"
+msgstr "Η πηγή ξεπερνά το όριο προεπισκόπησης σε χαμηλή μνήμη"
+
+msgid "Unsupported capture format"
+msgstr "Μη υποστηριζόμενη μορφή λήψης"
+
+msgid "Capture stopped"
+msgstr "Η αποτύπωση σταμάτησε"
+
+msgid "Cannot allocate capture buffer"
+msgstr "Δεν είναι δυνατή η δέσμευση ενδιάμεσης μνήμης αποτύπωσης"
+
+msgid "Cannot map capture buffer"
+msgstr "Δεν είναι δυνατή η αντιστοίχιση ενδιάμεσης μνήμης αποτύπωσης"
+
+msgid "Unsupported capture transform"
+msgstr "Μη υποστηριζόμενος μετασχηματισμός λήψης"
+
+msgid "Cancelled"
+msgstr "Ακυρώθηκε"
+
+msgid "Capture timed out"
+msgstr "Λήξη χρονικού ορίου λήψης"
+
+msgid "Wayland disconnected"
+msgstr "Το Wayland αποσυνδέθηκε"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Screen Capture"
+msgstr "Αποτύπωση Οθόνης"
+
+msgid "Take a screenshot or record the screen"
+msgstr "Λήψη στιγμιότυπου οθόνης ή καταγραφή οθόνης"

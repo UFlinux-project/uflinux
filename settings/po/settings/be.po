@@ -10,10 +10,14 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
+"Plural-Forms: nplurals=3; plural=n % 10 == 1 && n % 100 != 11 ? 0 : n % 10 "
+">= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 1 : 2;\n"
 
 msgid "Taskbar"
 msgstr "Панэль задач"
+
+msgid "Desktop layout"
+msgstr "Кампаноўка працоўнага стала"
 
 msgid "Search box"
 msgstr "Пошукавае поле"
@@ -24,11 +28,23 @@ msgstr "Значок пошуку"
 msgid "Hidden"
 msgstr "Схавана"
 
+msgid "Search"
+msgstr "Пошук"
+
+msgid "Overview button"
+msgstr "Кнопка агляду"
+
+msgid "Show desktop button"
+msgstr "Кнопка паказу працоўнага стала"
+
 msgid "Current desktop"
 msgstr "Бягучы працоўны стол"
 
 msgid "All desktops"
 msgstr "Усе працоўныя столы"
+
+msgid "Running apps"
+msgstr "Запушчаныя праграмы"
 
 msgid "Search in Start and the taskbar"
 msgstr "Шукаць у меню «Пачаць» і на панэлі задач"
@@ -40,14 +56,37 @@ msgstr ""
 "Пошук патрабуе UFlinux Files. Супадзенні змесціва абмежаваны тымі тэкамі, "
 "для якіх уключана індэксацыя змесціва."
 
+msgid "Show search in Start menu"
+msgstr "Паказваць пошук у меню запуску"
+
+msgid "Include files"
+msgstr "Уключаць файлы"
+
+msgid "Include hidden files"
+msgstr "Уключаць схаваныя файлы"
+
+msgid "Search file contents"
+msgstr "Шукаць у змесціве файлаў"
+
 msgid "Virtual desktops"
 msgstr "Віртуальныя працоўныя столы"
+
+msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
+msgstr ""
+"Перасоўвайце акно паміж працоўнымі сталамі праз Super+Ctrl+Shift+Left або "
+"Right."
 
 msgid "Dynamic"
 msgstr "Дынамічная"
 
 msgid "Single desktop"
 msgstr "Адзін працоўны стол"
+
+msgid "Desktops"
+msgstr "Працоўныя столы"
+
+msgid "Open Overview from a hot corner"
+msgstr "Адкрыць агляд з гарачага кута"
 
 msgid "Top left"
 msgstr "Верхні левы"
@@ -61,15 +100,31 @@ msgstr "Ніжні левы"
 msgid "Bottom right"
 msgstr "Ніжні правы"
 
+msgid "Hot corner"
+msgstr "Гарачы кут"
+
 msgid "Corner delay (ms)"
 msgstr "Затрымка ў кутку (мс)"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Performance"
+msgstr "Прадукцыйнасць"
+
+msgid ""
+"Give the active app more CPU time under load and protect video memory for "
+"full-screen apps on supported GPUs."
+msgstr ""
+"Давайце актыўнай праграме больш часу ЦП пад нагрузкай і абараняйце "
+"відэапамяць для поўнаэкранных праграм на падтрымліваных GPU."
+
+msgid "Prioritize the active app"
+msgstr "Перавага актыўнай праграме"
 
 msgid "Motion"
 msgstr "Рух"
 
 msgid "Automatic disables animations when software rendering is in use."
-msgstr ""
-"Аўтаматычна адключае анімацыі пры выкарыстанні праграмнага рэндэрынгу."
+msgstr "Аўтаматычна адключае анімацыі пры выкарыстанні праграмнага рэндэрынгу."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Automatic"
@@ -81,8 +136,248 @@ msgstr "Уключана"
 msgid "Off"
 msgstr "Выключана"
 
+msgid "Reduced motion"
+msgstr "Зменшаны рух"
+
 msgid "Animations"
 msgstr "Анімацыі"
+
+msgid "Slow"
+msgstr "Павольна"
+
+msgid "Standard"
+msgstr "Стандартны"
+
+msgid "Fast"
+msgstr "Хутка"
+
+msgid "Animation speed"
+msgstr "Хуткасць анімацыі"
+
+msgid "Open windows"
+msgstr "Адкрыццё акон"
+
+msgid "Close windows"
+msgstr "Закрыць вокны"
+
+msgid "Minimize and restore"
+msgstr "Згарнуць і аднавіць"
+
+msgid "Switch desktops"
+msgstr "Пераключэнне працоўных прастор"
+
+msgid "Overview"
+msgstr "Агляд"
+
+msgid "Move and resize windows"
+msgstr "Перамяшчэнне і змяненне памеру акон"
+
+msgid "Shell popups"
+msgstr "Усплывальныя вокны абалонкі"
+
+msgid "Show desktop"
+msgstr "Паказаць працоўны стол"
+
+msgid "Window snapping"
+msgstr "Прымацаванне акон"
+
+msgid "Minimize window"
+msgstr "Згарнуць акно"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Files"
+msgstr "Файлы"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Settings"
+msgstr "Налады"
+
+msgid "Keyboard shortcuts"
+msgstr "Гарачыя клавішы"
+
+msgid "Restore Defaults"
+msgstr "Аднавіць стандартныя"
+
+msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
+msgstr ""
+"Націсніце новае спалучэнне з Super, Ctrl або Alt. Націсніце Esc, каб "
+"скасаваць."
+
+msgid "Cancel"
+msgstr "Скасаваць"
+
+msgid "That shortcut is already in use. Try another combination."
+msgstr "Гэтае спалучэнне ўжо выкарыстоўваецца. Паспрабуйце іншае."
+
+msgid "Window rules"
+msgstr "Правілы аконаў"
+
+msgid ""
+"Choose where apps open. The first matching rule applies to each new window."
+msgstr ""
+"Выберыце, дзе адкрываюцца праграмы. Да кожнага новага акна ўжываецца першае "
+"адпаведнае правіла."
+
+msgid "New Rule"
+msgstr "Новае правіла"
+
+msgid "Remove rule"
+msgstr "Выдаліць правіла"
+
+msgid "Desktop"
+msgstr "Працоўны стол"
+
+msgid "Default position"
+msgstr "Прадвызначаная пазіцыя"
+
+msgid "Centered"
+msgstr "Па цэнтры"
+
+msgid "Maximized"
+msgstr "Разгорнута"
+
+msgid "Full screen"
+msgstr "Поўны экран"
+
+msgid "Always on top"
+msgstr "Заўсёды наверсе"
+
+msgid "New Window Rule"
+msgstr "Новае правіла акна"
+
+msgid ""
+"Enter the application ID or X11 window class. Leave optional fields blank to "
+"match any title or display."
+msgstr ""
+"Увядзіце ідэнтыфікатар праграмы або клас акна X11. Пакіньце неабавязковыя "
+"палі пустымі, каб падыходзіла да любой назвы або дысплея."
+
+msgid "Application ID"
+msgstr "Ідэнтыфікатар праграмы"
+
+msgid "Title contains"
+msgstr "Назва змяшчае"
+
+msgid "Display connector"
+msgstr "Раз'ём дысплея"
+
+msgid "Open as"
+msgstr "Адкрыць як"
+
+msgid "0 uses the current desktop"
+msgstr "0 выкарыстоўвае бягучы працоўны стол"
+
+msgid "Add Rule"
+msgstr "Дадаць правіла"
+
+msgid "Power saving"
+msgstr "Энергазберажэнне"
+
+msgid "High performance"
+msgstr "Высокая прадукцыйнасць"
+
+msgid "Graphics cards"
+msgstr "Графічныя карты"
+
+msgid "Integrated graphics"
+msgstr "Інтэграваная графіка"
+
+msgid "Discrete graphics"
+msgstr "Дыскрэтная графіка"
+
+msgid "Graphics processor"
+msgstr "Графічны працэсар"
+
+msgid ""
+"GPU selection requires two or more compatible graphics cards. Applications "
+"currently use the system default."
+msgstr ""
+"Выбар GPU патрабуе дзве або больш сумяшчальных графічных карт. Праграмы "
+"цяпер выкарыстоўваюць прадвызначаны варыянт сістэмы."
+
+msgid "Some graphics drivers do not support selecting an individual card."
+msgstr "Некаторыя драйверы графікі не падтрымліваюць выбар асобнай карты."
+
+msgid "Application preferences"
+msgstr "Перавагі праграм"
+
+msgid ""
+"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
+"their own graphics card."
+msgstr ""
+"Каб праграма выкарыстоўвала пераважную GPU, цалкам закрыйце і зноў адкрыйце "
+"яе. Некаторыя праграмы выбіраюць уласную графічную карту."
+
+msgid "Customized"
+msgstr "Уласны"
+
+msgid "Search applications"
+msgstr "Пошук праграм"
+
+msgid "No matching applications"
+msgstr "Няма адпаведных праграм"
+
+msgid "Reset to Automatic"
+msgstr "Скінуць на Аўтаматычна"
+
+msgid "Flatpak (user)"
+msgstr "Flatpak (карыстальнік)"
+
+msgid "Flatpak (system)"
+msgstr "Flatpak (сістэма)"
+
+msgid "Native"
+msgstr "Натыўны"
+
+msgid "System default"
+msgstr "Сістэмнае прадвызначэнне"
+
+msgid "GPU unavailable · Using Automatic"
+msgstr "GPU недаступная · Выкарыстоўваецца Аўтаматычна"
+
+msgid "Specific GPU"
+msgstr "Канкрэтная GPU"
+
+msgid "Desktop rendering"
+msgstr "Адлюстраванне працоўнага стала"
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+"UFLINUX_FRAME_SCHEDULER перавызначае гэту перавагу. Увайдзіце без яго, каб "
+"выкарыстоўваць ваш выбар."
+
+msgid "Adaptive (default)"
+msgstr "Адаптыўны (прадвызначана)"
+
+msgid "Mutter"
+msgstr "Mutter"
+
+msgid "Immediate"
+msgstr "Неадкладна"
+
+msgid "Frame scheduler"
+msgstr "Планіроўшчык кадраў"
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr "Выкарыстоўвайце убудаваны сінхранізаванне кадраў Mutter."
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+"Пачынайце адлюстраванне як мага раней. Гэта можа павялічыць затрымку ўводу."
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+"Падбярыце час пад частату абнаўлення кожнага дысплея і аднаўляйцеся пасля "
+"прапушчаных кадраў."
+
+msgid "Applications"
+msgstr "Праграмы"
+
+msgid "NVIDIA Graphics"
+msgstr "Графіка NVIDIA"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Date & Time"
@@ -90,9 +385,6 @@ msgstr "Дата і час"
 
 msgid "Restore system defaults"
 msgstr "Аднавіць сістэмныя значэнні па змаўчанні"
-
-msgid "Cancel"
-msgstr "Скасаваць"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Apply"
@@ -180,6 +472,21 @@ msgstr "Чытаць"
 msgid "Monitor information"
 msgstr "Інфармацыя пра манітор"
 
+msgid "Manufacturer"
+msgstr "Вытворца"
+
+msgid "Model"
+msgstr "Мадэль"
+
+msgid "Serial number"
+msgstr "Серыйны нумар"
+
+msgid "Connector"
+msgstr "Раз'ём"
+
+msgid "Device"
+msgstr "Прылада"
+
 msgid "MCCS version"
 msgstr "Версія MCCS"
 
@@ -197,6 +504,9 @@ msgstr "Разрозненне і частата абнаўлення працо
 
 msgid "Desktop variable refresh rate"
 msgstr "Пераменная частата абнаўлення працоўнага стала"
+
+msgid "Unavailable on this connection"
+msgstr "Недаступна ў гэтым злучэнні"
 
 msgid "Desktop HDR status"
 msgstr "Стан HDR працоўнага стала"
@@ -249,7 +559,6 @@ msgstr "Гэты профіль прызначаны для іншага ман�
 msgid "Restore monitor profile?"
 msgstr "Аднавіць профіль манітора?"
 
-#, rust-format
 msgid "Applied {applied} controls before the restore stopped. {error}"
 msgstr ""
 "Перад спыненнем аднаўлення ўжыта {applied} элементаў кіравання. {error}"
@@ -275,6 +584,38 @@ msgstr "Драйвер графікі"
 msgid "Install the NVIDIA driver"
 msgstr "Усталяваць драйвер NVIDIA"
 
+msgid "No graphics driver is bound to the detected NVIDIA cards."
+msgstr "Да выяўленых карт NVIDIA не прывязаны ніводны драйвер графікі."
+
+msgid "{driver} is in use."
+msgstr "Выкарыстоўваецца {driver}."
+
+msgid "Driver for the next boot"
+msgstr "Драйвер для наступнай загрузкі"
+
+msgid "Apply driver selection"
+msgstr "Ужыць выбар драйвера"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card."
+msgstr "NVIDIA падтрымлівае не ўсе выяўленыя карты графікі NVIDIA."
+
+msgid ""
+"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
+msgstr ""
+"NVDRIVER пакуль не сертыфікаваны для ўсіх выяўленых графічных карт NVIDIA."
+
+msgid "NVDRIVER is temporarily unavailable from the package repository."
+msgstr "NVDRIVER часова недаступны ў рэпазітары пакетаў."
+
+msgid ""
+"NVDRIVER is experimental. The stock kernel is available in Advanced options."
+msgstr ""
+"NVDRIVER з'яўляецца эксперыментальным. Стандартнае ядро даступнае ў "
+"дадатковых опцыях."
+
+msgid "NVDRIVER version {version}"
+msgstr "NVDRIVER версія {version}"
+
 msgid "GPU unlock"
 msgstr "Разблакаванне GPU"
 
@@ -294,6 +635,9 @@ msgstr "Графічная картка NVIDIA"
 
 msgid "Supports the NVIDIA open kernel module"
 msgstr "Падтрымлівае адкрыты модуль ядра NVIDIA"
+
+msgid "Legacy NVIDIA graphics"
+msgstr "Спадчыннае графіка NVIDIA"
 
 msgid "GPU unlock working"
 msgstr "Разблакаванне GPU працуе"
@@ -323,13 +667,12 @@ msgstr "Выдаліць драйвер і вярнуцца да стандар�
 msgid "No NVIDIA graphics card was detected in this machine."
 msgstr "На гэтым камп'ютары не ўдалося выявіць графічную картку NVIDIA."
 
-#, rust-format
 msgid ""
 "The NVIDIA driver{version} is installed, but no NVIDIA driver is published "
 "for this computer."
 msgstr ""
-"Драйвер NVIDIA{version} усталяваны, але для гэтага камп’ютара драйвер NVIDIA"
-" не апублікаваны."
+"Драйвер NVIDIA{version} усталяваны, але для гэтага камп’ютара драйвер NVIDIA "
+"не апублікаваны."
 
 msgid ""
 "An NVIDIA graphics card was detected, but no NVIDIA driver is published for "
@@ -338,10 +681,9 @@ msgstr ""
 "Выяўлена графічная картка NVIDIA, але для гэтага камп’ютара драйвер NVIDIA "
 "не выпускаецца."
 
-#, rust-format
 msgid ""
-"Your NVIDIA graphics card predates the Turing generation, so the open kernel"
-" module does not support it. UFlinux recommends staying on the open-source "
+"Your NVIDIA graphics card predates the Turing generation, so the open kernel "
+"module does not support it. UFlinux recommends staying on the open-source "
 "nouveau driver.{ids}"
 msgstr ""
 "Ваша відэакарта NVIDIA старэйшая за пакаленне Turing, таму адкрыты модуль "
@@ -359,28 +701,29 @@ msgstr ""
 msgid "The driver is installed. Restart to finish."
 msgstr "Драйвер усталяваны. Перазапусціце, каб завяршыць."
 
-#, rust-format
 msgid " on {count} graphics card"
 msgstr " на {count} відэакарце"
 
-#, rust-format
 msgid " on {count} graphics cards"
 msgstr " на {count} відэакартах"
 
-#, rust-format
 msgid "The NVIDIA driver{version} is in use{cards}."
 msgstr "Драйвер NVIDIA{version} выкарыстоўваецца{cards}."
 
 msgid "The driver is installed but its kernel modules are not loaded."
 msgstr "Драйвер усталяваны, але яго модулі ядра не загружаны."
 
-#, rust-format
 msgid " version {version}"
 msgstr " версія {version}"
 
-#, rust-format
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr " Карты, якія павінны застацца на nouveau: {ids}."
+
+msgid "PCI ID {device}"
+msgstr "Ідэнтыфікатар PCI {device}"
+
+msgid "PCI {address} · device ID {device}"
+msgstr "PCI {address} · ідэнтыфікатар прылады {device}"
 
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
@@ -395,8 +738,8 @@ msgid ""
 "The open kernel module cannot drive every card in this machine, so the "
 "driver cannot be installed on it."
 msgstr ""
-"Адкрыты модуль ядра не можа працаваць з усімі карткамі ў гэтай сістэме, таму"
-" драйвер нельга ўсталяваць."
+"Адкрыты модуль ядра не можа працаваць з усімі карткамі ў гэтай сістэме, таму "
+"драйвер нельга ўсталяваць."
 
 msgid ""
 "The installed driver and the running kernel disagree. Restart the computer "
@@ -451,6 +794,9 @@ msgstr ""
 "Меню загрузкі дае доступ да рэжыму аднаўлення, дэталізацыі запуску і налад "
 "праграмнага забеспячэння апаратуры."
 
+msgid "Show the boot menu"
+msgstr "Паказваць меню загрузкі"
+
 msgid "The menu will appear at the next restart."
 msgstr "Меню з’явіцца пры наступным перазапуску."
 
@@ -460,22 +806,101 @@ msgstr "Пры наступным перазапуску меню будзе п�
 msgid "The boot entries could not be read."
 msgstr "Не ўдалося прачытаць запісы загрузкі."
 
-#, rust-format
 msgid "Configured: {state}. {detail}"
 msgstr "Наладжана: {state}. {detail}"
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is still running with the workarounds "
 "{running}; restart to apply the change."
 msgstr ""
-"Наладжана: {state}. Сістэма ўсё яшчэ працуе з абыходнымі сродкамі {running};"
-" перазапусціце, каб ужыць змяненне."
+"Наладжана: {state}. Сістэма ўсё яшчэ працуе з абыходнымі сродкамі {running}; "
+"перазапусціце, каб ужыць змяненне."
 
-#, rust-format
 msgid ""
 "Configured: {state}. The system is running with the workarounds {running}."
 msgstr "Наладжана: {state}. Сістэма працуе з абыходнымі сродкамі {running}."
+
+msgid "Mouse"
+msgstr "Мыш"
+
+msgid "Touchpad"
+msgstr "Сэнсарная панэль"
+
+msgid "Trackpoint"
+msgstr "Trackpoint"
+
+msgid "Trackball"
+msgstr "Trackball"
+
+msgid "Graphics Tablet"
+msgstr "Графічны планшэт"
+
+msgid "No pointing devices connected"
+msgstr "Няма падлучаных указальных прылад"
+
+msgid "Local pointing devices are unavailable in this session"
+msgstr "Лакальныя указальныя прылады недаступныя ў гэтай сесіі"
+
+msgid "Stylus input is managed by the compositor."
+msgstr "Увод ад пэра апрацоўвае кампазітар."
+
+msgid "Connected mice"
+msgstr "Падлучаныя мышы"
+
+msgid ""
+"This mouse shares the default settings because it cannot be identified "
+"separately."
+msgstr ""
+"Гэтая мыш выкарыстоўвае агульныя прадвызначаныя налады, бо яе нельга "
+"адрозніць асобна."
+
+msgid "Pointer"
+msgstr "Курсор"
+
+msgid "Scrolling"
+msgstr "Пракрутка"
+
+msgid "Buttons and tapping"
+msgstr "Кнопкі і далічэнне"
+
+msgid "Buttons"
+msgstr "Кнопкі"
+
+msgid "Flat"
+msgstr "Роўна"
+
+msgid "Adaptive"
+msgstr "Адаптыўнае"
+
+msgid "Device default"
+msgstr "Прадвызначэнне прылады"
+
+msgid "Acceleration profile"
+msgstr "Профіль паскарэння"
+
+msgid "Pointer speed"
+msgstr "Хуткасць курсора"
+
+msgid "Scroll speed"
+msgstr "Хуткасць пракруткі"
+
+msgid "Natural scrolling"
+msgstr "Натуральная пракрутка"
+
+msgid "Left-handed buttons"
+msgstr "Кнопкі для леваш"
+
+msgid "Middle-click emulation"
+msgstr "Эмуляцыя сярэдняй кнопкі"
+
+msgid "Tap to click"
+msgstr "Дакніце, каб пстрыкнуць"
+
+msgid "Disable while typing"
+msgstr "Выключыць падчас набору"
+
+msgid "Use shared setting"
+msgstr "Выкарыстаць агульную наладу"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Internet"
@@ -487,6 +912,34 @@ msgstr "Файлы і дакументы"
 # Matched against installed GNOME translation catalogs.
 msgid "Media"
 msgstr "Носьбіт"
+
+msgid "Web browser"
+msgstr "Браўзер"
+
+msgid "Email"
+msgstr "Электронная пошта"
+
+msgid "File manager"
+msgstr "Праглядчык файлаў"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Text"
+msgstr "Тэкст"
+
+msgid "PDF"
+msgstr "PDF"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Images"
+msgstr "Выявы"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Music"
+msgstr "Музыка"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Video"
+msgstr "Відэа"
 
 msgid "No application installed"
 msgstr "Праграма не ўсталявана"
@@ -543,13 +996,17 @@ msgstr "Сеткавыя і рэзервовыя серверы"
 msgid "No time server is currently configured."
 msgstr "Сервер часу зараз не наладжаны."
 
-#, rust-format
 msgid ""
 "{servers}\n"
-"ConnMan uses servers announced by the connected network first, then its configured fallback list."
+"ConnMan uses servers announced by the connected network first, then its "
+"configured fallback list."
 msgstr ""
 "{servers}\n"
-"ConnMan спачатку выкарыстоўвае серверы, абвешчаныя падлучанай сеткай, затым свой наладжаны запасны спіс."
+"ConnMan спачатку выкарыстоўвае серверы, абвешчаныя падлучанай сеткай, затым "
+"свой наладжаны запасны спіс."
+
+msgid "Automatic date and time"
+msgstr "Аўтаматычная дата і час"
 
 msgid "Time zone"
 msgstr "Часавы пояс"
@@ -567,8 +1024,8 @@ msgid "Refresh clock status"
 msgstr "Абнавіць стан гадзіны"
 
 msgid ""
-"Disable automatic time before changing the clock. The selected date and time"
-" use the system timezone. The hardware clock remains in UTC."
+"Disable automatic time before changing the clock. The selected date and time "
+"use the system timezone. The hardware clock remains in UTC."
 msgstr ""
 "Адключыце аўтаматычнае часавое сінхранізацыю перад зменай гадзіны. Абраная "
 "дата і час выкарыстоўваюць часовы пояс сістэмы. Апаратная гадзіна застаецца "
@@ -576,6 +1033,15 @@ msgstr ""
 
 msgid "Local time"
 msgstr "Месцовы час"
+
+msgid "Hour"
+msgstr "Гадзіна"
+
+msgid "Minute"
+msgstr "Хвіліна"
+
+msgid "Second"
+msgstr "Секунда"
 
 msgid "Set date and time"
 msgstr "Усталяваць дату і час"
@@ -604,6 +1070,9 @@ msgstr "Мазаіка"
 # Matched against installed GNOME translation catalogs.
 msgid "Style"
 msgstr "Стыль"
+
+msgid "Window previews"
+msgstr "Прагляды акон"
 
 msgid "Show thumbnails on the taskbar and in Alt+Tab."
 msgstr "Паказваць мініяцюры на панэлі задач і ў Alt+Tab."
@@ -688,7 +1157,6 @@ msgstr "прынтары не наладжаны"
 msgid "1 printer is configured"
 msgstr "Наладжаны 1 прынтар"
 
-#, rust-format
 msgid "{count} printers are configured"
 msgstr "Наладжана {count} прынтароў"
 
@@ -698,11 +1166,9 @@ msgstr "сканеры не выяўлены"
 msgid "1 scanner detected"
 msgstr "Выяўлены 1 сканер"
 
-#, rust-format
 msgid "{count} scanners detected"
 msgstr "Выяўлена {count} сканераў"
 
-#, rust-format
 msgid "Printing is on, {printers}, {scanners}."
 msgstr "Друк уключаны, {printers}, {scanners}."
 
@@ -710,8 +1176,8 @@ msgid "Enable printing"
 msgstr "Уключыць друк"
 
 msgid ""
-"Enabling printing starts discovery. Printer and scanner group access and the"
-" Document Scanner shortcut take effect at the next sign-in."
+"Enabling printing starts discovery. Printer and scanner group access and the "
+"Document Scanner shortcut take effect at the next sign-in."
 msgstr ""
 "Уключэнне друку запускае пошук. Дазвол на доступ да груп прынтараў і "
 "сканераў і кароткі шлях да сканера дакументаў будуць дзейнічаць пасля "
@@ -742,6 +1208,9 @@ msgstr " · не прымае заданні"
 msgid "Print test page"
 msgstr "Надрукаваць тэставую старонку"
 
+msgid "UFLinux test page"
+msgstr "Тэставая старонка UFLinux"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Pause"
 msgstr "Прыпыніць"
@@ -757,7 +1226,6 @@ msgstr "Зрабіць па змаўчанні"
 msgid "Remove"
 msgstr "Выдаліць"
 
-#, rust-format
 msgid ""
 "{printer} will be removed from this computer, along with the queue set up "
 "for it. The printer itself is untouched, and adding it again is the same "
@@ -810,13 +1278,13 @@ msgid "Add printer"
 msgstr "Дадаць прынтар"
 
 msgid ""
-"Pick a discovered device or type an address such as "
-"ipp://192.0.2.10/ipp/print. Leave the driver empty to use the printer's "
-"built-in driverless support."
+"Pick a discovered device or type an address such as ipp://192.0.2.10/ipp/"
+"print. Leave the driver empty to use the printer's built-in driverless "
+"support."
 msgstr ""
-"Абярыце выяўленую прыладу або ўвядзіце адрас, напрыклад, "
-"ipp://192.0.2.10/ipp/print. Пакіньце драйвер пустым, каб выкарыстоўваць "
-"убудаваную падтрымку прынтара без драйвера."
+"Абярыце выяўленую прыладу або ўвядзіце адрас, напрыклад, ipp://192.0.2.10/"
+"ipp/print. Пакіньце драйвер пустым, каб выкарыстоўваць убудаваную падтрымку "
+"прынтара без драйвера."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Printer name"
@@ -850,6 +1318,13 @@ msgstr "Патрабуецца адрас"
 
 msgid "The address cannot contain spaces"
 msgstr "Адрас не можа ўтрымліваць прабелы"
+
+msgid ""
+"The address must start with ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// or hp:"
+msgstr ""
+"Адрас павінен пачынацца з ipp://, https://, socket://, lpd://, smb://, "
+"dnssd:// або hp:"
 
 msgid "Desktop sharing"
 msgstr "Абмен настольнай сістэмай"
@@ -894,10 +1369,9 @@ msgstr "Абнавіць статус"
 msgid "Moonlight did not return a pairing PIN."
 msgstr "Moonlight не вярнуў PIN-код для спалучэння."
 
-#, rust-format
 msgid ""
-"Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin"
-" {code}."
+"Use {code} within 60 seconds. In Moonlight Qt, run moonlight pair HOST --pin "
+"{code}."
 msgstr ""
 "Выкарыстоўвайце {code} на працягу 60 секунд. У Moonlight Qt выканайце "
 "moonlight pair HOST --pin {code}."
@@ -917,7 +1391,6 @@ msgstr "Moonlight выключаны"
 msgid "Install uflinux-rds-moonlight to use Moonlight."
 msgstr "Усталяваце uflinux-rds-moonlight, каб карыстацца Moonlight."
 
-#, rust-format
 msgid "Pairing request from {client}"
 msgstr "Запыт на спалучэнне ад {client}"
 
@@ -927,20 +1400,21 @@ msgstr "PIN-код, паказаны ў Moonlight"
 msgid "Enter client PIN"
 msgstr "PIN кліента Enter"
 
-#, rust-format
 msgid "Revoke client {client}"
 msgstr "Адклікаць доступ кліента {client}"
 
 msgid "The Remote Desktop service is not installed on this system."
 msgstr "Служба аддаленага працоўнага стала не ўсталявана на гэтай сістэме."
 
-#, rust-format
 msgid "Remote Desktop is on, accepting connections on port {port}."
 msgstr "Аддалены працоўны стол уключаны, ён прымае злучэнні на порце {port}."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop is off."
 msgstr "Аддалены працоўны стол выключаны."
+
+msgid "Share this desktop"
+msgstr "Абагульненне гэтага працоўнага станка"
 
 msgid ""
 "Authorized users can connect over the network. Sharing starts immediately "
@@ -972,22 +1446,22 @@ msgid ""
 "The browser client is reached over HTTPS and never uses H.264, so it always "
 "falls back to QOI or RemoteFX."
 msgstr ""
-"Браўзерны кліент дасягаецца праз HTTPS і ніколі не выкарыстоўвае H.264, таму"
-" ён заўсёды пераключаецца на QOI або RemoteFX."
+"Браўзерны кліент дасягаецца праз HTTPS і ніколі не выкарыстоўвае H.264, таму "
+"ён заўсёды пераключаецца на QOI або RemoteFX."
 
 msgid "HTTPS for the browser client"
 msgstr "HTTPS для кліента браўзера"
 
 msgid ""
-"Turning HTTPS off serves the browser client over plain HTTP, which sends the"
-" password unencrypted."
+"Turning HTTPS off serves the browser client over plain HTTP, which sends the "
+"password unencrypted."
 msgstr ""
 "Выключэнне HTTPS азначае, што браўзерны кліент будзе даступны праз звычайны "
 "HTTP, які перадае пароль без шыфравання."
 
 msgid ""
-"The certificate is what browser clients see when they connect. A self-signed"
-" certificate shows a warning the first time each browser is used."
+"The certificate is what browser clients see when they connect. A self-signed "
+"certificate shows a warning the first time each browser is used."
 msgstr ""
 "Сертыфікат — гэта тое, што бачаць браўзерныя кліенты пры падключэнні. "
 "Самападпісаны сертыфікат паказвае папярэджанне пры першым выкарыстанні "
@@ -1012,8 +1486,8 @@ msgid ""
 "The service reads the key as its own user, so keep both files outside your "
 "home directory."
 msgstr ""
-"Служба чытае ключ ад імя свайго карыстальніка, таму трымайце абодва файлы "
-"па-за вашым хатнім каталогам."
+"Служба чытае ключ ад імя свайго карыстальніка, таму трымайце абодва файлы па-"
+"за вашым хатнім каталогам."
 
 msgid "Apply certificate"
 msgstr "Ужыць сертыфікат"
@@ -1038,7 +1512,6 @@ msgstr "Дазволіць RemoteFX"
 msgid "Hardware acceleration"
 msgstr "Апаратнае паскарэнне"
 
-#, rust-format
 msgid "Hardware encoder detected: {device}."
 msgstr "Выяўлены апаратны кадзіроўшчык: {device}."
 
@@ -1053,8 +1526,7 @@ msgstr "Сесіі"
 
 msgid "Each session runs a separate desktop and uses additional memory."
 msgstr ""
-"Кожная сесія запускае асобны працоўны стол і выкарыстоўвае дадатковую "
-"памяць."
+"Кожная сесія запускае асобны працоўны стол і выкарыстоўвае дадатковую памяць."
 
 msgid "Maximum sessions"
 msgstr "Максімальная колькасць сесій"
@@ -1082,7 +1554,6 @@ msgstr "Завяршыць сесію"
 msgid "Native client"
 msgstr "Натыўны кліент"
 
-#, rust-format
 msgid "{transport} · {codec} · connected {since}"
 msgstr "{transport} · {codec} · падключана {since}"
 
@@ -1175,7 +1646,6 @@ msgstr "Бэкэнд"
 msgid "GPU screen recorder"
 msgstr "Запіс экрана на GPU"
 
-#, rust-format
 msgid ""
 "{state} — {formats} image formats, {codecs} codecs, {containers} containers"
 msgstr ""
@@ -1199,9 +1669,6 @@ msgstr "Праверка запісвальніка…"
 msgid "Refresh"
 msgstr "Абнавіць"
 
-msgid "Keyboard shortcuts"
-msgstr "Гарачыя клавішы"
-
 msgid "Open the capture tool"
 msgstr "Адкрыць прыладу захопу"
 
@@ -1216,10 +1683,6 @@ msgstr "Аўтаматычна падладжваць тэкст да экран
 
 msgid "Align letters to pixels for small text"
 msgstr "Выраўноўваць літары па пікселях для дробнага тэксту"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Text"
-msgstr "Тэкст"
 
 msgid "Some applications need to be reopened to show changes."
 msgstr "Каб убачыць змены, некаторыя праграмы трэба адкрыць зноў."
@@ -1250,8 +1713,285 @@ msgstr "Папярэдні прагляд тэксту"
 msgid "The quick brown fox jumps over the lazy dog."
 msgstr "З’еш яшчэ гэтых мяккіх французскіх булак ды выпі гарбаты."
 
-msgid "Window snapping"
-msgstr "Прымацаванне акон"
+msgid "Blue"
+msgstr "Сіні"
+
+msgid "Teal"
+msgstr "Бірузовы"
+
+msgid "Green"
+msgstr "Зялёны"
+
+msgid "Yellow"
+msgstr "Жоўты"
+
+msgid "Orange"
+msgstr "Аранжавы"
+
+msgid "Red"
+msgstr "Чырвоны"
+
+msgid "Pink"
+msgstr "Ружовы"
+
+msgid "Purple"
+msgstr "Фіялетавы"
+
+msgid "Slate"
+msgstr "Сланец"
+
+msgid "Theme applied. Reopen apps and the browser to refresh colors."
+msgstr "Тэма ўжыта. Каб абнавіць колеры, адкрыйце праграмы і браўзер зноў."
+
+# Matched against installed GNOME translation catalogs.
+msgid "Undo"
+msgstr "Адрабіць"
+
+msgid "Accent color"
+msgstr "Акцэнтны колер"
+
+msgid "Themes"
+msgstr "Тэмы"
+
+msgid "Custom themes"
+msgstr "Уласныя тэмы"
+
+msgid "Duplicate"
+msgstr "Дубляваць"
+
+msgid "Edit"
+msgstr "Рэдагаваць"
+
+msgid "Import…"
+msgstr "Імпартаваць…"
+
+msgid "Export…"
+msgstr "Экспартаваць…"
+
+msgid "Delete"
+msgstr "Выдаліць"
+
+msgid "Create theme"
+msgstr "Стварыць тэму"
+
+msgid "Copy"
+msgstr "Скапіяваць"
+
+msgid "Blur and transparency"
+msgstr "Размыццё і празрыстасць"
+
+msgid "High contrast temporarily disables custom colors and blur."
+msgstr "Высокі кантраст часова адключае ўласныя колеры і размыццё."
+
+msgid "This theme always uses solid backgrounds."
+msgstr "Гэтая тэма заўсёды выкарыстоўвае суцэльны фон."
+
+msgid "This theme always uses transparency."
+msgstr "Гэтая тэма заўсёды выкарыстоўвае празрыстасць."
+
+msgid "Soften the background behind panels and supported controls."
+msgstr "Помекчвае фон за панэлямі і падтрымліваемымі элементамі."
+
+msgid "Solid backgrounds are used until hardware blur is available."
+msgstr "Суцэльны фон выкарыстоўваецца, пакуль апаратнае размыццё недаступнае."
+
+msgid "Flatpak themes"
+msgstr "Тэмы Flatpak"
+
+msgid "Restore default theme"
+msgstr "Аднавіць прадвызначаную тэму"
+
+msgid "Delete this theme?"
+msgstr "Выдаліць гэтую тэму?"
+
+msgid "The desktop will return to the default palette."
+msgstr "Працоўны стол вернецца да прадвызначанай каляровай схемы."
+
+msgid "UFlinux themes"
+msgstr "Тэмы UFlinux"
+
+msgid "Choose a local file."
+msgstr "Выберыце лакальны файл."
+
+msgid "Invalid theme file"
+msgstr "Няправільны файл тэмы"
+
+msgid "Custom theme"
+msgstr "Уласная тэма"
+
+msgid "Name"
+msgstr "Назва"
+
+msgid "Follow system"
+msgstr "Следаваць сістэме"
+
+msgid "Always on"
+msgstr "Заўсёды ўключана"
+
+msgid "Always off"
+msgstr "Заўсёды выключана"
+
+msgid "Transparency"
+msgstr "Празрыстасць"
+
+msgid "Light"
+msgstr "Светлая"
+
+msgid "Dark"
+msgstr "Цёмная"
+
+msgid "Window"
+msgstr "Акно"
+
+msgid "View"
+msgstr "Прагляд"
+
+msgid "Sidebar"
+msgstr "Бакавая панэль"
+
+msgid "Header bar"
+msgstr "Верхняя панэль"
+
+msgid "Card"
+msgstr "Картка"
+
+msgid "Window transparency (%)"
+msgstr "Празрыстасць акна (%)"
+
+msgid "Window background"
+msgstr "Фон акна"
+
+msgid "Main content"
+msgstr "Асноўны змесціва"
+
+msgid "Sidebar transparency (%)"
+msgstr "Празрыстасць бакавой панэлі (%)"
+
+msgid "Header bars"
+msgstr "Загалоўныя панэлі"
+
+msgid "Cards"
+msgstr "Карткі"
+
+msgid "Dialogs"
+msgstr "Дыялогавыя акны"
+
+msgid "Buttons and inputs"
+msgstr "Кнопкі і палі ўводу"
+
+msgid "Desktop transparency (%)"
+msgstr "Празрыстасць працоўнага стала (%)"
+
+msgid "Start menu"
+msgstr "Меню запуску"
+
+msgid "Quick settings"
+msgstr "Хуткія налады"
+
+msgid "Menus and popovers"
+msgstr "Меню і ўсплывальныя панэлі"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Notifications"
+msgstr "Апавяшчэнні"
+
+msgid "Volume and brightness"
+msgstr "Гучнасць і яркасць"
+
+msgid "Overview and snap layouts"
+msgstr "Агляд і варыянты прыліпання"
+
+msgid "Lock and sign-in cards"
+msgstr "Блакаванне і карткі ўваходу"
+
+msgid "Reset transparency levels"
+msgstr "Скінуць узроўні празрыстасці"
+
+msgid "Save and apply"
+msgstr "Захаваць і ўжыць"
+
+msgid "That theme name is already in use."
+msgstr "Гэтае імя тэмы ўжо выкарыстоўваецца."
+
+msgid "The theme library is full."
+msgstr "Бібліятэка тэм запоўнена."
+
+msgid "Apply themes to Flatpak apps"
+msgstr "Ужываць тэмы да праграм Flatpak"
+
+msgid "No Flatpak apps installed."
+msgstr "Праграмы Flatpak не ўсталяваны."
+
+msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
+msgstr "Каб поўнасцю аформіць GTK 3, усталяйце абедзве тэмы Flatpak adw-gtk3."
+
+msgid "Could not list Flatpak apps."
+msgstr "Не ўдалося атрымаць спіс праграм Flatpak."
+
+msgid "Sign-in theme"
+msgstr "Тэма ўваходу"
+
+msgid ""
+"Applies to local and Moonlight sign-in for everyone. Custom colors are "
+"copied to this device."
+msgstr ""
+"Ужываецца пры лакальным уваходзе і праз Moonlight для ўсіх. Уласныя колеры "
+"капіруюцца на гэтую прыладу."
+
+msgid "Theme"
+msgstr "Тэма"
+
+msgid "Sign-in theme saved"
+msgstr "Тэма ўваходу захавана"
+
+msgid "Desktop layout applied"
+msgstr "Кампаноўка працоўнага стала прыменена"
+
+msgid "Bottom"
+msgstr "Знізу"
+
+msgid "Left"
+msgstr "Левы"
+
+msgid "Right"
+msgstr "Правы"
+
+msgid "Top"
+msgstr "Зверху"
+
+msgid "Dock position"
+msgstr "Размяшчэнне дока"
+
+msgid "Taskbar position"
+msgstr "Размяшчэнне панэлі задач"
+
+msgid "Automatically hide dock"
+msgstr "Аўтаматычна хаваць док"
+
+msgid "Global menu"
+msgstr "Глабальнае меню"
+
+msgid "Show supported application menus in the top panel"
+msgstr "Паказваць падтрымліваемыя меню праграм у верхняй панэлі"
+
+msgid ""
+"Drag a window to the top center and release it over a tile. Drag to another "
+"part of the top edge to maximize."
+msgstr ""
+"Перацягніце акно ўверсе па цэнтры і адпусціце на плітку. Каб разгарнуць "
+"акно, перацягніце на іншую частку верхняга краю."
+
+msgid "Tiling flyout"
+msgstr "Тэлаванне выплываючага акна"
+
+msgid "Show drag indicator"
+msgstr "Паказаць індыкатар перацягвання"
+
+msgid "Placement preview"
+msgstr "Папярэдні прагляд размяшчэння"
+
+msgid "Enable keyboard shortcut"
+msgstr "Уключыць спалучэнне клавіш"
 
 msgid "Low"
 msgstr "Нізкая"
@@ -1269,14 +2009,14 @@ msgstr "Чуласць актывацыі"
 msgid "Window gaps"
 msgstr "Прамежкі паміж акнамі"
 
+msgid "Space around snapped windows, in logical pixels"
+msgstr "Адлегласць вакол прымацаваных аконаў, у лагічных пікселях"
+
 msgid "Layouts"
 msgstr "Размяшчэнні"
 
 msgid "New Layout"
 msgstr "Новае размяшчэнне"
-
-msgid "Restore Defaults"
-msgstr "Аднавіць стандартныя"
 
 msgid "Restore default layouts and settings?"
 msgstr "Аднавіць прадвызначаныя размяшчэнні і налады?"
@@ -1288,7 +2028,9 @@ msgstr "Гэта выдаліць вашы ўласныя размяшчэнні
 msgid "Restore"
 msgstr "Аднавіць"
 
-#, rust-format
+msgid "Show {layout}"
+msgstr "Паказаць {layout}"
+
 msgid "{layout} options"
 msgstr "Параметры {layout}"
 
@@ -1301,6 +2043,12 @@ msgstr "Перасунуць пазней"
 msgid "Delete layout?"
 msgstr "Выдаліць размяшчэнне?"
 
+msgid "Tile {number}"
+msgstr "Плітка {number}"
+
+msgid "Divider {number}"
+msgstr "Падзяляльнік {number}"
+
 msgid "Edit Layout"
 msgstr "Змяніць раскладку"
 
@@ -1310,8 +2058,7 @@ msgstr "Уласнае размяшчэнне"
 msgid "Layout name"
 msgstr "Назва размяшчэння"
 
-msgid ""
-"Select a tile to split it. Drag a divider or adjust its position below."
+msgid "Select a tile to split it. Drag a divider or adjust its position below."
 msgstr ""
 "Выберыце плітку, каб падзяліць яе. Перацягніце падзяляльнік або адрэгулюйце "
 "яго пазіцыю ніжэй."
@@ -1321,10 +2068,6 @@ msgstr "Плітка або падзяляльнік"
 
 msgid "Divider position in percent"
 msgstr "Пазіцыя падзяляльніка ў працэнтах"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Undo"
-msgstr "Адрабіць"
 
 msgid "Merge"
 msgstr "Аб'яднаць"
@@ -1370,9 +2113,6 @@ msgstr "Хаваць рахункі карыстальнікаў на экран
 msgid "Administrator"
 msgstr "Адміністратар"
 
-msgid "Standard"
-msgstr "Стандартны"
-
 msgid "No local profile"
 msgstr "Няма лакальнага профілю"
 
@@ -1409,14 +2149,12 @@ msgid "Account type"
 msgstr "Тып рахунку"
 
 msgid ""
-"Administrators can install software, manage users and change system "
-"settings."
+"Administrators can install software, manage users and change system settings."
 msgstr ""
 "Адміністратары могуць усталяўваць праграмнае забеспячэнне, кіраваць "
 "карыстальнікамі і змяняць сістэмныя налады."
 
-msgid ""
-"Standard users can use apps and manage their own files and preferences."
+msgid "Standard users can use apps and manage their own files and preferences."
 msgstr ""
 "Стандартныя карыстальнікі могуць карыстацца праграмамі і кіраваць уласнымі "
 "файламі і параметрамі."
@@ -1479,7 +2217,6 @@ msgstr "Паролі не супадаюць."
 msgid "The current password is too long."
 msgstr "Бягучы пароль занадта доўгі."
 
-#, rust-format
 msgid ""
 "Removing {user} will also permanently delete their home folder and "
 "everything in it."
@@ -1493,7 +2230,6 @@ msgstr "Назаўсёды выдаліць гэтыя файлы?"
 msgid "Delete Files"
 msgstr "Выдаліць файлы"
 
-#, rust-format
 msgid "An administrator can recover the files from {path}."
 msgstr "Адміністратар можа аднавіць файлы з {path}."
 
@@ -1531,13 +2267,18 @@ msgstr "Паспрабуйце іншы пошук."
 msgid "This setting is unavailable on this device."
 msgstr "Гэтая налада недаступная на гэтай прыладзе."
 
+msgid "Connectivity"
+msgstr "Злучанасць"
+
+msgid "Personalization"
+msgstr "Персаналізацыя"
+
+msgid "System"
+msgstr "Сістэма"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Applying…"
 msgstr "Ужыць"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Settings"
-msgstr "Налады"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Search settings"
@@ -1545,6 +2286,9 @@ msgstr "Пошук налад"
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "Адлегласці паміж акнамі павінны быць ад 0 да 128 пікселяў"
+
+msgid "Incoming"
+msgstr "Уваходныя"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Для пошуку службаў Bluetooth патрабуецца sdptool"
@@ -1603,9 +2347,6 @@ msgstr "WebP"
 # Matched against installed GNOME translation catalogs.
 msgid "Screen"
 msgstr "Экран"
-
-msgid "Window"
-msgstr "Акно"
 
 msgid "Area"
 msgstr "Вобласць"
@@ -1743,6 +2484,9 @@ msgstr "Гэты камп’ютар"
 msgid "Recycle Bin"
 msgstr "Сметніца"
 
+msgid "Unknown theme or accent"
+msgstr "Невядомая тэма або акцэнт"
+
 msgid "Text Document"
 msgstr "Тэкставы дакумент"
 
@@ -1795,11 +2539,11 @@ msgid "Missing control"
 msgstr "Адсутнічае кіраванне"
 
 msgid ""
-"Use bluetooth "
-"status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|set"
+"Use bluetooth status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|"
+"set"
 msgstr ""
-"Выкарыстоўваць bluetooth "
-"status|on|off|scan|stop|pair|connect|disconnect|forget|refresh|set"
+"Выкарыстоўваць bluetooth status|on|off|scan|stop|pair|connect|disconnect|"
+"forget|refresh|set"
 
 msgid "Choose a power profile"
 msgstr "Выберыце профіль энергазабеспячэння"
@@ -1814,17 +2558,15 @@ msgid "Invalid typed request"
 msgstr "Няправільны ўведзены запыт"
 
 msgid ""
-"Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness "
-"DELTA|mute|mic-mute|power-profile power-"
-"saver/balanced/performance|mitigations status/on/off|boot-menu "
-"status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn "
-"start|request|system-request < request.json"
+"Usage: uflinux-settingsctl status|renderer|volume DELTA|brightness DELTA|"
+"mute|mic-mute|power-profile power-saver/balanced/performance|mitigations "
+"status/on/off|boot-menu status/show/hide|network on/off|wifi on/off|scan|"
+"bluetooth status|vpn start|request|system-request < request.json"
 msgstr ""
 "Выкарыстанне: uflinux-settingsctl status|renderer|volume DELTA|brightness "
-"DELTA|mute|mic-mute|power-profile power-"
-"saver/balanced/performance|mitigations status/on/off|boot-menu "
-"status/show/hide|network on/off|wifi on/off|scan|bluetooth status|vpn "
-"start|request|system-request < request.json"
+"DELTA|mute|mic-mute|power-profile power-saver/balanced/performance|"
+"mitigations status/on/off|boot-menu status/show/hide|network on/off|wifi on/"
+"off|scan|bluetooth status|vpn start|request|system-request < request.json"
 
 msgid "No user D-Bus session is available"
 msgstr "Сеанс D-Bus карыстальніка недаступны"
@@ -1832,7 +2574,6 @@ msgstr "Сеанс D-Bus карыстальніка недаступны"
 msgid "Applications could not be loaded"
 msgstr "Не ўдалося загрузіць праграмы"
 
-#, rust-format
 msgid "Could not open Settings: {error}"
 msgstr "Не ўдалося адкрыць Параметры: {error}"
 
@@ -1849,8 +2590,7 @@ msgstr "Працягнуць"
 
 msgid "The desktop could not register its polkit agent for this session."
 msgstr ""
-"Працоўнаму сталу не ўдалося зарэгістраваць свой агент polkit для гэтай "
-"сесіі."
+"Працоўнаму сталу не ўдалося зарэгістраваць свой агент polkit для гэтай сесіі."
 
 msgid "UFlinux wallpaper"
 msgstr "Шпалеры UFlinux"
@@ -1875,12 +2615,20 @@ msgstr "Паказаць праз «Файлы»"
 msgid "Move to Trash"
 msgstr "Перамясціць у сметніцу"
 
+msgid "More"
+msgstr "Яшчэ"
+
+msgid "Missing panel name"
+msgstr "Адсутнічае назва панэлі"
+
+msgid "Unknown panel: {panel}"
+msgstr "Невядомая панэль: {panel}"
+
 msgid "Desktop is shutting down"
 msgstr "Працоўны стол завяршае працу"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Notifications"
-msgstr "Апавяшчэнні"
+msgid "UFlinux Desktop"
+msgstr "Працоўнае асяроддзе UFlinux"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Do Not Disturb"
@@ -1905,16 +2653,84 @@ msgstr "Згарнуць"
 msgid "Mute banners from this app"
 msgstr "Адключыць банеры з гэтай праграмы"
 
+msgid "On-screen display"
+msgstr "Экраннае адлюстраванне"
+
+msgid "Built-in display"
+msgstr "Убудаваны экран"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Sound muted"
+msgstr "Гук"
+
+msgid "Volume"
+msgstr "Гучнасць"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Brightness"
+msgstr "Яркасць"
+
 msgid "Search apps and files"
 msgstr "Пошук праграм і файлаў"
 
 msgid "Search apps"
 msgstr "Пошук праграм"
 
+msgid "Rename folder"
+msgstr "Перайменаваць папку"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Back"
+msgstr "Назад"
+
+msgid "Show applications"
+msgstr "Паказаць праграмы"
+
+msgid "New window"
+msgstr "Новая акно"
+
+msgid "Unpin from taskbar"
+msgstr "Адмацаваць з панэлі задач"
+
+msgid "Pin to taskbar"
+msgstr "Замацаваць на панэлі задач"
+
+msgid "Remove from folder"
+msgstr "Выдаліць з папкі"
+
+msgid "Remove folder"
+msgstr "Выдаліць папку"
+
+msgid "Folder"
+msgstr "Папка"
+
+msgid "Files and folders"
+msgstr "Файлы і папкі"
+
+msgid "Could not open file"
+msgstr "Не ўдалося адкрыць файл"
+
+msgid "Searching…"
+msgstr "Пошук…"
+
+msgid "No results"
+msgstr "Вынікаў не знойдзена"
+
+msgid "Close"
+msgstr "Закрыць"
+
+msgid "The application layout changed on disk"
+msgstr "Кампаноўка праграм змянілася на дыску"
+
+msgid "Could not save application layout"
+msgstr "Не ўдалося захаваць кампаноўку праграм"
+
+msgid "Application layout writer stopped"
+msgstr "Працэс запісу кампаноўкі праграм спынены"
+
 msgid "Show 1 hidden icon"
 msgstr "Паказаць 1 схаваны значок"
 
-#, rust-format
 msgid "Show {count} hidden icons"
 msgstr "Паказаць {count} схаваных значкоў"
 
@@ -1924,25 +2740,18 @@ msgstr "Не ўдалося захаваць запусканні панэлі �
 msgid "Application unavailable"
 msgstr "Праграма недаступная"
 
-#, rust-format
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 "Не ўдалося знайсці {id}. Пстрыкніце значок правай кнопкай, каб адчапіць яго."
 
+msgid "Could not launch application"
+msgstr "Не ўдалося запусціць праграму"
+
 msgid "Close window"
 msgstr "Закрыць акно"
 
-msgid "New Window"
-msgstr "Новае акно"
-
 msgid "Activate"
 msgstr "Актываваць"
-
-msgid "Unpin from taskbar"
-msgstr "Адмацаваць з панэлі задач"
-
-msgid "Pin to taskbar"
-msgstr "Замацаваць на панэлі задач"
 
 msgid "Close all windows"
 msgstr "Закрыць усе акны"
@@ -1956,14 +2765,17 @@ msgstr "Пачаць"
 msgid "Search (Super+S)"
 msgstr "Пошук (Super+S)"
 
-msgid "Search"
-msgstr "Пошук"
-
 msgid "Overview (Super+Tab)"
 msgstr "Агляд (Super+Tab)"
 
 msgid "Show desktop (Super+D)"
 msgstr "Паказаць рабочы стол (Super+D)"
+
+msgid "Activities"
+msgstr "Дзейнасць"
+
+msgid "UFlinux Dock"
+msgstr "Док UFlinux"
 
 msgid "Hidden icons"
 msgstr "Схаваныя значкі"
@@ -1974,7 +2786,6 @@ msgstr "Bluetooth выключаны"
 msgid "Bluetooth on"
 msgstr "Bluetooth уключаны"
 
-#, rust-format
 msgid "Bluetooth · {count} connected"
 msgstr "Bluetooth · {count} падключана"
 
@@ -1991,14 +2802,26 @@ msgstr "Папярэдняе акно"
 msgid "Next window"
 msgstr "Наступнае акно"
 
-msgid "Stop recording"
-msgstr "Спыніць запіс"
+msgid "Close {title}"
+msgstr "Закрыць {title}"
+
+msgid "Preview of {title}"
+msgstr "Папярэдні прагляд {title}"
 
 msgid "Pause recording"
 msgstr "Прыпыніць запіс"
 
+msgid "Stop recording"
+msgstr "Спыніць запіс"
+
+msgid "Resume recording"
+msgstr "Узнавіць запіс"
+
 msgid "Starting…"
 msgstr "Пачатак…"
+
+msgid "Software encoding"
+msgstr "Праграмнае кадзіраванне"
 
 msgid "Capture worker stopped"
 msgstr "Працэс захопу спынены"
@@ -2024,6 +2847,12 @@ msgstr "Загрузка…"
 msgid "Bluetooth"
 msgstr "Bluetooth"
 
+msgid "Buttplug"
+msgstr "Buttplug"
+
+msgid "Pointing Devices"
+msgstr "Указальныя прылады"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Displays"
 msgstr "Дысплэі"
@@ -2035,10 +2864,6 @@ msgstr "Гук"
 # Matched against installed GNOME translation catalogs.
 msgid "Power"
 msgstr "Сілкаванне"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Performance"
-msgstr "Прадукцыйнасць"
 
 msgid "Default Applications"
 msgstr "Праграмы па змаўчанні"
@@ -2053,9 +2878,6 @@ msgstr "Карыстальнікі"
 msgid "Appearance"
 msgstr "Выгляд"
 
-msgid "Desktop"
-msgstr "Працоўны стол"
-
 msgid "Window Tiling"
 msgstr "Размяшчэнне акнаў"
 
@@ -2066,9 +2888,6 @@ msgstr "Захоп экрана"
 # Matched against installed GNOME translation catalogs.
 msgid "Remote Desktop"
 msgstr "Аддалены працоўны стол"
-
-msgid "NVIDIA Graphics"
-msgstr "Графіка NVIDIA"
 
 msgid "About"
 msgstr "Пра праграму"
@@ -2107,10 +2926,12 @@ msgid ""
 msgstr ""
 "Службу налад не ўдалося запусціць. Праверце D-Bus сесіі і пакет службы."
 
-#, rust-format
 msgid "Could not start desktop authorization agent: {error}"
 msgstr ""
 "Не ўдалося запусціць агента ўпарадкавання доступу працоўнага стала: {error}"
+
+msgid "The connection is no longer available"
+msgstr "Злучэнне больш недаступнае"
 
 msgid "Loading settings…"
 msgstr "Загрузка наладаў…"
@@ -2175,6 +2996,48 @@ msgid "UFlinux will use English where translations are unavailable"
 msgstr ""
 "UFlinux будзе выкарыстоўваць англійскую мову, калі пераклады недаступныя"
 
+msgid "Invalid window list"
+msgstr "Няправільны спіс акон"
+
+msgid "Capture cancelled"
+msgstr "Захоп адменена"
+
+msgid "Missing session object"
+msgstr "Няма аб'екта сеанса"
+
+msgid "Missing stream object"
+msgstr "Няма аб'екта патоку"
+
+msgid "PipeWire frame unavailable"
+msgstr "Кадр PipeWire недаступны"
+
+msgid "Invalid window crop"
+msgstr "Няправільны зрэз акна"
+
+msgid "Frame exceeds capture limit"
+msgstr "Кадр перавышае ліміт захопу"
+
+msgid "Invalid window stride"
+msgstr "Няправільны крок акна"
+
+msgid "Missing capture pipeline"
+msgstr "Адсутнічае канал захопу"
+
+msgid "Missing frame sink"
+msgstr "Адсутнічае прыёмнік кадраў"
+
+msgid "No frame format"
+msgstr "Няма фармату кадра"
+
+msgid "No frame"
+msgstr "Няма кадра"
+
+msgid "Invalid capture region"
+msgstr "Няправільная вобласць захопу"
+
+msgid "Truncated PipeWire frame"
+msgstr "Кадр PipeWire абрэзаны"
+
 msgid "Output"
 msgstr "Выхад"
 
@@ -2208,17 +3071,14 @@ msgstr "Гучнасць выхаду"
 msgid "Device profiles"
 msgstr "Профілі прылад"
 
-msgid "Applications"
-msgstr "Праграмы"
-
 msgid "Applications using this device will appear here."
 msgstr "Праграмы, якія выкарыстоўваюць гэтую прыладу, будуць паказаны тут."
 
 msgid "Mute application"
 msgstr "Выключыць гук праграмы"
 
-msgid "Volume"
-msgstr "Гучнасць"
+msgid "Mute"
+msgstr "Выключыць гук"
 
 msgid "Balance (left → right)"
 msgstr "Баланс (лева → права)"
@@ -2232,10 +3092,6 @@ msgstr "Абярыце прыладу ўваходу"
 
 msgid "Choose output device"
 msgstr "Абярыце прыладу вываду"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Back"
-msgstr "Назад"
 
 msgid "(selected)"
 msgstr "(абрана)"
@@ -2270,11 +3126,9 @@ msgstr "Радыё выключана · праверце рэжым павет�
 msgid "No devices connected"
 msgstr "Няма падлучаных прылад"
 
-#, rust-format
 msgid "Connected · {count}"
 msgstr "Падлучана · {count}"
 
-#, rust-format
 msgid "{count} device connected"
 msgid_plural "{count} devices connected"
 msgstr[0] "Падлучана прылада {count}"
@@ -2290,7 +3144,6 @@ msgstr "Спыніць прыём"
 msgid "Receive Files"
 msgstr "Прыняць файлы"
 
-#, rust-format
 msgid "Pairing with {device}"
 msgstr "Спарванне з {device}"
 
@@ -2367,12 +3220,8 @@ msgstr "Загалоўак і папярэдні прагляд"
 msgid "Show"
 msgstr "Паказаць"
 
-#, rust-format
 msgid "Device module · {module}"
 msgstr "Модуль прылады · {module}"
-
-msgid "Name"
-msgstr "Назва"
 
 msgid "Rename"
 msgstr "Перайменаваць"
@@ -2386,14 +3235,14 @@ msgstr "Давяраць прыладзе"
 msgid "Forget Device…"
 msgstr "Заблытаць прыладу…"
 
-msgid "Forget Device?"
-msgstr "Забыць прыладу?"
-
 msgid ""
 "This removes pairing and saved preferences. You will need to pair again."
 msgstr ""
 "Гэта выдаліць спарванне і захаваныя параметры. Вам прыйдзецца спарваць "
 "прыладу зноў."
+
+msgid "Forget Device?"
+msgstr "Забыць прыладу?"
 
 msgid "Forget Device"
 msgstr "Забыць прыладу"
@@ -2401,18 +3250,15 @@ msgstr "Забыць прыладу"
 msgid "Send via Bluetooth"
 msgstr "Адправіць праз Bluetooth"
 
-#, rust-format
 msgid "Choose a paired device for {count} file(s)"
 msgstr "Выберыце спалучаную прыладу для файлаў: {count}"
 
 msgid "Turn Bluetooth on and pair a device first."
 msgstr "Спачатку ўключыце Bluetooth і спарвайце прыладу."
 
-#, rust-format
 msgid "{label} {percent}% · charging"
 msgstr "{label} {percent}% · зараджаецца"
 
-#, rust-format
 msgid "{label} {percent}%"
 msgstr "{label} {percent}%"
 
@@ -2430,9 +3276,6 @@ msgstr "Усталяваць па змаўчанні"
 
 msgid "Unmute"
 msgstr "Уключыць гук"
-
-msgid "Mute"
-msgstr "Выключыць гук"
 
 msgid "Refresh live readings"
 msgstr "Абнавіць актуальныя паказанні"
@@ -2473,7 +3316,6 @@ msgstr "Спарваць"
 msgid "Presets"
 msgstr "Налады"
 
-#, rust-format
 msgid "Last connected · {time}"
 msgstr "Апошняе злучэнне · {time}"
 
@@ -2514,13 +3356,13 @@ msgid "Sync readings"
 msgstr "Сінхранізаваць паказанні"
 
 msgid ""
-"Opening activity reads the watch once. Folder sync replaces a JSON file with"
-" the latest readings. Anyone with access to that folder may see them. "
-"Turning sync off leaves exported files in place."
+"Opening activity reads the watch once. Folder sync replaces a JSON file with "
+"the latest readings. Anyone with access to that folder may see them. Turning "
+"sync off leaves exported files in place."
 msgstr ""
 "Адкрыццё актыўнасці чытае гадзіннік адзін раз. Сінхранізацыя папкі замяняе "
-"файл JSON апошнімі паказаннямі. Любы, хто мае доступ да гэтай папкі, можа іх"
-" убачыць. Адключэнне сінхранізацыі пакідае экспартаваныя файлы на месцы."
+"файл JSON апошнімі паказаннямі. Любы, хто мае доступ да гэтай папкі, можа іх "
+"убачыць. Адключэнне сінхранізацыі пакідае экспартаваныя файлы на месцы."
 
 msgid "Low battery alert (%)"
 msgstr "Папярэджанне пра нізкі зарад батарэі (%)"
@@ -2574,9 +3416,14 @@ msgid ""
 "Play audio in an app to list it here. A linked preset applies when playback "
 "opens. The connection preset returns when the last matching stream closes."
 msgstr ""
-"Прайграйце аўдыя ў праграме, каб я з’явілася тут. Сувязаная налада ўжываецца"
-" пры адкрыцці прайгравання. Налада падключэння вяртаецца, калі закрываецца "
+"Прайграйце аўдыя ў праграме, каб я з’явілася тут. Сувязаная налада ўжываецца "
+"пры адкрыцці прайгравання. Налада падключэння вяртаецца, калі закрываецца "
 "апошні адпаведны паток."
+
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+"Гэтыя раздзяляльная здольнасць і частата абнаўлення дазваляюць толькі адзін "
+"рэжым абнаўлення."
 
 msgid "Display layout"
 msgstr "Размяшчэнне дысплея"
@@ -2626,6 +3473,25 @@ msgstr "Арыентацыя"
 msgid "Variable refresh rate"
 msgstr "Зменная частата абнаўлення"
 
+msgid "High dynamic range (HDR)"
+msgstr "Шырокі дынамічны дыяпазон (HDR)"
+
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr "Рэжым HDR недаступны. Калі ўключаны DisplayPort MST, паспрабуйце SST."
+
+msgid "No HDR mode is available on this connection."
+msgstr "У гэтым падключэнні недаступны рэжым HDR."
+
+msgid "6-bit color (SDR only)"
+msgstr "6-бітны колер (толькі SDR)"
+
+msgid ""
+"Reduce color precision to allow higher resolutions or refresh rates on some "
+"displays."
+msgstr ""
+"Змяншае дакладнасць колеру, каб дазволіць большы дазвол або частату "
+"абнаўлення на некаторых дысплеях."
+
 msgid "Position"
 msgstr "Пазіцыя"
 
@@ -2638,17 +3504,12 @@ msgstr "Вертыкальнае становішча"
 msgid "Apply display settings"
 msgstr "Ужыць налады дысплея"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Brightness"
-msgstr "Яркасць"
-
 msgid "No controllable backlight or DDC/CI display detected."
 msgstr "Дысплей з кіраваным падсвятленнем або DDC/CI не знойдзены."
 
-#, rust-format
 msgid ""
-"The previous configuration returns automatically in {count} second if you do"
-" not confirm."
+"The previous configuration returns automatically in {count} second if you do "
+"not confirm."
 msgid_plural ""
 "The previous configuration returns automatically in {count} seconds if you "
 "do not confirm."
@@ -2659,8 +3520,8 @@ msgstr[1] ""
 "Папярэдняя канфігурацыя вернецца аўтаматычна праз {count} секунды, калі вы "
 "не пацвердзіце."
 msgstr[2] ""
-"Папярэдняя канфігурацыя вернецца аўтаматычна праз {count} секунд, калі вы не"
-" пацвердзіце."
+"Папярэдняя канфігурацыя вернецца аўтаматычна праз {count} секунд, калі вы не "
+"пацвердзіце."
 
 # Matched against installed GNOME translation catalogs.
 msgid "Keep these display settings?"
@@ -2765,19 +3626,27 @@ msgstr "Не ўдалося злучыцца"
 msgid "Disconnected"
 msgstr "Адключана"
 
-#, rust-format
 msgid ""
-"{profile} will be removed from the list. The file you imported is left where"
-" it is, so you can add it back."
+"{profile} will be removed from the list. The file you imported is left where "
+"it is, so you can add it back."
 msgstr ""
-"{profile} будзе выдалены са спісу. Імпартаваны вамі файл застаецца на месцы,"
-" таму яго можна дадаць зноў."
+"{profile} будзе выдалены са спісу. Імпартаваны вамі файл застаецца на месцы, "
+"таму яго можна дадаць зноў."
 
 msgid "Remove this VPN connection?"
 msgstr "Выдаліць гэтае злучэнне VPN?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "У канфігурацыі адсутнічае значэнне [Interface]"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "У канфігурацыі адсутнічае значэнне [Peer]"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "У канфігурацыі няма [Peer] Endpoint"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "У [Peer] Endpoint няма вузла"
 
 msgid "Import WireGuard configuration"
 msgstr "Імпартаваць канфігурацыю WireGuard"
@@ -2791,7 +3660,6 @@ msgstr "Канфігурацыя павінна быць тэкстам UTF-8"
 msgid "The configuration file is too large"
 msgstr "Файл канфігурацыі занадта вялікі"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -2849,7 +3717,6 @@ msgstr "Сеткі Wi-Fi не знойдзены"
 msgid "No wired connections"
 msgstr "Немае правадных злучэнняў"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "Яшчэ {count} сетка не паказана ў спісе"
@@ -2859,7 +3726,6 @@ msgstr[2] "Яшчэ {count} сетак не паказана ў спісе"
 msgid "Wi-Fi authentication"
 msgstr "Аўтэнтыфікацыя Wi-Fi"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "Падключыцца да {network}"
 
@@ -2884,7 +3750,6 @@ msgstr ""
 msgid "Connection"
 msgstr "Злучэнне"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -2962,7 +3827,6 @@ msgstr "Дадатковыя маршруты…"
 msgid "Forget this connection"
 msgstr "Забіць гэтае падключэнне"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -3040,14 +3904,12 @@ msgstr "Мэтрыка"
 msgid "Remove route"
 msgstr "Выдаліць маршрут"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} праз {gateway} · метрыка {metric}"
 
 msgid "No active routes for this interface."
 msgstr "Немае актыўных маршрутаў для гэтага інтэрфейсу."
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -3064,12 +3926,23 @@ msgstr "Імпартаваць сертыфікат або прыватны кл
 msgid "Cannot read certificate"
 msgstr "Не ўдаецца прачытаць сертыфікат"
 
+msgid "Certificate must be PEM text"
+msgstr "Сертыфікат павінен быць тэкстам PEM"
+
+msgid "Certificate file is too large"
+msgstr "Файл сертыфіката занадта вялікі"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+"Не ўдалося імпартаваць сертыфікат/ключ; выкарыстоўвайце файл PEM памерам "
+"менш за 128 КіБ"
+
 msgid "Enterprise Wi-Fi"
 msgstr "Карпаратыўная сетка Wi-Fi"
 
 msgid ""
-"Server verification is required. Obtain the CA certificate and server domain"
-" from your network administrator."
+"Server verification is required. Obtain the CA certificate and server domain "
+"from your network administrator."
 msgstr ""
 "Патрабуецца праверка сервера. Атрымайце сертыфікат CA і дамен сервера ў "
 "адміністратара сеткі."
@@ -3194,6 +4067,13 @@ msgstr ""
 "Хвілін да кожнага дзеяння. Устаўце нуль, каб адключыць. Жывая сесія "
 "прапускае аўтаматычнае падвешванне."
 
+msgid "Plugged in"
+msgstr "Падключана да сеткі"
+
+# Matched against installed GNOME translation catalogs.
+msgid "Battery"
+msgstr "Батарэя"
+
 msgid "Dim backlight"
 msgstr "Цямненне падсветкі"
 
@@ -3208,6 +4088,18 @@ msgstr "Спячанне недаступнае на гэтай сістэме."
 
 msgid "Apply inactivity settings"
 msgstr "Ужыць параметры неактыўнасці"
+
+msgid "Checking whether this action is available…"
+msgstr "Праверка даступнасці гэтага дзеяння…"
+
+msgid "Authorization may be required"
+msgstr "Магчыма, патрабуецца аўтарызацыя"
+
+msgid "This action is unavailable on this system"
+msgstr "Гэтае дзеянне недаступна на гэтай сістэме"
+
+msgid "Session manager unavailable"
+msgstr "Кіраўнік сеансаў недаступны"
 
 msgid "On battery"
 msgstr "Ад батарэі"
@@ -3227,6 +4119,47 @@ msgstr "Не зараджаецца"
 msgid "Unknown charge"
 msgstr "Невядомы зарад"
 
+msgid "CPU package {package}"
+msgstr "Пакет працэсара {package}"
+
+msgid "{value} W"
+msgstr "{value} W"
+
+msgid "{device} power limit"
+msgstr "Абмежаванне магутнасці {device}"
+
+msgid "Restore default"
+msgstr "Adnavińĉць прадвызначэнне"
+
+msgid "Restore original"
+msgstr "Adnaviць арыгіннае"
+
+msgid "Power limits"
+msgstr "Абмежаванні магутнасці"
+
+msgid "Checking device power limits…"
+msgstr "Праверка абмежаванняў магутнасці прылады…"
+
+msgid "No adjustable power limits were found on this system."
+msgstr "У гэтай сістэме нельга змяніць абмежаванні магутнасці."
+
+msgid "Firmware or a power-mode change can reset these limits."
+msgstr ""
+"Мікрапраграма або змена рэжыму магутнасці можа скінуць гэтыя абмежаванні."
+
+msgid "Power limit"
+msgstr "Абмежаванне магутнасці"
+
+msgid "Power limit device"
+msgstr "Прылада абмежавання магутнасці"
+
+msgid ""
+"gpu applications graphics card power saving high performance integrated "
+"discrete graphics prime offload"
+msgstr ""
+"gpu праграмы графіка карта энергія ашчаджэнне высокая прадукцыйнасць "
+"інтэграваная дыскрэтная графіка prime offload"
+
 msgid ""
 "wifi wireless internet scan hidden enterprise dns proxy routes addressing"
 msgstr ""
@@ -3236,8 +4169,25 @@ msgstr ""
 msgid "wired lan internet dns proxy ip address routes"
 msgstr "правадная сетка lan інтэрнэт dns проксі ip адрас маршруты"
 
+msgid ""
+"add device pair scan connect devices headphones earbuds radio noise "
+"cancelling anc"
+msgstr ""
+"дадаць прылада спалучэнне пошук падлучэнне прылады навушнікі ўклады радыё "
+"падаўленне шуму anc"
+
 msgid "send transfer obex sharing"
 msgstr "адпраўка перадача obex абагульванне"
+
+msgid "haptics vibration sensors gamepad server Lovense"
+msgstr "гаптыка вібрацыя сэнсары геймпад сервер Lovense"
+
+msgid ""
+"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat "
+"adaptive pointer speed natural scrolling"
+msgstr ""
+"мыш сэнсарная панэль trackpoint trackball графіка планшэт перам паскарэнне "
+"плоскае адаптыўнае курсор хуткасць натуральная пракрутка"
 
 msgid "wireguard import tunnel"
 msgstr "Імпартаваць тунэль WireGuard"
@@ -3259,6 +4209,9 @@ msgstr "паварот"
 
 msgid "vrr adaptive sync"
 msgstr "VRR адаптыўная сінхранізацыя"
+
+msgid "hdr10"
+msgstr "hdr10"
 
 msgid "backlight ddc"
 msgstr "падсвятленне DDC"
@@ -3284,15 +4237,14 @@ msgstr "Гучнасць праграмы"
 msgid "mixer stream playback"
 msgstr "мікшэр паток прайграванне"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Battery"
-msgstr "Батарэя"
-
 msgid "charge energy"
 msgstr "зарадка энергія"
 
 msgid "saver balanced performance profile tlp"
 msgstr "эканомія збалансаванае прадукцыйнасць профіль tlp"
+
+msgid "tdp power cap watt watts cpu gpu rapl"
+msgstr "tdp абмежаванне магутнасці ват ваты cpu gpu rapl"
 
 msgid "press shutdown suspend"
 msgstr "націск выключэнне спячанне"
@@ -3319,20 +4271,11 @@ msgstr "Меню запуску"
 msgid "boot recovery console firmware"
 msgstr "загрузка аднаўленне кансоль праграмнае забеспячэнне"
 
-msgid "Web browser"
-msgstr "Браўзер"
-
 msgid "internet http https"
 msgstr "інтэрнэт http https"
 
-msgid "Email"
-msgstr "Электронная пошта"
-
 msgid "mail mailto"
 msgstr "электронная пошта mailto"
-
-msgid "File manager"
-msgstr "Праглядчык файлаў"
 
 msgid "files folders directory"
 msgstr "файлы тэчкі каталог"
@@ -3340,29 +4283,14 @@ msgstr "файлы тэчкі каталог"
 msgid "editor documents"
 msgstr "рэдактар дакументы"
 
-msgid "PDF"
-msgstr "PDF"
-
 msgid "viewer documents"
 msgstr "праглядальнік дакументы"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Images"
-msgstr "Выявы"
 
 msgid "photos pictures"
 msgstr "фота выявы"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Music"
-msgstr "Музыка"
-
 msgid "player audio"
 msgstr "прайгравальнік аўдыя"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Video"
-msgstr "Відэа"
 
 msgid "player movies"
 msgstr "прайгравальнік фільмы відэа"
@@ -3381,9 +4309,6 @@ msgstr "рэгіён дата фармат лікаў валюта"
 
 msgid "keyboard layout variant input"
 msgstr "клавіятура раскладка варыянт увод"
-
-msgid "Automatic date and time"
-msgstr "Аўтаматычная дата і час"
 
 msgid "clock sntp synchronization sync"
 msgstr "гадзіннік sntp сінхранізацыя"
@@ -3405,8 +4330,7 @@ msgstr "рэдагаванне профіль пароль змяненне ім
 
 msgid "manage add remove user accounts administrator standard role"
 msgstr ""
-"кіраваць дадаць выдаліць рахункі карыстальнікаў адміністратар стандартны "
-"роля"
+"кіраваць дадаць выдаліць рахункі карыстальнікаў адміністратар стандартны роля"
 
 msgid "login privacy hide accounts username lock screen Moonlight"
 msgstr ""
@@ -3418,6 +4342,21 @@ msgstr "уваход фонавыя карцінкі відарысы экран
 
 msgid "theme dark light color scheme"
 msgstr "тэма цёмная светлая колеравая схема"
+
+msgid "colors presets custom palette import export"
+msgstr "колеры прадналады ўласная схема імпартаванне экспартаванне"
+
+msgid "highlight swatches"
+msgstr "акцэнт узоры"
+
+msgid "effects translucent glass"
+msgstr "эфекты паўпразрыстае шкло"
+
+msgid "application colors"
+msgstr "праграма колеры"
+
+msgid "login greeter colors"
+msgstr "уваход прывітанне колеры"
 
 msgid "font text smoothing hinting natural balanced sharp"
 msgstr "шрыфт тэкст згладжванне хінтынг натуральны збалансаваны рэзкі"
@@ -3434,65 +4373,44 @@ msgstr "Укладанне выявы"
 msgid "crop stretch tile"
 msgstr "абрэзаць расцягнуць замасціць"
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+"панэль задач док размяшчэнне аўтасхаванне глабальнае меню UFlinux Eleven "
+"Gate GNOME Ubuntu"
+
+msgid "animation snapping"
+msgstr "анімацыя прывязка"
+
 msgid "files apps launcher box icon hidden"
 msgstr "файлы праграмы запуск поле значок схавана"
-
-msgid "Show search in Start menu"
-msgstr "Паказваць пошук у меню запуску"
 
 msgid "launcher box hide show"
 msgstr "праграма запуску поле пошуку схаваць паказаць"
 
-msgid "Overview button"
-msgstr "Кнопка агляду"
-
 msgid "windows spread super tab"
 msgstr "акны размясціць супер таб"
-
-msgid "Show desktop button"
-msgstr "Кнопка паказу працоўнага стала"
 
 msgid "minimize restore super d"
 msgstr "мінімізаваць аднавіць супер d"
 
-msgid "Running apps"
-msgstr "Запушчаныя праграмы"
-
 msgid "current all taskbar workspaces"
 msgstr "бягучы ўсе панэль задач працоўныя прасторы"
-
-msgid "Include files"
-msgstr "Уключаць файлы"
 
 msgid "documents folders index"
 msgstr "дакументы тэкі індэкс"
 
-msgid "Include hidden files"
-msgstr "Уключаць схаваныя файлы"
-
 msgid "dotfiles"
 msgstr "файлы з кропкай"
-
-msgid "Search file contents"
-msgstr "Шукаць у змесціве файлаў"
 
 msgid "index full text"
 msgstr "поўны тэкст індэкс"
 
-msgid "Desktops"
-msgstr "Працоўныя столы"
-
 msgid "dynamic single virtual workspaces"
 msgstr "дынамічны адзін віртуальны працоўныя прасторы"
 
-msgid "Open Overview from a hot corner"
-msgstr "Адкрыць агляд з гарачага кута"
-
 msgid "overview mouse"
 msgstr "агляд мыш"
-
-msgid "Hot corner"
-msgstr "Гарачы кут"
 
 msgid "position top left right bottom"
 msgstr "пазіцыя верх левы правы ніжні"
@@ -3500,59 +4418,29 @@ msgstr "пазіцыя верх левы правы ніжні"
 msgid "delay milliseconds"
 msgstr "затрымка мілісекунды"
 
-msgid "Reduced motion"
-msgstr "Зменшаны рух"
-
 msgid "animation accessibility software rendering"
 msgstr "анімацыя даступнасць праграмны рэндэрынг"
-
-msgid "Open windows"
-msgstr "Адкрыццё акон"
 
 msgid "animations"
 msgstr "анімацыі"
 
-msgid "Close windows"
-msgstr "Закрыць вокны"
-
-msgid "Minimize and restore"
-msgstr "Згарнуць і аднавіць"
-
-msgid "Switch desktops"
-msgstr "Пераключэнне працоўных прастор"
-
 msgid "workspace animation slide"
 msgstr "анімацыя перамяшчэння працоўнай прасторы"
-
-msgid "Overview"
-msgstr "Агляд"
 
 msgid "spread windows animation"
 msgstr "анімацыя разгортвання вокнаў"
 
-msgid "Shell popups"
-msgstr "Усплывальныя вокны абалонкі"
-
 msgid "menu animation"
 msgstr "анімацыя меню"
 
-msgid "Tiling flyout"
-msgstr "Тэлаванне выплываючага акна"
-
 msgid "snap layouts windows drag top assistant"
 msgstr "прывязка вокнаў макеты перацягванне ўверх памочнік"
-
-msgid "Show drag indicator"
-msgstr "Паказаць індыкатар перацягвання"
 
 msgid "window tiling guide"
 msgstr "накіравальныя мазаічнага размяшчэння вокнаў"
 
 msgid "tiling trigger"
 msgstr "спрацоўванне мазаічнага размяшчэння"
-
-msgid "Placement preview"
-msgstr "Папярэдні прагляд размяшчэння"
 
 msgid "snap highlight"
 msgstr "падсвятленне прывязкі"
@@ -3618,9 +4506,6 @@ msgstr "Крыніца гуку"
 msgid "microphone recording"
 msgstr "запіс з мікрафона"
 
-msgid "Window previews"
-msgstr "Прагляды акон"
-
 msgid "taskbar thumbnails alt tab"
 msgstr "мініяцюры на панэлі заданняў, пераключэнне Alt+Tab"
 
@@ -3655,9 +4540,6 @@ msgstr "запіс экрана з GPU"
 msgid "printscreen keys"
 msgstr "printscreen клавішы"
 
-msgid "Share this desktop"
-msgstr "Абагульненне гэтага працоўнага станка"
-
 msgid "rdp connect server"
 msgstr "падключэнне RDP, сервер"
 
@@ -3666,9 +4548,6 @@ msgstr "Moonlight"
 
 msgid "gamestream pin pairing streaming"
 msgstr "gamestream pin спалучэнне трансляцыя"
-
-msgid "Connectivity"
-msgstr "Злучанасць"
 
 msgid "rdp port web https"
 msgstr "rdp порт вэб https"
@@ -3693,6 +4572,13 @@ msgstr "сканіраванне дакумента, SANE"
 
 msgid "printer network share"
 msgstr "сеткавы прынтар, абагульненне"
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
+msgstr ""
+"gpu адлюстраванне працоўнага стала паддача кадраў адаптыўны mutter імгненны "
+"частата абнаўлення затрымка"
 
 msgid "NVIDIA driver"
 msgstr "драйвер NVIDIA"
@@ -3740,8 +4626,7 @@ msgid "Source exceeds capture size limit"
 msgstr "Крыніца перавышае абмежаванне памеру захопу"
 
 msgid "Source exceeds low-memory preview limit"
-msgstr ""
-"Крыніца перавышае абмежаванне папярэдняга прагляду пры нехватцы памяці"
+msgstr "Крыніца перавышае абмежаванне папярэдняга прагляду пры нехватцы памяці"
 
 msgid "Unsupported capture format"
 msgstr "Непадтрымліваемы фармат захопу"
@@ -3761,11 +4646,23 @@ msgstr "Не ўдалося адлюстраваць буфер захопу"
 msgid "Unsupported capture transform"
 msgstr "Непадтрымліваемае пераўтварэнне захопу"
 
+msgid "Cancelled"
+msgstr "Скасаваны"
+
 msgid "Capture timed out"
 msgstr "Час захопу скончыўся"
 
-msgid "Start menu"
-msgstr "Меню запуску"
+msgid "Wayland disconnected"
+msgstr "Wayland адключаны"
+
+msgid "All"
+msgstr "Усе"
+
+msgid "Open containing folder"
+msgstr "Адкрыць утрымлівальную тэчку"
+
+msgid "Could not open folder"
+msgstr "Не ўдалося адкрыць папку"
 
 msgid "Favorites"
 msgstr "Абранае"
@@ -3791,16 +4688,6 @@ msgstr "Пошук праграм і файлаў"
 msgid "Try again"
 msgstr "Паспрабаваць яшчэ раз"
 
-msgid "All"
-msgstr "Усе"
-
-# Matched against installed GNOME translation catalogs.
-msgid "Files"
-msgstr "Файлы"
-
-msgid "Files and folders"
-msgstr "Файлы і папкі"
-
 msgid "Applications and files"
 msgstr "Праграмы і файлы"
 
@@ -3810,14 +4697,8 @@ msgstr "Пошук праграм і файлаў…"
 msgid "Search applications…"
 msgstr "Пошук праграм…"
 
-msgid "New window"
-msgstr "Новая акно"
-
-msgid "Open containing folder"
-msgstr "Адкрыць утрымлівальную тэчку"
-
-msgid "Searching…"
-msgstr "Пошук…"
+msgid "Back to favorites"
+msgstr "Назад да абранага"
 
 msgid "File search unavailable"
 msgstr "Пошук файлаў недаступны"
@@ -3834,20 +4715,17 @@ msgstr "Загрузка праграм…"
 msgid "Search results"
 msgstr "Вынікі пошуку"
 
-msgid "Back to favorites"
-msgstr "Назад да абранага"
+msgid "No matching results"
+msgstr "Няма адпаведных вынікаў"
 
 msgid "No applications available"
 msgstr "Няма даступных праграм"
 
-msgid "No matching results"
-msgstr "Няма адпаведных вынікаў"
+msgid "Terminal is not installed"
+msgstr "Тэрмінал не ўсталяваны"
 
 msgid "This application is no longer available"
 msgstr "Гэтая праграма больш не даступная"
-
-msgid "Could not open file"
-msgstr "Не ўдалося адкрыць файл"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Home"
@@ -3866,29 +4744,17 @@ msgstr "Фота"
 msgid "Videos"
 msgstr "Відэа"
 
-msgid "Could not launch application"
-msgstr "Не ўдалося запусціць праграму"
-
-msgid "Terminal is not installed"
-msgstr "Тэрмінал не ўсталяваны"
-
-msgid "Could not open folder"
-msgstr "Не ўдалося адкрыць папку"
-
 msgid "This folder is not configured or does not exist"
 msgstr "Гэтая папка не настроена або не існуе"
 
-msgid "Checking whether this action is available…"
-msgstr "Праверка даступнасці гэтага дзеяння…"
+msgid "Log out?"
+msgstr "Завяршыць сеанс?"
 
-msgid "Authorization may be required"
-msgstr "Магчыма, патрабуецца аўтарызацыя"
+msgid "Restart?"
+msgstr "Перазапусціць?"
 
-msgid "This action is unavailable on this system"
-msgstr "Гэтае дзеянне недаступна на гэтай сістэме"
-
-msgid "Session manager unavailable"
-msgstr "Кіраўнік сеансаў недаступны"
+msgid "Shut down?"
+msgstr "Выключыць?"
 
 msgid "Action could not be completed"
 msgstr "Не ўдалося выканаць дзеянне"
@@ -3923,6 +4789,13 @@ msgstr "Дзеянне сілкавання недаступна"
 
 msgid "Welcome"
 msgstr "Вітаем"
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
+msgstr ""
+"Выкарыстанне: uflinux-lockscreen --greeter | --moonlight | --lock | "
+"--preview [--private]"
 
 msgid "Wi-Fi password"
 msgstr "Пароль Wi-Fi"
@@ -3963,12 +4836,6 @@ msgstr "Няма адпаведнага паведамлення Samsung"
 
 msgid "No recognized device response"
 msgstr "Няма распазнанага адказу прылады"
-
-msgid "Left"
-msgstr "Левы"
-
-msgid "Right"
-msgstr "Правы"
 
 msgid "Case"
 msgstr "Футляр"
@@ -4076,9 +4943,6 @@ msgstr "Індывідуальная гучнасць"
 
 msgid "Conversation awareness"
 msgstr "Увага да размовы"
-
-msgid "Adaptive"
-msgstr "Адаптыўнае"
 
 msgid "Noise control"
 msgstr "Кіраванне шумам"
@@ -4282,9 +5146,6 @@ msgstr "Звычайна"
 msgid "Bass Boost"
 msgstr "Павелічэнне басоў"
 
-msgid "Flat"
-msgstr "Роўна"
-
 msgid "Unknown preset"
 msgstr "Невядомы прэсэт"
 
@@ -4305,12 +5166,6 @@ msgstr "Сінхранізаваць"
 
 msgid "Watch time"
 msgstr "Час на гадзінніку"
-
-msgid "Model"
-msgstr "Мадэль"
-
-msgid "Manufacturer"
-msgstr "Вытворца"
 
 msgid "HID++ request timed out"
 msgstr "Час запыту HID++ скончыўся"
@@ -4391,26 +5246,14 @@ msgstr "Выбарка восі"
 msgid "Input features"
 msgstr "Магчымасці ўводу"
 
-msgid "Blue"
-msgstr "Сіні"
-
 msgid "Mint"
 msgstr "Мятны"
-
-msgid "Purple"
-msgstr "Фіялетавы"
 
 msgid "Amber"
 msgstr "Бурштынавы"
 
-msgid "Red"
-msgstr "Чырвоны"
-
 msgid "Release"
 msgstr "Аслабіць"
-
-msgid "Light"
-msgstr "Светлая"
 
 msgid "Firm"
 msgstr "Моцна"
@@ -4639,9 +5482,6 @@ msgstr "Яшчэ адна змена экрана чакае"
 msgid "Display event polling failed"
 msgstr "Не ўдалося апытаць падзеі экрана"
 
-msgid "Wayland disconnected"
-msgstr "Wayland адключаны"
-
 msgid "Output manager disappeared"
 msgstr "Кіраўнік выхаду знік"
 
@@ -4765,6 +5605,12 @@ msgstr "Няма прылады з кіраваннем яркасці"
 msgid "Display confirmation expired or belongs to another window"
 msgstr "Пацверджанне экрана састарэла або адносіцца да іншага акна"
 
+msgid "The selected mouse is no longer available"
+msgstr "Выбраная мыш ужо недаступная"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Гэтая налада недаступная для гэтага тыпу прылад"
+
 msgid "Invalid capture state"
 msgstr "Нясапраўчны стан захопу"
 
@@ -4781,14 +5627,17 @@ msgid "Invalid NVIDIA state"
 msgstr "Нясапраўчны стан NVIDIA"
 
 msgid ""
-"External-display brightness is unavailable. An active local session and "
-"DDC/CI support are required."
+"External-display brightness is unavailable. An active local session and DDC/"
+"CI support are required."
 msgstr ""
 "Яркасць знешняга экрана недаступная. Патрабуецца актыўная лакальная сесія і "
 "падтрымка DDC/CI."
 
 msgid "Invalid boot state"
 msgstr "Нясапраўчны стан загрузкі"
+
+msgid "Invalid system response"
+msgstr "Нясапраўдны адказ сістэмы"
 
 msgid "Unknown brightness device"
 msgstr "Невядомая прылада кіравання яркасцю"
@@ -4834,6 +5683,9 @@ msgstr "Шпалеры перавышаюць ліміт памяці ў 16 ме
 
 msgid "Wallpaper worker failed"
 msgstr "Памылка працэсу шпалер"
+
+msgid "This shortcut is already in use or unavailable."
+msgstr "Гэтае спалучэнне ўжо выкарыстоўваецца або недаступнае."
 
 msgid "Enter the PIN shown on the device"
 msgstr "Увядзіце PIN-код, паказаны на прыладзе"
@@ -4971,6 +5823,9 @@ msgstr "Нясапраўчная папка загрузак"
 msgid "Request expired"
 msgstr "Тэрмін запыту скончыўся"
 
+msgid "Receiving"
+msgstr "Прыём"
+
 msgid "Pair this device first"
 msgstr "Спачатку спалучыце гэтую прыладу"
 
@@ -4989,6 +5844,9 @@ msgstr "Прылада не прыняла перадачу"
 msgid "Bluetooth turned off"
 msgstr "Bluetooth быў выключаны"
 
+msgid "Sending"
+msgstr "Адпраўка"
+
 msgid "Invalid transfer"
 msgstr "Нясапраўдная перадача"
 
@@ -5001,17 +5859,32 @@ msgstr "Памер тэксту павінен быць ад 80% да 200%"
 msgid "Text settings are unavailable"
 msgstr "Налады тэксту недаступныя"
 
+msgid "Could not start the haptics service"
+msgstr "Не ўдалося запусціць службу гаптыкі"
+
+msgid "Open Settings in an unlocked local session"
+msgstr "Адкрыйце налады ў разблакаванай лакальнай сесіі"
+
+msgid "No haptic device connected"
+msgstr "Гаптычная прылада не падключана"
+
+msgid "Haptics service busy"
+msgstr "Служба гаптыкі занятая"
+
+msgid "Invalid mouse profile identifier"
+msgstr "Няправільны ідэнтыфікатар профілю мышы"
+
+msgid "Invalid power limit state"
+msgstr "Няправільны стан абмежавання магутнасці"
+
+msgid "Could not read device power limits"
+msgstr "Не ўдалося прачытаць абмежаванні магутнасці прылады"
+
 msgid "Invalid Settings reply"
 msgstr "Няправільны адказ Settings"
 
-msgid "Invalid system response"
-msgstr "Нясапраўдны адказ сістэмы"
-
 msgid "Settings service is already running"
 msgstr "Служба налад ужо працуе"
-
-msgid "The connection is no longer available"
-msgstr "Злучэнне больш недаступнае"
 
 msgid "Invalid ConnMan properties"
 msgstr "Нясапраўчныя ўласцівасці ConnMan"
@@ -5034,6 +5907,13 @@ msgstr "Уключыце Wi-Fi перад сканаваннем"
 msgid "Connection disappeared"
 msgstr "Злучэнне знікла"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr ""
+"ConnMan адхіліў {key} для {name}. Папярэднія поля ўжо маглі быць ужытыя; "
+"праверце падключэнне."
+
 msgid "Not a networking operation"
 msgstr "Не сеткавая аперацыя"
 
@@ -5047,6 +5927,12 @@ msgstr "Тэрмін запыту аўтэнтыфікацыі скончыўс�
 msgid "Invalid desktop preferences"
 msgstr "Няправільныя налады працоўнага стала"
 
+msgid "Invalid window rule"
+msgstr "Няправільнае правіла акна"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Няправільнае або паўторнае спалучэнне клавіш"
+
 msgid "Missing parent directory"
 msgstr "Адсутнічае бацькоўскі каталог"
 
@@ -5056,12 +5942,18 @@ msgstr "Гэты відарыс шпалер не падтрымліваецца
 msgid "No connected display has a usable mode"
 msgstr "Ніводны падлучаны дысплей не мае прыдатнага рэжыма"
 
+msgid "Limited connectivity"
+msgstr "Абмежаванае падключэнне"
+
+msgid "Disconnecting…"
+msgstr "Адключэнне…"
+
 msgid "ConnMan unavailable"
 msgstr "ConnMan недаступны"
 
 msgid ""
-"Hidden network not found. Verify its name, signal and radio state, then scan"
-" again."
+"Hidden network not found. Verify its name, signal and radio state, then scan "
+"again."
 msgstr ""
 "Схаваная сетка не знойдзена. Праверце яе назву, сігнал і стан радыё, затым "
 "скануйце зноў."
@@ -5069,47 +5961,56 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "VPN недаступны"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · абмежаванае злучэнне"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "Злучэнне з {name}"
 
 msgid "Audio unavailable"
 msgstr "Аўдыя недаступнае"
 
-# Matched against installed GNOME translation catalogs.
-msgid "Sound muted"
-msgstr "Гук"
-
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "Гучнасць {volume}%"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "Батарэя {percent}% · зараджаецца"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "Батарэя {percent}% · разраджаецца"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "Батарэя {percent}% · поўна зараджана"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "Батарэя {percent}% · не зараджаецца"
 
 msgid "Battery level unavailable"
 msgstr "Узровень зараду батарэі недаступны"
+
+msgid "Pointer speed is out of range"
+msgstr "Хуткасць курсора па-за дыяпазонам"
+
+msgid "Scroll speed is out of range"
+msgstr "Хуткасць пракруткі па-за дыяпазонам"
+
+msgid "Use a color in #RRGGBB format."
+msgstr "Выкарыстоўвайце колер у фармаце #RRGGBB."
+
+msgid "Transparency must be between 0 and 100 percent."
+msgstr "Празрыстасць павінна быць ад 0 да 100 працэнтаў."
+
+msgid "Text needs at least 4.5:1 contrast on every surface."
+msgstr "Тэксту патрэбны кантраст не менш за 4.5:1 на кожнай паверхні."
+
+msgid "Choose a unique theme name and a version 1 palette."
+msgstr "Выберыце непаўторнае імя тэмы і каляровую схему версіі 1."
+
+msgid "Invalid application selection"
+msgstr "Няправільны выбар праграмы"
 
 msgid "Incomplete split"
 msgstr "Няпоўнае раздзяленне"
@@ -5257,8 +6158,14 @@ msgstr "Няправільны маштаб, арыентацыя або ста�
 msgid "Choose an advertised display mode"
 msgstr "Выберыце прапанаваны рэжым дысплея"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "Кіраванне VRR недаступна ў гэтага кампазітара"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Адключыце 6-бітны колер перад уключэннем HDR"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Запытаны рэжым колеру недаступны на гэтым дысплеі"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "У гэтым падключэнні недаступныя рэжымы Adaptive-Sync."
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSID павінен змяшчаць 1–32 байты"
@@ -5296,6 +6203,12 @@ msgstr "Дайце злучэнню VPN назву да 64 сімвалаў"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "Канцавы пункт VPN — не сапраўднае імя хоста або адрас"
+
+msgid "{key} is not a valid value"
+msgstr "{key} — нясапраўднае значэнне"
+
+msgid "The configuration is missing {required}"
+msgstr "У канфігурацыі адсутнічае {required}"
 
 msgid "Not a VPN action"
 msgstr "Не дзеянне VPN"
@@ -5339,6 +6252,24 @@ msgstr "Прылада не прыняла перадачу"
 msgid "The boot partition is missing"
 msgstr "Раздзел загрузкі адсутнічае"
 
+msgid "Expected a connected haptics socket owned by the caller"
+msgstr "Чакаўся падключаны гаптычны сокет, які належыць таму, хто выклікаў"
+
+msgid "The running kernel does not provide UFlinux haptics"
+msgstr "Ядро, якое працуе, не забяспечвае гаптыку UFlinux"
+
+msgid "Incompatible UFlinux haptics kernel interface"
+msgstr "Несумяшчальны інтэрфейс ядра гаптыкі UFlinux"
+
+msgid "Invalid controller connection"
+msgstr "Няправільнае злучэнне кантролера"
+
+msgid "Too many active haptics endpoints"
+msgstr "Занадта шмат актыўных канчатковых пунктаў гаптыкі"
+
+msgid "Cannot start the haptics worker"
+msgstr "Немагчыма запусціць працэс гаптыкі"
+
 msgid "Monitor worker is unavailable"
 msgstr "Працэс манітора недаступны"
 
@@ -5363,12 +6294,15 @@ msgstr "Доступ да апаратнага забеспячэння мані
 msgid "Invalid monitor request"
 msgstr "Нясапраўчны запыт манітора"
 
+msgid "Monitor operation failed ({status})"
+msgstr "Не ўдалося выканаць аперацыю з маніторам ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "Манітор вярнуў няправільны дыяпазон яркасці"
 
 msgid ""
-"The monitor did not return a complete capabilities list. Common controls are"
-" checked directly."
+"The monitor did not return a complete capabilities list. Common controls are "
+"checked directly."
 msgstr ""
 "Манітор не вярнуў поўны спіс магчымасцей. Агульныя элементы кіравання "
 "правяраюцца напрамую."
@@ -5376,8 +6310,18 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "Манітор не дае запісвальнага кіравання для гэтай функцыі"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "Манітор паведаміў {actual} пасля запісу"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "Значэнне па-за падтрымліваемым дыяпазонам кіравання манітора"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"Няма адказу DDC/CI праз DisplayPort MST. Праверце наладу DDC/CI манітора або "
+"паспрабуйце прамае падключэнне."
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "Манітор адключаны або яго ідэнтыфікатар змяніўся"
@@ -5394,11 +6338,17 @@ msgstr "Профіль змяшчае дубль функцыі манітора
 msgid "The profile contains a feature that cannot be restored"
 msgstr "Профіль змяшчае функцыю, якую нельга аднавіць"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} недаступны"
+
 msgid "A driver operation is already running"
 msgstr "Драйверная аперацыя ўжо выконваецца"
 
 msgid "PC setup is not pending"
 msgstr "Налада ПК не чакае выканання"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Не ўдалося прачытаць версію загрузачнага ядра драйвера графікі"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Падрыхтоўка initramfs NVIDIA патрабуе root на x86_64"
@@ -5406,11 +6356,17 @@ msgstr "Падрыхтоўка initramfs NVIDIA патрабуе root на x86_6
 msgid "The NVIDIA kernel is missing"
 msgstr "Адсутнічае ядро NVIDIA"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "Для загрузачнага ядра {version} няма адпаведных усталяваных модуляў"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "Нясапраўчны шлях канфігурацыі mkinitfs"
 
 msgid "Invalid initramfs path"
 msgstr "Нясапраўчны шлях initramfs"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Не хапае initramfs драйвера графікі"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Перанос запісаў загрузкі NVIDIA патрабуе root"
@@ -5430,6 +6386,21 @@ msgstr "Генератар меню загрузкі не стварыў зап�
 msgid "The package database is unreadable"
 msgstr "База даных пакетаў не чытаецца"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Пераключэнне драйвераў графікі патрабуе ўсталяваную сістэму x86_64"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "NVIDIA падтрымлівае не ўсе выяўленыя карты графікі NVIDIA"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER пакуль не сертыфікаваны для ўсіх выяўленых графічных карт NVIDIA"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Выбраны драйвер графікі часова недаступны ў рэпазітары пакетаў"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Не ўдалося знайсці запіс загрузкі NVIDIA Standard"
 
@@ -5447,6 +6418,12 @@ msgstr "Не ўдалося прачытаць запісы загрузкі."
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "Ядро не паведаміла аб разблакіроўцы гэтага GPU"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} адхіліў аперацыю"
+
+msgid "{executable} timed out"
+msgstr "Час чакання {executable} закончыўся"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Для гэтай аперацыі не вызначана правіла аўтарызацыі"
@@ -5529,6 +6506,42 @@ msgstr "Не ўдаецца аглядзець сістэмныя інгібіт
 msgid "A running application is blocking this power action"
 msgstr "Запушчанае прыкладанне блакуе гэта дзеянне сілкавання"
 
+msgid "The driver refused the power limit"
+msgstr "Драйвер адмовіў абмежаванне магутнасці"
+
+msgid "Could not read back the power limit"
+msgstr "Не ўдалося паўторна прачытаць абмежаванне магутнасці"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Абсталяванне не захавала запатрабаванае абмежаванне"
+
+msgid "Power limits are busy"
+msgstr "Абмежаванні магутнасці занятыя"
+
+msgid "This power limit is no longer available"
+msgstr "Гэтае абмежаванне магутнасці ўжо недаступнае"
+
+msgid "There is no original power limit to restore"
+msgstr "Няма арыгіннага абмежавання магутнасці для аднаўлення"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Запатрабаванае абмежаванне магутнасці па-за рэгулявальным дыяпазонам"
+
+msgid "Could not save the original power limit"
+msgstr "Не ўдалося захаваць арыгіннае абмежаванне магутнасці"
+
+msgid "The power management tool failed"
+msgstr "Сродак кіравання магутнасці не спрацаваў"
+
+msgid "The power management tool timed out"
+msgstr "Сродак кіравання магутнасці перавысіў час"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Драйвер Ryzen SMU недаступны"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} не з'яўляецца наладжаным прынтарам"
+
 msgid "The CUPS test page is missing from this image"
 msgstr "У гэтым вобразы адсутнічае тэставая старонка CUPS"
 
@@ -5607,8 +6620,7 @@ msgstr "Гэты рахунак змяніўся. Адкрыйце яго зно
 
 msgid "Could not update the account. Check the user list and try again."
 msgstr ""
-"Не ўдалося абнавіць рахунак. Праверце спіс карыстальнікаў і паўтарыце "
-"спробу."
+"Не ўдалося абнавіць рахунак. Праверце спіс карыстальнікаў і паўтарыце спробу."
 
 msgid ""
 "The home folder cannot be moved safely. Ask an administrator to check it."
@@ -5633,14 +6645,13 @@ msgstr "Такое імя карыстальніка або хатняя пап�
 msgid ""
 "You cannot remove your account or give up your own administrator access."
 msgstr ""
-"Вы не можаце выдаліць уласны рахунак або пазбавіцца ўласных адміністратыўных"
-" правоў."
+"Вы не можаце выдаліць уласны рахунак або пазбавіцца ўласных адміністратыўных "
+"правоў."
 
 msgid "Keep at least one administrator who can sign in."
 msgstr "Пакіньце хаця б аднаго адміністратара, які можа ўвайсці."
 
-msgid ""
-"The user was removed, but some files remain in /home/.uflinux-removed/."
+msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
 msgstr ""
 "Карыстальнік выдалены, але некаторыя файлы засталіся ў /home/.uflinux-"
 "removed/."
@@ -5662,6 +6673,12 @@ msgstr "Выбар профілю сістэмнай энергіі"
 msgid "Authorization is required to change the power profile"
 msgstr "Для змены профілю энергіі патрабуецца аўтарызацыя"
 
+msgid "Change device power limits"
+msgstr "Змяніць абмежаванні магутнасці прылады"
+
+msgid "Authorization is required to change device power limits"
+msgstr "Патрабуецца аўтарызацыя для змянення абмежаванняў магутнасці"
+
 msgid "Configure physical power-button behavior"
 msgstr "Настройка паводзін фізічнай кнопкі сіл"
 
@@ -5675,6 +6692,12 @@ msgid "Administrator approval is required to manage local user accounts"
 msgstr ""
 "Для кіравання лакальнымі рахункамі карыстальнікаў патрабуецца пацвярджэнне "
 "адміністратара"
+
+msgid "Change the sign-in theme"
+msgstr "Змяніць тэму ўваходу"
+
+msgid "Administrator approval is required to change the sign-in theme"
+msgstr "Для змянення тэмы ўваходу патрабуецца зацвярджэнне адміністратара"
 
 msgid "Change the sign-in background"
 msgstr "Змяніць фон экрана ўваходу"
@@ -5722,6 +6745,9 @@ msgstr "Уключыць друкаванне і сканаванне, кіра�
 msgid "Authentication is required to change printing settings"
 msgstr "Для змены параметраў друкавання патрабуецца аўтэнтыфікацыя"
 
+msgid "Select a graphics driver for an NVIDIA GPU"
+msgstr "Выберыце драйвер графікі для GPU NVIDIA"
+
 msgid "Authentication is required to change the graphics driver"
 msgstr "Для змены драйвера графікі патрабуецца аўтэнтыфікацыя"
 
@@ -5730,702 +6756,13 @@ msgstr "Кіраванне падключаным маніторам"
 
 msgid "Authorization is required to control monitor hardware settings"
 msgstr ""
-"Для кіравання наладамі апаратнага забеспячэння манітора неабходна "
-"аўтарызацыя"
+"Для кіравання наладамі апаратнага забеспячэння манітора неабходна аўтарызацыя"
 
 msgid "Turn Bluetooth on or off"
 msgstr "Уключыць або выключыць Bluetooth"
 
 msgid "Authorization is required to change Bluetooth power"
 msgstr "Для змены стану хартавання Bluetooth патрабуецца аўтарызацыя"
-
-msgid "On-screen display"
-msgstr "Экраннае адлюстраванне"
-
-msgid "Built-in display"
-msgstr "Убудаваны экран"
-
-msgid ""
-"add device pair scan connect devices headphones earbuds radio noise "
-"cancelling anc"
-msgstr ""
-"дадаць прылада спалучэнне пошук падлучэнне прылады навушнікі ўклады радыё "
-"падаўленне шуму anc"
-
-msgid "Driver for the next boot"
-msgstr "Драйвер для наступнай загрузкі"
-
-msgid "Apply driver selection"
-msgstr "Ужыць выбар драйвера"
-
-msgid "{driver} is in use."
-msgstr "Выкарыстоўваецца {driver}."
-
-msgid "No graphics driver is bound to the detected NVIDIA cards."
-msgstr "Да выяўленых карт NVIDIA не прывязаны ніводны драйвер графікі."
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card."
-msgstr "NVIDIA падтрымлівае не ўсе выяўленыя карты графікі NVIDIA."
-
-msgid ""
-"NVDRIVER has not been qualified for every detected NVIDIA graphics card."
-msgstr ""
-"NVDRIVER пакуль не сертыфікаваны для ўсіх выяўленых графічных карт NVIDIA."
-
-msgid "NVDRIVER is temporarily unavailable from the package repository."
-msgstr "NVDRIVER часова недаступны ў рэпазітары пакетаў."
-
-msgid ""
-"NVDRIVER is experimental. The stock kernel is available in Advanced options."
-msgstr ""
-"NVDRIVER з'яўляецца эксперыментальным. Стандартнае ядро даступнае ў "
-"дадатковых опцыях."
-
-msgid "NVDRIVER version {version}"
-msgstr "NVDRIVER версія {version}"
-
-msgid "Legacy NVIDIA graphics"
-msgstr "Спадчыннае графіка NVIDIA"
-
-msgid "Select a graphics driver for an NVIDIA GPU"
-msgstr "Выберыце драйвер графікі для GPU NVIDIA"
-
-msgid ""
-"The selected graphics driver is temporarily unavailable from the package "
-"repository"
-msgstr "Выбраны драйвер графікі часова недаступны ў рэпазітары пакетаў"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Пераключэнне драйвераў графікі патрабуе ўсталяваную сістэму x86_64"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA падтрымлівае не ўсе выяўленыя карты графікі NVIDIA"
-
-msgid ""
-"NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr ""
-"NVDRIVER пакуль не сертыфікаваны для ўсіх выяўленых графічных карт NVIDIA"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Не ўдалося прачытаць версію загрузачнага ядра драйвера графікі"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Не хапае initramfs драйвера графікі"
-
-msgid "Mouse"
-msgstr "Мыш"
-
-msgid "Touchpad"
-msgstr "Сэнсарная панэль"
-
-msgid "Trackpoint"
-msgstr "Trackpoint"
-
-msgid "Trackball"
-msgstr "Trackball"
-
-msgid "Graphics Tablet"
-msgstr "Графічны планшэт"
-
-msgid "No pointing devices connected"
-msgstr "Няма падлучаных указальных прылад"
-
-msgid "Local pointing devices are unavailable in this session"
-msgstr "Лакальныя указальныя прылады недаступныя ў гэтай сесіі"
-
-msgid "Pointer"
-msgstr "Курсор"
-
-msgid "Device default"
-msgstr "Прадвызначэнне прылады"
-
-msgid "Acceleration profile"
-msgstr "Профіль паскарэння"
-
-msgid "Pointer speed"
-msgstr "Хуткасць курсора"
-
-msgid "Scrolling"
-msgstr "Пракрутка"
-
-msgid "Scroll speed"
-msgstr "Хуткасць пракруткі"
-
-msgid "Natural scrolling"
-msgstr "Натуральная пракрутка"
-
-msgid "Buttons and tapping"
-msgstr "Кнопкі і далічэнне"
-
-msgid "Left-handed buttons"
-msgstr "Кнопкі для леваш"
-
-msgid "Middle-click emulation"
-msgstr "Эмуляцыя сярэдняй кнопкі"
-
-msgid "Tap to click"
-msgstr "Дакніце, каб пстрыкнуць"
-
-msgid "Disable while typing"
-msgstr "Выключыць падчас набору"
-
-msgid "This setting is unavailable for this device type"
-msgstr "Гэтая налада недаступная для гэтага тыпу прылад"
-
-msgid "Pointer speed is out of range"
-msgstr "Хуткасць курсора па-за дыяпазонам"
-
-msgid "Scroll speed is out of range"
-msgstr "Хуткасць пракруткі па-за дыяпазонам"
-
-msgid "Pointing Devices"
-msgstr "Указальныя прылады"
-
-msgid ""
-"mouse touchpad trackpoint trackball graphics tablet stylus acceleration flat"
-" adaptive pointer speed natural scrolling"
-msgstr ""
-"мыш сэнсарная панэль trackpoint trackball графіка планшэт перам паскарэнне "
-"плоскае адаптыўнае курсор хуткасць натуральная пракрутка"
-
-#, rust-format
-msgid "CPU package {package}"
-msgstr "Пакет працэсара {package}"
-
-#, rust-format
-msgid "{value} W"
-msgstr "{value} W"
-
-#, rust-format
-msgid "{device} power limit"
-msgstr "Абмежаванне магутнасці {device}"
-
-msgid "Restore default"
-msgstr "Adnavińĉць прадвызначэнне"
-
-msgid "Restore original"
-msgstr "Adnaviць арыгіннае"
-
-msgid "Could not read device power limits"
-msgstr "Не ўдалося прачытаць абмежаванні магутнасці прылады"
-
-msgid "Power limits"
-msgstr "Абмежаванні магутнасці"
-
-msgid "Checking device power limits…"
-msgstr "Праверка абмежаванняў магутнасці прылады…"
-
-msgid "No adjustable power limits were found on this system."
-msgstr "У гэтай сістэме нельга змяніць абмежаванні магутнасці."
-
-msgid "Firmware or a power-mode change can reset these limits."
-msgstr ""
-"Мікрапраграма або змена рэжыму магутнасці можа скінуць гэтыя абмежаванні."
-
-msgid "Power limit"
-msgstr "Абмежаванне магутнасці"
-
-msgid "Power limit device"
-msgstr "Прылада абмежавання магутнасці"
-
-msgid "tdp power cap watt watts cpu gpu rapl"
-msgstr "tdp абмежаванне магутнасці ват ваты cpu gpu rapl"
-
-msgid "Invalid power limit state"
-msgstr "Няправільны стан абмежавання магутнасці"
-
-msgid "The driver refused the power limit"
-msgstr "Драйвер адмовіў абмежаванне магутнасці"
-
-msgid "Could not read back the power limit"
-msgstr "Не ўдалося паўторна прачытаць абмежаванне магутнасці"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Абсталяванне не захавала запатрабаванае абмежаванне"
-
-msgid "Power limits are busy"
-msgstr "Абмежаванні магутнасці занятыя"
-
-msgid "This power limit is no longer available"
-msgstr "Гэтае абмежаванне магутнасці ўжо недаступнае"
-
-msgid "There is no original power limit to restore"
-msgstr "Няма арыгіннага абмежавання магутнасці для аднаўлення"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Запатрабаванае абмежаванне магутнасці па-за рэгулявальным дыяпазонам"
-
-msgid "Could not save the original power limit"
-msgstr "Не ўдалося захаваць арыгіннае абмежаванне магутнасці"
-
-msgid "The power management tool failed"
-msgstr "Сродак кіравання магутнасці не спрацаваў"
-
-msgid "The power management tool timed out"
-msgstr "Сродак кіравання магутнасці перавысіў час"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Драйвер Ryzen SMU недаступны"
-
-msgid "Change device power limits"
-msgstr "Змяніць абмежаванні магутнасці прылады"
-
-msgid "Authorization is required to change device power limits"
-msgstr "Патрабуецца аўтарызацыя для змянення абмежаванняў магутнасці"
-
-msgid ""
-"This mouse shares the default settings because it cannot be identified "
-"separately."
-msgstr ""
-"Гэтая мыш выкарыстоўвае агульныя прадвызначаныя налады, бо яе нельга "
-"адрозніць асобна."
-
-msgid "The selected mouse is no longer available"
-msgstr "Выбраная мыш ужо недаступная"
-
-msgid "Invalid mouse profile identifier"
-msgstr "Няправільны ідэнтыфікатар профілю мышы"
-
-msgid "Buttons"
-msgstr "Кнопкі"
-
-msgid "Use shared setting"
-msgstr "Выкарыстаць агульную наладу"
-
-msgid "Connected mice"
-msgstr "Падлучаныя мышы"
-
-msgid "Buttplug"
-msgstr "Buttplug"
-
-msgid "Move windows between desktops with Super+Ctrl+Shift+Left or Right."
-msgstr ""
-"Перасоўвайце акно паміж працоўнымі сталамі праз Super+Ctrl+Shift+Left або "
-"Right."
-
-msgid ""
-"Give the active app more CPU time under load and protect video memory for "
-"full-screen apps on supported GPUs."
-msgstr ""
-"Давайце актыўнай праграме больш часу ЦП пад нагрузкай і абараняйце "
-"відэапамяць для поўнаэкранных праграм на падтрымліваных GPU."
-
-msgid "Slow"
-msgstr "Павольна"
-
-msgid "Fast"
-msgstr "Хутка"
-
-msgid "Show desktop"
-msgstr "Паказаць працоўны стол"
-
-msgid "Minimize window"
-msgstr "Згарнуць акно"
-
-msgid "Press a new shortcut with Super, Ctrl or Alt. Press Esc to cancel."
-msgstr ""
-"Націсніце новае спалучэнне з Super, Ctrl або Alt. Націсніце Esc, каб "
-"скасаваць."
-
-msgid "That shortcut is already in use. Try another combination."
-msgstr "Гэтае спалучэнне ўжо выкарыстоўваецца. Паспрабуйце іншае."
-
-msgid "Window rules"
-msgstr "Правілы аконаў"
-
-msgid ""
-"Choose where apps open. The first matching rule applies to each new window."
-msgstr ""
-"Выберыце, дзе адкрываюцца праграмы. Да кожнага новага акна ўжываецца першае "
-"адпаведнае правіла."
-
-msgid "New Rule"
-msgstr "Новае правіла"
-
-msgid "Remove rule"
-msgstr "Выдаліць правіла"
-
-msgid "Default position"
-msgstr "Прадвызначаная пазіцыя"
-
-msgid "Centered"
-msgstr "Па цэнтры"
-
-msgid "Maximized"
-msgstr "Разгорнута"
-
-msgid "Full screen"
-msgstr "Поўны экран"
-
-msgid "Always on top"
-msgstr "Заўсёды наверсе"
-
-msgid "New Window Rule"
-msgstr "Новае правіла акна"
-
-msgid ""
-"Enter the application ID or X11 window class. Leave optional fields blank to"
-" match any title or display."
-msgstr ""
-"Увядзіце ідэнтыфікатар праграмы або клас акна X11. Пакіньце неабавязковыя "
-"палі пустымі, каб падыходзіла да любой назвы або дысплея."
-
-msgid "Application ID"
-msgstr "Ідэнтыфікатар праграмы"
-
-msgid "Title contains"
-msgstr "Назва змяшчае"
-
-msgid "Display connector"
-msgstr "Раз'ём дысплея"
-
-msgid "Open as"
-msgstr "Адкрыць як"
-
-msgid "0 uses the current desktop"
-msgstr "0 выкарыстоўвае бягучы працоўны стол"
-
-msgid "Add Rule"
-msgstr "Дадаць правіла"
-
-msgid "Power saving"
-msgstr "Энергазберажэнне"
-
-msgid "High performance"
-msgstr "Высокая прадукцыйнасць"
-
-msgid "Graphics cards"
-msgstr "Графічныя карты"
-
-msgid "Integrated graphics"
-msgstr "Інтэграваная графіка"
-
-msgid "Discrete graphics"
-msgstr "Дыскрэтная графіка"
-
-msgid "Graphics processor"
-msgstr "Графічны працэсар"
-
-msgid ""
-"GPU selection requires two or more compatible graphics cards. Applications "
-"currently use the system default."
-msgstr ""
-"Выбар GPU патрабуе дзве або больш сумяшчальных графічных карт. Праграмы "
-"цяпер выкарыстоўваюць прадвызначаны варыянт сістэмы."
-
-msgid "Some graphics drivers do not support selecting an individual card."
-msgstr "Некаторыя драйверы графікі не падтрымліваюць выбар асобнай карты."
-
-msgid "Application preferences"
-msgstr "Перавагі праграм"
-
-msgid ""
-"Fully quit and reopen an app to use its preferred GPU. Some apps choose "
-"their own graphics card."
-msgstr ""
-"Каб праграма выкарыстоўвала пераважную GPU, цалкам закрыйце і зноў адкрыйце "
-"яе. Некаторыя праграмы выбіраюць уласную графічную карту."
-
-msgid "Customized"
-msgstr "Уласны"
-
-msgid "Search applications"
-msgstr "Пошук праграм"
-
-msgid "No matching applications"
-msgstr "Няма адпаведных праграм"
-
-msgid "Reset to Automatic"
-msgstr "Скінуць на Аўтаматычна"
-
-msgid "Flatpak (user)"
-msgstr "Flatpak (карыстальнік)"
-
-msgid "Flatpak (system)"
-msgstr "Flatpak (сістэма)"
-
-msgid "Native"
-msgstr "Натыўны"
-
-msgid "System default"
-msgstr "Сістэмнае прадвызначэнне"
-
-msgid "GPU unavailable · Using Automatic"
-msgstr "GPU недаступная · Выкарыстоўваецца Аўтаматычна"
-
-msgid "Specific GPU"
-msgstr "Канкрэтная GPU"
-
-msgid "Stylus input is managed by the compositor."
-msgstr "Увод ад пэра апрацоўвае кампазітар."
-
-msgid "UFLinux test page"
-msgstr "Тэставая старонка UFLinux"
-
-msgid "Teal"
-msgstr "Бірузовы"
-
-msgid "Green"
-msgstr "Зялёны"
-
-msgid "Yellow"
-msgstr "Жоўты"
-
-msgid "Orange"
-msgstr "Аранжавы"
-
-msgid "Pink"
-msgstr "Ружовы"
-
-msgid "Slate"
-msgstr "Сланец"
-
-msgid "Theme applied. Reopen apps and the browser to refresh colors."
-msgstr "Тэма ўжыта. Каб абнавіць колеры, адкрыйце праграмы і браўзер зноў."
-
-msgid "Accent color"
-msgstr "Акцэнтны колер"
-
-msgid "Themes"
-msgstr "Тэмы"
-
-msgid "Custom themes"
-msgstr "Уласныя тэмы"
-
-msgid "Duplicate"
-msgstr "Дубляваць"
-
-msgid "Edit"
-msgstr "Рэдагаваць"
-
-msgid "Import…"
-msgstr "Імпартаваць…"
-
-msgid "Export…"
-msgstr "Экспартаваць…"
-
-msgid "Delete"
-msgstr "Выдаліць"
-
-msgid "Create theme"
-msgstr "Стварыць тэму"
-
-msgid "Copy"
-msgstr "Скапіяваць"
-
-msgid "Blur and transparency"
-msgstr "Размыццё і празрыстасць"
-
-msgid "High contrast temporarily disables custom colors and blur."
-msgstr "Высокі кантраст часова адключае ўласныя колеры і размыццё."
-
-msgid "Soften the background behind panels and supported controls."
-msgstr "Помекчвае фон за панэлямі і падтрымліваемымі элементамі."
-
-msgid "Solid backgrounds are used until hardware blur is available."
-msgstr "Суцэльны фон выкарыстоўваецца, пакуль апаратнае размыццё недаступнае."
-
-msgid "Flatpak themes"
-msgstr "Тэмы Flatpak"
-
-msgid "Restore default theme"
-msgstr "Аднавіць прадвызначаную тэму"
-
-msgid "Delete this theme?"
-msgstr "Выдаліць гэтую тэму?"
-
-msgid "The desktop will return to the default palette."
-msgstr "Працоўны стол вернецца да прадвызначанай каляровай схемы."
-
-msgid "UFlinux themes"
-msgstr "Тэмы UFlinux"
-
-msgid "Choose a local file."
-msgstr "Выберыце лакальны файл."
-
-msgid "Invalid theme file"
-msgstr "Няправільны файл тэмы"
-
-msgid "Custom theme"
-msgstr "Уласная тэма"
-
-msgid "Dark"
-msgstr "Цёмная"
-
-msgid "View"
-msgstr "Прагляд"
-
-msgid "Sidebar"
-msgstr "Бакавая панэль"
-
-msgid "Header bar"
-msgstr "Верхняя панэль"
-
-msgid "Card"
-msgstr "Картка"
-
-msgid "Save and apply"
-msgstr "Захаваць і ўжыць"
-
-msgid "That theme name is already in use."
-msgstr "Гэтае імя тэмы ўжо выкарыстоўваецца."
-
-msgid "The theme library is full."
-msgstr "Бібліятэка тэм запоўнена."
-
-msgid "Apply themes to Flatpak apps"
-msgstr "Ужываць тэмы да праграм Flatpak"
-
-msgid "No Flatpak apps installed."
-msgstr "Праграмы Flatpak не ўсталяваны."
-
-msgid "For full GTK 3 styling, install both adw-gtk3 Flatpak themes."
-msgstr "Каб поўнасцю аформіць GTK 3, усталяйце абедзве тэмы Flatpak adw-gtk3."
-
-msgid "Could not list Flatpak apps."
-msgstr "Не ўдалося атрымаць спіс праграм Flatpak."
-
-msgid "Sign-in theme"
-msgstr "Тэма ўваходу"
-
-msgid ""
-"Applies to local and Moonlight sign-in for everyone. Custom colors are "
-"copied to this device."
-msgstr ""
-"Ужываецца пры лакальным уваходзе і праз Moonlight для ўсіх. Уласныя колеры "
-"капіруюцца на гэтую прыладу."
-
-msgid "Theme"
-msgstr "Тэма"
-
-msgid "Sign-in theme saved"
-msgstr "Тэма ўваходу захавана"
-
-msgid ""
-"Drag a window to the top center and release it over a tile. Drag to another "
-"part of the top edge to maximize."
-msgstr ""
-"Перацягніце акно ўверсе па цэнтры і адпусціце на плітку. Каб разгарнуць "
-"акно, перацягніце на іншую частку верхняга краю."
-
-msgid "Space around snapped windows, in logical pixels"
-msgstr "Адлегласць вакол прымацаваных аконаў, у лагічных пікселях"
-
-msgid "Resume recording"
-msgstr "Узнавіць запіс"
-
-msgid "Software encoding"
-msgstr "Праграмнае кадзіраванне"
-
-msgid "High dynamic range (HDR)"
-msgstr "Шырокі дынамічны дыяпазон (HDR)"
-
-msgid "6-bit color (SDR only)"
-msgstr "6-бітны колер (толькі SDR)"
-
-msgid ""
-"Reduce color precision to allow higher resolutions or refresh rates on some "
-"displays."
-msgstr ""
-"Змяншае дакладнасць колеру, каб дазволіць большы дазвол або частату "
-"абнаўлення на некаторых дысплеях."
-
-msgid "Plugged in"
-msgstr "Падключана да сеткі"
-
-msgid ""
-"gpu applications graphics card power saving high performance integrated "
-"discrete graphics prime offload"
-msgstr ""
-"gpu праграмы графіка карта энергія ашчаджэнне высокая прадукцыйнасць "
-"інтэграваная дыскрэтная графіка prime offload"
-
-msgid "haptics vibration sensors gamepad server Lovense"
-msgstr "гаптыка вібрацыя сэнсары геймпад сервер Lovense"
-
-msgid "colors presets custom palette import export"
-msgstr "колеры прадналады ўласная схема імпартаванне экспартаванне"
-
-msgid "highlight swatches"
-msgstr "акцэнт узоры"
-
-msgid "effects translucent glass"
-msgstr "эфекты паўпразрыстае шкло"
-
-msgid "application colors"
-msgstr "праграма колеры"
-
-msgid "login greeter colors"
-msgstr "уваход прывітанне колеры"
-
-msgid "This display supports SDR output only"
-msgstr "Гэты дысплей падтрымлівае толькі выхад SDR"
-
-msgid "This shortcut is already in use or unavailable."
-msgstr "Гэтае спалучэнне ўжо выкарыстоўваецца або недаступнае."
-
-msgid "Could not start the haptics service"
-msgstr "Не ўдалося запусціць службу гаптыкі"
-
-msgid "Open Settings in an unlocked local session"
-msgstr "Адкрыйце налады ў разблакаванай лакальнай сесіі"
-
-msgid "No haptic device connected"
-msgstr "Гаптычная прылада не падключана"
-
-msgid "Haptics service busy"
-msgstr "Служба гаптыкі занятая"
-
-msgid "Invalid window rule"
-msgstr "Няправільнае правіла акна"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Няправільнае або паўторнае спалучэнне клавіш"
-
-msgid "Use a color in #RRGGBB format."
-msgstr "Выкарыстоўвайце колер у фармаце #RRGGBB."
-
-msgid "Text needs at least 4.5:1 contrast on every surface."
-msgstr "Тэксту патрэбны кантраст не менш за 4.5:1 на кожнай паверхні."
-
-msgid "Choose a unique theme name and a version 1 palette."
-msgstr "Выберыце непаўторнае імя тэмы і каляровую схему версіі 1."
-
-msgid "Unknown theme or accent"
-msgstr "Невядомая тэма або акцэнт"
-
-msgid "Invalid application selection"
-msgstr "Няправільны выбар праграмы"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Адключыце 6-бітны колер перад уключэннем HDR"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Запытаны рэжым колеру недаступны на гэтым дысплеі"
-
-msgid "Expected a connected haptics socket owned by the caller"
-msgstr "Чакаўся падключаны гаптычны сокет, які належыць таму, хто выклікаў"
-
-msgid "The running kernel does not provide UFlinux haptics"
-msgstr "Ядро, якое працуе, не забяспечвае гаптыку UFlinux"
-
-msgid "Incompatible UFlinux haptics kernel interface"
-msgstr "Несумяшчальны інтэрфейс ядра гаптыкі UFlinux"
-
-msgid "Invalid controller connection"
-msgstr "Няправільнае злучэнне кантролера"
-
-msgid "Too many active haptics endpoints"
-msgstr "Занадта шмат актыўных канчатковых пунктаў гаптыкі"
-
-msgid "Cannot start the haptics worker"
-msgstr "Немагчыма запусціць працэс гаптыкі"
-
-msgid "Change the sign-in theme"
-msgstr "Змяніць тэму ўваходу"
-
-msgid "Administrator approval is required to change the sign-in theme"
-msgstr "Для змянення тэмы ўваходу патрабуецца зацвярджэнне адміністратара"
 
 msgid "Use a virtual haptic controller"
 msgstr "Выкарыстоўваць віртуальны гаптычны кантролер"
@@ -6448,12 +6785,12 @@ msgstr ""
 
 msgid ""
 "Every change is applied by the UFlinux settings service as it is made, so "
-"the screen shows what the machine now does rather than what it will do after"
-" a restart. The same window runs during installation, where it asks only the"
-" questions an installed machine does not need to ask."
+"the screen shows what the machine now does rather than what it will do after "
+"a restart. The same window runs during installation, where it asks only the "
+"questions an installed machine does not need to ask."
 msgstr ""
-"Кожную змену адразу пры яе выкананні ўжывае служба налад UFlinux, таму экран"
-" паказвае тое, што машына робіць зараз, а не тое, што будзе пасля "
+"Кожную змену адразу пры яе выкананні ўжывае служба налад UFlinux, таму экран "
+"паказвае тое, што машына робіць зараз, а не тое, што будзе пасля "
 "перазапуску. Гэтае ж акно працуе падчас усталёўкі, дзе задае толькі тыя "
 "пытанні, якія ўсталяванай машыне задаваць не трэба."
 
@@ -6462,3 +6799,21 @@ msgstr "Аўдыя"
 
 msgid "First release shipped with UFlinux."
 msgstr "Першы выпуск, апублікаваны разам з UFlinux."
+
+msgid "Screen not locked"
+msgstr "Экран не заблакіраваны"
+
+msgid "Log out to end this remote session."
+msgstr "Выйдзіце, каб завяршыць гэты аддалены сеанс."
+
+msgid "The lock could not be acquired."
+msgstr "Не ўдалося атрымаць блакіроўку."
+
+#~ msgid "New Window"
+#~ msgstr "Новае акно"
+
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "Кіраванне VRR недаступна ў гэтага кампазітара"
+
+#~ msgid "This display supports SDR output only"
+#~ msgstr "Гэты дысплей падтрымлівае толькі выхад SDR"

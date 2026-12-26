@@ -24,6 +24,9 @@ msgstr "インストーラーリクエストが大きすぎます"
 msgid "Another UFlinux installation is already running"
 msgstr "別の UFlinux インストールが実行中です"
 
+msgid "Drive is in use"
+msgstr "ドライブは使用中です"
+
 msgid "Unsupported drive"
 msgstr "サポートされていないドライブ"
 
@@ -34,9 +37,6 @@ msgid "Drive contains mounted filesystems or live media"
 msgstr ""
 "ドライブにはマウントされたファイルシステムまたはライブメディアが含まれていま"
 "す"
-
-msgid "Drive is in use"
-msgstr "ドライブは使用中です"
 
 msgid "Could not verify drive availability"
 msgstr "ドライブの利用可否を確認できませんでした"
@@ -94,6 +94,9 @@ msgstr "システムパッケージとブートローダーをインストール
 
 msgid "Finishing installation"
 msgstr "インストールの仕上げ中"
+
+msgid "Could not unmount an installation filesystem"
+msgstr "インストール用のファイルシステムをアンマウントできませんでした"
 
 msgid "Installation complete"
 msgstr "インストール完了"
@@ -182,8 +185,8 @@ msgstr "PReP パーティション (8 MiB) およびブートファイルシス�
 msgid "New partitions"
 msgstr "新しいパーティション"
 
-msgid "remaining space"
-msgstr "残り容量"
+msgid "LVM thin pool (remaining space)"
+msgstr "LVM シンプール (残り容量)"
 
 msgid "Estimated free space after installation and swap"
 msgstr "インストールおよびスワップ後の推定空き容量"
@@ -201,15 +204,17 @@ msgstr "キーボードレイアウト"
 msgid "Account"
 msgstr "アカウント"
 
+msgid "Personalize your desktop"
+msgstr "デスクトップをカスタマイズ"
+
+msgid "Light"
+msgstr "ライト"
+
+msgid "Dark"
+msgstr "ダーク"
+
 msgid "None"
 msgstr "なし"
-
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
-msgstr ""
-"UFLinuxはNVIDIAドライバをダウンロードします。セットアップ後に再起動して使用し"
-"てください。標準カーネルはブートメニューで引き続き利用可能です。"
 
 msgid ""
 "UFlinux will download the NVIDIA driver and boot its kernel by default. The "
@@ -308,6 +313,44 @@ msgstr "スキップされたソフトウェア"
 msgid "Could not install optional software"
 msgstr "オプションのソフトウェアをインストールできませんでした"
 
+msgid "Photography & Design"
+msgstr "写真 & デザイン"
+
+msgid "PhotoCraft, LightCraft and VectorCraft"
+msgstr "PhotoCraft、LightCraft と VectorCraft"
+
+msgid "Layout and Publishing"
+msgstr "レイアウトと出版"
+
+msgid "DesignCraft, FigCraft and PDFCraft"
+msgstr "DesignCraft、FigCraft と PDFCraft"
+
+msgid "Video, Animation and Audio"
+msgstr "動画、アニメーションとオーディオ"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft と LoopCraft"
+
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft と OBS Studio"
+
+msgid "3D CAD and Fabrication"
+msgstr "3D CAD と製造"
+
+msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft と MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft と Blender"
+
+msgid "Office and Productivity"
+msgstr "オフィスと生産性"
+
+msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
+msgstr "WordCraft、GridCraft、DeckCraft と NoteCraft"
+
 msgid "Development"
 msgstr "開発"
 
@@ -394,6 +437,15 @@ msgstr "パスワード"
 msgid "Repeat password"
 msgstr "パスワードを再入力"
 
+msgid "Desktop layout"
+msgstr "デスクトップレイアウト"
+
+msgid "Theme"
+msgstr "テーマ"
+
+msgid "Color mode"
+msgstr "カラーモード"
+
 # Matched against installed GNOME translation catalogs.
 msgid "No"
 msgstr "いいえ"
@@ -463,6 +515,15 @@ msgstr "↑↓ 移動 · ←→ 変更 · Enter/Space 実行"
 msgid "English installer · selected language will be installed"
 msgstr "英語のインストーラー · 選択した言語がインストールされます"
 
+msgid "The live session is required"
+msgstr "ライブセッションが必要です"
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr "uflinux-installer-tui には対話型端末が必要です"
+
+msgid "Usage: uflinux-installer-tui"
+msgstr "使用法: uflinux-installer-tui"
+
 # Matched against installed GNOME translation catalogs.
 msgid "Search"
 msgstr "検索"
@@ -495,6 +556,9 @@ msgstr "ネットワークに接続"
 msgid "Network"
 msgstr "ネットワーク"
 
+msgid "Steps"
+msgstr "ステップ"
+
 msgid "Try UFlinux"
 msgstr "UFlinux を試す"
 
@@ -504,11 +568,14 @@ msgstr "UFlinux をインストールせずにライブデスクトップを探�
 msgid "Installation details"
 msgstr "インストールの詳細"
 
-msgid "Steps"
-msgstr "ステップ"
-
 msgid "Return to installer"
 msgstr "インストーラーに戻る"
+
+msgid "Use defaults"
+msgstr "既定値を使用"
+
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "UFlinux のレイアウトとテーマを使ったダークモード"
 
 msgid "Power"
 msgstr "電源"
@@ -632,7 +699,6 @@ msgstr "接続解除済み"
 msgid "Remove"
 msgstr "削除"
 
-#, rust-format
 msgid ""
 "{profile} will be removed from the list. The file you imported is left where "
 "it is, so you can add it back."
@@ -645,6 +711,15 @@ msgstr "この VPN 接続を削除しますか?"
 
 msgid "The configuration is missing a [Interface] value"
 msgstr "設定に [Interface] の値がありません"
+
+msgid "The configuration is missing a [Peer] value"
+msgstr "設定に [Peer] の値がありません"
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr "設定に [Peer] Endpoint がありません"
+
+msgid "The [Peer] Endpoint has no host"
+msgstr "[Peer] Endpoint にホストがありません"
 
 msgid "Open"
 msgstr "開く(_O)"
@@ -661,7 +736,6 @@ msgstr "設定は UTF-8 テキストである必要があります"
 msgid "The configuration file is too large"
 msgstr "設定ファイルが大きすぎます"
 
-#, rust-format
 msgid ""
 "{error}; expected a WireGuard client configuration with [Interface] and "
 "[Peer]"
@@ -725,7 +799,6 @@ msgstr "Wi-Fiネットワークが見つかりません"
 msgid "No wired connections"
 msgstr "有線接続がありません"
 
-#, rust-format
 msgid "{count} more network is not listed"
 msgid_plural "{count} more networks are not listed"
 msgstr[0] "ほか {count} 件のネットワークは一覧に表示されていません"
@@ -733,7 +806,6 @@ msgstr[0] "ほか {count} 件のネットワークは一覧に表示されてい
 msgid "Wi-Fi authentication"
 msgstr "Wi-Fi 認証"
 
-#, rust-format
 msgid "Connect to {network}"
 msgstr "{network} に接続"
 
@@ -756,7 +828,6 @@ msgstr ""
 msgid "Connection"
 msgstr "接続"
 
-#, rust-format
 msgid ""
 "Current IPv4: {v4}\n"
 "Current IPv6: {v6}\n"
@@ -833,7 +904,6 @@ msgstr "追加ルート…"
 msgid "Forget this connection"
 msgstr "この接続を忘れる"
 
-#, rust-format
 msgid ""
 "{network} will be forgotten, along with the password saved for it. You will "
 "have to enter that again to reconnect."
@@ -908,14 +978,12 @@ msgstr "メトリック"
 msgid "Remove route"
 msgstr "ルートを削除"
 
-#, rust-format
 msgid "{destination}/{prefix} via {gateway} · metric {metric}"
 msgstr "{destination}/{prefix} via {gateway} · メトリック {metric}"
 
 msgid "No active routes for this interface."
 msgstr "このインターフェースにはアクティブなルートがありません。"
 
-#, rust-format
 msgid ""
 "Active routes:\n"
 "{routes}"
@@ -931,6 +999,15 @@ msgstr "証明書または秘密鍵をインポート"
 
 msgid "Cannot read certificate"
 msgstr "証明書を読み取れません"
+
+msgid "Certificate must be PEM text"
+msgstr "証明書は PEM テキストである必要があります"
+
+msgid "Certificate file is too large"
+msgstr "証明書ファイルが大きすぎます"
+
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr "証明書/鍵をインポートできません。128 KiB 未満の PEM ファイルを使用してください"
 
 msgid "Enterprise Wi-Fi"
 msgstr "エンタープライズ Wi-Fi"
@@ -1014,6 +1091,11 @@ msgstr "スキャンする前に Wi-Fi をオンにしてください"
 msgid "Connection disappeared"
 msgstr "接続失敗"
 
+msgid ""
+"ConnMan rejected {key} for {name}. Earlier fields may already have been "
+"applied; review the connection."
+msgstr "ConnMan が {name} の {key} を拒否しました。それ以前の項目が適用済みの場合があります。接続を確認してください。"
+
 msgid "Not a networking operation"
 msgstr "ネットワークの操作ではありません"
 
@@ -1026,6 +1108,12 @@ msgstr "認証が必要です"
 msgid "Invalid desktop preferences"
 msgstr "デスクトップの設定が無効です"
 
+msgid "Invalid window rule"
+msgstr "無効なウィンドウのルール"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "無効または重複したキーボードショートカット"
+
 msgid "Missing parent directory"
 msgstr "親フォルダがありません"
 
@@ -1037,6 +1125,9 @@ msgstr "接続中のディスプレイに使用可能なモードがありませ
 
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr "ウィンドウの間隔は0から128ピクセルの間である必要があります"
+
+msgid "Incoming"
+msgstr "受信中"
 
 msgid "Bluetooth service lookup requires sdptool"
 msgstr "Bluetooth サービスの検索には sdptool が必要です"
@@ -1104,6 +1195,15 @@ msgstr "boot_menuにはmenuまたはhiddenを選択してください"
 msgid "Boot configuration has not been read yet"
 msgstr "ブート設定は使用中です"
 
+msgid "Limited connectivity"
+msgstr "制限された接続"
+
+msgid "Disconnecting…"
+msgstr "切断中…"
+
+msgid "Unknown"
+msgstr "不明"
+
 msgid "ConnMan unavailable"
 msgstr "Wolf は使用できません"
 
@@ -1117,15 +1217,12 @@ msgstr ""
 msgid "VPN is unavailable"
 msgstr "オーディオを利用できません"
 
-#, rust-format
 msgid "{name} · limited connectivity"
 msgstr "{name} · 接続制限あり"
 
-#, rust-format
 msgid "{name} · VPN"
 msgstr "{name} · VPN"
 
-#, rust-format
 msgid "Connecting to {name}"
 msgstr "{name} に接続中"
 
@@ -1135,31 +1232,35 @@ msgstr "音声を利用できません"
 msgid "Sound muted"
 msgstr "サウンド"
 
-#, rust-format
 msgid "Volume {volume}%"
 msgstr "音量 {volume}%"
 
 msgid "External power"
 msgstr "外部電源"
 
-#, rust-format
 msgid "Battery {percent}% · charging"
 msgstr "バッテリ {percent}% · 充電中"
 
-#, rust-format
 msgid "Battery {percent}% · discharging"
 msgstr "バッテリ {percent}% · 放電中"
 
-#, rust-format
 msgid "Battery {percent}% · fully charged"
 msgstr "バッテリ {percent}% · 満充電"
 
-#, rust-format
 msgid "Battery {percent}% · not charging"
 msgstr "バッテリ {percent}% · 充電されていません"
 
 msgid "Battery level unavailable"
 msgstr "バッテリー残量を取得できません"
+
+msgid "This setting is unavailable for this device type"
+msgstr "この設定はこのデバイス種別では使用できません"
+
+msgid "Pointer speed is out of range"
+msgstr "ポインターの速度が範囲外です"
+
+msgid "Scroll speed is out of range"
+msgstr "スクロール速度が範囲外です"
 
 msgid "Incomplete split"
 msgstr "分割が不完全です"
@@ -1308,8 +1409,14 @@ msgstr "ディスプレイのスケール、向き、位置が無効です"
 msgid "Choose an advertised display mode"
 msgstr "通知されているディスプレイモードを選択してください"
 
-msgid "VRR control is unavailable on this compositor"
-msgstr "このコンポジターではVRR制御を利用できません"
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "HDR を有効にする前に 6bit カラーを無効にしてください"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "要求されたカラーモードはこのディスプレイでは使用できません"
+
+msgid "No Adaptive-Sync modes are available on this connection."
+msgstr "この接続では Adaptive-Sync モードを利用できません。"
 
 msgid "SSID must contain 1–32 bytes"
 msgstr "SSIDは1–32バイトである必要があります"
@@ -1346,6 +1453,12 @@ msgstr "VPN接続に最大64文字の名前を付けてください"
 
 msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPNのエンドポイントは有効なホスト名またはアドレスではありません"
+
+msgid "{key} is not a valid value"
+msgstr "{key} は有効な値ではありません"
+
+msgid "The configuration is missing {required}"
+msgstr "設定に {required} がありません"
 
 msgid "Not a VPN action"
 msgstr "VPNの操作ではありません"
@@ -1413,6 +1526,9 @@ msgstr "モニターのハードウェアアクセスにはroot権限が必要�
 msgid "Invalid monitor request"
 msgstr "モードが無効です"
 
+msgid "Monitor operation failed ({status})"
+msgstr "モニター操作に失敗しました ({status})"
+
 msgid "The monitor returned an invalid brightness range"
 msgstr "モニターが無効な明度の範囲を返しました"
 
@@ -1426,8 +1542,17 @@ msgstr ""
 msgid "The monitor does not expose a writable control for this feature"
 msgstr "モニターはこの機能の書き込み可能な制御を公開していません"
 
+msgid "The monitor reported {actual} after the write"
+msgstr "書き込み後、モニターは {actual} を報告しました"
+
 msgid "Value is outside the supported monitor control range"
 msgstr "値が対応しているモニターの制御範囲外です"
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
+msgstr ""
+"DisplayPort MST 経由で DDC/CI の応答がありません。モニターの DDC/CI 設定を確認するか、直接接続を試してください。"
 
 msgid "The monitor disconnected or its identity changed"
 msgstr "モニターが切断されたか、識別子が変更されました"
@@ -1444,11 +1569,18 @@ msgstr "プロファイルに重複したモニターの機能が含まれてい
 msgid "The profile contains a feature that cannot be restored"
 msgstr "プロファイルに復元できない機能が含まれています"
 
+msgid "VCP {code} is unavailable"
+msgstr "VCP {code} は利用できません"
+
 msgid "A driver operation is already running"
 msgstr "設定サービスはすでに実行中です"
 
 msgid "PC setup is not pending"
 msgstr "PCのセットアップは保留されていません"
+
+msgid "Could not read the graphics driver boot kernel version"
+msgstr ""
+"グラフィック ドライバーの起動カーネルのバージョンを読み込めませんでした"
 
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "NVIDIAのinitramfsの準備にはx86_64でroot権限が必要です"
@@ -1456,11 +1588,17 @@ msgstr "NVIDIAのinitramfsの準備にはx86_64でroot権限が必要です"
 msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIAのカーネルがありません"
 
+msgid "The boot kernel {version} has no matching installed modules"
+msgstr "起動カーネル {version} に一致するインストール済みモジュールがありません"
+
 msgid "Invalid mkinitfs configuration path"
 msgstr "アイテムのサービスまたはパスが無効です"
 
 msgid "Invalid initramfs path"
 msgstr "アイテムのサービスまたはパスが無効です"
+
+msgid "Missing graphics driver initramfs"
+msgstr "グラフィック ドライバーの initramfs がありません"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "NVIDIAのブートエントリの移行にはroot権限が必要です"
@@ -1480,6 +1618,25 @@ msgstr "ブートメニューのジェネレーターがエントリを生成し
 msgid "The package database is unreadable"
 msgstr "パッケージデータベースを読み取れません"
 
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr ""
+"グラフィック ドライバーの切り替えにはインストール済みの x86_64 システムが必要"
+"です"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr ""
+"NVIDIA は検出されたすべての NVIDIA グラフィック カードに対応していません"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr ""
+"NVDRIVER は検出されたすべての NVIDIA グラフィック カードで認定されていません"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr ""
+"選択したグラフィック ドライバーはパッケージリポジトリで一時的に利用できません"
+
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "NVIDIA Standardのブートエントリが見つかりません"
 
@@ -1497,6 +1654,12 @@ msgstr "ブートエントリーを読み取れませんでした。"
 
 msgid "The kernel did not report an unlock for this GPU"
 msgstr "カーネルはこの GPU の解除を報告しませんでした"
+
+msgid "{executable} rejected the operation"
+msgstr "{executable} が操作を拒否しました"
+
+msgid "{executable} timed out"
+msgstr "{executable} がタイムアウトしました"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "この操作に対する認可ルールが定義されていません"
@@ -1584,6 +1747,42 @@ msgstr "システムの電源インヒビターを検査できません"
 
 msgid "A running application is blocking this power action"
 msgstr "別のアプリがこの電源操作をブロックしています"
+
+msgid "The driver refused the power limit"
+msgstr "ドライバーが電力制限を拒否しました"
+
+msgid "Could not read back the power limit"
+msgstr "電力制限を読み返せませんでした"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "要求された電力制限がハードウェアで保持されませんでした"
+
+msgid "Power limits are busy"
+msgstr "電力制限は使用中です"
+
+msgid "This power limit is no longer available"
+msgstr "この電力制限は現在使用できません"
+
+msgid "There is no original power limit to restore"
+msgstr "復元元の電力制限がありません"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "要求された電力制限は調整可能な範囲外です"
+
+msgid "Could not save the original power limit"
+msgstr "元の電力制限を保存できませんでした"
+
+msgid "The power management tool failed"
+msgstr "電力管理ツールが失敗しました"
+
+msgid "The power management tool timed out"
+msgstr "電力管理ツールがタイムアウトしました"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ryzen SMU ドライバーは使用できません"
+
+msgid "{name} is not a configured printer"
+msgstr "{name} は設定済みのプリンターではありません"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "このイメージにCUPSのテストページが含まれていません"
@@ -1703,110 +1902,21 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "このコンピューターに UFlinux をインストール"
 
-msgid "This setting is unavailable for this device type"
-msgstr "この設定はこのデバイス種別では使用できません"
+msgid "A PAM/elogind login session is required"
+msgstr "PAM/elogind のログインセッションが必要です"
 
-msgid "Pointer speed is out of range"
-msgstr "ポインターの速度が範囲外です"
+msgid "Live installer exited unexpectedly. Starting the desktop."
+msgstr "ライブインストーラーが予期せず終了しました。デスクトップを起動しています。"
 
-msgid "Scroll speed is out of range"
-msgstr "スクロール速度が範囲外です"
+#~ msgid "remaining space"
+#~ msgstr "残り容量"
 
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "グラフィック ドライバーの起動カーネルのバージョンを読み込めませんでした"
+#~ msgid ""
+#~ "UFLinux will download the NVIDIA driver. Restart after setup to use it. "
+#~ "The stock kernel stays available in the boot menu."
+#~ msgstr ""
+#~ "UFLinuxはNVIDIAドライバをダウンロードします。セットアップ後に再起動して使"
+#~ "用してください。標準カーネルはブートメニューで引き続き利用可能です。"
 
-msgid "Missing graphics driver initramfs"
-msgstr "グラフィック ドライバーの initramfs がありません"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "グラフィック ドライバーの切り替えにはインストール済みの x86_64 システムが必要です"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "NVIDIA は検出されたすべての NVIDIA グラフィック カードに対応していません"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER は検出されたすべての NVIDIA グラフィック カードで認定されていません"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "選択したグラフィック ドライバーはパッケージリポジトリで一時的に利用できません"
-
-msgid "The driver refused the power limit"
-msgstr "ドライバーが電力制限を拒否しました"
-
-msgid "Could not read back the power limit"
-msgstr "電力制限を読み返せませんでした"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "要求された電力制限がハードウェアで保持されませんでした"
-
-msgid "Power limits are busy"
-msgstr "電力制限は使用中です"
-
-msgid "This power limit is no longer available"
-msgstr "この電力制限は現在使用できません"
-
-msgid "There is no original power limit to restore"
-msgstr "復元元の電力制限がありません"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "要求された電力制限は調整可能な範囲外です"
-
-msgid "Could not save the original power limit"
-msgstr "元の電力制限を保存できませんでした"
-
-msgid "The power management tool failed"
-msgstr "電力管理ツールが失敗しました"
-
-msgid "The power management tool timed out"
-msgstr "電力管理ツールがタイムアウトしました"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ryzen SMU ドライバーは使用できません"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft、LoopCraft と OBS Studio"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft、MaterialCraft と Blender"
-
-msgid "Photography & Design"
-msgstr "写真 & デザイン"
-
-msgid "PhotoCraft, LightCraft and VectorCraft"
-msgstr "PhotoCraft、LightCraft と VectorCraft"
-
-msgid "Layout and Publishing"
-msgstr "レイアウトと出版"
-
-msgid "DesignCraft, FigCraft and PDFCraft"
-msgstr "DesignCraft、FigCraft と PDFCraft"
-
-msgid "Video, Animation and Audio"
-msgstr "動画、アニメーションとオーディオ"
-
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
-msgstr "FilmCraft、AniCraft、EffectCraft、SoundCraft と LoopCraft"
-
-msgid "3D CAD and Fabrication"
-msgstr "3D CAD と製造"
-
-msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
-msgstr "CADCraft、SolidCraft、StencilCraft、TextureCraft と MaterialCraft"
-
-msgid "Office and Productivity"
-msgstr "オフィスと生産性"
-
-msgid "WordCraft, GridCraft, DeckCraft and NoteCraft"
-msgstr "WordCraft、GridCraft、DeckCraft と NoteCraft"
-
-msgid "Invalid window rule"
-msgstr "無効なウィンドウのルール"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "無効または重複したキーボードショートカット"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "HDR を有効にする前に 6bit カラーを無効にしてください"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "要求されたカラーモードはこのディスプレイでは使用できません"
+#~ msgid "VRR control is unavailable on this compositor"
+#~ msgstr "このコンポジターではVRR制御を利用できません"
