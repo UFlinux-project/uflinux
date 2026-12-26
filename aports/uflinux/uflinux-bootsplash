@@ -169,13 +169,18 @@ case "${1:-}" in
 		fi
 		if [ -f "$state/export" ]; then
 			rm -f "$state/export"
+			frames=
 			# The greeter can read the theme pixels, never the daemon state or logs.
 			if install -d -m 750 -g greetd "$handoff"; then
 				for frame in "$state"/frame-*; do
 					[ -s "$frame" ] || continue
-					chgrp greetd "$frame" && chmod 640 "$frame" && mv "$frame" "$handoff/"
+					chgrp greetd "$frame" && chmod 640 "$frame" && mv "$frame" "$handoff/" &&
+						frames="$frames${frames:+ }${frame##*/}"
 				done
 			fi
+			# A frozen frame is what decides whether the greeter can crossfade, and
+			# the handoff directory is empty again before anything can ask it.
+			printf 'Handed off %s\n' "${frames:-nothing}" >> "$state/daemon.log"
 			touch "$state/greeter.log" "$state/released"
 		fi
 		# Do not block greetd, which is ordered after this service.

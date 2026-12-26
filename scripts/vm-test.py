@@ -539,12 +539,27 @@ def wait_handoff(child, live=False, *, overlay=True):
         done
     """ + SPLASH_HANDOFF)
     if not live:
+        # Each check on its own is a file test that says nothing about why the
+        # handoff was not the smooth one, so the state the daemon left behind is
+        # printed rather than guessed at from the console recording.
         guest(child, """
-            grep -qw 'uflinux[.]smooth_boot=1' /proc/cmdline
-            grep -q '^Presented greeter crossfade$' /run/uflinux-splash/daemon.log
-            test ! -e /run/uflinux-splash/released
-            test ! -e /run/uflinux-first-frame
-            test ! -d /run/uflinux-handoff
+            state=/run/uflinux-splash
+            if grep -qw 'uflinux[.]smooth_boot=1' /proc/cmdline &&
+                grep -q '^Presented greeter crossfade$' "$state/daemon.log" &&
+                test ! -e "$state/released" && test ! -e /run/uflinux-first-frame &&
+                test ! -d /run/uflinux-handoff; then exit 0; fi
+            echo 'Expected a smooth boot handed off to a crossfaded greeter'
+            echo 'kernel command line:'
+            cat /proc/cmdline
+            echo 'splash state:'
+            ls -la "$state" || :
+            echo 'daemon log:'
+            cat "$state/daemon.log" || :
+            echo 'greeter log:'
+            cat "$state/greeter.log" || :
+            echo 'handoff directory:'
+            ls -la /run/uflinux-handoff || :
+            exit 1
         """)
     elif not overlay:
         # A failed SquashFS check still boots live, using the offline APKs.
