@@ -266,7 +266,9 @@ impl Client {
                         continue;
                     }
                     if value.len() > 512 || value.contains(['\n', '\r', '\0']) {
-                        return Err(format!("{key} is not a valid value"));
+                        return Err(crate::mark("{key} is not a valid value")
+                            .replace("{key}", key)
+                            .into());
                     }
                     dict.insert((*key).to_string(), value);
                 }
@@ -277,7 +279,9 @@ impl Client {
                     "WireGuard.Address",
                 ] {
                     if !dict.contains_key(required) {
-                        return Err(format!("The configuration is missing {required}"));
+                        return Err(crate::mark("The configuration is missing {required}")
+                            .replace("{required}", required)
+                            .into());
                     }
                 }
                 let mut create: Properties =

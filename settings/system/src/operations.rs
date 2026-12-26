@@ -42,14 +42,18 @@ pub(crate) fn command(executable: &str, args: &[&str], timeout: u64) -> Result<S
                     .map_err(|e| e.to_string())?;
             }
             if !status.success() {
-                return Err(format!("{executable} rejected the operation"));
+                return Err(crate::mark("{executable} rejected the operation")
+                    .replace("{executable}", executable)
+                    .into());
             }
             return Ok(output);
         }
         if began.elapsed() > Duration::from_secs(timeout) {
             let _ = child.kill();
             let _ = child.wait();
-            return Err(format!("{executable} timed out"));
+            return Err(crate::mark("{executable} timed out")
+                .replace("{executable}", executable)
+                .into());
         }
         std::thread::sleep(Duration::from_millis(20));
     }

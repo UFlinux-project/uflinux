@@ -586,7 +586,8 @@ fn problem_with(name: &str, uri: &str) -> Option<String> {
             | "ippusb"
     ) {
         return Some(
-            "The address must start with ipp://, https://, socket://, lpd://, smb://, dnssd:// or hp:".into(),
+            mark("The address must start with ipp://, https://, socket://, lpd://, smb://, dnssd:// or hp:")
+                .into(),
         );
     }
     None

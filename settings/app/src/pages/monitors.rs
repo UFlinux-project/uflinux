@@ -270,11 +270,14 @@ impl Panel {
         let info_group = group_box("Monitor information");
         let monitor = &details.monitor;
         for (label, value) in [
-            ("Manufacturer", monitor.manufacturer.clone()),
-            ("Model", monitor.model.clone()),
-            ("Serial number", monitor.serial.clone()),
-            ("Connector", monitor.connector.clone().unwrap_or_default()),
-            ("Device", monitor.device.clone()),
+            (mark("Manufacturer"), monitor.manufacturer.clone()),
+            (mark("Model"), monitor.model.clone()),
+            (mark("Serial number"), monitor.serial.clone()),
+            (
+                mark("Connector"),
+                monitor.connector.clone().unwrap_or_default(),
+            ),
+            (mark("Device"), monitor.device.clone()),
             (mark("MCCS version"), monitor.mccs.clone()),
             (mark("Product code"), format!("0x{:04X}", monitor.product)),
         ] {

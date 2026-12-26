@@ -229,9 +229,11 @@ fn prepare_initramfs(destination: &Path, driver: DriverBoot) -> Result<()> {
     let version = driver_abi(&destination.with_file_name(driver.kernel), driver)?;
     let modules = Path::new("/lib/modules").join(&version);
     if !modules.is_dir() {
-        return Err(format!(
-            "The boot kernel {version} has no matching installed modules"
-        ));
+        return Err(
+            crate::mark("The boot kernel {version} has no matching installed modules")
+                .replace("{version}", &version)
+                .into(),
+        );
     }
     command("depmod", &["-a", &version], INSTALL_TIMEOUT)?;
     let config = PathBuf::from(format!(

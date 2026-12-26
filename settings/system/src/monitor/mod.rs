@@ -134,7 +134,9 @@ fn checked(status: c_int) -> Result<()> {
     }
     let message = unsafe { monitor_error(status) };
     if message.is_null() {
-        return Err(format!("Monitor operation failed ({status})"));
+        return Err(crate::mark("Monitor operation failed ({status})")
+            .replace("{status}", &status.to_string())
+            .into());
     }
     Err(unsafe { CStr::from_ptr(message) }
         .to_string_lossy()
@@ -495,7 +497,9 @@ fn set(
             actual
         };
         if actual != value {
-            return Err(format!("The monitor reported {actual} after the write"));
+            return Err(crate::mark("The monitor reported {actual} after the write")
+                .replace("{actual}", &actual)
+                .into());
         }
     }
     Ok(())
@@ -710,7 +714,9 @@ fn run(request: MonitorRequest) -> Result<serde_json::Value> {
                 }
                 let feature = describe(&monitor, &display, code, &caps, true);
                 if !feature.writable || !feature.available {
-                    return Err(format!("VCP 0x{code:02X} is unavailable"));
+                    return Err(crate::mark("VCP {code} is unavailable")
+                        .replace("{code}", &format!("0x{code:02X}"))
+                        .into());
                 }
                 validate_value(&feature, value)?;
             }

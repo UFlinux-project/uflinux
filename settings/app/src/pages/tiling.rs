@@ -29,10 +29,10 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     let options = group(parent, "Window snapping");
     options.set_description(Some(&crate::widgets::tr("Drag a window to the top center and release it over a tile. Drag to another part of the top edge to maximize.")));
     let switches = [
-        "Tiling flyout",
-        "Show drag indicator",
-        "Placement preview",
-        "Enable keyboard shortcut",
+        mark("Tiling flyout"),
+        mark("Show drag indicator"),
+        mark("Placement preview"),
+        mark("Enable keyboard shortcut"),
     ]
     .map(|title| {
         let switch = adw::SwitchRow::builder().title(tr(title)).build();

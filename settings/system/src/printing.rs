@@ -141,7 +141,9 @@ pub fn execute(action: PrintingSystemAction) -> Result<Value> {
         TestPage { name, title } => {
             valid_printer(&name)?;
             if !queue_names().contains(&name) {
-                return Err(format!("{name} is not a configured printer"));
+                return Err(crate::mark("{name} is not a configured printer")
+                    .replace("{name}", &name)
+                    .into());
             }
             if !Path::new(TEST_PAGE).exists() {
                 return Err(crate::mark("The CUPS test page is missing from this image").into());

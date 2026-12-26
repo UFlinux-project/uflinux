@@ -1855,9 +1855,9 @@ fn certificate(app: &Rc<App>, parent: &gtk::Box, label: &str) -> Rc<RefCell<Stri
                         let mut text = String::new();
                         file.take(128 * 1024 + 1)
                             .read_to_string(&mut text)
-                            .map_err(|_| "Certificate must be PEM text")?;
+                            .map_err(|_| flyout::mark("Certificate must be PEM text"))?;
                         if text.len() > 128 * 1024 {
-                            return Err("Certificate file is too large");
+                            return Err(flyout::mark("Certificate file is too large"));
                         }
                         Ok(text)
                     })

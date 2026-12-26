@@ -471,10 +471,12 @@ impl Client {
                         .await
                         .is_err()
                     {
-                        return Err(format!(
-                            "ConnMan rejected {key} for {}. Earlier fields may already have been applied; review the connection.",
-                            old.name
-                        ));
+                        return Err(crate::mark(
+                            "ConnMan rejected {key} for {name}. Earlier fields may already have been applied; review the connection.",
+                        )
+                        .replace("{key}", key)
+                        .replace("{name}", &old.name)
+                        .into());
                     }
                 }
             }
