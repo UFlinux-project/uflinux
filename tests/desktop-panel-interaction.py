@@ -15,7 +15,7 @@ import sys
 import time
 
 import pyatspi
-from compositor_control import primary_size
+from compositor_control import pointer_move, primary_size, windows
 
 
 def pump():
@@ -58,15 +58,12 @@ def click(node):
 
 
 width, height = primary_size()
-pointer_process = None
+
 
 def motion(x, y, settle=.2):
-    global pointer_process
-    if pointer_process is not None:
-        pointer_process.terminate()
-        pointer_process.wait()
-    pointer_process = subprocess.Popen([os.environ['UFLINUX_POINTER_DRIVER'], str(x), str(y),
-                                       str(x), str(y), str(width), str(height), 'hover'])
+    # Reuse the virtual seat. Creating a screencast per move consumes the
+    # entire hover deadline and loses short movements during negotiation.
+    pointer_move(x, y)
     time.sleep(settle)
 
 
@@ -79,9 +76,6 @@ def hover(node, settle=.2):
 
 def leave():
     motion(600, 100)
-
-
-atexit.register(lambda: pointer_process is not None and pointer_process.poll() is None and pointer_process.terminate())
 
 
 def status():
@@ -161,8 +155,6 @@ def check_preview_switches(failures):
                     # An accessible can disappear between enumeration and getState.
                     continue
                 if title in showing:
-                    if title == 'Duplicate' and 'Preview of ' + title in showing:
-                        failures.append('ambiguous window was captured')
                     break
                 if showing:
                     missing_since = None
@@ -179,16 +171,22 @@ def check_preview_switches(failures):
             print(f'--- {title} appeared after {elapsed:.3f}s', flush=True)
             if elapsed > (.45 if index == 0 else .35):
                 failures.append('slow preview of ' + title)
-            if title != 'Duplicate':
-                deadline = time.monotonic() + 2
-                while time.monotonic() < deadline:
-                    pump()
-                    if any(n.name == 'Preview of ' + title and n.getState().contains(pyatspi.STATE_SHOWING)
-                           for n in nodes()):
-                        break
-                    time.sleep(.025)
-                else:
-                    failures.append('missing asynchronous snapshot for ' + title)
+            # Mutter identities are stable even for two identically titled
+            # windows. Require both distinct targets and both preview images.
+            expected = 2 if title == 'Duplicate' else 1
+            targets = {w['id'] for w in windows() if w['app_id'] == app_id and w['title'] == title}
+            if len(targets) != expected:
+                failures.append('ambiguous preview targets for ' + title)
+                return
+            deadline = time.monotonic() + 2
+            while time.monotonic() < deadline:
+                pump()
+                if sum(n.name == 'Preview of ' + title and n.getState().contains(pyatspi.STATE_SHOWING)
+                       for n in nodes()) == expected:
+                    break
+                time.sleep(.025)
+            else:
+                failures.append('missing asynchronous snapshot for ' + title)
             if index == 0:
                 # The worker must exit while the card is still open.
                 time.sleep(.7)

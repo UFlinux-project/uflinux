@@ -36,6 +36,8 @@ pub enum Submission {
 #[derive(Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct SetupRequest {
+    #[serde(default)]
+    pub personalization: Personalization,
     pub version: u8,
     pub account: Account,
     pub locale: String,
@@ -49,7 +51,8 @@ pub struct SetupRequest {
 
 impl SetupRequest {
     pub fn validate(&self, arch: &str) -> Result<(), String> {
-        if self.version != VERSION
+        if !self.personalization.valid()
+            || self.version != VERSION
             || !uflinux_locale::valid(&self.locale)
             || !(self.region == "auto" || uflinux_locale::valid(&self.region))
             || !uflinux_locale::valid_keyboard(&self.keyboard, &self.keyboard_variant)
@@ -61,7 +64,7 @@ impl SetupRequest {
         {
             return Err(mark("Invalid installer request").into());
         }
-        validate_account(&self.account)?;
+        validate_account_fields(&self.account)?;
         validate_suites(&self.suites, arch)
     }
 }
@@ -151,6 +154,7 @@ impl Wizard {
             self.validate(step)?;
         }
         let setup = SetupRequest {
+            personalization: self.personalization,
             version: VERSION,
             account: self.account.clone(),
             locale: self.language.locale.into(),

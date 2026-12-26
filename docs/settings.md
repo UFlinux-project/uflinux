@@ -68,9 +68,15 @@ connection names wrap, and switching tabs keeps the panel size stable.
 
 * **Network** shows Wi-Fi, Ethernet and VPN tabs when multiple connection types
   are available. The switch in the Wi-Fi view controls only that radio.
+  Select a Wi-Fi or Ethernet connection to open its configuration in Settings.
+  Use the adjacent **Connect** or **Disconnect** button to change its connection state.
   Opening the Wi-Fi tab or switching the radio on starts a scan. Existing
   results stay visible. When the spinner stops, select **Refresh** to scan
   again. Use **More options** to join hidden or enterprise networks.
+  Settings and Quick Settings show the current link speed beside **Connected**.
+  When available, Ethernet shows the negotiated mode and Wi-Fi shows the
+  generation and band. Wi-Fi uses the transmit rate, falling back to the
+  receive rate. The speed refreshes every five seconds while the row is visible.
   A VPN connection's menu includes **Remove**. To import a WireGuard
   configuration, open **Network Settings → VPN**.
 * **Bluetooth** puts the radio switch beside the title. Choose **Add Device**
@@ -83,12 +89,17 @@ connection names wrap, and switching tabs keeps the panel size stable.
   icon to mute that device or application. Applications appear while they
   have active audio streams.
 * **Power** shows battery levels and brightness for controllable displays.
+  On GNOME and Ubuntu, it also offers **Suspend**, **Restart** and **Shut down**.
+  Restart and Shut down ask for confirmation. On UFlinux, Eleven and Gate,
+  these actions are in Start.
   Under **Power mode**, choose the green leaf for **Power saver**, the
   scales for **Balanced** or the red speedometer for **Performance**.
   The filled circle and the name above the controls identify the active mode.
   A **Power limit** slider appears when hardware exposes an adjustable cap.
   It defaults to the CPU, and a picker switches between devices on systems
   with more than one limit.
+  Radeon cards are identified by model using libdrm's device and revision
+  table. Matching cards also show their PCI addresses.
 
 **Power → Power limits** shows the current cap in watts for each supported
 device. Drag the slider or use its arrow keys to change the cap. The restore
@@ -185,15 +196,16 @@ started markers. Driver packages such as `hplip` or `gutenprint` are not
 shipped and install on demand.
 
 On compatible x86_64 hardware the installer downloads `uflinux-nvidia` when
-online. On an installed PC, **Settings → Graphics driver** selects the driver
+online. On an installed PC, **Settings → Graphics → NVIDIA Graphics** selects the driver
 for the next boot. **Nouveau** uses the stock kernel. **NVIDIA** uses the open
 NVIDIA kernel modules. **NVDRIVER** uses its own kernel and matching NVIDIA
 userspace. It is experimental and offered for selected PCI IDs, including
 Maxwell, Pascal, Volta, and GSP-based devices. Its packages come from the signed
 kernel feed. If the stack is unavailable, the page reports it and retains the
 current selection. Apply the selection and restart to use it.
-If the GRUB menu is hidden, press Escape during NVDRIVER's five-second boot
-countdown to reach the stock kernel.
+To reach the stock kernel, tap Escape repeatedly as firmware hands over to
+GRUB and choose **Advanced options**. New installations add no countdown
+for NVDRIVER. Older NVDRIVER configurations retain their recovery interval.
 
 The `uflinux-nvidia` package depends on the bootable `linux-uflinux-nvidia` kernel and pins
 `linux-uflinux-nvidia-nvidia-open` to the userspace driver version. The NVIDIA
@@ -423,16 +435,13 @@ remains possible; the next change from Settings rewrites them from the policy.
 
 ## Startup menu
 
-The same page owns the second decision the boot entries carry: whether they are
-drawn at all. An installed machine records `boot_menu=hidden`, which is what lets
-the firmware's own picture survive until the startup animation takes the display
-over — a GRUB configuration with the menu hidden loads no font, no video driver
-and no theme, so nothing is painted between the firmware and the kernel. `Show
-the boot menu` lists the entries for five seconds on the next restart, which is
-how you reach **Advanced options** for verbose or text-only startup and
-**UEFI firmware** for setup on compatible machines. `uflinux-settingsctl boot-menu
-status|show|hide` reads and changes the same state through the same polkit
-action.
+New installations default to `boot_menu=hidden`. GRUB skips the graphical menu
+and keeps the firmware display mode where possible. Tap **Esc** repeatedly as
+the firmware splash ends for a one-time recovery menu. Holding **Shift** works
+on some systems. **Show the boot menu** lists the entries for five seconds at
+each boot. **Advanced options** includes verbose and text-only startup.
+**UEFI firmware** opens setup on compatible machines. The command
+`uflinux-settingsctl boot-menu status|show|hide` manages the same setting.
 
 The two halves of `/etc/uflinux/boot.conf` are changed apart, so switching the
 menu never rewrites the mitigation token and vice versa. The installation media
@@ -507,10 +516,12 @@ after confirmation.
 
 Select a numbered display in the preview or its matching tab. Drag to align
 edges and centers, or expand **Position** to enter exact horizontal and vertical
-coordinates. Drag the **Scale** slider or use the arrow keys to step from
-50% to 400% in 25-point increments. The slider also includes a stop for the
-display's current custom scale. An action bar appears after an edit. Cancel
-discards the draft and Apply tests it.
+coordinates. Drag the **Scale** slider or use the arrow keys to step through
+the scales the compositor supports for the selected resolution and refresh rate.
+Changing the display mode or variable refresh setting updates the choices.
+If the previous scale is unavailable, the draft uses the nearest supported
+value. With only one choice, the slider is disabled. Cancel discards the
+draft and Apply tests it.
 
 Display settings use Mutter DisplayConfig for advertised
 resolution/refresh modes, fractional scale, transforms, placement and enablement.
@@ -522,14 +533,21 @@ Missing outputs, duplicate identities, unavailable modes and invalid saved layou
 recover to a usable preferred-mode display. A rejected saved combination receives
 one bounded fallback attempt. Compositor rejection is reported as an error.
 
-HDR requires a display that advertises a compatible color mode. The **6-bit
+Search for **HDR** or **VRR** to open the corresponding row on a compatible
+monitor. VRR appears in search only when a connected display supports it.
+Displays without HDR show an explanation in place of the HDR switch.
+
+HDR requires a display that advertises a compatible color mode. Some monitors
+only advertise HDR with DisplayPort set to SST. Switching from MST to SST can
+disconnect daisy-chained displays. The **6-bit
 color** switch requests a lower link depth on supporting SDR outputs. Actual
 modes depend on the driver, cable and panel. Turn HDR off before requesting
 six bits per channel.
 
 The **Variable refresh rate** switch appears only on displays that advertise
-adaptive sync. Searching for VRR takes you to a compatible monitor when one is
-available. See the [compositor integration notes](compositor.md) for hardware limitations.
+adaptive sync. A high fixed refresh rate alone does not indicate VRR support.
+The switch is locked for timings that only have a fixed or a variable variant.
+See the [compositor integration notes](compositor.md) for hardware limitations.
 
 UFLinux discovers external I²C and USB DDC/CI monitors with libddcutil. In
 **Displays → Monitor controls**, each monitor shows its hardware information and
@@ -538,7 +556,10 @@ feature codes, reported values, and metadata. The page also exports diagnostics
 and saves or restores picture profiles. Quick settings shows brightness with the
 monitor model as its label and the connection in its tooltip.
 
-The helper rechecks monitor identity before writes. Some monitors report a
+On DisplayPort MST systems with libddcutil 3.0.2, the monitor worker reads
+the EDID offset and data in one I²C transaction. This lets it discover monitors
+behind hubs that reject separate transactions. The helper rechecks monitor
+identity before writes. Some monitors report a
 partial capabilities list or disable controls in certain picture modes. Settings
 can still probe common controls and reports invalid values or failed writes.
 Display changes, device hotplug, and resume refresh the list. Changes made using
@@ -680,7 +701,7 @@ and is skipped in the live session. Use **Start → Lock** or **Super+L** to loc
 
 ## Graphics
 
-Open **Settings → Graphics** or run `uflinux-settings --page graphics`. Select an app and choose Automatic, Power saving, High performance or an available card by name. The subtitle identifies the preferred device. Use **Customized** to find overrides and the undo button to clear one. Fully quit and reopen the app to change GPUs. Start, the taskbar, Files and Store use the saved preference for each application. Existing processes keep their renderer.
+Open **Settings → Graphics → Applications** or run `uflinux-settings --page graphics`. Select an app and choose Automatic, Power saving, High performance or an available card by name. The subtitle identifies the preferred device. Use **Customized** to find overrides and the undo button to clear one. Fully quit and reopen the app to change GPUs. Start, the taskbar, Files and Store use the saved preference for each application. Existing processes keep their renderer. The **NVIDIA Graphics** tab contains the driver and GPU unlock controls. `uflinux-settings --page nvidia` opens that tab directly.
 
 Settings saves preferences in `$XDG_CONFIG_HOME/uflinux/graphics.json`. Native desktop IDs and user and system Flatpak app IDs have independent entries. The default is Automatic. A missing GPU falls back to the normal launch path until the device returns. A driver that cannot target a specific card may limit available options. The list describes requested GPUs, not live renderer usage.
 

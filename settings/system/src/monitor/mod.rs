@@ -40,7 +40,7 @@ struct Metadata {
 }
 
 unsafe extern "C" {
-    fn monitor_init() -> c_int;
+    fn monitor_init(mst: c_int) -> c_int;
     fn monitor_count() -> c_int;
     fn monitor_info(index: c_int, record: *mut Record) -> c_int;
     fn monitor_open(index: c_int, handle: *mut Handle) -> c_int;
@@ -516,8 +516,18 @@ fn validate_value(feature: &MonitorFeature, value: u16) -> Result<()> {
     }
 }
 
-fn inventory_monitors() -> Result<Vec<Monitor>> {
-    checked(unsafe { monitor_init() })?;
+fn has_mst_adapter(root: &std::path::Path) -> bool {
+    fs::read_dir(root)
+        .into_iter()
+        .flatten()
+        .flatten()
+        .any(|entry| {
+            fs::read_to_string(entry.path().join("name")).is_ok_and(|name| name.trim() == "DPMST")
+        })
+}
+
+fn inventory_monitors(mst: bool) -> Result<Vec<Monitor>> {
+    checked(unsafe { monitor_init(mst.into()) })?;
     let records: Vec<_> = (0..unsafe { monitor_count() })
         .take(24)
         .filter_map(|index| {
@@ -570,13 +580,21 @@ pub fn adjust(id: &str, percent: f64) -> Result<serde_json::Value> {
 
 fn run(request: MonitorRequest) -> Result<serde_json::Value> {
     use MonitorRequest::*;
-    let monitors = inventory_monitors()?;
+    // Each operation uses a new worker. Use the same discovery options for
+    // reads and writes, including after a hub has been disconnected.
+    let mst = has_mst_adapter(std::path::Path::new("/sys/class/i2c-dev"));
+    let monitors = inventory_monitors(mst)?;
     if matches!(request, Inventory {}) {
         let mut inventory = MonitorInventory {
             monitors: Vec::new(),
             brightness: Vec::new(),
             status: String::new(),
         };
+        if mst && monitors.is_empty() && connectors().iter().any(|c| c.name.contains("-DP-")) {
+            inventory.status = crate::mark(
+                "No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting or try a direct connection.",
+            ).into();
+        }
         for monitor in monitors {
             match monitor.open().and_then(|display| brightness(&display)) {
                 Ok((value, max)) => inventory.brightness.push(settings_core::Brightness {
@@ -718,6 +736,20 @@ fn run(request: MonitorRequest) -> Result<serde_json::Value> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn mst_detection_tracks_adapter_hotplug() {
+        let root = std::env::temp_dir().join(format!("uflinux-ddc-{}", std::process::id()));
+        fs::create_dir(&root).unwrap();
+        let adapter = root.join("i2c-7");
+        fs::create_dir(&adapter).unwrap();
+        fs::write(adapter.join("name"), "AUX C/DDI C/PHY C\n").unwrap();
+        assert!(!has_mst_adapter(&root));
+        fs::write(adapter.join("name"), "DPMST\n").unwrap();
+        assert!(has_mst_adapter(&root));
+        fs::remove_dir_all(&root).unwrap();
+        assert!(!has_mst_adapter(&root));
+    }
 
     #[test]
     fn profile_restore_survives_nested_session_serialization() {

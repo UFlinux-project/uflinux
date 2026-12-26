@@ -132,7 +132,7 @@ struct Tile {
     item: Item,
     grid: gtk::Fixed,
     widget: gtk::Box,
-    thumbnail: bool,
+    thumbnail: Option<u32>,
     writable: bool,
 }
 
@@ -151,6 +151,9 @@ struct Thumbnail {
 
 #[derive(Default)]
 pub struct DesktopIcons {
+    pub insets: Cell<[i32; 4]>,
+    painted_origin: Cell<[i32; 2]>,
+    painted_directory: RefCell<String>,
     notifications: std::rc::Weak<crate::notifications::Center>,
     writable: Cell<bool>,
     bus: RefCell<Option<gio::DBusConnection>>,
@@ -320,7 +323,12 @@ impl DesktopIcons {
                     ids.insert(output.connector, id);
                     id
                 };
-                Geometry::for_size(monitor, output.window.width(), output.window.height())
+                let [b, l, r, t] = self.insets.get();
+                Geometry::for_size(
+                    monitor,
+                    output.window.width() - l - r,
+                    output.window.height() - b - t,
+                )
             })
             .take(8)
             .collect()
@@ -410,11 +418,20 @@ impl DesktopIcons {
         {
             return;
         }
+        if *self.painted_directory.borrow() != desktop {
+            self.tiles.borrow_mut().clear();
+            self.thumbnails.borrow_mut().clear();
+            self.painted_directory.replace(desktop.clone());
+        }
         self.generation.set(Some(generation));
         self.writable.set(writable);
         let grids = self.grids.borrow();
         let ids = self.monitor_ids.borrow();
         let outputs = self.outputs.borrow();
+        // Panel placement can move every icon without changing a single
+        // provider slot. Keep the existing widgets and decoded thumbnails.
+        let [_, left, _, top] = self.insets.get();
+        let moved = self.painted_origin.replace([left, top]) != [left, top];
         let mut previous = std::mem::take(&mut *self.tiles.borrow_mut());
         let mut next = HashMap::new();
         for item in items.into_iter().take(2048) {
@@ -440,10 +457,10 @@ impl DesktopIcons {
             let mut old = previous.remove(&item.id);
             // A Place changes geometry only. Keep the decoded image and focus.
             if let Some(tile) = old.as_mut()
-                && tile.item.at != item.at
+                && (moved || tile.item.at != item.at)
             {
-                let x = f64::from(INSET + i32::from(slot.col) * CELL);
-                let y = f64::from(INSET + i32::from(slot.row) * CELL);
+                let x = f64::from(INSET + self.insets.get()[1] + i32::from(slot.col) * CELL);
+                let y = f64::from(INSET + self.insets.get()[3] + i32::from(slot.row) * CELL);
                 if tile.grid == output.grid {
                     tile.grid.move_(&tile.widget, x, y)
                 } else {
@@ -457,7 +474,8 @@ impl DesktopIcons {
                 Some(tile)
                     if tile.item == item
                         && tile.grid == output.grid
-                        && tile.thumbnail == thumbnails
+                        && tile.thumbnail
+                            == thumbnails.then_some(thumbnail_size.unwrap_or(128))
                         && tile.writable == writable =>
                 {
                     tile
@@ -485,7 +503,7 @@ impl DesktopIcons {
                 rows: grid.rows,
                 width: CELL,
                 height: CELL,
-                inset: INSET,
+                inset: [INSET + self.insets.get()[1], INSET + self.insets.get()[3]],
             };
             output.input.update(
                 generation,
@@ -538,8 +556,13 @@ impl DesktopIcons {
         } else {
             &item.name
         };
-        let widget = gtk::Box::new(gtk::Orientation::Vertical, 2);
+        // Grid hit testing and folder drops use the whole cell. Only its
+        // contents have rounded corners.
+        let widget = gtk::Box::new(gtk::Orientation::Vertical, 0);
         widget.add_css_class("desktop-icon");
+        let content = gtk::Box::new(gtk::Orientation::Vertical, 2);
+        content.set_vexpand(true);
+        widget.append(&content);
         widget.set_focusable(true);
         widget.set_size_request(CELL, CELL);
         widget.set_valign(gtk::Align::Center);
@@ -561,15 +584,15 @@ impl DesktopIcons {
             };
             image.set_icon_name(Some(name));
         }
-        widget.append(&image);
+        content.append(&image);
         let label = gtk::Label::new(Some(name));
         label.set_wrap(true);
         label.set_lines(2);
         label.set_max_width_chars(10);
         label.set_ellipsize(gtk::pango::EllipsizeMode::End);
-        widget.append(&label);
-        let x = f64::from(INSET + i32::from(slot.col) * CELL);
-        let y = f64::from(INSET + i32::from(slot.row) * CELL);
+        content.append(&label);
+        let x = f64::from(INSET + self.insets.get()[1] + i32::from(slot.col) * CELL);
+        let y = f64::from(INSET + self.insets.get()[3] + i32::from(slot.row) * CELL);
         output.grid.put(&widget, x, y);
 
         if let Some((desktop, size)) = thumbnail.filter(|_| item.kind == Kind::File && !item.link) {
@@ -589,7 +612,7 @@ impl DesktopIcons {
             item,
             grid: output.grid.clone(),
             widget,
-            thumbnail: thumbnail.is_some(),
+            thumbnail: thumbnail.map(|(_, size)| size),
             writable,
         }
     }

@@ -99,7 +99,12 @@ keeps what you type after it, so Ctrl-U clears the field first. The installation
 log stays visible during the install. Use Up and Down to scroll it during
 progress.
 
-### Software suites
+After creating your account in the graphical installer, leave **Use defaults** on
+for dark mode with the UFlinux layout and theme. Turn it off to choose a
+[desktop layout, palette and light or dark mode](themes.md).
+The session applies these choices on first login. Existing saved preferences take precedence.
+
+## Software suites
 
 Choose the language, keyboard, time zone, drive and account. On **Software
 suites**, select any combination or leave everything unchecked. The installer
@@ -148,13 +153,20 @@ to write to is verified again at the moment of writing.
 Guided installation erases the entire selected disk. The installer creates a 1 GiB boot
 filesystem and two XFS logical volumes for `/` and `/home` in one LVM thin pool.
 Both draw from the same physical capacity as files are written. There is no fixed split.
-Guided installation supports disks up to 32 TiB. The pool keeps about 2% of
+Guided installation accepts disks from 9,544 MiB through 32 TiB. The minimum
+allows at least 8 GiB for the root volume after boot partitions, alignment,
+thin-pool metadata, its repair spare and emergency reserves. The pool keeps about 2% of
 the volume group (up to 2 GiB) in reserve for emergencies. Each filesystem
 reports its own virtual capacity. Check Settings for shared free space.
 Back up your home directory before reinstalling. The installer erases both volumes.
 
-The installers exclude mounted, in-use, read-only, and live-media drives. DASD
-and board-specific U-Boot layouts are outside the ISO installer. During installation the
+The installers exclude mounted, in-use, read-only, and live-media drives.
+Before erasing, the installer also rejects incomplete LVM volume groups and
+groups spanning other disks, even when their logical volumes are inactive.
+Choose an account name that is free on the installed system. Alpine and
+service accounts such as `guest`, `mail` and `messagebus` are reserved.
+
+DASD and board-specific U-Boot layouts are outside the ISO installer. During installation the
 dedicated session keeps progress visible and disables its power menu. On the
 desktop, closing the installer temporarily hides it. Reopen **Install UFlinux**
 to see its progress.
@@ -313,7 +325,10 @@ larger rollbacks, use the immutable signed repository snapshot from that UFLinux
 release. Installed XFS roots have no automatic filesystem snapshots.
 
 
-Fresh installations hide the boot menu by default. Enable **Show the boot
+Fresh installations hide the boot menu by default, including on NVIDIA.
+Tap **Esc** repeatedly as the firmware splash ends to open GRUB. Holding
+**Shift** also works on some systems. The hidden menu adds no countdown.
+Enable **Show the boot
 menu** in Settings → Performance or run `doas uflinux-settingsctl boot-menu show`
 to display it for five seconds at startup.
 

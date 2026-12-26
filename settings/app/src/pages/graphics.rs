@@ -278,7 +278,69 @@ fn display(root: &gtk::Box, cards: &[Gpu], entries: &[Entry], prefs: gpu::Prefer
     }
 }
 
-pub fn page(parent: &gtk::Box) {
+pub fn page(app: &Rc<App>, parent: &gtk::Box) {
+    let rendering = group(parent, "Desktop rendering");
+    if matches!(
+        std::env::var("UFLINUX_FRAME_SCHEDULER").as_deref(),
+        Ok("adaptive" | "mutter" | "immediate")
+    ) {
+        rendering.set_description(Some(&tr(
+            "UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use your selection.",
+        )));
+    }
+    let scheduler = super::desktop::choice(
+        app,
+        &rendering,
+        "Frame scheduler",
+        &[
+            mark("Adaptive (default)"),
+            mark("Mutter"),
+            mark("Immediate"),
+        ],
+        |d| d.frame_scheduler,
+        |d, i| d.frame_scheduler = i,
+    );
+    let describe = |row: &adw::ComboRow| {
+        row.set_subtitle(&match row.selected() {
+            1 => tr("Use Mutter’s built-in frame timing."),
+            2 => tr("Start rendering as early as possible. This can increase input latency."),
+            _ => tr("Adjust timing to each display’s refresh rate and recover from missed frames."),
+        });
+    };
+    describe(&scheduler);
+    scheduler.connect_selected_notify(describe);
+
+    let stack = adw::ViewStack::builder()
+        .vhomogeneous(false)
+        .enable_transitions(true)
+        .transition_duration(150)
+        .build();
+    stack.set_widget_name("page-tabs");
+    let switcher = flyout::inline_switcher(&stack);
+    parent.append(&flyout::scrolling_tabs(&switcher));
+    parent.append(&stack);
+
+    let applications = gtk::Box::new(gtk::Orientation::Vertical, 16);
+    application_preferences(&applications);
+    stack.add_titled_with_icon(
+        &applications,
+        Some("applications"),
+        &tr("Applications"),
+        "application-x-executable-symbolic",
+    );
+
+    let driver = gtk::Box::new(gtk::Orientation::Vertical, 16);
+    driver.set_widget_name("nvidia");
+    super::nvidia::page(app, &driver);
+    stack.add_titled_with_icon(
+        &driver,
+        Some("nvidia"),
+        &tr("NVIDIA Graphics"),
+        "applications-graphics-symbolic",
+    );
+}
+
+fn application_preferences(parent: &gtk::Box) {
     let root = gtk::Box::new(gtk::Orientation::Vertical, 16);
     parent.append(&root);
     let spinner = gtk::Spinner::new();

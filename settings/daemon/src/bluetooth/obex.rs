@@ -400,7 +400,7 @@ impl Client {
                         .iter_mut()
                         .find(|t| &t.id == id)
                     {
-                        t.status = "Receiving".into();
+                        t.status = crate::mark("Receiving").into();
                     }
                     inv.return_value(Some(&(path,).to_variant()));
                 } else {
@@ -479,7 +479,7 @@ impl Client {
                                 .unwrap()
                                 .to_string_lossy()
                                 .into(),
-                            status: "Sending".into(),
+                            status: crate::mark("Sending").into(),
                             percent: Some(0),
                         });
                         self.progress(&id, &reply.child_get::<Properties>(1));

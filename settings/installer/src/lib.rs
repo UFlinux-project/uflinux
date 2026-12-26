@@ -2,6 +2,8 @@ mod app;
 #[path = "../../shared/append.rs"]
 mod append;
 mod connectivity;
+#[path = "../../shared/gallery.rs"]
+mod gallery;
 mod keymap;
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
@@ -44,8 +46,12 @@ struct Installer {
     live_desktop: bool,
     setup: oobe::Setup,
     wizard: Wizard,
+    // While Use defaults is on, the wizard holds the values to install
+    // and this keeps the user's last custom selection for switching back.
+    saved_customization: Option<Personalization>,
     window: adw::ApplicationWindow,
     sidebar: gtk::Box,
+    sidebar_toggle: gtk::ToggleButton,
     page: gtk::Box,
     scroll: gtk::ScrolledWindow,
     back: gtk::Button,
@@ -242,6 +248,7 @@ fn navigation(ui: &Ui) {
                 session::connect(&ui, ConnectionPage::BeforeStorage);
             } else if ui.borrow().wizard.step != i {
                 ui.borrow_mut().wizard.step = i;
+                ui.borrow_mut().setup.personalize = false;
                 if matches!(i, 5 | 6) || (i == 0 && !kiosk) {
                     software::probe(&ui);
                 }
@@ -536,6 +543,11 @@ fn locale_choice(ui: &Ui, page: &gtk::Box, kind: Kind, language: Language) {
 fn render(ui: &Ui) {
     let (page, step, language) = {
         let mut state = ui.borrow_mut();
+        let steps = translate(install_msg("Steps"), state.wizard.language);
+        state.sidebar_toggle.set_tooltip_text(Some(&steps));
+        state
+            .sidebar_toggle
+            .update_property(&[gtk::accessible::Property::Label(&steps)]);
         if state.wizard.mode == Mode::FirstBoot {
             oobe::page(&mut state);
         }
@@ -577,7 +589,9 @@ fn render(ui: &Ui) {
     if setup {
         oobe::heading(&ui.borrow());
     } else {
-        let headline = label(&tr(if step == 0 {
+        let headline = label(&tr(if step == 4 && ui.borrow().setup.personalize {
+            mark("Personalize your desktop")
+        } else if step == 0 {
             mark("Welcome to UFlinux")
         } else {
             STEPS[step]
@@ -707,6 +721,7 @@ fn render(ui: &Ui) {
         2 => timezone(ui, &page, language),
         3 if setup => session::network(ui, &page),
         3 => storage(ui, &page, language),
+        4 if ui.borrow().setup.personalize => personalize(ui, &page, language),
         4 => {
             let form = group(&page);
             let state = ui.borrow();
@@ -887,6 +902,13 @@ fn advance(ui: &Ui) {
                 session::leave_network(&mut state);
             }
         }
+        if state.wizard.step == 4 && !state.setup.personalize && state.wizard.validate(4).is_ok() {
+            state.setup.personalize = true;
+            drop(state);
+            render(ui);
+            return;
+        }
+        state.setup.personalize = false;
         if state.wizard.step < 6 {
             match state.wizard.next_step() {
                 Ok(()) => {
@@ -939,8 +961,14 @@ fn advance(ui: &Ui) {
         }
     };
     render(ui);
-    let sender = ui.borrow().sender.clone();
-    let pending = ui.borrow().pending_logs.clone();
+    let (sender, pending, language) = {
+        let state = ui.borrow();
+        (
+            state.sender.clone(),
+            state.pending_logs.clone(),
+            state.wizard.language,
+        )
+    };
     let (reply, replies) = std::sync::mpsc::channel();
     ui.borrow_mut().reply = Some(reply);
     std::thread::spawn(move || {
@@ -953,7 +981,7 @@ fn advance(ui: &Ui) {
                     if logs.len() >= 500 {
                         logs.pop_front();
                     }
-                    logs.push_back(event.message);
+                    logs.push_back(translate(&event.message, language));
                     if empty {
                         let _ = sender.try_send(Update::Logs);
                     }
@@ -972,7 +1000,7 @@ fn build(
     first: bool,
     live: Option<std::path::PathBuf>,
     keymap: keymap::Keymap,
-) {
+) -> Ui {
     let kiosk = live.is_some();
     let live_desktop = !kiosk && !first && std::path::Path::new("/run/uflinux-live").is_file();
     let setup = oobe::Setup::default();
@@ -1004,8 +1032,8 @@ fn build(
     let split = adw::OverlaySplitView::builder()
         .sidebar(&sidebar_panel)
         .content(&view)
-        .min_sidebar_width(210.0)
-        .max_sidebar_width(244.0)
+        .min_sidebar_width(settings_core::desktop::SIDEBAR_MIN)
+        .max_sidebar_width(settings_core::desktop::SIDEBAR_MAX)
         .show_sidebar(true)
         .build();
     let window = adw::ApplicationWindow::builder()
@@ -1015,7 +1043,8 @@ fn build(
         .default_height(680)
         .build();
     let breakpoint = adw::Breakpoint::new(
-        adw::BreakpointCondition::parse("max-width: 700px").expect("valid breakpoint"),
+        adw::BreakpointCondition::parse(settings_core::desktop::COMPACT_WIDTH)
+            .expect("valid breakpoint"),
     );
     breakpoint.add_setter(&split, "collapsed", Some(&true.to_value()));
     breakpoint.add_setter(&split, "show-sidebar", Some(&false.to_value()));
@@ -1034,8 +1063,22 @@ fn build(
     let header = adw::HeaderBar::new();
     let menu = gtk::ToggleButton::builder()
         .icon_name("sidebar-show-symbolic")
-        .tooltip_text(install_msg("Steps"))
         .build();
+    if !first {
+        let sidebar_action = gtk::gio::SimpleAction::new("sidebar", None);
+        let target = split.downgrade();
+        sidebar_action.connect_activate(move |_, _| {
+            if let Some(split) = target.upgrade() {
+                if split.is_collapsed() {
+                    split.set_show_sidebar(!split.shows_sidebar());
+                } else if let Some(sidebar) = split.sidebar() {
+                    sidebar.child_focus(gtk::DirectionType::TabForward);
+                }
+            }
+        });
+        window.add_action(&sidebar_action);
+        app.set_accels_for_action("win.sidebar", &["F9"]);
+    }
     split
         .bind_property("show-sidebar", &menu, "active")
         .bidirectional()
@@ -1073,7 +1116,12 @@ fn build(
     page.add_css_class("installer-page");
     let clamp = adw::Clamp::builder().maximum_size(880).build();
     if first {
-        setup.stack.set_transition_duration(200);
+        setup
+            .stack
+            .set_transition_duration(settings_core::desktop::PAGE_TRANSITION_MS);
+        setup
+            .stack
+            .connect_transition_running_notify(oobe::prune_pages);
         setup.stack.set_vhomogeneous(false);
         setup.stack.set_hhomogeneous(false);
         clamp.set_child(Some(&setup.stack));
@@ -1112,8 +1160,10 @@ fn build(
             Wizard::default()
         },
         setup,
+        saved_customization: Some(Personalization::default()),
         window: window.clone(),
         sidebar,
+        sidebar_toggle: menu,
         page,
         scroll,
         back: back.clone(),
@@ -1186,10 +1236,13 @@ fn build(
                     }
                     {
                         let mut state = ui.borrow_mut();
-                        if first && step == 1 && state.setup.keyboard {
+                        if step == 4 && state.setup.personalize {
+                            state.setup.personalize = false;
+                        } else if first && step == 1 && state.setup.keyboard {
                             state.setup.keyboard = false;
                         } else {
                             state.wizard.previous();
+                            state.setup.personalize = step == 5;
                             if first && step == 2 {
                                 state.setup.keyboard = true;
                             }
@@ -1451,6 +1504,8 @@ fn build(
                                                 let mut state = ui.borrow_mut();
                                                 let p = state.wizard.preferences();
                                                 state.wizard = Wizard::default();
+                                                state.saved_customization =
+                                                    Some(Personalization::default());
                                                 state.wizard.select(Kind::Display, &p.locale);
                                                 state
                                                     .wizard
@@ -1526,6 +1581,7 @@ fn build(
             zones::land();
         });
     }
+    ui
 }
 
 pub fn run(first: bool) -> glib::ExitCode {
@@ -1608,4 +1664,206 @@ pub fn run(first: bool) -> glib::ExitCode {
 
 const fn mark(s: &str) -> &str {
     s
+}
+
+fn personalize(ui: &Ui, page: &gtk::Box, language: Language) {
+    let tr = |s| translate(s, language);
+    let defaults = adw::SwitchRow::builder()
+        .title(tr("Use defaults"))
+        .subtitle(tr("Dark mode with the UFlinux layout and theme"))
+        .active(ui.borrow().saved_customization.is_some())
+        .build();
+    group(page).add(&defaults);
+
+    let choices = gtk::Box::new(gtk::Orientation::Vertical, 16);
+    page.append(&choices);
+    choices.set_sensitive(!defaults.is_active());
+    appearance_choices(ui, &choices, language);
+
+    let weak = Rc::downgrade(ui);
+    defaults.connect_active_notify(move |row| {
+        let Some(ui) = weak.upgrade() else { return };
+        let use_defaults = row.is_active();
+        let selection = {
+            let mut state = ui.borrow_mut();
+            if use_defaults {
+                state.saved_customization = Some(state.wizard.personalization);
+                Personalization::default()
+            } else {
+                state.saved_customization.take().unwrap_or_default()
+            }
+        };
+        choices.set_sensitive(!use_defaults);
+        if ui.borrow().wizard.personalization != selection {
+            edit(&ui, 4, |w| w.personalization = selection);
+            while let Some(child) = choices.first_child() {
+                choices.remove(&child);
+            }
+            appearance_choices(&ui, &choices, language);
+        }
+    });
+}
+
+fn appearance_choices(ui: &Ui, page: &gtk::Box, language: Language) {
+    let p = ui.borrow().wizard.personalization;
+    let tr = |s| translate(s, language);
+    let modes = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+    modes.add_css_class("linked");
+    modes.set_halign(gtk::Align::Center);
+    page.append(&modes);
+    for light in [false, true] {
+        let button =
+            gtk::ToggleButton::with_label(&tr(if light { mark("Light") } else { mark("Dark") }));
+        button.set_active(p.light == light);
+        let weak = Rc::downgrade(ui);
+        button.connect_clicked(move |_| {
+            if let Some(ui) = weak.upgrade() {
+                edit(&ui, 4, |w| w.personalization.light = light);
+                render(&ui);
+            }
+        });
+        modes.append(&button);
+    }
+    for layouts in [true, false] {
+        let title = label(&tr(if layouts {
+            mark("Desktop layout")
+        } else {
+            mark("Theme")
+        }));
+        title.add_css_class("heading");
+        page.append(&title);
+        let flow = gallery::grid();
+        flow.set_max_children_per_line(5);
+        for i in 0..if layouts {
+            DesktopLayout::ALL.len()
+        } else {
+            THEMES.len()
+        } {
+            let (button, area) = gallery::card(if layouts {
+                DesktopLayout::ALL[i].name()
+            } else {
+                THEMES[i]
+            });
+            area.set_content_width(90);
+            area.set_content_height(54);
+            if layouts {
+                let layout = DesktopLayout::ALL[i];
+                button.set_active(layout == p.layout);
+                gallery::layout_preview(
+                    &area,
+                    settings_core::theme::preset(p.theme as usize, !p.light, 0),
+                    layout,
+                    Default::default(),
+                );
+            } else {
+                button.set_active(i == p.theme as usize);
+                gallery::preview(&area, settings_core::theme::preset(i, !p.light, 0));
+            }
+            let weak = Rc::downgrade(ui);
+            button.connect_clicked(move |_| {
+                if let Some(ui) = weak.upgrade() {
+                    edit(&ui, 4, |w| {
+                        if layouts {
+                            w.personalization.layout = DesktopLayout::ALL[i]
+                        } else {
+                            w.personalization.theme = i as u8
+                        }
+                    });
+                    render(&ui);
+                }
+            });
+            flow.insert(&button, -1);
+        }
+        page.append(&flow);
+    }
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn personalization_gallery() {
+    fn find<T: IsA<gtk::Widget>>(root: &gtk::Widget, matches: &impl Fn(&T) -> bool) -> Option<T> {
+        if let Ok(widget) = root.clone().downcast::<T>()
+            && matches(&widget)
+        {
+            return Some(widget);
+        }
+        let mut child = root.first_child();
+        while let Some(w) = child {
+            if let Some(b) = find(&w, matches) {
+                return Some(b);
+            }
+            child = w.next_sibling();
+        }
+        None
+    }
+    adw::init().unwrap();
+    let app = adw::Application::builder()
+        .application_id("org.uflinux.TestPersonalization")
+        .build();
+    app.register(gtk::gio::Cancellable::NONE).unwrap();
+    for first in [false, true] {
+        let ui = build(&app, first, None, keymap::Keymap::new(false));
+        {
+            let mut state = ui.borrow_mut();
+            let w = &mut state.wizard;
+            w.step = 4;
+            w.reached = 4;
+            w.account = Account {
+                name: "Example".into(),
+                user: "example".into(),
+                hostname: "uflinux".into(),
+                password: "example-password".into(),
+            };
+            w.repeat = w.account.password.clone();
+        }
+        advance(&ui);
+        assert!(ui.borrow().setup.personalize);
+        let defaults = || find::<adw::SwitchRow>(ui.borrow().page.upcast_ref(), &|_| true).unwrap();
+        let tile = |name: &str| {
+            find::<gtk::ToggleButton>(ui.borrow().page.upcast_ref(), &|b| {
+                b.tooltip_text().as_deref() == Some(name) || b.label().as_deref() == Some(name)
+            })
+            .unwrap()
+        };
+        let standard = Personalization {
+            layout: DesktopLayout::Uflinux,
+            theme: 0,
+            light: false,
+        };
+        assert_eq!(THEMES[standard.theme as usize], "UFlinux");
+        assert!(defaults().is_active());
+        assert_eq!(ui.borrow().wizard.personalization, standard);
+        assert!(!tile("Ubuntu").is_sensitive());
+        defaults().set_active(false);
+        for name in ["Ubuntu", "Nord", "Light"] {
+            let button = tile(name);
+            assert!(button.is_sensitive());
+            button.emit_clicked();
+        }
+        let p = ui.borrow().wizard.personalization;
+        assert_eq!(p.layout, DesktopLayout::Ubuntu);
+        assert_eq!(p.theme, 1);
+        assert!(p.light);
+        defaults().set_active(true);
+        assert_eq!(ui.borrow().wizard.personalization, standard);
+        assert!(!tile("Nord").is_sensitive());
+        assert!(tile("Dark").is_active());
+        advance(&ui);
+        assert_eq!(ui.borrow().wizard.step, 5);
+        let back = ui.borrow().back.clone();
+        back.emit_clicked();
+        assert!(ui.borrow().setup.personalize);
+        assert!(defaults().is_active());
+        assert_eq!(ui.borrow().wizard.personalization, standard);
+        defaults().set_active(false);
+        assert_eq!(ui.borrow().wizard.personalization, p);
+        for name in ["Ubuntu", "Nord", "Light"] {
+            assert!(tile(name).is_active());
+        }
+        advance(&ui);
+        back.emit_clicked();
+        assert!(!defaults().is_active());
+        assert_eq!(ui.borrow().wizard.personalization, p);
+        ui.borrow().window.destroy();
+    }
 }

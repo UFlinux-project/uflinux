@@ -475,6 +475,23 @@ impl Card {
             let weak = Rc::downgrade(&card);
             card.scroll.hadjustment().connect_value_changed(move |_| {
                 if let Some(card) = weak.upgrade() {
+                    // A scroll can hide every tile in the current batch.
+                    // Give the new viewport the capture slot immediately.
+                    if card.request.borrow().is_some()
+                        && card.tiles.iter().enumerate().any(|(i, t)| {
+                            card.visible(i)
+                                && t.picture.is_some()
+                                && !t.attempted.get()
+                                && !t.window.borrow().minimized
+                        })
+                    {
+                        card.request.take();
+                        for tile in &card.tiles {
+                            if tile.bytes.get() == 0 {
+                                tile.attempted.set(false);
+                            }
+                        }
+                    }
                     card.capture_visible();
                 }
             });
@@ -752,12 +769,12 @@ impl Tile {
         self.title.set_text(title);
         self.activate
             .update_property(&[gtk::accessible::Property::Label(title)]);
+        let close = crate::tr("Close {title}").replace("{title}", title);
         self.close
-            .update_property(&[gtk::accessible::Property::Label(&format!("Close {title}"))]);
+            .update_property(&[gtk::accessible::Property::Label(&close)]);
         if let Some(picture) = &self.picture {
-            picture.update_property(&[gtk::accessible::Property::Label(&format!(
-                "Preview of {title}"
-            ))]);
+            let preview = crate::tr("Preview of {title}").replace("{title}", title);
+            picture.update_property(&[gtk::accessible::Property::Label(&preview)]);
         }
     }
 }

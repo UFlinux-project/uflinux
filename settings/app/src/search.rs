@@ -9,7 +9,7 @@ use settings_core::Displays;
 use std::{cell::RefCell, rc::Rc};
 
 /// The shared index lives with the page table it resolves against.
-use crate::app::search_index::{Destination, index, rank, vrr_monitor};
+use crate::app::search_index::{Destination, DisplayTargets, index, rank};
 
 /// Marks a literal as interface text for the message extractor; see `app/src/pages/mod.rs`.
 const fn mark(text: &str) -> &str {
@@ -25,7 +25,7 @@ thread_local! {
 }
 
 pub fn refresh_availability(app: &App, previous: &Displays, current: &Displays) {
-    if vrr_monitor(previous, None).is_some() != vrr_monitor(current, None).is_some()
+    if DisplayTargets::new(previous) != DisplayTargets::new(current)
         && let Some(entry) = app.search_entry.upgrade()
         && !entry.text().is_empty()
     {
@@ -87,12 +87,12 @@ pub fn install(
             *found = rank(&index, text);
             if let Some(app) = settings.upgrade() {
                 let state = app.state.borrow();
-                let vrr = vrr_monitor(&state.displays, None).is_some();
+                let monitors = DisplayTargets::new(&state.displays);
                 found.retain(|i| {
                     let dest = index[*i].destination;
                     (state.bluetooth.available || dest.page != "bluetooth")
                         && (state.haptics.visible() || dest.page != "haptics")
-                        && (vrr || dest.target != "Variable refresh rate")
+                        && monitors.includes(dest)
                 });
             }
         }
@@ -324,9 +324,9 @@ pub fn reveal(app: &Rc<App>) {
         return;
     }
     app.destination.set(None);
-    if dest.target == "Variable refresh rate"
+    if dest.page == "displays"
         && let Some(monitors) = find(&body, "monitors").and_downcast::<adw::ViewStack>()
-        && let Some(name) = vrr_monitor(
+        && let Some(name) = dest.capable_monitor(
             &app.state.borrow().displays,
             monitors.visible_child_name().as_deref(),
         )
@@ -335,6 +335,7 @@ pub fn reveal(app: &Rc<App>) {
     }
     if let Some(tabs) = find(&body, "page-tabs").and_downcast::<adw::ViewStack>() {
         let tab = match dest.target {
+            "Install the NVIDIA driver" | "NVIDIA graphics cards" => "nvidia",
             "Device profiles" | "Applications" | "Mute output" => "output",
             "Mute microphone" => "input",
             "Other users" | "Sign-in screen" | "Sign-in theme" | "Sign-in background" => "Manage",
@@ -407,7 +408,15 @@ mod tests {
     use super::*;
     use crate::app::{PAGES, search_index::Destination};
     #[test]
-    fn vrr_search_selects_a_capable_monitor_even_when_vrr_is_off() {
+    fn display_search_selects_a_capable_monitor_even_when_the_feature_is_off() {
+        let vrr = Destination {
+            page: "displays",
+            target: "Variable refresh rate",
+        };
+        let hdr = Destination {
+            page: "displays",
+            target: "High dynamic range (HDR)",
+        };
         let mut displays = Displays {
             available: true,
             outputs: ["HDMI-1", "DP-1", "DP-2"]
@@ -419,13 +428,21 @@ mod tests {
                 .into(),
             ..Default::default()
         };
-        assert_eq!(vrr_monitor(&displays, None), None);
+        assert_eq!(vrr.capable_monitor(&displays, None), None);
+        assert!(!DisplayTargets::new(&displays).includes(vrr));
+        assert!(DisplayTargets::new(&displays).includes(hdr));
         displays.outputs[1].adaptive_sync_control = true;
+        assert!(DisplayTargets::new(&displays).includes(vrr));
         displays.outputs[2].adaptive_sync_control = true;
-        assert_eq!(vrr_monitor(&displays, Some("HDMI-1")), Some("DP-1"));
-        assert_eq!(vrr_monitor(&displays, Some("DP-2")), Some("DP-2"));
+        assert_eq!(vrr.capable_monitor(&displays, Some("HDMI-1")), Some("DP-1"));
+        assert_eq!(vrr.capable_monitor(&displays, Some("DP-2")), Some("DP-2"));
+        displays.outputs[0].hdr_control = true;
+        assert_eq!(hdr.capable_monitor(&displays, Some("DP-2")), Some("HDMI-1"));
         displays.available = false;
-        assert_eq!(vrr_monitor(&displays, None), None);
+        assert!(!DisplayTargets::new(&displays).includes(vrr));
+        assert!(!DisplayTargets::new(&displays).includes(hdr));
+        assert_eq!(hdr.capable_monitor(&displays, None), None);
+        assert_eq!(vrr.capable_monitor(&displays, None), None);
     }
 
     #[test]
@@ -437,6 +454,8 @@ mod tests {
             ("clock", "datetime", "Automatic date and time"),
             ("flash", "screen-capture", "Flash screen when capturing"),
             ("vrr", "displays", "Variable refresh rate"),
+            ("hdr", "displays", "High dynamic range (HDR)"),
+            ("high dynamic range", "displays", "High dynamic range (HDR)"),
             ("delay", "screen-capture", "Delay before capture (seconds)"),
             ("capture target", "screen-capture", "Capture target"),
             ("audio source", "screen-capture", "Audio"),
@@ -456,6 +475,9 @@ mod tests {
             ("Sound", "audio", ""),
             ("screen codec", "screen-capture", "Advanced"),
             ("power mode", "power", "Power mode"),
+            ("frame pacing", "graphics", "Frame scheduler"),
+            ("nvidia graphics", "graphics", "nvidia"),
+            ("nvidia driver", "graphics", "Install the NVIDIA driver"),
         ] {
             assert_eq!(
                 entries[rank(&entries, q)[0]].destination,
@@ -463,7 +485,7 @@ mod tests {
                 "{q}"
             );
         }
-        for q in ["", "  ", "xyzzy", "hdr", "high dynamic range"] {
+        for q in ["", "  ", "xyzzy"] {
             assert!(rank(&entries, q).is_empty());
         }
         let hits = rank(&entries, "codec");

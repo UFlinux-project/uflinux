@@ -282,13 +282,30 @@ fn volume_icon(percent: f64, muted: bool) -> &'static str {
 }
 
 #[gtk::test]
-#[ignore = "requires a private headless UFlinux session"]
+#[ignore = "requires a fresh UFlinux test session with layer shell access"]
 fn brightness_osd_tracks_the_changed_output() {
-    use std::{
-        io::{BufRead, BufReader, Write},
-        os::unix::net::UnixStream,
-        path::PathBuf,
+    // Start with a single virtual monitor in a fresh UFlinux test session.
+    assert!(
+        gtk4_layer_shell::is_supported(),
+        "run the test binary as /usr/bin/uflinux-desktop in a disposable test image"
+    );
+    let bus = gio::bus_get_sync(gio::BusType::Session, gio::Cancellable::NONE).unwrap();
+    let output = |width: u32, height: u32| {
+        bus.call_sync(
+            Some("org.uflinux.Compositor1"),
+            "/org/uflinux/Compositor1",
+            "org.uflinux.Compositor1",
+            "TestOutput",
+            Some(&(width, height).to_variant()),
+            None,
+            gio::DBusCallFlags::NO_AUTO_START,
+            5000,
+            gio::Cancellable::NONE,
+        )
+        .unwrap();
+        glib::MainContext::default().block_on(glib::timeout_future(Duration::from_millis(250)));
     };
+    output(1280, 720);
 
     let application = gtk::Application::builder()
         .application_id("org.uflinux.TestBrightnessOsd")
@@ -300,8 +317,8 @@ fn brightness_osd_tracks_the_changed_output() {
             &application,
             HotkeyFeedback::Brightness {
                 percent,
-                connector: Some("OSD-SECOND".into()),
-                display: Some("Studio monitor (OSD-SECOND)".into()),
+                connector: Some("Meta-1".into()),
+                display: Some("Studio monitor (Meta-1)".into()),
             },
         );
         glib::MainContext::default().block_on(glib::timeout_future(Duration::from_millis(150)));
@@ -312,39 +329,22 @@ fn brightness_osd_tracks_the_changed_output() {
         let card = current.as_ref().unwrap();
         assert_eq!(
             card.monitor.as_ref().unwrap().connector().as_deref(),
-            Some("OSD-SECOND")
+            Some("Meta-1")
         );
-        assert_eq!(card.display.label(), "Studio monitor (OSD-SECOND)");
+        assert_eq!(card.display.label(), "Studio monitor (Meta-1)");
         card.window.clone()
     };
     update(60.);
     assert!(osd.has_window(&first));
 
-    let socket = PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR").unwrap()).join(format!(
-        "{}.control",
-        std::env::var("WAYLAND_DISPLAY").unwrap()
-    ));
-    let mut stream = UnixStream::connect(socket).unwrap();
-    stream
-        .set_read_timeout(Some(Duration::from_secs(3)))
-        .unwrap();
-    stream
-        .write_all(b"{\"cmd\":\"output_remove\",\"name\":\"OSD-SECOND\"}\n")
-        .unwrap();
-    let mut reply = String::new();
-    BufReader::new(stream).read_line(&mut reply).unwrap();
-    assert_eq!(
-        serde_json::from_str::<serde_json::Value>(&reply).unwrap()["ok"],
-        true
-    );
-    glib::MainContext::default().block_on(glib::timeout_future(Duration::from_millis(250)));
+    output(0, 0);
     assert!(osd.card.borrow().is_none());
     update(65.);
     let current = osd.card.borrow();
     let fallback = current.as_ref().unwrap();
     assert!(fallback.monitor.is_none());
     assert!(fallback.display.is_visible());
-    assert_eq!(fallback.display.label(), "Studio monitor (OSD-SECOND)");
+    assert_eq!(fallback.display.label(), "Studio monitor (Meta-1)");
     drop(current);
     osd.dismiss();
 }

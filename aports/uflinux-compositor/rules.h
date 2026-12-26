@@ -74,9 +74,12 @@ static void navigate_workspace(MetaDisplay *display, const char *action, guint32
 static void workspace_effect(MetaPlugin *plugin, int from, int to, MetaMotionDirection direction)
 {
     UfPlugin *self = (UfPlugin *)plugin;
+    cancel_resizes(self);
     guint ms = self->duration[WORKSPACE];
     meta_plugin_switch_workspace_completed(plugin);
-    if (kiosk || !ms || locked() || from == to) return;
+    // Overview animates its own workspace. Moving the source actors as
+    // well would also move their live copies in the stationary strip.
+    if (kiosk || !ms || locked() || self->activities || from == to) return;
     MetaDisplay *display = meta_plugin_get_display(plugin);
     MetaWorkspace *space = meta_workspace_manager_get_active_workspace(meta_display_get_workspace_manager(display));
     g_autoptr(GList) windows = meta_display_get_tab_list(display, META_TAB_LIST_NORMAL, space);

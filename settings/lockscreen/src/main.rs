@@ -243,12 +243,7 @@ impl Ui {
         let net = network::Panel::new();
         if mode == Mode::Lock {
             let status = gtk::Image::new();
-            for property in ["icon-name", "tooltip-text"] {
-                net.toggle
-                    .bind_property(property, &status, property)
-                    .sync_create()
-                    .build();
-            }
+            net.bind_status(&status);
             header.append(&status);
         } else if mode != Mode::Remote {
             header.append(&net.toggle);
@@ -260,7 +255,7 @@ impl Ui {
         panel.append(&header);
         let stack = gtk::Stack::builder()
             .transition_type(gtk::StackTransitionType::SlideLeftRight)
-            .transition_duration(180)
+            .transition_duration(settings_core::desktop::PAGE_TRANSITION_MS)
             .vexpand(true)
             .build();
         panel.append(&stack);
@@ -487,7 +482,10 @@ fn software_only() -> bool {
 fn main() -> std::process::ExitCode {
     let Some((mode, private)) = options(&std::env::args().skip(1).collect::<Vec<_>>()) else {
         eprintln!(
-            "Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--private]"
+            "{}",
+            tr(
+                "Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--private]"
+            )
         );
         return std::process::ExitCode::FAILURE;
     };
@@ -645,6 +643,7 @@ mod tests {
             ui.cancel();
             ui.net.toggle.emit_clicked();
             assert_eq!(ui.stack.visible_child_name().as_deref(), Some("network"));
+            ui.net.check_preview();
             ui.cancel();
             assert_eq!(ui.stack.visible_child_name().as_deref(), Some("login"));
             root.downcast::<gtk::Window>().unwrap().destroy();

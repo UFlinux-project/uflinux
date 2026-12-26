@@ -35,8 +35,8 @@ PSI_ABSENT = 'CONFIG_PSI'
 # Pss divides a shared page between its sharers, so these sum without double
 # counting, which is what makes a whole-session total mean anything.
 ROLLUP = {'Pss': 'pss_bytes', 'Pss_Anon': 'pss_anon_bytes', 'Pss_File': 'pss_file_bytes',
-          'Pss_Shmem': 'pss_shmem_bytes'}
-FIELDS = ('pss_bytes', 'pss_anon_bytes', 'pss_file_bytes', 'pss_shmem_bytes')
+          'Pss_Shmem': 'pss_shmem_bytes', 'SwapPss': 'swap_pss_bytes'}
+FIELDS = tuple(ROLLUP.values())
 TICKS = os.sysconf('SC_CLK_TCK')
 
 
@@ -195,20 +195,28 @@ def display_configuration():
             owner = path.stat()
         except (OSError, UnicodeError):
             continue
-        raw = subprocess.check_output(['/usr/bin/uflinux-settingsctl', 'status', '--cached'], env=env,
-                                      user=owner.st_uid, group=owner.st_gid, extra_groups=[],
-                                      text=True, timeout=30)
-        state = json.loads(raw)['displays']
-        outputs = sorted((o['name'], o['scale'], o['transform'], o['current'])
-                         for o in state['outputs'] if o['enabled'])
-        if outputs:
-            return {'renderer': state['renderer'], 'outputs': outputs}
+        # The display worker publishes the monitor inventory asynchronously.
+        # Keep probing the cache so the measurement never opens Settings.
+        deadline = time.monotonic() + 15
+        command = ['/usr/bin/uflinux-settingsctl', 'status', '--cached']
+        while True:
+            raw = subprocess.check_output(command, env=env, user=owner.st_uid,
+                                          group=owner.st_gid, extra_groups=[],
+                                          text=True, timeout=30)
+            state = json.loads(raw)['displays']
+            outputs = sorted((o['name'], o['scale'], o['transform'], o['current'])
+                             for o in state['outputs'] if o['enabled'])
+            if outputs:
+                return {'renderer': state['renderer'], 'outputs': outputs}
+            if time.monotonic() >= deadline:
+                break
+            time.sleep(.25)
     raise RuntimeError('No active UFLinux display configuration')
 
 
 def environment():
     """The inputs a set of sessions has to agree on before their figures compare."""
-    packages = subprocess.run(['apk', 'info', '-v'], text=True, stdout=subprocess.PIPE, check=True)
+    packages = subprocess.run(['apk', '--no-network', 'info', '-v'], text=True, stdout=subprocess.PIPE, check=True)
     runlevels = sorted(str(path.relative_to('/etc/runlevels'))
                        for path in Path('/etc/runlevels').glob('*/*'))
     modes = sorted(f'{path.parent.name}={mode}'
@@ -297,7 +305,7 @@ def main():
     owned = sum(row['pss_anon_bytes'] + row['pss_shmem_bytes'] for row in processes)
     result = {
         'accounting_version': 2,
-        'scope': 'whole installed session at the 512 MiB reference size, idle with no input',
+        'scope': 'whole installed session, idle with no input',
         'environment': environment(),
         'idle_seconds': round(elapsed, 3),
         'memory': {'mem_total_bytes': memory['MemTotal'],

@@ -82,8 +82,13 @@ def main():
     binary = os.environ['UFLINUX_DESKTOP_BIN']
 
     if args.input == 'pointer':
-        from compositor_control import _request, primary_size
-        _, height = primary_size()
+        from compositor_control import _request, local_key, primary_size
+        width, height = primary_size()
+        # Establish the virtual seat and activate the screencast away from
+        # the panel. The first absolute motion can be lost during negotiation.
+        local_key("Shift_L")
+        _request(dict(cmd="move", x=width // 2, y=height // 2))
+        time.sleep(.3)
 
     def command(*arguments):
         return subprocess.run([binary, *arguments], capture_output=True, text=True, check=True, timeout=5).stdout
@@ -135,9 +140,19 @@ def main():
         proc = Path('/proc') / str(args.desktop_pid)
         if (proc / 'comm').read_text().strip() != 'uflinux-desktop':
             raise ValueError('Expected the desktop process')
-        pss = next(int(line.split()[1]) for line in (proc / 'smaps_rollup').read_text().splitlines()
-                   if line.startswith('Pss:'))
-        return dict(pss_kib=pss, threads=len(list((proc / 'task').iterdir())),
+        # Other clients opening or closing the same libraries can change
+        # shared PSS. Keep the breakdown alongside the original total gate.
+        fields = {'Pss:': 'pss_kib', 'Pss_Anon:': 'anon_kib',
+                  'Pss_File:': 'file_kib', 'Pss_Shmem:': 'shmem_kib',
+                  'SwapPss:': 'swap_pss_kib'}
+        memory = {}
+        for line in (proc / 'smaps_rollup').read_text().splitlines():
+            key, *values = line.split()
+            if key in fields:
+                memory[fields[key]] = int(values[0])
+        if 'pss_kib' not in memory:
+            raise ValueError('Missing desktop PSS')
+        return dict(memory, threads=len(list((proc / 'task').iterdir())),
                     descriptors=len(list((proc / 'fd').iterdir())))
 
     results = {}

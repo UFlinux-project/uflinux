@@ -37,16 +37,22 @@ menu_visibility() {
 }
 
 boot_arguments() {
-	local mode="$1" word
+	local mode="$1" word smooth=
 	shift
 	# Each argument can contain several kernel options.
 	# shellcheck disable=SC2048
 	for word in $*; do
-		case "$word" in quiet|splash|vt.global_cursor_default=*|loglevel=*|debug_init|plymouth.enable=*|rc_runlevel=*|uflinux.installer=*|mitigations=*) ;; *) printf '%s ' "$word" ;; esac
+		case "$word" in
+		uflinux.smooth_boot=1) smooth=1 ;;
+		uflinux.smooth_boot=*|quiet|splash|vt.global_cursor_default=*|loglevel=*|debug_init|plymouth.enable=*|rc_runlevel=*|uflinux.installer=*|mitigations=*) ;; *) printf '%s ' "$word" ;; esac
 	done
 	printf 'mitigations=%s ' "$(mitigations_policy)"
 	case "$mode" in
-	standard) printf 'quiet splash vt.global_cursor_default=0' ;;
+	standard)
+		printf 'quiet splash vt.global_cursor_default=0'
+		if [ "$smooth" = 1 ] && [ "${variant:-}" != live ]; then
+			printf ' loglevel=1 uflinux.smooth_boot=1'
+		fi ;;
 	debug) printf 'loglevel=7 ignore_loglevel debug_init plymouth.enable=0' ;;
 	tty) printf 'plymouth.enable=0 rc_runlevel=tty' ;;
 	text-installer) printf 'quiet plymouth.enable=0 rc_runlevel=tty uflinux.installer=both' ;;
@@ -91,8 +97,18 @@ grub_entry() {
         if [ "$uflinux_gfx" = 1 ]; then
             set gfxpayload=keep
         else
-            insmod all_video
-            set gfxpayload=1024x768x32,800x600x32,640x480x32,auto,text
+VIDEO
+		# The PC linux loader already pulls in VBE. A legacy VGA adapter
+		# would accept "auto" before VBE can try the 32-bit fallback list.
+		case " $options " in
+			*" uflinux.smooth_boot=1 "*)
+				echo '            set uflinux_prefer_edid=1'
+				echo '            set gfxpayload=auto,1280x800x32,1024x768x32,800x600x32,640x480x32,text' ;;
+			*)
+				echo '            insmod all_video'
+				echo '            set gfxpayload=1024x768x32,800x600x32,640x480x32,auto,text' ;;
+		esac
+		cat <<'VIDEO'
         fi
     elif [ "$grub_platform" = efi ]; then
         set gfxpayload=keep
@@ -159,17 +175,25 @@ if [ "\$uflinux_serial" = 1 ]; then
     terminal_input --append serial
     terminal_output --append serial
 fi
-# Everything that repaints the screen sits behind this one line, which is the
-# only line the Settings helper rewrites. The timeout lives in here too, so a
-# hidden menu loads no font, no video driver and no theme: nothing is drawn
-# between the firmware and the kernel.
-if [ "\$uflinux_menu" = 1 ]; then
-    set timeout=$timeout
 CONFIG
-	if [ "$variant" = live ]; then
-		printf '%s\n' '    set timeout_style=menu'
+	if [ "$variant" != live ]; then
+		cat <<'HIDDEN'
+# Hidden at zero still checks buffered Escape and suppresses GRUB's
+# "Booting" announcement. Shift is available on some input drivers.
+set timeout_style=hidden
+set show_menu=$uflinux_menu
+if keystatus --shift; then
+    set show_menu=1
+fi
+if [ "$show_menu" = 1 ]; then
+HIDDEN
+	else
+		# shellcheck disable=SC2016
+		echo 'if [ "$uflinux_menu" = 1 ]; then'
 	fi
 	cat <<CONFIG
+    set timeout=$timeout
+    set timeout_style=menu
     set uflinux_page=main
     export uflinux_page
     set ui=(\$root)$dir/themes/uflinux

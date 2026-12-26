@@ -3,7 +3,7 @@
 import json
 import platform
 from pathlib import Path
-from compositor_control import headless_key, pointer_click
+from compositor_control import headless_key, pointer_click, pointer_move, primary_size
 import subprocess
 import tempfile
 import time
@@ -76,6 +76,10 @@ children=[]
 unloaded=False
 try:
     wait(lambda s:any(d['name']=='uflinux_alternate' for d in s['outputs']))
+    # On a headless seat the first motion creates the virtual pointer. Let GTK
+    # bind wl_pointer before clicking the newly opened selector.
+    width, height = primary_size()
+    pointer_move(width // 2, height // 2)
     # Exercise the taskbar selector through GTK, including its live selected marker.
     subprocess.run(['uflinux-desktop','--panel','sound','--output','Meta-0'],check=True)
     def accessible_children(item):

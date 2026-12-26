@@ -15,22 +15,18 @@ pub fn apply(choice: &Choice, dark: bool, glass: bool, lock: bool, hc: bool) {
         // previous palette that must be masked on subsequent switches to stock.
         static START: Choice = theme::Preferences::load().choice;
     }
-    let blur = glass && choice.blur && !hc;
-    let mask =
-        !lock && choice.stock() && START.with(|initial| !initial.stock() || initial.accent != 0);
+    let mask = !lock
+        && START.with(|initial| {
+            (initial.transparent(true) && !choice.transparent(glass))
+                || (initial.base() >= 7 && choice.base() < 7)
+                || (choice.stock() && (!initial.stock() || initial.accent != 0))
+        });
     let mut css = if hc {
         String::new()
     } else {
-        choice.live_css(dark, blur, mask)
+        choice.live_css(dark, glass, mask)
     };
     if !lock {
-        if !blur && START.with(|initial| initial.blur) {
-            css.push_str("popover > contents { background-color: var(--popover-bg-color); backdrop-filter: none; }
-                headerbar:not(.flat) { background-color: var(--headerbar-bg-color); backdrop-filter: none; }");
-        }
-        if blur {
-            css.push_str(".uflinux-panel, .uflinux-popup-card, popover.uflinux-popup-surface > contents, .uflinux-notification-card, .uflinux-osd-card {background-color: alpha(var(--window-bg-color), .84); backdrop-filter: blur(12px);}");
-        }
         for (class, p) in [
             ("dark", choice.palette(true)),
             ("light", choice.palette(false)),
@@ -50,9 +46,6 @@ pub fn apply(choice: &Choice, dark: bool, glass: bool, lock: bool, hc: bool) {
             ));
         }
     } else {
-        if blur {
-            css.push_str(".setup-panel.signin {background-color: alpha(var(--window-bg-color), .90); backdrop-filter: blur(12px);}")
-        }
         if !choice.stock() || choice.accent != 0 {
             css.push_str(".signin avatar, .signin avatar > widget, .signin avatar > widget > label {background-color: var(--accent-bg-color);color:var(--accent-fg-color);}")
         }

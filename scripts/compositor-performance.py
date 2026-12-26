@@ -136,6 +136,50 @@ def pressure(root=Path('/proc')):
     return result
 
 
+def frame_diagnostics(lines, begin_us, end_us):
+    """Keep clock decisions separate from actual presentation samples."""
+    outputs = {}
+    labels = {'UF_TIMING': ('presentation_error_us', 'dispatch_lateness_us', 'recovery_left_us'),
+              'UF_WAKE': ('margin_us', 'advance_us')}
+    for line in lines:
+        fields = line.split()
+        if not fields or fields[0] not in labels:
+            continue
+        kind, output, timestamp, *values = fields
+        if begin_us <= int(timestamp) <= end_us:
+            metrics = outputs.setdefault(output, {})
+            for key, value in zip(labels[kind], values, strict=True):
+                metrics.setdefault(key, []).append(int(value))
+    for metrics in outputs.values():
+        for key, values in metrics.items():
+            values.sort()
+            metrics[key] = dict(samples=len(values), median=statistics.median(values),
+                                p99=values[math.ceil(.99*len(values))-1], maximum=values[-1])
+    if not outputs:
+        raise ValueError('No frame diagnostics in measurement interval. Enable UFLINUX_FRAME_TRACE=1')
+    return outputs
+
+
+def frame_scheduler(proc):
+    # Settings can change the active policy after the process starts.
+    try:
+        reply = subprocess.check_output([
+            'gdbus', 'call', '--session', '--dest', 'org.uflinux.Compositor1',
+            '--object-path', '/org/uflinux/Compositor1',
+            '--method', 'org.uflinux.Compositor1.GetFrameScheduler',
+        ], text=True, stderr=subprocess.DEVNULL, timeout=3).strip()
+    except (FileNotFoundError, subprocess.CalledProcessError):
+        # Older compositors only support launch-time selection.
+        entry = next((v for v in (proc / 'environ').read_bytes().split(b'\0')
+                      if v.startswith(b'UFLINUX_FRAME_SCHEDULER=')), b'')
+        mode = entry.partition(b'=')[2].decode(errors='replace')
+        return mode if mode in ('adaptive', 'immediate') else ('mutter' if entry else 'adaptive')
+    for mode in ('adaptive', 'mutter', 'immediate'):
+        if reply == f"('{mode}',)":
+            return mode
+    raise ValueError('Unrecognized compositor frame scheduler')
+
+
 def record(args):
     processes = {'': Path('/proc') / str(args.pid)}
     if args.desktop_pid:
@@ -150,12 +194,7 @@ def record(args):
     renderer = os.environ.get('UFLINUX_RENDERER', '')
     timing = 'adaptive'
     if args.variant in ('baseline', 'candidate'):
-        # The recorder can be started from a shell with different overrides.
-        entry = next((v for v in (processes[''] / 'environ').read_bytes().split(b'\0')
-                      if v.startswith(b'UFLINUX_FRAME_SCHEDULER=')), b'')
-        mode = entry.partition(b'=')[2].decode(errors='replace')
-        if mode in ('mutter', 'adaptive', 'immediate'):
-            timing = mode
+        timing = frame_scheduler(processes[''])
 
     setup = [platform.node(), platform.machine(), platform.release(), args.setup, args.hz,
              args.frames, args.idle, args.scene, os.environ.get('GSK_RENDERER', 'auto'),
@@ -200,7 +239,14 @@ def record(args):
                     job.wait()
                 except ProcessLookupError:
                     job.wait()
-        metric = summarize(measured(rows, args.frames), args.hz)
+        if args.variant in ('baseline', 'candidate') and frame_scheduler(processes['']) != timing:
+            raise ValueError('Frame scheduler changed during measurement')
+        samples = measured(rows, args.frames)
+        metric = summarize(samples, args.hz)
+        if args.timing_log:
+            stamps = [int(line.split()[0]) // 1000 for line in samples if line != 'discarded']
+            with args.timing_log.open(errors='replace') as lines:
+                metric['frame_clocks'] = frame_diagnostics(lines, stamps[0], stamps[-1])
         if args.energy_uj:
             delta = energy_end - energy
             if delta <= 0:
@@ -284,6 +330,8 @@ def paired(reports, change, primary):
             raise ValueError('Require matching named output, setup, 3600 frames and 60 idle seconds')
         if bool(row.get('shell_binary')) != bool(first.get('shell_binary')):
             raise ValueError('Measure the same processes in both variants')
+        if ('frame_clocks' in row) != ('frame_clocks' in first):
+            raise ValueError('Use the same timing diagnostics in both variants')
         if row.get('shell_binary') and not all('shell_' + key in row for key in
                                               ('active_cpu_ms', 'settled_pss_kib', 'idle_cpu', 'idle_pss_kib')):
             raise ValueError('Missing shell counters')
@@ -360,6 +408,7 @@ def main():
     run.add_argument('--hz', type=float, required=True)
     run.add_argument('--setup', required=True, help='GPU, driver, output, mode and scale')
     run.add_argument('--frames', type=int, default=3600)
+    run.add_argument('--timing-log', type=Path, help='Compositor stderr with UFLINUX_FRAME_TRACE=1')
     run.add_argument('--idle', type=int, help='Default 60 s paired, 30 s legacy')
     run.add_argument('--pair', type=int)
     run.add_argument('--desktop-pid', type=int)

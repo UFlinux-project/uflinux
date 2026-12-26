@@ -5,7 +5,7 @@ fn main() {
     println!("cargo::rustc-check-cfg=cfg(uflinux_adwaita)");
     println!("cargo::rustc-cfg=uflinux_adwaita");
     println!("cargo::rustc-check-cfg=cfg(uflinux_setup)");
-    polkit_agent();
+    native_helpers();
     quick_icons();
     println!("cargo:rerun-if-changed=data/icons");
     println!("cargo:rerun-if-changed=data/icons.gresource.xml");

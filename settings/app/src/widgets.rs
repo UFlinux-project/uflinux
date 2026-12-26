@@ -13,6 +13,51 @@ pub use icons::{device_icon, highlight_icon};
 use settings_core::*;
 use std::rc::Rc;
 
+#[cfg(not(uflinux_setup))]
+use crate::app::{PAGES, mark};
+
+#[cfg(not(uflinux_setup))]
+const SIDEBAR_SECTIONS: &[(&str, &[&str])] = &[
+    (
+        mark("Connectivity"),
+        &["network", "bluetooth", "remote-desktop"],
+    ),
+    (
+        mark("Personalization"),
+        &["appearance", "desktop", "tiling", "screen-capture"],
+    ),
+    (
+        mark("Hardware"),
+        &[
+            "displays",
+            "audio",
+            "pointing-devices",
+            "printing",
+            "haptics",
+            "graphics",
+        ],
+    ),
+    (
+        mark("System"),
+        &[
+            "power",
+            "performance",
+            "default-apps",
+            "datetime",
+            "language",
+            "users",
+            "about",
+        ],
+    ),
+];
+
+#[cfg(not(uflinux_setup))]
+fn sidebar_pages() -> impl Iterator<Item = &'static str> {
+    SIDEBAR_SECTIONS
+        .iter()
+        .flat_map(|(_, ids)| ids.iter().copied())
+}
+
 // Where each window's toasts go. The bindings do not expose libadwaita's
 // `AdwToastable` interface, so a toast can only be handed to an
 // `AdwToastOverlay`, and `full_window` puts one around the page area.
@@ -220,55 +265,55 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     view.add_top_bar(&header);
     let search = gtk::SearchEntry::new();
     search.set_placeholder_text(Some(&tr("Search settings")));
-    search.set_width_chars(18);
-    search.set_margin_top(6);
-    search.set_margin_bottom(10);
-    search.set_margin_start(10);
-    search.set_margin_end(10);
+    search.set_width_chars(10);
+    search.set_hexpand(true);
     search.update_property(&[gtk::accessible::Property::Label(&crate::widgets::tr(
         "Search settings",
     ))]);
     let stack = page_stack();
     let navigation = adw::Sidebar::new();
     navigation.set_vexpand(true);
-    let section = adw::SidebarSection::new();
-    for (id, name, _) in crate::app::PAGES {
-        let icon = page_icon(id);
-        let item = adw::SidebarItem::builder()
-            .title(tr(name))
-            .icon_name(icon)
-            .build();
-        if *id == "bluetooth" {
-            app.bluetooth_item.set(Some(&item));
-            item.set_visible(app.state.borrow().bluetooth.available);
+    for &(title, ids) in SIDEBAR_SECTIONS {
+        let section = adw::SidebarSection::new();
+        section.set_title(Some(&tr(title)));
+        for &id in ids {
+            let (_, name, _) = PAGES
+                .iter()
+                .find(|(page, _, _)| *page == id)
+                .expect("sidebar item has a settings page");
+            let item = adw::SidebarItem::builder()
+                .title(tr(name))
+                .icon_name(page_icon(id))
+                .build();
+            if id == "bluetooth" {
+                app.bluetooth_item.set(Some(&item));
+                item.set_visible(app.state.borrow().bluetooth.available);
+            }
+            if id == "haptics" {
+                app.haptics_item.set(Some(&item));
+                item.set_visible(app.state.borrow().haptics.visible());
+            }
+            section.append(item);
         }
-        if *id == "haptics" {
-            app.haptics_item.set(Some(&item));
-            item.set_visible(app.state.borrow().haptics.visible());
-        }
-        section.append(item);
+        navigation.append(section);
     }
-    navigation.append(section);
     navigation.set_selected(0);
     let sidebar_list = gtk::ScrolledWindow::builder()
         .child(&navigation)
         .hscrollbar_policy(gtk::PolicyType::Never)
         .vexpand(true)
         .build();
-    let sidebar_body = gtk::Box::new(gtk::Orientation::Vertical, 0);
-    sidebar_body.append(&search);
     let results = gtk::Stack::new();
     results.set_vhomogeneous(false);
     results.set_hhomogeneous(false);
     results.add_named(&sidebar_list, Some("pages"));
-    sidebar_body.append(&results);
+    results.set_vexpand(true);
     let sidebar_header = adw::HeaderBar::new();
-    sidebar_header.set_show_title(false);
-    sidebar_header.set_visible(false);
+    sidebar_header.set_title_widget(Some(&search));
     let sidebar = adw::ToolbarView::new();
     sidebar.add_css_class("settings-sidebar");
     sidebar.add_top_bar(&sidebar_header);
-    sidebar.set_content(Some(&sidebar_body));
+    sidebar.set_content(Some(&results));
     let sidebar_page = adw::NavigationPage::new(&sidebar, &tr("Settings"));
     let toasts = adw::ToastOverlay::new();
     view.set_content(Some(&stack));
@@ -286,35 +331,49 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     let split = adw::NavigationSplitView::builder()
         .sidebar(&sidebar_page)
         .content(&content_page)
-        .min_sidebar_width(220.0)
-        .max_sidebar_width(280.0)
+        .min_sidebar_width(settings_core::desktop::SIDEBAR_MIN)
+        .max_sidebar_width(settings_core::desktop::SIDEBAR_MAX)
         .show_content(true)
         .build();
     window.set_content(Some(&split));
     window.set_size_request(320, 420);
     let breakpoint = adw::Breakpoint::new(
-        adw::BreakpointCondition::parse("max-width: 720sp").expect("valid breakpoint"),
+        adw::BreakpointCondition::parse(settings_core::desktop::COMPACT_WIDTH)
+            .expect("valid breakpoint"),
     );
     breakpoint.add_setter(&split, "collapsed", Some(&true.to_value()));
-    breakpoint.add_setter(&sidebar_header, "visible", Some(&true.to_value()));
     breakpoint.add_setter(
         &navigation,
         "mode",
         Some(&adw::SidebarMode::Page.to_value()),
     );
     window.add_breakpoint(breakpoint);
+    let sidebar_action = gtk::gio::SimpleAction::new("sidebar", None);
+    let target = split.downgrade();
+    sidebar_action.connect_activate(move |_, _| {
+        if let Some(split) = target.upgrade() {
+            if split.is_collapsed() {
+                split.set_show_content(!split.shows_content());
+            } else if let Some(sidebar) = split.sidebar() {
+                sidebar.child_focus(gtk::DirectionType::TabForward);
+            }
+        }
+    });
+    window.add_action(&sidebar_action);
+    app.application
+        .set_accels_for_action("win.sidebar", &["F9"]);
     register_toasts(&window, &toasts);
     let weak = Rc::downgrade(app);
     let layout = split.downgrade();
     let pages = stack.downgrade();
     navigation.connect_selected_notify(move |navigation| {
-        if let (Some(app), Some(split), Some(stack), Some((id, _, _))) = (
+        if let (Some(app), Some(split), Some(stack), Some(id)) = (
             weak.upgrade(),
             layout.upgrade(),
             pages.upgrade(),
-            crate::app::PAGES.get(navigation.selected() as usize),
+            sidebar_pages().nth(navigation.selected() as usize),
         ) && !split.is_collapsed()
-            && stack.visible_child_name().as_deref() != Some(*id)
+            && stack.visible_child_name().as_deref() != Some(id)
         {
             app.open_page(id);
         }
@@ -322,9 +381,7 @@ pub fn full_window(app: &Rc<App>) -> Shell {
     let weak = Rc::downgrade(app);
     let entry = search.downgrade();
     navigation.connect_activated(move |_, position| {
-        if let (Some(app), Some((id, _, _))) =
-            (weak.upgrade(), crate::app::PAGES.get(position as usize))
-        {
+        if let (Some(app), Some(id)) = (weak.upgrade(), sidebar_pages().nth(position as usize)) {
             if let Some(entry) = entry.upgrade() {
                 entry.set_text("");
             }
@@ -354,7 +411,7 @@ fn page_stack() -> gtk::Stack {
     stack.set_hexpand(true);
     stack.set_vexpand(true);
     stack.set_transition_type(gtk::StackTransitionType::None);
-    for (id, name, _) in crate::app::PAGES {
+    for (id, name, _) in PAGES {
         let placeholder = gtk::Box::new(gtk::Orientation::Vertical, 0);
         stack.add_titled(&placeholder, Some(id), name);
         stack.page(&placeholder).set_visible(true);
@@ -380,14 +437,16 @@ fn stack_connect(
         let Some(name) = stack.visible_child_name() else {
             return;
         };
-        let Some(index) = crate::app::PAGES.iter().position(|(id, _, _)| *id == name) else {
-            return;
-        };
-        if let Some(list) = sidebar.upgrade() {
+        if let Some(list) = sidebar.upgrade()
+            && let Some(index) = sidebar_pages().position(|id| id == name)
+        {
             list.set_selected(index as u32);
         }
-        if let Some(page) = content_page.upgrade() {
-            page.set_title(&tr(crate::app::PAGES[index].1));
+        if let Some(page) = content_page.upgrade()
+            && let Some(child) = stack.visible_child()
+            && let Some(title) = stack.page(&child).title()
+        {
+            page.set_title(&tr(&title));
         }
     });
     let weak = Rc::downgrade(app);
@@ -443,7 +502,6 @@ pub fn page_icon(id: &str) -> &'static str {
         "remote-desktop" => "preferences-desktop-remote-desktop-symbolic",
         "printing" => "printer-symbolic",
         "graphics" => "uflinux-menu-gpu-symbolic",
-        "nvidia" => "applications-graphics-symbolic",
         "about" => "help-about-symbolic",
         _ => "preferences-system-symbolic",
     }

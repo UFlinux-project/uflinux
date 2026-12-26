@@ -4,7 +4,11 @@ description="UFLinux physical power-button handling using BusyBox acpid"
 command="/bin/busybox"
 command_args="acpid -f -p /run/uflinux-acpid.pid -c /etc/uflinux/acpi -a /etc/uflinux/acpid.conf -M /etc/uflinux/acpi.map -l /var/log/uflinux-acpid.log"
 command_background=true
+# BusyBox writes its own PID for Settings. Never let it overwrite OpenRC's.
 pidfile="/run/uflinux-acpid.pid"
+if [ "${supervisor:-}" = supervise-daemon ]; then
+	pidfile="/run/uflinux-acpid-supervisor.pid"
+fi
 start_stop_daemon_args="-g wheel -k 027"
 depend() {
 	need dev localmount dbus elogind

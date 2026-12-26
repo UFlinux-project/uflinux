@@ -247,7 +247,9 @@ pub fn displays(configs: &[OutputConfig], current: &[Output]) -> Result<()> {
             );
         }
         if c.adaptive_sync && !o.adaptive_sync_control {
-            return Err(crate::mark("VRR control is unavailable on this compositor").into());
+            return Err(
+                crate::mark("No Adaptive-Sync modes are available on this connection.").into(),
+            );
         }
     }
     Ok(())

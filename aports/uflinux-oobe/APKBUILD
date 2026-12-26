@@ -2,12 +2,12 @@
 pkgname=uflinux-oobe
 # Keep the distribution version and supersede the former noarch subpackage.
 pkgver=0.1.0
-pkgrel=82
+pkgrel=88
 pkgdesc="UFlinux graphical and console first-boot setup"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
 arch="x86_64 aarch64 riscv64 ppc64le"
-license="GPL-3.0-only"
-makedepends="icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 pkgconf"
+license="GPL-3.0-only AND MIT"
+makedepends="libmnl-dev linux-headers icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 pkgconf"
 checkdepends="icu-data-full xkeyboard-config"
 options="net"
 _workspace_version=0.1.0
@@ -38,7 +38,7 @@ check() {
 }
 package() {
 	# These distribution packages are produced by independent build jobs.
-	depends="uflinux-defaults uflinux-setup-common uflinux-settings-system>=0.1.0-r67 connman-vpn
+	depends="uflinux-defaults uflinux-setup-common>=0.1.0-r117 uflinux-settings-system>=0.1.0-r67 connman-vpn
 		doas sudo shadow util-linux-login
 		greetd uflinux-compositor dbus-x11 elogind icu-data-full xkeyboard-config xkeyboard-config-lang
 		tzdata font-noto-emoji gtk4.0>=4.24 libadwaita>=1.10"
@@ -50,9 +50,12 @@ package() {
 	for program in oobe/data/uflinux-oobe-*; do
 		install -Dm755 "$program" "$pkgdir/usr/libexec/${program##*/}"
 	done
-	for icon in installer/icons/*.svg; do
+	for icon in installer/icons/*.svg installer/icons/*.png; do
 		install -Dm644 "$icon" "$pkgdir/usr/share/uflinux/oobe-icons/${icon##*/}"
 	done
+	install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+	install -Dm644 installer/icons/LICENSE-Craft "$pkgdir/usr/share/licenses/$pkgname/LICENSE-Craft"
 	make -C po/oobe DESTDIR="$pkgdir" install
 }
 

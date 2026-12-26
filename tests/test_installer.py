@@ -137,6 +137,11 @@ class NetworkTransferTests(unittest.TestCase):
 
 
 class InstallerTests(unittest.TestCase):
+    def setUp(self):
+        names = patch.object(installer, "RESERVED_LOGINS", ROOT / "settings/installer-core/reserved-logins")
+        names.start()
+        self.addCleanup(names.stop)
+
     def args(self, target, **overrides):
         return SimpleNamespace(**dict(dict(target=str(target), user="alice", hostname="uflinux", arch="x86_64",
                                           boot_mode="bios", boot_disk=None, dry_run=True), **overrides))
@@ -252,6 +257,21 @@ class InstallerTests(unittest.TestCase):
         with patch.dict(installer.os.environ, {"LANGUAGE": "ca_ES.UTF-8@valencia:C:sr"}, clear=True):
             self.assertEqual(installer.message_codes([]), ["ca@valencia", "ca"])
 
+    def test_setup_and_installer_use_separate_czech_catalogs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            directory = Path(tmp) / "cs/LC_MESSAGES"
+            directory.mkdir(parents=True)
+            for name, source in [("uflinux-oobe", ROOT / "settings/po/oobe/cs.po"),
+                                 ("uflinux-install", PACKAGE.with_name("uflinux-install-cs.po"))]:
+                subprocess.run(["msgfmt", "-o", directory / (name + ".mo"), source], check=True)
+            lookup = installer.message_catalog
+            with patch.dict(installer.os.environ, UFLINUX_INSTALL_LANGUAGES="cs"), \
+                    patch.dict(lookup.__globals__, Path=lambda _: Path(tmp)):
+                self.assertEqual(lookup(["--apply-mounted"]).gettext("Usage:"), "Použití:")
+                catalog = lookup(["--apply-setup"], "uflinux-oobe")
+                self.assertEqual(catalog.gettext("Resume setup with the original user name"),
+                                 "Pokračujte v nastavení s původním uživatelským jménem")
+
     def test_guided_errors_translate_before_substituting_values(self):
         error = installer.InstallError("Expected exactly one mount at {path}", path="/run/target")
         with patch.object(installer, "apply_mounted", side_effect=error), \
@@ -312,6 +332,26 @@ class InstallerTests(unittest.TestCase):
             installer.configure_early_graphics(target, '6-lts', drm)
             self.assertEqual(feature.read_text(), '')
 
+    def test_unbound_display_uses_target_kernel_aliases(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            modules = root / "lib/modules/6-lts"
+            gpu = modules / "kernel/drivers/gpu/drm"
+            gpu.mkdir(parents=True)
+            for name in ("amdgpu", "i915", "xe", "nouveau"):
+                (gpu / f"{name}.ko.zst").touch()
+            pci = root / "sys/bus/pci/devices"
+            for vendor, kind in (("1002", "03"), ("8086", "03"), ("10DE", "04")):
+                device = pci / vendor
+                device.mkdir(parents=True)
+                (device / "modalias").write_text(f"pci:v0000{vendor}d00001111sv00000000bc{kind}sc00i00")
+            (modules / "modules.alias").write_text(
+                "alias pci:v00001002d*bc03* amdgpu\n"
+                "alias pci:v00008086d* i915\nalias pci:v00008086d* xe\n"
+                "alias pci:v000010DEd* nouveau\n")
+            installer.configure_early_graphics(root, "6-lts", root / "sys/class/drm")
+            self.assertEqual((root / "etc/uflinux/early-gpu").read_text(), "amdgpu\n")
+
     def test_live_root_rejected_before_commands(self):
         with patch.object(installer.os, "geteuid", return_value=0), patch.object(installer, "run") as run:
             with self.assertRaises(installer.InstallError):
@@ -320,8 +360,11 @@ class InstallerTests(unittest.TestCase):
 
     def test_reserved_user_rejected(self):
         with patch.object(installer.os, "geteuid", return_value=0):
-            with self.assertRaises(installer.InstallError):
-                installer.preflight(self.args("/mnt", user="live"))
+            for name in ("live", "guest", "nobody", "messagebus", "saned", "games"):
+                with self.subTest(name=name), patch.object(installer, "mounted") as mounted, \
+                        self.assertRaises(installer.InstallError):
+                    installer.preflight(self.args("/mnt", user=name))
+                mounted.assert_not_called()
 
     def test_non_root_rejected(self):
         with patch.object(installer.os, "geteuid", return_value=1000):

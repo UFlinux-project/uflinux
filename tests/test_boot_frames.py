@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from boot_frames import animated, describe
+from boot_frames import animated, describe, transition
 
 
 class BootFrames(unittest.TestCase):
@@ -17,6 +17,15 @@ class BootFrames(unittest.TestCase):
     def test_short_scanout_rejected(self):
         with self.assertRaises(ValueError):
             describe(b'P6\n10 10\n255\nshort')
+
+    def test_transition_ignores_firmware_and_records_later_interruptions(self):
+        black = describe(b"P6\n970 10\n255\n" + bytes(970 * 10 * 3))
+        text = describe(b"P6\n970 10\n255\n" + (b"\xff" * 270 + bytes(880 * 3)) * 10)
+        frames = [dict(black, ms=0), dict(black, ms=500, black=False, spinner=0),
+                  dict(text, ms=520), dict(black, ms=550)]
+        self.assertIsNone(transition(frames[:1]))
+        self.assertEqual(transition(frames), dict(first_spinner_ms=500, pre_splash_black_samples=1,
+                                                black_ms=[550], text_like_ms=[520], max_gap_ms=30))
 
     def test_motion_requires_the_arc_to_move(self):
         def frame(side):

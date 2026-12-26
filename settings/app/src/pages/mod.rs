@@ -34,12 +34,11 @@ pub fn page(app: &Rc<App>, page: &str, parent: &gtk::Box) -> bool {
         "users" => users::page(app, parent),
         "appearance" => preferences::appearance(app, parent),
         "desktop" => desktop::page(app, parent),
-        "graphics" => graphics::page(parent),
+        "graphics" => graphics::page(app, parent),
         "tiling" => tiling::page(app, parent),
         "screen-capture" => screen_capture::page(app, parent),
         "remote-desktop" => remote_desktop::page(app, parent),
         "printing" => printing::page(app, parent),
-        "nvidia" => nvidia::page(app, parent),
         "about" => preferences::about(app, parent),
         _ => return false,
     };

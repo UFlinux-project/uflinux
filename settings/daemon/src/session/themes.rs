@@ -103,7 +103,11 @@ fn host(choice: &Choice, dark: bool, glass: bool) -> Result<()> {
         sheet(&glib::user_config_dir().join(gtk), "gtk.css", &css)?;
     }
     let css = choice.browser_css();
-    sheet(&files::config_dir(), "browser.css", &css)?;
+    sheet(
+        &files::config_dir(),
+        "browser.css",
+        &choice.browser_chrome(glass),
+    )?;
     let internal = if css.is_empty() {
         String::new()
     } else {

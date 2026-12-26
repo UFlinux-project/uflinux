@@ -149,7 +149,7 @@ class DevicePcProfileTests(unittest.TestCase):
         result = self.menu("root=UUID=abc", policy="mitigations=off\nboot_menu=menu\n")
         self.assertIn("set uflinux_menu=1", result)
         self.assertIn("set timeout=5\n", result)
-        self.assertNotIn("set timeout_style=", result)
+        self.assertIn("set timeout=5\n    set timeout_style=menu", result)
 
     def test_an_installed_machine_boots_straight_through_the_boot_loader(self):
         result = self.menu("root=UUID=abc", policy="mitigations=off\nboot_menu=hidden\n")
@@ -157,7 +157,9 @@ class DevicePcProfileTests(unittest.TestCase):
         self.assertIn("set uflinux_menu=0", result)
         # The countdown is only asked for inside the block the line guards, so a
         # hidden menu never sets a video mode and the screen is never repainted.
-        guard = result.index('if [ "$uflinux_menu" = 1 ]; then')
+        self.assertIn("set timeout_style=hidden", result)
+        self.assertIn("if keystatus --shift; then", result)
+        guard = result.index('if [ "$show_menu" = 1 ]; then')
         self.assertLess(result.index("set uflinux_menu=0"), guard)
         self.assertLess(guard, result.index("set timeout=5"))
         self.assertLess(guard, result.index("set gfxmode="))
@@ -199,6 +201,17 @@ class DevicePcProfileTests(unittest.TestCase):
         menu = self.menu("root=UUID=abc", policy="boot_menu=hidden\n")
         self.assertIn('if [ "$uflinux_serial" = 1 ]; then\n    serial --unit=0', menu)
         self.assertNotIn("if serial --unit=0", menu)
+
+    def test_smooth_boot_is_explicit_and_limited_to_installed_graphical_entries(self):
+        flag = "uflinux.smooth_boot=1"
+        for variant in ("installed", "nvidia", "nvdriver-block"):
+            menu = self.menu(f"root=UUID=abc {flag} {flag}", variant=variant)
+            for line in self.command_lines(menu):
+                self.assertEqual(line.count(flag), int("quiet splash" in line))
+                self.assertEqual(line.count("loglevel=1"), line.count(flag))
+            self.assertIn("set gfxpayload=auto,1280x800x32,1024x768x32", menu)
+        self.assertNotIn(flag, self.menu("root=UUID=abc"))
+        self.assertNotIn(flag, self.menu(flag, variant="live"))
 
     def test_graphics_are_handed_to_standard_only(self):
         for variant in ("live", "installed"):

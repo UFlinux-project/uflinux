@@ -107,6 +107,27 @@ fn seed_home() -> Result<()> {
     use glib::UserDirectory::{Music, Pictures, Templates, Videos};
     use std::{fs, path::Path};
     let home = glib::home_dir();
+    let seed = home.join(".uflinux-appearance");
+    if seed.is_file() {
+        let p: desktop::Personalization = theme::read(&seed, 1024)?;
+        if !p.valid() {
+            return Err(mark("Unknown theme or accent").into());
+        }
+        let dir = files::config_dir();
+        if !dir.join("theme.json").exists() {
+            let mut prefs = theme::Preferences::default();
+            prefs.choice.preset = p.theme;
+            files::save_json(&dir.join("theme.json"), &prefs, 0o600)?;
+        }
+        if !dir.join("appearance.json").exists() {
+            let mut a = Appearance::default();
+            a.desktop.layout = p.layout;
+            // load_appearance imports the scheme into GSettings on the session bus.
+            a.color_scheme = if p.light { theme::LIGHT } else { theme::DARK }.into();
+            files::save_json(&dir.join("appearance.json"), &a, 0o600)?;
+        }
+        fs::remove_file(seed).map_err(|e| e.to_string())?;
+    }
     let desktop_marker = home.join(".uflinux-desktop-seed");
     if desktop_marker.is_file() {
         // Consume separately so retrying sample media never restores removed icons.

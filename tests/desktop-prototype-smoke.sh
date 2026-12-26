@@ -22,13 +22,15 @@ if [ "${UFLINUX_TEST_CATALOG:-0}" = 1 ]; then
 fi
 export GSK_RENDERER=cairo G_DEBUG=fatal-criticals
 if [ "${UFLINUX_TEST_FRAME_PROBE:-0}" = 1 ] || [ "${UFLINUX_TEST_RESIDENT_BENCH:-0}" = 1 ]; then export UFLINUX_SETTINGS_BENCH=1; fi
-compositor='' desktop='' watcher='' provider='' fallback=''
+compositor='' desktop='' watcher='' provider='' fallback='' pw='' wp=''
 cleanup() {
     [ -z "$desktop" ] || kill "$desktop" 2>/dev/null || :
     [ -z "$provider" ] || kill "$provider" 2>/dev/null || :
     [ -z "$fallback" ] || kill "$fallback" 2>/dev/null || :
     [ -z "$watcher" ] || kill "$watcher" 2>/dev/null || :
     [ -z "$compositor" ] || kill "$compositor" 2>/dev/null || :
+    [ -z "$wp" ] || kill "$wp" 2>/dev/null || :
+    [ -z "$pw" ] || kill "$pw" 2>/dev/null || :
     wait 2>/dev/null || :
     if [ -n "${UFLINUX_DEBUG_DESKTOP_LOG:-}" ] && [ -f "$XDG_RUNTIME_DIR/desktop.log" ]; then
         cp "$XDG_RUNTIME_DIR/desktop.log" "$UFLINUX_DEBUG_DESKTOP_LOG"
@@ -40,6 +42,10 @@ trap cleanup EXIT HUP INT TERM
 . /usr/libexec/uflinux-headless.sh
 uflinux_headless_start
 if [ "${UFLINUX_TEST_PANEL_INTERACTION:-0}" = 1 ]; then
+    # This fixture has a private runtime directory. The virtual pointer
+    # needs an active PipeWire stream on that same session.
+    pipewire >"$XDG_RUNTIME_DIR/pipewire.log" 2>&1 & pw=$!
+    wireplumber >"$XDG_RUNTIME_DIR/wireplumber.log" 2>&1 & wp=$!
     # The fixture needs a pinned terminal even on a fresh desktop profile.
     export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences"
     mkdir -p "$XDG_CONFIG_HOME/uflinux"
@@ -150,8 +156,7 @@ if [ "${UFLINUX_TEST_PANEL_INTERACTION:-0}" = 1 ]; then
     # Real clicks on the clock popover and the quick-launch buttons, driven
     # over AT-SPI: re-entrant GTK popup teardown used to take the panel down,
     # and each step below fails at the exact click that did it.
-    sh "$(dirname "$0")/build-ui-driver.sh" "$XDG_RUNTIME_DIR/ui-driver"
-    UFLINUX_POINTER_DRIVER="$XDG_RUNTIME_DIR/ui-driver/pointer-driver" UFLINUX_DESKTOP_PID=$desktop \
+    UFLINUX_DESKTOP_PID=$desktop \
         python3 "$(dirname "$0")/desktop-panel-interaction.py"
 fi
 if [ "${UFLINUX_TEST_TASKBAR:-0}" = 1 ]; then

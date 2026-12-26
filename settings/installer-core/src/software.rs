@@ -17,24 +17,26 @@ pub struct Suite {
     pub id: &'static str,
     pub name: &'static str,
     description: &'static str,
-    pub icons: &'static [&'static str],
+    icons: &'static [&'static str],
+    extra: Option<(&'static str, &'static str)>,
 }
 
 impl Suite {
     pub fn description(&self, arch: &str) -> &'static str {
-        if matches!(arch, "x86_64" | "aarch64" | "ppc64le") {
-            match self.id {
-                "video-animation-audio" => {
-                    mark("FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio")
-                }
-                "3d-cad-fabrication" => mark(
-                    "CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender",
-                ),
-                _ => self.description,
-            }
-        } else {
-            self.description
-        }
+        self.extra(arch)
+            .map_or(self.description, |(description, _)| description)
+    }
+
+    pub fn icons(&self, arch: &str) -> impl Iterator<Item = &'static str> {
+        self.icons
+            .iter()
+            .copied()
+            .chain(self.extra(arch).map(|(_, icon)| icon))
+    }
+
+    fn extra(&self, arch: &str) -> Option<(&'static str, &'static str)> {
+        self.extra
+            .filter(|_| matches!(arch, "x86_64" | "aarch64" | "ppc64le"))
     }
 }
 
@@ -43,55 +45,87 @@ pub const SUITES: &[Suite] = &[
         id: "photography-design",
         name: mark("Photography & Design"),
         description: mark("PhotoCraft, LightCraft and VectorCraft"),
-        icons: &["camera-photo-symbolic"],
+        icons: &["photocraft.png", "lightcraft.png", "vectorcraft.png"],
+        extra: None,
     },
     Suite {
         id: "layout-publishing",
         name: mark("Layout and Publishing"),
         description: mark("DesignCraft, FigCraft and PDFCraft"),
-        icons: &["document-print-symbolic"],
+        icons: &["designcraft.png", "figcraft.png", "pdfcraft.png"],
+        extra: None,
     },
     Suite {
         id: "video-animation-audio",
         name: mark("Video, Animation and Audio"),
         description: mark("FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"),
-        icons: &["video-x-generic-symbolic"],
+        icons: &[
+            "filmcraft.png",
+            "anicraft.png",
+            "effectcraft.png",
+            "soundcraft.png",
+            "loopcraft.png",
+        ],
+        extra: Some((
+            mark("FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"),
+            "obs-studio.svg",
+        )),
     },
     Suite {
         id: "3d-cad-fabrication",
         name: mark("3D CAD and Fabrication"),
         description: mark("CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"),
-        icons: &["applications-engineering-symbolic"],
+        icons: &[
+            "cadcraft.png",
+            "solidcraft.png",
+            "stencilcraft.png",
+            "texturecraft.png",
+            "materialcraft.png",
+        ],
+        extra: Some((
+            mark("CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"),
+            "blender.svg",
+        )),
     },
     Suite {
         id: "office-productivity",
         name: mark("Office and Productivity"),
         description: mark("WordCraft, GridCraft, DeckCraft and NoteCraft"),
-        icons: &["x-office-document-symbolic"],
+        icons: &[
+            "wordcraft.png",
+            "gridcraft.png",
+            "deckcraft.png",
+            "notecraft.svg",
+        ],
+        extra: None,
     },
     Suite {
         id: "development",
         name: mark("Development"),
         description: mark("GNOME Builder, Git, GCC, G++, Make and build tools"),
-        icons: &["gnome-builder", "git", "utilities-terminal"],
+        icons: &["gnome-builder.svg", "git.svg", "utilities-terminal.svg"],
+        extra: None,
     },
     Suite {
         id: "htpc",
         name: mark("HTPC"),
         description: mark("Play movies and music with Kodi"),
-        icons: &["kodi"],
+        icons: &["kodi.svg"],
+        extra: None,
     },
     Suite {
         id: "gaming",
         name: mark("Gaming"),
         description: mark("Play and chat with Steam and Discord"),
-        icons: &["steam", "discord"],
+        icons: &["steam.svg", "discord.svg"],
+        extra: None,
     },
     Suite {
         id: "virtualization",
         name: mark("Virtualization"),
         description: mark("Virtual Machine Manager, QEMU, KVM and libvirt"),
-        icons: &["virt-manager", "qemu"],
+        icons: &["virt-manager.svg", "qemu.svg"],
+        extra: None,
     },
 ];
 

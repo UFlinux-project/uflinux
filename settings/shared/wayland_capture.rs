@@ -496,7 +496,7 @@ fn wait(
     loop {
         queue.dispatch_pending(state).map_err(|e| e.to_string())?;
         if cancel.load(Ordering::Relaxed) {
-            return Err("Cancelled".into());
+            return Err(mark("Cancelled").into());
         }
         if ready(state) {
             return Ok(());
@@ -518,7 +518,7 @@ fn wait(
             return Err(std::io::Error::last_os_error().to_string());
         }
         if fd.revents & (libc::POLLERR | libc::POLLHUP | libc::POLLNVAL) != 0 {
-            return Err("Wayland disconnected".into());
+            return Err(mark("Wayland disconnected").into());
         }
         if fd.revents & libc::POLLIN != 0 {
             // Readiness is advisory. A partial Wayland message can leave

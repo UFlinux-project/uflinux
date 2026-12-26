@@ -12,6 +12,8 @@ use std::rc::Rc;
 mod setup_flyout;
 #[cfg(not(uflinux_setup))]
 use super::flyout;
+#[path = "network_link.rs"]
+mod link;
 #[cfg(uflinux_setup)]
 use setup_flyout as flyout;
 use std::{
@@ -634,7 +636,9 @@ fn parse_wireguard(text: &str) -> std::result::Result<(String, BTreeMap<String, 
                 keys.insert(to.to_string(), value.clone());
             }
             None if required => {
-                return Err(tr("The configuration is missing a [Interface] value").to_string());
+                return Err(
+                    flyout::mark("The configuration is missing a [Interface] value").into(),
+                );
             }
             None => {}
         }
@@ -653,13 +657,15 @@ fn parse_wireguard(text: &str) -> std::result::Result<(String, BTreeMap<String, 
             Some(value) => {
                 keys.insert(to.to_string(), value.clone());
             }
-            None if required => return Err("The configuration is missing a [Peer] value".into()),
+            None if required => {
+                return Err(flyout::mark("The configuration is missing a [Peer] value").into());
+            }
             None => {}
         }
     }
     let endpoint = peer
         .get("endpoint")
-        .ok_or("The configuration has no [Peer] Endpoint")?
+        .ok_or(flyout::mark("The configuration has no [Peer] Endpoint"))?
         .clone();
     let (host, port) = match endpoint.strip_prefix('[') {
         Some(rest) => match (rest.find(']'), rest.rsplit_once(':')) {
@@ -674,7 +680,7 @@ fn parse_wireguard(text: &str) -> std::result::Result<(String, BTreeMap<String, 
         },
     };
     if host.is_empty() {
-        return Err("The [Peer] Endpoint has no host".into());
+        return Err(flyout::mark("The [Peer] Endpoint has no host").into());
     }
     if let Some(port) = port {
         keys.insert("WireGuard.EndpointPort".into(), port);
@@ -737,24 +743,24 @@ fn vpn_import(app: &Rc<App>) {
             .unwrap_or_default();
         let result = gio::spawn_blocking(move || {
             let file = fs::File::open(path)
-                .map_err(|_| tr("Cannot read the configuration").to_string())?;
+                .map_err(|_| flyout::mark("Cannot read the configuration").to_owned())?;
             let mut text = String::new();
             file.take(64 * 1024 + 1)
                 .read_to_string(&mut text)
-                .map_err(|_| tr("The configuration must be UTF-8 text").to_string())?;
+                .map_err(|_| flyout::mark("The configuration must be UTF-8 text").to_owned())?;
             if text.len() > 64 * 1024 {
-                return Err(tr("The configuration file is too large").to_string());
+                return Err(flyout::mark("The configuration file is too large").into());
             }
             Ok(text)
         })
         .await
-        .map_err(|_| tr("Cannot read the configuration").to_string());
+        .map_err(|_| flyout::mark("Cannot read the configuration").to_owned());
         let (host, keys) = match result.flatten().and_then(|text| parse_wireguard(&text)) {
             Ok(parsed) => parsed,
             Err(error) => {
                 app.error(
                     &tr("{error}; expected a WireGuard client configuration with [Interface] and [Peer]")
-                        .replace("{error}", &error),
+                        .replace("{error}", &tr(&error)),
                 );
                 return;
             }
@@ -821,9 +827,10 @@ type Shown = Rc<RefCell<BTreeMap<String, Service>>>;
 /// in order to draw it, cost more than drawing the list did.
 fn row_mark(service: &Service) -> String {
     format!(
-        "\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}",
+        "\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}\u{1}{}",
         service.path,
-        service.name,
+        service.display_name(),
+        service.interface,
         service.state,
         service.strength,
         service.favorite,
@@ -864,8 +871,11 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
             return;
         };
         clear(&container);
-        let line = gtk::Box::new(gtk::Orientation::Horizontal, if compact { 8 } else { 12 });
+        let spacing = if compact { 8 } else { 12 };
+        let line = gtk::Box::new(gtk::Orientation::Horizontal, spacing);
         line.add_css_class("settings-row");
+        let identity = gtk::Box::new(gtk::Orientation::Horizontal, spacing);
+        identity.set_hexpand(true);
         let text = column();
         text.set_spacing(3);
         let symbol = if service.kind == "wifi" {
@@ -879,10 +889,10 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
             "network-wired-symbolic"
         };
         let is_connected = connected(&service.state);
-        line.append(&device_icon(symbol, is_connected));
+        identity.append(&device_icon(symbol, is_connected));
         text.set_hexpand(true);
-        let name = flyout::name_label(&service.name);
-        if service.name.is_empty() {
+        let name = flyout::name_label(service.display_name());
+        if service.display_name().is_empty() {
             name.set_text(&tr("Unnamed / hidden network"));
         }
         name.set_xalign(0.);
@@ -905,7 +915,7 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
         let status = {
             let mut parts = vec![];
             match service.state.as_str() {
-                "ready" | "online" => parts.push(tr("Connected").to_string()),
+                "ready" | "online" => {}
                 "association" | "configuration" => parts.push(tr("Connecting…").to_string()),
                 "failure" => parts.push(tr("Connection failed").to_string()),
                 _ if service.favorite => parts.push(tr("Saved").to_string()),
@@ -928,18 +938,43 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
             #[cfg(uflinux_setup)]
             service_status_details(&service, parts)
         };
-        if compact {
-            let subtitle = flyout::label(&status);
-            subtitle.add_css_class("dim-label");
-            #[cfg(not(uflinux_setup))]
-            if address_tooltip.is_some() {
-                subtitle.set_has_tooltip(false);
-            }
-            text.append(&subtitle);
+        let subtitle = if compact {
+            let label = flyout::label(&status);
+            label.add_css_class("dim-label");
+            label
         } else {
-            text.append(&description(&status));
+            description(&status)
+        };
+        if is_connected {
+            link::bind(&subtitle, &service, &status, compact);
         }
-        line.append(&text);
+        text.append(&subtitle);
+        identity.append(&text);
+        let identity: gtk::Widget = identity.upcast();
+        #[cfg(not(uflinux_setup))]
+        let identity = if compact {
+            let details = gtk::Button::builder()
+                .child(&identity)
+                .hexpand(true)
+                .build();
+            details.add_css_class("flat");
+            details.add_css_class("quick-connection");
+            details.update_property(&[
+                gtk::accessible::Property::Label(&name.text()),
+                gtk::accessible::Property::Description(&tr("Connection settings")),
+            ]);
+            let weak = Rc::downgrade(&app);
+            let path = service.path.clone();
+            details.connect_clicked(move |_| {
+                if let Some(app) = weak.upgrade() {
+                    app.open_network_connection(&path);
+                }
+            });
+            details.upcast()
+        } else {
+            identity
+        };
+        line.append(&identity);
         let active =
             ["ready", "online", "association", "configuration"].contains(&service.state.as_str());
         let path = service.path.clone();
@@ -978,9 +1013,8 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
                 let watch = watch.clone();
                 let weak = Rc::downgrade(&app);
                 let path = service.path;
-                line.set_has_tooltip(true);
-                line.set_focusable(true);
-                line.connect_query_tooltip(move |_, _, _, _, tooltip| {
+                identity.set_has_tooltip(true);
+                identity.connect_query_tooltip(move |_, _, _, _, tooltip| {
                     let Some(app) = weak.upgrade() else {
                         return false;
                     };
@@ -1095,8 +1129,7 @@ pub fn list(app: &Rc<App>, parent: &gtk::Box, surface: Surface, compact: bool, k
                 {
                     let primary = watch.primary(service);
                     return format!(
-                        "{mark}\u{1}{}\u{1}{}",
-                        service.interface,
+                        "{mark}\u{1}{}",
                         primary.map(|ip| ip.to_string()).unwrap_or_default()
                     );
                 }
@@ -1256,18 +1289,20 @@ fn hidden_network(app: &Rc<App>) {
     }));
     window.present();
 }
-fn connection(app: &Rc<App>, service: Service) {
+pub(crate) fn connection(app: &Rc<App>, service: Service) {
     let (window, parent) = dialog(
         app,
-        if service.name.is_empty() {
+        if service.display_name().is_empty() {
             flyout::mark("Connection")
         } else {
-            &service.name
+            service.display_name()
         },
     );
     parent.append(&description(&format!(
         "{} · {} · {}",
-        service.interface, service.address, service.state
+        service.interface,
+        service.address,
+        tr(settings_core::network::service_state_label(&service.state))
     )));
     let addresses = crate::widgets::tr(flyout::mark(
         "Current IPv4: {v4}\nCurrent IPv6: {v6}\nDNS: {dns}",
@@ -1487,10 +1522,10 @@ fn connection(app: &Rc<App>, service: Service) {
     forget.connect_clicked({
         let app = app.clone();
         let sheet = window.downgrade();
-        let name = if service.name.is_empty() {
+        let name = if service.display_name().is_empty() {
             service.interface.clone()
         } else {
-            service.name.clone()
+            service.display_name().to_owned()
         };
         move |_| {
             let body = crate::widgets::tr("{network} will be forgotten, along with the password saved for it. You will have to enter that again to reconnect.").replace("{network}", &name);
@@ -1834,9 +1869,9 @@ fn certificate(app: &Rc<App>, parent: &gtk::Box, label: &str) -> Rc<RefCell<Stri
                                 button.set_label(&display);
                             }
                         }
-                        _ => app.error(
+                        _ => app.error(flyout::mark(
                             "Cannot import certificate/key; use a PEM file smaller than 128 KiB",
-                        ),
+                        )),
                     }
                 }
             }

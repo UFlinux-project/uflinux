@@ -1,6 +1,33 @@
 use super::*;
 
+// A PCI device ID alone can cover several Radeon models. libdrm's table
+// distinguishes their revisions without opening the GPU or probing Vulkan.
+fn amd_model<'a>(ids: &'a str, device: &Path) -> Option<&'a str> {
+    let read = |key| {
+        let value = fs::read_to_string(device.join(key)).ok()?;
+        u16::from_str_radix(value.trim().trim_start_matches("0x"), 16).ok()
+    };
+    let id = read("device")?;
+    let revision = read("revision")?;
+    ids.lines().find_map(|line| {
+        let mut fields = line.splitn(3, ',').map(str::trim);
+        if u16::from_str_radix(fields.next()?, 16).ok()? != id
+            || u16::from_str_radix(fields.next()?, 16).ok()? != revision
+        {
+            return None;
+        }
+        fields.next().filter(|name| !name.is_empty())
+    })
+}
+
 pub fn discover(sys: &Path) -> Vec<Device> {
+    static AMD_IDS: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+        fs::read_to_string("/usr/share/libdrm/amdgpu.ids").unwrap_or_default()
+    });
+    discover_with_ids(sys, &AMD_IDS)
+}
+
+pub(super) fn discover_with_ids(sys: &Path, ids: &std::sync::LazyLock<String>) -> Vec<Device> {
     let mut devices = Vec::new();
     for monitor in entries(&sys.join("class/hwmon")) {
         let Ok(path) = monitor.canonicalize() else {
@@ -58,6 +85,10 @@ pub fn discover(sys: &Path) -> Vec<Device> {
             };
             let label = if kind == Kind::Cpu {
                 "APU".into()
+            } else if name == "amdgpu"
+                && let Some(model) = amd_model(ids, path)
+            {
+                model.to_owned()
             } else if let Some(slot) = path
                 .file_name()
                 .and_then(|name| name.to_str())
@@ -94,6 +125,26 @@ pub fn discover(sys: &Path) -> Vec<Device> {
             ) {
                 devices.push(device);
             }
+        }
+    }
+    // Keep identical cards distinguishable without adding a bus address to
+    // every model name in the quick panel.
+    let mut counts = BTreeMap::new();
+    for device in &devices {
+        if device.limit.kind == Kind::Gpu {
+            *counts.entry(device.limit.name.clone()).or_insert(0) += 1;
+        }
+    }
+    for device in &mut devices {
+        if device.limit.kind == Kind::Gpu
+            && counts[&device.limit.name] > 1
+            && let Backend::Sysfs { path, .. } = &device.backend
+            && let Some(slot) = path.ancestors().nth(3).and_then(Path::file_name)
+        {
+            device
+                .limit
+                .name
+                .push_str(&format!(" · {}", slot.to_string_lossy()));
         }
     }
     devices

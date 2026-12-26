@@ -23,9 +23,15 @@ struct feature_record {
 
 static DDCA_Display_Ref *refs;
 
-int monitor_init(void) {
+int monitor_init(int mst) {
     ddca_set_fout(stderr);
-    int rc = ddca_init2("--enable-usb", DDCA_SYSLOG_WARNING, 0, NULL);
+    // Some DP MST hubs require the EDID offset and read in one I2C_RDWR.
+    // In 3.0.2 the named option is build-dependent. Restrict its internal
+    // alias to the verified release so it cannot change meaning on upgrade.
+    DDCA_Ddcutil_Version_Spec v = ddca_ddcutil_version();
+    const char *options = mst && v.major == 3 && v.minor == 0 && v.micro == 2
+        ? "--enable-usb --f30" : "--enable-usb";
+    int rc = ddca_init2(options, DDCA_SYSLOG_WARNING, 0, NULL);
     if (rc) return rc;
     return ddca_get_display_refs(false, &refs);
 }

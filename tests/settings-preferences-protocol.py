@@ -148,8 +148,10 @@ try:
     wait(lambda: call('GetState')['appearance']==wallpaper and showing(wallpaper))
     wait(lambda: any(output['name'] == original['name'] and output['scale'] == original['scale']
                      for output in call('GetState')['displays']['outputs']))
+    # The watcher starts with no inventory. The headless compositor reports
+    # an empty device list once the restarted service reconnects.
+    wait(lambda: call('GetState')['pointing']['devices'] == [])
     current = call('GetState')['pointing']
-    assert current['devices'] is None, current
     assert {kind: {k: v for k, v in values.items() if v is not None}
             for kind, values in current['profiles'].items()} == profiles
     call('Execute', {'action': 'reset-pointing', 'kind': 'mouse'})

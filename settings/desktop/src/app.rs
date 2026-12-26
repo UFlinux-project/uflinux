@@ -49,9 +49,14 @@ pub struct App {
     clock_output: RefCell<Option<String>>,
     tray_output: RefCell<Option<String>>,
     task_output: RefCell<Option<String>>,
-    catalog: RefCell<Option<Rc<crate::catalog::Catalog>>>,
+    pub(crate) swipe: RefCell<Option<gio::SignalSubscription>>,
+    pub(crate) activities: RefCell<Option<Rc<crate::overview::Overview>>>,
+    pub(crate) catalog: RefCell<Option<Rc<crate::catalog::Catalog>>>,
+    pub(crate) search_terms: RefCell<Option<Vec<crate::overview::Terms>>>,
+    pub(crate) grid_store: Rc<crate::overview::GridStore>,
     catalog_epoch: std::cell::Cell<u64>,
     menu_timer: RefCell<Option<glib::SourceId>>,
+    cache_timer: RefCell<Option<glib::SourceId>>,
     app_monitor: gio::AppInfoMonitor,
     trim_scheduled: Rc<std::cell::Cell<bool>>,
 }
@@ -93,6 +98,19 @@ pub fn run() {
                 &css,
                 gtk::STYLE_PROVIDER_PRIORITY_APPLICATION,
             );
+            // Keep the overview's transparent hit areas above the palette's
+            // generic button rules. Colors still resolve from the live theme.
+            let overview = gtk::CssProvider::new();
+            overview.load_from_string(concat!(
+                include_str!("overview/style.css"),
+                "\n",
+                include_str!("panel-controls.css")
+            ));
+            gtk::style_context_add_provider_for_display(
+                &display,
+                &overview,
+                gtk::STYLE_PROVIDER_PRIORITY_USER + 2,
+            );
         }
         let app = Rc::new(App {
             application: application.clone(),
@@ -112,9 +130,14 @@ pub fn run() {
             clock_output: RefCell::new(None),
             tray_output: RefCell::new(None),
             task_output: RefCell::new(None),
+            swipe: Default::default(),
+            activities: Default::default(),
             catalog: RefCell::default(),
+            search_terms: Default::default(),
+            grid_store: Rc::default(),
             catalog_epoch: Default::default(),
             menu_timer: RefCell::default(),
+            cache_timer: Default::default(),
             app_monitor: gio::AppInfoMonitor::get(),
             trim_scheduled: Rc::new(std::cell::Cell::new(false)),
         });
@@ -139,6 +162,7 @@ pub fn run() {
                 app.reload_catalog();
             }
         });
+        app.listen_swipes();
         app.reload_catalog();
         app.panel.replace(Some(Panel::new(&app)));
         // The wallpaper is drawn here rather than by a separate client, so the
@@ -244,6 +268,22 @@ pub fn run() {
             }
         });
         application.add_action(&action);
+        let action = gio::SimpleAction::new("applications", Some(glib::VariantTy::STRING));
+        let weak = Rc::downgrade(&app);
+        action.connect_activate(move |_, v| {
+            if let Some(app) = weak.upgrade() {
+                app.overview(v.and_then(|v| v.str()).unwrap_or_default(), true)
+            }
+        });
+        application.add_action(&action);
+        let action = gio::SimpleAction::new("overview", Some(glib::VariantTy::STRING));
+        let weak = Rc::downgrade(&app);
+        action.connect_activate(move |_, v| {
+            if let Some(app) = weak.upgrade() {
+                app.overview(v.and_then(|v| v.str()).unwrap_or_default(), false)
+            }
+        });
+        application.add_action(&action);
         let action = gio::SimpleAction::new("search", Some(glib::VariantTy::STRING));
         let weak = Rc::downgrade(&app);
         action.connect_activate(move |_, value| {
@@ -333,7 +373,14 @@ pub fn run() {
                 .and_then(|index| args.get(index + 1))
                 .cloned()
                 .unwrap_or_default();
-            app.open_menu(&output, args.iter().any(|s| s == "--search"));
+            if args
+                .iter()
+                .any(|s| s == "--overview" || s == "--applications")
+            {
+                app.overview(&output, args.iter().any(|s| s == "--applications"));
+            } else {
+                app.open_menu(&output, args.iter().any(|s| s == "--search"));
+            }
         }
         glib::ExitCode::SUCCESS
     });
@@ -345,7 +392,10 @@ pub fn run() {
     });
     // Only the primary process holds the application; forwarding clients exit.
     application.run();
-    if let Some(app) = controller.borrow_mut().take() {
+    let app = controller.borrow_mut().take();
+    if let Some(app) = app {
+        app.close_overview();
+        app.grid_store.finish();
         if let Some(menu) = app.menu.borrow_mut().take() {
             menu.shutdown();
         }
@@ -402,12 +452,49 @@ impl App {
             if let Some(panel) = app.panel.borrow().as_ref() {
                 panel.set_catalog(&data);
             }
+            app.search_terms.take();
+            app.grid_store.invalidate();
             app.catalog.replace(Some(data.clone()));
+            if let Some(view) = app.activities.borrow().clone() {
+                view.catalog_changed();
+            }
             if let Some(menu) = app.menu.borrow().as_ref() {
                 menu.set_catalog(data);
             }
             app.report_status();
         });
+    }
+
+    pub(crate) fn expire_overview_cache(self: &Rc<Self>) {
+        if let Some(id) = self.cache_timer.take() {
+            id.remove();
+        }
+        if self.search_terms.borrow().is_none() && !self.grid_store.has_cache() {
+            return;
+        }
+        let weak = Rc::downgrade(self);
+        let closed = Instant::now();
+        let limit = if settings_core::memory::constrained() {
+            60
+        } else {
+            300
+        };
+        self.cache_timer
+            .replace(Some(glib::timeout_add_seconds_local(15, move || {
+                let Some(app) = weak.upgrade() else {
+                    return glib::ControlFlow::Break;
+                };
+                if app.activities.borrow().is_none() {
+                    if closed.elapsed().as_secs() < limit && !settings_core::memory::pressure() {
+                        return glib::ControlFlow::Continue;
+                    }
+                    app.search_terms.take();
+                    app.grid_store.trim();
+                    app.schedule_trim();
+                }
+                app.cache_timer.take();
+                glib::ControlFlow::Break
+            })));
     }
 
     fn ensure_menu(self: &Rc<Self>) {
@@ -429,18 +516,20 @@ impl App {
                 return;
             }
             let weak = weak.clone();
-            let grace = if settings_core::memory::pressure() {
-                30
-            } else if settings_core::memory::constrained() {
+            let hidden = Instant::now();
+            let grace = if settings_core::memory::constrained() {
                 60
             } else {
                 300
             };
             app.menu_timer
-                .replace(Some(glib::timeout_add_seconds_local(grace, move || {
+                .replace(Some(glib::timeout_add_seconds_local(15, move || {
                     let Some(app) = weak.upgrade() else {
                         return glib::ControlFlow::Break;
                     };
+                    if hidden.elapsed().as_secs() < grace && !settings_core::memory::pressure() {
+                        return glib::ControlFlow::Continue;
+                    }
                     if !app.menu.borrow().as_ref().is_some_and(|m| m.can_release()) {
                         return glib::ControlFlow::Continue;
                     }
@@ -459,6 +548,25 @@ impl App {
         self.open_menu(output, false)
     }
     pub fn open_menu(self: &Rc<Self>, output: &str, search: bool) {
+        use settings_core::desktop::Layout;
+        if matches!(
+            self.quick.appearance().desktop.layout,
+            Layout::Gnome | Layout::Ubuntu
+        ) {
+            if search {
+                self.overview_search(output)
+            } else {
+                self.overview(output, true)
+            }
+            return;
+        }
+        let query = self
+            .activities
+            .borrow()
+            .as_ref()
+            .filter(|_| search)
+            .and_then(|view| view.taskbar_query(output));
+        self.close_overview();
         self.ensure_menu();
         self.notifications.set_output(output);
         // Only the other surfaces are closed, and only once this dispatch is
@@ -493,7 +601,7 @@ impl App {
         };
         menu.set_mode(search);
         menu.set_output(output);
-        menu.present();
+        menu.present(query.as_deref());
         self.defer_close(None, None, None, false, true);
     }
     fn prepare_quick(self: &Rc<Self>, panel: &str) {
@@ -511,6 +619,7 @@ impl App {
         }
     }
     pub fn open_quick(self: &Rc<Self>, panel: &str, output: &str) {
+        self.close_overview();
         self.notifications.set_output(output);
         let Some(panel) = settings_ui::app::quick_panel(panel) else {
             return;
@@ -523,6 +632,7 @@ impl App {
         self.report_status();
     }
     pub fn show_clock(&self, clock: &gtk::Popover, output: &str) {
+        self.close_overview();
         if let Some(settings) = self.session_settings.borrow().as_ref() {
             settings.refresh_clock();
         }
@@ -532,6 +642,7 @@ impl App {
         self.report_status();
     }
     pub fn show_tray(&self, tray: &gtk::Popover, output: &str) {
+        self.close_overview();
         self.notifications.set_output(output);
         self.defer_close(None, None, Some(tray), false, false);
         self.tray_output.replace(Some(output.to_string()));
@@ -554,7 +665,13 @@ impl App {
         self.clock_output.replace(None);
         self.report_status();
     }
+    pub fn dismiss_launcher(&self) {
+        if let Some(menu) = self.menu.borrow().as_ref() {
+            menu.hide();
+        }
+    }
     pub fn hide(&self) {
+        self.close_overview();
         self.defer_close(None, None, None, false, false);
         self.schedule_trim();
     }
@@ -632,6 +749,9 @@ impl App {
         if let Some(panel) = self.panel.borrow().as_ref() {
             panel.preferences(prefs);
             panel.set_previews_enabled(appearance.window_previews);
+        }
+        if let Some(view) = self.activities.borrow().as_ref() {
+            view.refresh_preferences(prefs);
         }
         if let Some(background) = self.background.borrow().as_ref() {
             background.set(appearance);
@@ -742,7 +862,14 @@ impl App {
         }
     }
     pub fn open_page(&self, page: &str) {
+        self.open_setting(page, "");
+    }
+    pub fn open_setting(&self, page: &str, target: &str) {
+        self.dismiss_launcher();
         let mut command = std::process::Command::new("uflinux-settings");
+        if !target.is_empty() {
+            command.args(["--target", target]);
+        }
         if let Some(value) = crate::graphics::inherited_adwaita_portal() {
             command.env(crate::graphics::ADWAITA_PORTAL_ENV, value);
         } else {
@@ -756,7 +883,8 @@ impl App {
                     let _ = child.wait();
                 });
             }
-            Err(error) => self.error(
+            Err(error) => self.notifications.report(
+                &crate::tr("Settings"),
                 &crate::tr("Could not open Settings: {error}")
                     .replace("{error}", &error.to_string()),
             ),

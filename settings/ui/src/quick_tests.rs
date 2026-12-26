@@ -58,13 +58,14 @@ fn network_addresses() {
         let subtitle = find(&card, &|widget| {
             widget
                 .downcast_ref::<gtk::Label>()
-                .is_some_and(|label| label.text().contains(address))
+                .is_some_and(|label| label.text().split_once('\n')
+                    .is_some_and(|(status, ip)| !status.is_empty() && ip == address))
         })
         .expect("address in quick subtitle");
-        let row = subtitle.parent().unwrap().parent().unwrap();
-        assert!(row.has_tooltip() && row.is_focusable());
+        let details = subtitle.ancestor(gtk::Button::static_type()).unwrap();
+        assert!(details.has_tooltip() && details.is_focusable());
         let tooltip = glib::Object::new::<gtk::Tooltip>();
-        assert!(row.emit_by_name::<bool>("query-tooltip", &[&0i32, &0i32, &true, &tooltip]));
+        assert!(details.emit_by_name::<bool>("query-tooltip", &[&0i32, &0i32, &true, &tooltip]));
     };
     check("2001:db8::42");
     addressed.network.services[0]
@@ -84,6 +85,7 @@ fn network_addresses() {
     app.receive_snapshot(&addressed);
     stack.set_visible_child_name("ethernet");
     paint("ethernet-address");
+    check_name(&card, "lo");
     // The test uses Linux's real loopback interface to exercise the asynchronous
     // address read and the lifetime of the kernel listener without privileges.
     let linux_loopback = find(&card, &|widget| {
@@ -263,6 +265,67 @@ fn quick_app(application_id: &str) -> Rc<App> {
 
 #[gtk::test]
 #[ignore = "requires a private GTK display and D-Bus session"]
+fn quick_session_actions() {
+    use desktop::Layout;
+    let app = quick_app("org.uflinux.QuickSessionTest");
+    let mut state = fixture();
+    for layout in [
+        Layout::Gnome,
+        Layout::Gate,
+        Layout::Ubuntu,
+        Layout::Uflinux,
+        Layout::Eleven,
+    ] {
+        state.appearance.desktop.layout = layout;
+        app.receive_snapshot(&state);
+        app.open_quick(String::new(), "power");
+        paint(&format!("power-{}", layout.name()));
+        let window = app.quick_window().unwrap().upcast::<gtk::Widget>();
+        for (label, _, method) in crate::SESSION_ACTIONS {
+            let item = find(&window, &|w| {
+                w.downcast_ref::<gtk::Label>()
+                    .is_some_and(|l| l.text() == label)
+            });
+            assert_eq!(
+                item.is_some(),
+                matches!(layout, Layout::Gnome | Layout::Ubuntu),
+                "{layout:?} {label}"
+            );
+            if let Some(item) = item
+                && method != "Suspend"
+            {
+                let button = item
+                    .ancestor(gtk::Button::static_type())
+                    .and_downcast::<gtk::Button>()
+                    .unwrap();
+                // Exercise confirmation even on CI machines without login1.
+                button.emit_clicked();
+                paint("power-confirm");
+                let cancel = find(&window, &|w| {
+                    w.downcast_ref::<gtk::Button>()
+                        .is_some_and(|b| b.label().as_deref() == Some("Cancel"))
+                })
+                .and_downcast::<gtk::Button>()
+                .unwrap();
+                assert!(cancel.is_focus());
+                assert!(
+                    find(&window, &|w| w.has_css_class("destructive-action")
+                        && w.downcast_ref::<gtk::Button>()
+                            .is_some_and(|b| b.label().as_deref() == Some(label)))
+                    .is_some()
+                );
+                cancel.emit_clicked();
+                paint("power-cancelled");
+                assert!(button.is_mapped());
+                assert!(app.quick_window().is_some());
+            }
+        }
+        app.hide_quick();
+    }
+}
+
+#[gtk::test]
+#[ignore = "requires a private GTK display and D-Bus session"]
 fn quick_power_limits() {
     use settings_core::power_limits::{Request, Status};
 
@@ -413,6 +476,8 @@ fn quick_panels() {
             "{panel} {original:?}"
         );
         let header = find(&card, &|w| w.has_css_class("quick-header")).unwrap();
+        let top = header.compute_bounds(&card).unwrap().y();
+        assert!(top <= 8., "{panel} header starts at {top}");
         assert!(find(&header, &|w| w.has_css_class("circular")).is_some());
         if panel == "network" || panel == "bluetooth" {
             assert!(find(&header, &|w| w.is::<gtk::Switch>()).is_some());

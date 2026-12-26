@@ -37,17 +37,17 @@ fn sender(header: &Header<'_>) -> fdo::Result<String> {
         .ok_or_else(|| fdo::Error::Failed("Missing sender".into()))
 }
 
-fn prompt(app: &str, parent: String, title: &str, body: String, grant: &str) -> AccessUi {
+fn prompt(app: &str, parent: String, title: String, body: String, grant: String) -> AccessUi {
     AccessUi {
         app_id: app.into(),
         parent_window: parent,
         activation_token: None,
-        title: tr(title),
+        title,
         subtitle: app.into(),
         body,
         modal: true,
         deny_label: Some(tr("Cancel")),
-        grant_label: Some(tr(grant)),
+        grant_label: Some(grant),
         icon: None,
         choices: None,
     }
@@ -74,11 +74,11 @@ impl Screenshot {
         let request = prompt(
             &app_id,
             parent_window,
-            "Share a screenshot?",
+            tr("Share a screenshot?"),
             tr(
                 "The app will receive an image of your primary display, including any visible windows.",
             ),
-            "Share Screenshot",
+            tr("Share Screenshot"),
         );
         Ok(run_request(
             server,
@@ -503,9 +503,9 @@ impl Shortcuts {
         let request = prompt(
             &app,
             parent_window,
-            "Allow global shortcuts?",
+            tr("Allow global shortcuts?"),
             body,
-            "Allow",
+            tr("Allow"),
         );
         let approved: Reply =
             run_request(server, self.manager.clone(), &app, &sender, handle, async {

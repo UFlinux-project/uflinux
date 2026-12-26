@@ -22,9 +22,11 @@ def wait_for_priority(pids, expected):
 
 
 def desktop_pids(name):
-    for path in Path("/proc").glob("[0-9]*/comm"):
+    # comm truncates uflinux-compositor to 15 bytes, the same prefix as
+    # its shell wrapper. Check the actual executable for the desktop rules.
+    for path in Path("/proc").glob("[0-9]*/exe"):
         try:
-            if path.read_text().strip() == name:
+            if path.readlink().name == name:
                 yield int(path.parent.name)
         except (FileNotFoundError, ProcessLookupError):
             pass

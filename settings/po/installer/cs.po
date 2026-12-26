@@ -24,6 +24,9 @@ msgstr "Požadavek instalátoru je příliš velký"
 msgid "Another UFlinux installation is already running"
 msgstr "Jiná instalace UFlinuxu již probíhá"
 
+msgid "Drive is in use"
+msgstr "Disk se používá"
+
 msgid "Unsupported drive"
 msgstr "Nepodporovaný disk"
 
@@ -32,9 +35,6 @@ msgstr "Disk je pouze pro čtení"
 
 msgid "Drive contains mounted filesystems or live media"
 msgstr "Disk obsahuje připojené souborové systémy nebo živé médium"
-
-msgid "Drive is in use"
-msgstr "Disk se používá"
 
 msgid "Could not verify drive availability"
 msgstr "Dostupnost disku nelze ověřit"
@@ -194,6 +194,15 @@ msgstr "Rozložení klávesnice"
 msgid "Account"
 msgstr "Účet"
 
+msgid "Personalize your desktop"
+msgstr "Přizpůsobte si plochu"
+
+msgid "Light"
+msgstr "Světlý"
+
+msgid "Dark"
+msgstr "Tmavý"
+
 msgid "None"
 msgstr "Žádné"
 
@@ -299,15 +308,6 @@ msgstr "Přeskočený software"
 msgid "Could not install optional software"
 msgstr "Volitelný software se nepodařilo nainstalovat"
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr ""
-"FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft a OBS Studio"
-
-msgid ""
-"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr ""
-"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft a Blender"
-
 msgid "Photography & Design"
 msgstr "Fotografie a design"
 
@@ -326,11 +326,19 @@ msgstr "Video, animace a zvuk"
 msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
 msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft a LoopCraft"
 
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft a OBS Studio"
+
 msgid "3D CAD and Fabrication"
 msgstr "3D CAD a výroba"
 
 msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
 msgstr "CADCraft, SolidCraft, StencilCraft, TextureCraft a MaterialCraft"
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
+msgstr ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft a Blender"
 
 msgid "Office and Productivity"
 msgstr "Kancelář a produktivita"
@@ -421,6 +429,15 @@ msgstr "Heslo"
 
 msgid "Repeat password"
 msgstr "Zopakujte heslo"
+
+msgid "Desktop layout"
+msgstr "Rozložení plochy"
+
+msgid "Theme"
+msgstr "Motiv"
+
+msgid "Color mode"
+msgstr "Režim barev"
 
 msgid "No"
 msgstr "Ne"
@@ -1048,6 +1065,12 @@ msgstr "Vyžadováno ověření"
 msgid "Invalid desktop preferences"
 msgstr "Neplatné předvolby pracovní plochy"
 
+msgid "Invalid window rule"
+msgstr "Neplatné pravidlo pro okno"
+
+msgid "Invalid or duplicate keyboard shortcut"
+msgstr "Neplatná nebo duplicitní klávesová zkratka"
+
 msgid "Missing parent directory"
 msgstr "Chybí nadřazená složka"
 
@@ -1182,6 +1205,15 @@ msgstr "Baterie {percent}% · nenabíjí se"
 
 msgid "Battery level unavailable"
 msgstr "Úroveň baterie není dostupná"
+
+msgid "This setting is unavailable for this device type"
+msgstr "Toto nastavení není pro tento typ zařízení dostupné"
+
+msgid "Pointer speed is out of range"
+msgstr "Rychlost ukazatele je mimo povolený rozsah"
+
+msgid "Scroll speed is out of range"
+msgstr "Rychlost posouvání je mimo povolený rozsah"
 
 msgid "Incomplete split"
 msgstr "Rozdělení není dokončené"
@@ -1330,6 +1362,12 @@ msgstr "Neplatné měřítko, orientace nebo pozice displeje"
 msgid "Choose an advertised display mode"
 msgstr "Zvolte nabízený režim displeje"
 
+msgid "Turn off 6-bit color before enabling HDR"
+msgstr "Před zapnutím HDR vypněte 6bitové barvy"
+
+msgid "The requested color mode is unavailable on this display"
+msgstr "Požadovaný barevný režim není na tomto displeji dostupný"
+
 msgid "VRR control is unavailable on this compositor"
 msgstr "Ovládání VRR není na tomto kompozitoru dostupné"
 
@@ -1472,6 +1510,9 @@ msgstr "Služba Nastavení již běží"
 msgid "PC setup is not pending"
 msgstr "Není čekající příprava počítače"
 
+msgid "Could not read the graphics driver boot kernel version"
+msgstr "Nepodařilo se přečíst verzi zaváděcího jádra grafického ovladače"
+
 msgid "Preparing the NVIDIA initramfs requires root on x86_64"
 msgstr "Příprava initramfs NVIDIA vyžaduje root na x86_64"
 
@@ -1483,6 +1524,9 @@ msgstr "Neplatná služba nebo cesta položky"
 
 msgid "Invalid initramfs path"
 msgstr "Neplatná služba nebo cesta položky"
+
+msgid "Missing graphics driver initramfs"
+msgstr "Chybí initramfs grafického ovladače"
 
 msgid "Migrating NVIDIA boot entries requires root"
 msgstr "Migrace záznamů zavádění NVIDIA vyžaduje root"
@@ -1501,6 +1545,20 @@ msgstr "Generátor nabídky zavádění nevytvořil žádné záznamy"
 
 msgid "The package database is unreadable"
 msgstr "Databáze balíčků je nečitelná"
+
+msgid "Graphics driver switching requires an installed x86_64 system"
+msgstr "Přepínání grafických ovladačů vyžaduje nainstalovaný systém x86_64"
+
+msgid "NVIDIA does not support every detected NVIDIA graphics card"
+msgstr "Ovladač NVIDIA nepodporuje všechny zjištěné grafické karty NVIDIA"
+
+msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
+msgstr "NVDRIVER zatím nebyl ověřen pro všechny zjištěné grafické karty NVIDIA"
+
+msgid ""
+"The selected graphics driver is temporarily unavailable from the package "
+"repository"
+msgstr "Vybraný ovladač grafiky je dočasně nedostupný v repozitáři balíčků"
 
 msgid "The NVIDIA Standard boot entry could not be found"
 msgstr "Záznam zavádění NVIDIA Standard nebyl nalezen"
@@ -1604,6 +1662,39 @@ msgstr "Nelze zjistit, kdo brání uspání systému"
 
 msgid "A running application is blocking this power action"
 msgstr "Běžící aplikace blokuje tuto akci napájení"
+
+msgid "The driver refused the power limit"
+msgstr "Ovladač odmítl změnu limitu příkonu"
+
+msgid "Could not read back the power limit"
+msgstr "Nastavený limit příkonu se nepodařilo přečíst"
+
+msgid "The hardware did not keep the requested power limit"
+msgstr "Hardware nezachoval požadovaný limit příkonu"
+
+msgid "Power limits are busy"
+msgstr "Právě se zpracovává požadavek na změnu limitu příkonu"
+
+msgid "This power limit is no longer available"
+msgstr "Tento limit příkonu již není dostupný"
+
+msgid "There is no original power limit to restore"
+msgstr "Není uložena žádná původní hodnota limitu příkonu"
+
+msgid "The requested power limit is outside the adjustable range"
+msgstr "Požadovaný limit příkonu je mimo nastavitelný rozsah"
+
+msgid "Could not save the original power limit"
+msgstr "Původní limit příkonu se nepodařilo uložit"
+
+msgid "The power management tool failed"
+msgstr "Nástroj pro správu příkonu selhal"
+
+msgid "The power management tool timed out"
+msgstr "Vypršel časový limit nástroje pro správu příkonu"
+
+msgid "The Ryzen SMU driver is unavailable"
+msgstr "Ovladač Ryzen SMU není dostupný"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Testovací stránka CUPS v tomto obrazu chybí"
@@ -1719,74 +1810,8 @@ msgstr ""
 msgid "Install UFlinux on this computer"
 msgstr "Nainstalovat UFlinux do tohoto počítače"
 
-msgid "This setting is unavailable for this device type"
-msgstr "Toto nastavení není pro tento typ zařízení dostupné"
+msgid "Use defaults"
+msgstr "Použít výchozí nastavení"
 
-msgid "Pointer speed is out of range"
-msgstr "Rychlost ukazatele je mimo povolený rozsah"
-
-msgid "Scroll speed is out of range"
-msgstr "Rychlost posouvání je mimo povolený rozsah"
-
-msgid "Could not read the graphics driver boot kernel version"
-msgstr "Nepodařilo se přečíst verzi zaváděcího jádra grafického ovladače"
-
-msgid "Missing graphics driver initramfs"
-msgstr "Chybí initramfs grafického ovladače"
-
-msgid "Graphics driver switching requires an installed x86_64 system"
-msgstr "Přepínání grafických ovladačů vyžaduje nainstalovaný systém x86_64"
-
-msgid "NVIDIA does not support every detected NVIDIA graphics card"
-msgstr "Ovladač NVIDIA nepodporuje všechny zjištěné grafické karty NVIDIA"
-
-msgid "NVDRIVER has not been qualified for every detected NVIDIA graphics card"
-msgstr "NVDRIVER zatím nebyl ověřen pro všechny zjištěné grafické karty NVIDIA"
-
-msgid "The selected graphics driver is temporarily unavailable from the package repository"
-msgstr "Vybraný ovladač grafiky je dočasně nedostupný v repozitáři balíčků"
-
-msgid "The driver refused the power limit"
-msgstr "Ovladač odmítl změnu limitu příkonu"
-
-msgid "Could not read back the power limit"
-msgstr "Nastavený limit příkonu se nepodařilo přečíst"
-
-msgid "The hardware did not keep the requested power limit"
-msgstr "Hardware nezachoval požadovaný limit příkonu"
-
-msgid "Power limits are busy"
-msgstr "Právě se zpracovává požadavek na změnu limitu příkonu"
-
-msgid "This power limit is no longer available"
-msgstr "Tento limit příkonu již není dostupný"
-
-msgid "There is no original power limit to restore"
-msgstr "Není uložena žádná původní hodnota limitu příkonu"
-
-msgid "The requested power limit is outside the adjustable range"
-msgstr "Požadovaný limit příkonu je mimo nastavitelný rozsah"
-
-msgid "Could not save the original power limit"
-msgstr "Původní limit příkonu se nepodařilo uložit"
-
-msgid "The power management tool failed"
-msgstr "Nástroj pro správu příkonu selhal"
-
-msgid "The power management tool timed out"
-msgstr "Vypršel časový limit nástroje pro správu příkonu"
-
-msgid "The Ryzen SMU driver is unavailable"
-msgstr "Ovladač Ryzen SMU není dostupný"
-
-msgid "Invalid window rule"
-msgstr "Neplatné pravidlo pro okno"
-
-msgid "Invalid or duplicate keyboard shortcut"
-msgstr "Neplatná nebo duplicitní klávesová zkratka"
-
-msgid "Turn off 6-bit color before enabling HDR"
-msgstr "Před zapnutím HDR vypněte 6bitové barvy"
-
-msgid "The requested color mode is unavailable on this display"
-msgstr "Požadovaný barevný režim není na tomto displeji dostupný"
+msgid "Dark mode with the UFlinux layout and theme"
+msgstr "Tmavý režim s rozložením a motivem UFlinux"

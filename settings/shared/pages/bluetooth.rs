@@ -412,7 +412,7 @@ pub fn build(app: &Rc<App>, root: &gtk::Box, surface: Surface) {
                 ));
             }
             for t in &b.transfers {
-                let text = format!("{} · {}", t.name, t.status);
+                let text = format!("{} · {}", t.name, tr(&t.status));
                 if quick {
                     transfers.append(&flyout::label(&text));
                 } else {

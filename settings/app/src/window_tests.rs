@@ -108,7 +108,7 @@ fn settings_power_limits() {
 #[test]
 #[ignore = "requires a private GTK display"]
 fn settings_window() {
-    use adw::prelude::{AdwApplicationWindowExt, AdwDialogExt, AlertDialogExt};
+    use adw::prelude::{AdwApplicationWindowExt, AdwDialogExt, AlertDialogExt, SidebarItemExt};
 
     gettextrs::setlocale(gettextrs::LocaleCategory::LcAll, "");
     adw::init().unwrap();
@@ -222,6 +222,7 @@ fn settings_window() {
             x: index as i32 * 1920,
             scale: 1.0,
             adaptive_sync_control: name == "DP-1",
+            hdr_control: name == "HDMI-1",
             current: Some(mode.clone()),
             modes: vec![mode.clone()],
             ..Default::default()
@@ -249,14 +250,37 @@ fn settings_window() {
         ..Default::default()
     });
     app.create_full("network");
-    if std::env::var_os("TEST_NARROW").is_some() {
-        app.parent().unwrap().set_default_size(420, 620);
+    let window = app.parent().unwrap();
+    let sidebar = widgets::find_widget::<adw::Sidebar>(window.upcast_ref()).unwrap();
+    assert_eq!(sidebar.sections().n_items(), 4);
+    assert_eq!(sidebar.items().n_items() as usize, PAGES.len());
+    for (index, category) in ["Connectivity", "Personalization", "Hardware", "System"]
+        .into_iter()
+        .enumerate()
+    {
+        assert_eq!(
+            sidebar.section(index as u32).unwrap().title(),
+            Some(widgets::tr(category))
+        );
     }
+    if std::env::var_os("TEST_NARROW").is_some() {
+        window.set_default_size(420, 620);
+    }
+    let settings_window = window.downcast_ref::<adw::ApplicationWindow>().unwrap();
+    let wifi = &snapshot.network.services[0];
+    app.open_network_connection(&wifi.path);
+    assert!(settings_window.visible_dialog().is_none());
+    app.receive_snapshot(&snapshot);
+    settle();
+    let dialog = settings_window.visible_dialog().unwrap();
+    assert_eq!(dialog.title(), wifi.display_name());
+    assert!(dialog.close());
+    settle();
     let directory = std::env::var_os("UFLINUX_SETTINGS_SCREENSHOTS");
     for scheme in [theme::DARK, theme::LIGHT] {
         snapshot.appearance.color_scheme = scheme.into();
         app.receive_snapshot(&snapshot);
-        for &(page, _, _) in PAGES {
+        for &(page, title, _) in PAGES {
             if page == "haptics" {
                 continue;
             } // Covered separately with a connected fixture.
@@ -265,6 +289,10 @@ fn settings_window() {
             settle();
             let stack = app.stack.borrow().clone().unwrap();
             assert_eq!(stack.visible_child_name().as_deref(), Some(page));
+            assert_eq!(
+                sidebar.selected_item().unwrap().title(),
+                Some(widgets::tr(title))
+            );
             let root = stack.visible_child().unwrap();
             let reveal = |target| {
                 app.destination
@@ -291,6 +319,29 @@ fn settings_window() {
                 reveal("ethernet");
                 assert_eq!(tabs.visible_child_name().as_deref(), Some("ethernet"));
                 let mut network_change = snapshot.clone();
+                network_change.network.services.push(Service {
+                    path: "/net/connman/service/ethernet_test".into(),
+                    kind: "ethernet".into(),
+                    name: "Wired".into(),
+                    interface: "eth0".into(),
+                    state: "online".into(),
+                    ..Default::default()
+                });
+                app.receive_snapshot(&network_change);
+                settle();
+                check_name(&root, "eth0");
+                network_change.network.services.last_mut().unwrap().interface = "enp1s0".into();
+                app.receive_snapshot(&network_change);
+                settle();
+                check_name(&root, "enp1s0");
+                tabs.set_visible_child_name("wifi");
+                app.open_network_connection("/net/connman/service/ethernet_test");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("ethernet"));
+                let dialog = settings_window.visible_dialog().unwrap();
+                assert_eq!(dialog.title(), "enp1s0");
+                assert!(dialog.close());
+                settle();
+                network_change.network.services.pop();
                 network_change
                     .network
                     .technologies
@@ -392,11 +443,20 @@ fn settings_window() {
                 assert_eq!(tabs.visible_child_name().as_deref(), Some("HDMI-1"));
                 reveal("Variable refresh rate");
                 assert_eq!(tabs.visible_child_name().as_deref(), Some("DP-1"));
+                reveal("High dynamic range (HDR)");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("HDMI-1"));
+                reveal("Variable refresh rate");
                 let mut unplugged = snapshot.clone();
                 unplugged.displays.outputs.pop();
                 app.receive_snapshot(&unplugged);
                 assert_eq!(tabs.visible_child_name().as_deref(), Some("HDMI-1"));
                 assert!(!switcher.is_mapped());
+                assert!(
+                    find(&root, &|w| w
+                        .downcast_ref::<adw::PreferencesRow>()
+                        .is_some_and(|row| row.title() == "Variable refresh rate"))
+                    .is_none()
+                );
                 app.receive_snapshot(&snapshot);
                 assert_eq!(tabs.visible_child_name().as_deref(), Some("HDMI-1"));
             }
@@ -579,7 +639,36 @@ fn settings_window() {
                 );
                 settle();
             }
-            if page == "nvidia" {
+            if page == "graphics" {
+                reveal("Frame scheduler");
+                let scheduler = find(&root, &|widget| {
+                    widget
+                        .downcast_ref::<adw::ComboRow>()
+                        .is_some_and(|row| row.title() == "Frame scheduler")
+                })
+                .and_downcast::<adw::ComboRow>()
+                .unwrap();
+                assert_eq!(scheduler.selected(), 0);
+                assert_eq!(scheduler.model().unwrap().n_items(), 3);
+                for mode in [1, 2, 0] {
+                    actions.borrow_mut().clear();
+                    scheduler.set_selected(mode);
+                    settle();
+                    assert!(actions.borrow().iter().any(|a| matches!(a,
+                        Action::SetAppearance { appearance } if appearance.desktop.frame_scheduler == mode
+                    )));
+                }
+                let tabs = check_switcher(&root, &["applications", "nvidia"])
+                    .stack()
+                    .unwrap();
+                reveal("NVIDIA graphics cards");
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("nvidia"));
+                assert!(find(&root, &|widget| widget.has_css_class("search-target")).is_some());
+                tabs.set_visible_child_name("applications");
+                app.open_page("nvidia");
+                settle();
+                assert_eq!(stack.visible_child_name().as_deref(), Some("graphics"));
+                assert_eq!(tabs.visible_child_name().as_deref(), Some("nvidia"));
                 assert!(
                     find(&root, &|widget| widget
                         .downcast_ref::<adw::SwitchRow>()
@@ -1451,14 +1540,22 @@ fn theme_gallery() {
             issues.borrow_mut().push(e.to_string());
         }
     });
+    let effect = find(root, &|w| {
+        w.downcast_ref::<adw::SwitchRow>()
+            .is_some_and(|r| r.title() == "Blur and transparency")
+    })
+    .and_downcast::<adw::SwitchRow>()
+    .unwrap();
     for dark in [true, false] {
         state.appearance.color_scheme = if dark { theme::DARK } else { theme::LIGHT }.into();
-        for id in (0..7).rev() {
+        for id in (0..theme::NAMES.len() as u8).rev() {
             state.theme.choice.preset = id;
-            state.theme.choice.blur = id != 0;
+            state.theme.choice.blur = id != 0 && id < 8;
             provider.load_from_string(&state.theme.choice.gtk_css(dark, true, true));
             app.receive_snapshot(&state);
             assert_eq!(nord.is_active(), id == 1);
+            assert_eq!(effect.is_sensitive(), id < 8);
+            assert_eq!(effect.is_active(), id != 0);
         }
     }
     assert!(errors.borrow().is_empty(), "{:?}", errors.borrow());
@@ -1472,6 +1569,23 @@ fn theme_gallery() {
     settle();
     let dialog = window.visible_dialog().unwrap();
     assert_eq!(dialog.title(), "Custom theme");
+    let level = find(dialog.upcast_ref(), &|w| {
+        w.downcast_ref::<adw::SpinRow>()
+            .is_some_and(|row| row.title() == "Sidebar transparency (%)")
+    })
+    .and_downcast::<adw::SpinRow>()
+    .unwrap();
+    assert_eq!(level.value(), 20.);
+    level.set_value(45.);
+    assert_eq!(level.value(), 45.);
+    find(dialog.upcast_ref(), &|w| {
+        w.downcast_ref::<gtk::Button>()
+            .is_some_and(|b| b.label().as_deref() == Some("Reset transparency levels"))
+    })
+    .and_downcast::<gtk::Button>()
+    .unwrap()
+    .emit_clicked();
+    assert_eq!(level.value(), 20.);
     dialog.close();
     settle();
     app.open_page("users");
@@ -1490,4 +1604,83 @@ fn theme_gallery() {
     adw::prelude::ActionRowExt::activate(&login);
     settle();
     assert_eq!(window.visible_dialog().unwrap().title(), "Sign-in theme");
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn enable_display_with_only_one_advertised_mode() {
+    adw::init().unwrap();
+    let application = gtk::Application::builder()
+        .application_id("org.uflinux.TestReviewDisplay")
+        .build();
+    application.register(gio::Cancellable::NONE).unwrap();
+    let mut app = App::for_desktop(&application);
+    Rc::get_mut(&mut app).unwrap().desktop_mode = false;
+    let writes = Rc::new(RefCell::new(None));
+    let requests = writes.clone();
+    app.local_action.replace(Some(Rc::new(move |action| {
+        if let Action::ApplyDisplays { outputs, .. } = action {
+            requests.replace(Some(outputs));
+        }
+        Box::pin(async move { Ok(serde_json::Value::Null) })
+    })));
+    let mut snapshot = test_snapshot::fixture();
+    snapshot.displays.available = true;
+    let mode = Mode {
+        width: 1920,
+        height: 1080,
+        refresh: 60000,
+        preferred: true,
+    };
+    snapshot.displays.outputs = ["DP-1", "HDMI-1"]
+        .into_iter()
+        .enumerate()
+        .map(|(i, name)| Output {
+            name: name.into(),
+            scale: 1.,
+            enabled: i == 1,
+            x: if i == 0 { 1920 } else { 0 },
+            current: (i == 1).then(|| mode.clone()),
+            modes: vec![mode.clone()],
+            mode_scales: vec![settings_core::ModeScales {
+                fixed: vec![1.],
+                variable: vec![],
+            }],
+            ..Default::default()
+        })
+        .collect();
+    app.receive_snapshot(&snapshot);
+    app.open_page("displays");
+    settle();
+    let root = app.full.borrow().clone().unwrap().upcast::<gtk::Widget>();
+    let stack = check_switcher(&root, &["DP-1", "HDMI-1"]).stack().unwrap();
+    stack.set_visible_child_name("DP-1");
+    settle();
+    let tab = stack.child_by_name("DP-1").unwrap();
+    let enabled = find(&tab, &|w| w.is::<gtk::CheckButton>())
+        .and_downcast::<gtk::CheckButton>()
+        .unwrap();
+    assert!(!enabled.is_active());
+    let selected = find(&tab, &|w| {
+        w.downcast_ref::<adw::ComboRow>()
+            .is_some_and(|r| r.title() == "Resolution and refresh rate")
+    })
+    .and_downcast::<adw::ComboRow>()
+    .unwrap();
+    assert_eq!(selected.selected(), 0);
+    enabled.set_active(true);
+    settle();
+    let apply = find(&root, &|w| {
+        w.downcast_ref::<gtk::Button>()
+            .is_some_and(|b| b.label().as_deref() == Some("Apply display settings"))
+    })
+    .and_downcast::<gtk::Button>()
+    .expect("apply button");
+    apply.emit_clicked();
+    settle();
+    let writes = writes.borrow();
+    let configs = writes.as_ref().expect("display request");
+    assert!(configs[0].enabled);
+    assert!(configs[0].mode.as_ref() == Some(&mode));
+    assert!(settings_core::validate::displays(configs, &snapshot.displays.outputs).is_ok());
 }

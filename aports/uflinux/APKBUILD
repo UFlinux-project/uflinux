@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=115
+pkgrel=118
 pkgdesc="Minimal Alpine desktop with UFlinux Compositor"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="all"
@@ -16,14 +16,17 @@ install="uflinux-release.post-upgrade uflinux-defaults.pre-upgrade uflinux-defau
 triggers="uflinux-desktop-meta.trigger=/usr/share/flatpak/remotes.d:/usr/share/applications:/usr/share/uflinux/launcher-names
 	uflinux-hwdb.trigger=/usr/lib/udev/hwdb.d:/etc/udev/hwdb.d"
 # Configuration and installer checks are run by scripts/check.py and verify.
-options="!check"
-makedepends="grub-mkfont py3-fonttools py3-pillow rsvg-convert python3 libjpeg-turbo-utils hwdata-pci hwdata-usb"
+options="!check net"
+makedepends="cargo cargo-auditable linux-headers linux-pam-dev plymouth-dev gettext-dev grub-mkfont py3-fonttools py3-pillow rsvg-convert python3 libjpeg-turbo-utils hwdata-pci hwdata-usb"
 builddir="$srcdir"
-source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names.json Road.webp ColdWarm.webp Carefree.ogg DreamCulture.ogg BellevueCanyon.mp4
-	samples-NOTICE CC-BY-4.0.txt CC0-1.0.txt uflinux-live-intel.modules uflinux-boot-menu grub-theme.py NOTICE Ubuntu-Font-Licence.txt uflinux-image-user uflinux-openrc.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
+source="https://distfiles.alpinelinux.org/distfiles/edge/greetd-0.10.3.tar.gz
+	https://www.freedesktop.org/software/plymouth/releases/plymouth-26.134.222.tar.xz
+	greetd-handoff.patch greetd.initd uflinux-openrc splash-frame.patch splash-frame.h
+	uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names.json Road.webp ColdWarm.webp Carefree.ogg DreamCulture.ogg BellevueCanyon.mp4
+	samples-NOTICE CC-BY-4.0.txt CC0-1.0.txt uflinux-live-intel.modules uflinux-boot-menu grub-theme.py NOTICE Ubuntu-Font-Licence.txt uflinux-image-user uflinux-openrc.conf uflinux-supervision.conf uflinux.plymouth uflinux-spinner.svg uflinux-lock.svg uflinux-entry.svg uflinux-bullet.svg
 	uflinux-boot-assets.py uflinux-splash-original.png plymouthd.conf
 	uflinux-motd.initd fastfetch-motd.jsonc leaf-ubuntu-mono.txt
-	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-storage storage-monitor.c uflinux-plymouth.files kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-rv2-graphics uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-printing-sync
+	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-storage storage-monitor.c uflinux-plymouth.files uflinux-driver.modules kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-rv2-graphics uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-printing-sync
 	uflinux-live.initd uflinux-live-console uflinux-live-session uflinux_setup.py uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE
 	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
 	uflinux-portals.conf greetd-installed.toml greetd-live.toml greetd.pam
@@ -38,6 +41,11 @@ source="uflinux-templates.py uflinux-amberol uflinux-launchers.py launcher-names
 	https://download.gnome.org/sources/gnome-backgrounds/3.38/gnome-backgrounds-3.38.0.tar.xz"
 
 build() {
+	cargo auditable build --manifest-path greetd-0.10.3/Cargo.toml --release --locked -p greetd --target-dir "$srcdir/greetd-target"
+	cc $CFLAGS $LDFLAGS -D_GNU_SOURCE -DPLYMOUTH_BACKGROUND_START_COLOR=0 -DPLYMOUTH_BACKGROUND_END_COLOR=0 \
+		-I"$srcdir" -fPIC -shared -Wl,-z,defs -o uflinux-two-step.so \
+		plymouth-26.134.222/src/plugins/splash/two-step/plugin.c \
+		$(pkg-config --cflags --libs ply-splash-core ply-splash-graphics) -lm -lintl
 	cc $CFLAGS $LDFLAGS -o "$srcdir/storage-monitor" "$srcdir/storage-monitor.c"
 	# The two-step theme needs one image per throbber frame at a fixed 15-degree step.
 	local frame degree
@@ -73,9 +81,17 @@ package() {
 		"$srcdir/uflinux-logo.svg" "$srcdir"
 	install -m644 "$srcdir/NOTICE" "$srcdir/Ubuntu-Font-Licence.txt" "$pkgdir/usr/share/uflinux/grub-theme/"
 	install -Dm644 "$srcdir/uflinux-openrc.conf" "$pkgdir/etc/rc.conf.d/uflinux.conf"
+	install -Dm644 "$srcdir/uflinux-supervision.conf" "$pkgdir/etc/rc.conf.d/uflinux-supervision.conf"
 	install -d "$pkgdir/usr/share/plymouth/themes/uflinux"
 	install -m644 "$srcdir/uflinux.plymouth" "$srcdir"/theme/*.png \
 		"$pkgdir/usr/share/plymouth/themes/uflinux/"
+	install -Dm755 "$srcdir/greetd-target/release/greetd" "$pkgdir/usr/libexec/uflinux-greetd"
+	install -Dm755 "$srcdir/greetd.initd" "$pkgdir/etc/init.d/greetd"
+	install -Dm755 "$srcdir/uflinux-openrc" "$pkgdir/usr/libexec/uflinux-openrc"
+	install -Dm755 "$srcdir/uflinux-two-step.so" "$pkgdir/usr/lib/plymouth/uflinux-two-step.so"
+	install -d "$pkgdir/usr/share/plymouth/themes/uflinux-boot"
+	sed 's/^ModuleName=two-step$/ModuleName=uflinux-two-step/' "$srcdir/uflinux.plymouth" \
+		> "$pkgdir/usr/share/plymouth/themes/uflinux-boot/uflinux-boot.plymouth"
 	install -Dm644 "$srcdir/plymouthd.conf" "$pkgdir/etc/plymouth/plymouthd.conf"
 	install -Dm755 "$srcdir/uflinux-initramfs-init" "$pkgdir/usr/libexec/uflinux-initramfs-init"
 	install -Dm755 "$srcdir/uflinux-initramfs-splash" "$pkgdir/usr/libexec/uflinux-initramfs-splash"
@@ -87,6 +103,7 @@ package() {
 	# rootfs. builder.py puts /project/aports/uflinux first in features_dir,
 	# and these files also ship in /etc/mkinitfs/features.d so that a later
 	# `mkinitfs` on the installed system rebuilds the same slim initramfs.
+	install -Dm644 "$srcdir/uflinux-driver.modules" "$pkgdir/etc/mkinitfs/features.d/uflinux-driver.modules"
 	install -Dm644 "$srcdir/kms.modules" "$pkgdir/etc/mkinitfs/features.d/kms.modules"
 	install -Dm644 "$srcdir/scsi.modules" "$pkgdir/etc/mkinitfs/features.d/scsi.modules"
 	install -Dm755 "$srcdir/uflinux-bootsplash" "$pkgdir/usr/libexec/uflinux-bootsplash"
@@ -228,7 +245,7 @@ defaults() {
 		font-cantarell font-carlito font-dejavu font-eb-garamond font-jetbrains-mono-vf font-liberation
 		font-noto-hebrew font-noto-naskh-arabic font-noto-thai
 		shared-mime-info adw-gtk3 adwaita-icon-theme simp1e-cursors-adw-dark gsettings-desktop-schemas uflinux-initramfs=$pkgver-r$pkgrel
-		fastfetch openrc"
+		fastfetch gettext openrc"
 	# Papirus alone has more entries than the live tmpfs has inodes on an
 	# 8 GiB PowerPC guest with 64 KiB pages.
 	if [ "$CARCH" != ppc64le ]; then
@@ -237,7 +254,7 @@ defaults() {
 	replaces="plymouth greetd greetd-agreety-config connman connman-openrc iwd busybox-openrc"
 	replaces_priority=100
 	amove etc/skel usr/share/uflinux/samples usr/libexec/uflinux-amberol
-	amove usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-lock usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-rv2-graphics usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
+	amove usr/libexec/uflinux-greetd usr/libexec/uflinux-boot-menu usr/share/uflinux/grub-theme usr/libexec/uflinux-autostart usr/libexec/uflinux-wait-pipewire usr/libexec/uflinux-lock usr/libexec/uflinux-bluetooth-hotplug etc/init.d/uflinux-bluetooth usr/libexec/uflinux-printing-sync usr/libexec/uflinux-compositor usr/libexec/uflinux-rv2-graphics usr/libexec/uflinux-network-init usr/libexec/uflinux-image-user
 	# Split functions run in $subpackages order and amove claims whole
 	# directories, so etc/conf.d is named per-file: amoving the directory
 	# here would delete etc/conf.d/uflinux-zram before the later zram()
@@ -256,7 +273,7 @@ initramfs() {
 	# The theme and slim KMS/SCSI lists override files from these packages.
 	replaces="plymouth mkinitfs"
 	replaces_priority=100
-	amove etc/plymouth etc/mkinitfs usr/share/plymouth \
+	amove usr/lib/plymouth/uflinux-two-step.so etc/plymouth etc/mkinitfs usr/share/plymouth \
 		usr/libexec/uflinux-bootsplash usr/libexec/uflinux-initramfs-init usr/libexec/uflinux-initramfs-splash
 }
 
@@ -323,7 +340,7 @@ live() {
 	pkgdesc="Ephemeral UFlinux live session setup; never install on disk"
 	depends="uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		greetd greetd-openrc uflinux-lockscreen eudev eudev-openrc uflinux-hwdb=$pkgver-r$pkgrel elogind elogind-openrc dbus dbus-openrc connman connman-openrc iwd iwd-openrc
-		mesa-dri-gallium uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r76 uflinux-compositor dbus-x11"
+		mesa-dri-gallium uflinux-live-openrc=$pkgver-r$pkgrel shadow uflinux-install>=$pkgver-r98 uflinux-compositor dbus-x11"
 	amove usr/share/uflinux/greetd-live.toml usr/libexec/uflinux-live-console usr/libexec/uflinux-live-session
 }
 
@@ -369,6 +386,9 @@ zram() {
 bootsplash_openrc() {
 	pkgdesc="OpenRC startup animation and display handoff for UFlinux"
 	depends="openrc uflinux-defaults=$pkgver-r$pkgrel"
+	replaces="greetd-openrc"
+	replaces_priority=100
+	amove etc/init.d/greetd usr/libexec/uflinux-openrc
 	amove etc/init.d/uflinux-splash etc/init.d/uflinux-splash-stop
 }
 
@@ -379,6 +399,13 @@ setup_common() {
 }
 
 sha512sums="
+26261261916ca2c4df054b896216fdceeadb319d443bf68dd9aad39b8e5fdba993c2d5a36248cc9d01640ef34fc22f228b3119a3e5f252281d4061221b6e05e3  greetd-0.10.3.tar.gz
+73328b70abaa8b9e4449f9c460e1654ee8b2a8d2b517c72004479abe6e0c99e26e8916c70b68dd5a78defd396aadad04695ee19d5c444ae62bef23488807ed7b  plymouth-26.134.222.tar.xz
+18d90e52c59b435efdb07345bc91e5964a32549114a0e28bc1cb514455efb4bbce79d9aa44f3d92f26a5b3338689bb265ce63565dc012d9a97c1e27731d77570  greetd-handoff.patch
+aa0f122dd797ecfae73df59d3423c751ae20c933b72d7cd0e77152ded619fc7c071e0ad4eb616ef7508dacbc4bb9e216bfd0df61c46f777b10b776a33673110d  greetd.initd
+78a4848bd499418d99f213d4306affed0acc1dcd4230597029aba3d2085b9c77e8aa1fd1257ed36f7cd52d6271f1dbe5a4029795ebf72b1673ef81463797e07b  uflinux-openrc
+925059d8dfd6650aa90cbddc86852499a0375f52d9019e36f91dd88657ca1dd2dc19ea6e25bb7d8532f726df9391af0e722e9a339d234be157f4b6834cb4e1af  splash-frame.patch
+9613a7162f5558d5dc33a3847a3dc44f5b82ec09edc831adc24ab7ea924a0f1976f231e9fd2bc5ccca2b5b8c43a20bc999894afb262b464bd3c2ec744d203faa  splash-frame.h
 4e555016f48e5cc3269403c4ef7176e493c8aa03e19f1f856ca5363ceaabd97e9d410dec56a80b56c821f797611c6f6d6aa92a48728f2eded2fa85b016df7ecd  uflinux-templates.py
 20d33506741954a53082bc4ab547d6f15a44657b9d5d6aaf99ea23e70d5a2bfcfe17a2b4e6dbb41080c76f55a76dfccc0457dcff08f2524bcb24cb0a9db30cb1  uflinux-amberol
 b618daec7afb115a692671cdd3eccf49d8b65e5792df666bfd8b0e6c4a452cc54861af3007bbfa49f55423bb44d4279776dde3c96fd87759620c615961d9b94e  uflinux-launchers.py
@@ -392,12 +419,13 @@ a1f49858d48e44bd824c580ce86c9b692e8f0f4e74d435f44c3cb4d32eeb3373b441542becabbfda
 520e5d53a5aed9c95e8d69ab1d9ef5e91492b141d07f0699dd77d91c292fa12b3fdd05aa01d7567a18e5f6bca28a888f78b117405454b2f24a3bb5ff77384768  CC-BY-4.0.txt
 1eb4436f8d58766cbe99db97e5e8c0db8a706376afd291c337de1ba7a6b066d3791dc85ad034bdd54ea336bed6e6e8e7a037d8b04b2773c9c7517b9d9921d1fa  CC0-1.0.txt
 77670881041bbaf73bf7f29c0ab57c6ac727d31eabb62f1fc88a673c4ff3b8acdab5b0a8e824a2854e5061c16a0927e3cea6964cf3f0f9e7655038ed0e343fc0  uflinux-live-intel.modules
-fd4720c62558e6e1edf6b22089cb93b1fe06523585ee5343a4b07f8e257c9a5e84404bac47d8f2d148eadefb6b4b223d4a832dcb77d131a49fad8cf4e164ddf0  uflinux-boot-menu
+51b7afd8e5ca014d1cd0293c7bcdb816f97d2139e7d0ccdb3af18297e118c28f003cf49bbac11588768bb3c6984d79e5f8d6abbfb5ebb76125215c4b2e0fb8e7  uflinux-boot-menu
 ef10d927b92411e69828ad65c4d4ea03525979387e4dc2da353fb8984fc73f9b0ef630607960b9776d2721539497521d1dad22fce555737c21bdc199264d306d  grub-theme.py
 83351d14833c6121622e67831a92702bc281dadec9f9a734fe2ff13f5990c48b18a2ca35831a10e8aaf6eaab2d06113afe4656ccfbc1e8c3712ace6a5acaf865  NOTICE
 e8741b4341085ee2da8f6b2d150cb171f63a4879a701f80d02bbdc06190954e219cf6f75766e449d3ac73083501bb614d8aacfba764219a8816ede9d88900fb7  Ubuntu-Font-Licence.txt
 7f8d381c0ef4dac0e884b776906a84099b99d1d5d77e46c17d80dc33639e3dae2fce3de3881ec9daed313f8737da56e29ad465365a030d2161dbf0ca72c2efad  uflinux-image-user
 e609def5a7fde0e7a128b5eb705e0d96cbddf8530614b9663d4f47a7e7b872fa8555170c093e4571d5937b60ddd46b074eaa7e5272fd2447bf0fe3e6151addcb  uflinux-openrc.conf
+09e518d8d8a0f91e6883ce7a5378d1fee332796f564f3e16d49b4a5271aec6c46f61e1c624f73b2f92fac66bf6a2eb5ce78b1b7ddda33b71e43ae93da8b1dc80  uflinux-supervision.conf
 10521c4f6117171e6a6ce28419b241cea95237462acc5d89119962a7340862260aecd32a69f3012a235e5f6a85afad5700c0e9771cf3049f28d85be4644c3ea4  uflinux.plymouth
 2656a127ebcff1432a2101d0e84183c09865e709e754ce20b80e4ec4cb70e6f83724ae7bcc262ce66d05f46e0bc07761a4a003a2165b574aea6ca539063b84c1  uflinux-spinner.svg
 4351138b8469a9135d686e779e6a4623af5b9f59eec7c7b97bce7a0afdba336784492e56eba2ed66401ac5126850e2b5802a3dbef1262c9b49c7aa550e858f09  uflinux-lock.svg
@@ -409,32 +437,33 @@ e66926af51b334f3471b9e214cce4f95b9f1f9365e38580f4ee495c980bdc1534b342bc9feb33370
 54366b3540b6422ae5dbc6d08feb01ccd3541d9f9eee52cde7d1d7ddc7d9dea36538f47265742b1524ee02aa095e5f9c93b21519fce0692ea3e99ba0daa91d7e  uflinux-motd.initd
 b04b283a1e36b27195912fcffe183ca6d09de87fa3ff4d2990266d5d1bbde526375f1228cfad6cb63d9029c04a0d31199e6f530d1397a9faea730b34755909fd  fastfetch-motd.jsonc
 d52407d8926b4281fadfdf7b105036fc687828661706cb11508d9884f8312c2c8d71874eee443e246813dda47af3e6eb884012e6cc4cd92b600bbed753c882d0  leaf-ubuntu-mono.txt
-5551d0783db9f34d4568d6cc4901d43a5bd5577bdb57fda25980da8c48a0a9f0392bd2da256d25db8fd424f9249b2e70a0374c910d0d01392c92834091725894  uflinux-bootsplash
-e6287df5cef14ca04ed83d98c6f370bc981f4f9c7d232c845736c75b0b6ac38f71acfa64fc3bafcb6b0073413132d28559c756c961738968728f9d49bb2a4500  uflinux-initramfs-init
-7cbbca5b995c8dee86761f385e2367e24ef67012cce017968905f00ffeab98b6b8f2c846b024474a28243070a4ba634d0aa0c8e126500e48fe647060147c78aa  uflinux-initramfs-splash
-e49c9a1719776b77f0243f67d0b0222c3f4e9fc224a4c81eed8cc420f5fd750380d5fa38bc9211e8e3adbbd40639aecb9d8c98e9489c7ab83de2ca3e3f7b25fb  uflinux-storage
+755be95b7657bb8e4d193d367d69f6c7a6893dc3f39da5469506c970bbc7870bcd9dd739facf33f32660ea9dc8467e19b24b5dca3487f81c12870c962fc6deca  uflinux-bootsplash
+8e21c71206e4991bfd26f36a9f444a4964c1007e1570c893c1dbbd7daba746c1e5f05a0bbbdce0315e105829d57a0853843ae038d1c7559aab20642b95912e88  uflinux-initramfs-init
+4fa09b324346307e03cc675dcd24aeb09e6d825ba610ca9a03f61ca757236d656b271dcea2f343d442b7d2d84e667766c162cc5889446a14a10c9b41ddad37c8  uflinux-initramfs-splash
+4c50c9e3fd2b9a452da63c0c9f9f5892b495d1f6f58b50d3368e578488f74124bf399543ed58ade44b0194002e3b62ef41d08f8f7fa793b75c35d42ca04c552d  uflinux-storage
 74fe056cbc9c5e2d60a7245a3cf5eed677bd082a483164ffe4a37a6e6c8577d35fce20d384c9394b832faeef8c1e4217a36cec9667541a0c1d1c0002abbcd66f  storage-monitor.c
-4bbefaa0a9b58aa89a6c869b5b55392a8d140007cb68c99cbb0ad89eb6da992f9484b5b421f7281674cab230be173b915edc10b0efd94daa4cd5e4916c2472d2  uflinux-plymouth.files
+27560285abbdb75b81e714a9fdfa2d84e162af79fe0a1246fb1676cb3766c36db022c5b1a237d520bb2af057828d09499af622981fd0caf3f25cfcb62ceed7ef  uflinux-plymouth.files
+bf00fddef1d868f18de1926fba512c1687682c61be1119a14494b4eccee0eeccba351091ffcca7799e67a010b9d650151804ae613d4f5a06288e36541527a9b2  uflinux-driver.modules
 0202ac64e52c3f7d8fa4123ef37fc0a2e0d8baaa1a600ffa485a9af90d286831489bf08238a3559553e5e39e8471eee07978bd1150f1accb39cfd850dc93a6f3  kms.modules
 b5af280d82e376cfd2ac743f89ace033c68f1c8e18c2769faf85c0ba313e0504577947b42be7e6333b8f1a96bf30196fa1889981deefe83de7a96b3649eab519  scsi.modules
 01eba81eb3f11eb87fda6069c6005b1124b00449cd6e4008bf8e44bb493ee1de83bca84e86759879b78a822e4a7a5ddab208c24db926297d2ea64abdc4e56947  uflinux-splash.initd
 7059ae90b1368d64aecd3fe9692f8a0f43328da44806d2572e67a1845ecb9d6ab6dbd02cab526393263115a7c61deaf72b749ff20a8e404abc1a48476d50fd03  uflinux-splash-stop.initd
 d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686  LICENSE
-3558b3d5aa5273c28943f64cb9407ddc80b32d74971fa952cd84edc4c92324a201faaf2fda355afd18d8bc0facd5e3f795fede930ead598117953aafc374c4cc  uflinux-session
+079b17c986d2998ed9bd4a57b2e195f48fdfc5ad5b07ea864116567c2a62dc8677f02421405bf5c75c572b4f16fc6c9e197954a83964fc5e5966b69faf916b00  uflinux-session
 7958fbad07d9df472c8f946303bdd9e666d101366c42ea61f9558ff42ac78c42edec013843e8e7bcf189922196b0de26a9926a52386a2e21693854e00c2de91e  uflinux-compositor
 754114aa698cc0da9f75ed11d8b3941dc319a0a933f028174e0e6c56a9771903ecf930bbe3d2133060984a6d1213c6a32aba7f5512505da92cd5c13efb1c0e95  uflinux-rv2-graphics
 6f63af7e1354355c53e4ed1719e7f863aea26a1c62c67d4576331adeb68ee663967746a0594b3dd192955e6933782bd7093b73f2a4f1bb8502d0403a864276b7  uflinux-prompt.sh
 d09b329b9ee2f663dbd2c9d73d398fb23b33f78121042b4e5aae486ec008d96763abc64b16ffc9cd58e349ee972450b79831f527f0e769f700ee67906996135c  uflinux-autostart
 95171f7477845e62699d9ba40d1cfe17f63feb0f0825f0e811337dda90183a6f5cbf1bf2e6786e1e28ada48edb92d225e34686d43de1ba3eb6e2794087e76d91  uflinux-wait-pipewire
-4b9072e214164c7a320223671aa612684776e3cb72a45d1efd5b4166a21d365b84894b97e668e36faaa101498626b0b90859797ba2b743559442f1caaa18ad41  uflinux-lock
+6d46f9e9af4953ed001b4b19e0e473ded0a6ecc25ddac65b19c53770c7ec39153e809d5eb1b21ba25d88ccf726d61c07b699134acb660706f39f62728176d2d8  uflinux-lock
 b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e52b35e5fb616f43535fb7522d92d0131fafc6e92022df0f7  uflinux-bluetooth.initd
 187da2f6d89a877a90fcb5e67082d25645b976464553a1baaef2467148d2260f5556b97a17f6d56978e72e40f8499063b2c0bc806d9684807c3f552112dbc426  uflinux-bluetooth-hotplug
 03c2421e190786d415811f3d2aa64e4b8ed0e3ee980e96c8169a914e06cdb9c8022bab6ef2bb7e5adf8b61b0e8e73b6df3b40fd5620c519a58e65130bfecd0e8  61-uflinux-bluetooth.rules
 52a0a1b275a9a831ad7b7ad4f756f78fbc6a8348171fed777731921d4822ea84bdd229210f19a489a033aa43ae55bc3277b07aea53d9360db1fc9f3f781d5953  uflinux-printing-sync
 8a8137b92aca40f6309ac9cb5cb4c352846a7e0bcb142c22a5dcfab78dc3a5cc8f56e2ebcf5e0c7ab2b8e478f8d6fc350aa6200b74ee2d310f1a02801a5a8516  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
-a254ea9e545027d28be632a06ee5089551f69d5ace9cff2c124eb177e1a9fe4c7a9b68d84b1ec420013347aec71cfd12ed05f036dac9b0ae1acac01909853c9a  uflinux-live-session
-fbefd24312bbbebb8b01246299fc5fde79d9f07b0c8f290a1bf0a9b54cae44145f975f11038ca1af3eded40c1fffb2ecc54557d3b87a32c6266f5a2db6eb4259  uflinux_setup.py
+4ef46a401263f3aee10dcfe772b302f7e5264d45488dcf8df672658cf939ff4cd34d0c7e1b2d9e70adce469e3b9c3a2710e6f5f0318dc043f47fcffc0f48e7d8  uflinux-live-session
+445dbccb9efe059e1d63f186e4ab71561023e75323fd1f1ef5d3fe60ea7e1427de96f179d1ff4096a849aeef6f2a6e821d818a5ded1ed97665befb814a35cc9e  uflinux_setup.py
 d755cce2e951c6d67229873b41a77c26a069018e226e22c9f5ba30e168756019a2cfed0cfb35472c23b4bb0a4202742a06e369aad164b15f69e002ebef60e4a9  uflinux-device.initd
 13467747aab4284908f96ce0ceeca8bd825856f719c3b88b53e082e297234f57ea9980d2aabe1bd8b6837f2f28a8045f5f4d1204cc803595c15ae60fa75f1e94  uflinux-zram.initd
 3eb4ad627e4065fd14512b7894261f04155e904db79d8398faf8869083919ed30eaa726f870f48cb302a8467733658afae50fe7c60e55a127f4cfd93e1235436  uflinux-zram.confd

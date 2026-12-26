@@ -212,7 +212,7 @@ impl Recorder {
     ) -> Result<Self, String> {
         if crate::software::required() {
             let pipe = crate::software::pipeline(job, node)?;
-            let bus = pipe.bus().ok_or("Missing video bus")?;
+            let bus = pipe.bus().ok_or(crate::mark("Missing video bus"))?;
             let context = glib::MainContext::default();
             let worker = pipe.clone();
             let stopping = Arc::new(AtomicBool::new(false));
@@ -229,7 +229,7 @@ impl Recorder {
                         deadline = std::time::Instant::now() + STOP_TIMEOUT;
                     }
                     if (finishing || ready.is_some()) && std::time::Instant::now() > deadline {
-                        break Some("Video pipeline timed out".to_string());
+                        break Some(crate::mark("Video pipeline timed out").to_owned());
                     }
                     let Some(msg) = bus.timed_pop(gst::ClockTime::from_mseconds(250)) else {
                         continue;
@@ -246,7 +246,9 @@ impl Recorder {
                         }
                         gst::MessageView::Error(e) => break Some(e.error().to_string()),
                         gst::MessageView::Eos(_) => {
-                            break ready.is_some().then(|| "No video received".to_string());
+                            break ready
+                                .is_some()
+                                .then(|| crate::mark("No video received").to_owned());
                         }
                         gst::MessageView::StateChanged(state)
                             if state.current() == gst::State::Playing
@@ -280,14 +282,15 @@ impl Recorder {
             });
         }
         let Some(program) = program() else {
-            return Err(format!("{BACKEND} is not installed"));
+            return Err(crate::tr("{program} is not installed").replace("{program}", BACKEND));
         };
         let runtime = std::env::var_os("PIPEWIRE_RUNTIME_DIR")
             .or_else(|| std::env::var_os("XDG_RUNTIME_DIR"))
-            .ok_or("Missing PipeWire runtime directory")?;
+            .ok_or(crate::mark("Missing PipeWire runtime directory"))?;
         let remote = std::env::var_os("PIPEWIRE_REMOTE").unwrap_or_else(|| "pipewire-0".into());
-        let pipe = UnixStream::connect(PathBuf::from(runtime).join(remote))
-            .map_err(|e| format!("Cannot connect to PipeWire: {e}"))?;
+        let pipe = UnixStream::connect(PathBuf::from(runtime).join(remote)).map_err(|error| {
+            crate::tr("Cannot connect to PipeWire: {error}").replace("{error}", &error.to_string())
+        })?;
         let mut child = Command::new(program)
             .args(recording_args(job, socket))
             .env("UFLINUX_PIPEWIRE_NODE", node.to_string())
@@ -295,7 +298,9 @@ impl Recorder {
             .stdout(Stdio::null())
             .stderr(Stdio::piped())
             .spawn()
-            .map_err(|error| format!("Cannot start recorder: {error}"))?;
+            .map_err(|error| {
+                crate::tr("Cannot start recorder: {error}").replace("{error}", &error.to_string())
+            })?;
         let pid = child.id();
         let exited = Arc::new(AtomicBool::new(false));
         let worker_exited = exited.clone();
@@ -416,7 +421,7 @@ impl Recorder {
             let _ = std::fs::remove_file(&self.path);
             return Outcome::Failed(
                 exit.detail
-                    .unwrap_or_else(|| "Recorder did not write any video".into()),
+                    .unwrap_or_else(|| crate::mark("Recorder did not write any video").into()),
             );
         }
         match exit.code {
@@ -424,10 +429,9 @@ impl Recorder {
             Some(EXIT_OK) => {
                 Outcome::Failed(settings_core::mark("Recorder did not write any video").into())
             }
-            Some(code) => Outcome::Failed(
-                exit.detail
-                    .unwrap_or_else(|| format!("Recorder failed (exit {code})")),
-            ),
+            Some(code) => Outcome::Failed(exit.detail.unwrap_or_else(|| {
+                crate::tr("Recorder failed (exit {code})").replace("{code}", &code.to_string())
+            })),
             None => Outcome::Failed(settings_core::mark("Recording was interrupted").into()),
         }
     }
@@ -482,7 +486,9 @@ fn read_reply(stream: &mut UnixStream) -> Result<String, String> {
 }
 
 fn ipc_error(reply: &str) -> String {
-    reply_text(reply).unwrap_or_else(|| format!("Unexpected recorder reply: {reply}"))
+    reply_text(reply).unwrap_or_else(|| {
+        crate::tr("Unexpected recorder reply: {reply}").replace("{reply}", reply)
+    })
 }
 
 fn reply_text(reply: &str) -> Option<String> {

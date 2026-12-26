@@ -1,12 +1,12 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-lockscreen
 pkgver=0.1.0
-pkgrel=7
+pkgrel=13
 pkgdesc="UFlinux sign-in and Wayland session lock"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
 arch="x86_64 aarch64 riscv64 ppc64le"
 license="GPL-3.0-only"
-makedepends="greetd icu-dev libxkbcommon-dev linux-pam-dev gtk4-layer-shell-dev>=1.2 cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 pkgconf"
+makedepends="libmnl-dev linux-headers greetd icu-dev libxkbcommon-dev linux-pam-dev gtk4-layer-shell-dev>=1.2 cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 pkgconf"
 checkdepends="icu-data-full xkeyboard-config"
 options="net"
 _workspace_version=0.1.0

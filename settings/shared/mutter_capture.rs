@@ -1,5 +1,5 @@
 //! One frame per request. No persistent stream or background preview timer.
-use super::{Crop, Toplevel};
+use super::{Crop, Toplevel, mark};
 use glib::{Variant, variant::ToVariant};
 use std::{
     collections::HashMap,
@@ -37,7 +37,7 @@ pub fn windows(bus: &gio::DBusConnection) -> Result<HashMap<u32, Toplevel>, Stri
     type Entry = (u64, String, String, bool, bool, bool, bool);
     let (list,) = call(bus, "/org/uflinux/Compositor1", SHELL, "ListWindows", None)?
         .get::<(Vec<Entry>,)>()
-        .ok_or("Invalid window list")?;
+        .ok_or(mark("Invalid window list"))?;
     Ok(list
         .into_iter()
         .enumerate()
@@ -70,7 +70,7 @@ pub fn frame(
     cancel: &AtomicBool,
 ) -> Result<Frame, String> {
     if cancel.load(Ordering::Relaxed) {
-        return Err("Capture cancelled".into());
+        return Err(mark("Capture cancelled").into());
     }
     let empty = HashMap::<String, Variant>::new();
     let session = call(
@@ -81,7 +81,7 @@ pub fn frame(
         Some((empty,).to_variant()),
     )?
     .child_value(0);
-    let path = session.str().ok_or("Missing session object")?;
+    let path = session.str().ok_or(mark("Missing session object"))?;
     let context = glib::MainContext::new();
     let result = context.with_thread_default(|| {
         let mut props = HashMap::from([("cursor-mode", u32::from(cursor).to_variant())]);
@@ -90,6 +90,9 @@ pub fn frame(
                 let id = id.parse::<u64>().map_err(|e| e.to_string())?;
                 props.insert("window-id", id.to_variant());
                 props.insert("uflinux-snapshot", true.to_variant());
+                if let Some(size) = limit {
+                    props.insert("uflinux-thumbnail", size.to_variant());
+                }
                 ("RecordWindow", (props,).to_variant())
             }
             Source::Output(name) => ("RecordMonitor", (name, props).to_variant()),
@@ -101,7 +104,7 @@ pub fn frame(
             Some(CAST),
             Some("org.gnome.Mutter.ScreenCast.Stream"),
             Some("PipeWireStreamAdded"),
-            Some(stream.str().ok_or("Missing stream object")?),
+            Some(stream.str().ok_or(mark("Missing stream object"))?),
             None,
             gio::DBusSignalFlags::NONE,
             move |signal| target.set(signal.parameters.child_value(0).get::<u32>()),
@@ -118,24 +121,82 @@ pub fn frame(
                 }
                 None
             })
-            .ok_or("PipeWire frame unavailable")?;
+            .ok_or(mark("PipeWire frame unavailable"))?;
         read_frame(id, limit, crop, cancel)
     });
     let _ = call(bus, path, SESSION, "Stop", None);
     result.map_err(|e| e.to_string())?
 }
 
-// Scale native window pixels first so only the thumbnail needs an RGBA conversion.
-fn snapshot_transform(limit: Option<(u32, u32)>) -> String {
-    match limit {
-        Some((w, h)) => {
-            let size = format!("width={w},height={h},pixel-aspect-ratio=1/1");
-            format!(
-                "video/x-raw,pixel-aspect-ratio=1/1 ! videoscale add-borders=true ! video/x-raw,{size} ! videoconvert ! video/x-raw,{size},format=RGBA"
-            )
-        }
-        None => "videoconvert ! video/x-raw,format=RGBA".into(),
+// Mutter may put a smaller window inside a larger stream buffer. Work in
+// buffer pixels throughout, including on fractional-scale outputs. Let GTK
+// center the result in the card instead of baking black bars into the image.
+fn thumbnail(
+    buffer: &gstreamer::BufferRef,
+    info: &gstreamer_video::VideoInfo,
+    (max_width, max_height): (u32, u32),
+) -> Result<Frame, String> {
+    use gstreamer_video::{
+        VideoConverter, VideoConverterConfig, VideoCropMeta, VideoFormat, VideoFrameRef, VideoInfo,
+        prelude::*,
+    };
+
+    let (w, h) = (info.width(), info.height());
+    let (x, y, width, height) = buffer
+        .meta::<VideoCropMeta>()
+        .map(|meta| meta.rect())
+        .unwrap_or((0, 0, w, h));
+    if width == 0
+        || height == 0
+        || max_width == 0
+        || max_height == 0
+        || x.checked_add(width).is_none_or(|right| right > w)
+        || y.checked_add(height).is_none_or(|bottom| bottom > h)
+    {
+        return Err(mark("Invalid window crop").into());
     }
+    let ratio = (max_width as f64 / width as f64)
+        .min(max_height as f64 / height as f64)
+        .min(1.0);
+    let ow = ((width as f64 * ratio).round() as u32).max(1);
+    let oh = ((height as f64 * ratio).round() as u32).max(1);
+    let size = super::buffer_len(ow, oh, true).ok_or(mark("Frame exceeds capture limit"))?;
+    let src = VideoFrameRef::from_buffer_ref_readable(buffer, info).map_err(|e| e.to_string())?;
+    if src.plane_stride()[0] < w as i32 * 4 {
+        return Err(mark("Invalid window stride").into());
+    }
+    let out = VideoInfo::builder(VideoFormat::Rgba, ow, oh)
+        .fps(info.fps())
+        .build()
+        .map_err(|e| e.to_string())?;
+    // A single converter scales from the mapped native frame directly into
+    // the small RGBA buffer. No full-size copy or pipeline renegotiation.
+    let mut config = VideoConverterConfig::new();
+    config.set_resampler_method(gstreamer_video::VideoResamplerMethod::Linear);
+    config.set_src_x(x as i32);
+    config.set_src_y(y as i32);
+    config.set_src_width(Some(width as i32));
+    config.set_src_height(Some(height as i32));
+    let converter = VideoConverter::new(info, &out, Some(config)).map_err(|e| e.to_string())?;
+    let mut result = gstreamer::Buffer::with_size(size).map_err(|e| e.to_string())?;
+    {
+        let mut dest = VideoFrameRef::from_buffer_ref_writable(result.make_mut(), &out)
+            .map_err(|e| e.to_string())?;
+        converter.frame_ref(&src, &mut dest);
+    }
+    let mut pixels = result
+        .map_readable()
+        .map_err(|e| e.to_string())?
+        .as_slice()
+        .to_vec();
+    // Fast packed conversions can copy the undefined X byte into alpha.
+    // Normalize only opaque formats, preserving real window transparency.
+    if matches!(info.format(), VideoFormat::Bgrx | VideoFormat::Rgbx) {
+        for pixel in pixels.chunks_exact_mut(4) {
+            pixel[3] = 255;
+        }
+    }
+    Ok((ow as i32, oh as i32, pixels))
 }
 
 fn read_frame(
@@ -147,40 +208,47 @@ fn read_frame(
     use gstreamer::{self as gst, prelude::*};
     use gstreamer_video::{VideoFrameRef, VideoInfo, prelude::*};
     gst::init().map_err(|e| e.to_string())?;
-    let transform = snapshot_transform(limit);
+    let transform = if limit.is_some() {
+        "video/x-raw,format=(string){ BGRx, BGRA, RGBx, RGBA }"
+    } else {
+        "videoconvert ! video/x-raw,format=RGBA"
+    };
     let pipe = gst::parse::launch(&format!(
         "pipewiresrc path={id} num-buffers=1 ! {transform} ! appsink name=frame sync=false max-buffers=1 wait-on-eos=false"
-    )).map_err(|e| e.to_string())?.downcast::<gst::Pipeline>().map_err(|_| "Missing capture pipeline")?;
+    )).map_err(|e| e.to_string())?.downcast::<gst::Pipeline>().map_err(|_| mark("Missing capture pipeline"))?;
     let sink = pipe
         .by_name("frame")
         .and_then(|e| e.downcast::<gstreamer_app::AppSink>().ok())
-        .ok_or("Missing frame sink")?;
+        .ok_or(mark("Missing frame sink"))?;
     let result = (|| {
         pipe.set_state(gst::State::Playing)
             .map_err(|e| e.to_string())?;
         let deadline = Instant::now() + Duration::from_secs(3);
         let sample = loop {
             if cancel.load(Ordering::Relaxed) {
-                return Err("Capture cancelled".into());
+                return Err(mark("Capture cancelled").into());
             }
             if let Some(sample) = sink.try_pull_sample(gst::ClockTime::from_mseconds(50)) {
                 break sample;
             }
             if sink.is_eos() || Instant::now() > deadline {
-                return Err("PipeWire frame unavailable".into());
+                return Err(mark("PipeWire frame unavailable").into());
             }
         };
-        let info = VideoInfo::from_caps(sample.caps().ok_or("No frame format")?)
+        let info = VideoInfo::from_caps(sample.caps().ok_or(mark("No frame format"))?)
             .map_err(|e| e.to_string())?;
         let (w, h) = (info.width(), info.height());
-        super::buffer_len(w, h, limit.is_some()).ok_or("Frame exceeds capture limit")?;
+        super::buffer_len(w, h, false).ok_or(mark("Frame exceeds capture limit"))?;
+        let buffer = sample.buffer().ok_or(mark("No frame"))?;
+        if let Some(limit) = limit {
+            return thumbnail(buffer, &info, limit);
+        }
         let frame =
-            VideoFrameRef::from_buffer_ref_readable(sample.buffer().ok_or("No frame")?, &info)
-                .map_err(|e| e.to_string())?;
+            VideoFrameRef::from_buffer_ref_readable(buffer, &info).map_err(|e| e.to_string())?;
         let stride = usize::try_from(frame.plane_stride()[0]).map_err(|e| e.to_string())?;
         let bytes = frame.plane_data(0).map_err(|e| e.to_string())?;
         let (x, y, width, height) = if let Some(area) = crop {
-            super::crop_bounds(area, w, h).ok_or("Invalid capture region")?
+            super::crop_bounds(area, w, h).ok_or(mark("Invalid capture region"))?
         } else {
             (0, 0, w, h)
         };
@@ -190,7 +258,7 @@ fn read_frame(
             pixels.extend_from_slice(
                 bytes
                     .get(start..start + width as usize * 4)
-                    .ok_or("Truncated PipeWire frame")?,
+                    .ok_or(mark("Truncated PipeWire frame"))?,
             );
         }
         Ok((width as i32, height as i32, pixels))
@@ -227,13 +295,43 @@ fn capture_virtual_monitor_and_thumbnail() {
 }
 
 #[test]
-fn scale_only_limited_snapshots_before_conversion() {
+fn thumbnails_fit_the_visible_window_without_borders() {
+    use gstreamer_video::{VideoCropMeta, VideoFormat, VideoInfo};
+    gstreamer::init().unwrap();
+    let info = VideoInfo::builder(VideoFormat::Bgrx, 800, 600)
+        .build()
+        .unwrap();
+    for (width, height, expected) in [
+        (720, 240, (320, 107)),
+        (300, 540, (100, 180)),
+        (400, 400, (180, 180)),
+        (47, 21, (47, 21)),
+    ] {
+        let mut data = vec![0u8; info.size()];
+        for y in 12..12 + height {
+            for x in 20..20 + width {
+                let index = ((y * 800 + x) * 4) as usize;
+                data[index..index + 4].copy_from_slice(&[30, 70, 180, 0]);
+            }
+        }
+        let mut frame = gstreamer::Buffer::from_mut_slice(data);
+        VideoCropMeta::add(frame.make_mut(), (20, 12, width, height));
+        let (w, h, pixels) = thumbnail(&frame, &info, (320, 180)).unwrap();
+        assert_eq!((w, h), expected);
+        assert_eq!(pixels.len(), (w * h * 4) as usize);
+        assert!(pixels.chunks_exact(4).all(|p| p == [180, 70, 30, 255]));
+    }
+
+    let alpha = VideoInfo::builder(VideoFormat::Bgra, 2, 1).build().unwrap();
+    let rgba = gstreamer::Buffer::from_mut_slice(vec![12u8, 39, 42, 87, 0, 0, 0, 0]);
     assert_eq!(
-        snapshot_transform(None),
-        "videoconvert ! video/x-raw,format=RGBA"
+        thumbnail(&rgba, &alpha, (320, 180)).unwrap().2,
+        [42, 39, 12, 87, 0, 0, 0, 0]
     );
-    let preview = snapshot_transform(Some((320, 180)));
-    let (before, after) = preview.split_once(" ! videoconvert ! ").unwrap();
-    assert!(before.contains("videoscale add-borders=true ! video/x-raw,width=320,height=180"));
-    assert!(after.ends_with("format=RGBA"));
+
+    let mut frame = gstreamer::Buffer::with_size(info.size()).unwrap();
+    let (w, h, _) = thumbnail(&frame, &info, (320, 180)).unwrap();
+    assert_eq!((w, h), (240, 180));
+    VideoCropMeta::add(frame.make_mut(), (u32::MAX, 0, 10, 10));
+    assert!(thumbnail(&frame, &info, (320, 180)).is_err());
 }

@@ -1,7 +1,10 @@
 # Start menu
 
-Click the leaf on the bottom taskbar or release either Super key to toggle the
-launcher. Super combinations still work; Super+R and Super+Space also toggle the Start menu.
+On UFlinux and Eleven, click Start on the taskbar or release either Super key
+to toggle the launcher. Super opens Overview on Gate, GNOME and Ubuntu.
+Super+R and Super+Space open Start on UFlinux, Eleven and Gate. On GNOME
+and Ubuntu these shortcuts open Overview. Super+A opens the app grid in
+every layout.
 The Start menu runs in the resident GTK4 `uflinux-desktop` process, with
 Papirus-Dark icons and the selected GTK theme. Login loads the application
 catalog for the taskbar. The first opening builds the launcher and loads icons
@@ -17,11 +20,16 @@ when installed. All Applications opens the alphabetical catalog. The Start menu
 search box is off by default. Turn it on in Settings → Desktop → Show search in
 Start menu. With search off, typing in Start opens taskbar Search with the text
 you typed. This also opens Search when its taskbar control is hidden. Opening
-Start alone skips the search service. The taskbar search button and Super+S
-also open Search on demand. Search shows
+Start alone skips the search service. On UFlinux and Eleven, typing in
+Overview searches only when **Show search in Start menu** is on and taskbar
+Search is set to **Search box** or **Search icon**. Gate, GNOME and Ubuntu
+keep their own Overview search field. Super+S opens Search on UFlinux,
+Eleven and Gate and focuses Overview search on GNOME and Ubuntu. Search shows
 indexed applications first, then matching file and folder names from the file
 manager's configured search roots. Applications launch through GIO
-desktop-entry handling. Files and folders open in their default applications.
+desktop-entry handling. Start and Search close immediately when you open an
+application, file or folder. Launch failures appear in desktop notifications.
+Files and folders open in their default applications.
 Every result row shows its icon with the program or file name vertically centered
 against it. In taskbar Search, use the **All**, **Apps** and **Files** tabs to
 filter results. When the labels would be cut off, the tabs show just the
@@ -41,7 +49,7 @@ Favorites are fixed; there is no tracking of recent files or applications.
 The three round buttons at the bottom right are Suspend, Restart and Shut down.
 Suspend is immediate.
 Log out, Restart and Shut down all focus Cancel by default. Unavailable elogind
-actions are disabled. Authorization errors appear inside the menu. Power-button policy remains in Settings.
+actions are disabled. Authorization errors appear in desktop notifications. Power-button policy remains in Settings.
 
 Start focuses All Applications when its search box is off. When search is
 available, it receives focus on opening. Arrow keys navigate results and Enter
@@ -67,8 +75,9 @@ for measurements and remaining release checks.
 `--hide` dismisses it, `--status` reports readiness and visibility, and `--quit`
 ends it explicitly. Closing the menu cancels pending queries, drops the
 search entry and provider subscriptions, clears result details, and resets selection and confirmations.
-The shell reuses filters, actions and the optional fade animation until it
-releases the hidden launcher. The usual timeout is five minutes. It drops to
+Start, Search, Quick Settings and the calendar open and close immediately,
+even with desktop animations enabled. The shell reuses filters and actions
+until it releases the hidden launcher. The usual timeout is five minutes. It drops to
 60 seconds on low-memory systems and 30 seconds under memory pressure.
 The shell keeps at most one hidden quick panel for 60 seconds, or 20 seconds on
 low-memory systems, once active operations, authentication and submenus finish.

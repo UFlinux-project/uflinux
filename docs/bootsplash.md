@@ -44,44 +44,61 @@ GRUB's standard text viewer. GRUB probes COM1 only when early platform
 configuration sets `uflinux_serial=1`. Kernel serial logging and serial
 logins work independently.
 
-Live media shows the menu for 30 seconds. On installed systems the
-[boot menu setting](settings.md#startup-menu) controls visibility.
-The normal boot keeps the framebuffer for Plymouth or selects a 32-bit
-VBE mode on BIOS without a graphics terminal. Debug and text modes
-disable Plymouth.
+Live media shows the menu for 30 seconds. New installations and GRUB disk
+images use hidden mode with a zero timeout, including the NVIDIA entries.
+Tap **Esc** repeatedly as firmware hands over to GRUB. Holding **Shift**
+also works on some keyboards and firmware. Esc can bring up GRUB's text
+menu. The [boot menu setting](settings.md#startup-menu) enables the regular
+five-second graphical menu. The hidden path skips loading the theme, keeps
+UEFI scanout and requests the preferred BIOS VBE mode with 32-bit fallbacks.
+BIOS still needs to switch out of text mode. Firmware output, including
+virtual firmware's boot-device messages, precedes GRUB.
 
 ## Boot lifecycle and fallback
 
-`uflinux-initramfs-init` runs Alpine's own init with boot hooks. First it
-prepares `/run` before the kernel options are read, starts the splash as soon as
-the boot-driver module probes finish (right after `simpledrm`, so the animation
-is up before root probing or the live image's APK unpacking), repeats that start
-at both single-user checkpoints for slow device nodes, and calls
-`plymouth update-root-fs` at each root handoff so the daemon survives
-`switch_root`. If Alpine's init no longer has the expected structure, the
-wrapper boots it unmodified and the OpenRC services take over.
+Only the standard graphical entries generated for new installs and disk images
+carry `uflinux.smooth_boot=1`. Existing boot partitions are left alone. Debug
+mode, Console only, live sessions and the RV2's special command line keep their
+own startup paths. Use Debug mode for verbose kernel and service output.
 
-`uflinux-splash` starts in OpenRC's sysinit runlevel after udev/hardware
-discovery and `uflinux-splash-stop` releases the display before greetd starts.
-Plymouth deactivates before greetd starts. The greeter or live installer signals
-its first paint through a private writable marker. The helper then requests
-a retained frame on quit. After 15 seconds without a signal it quits normally.
-Live, installed and device images enable these services, which also cover the
-case where the initramfs hooks were skipped. The existing Zstandard boot
-artifacts are retained.
+1. The initramfs prepares `/run` after devtmpfs, sysfs and procfs are available.
+   Plymouth can start on the firmware framebuffer before probing storage or
+   loading large native drivers. For virtual adapters with small firmware-free
+   drivers the hook binds the adapter before the first frame to avoid clearing
+   the spinner during the first modeset.
+2. Alpine loads the boot modules. The installer includes active DRM modules
+   and checks the target kernel's PCI aliases for unbound display controllers.
+   Ambiguous matches wait for normal hardware discovery. Generic PC images
+   use firmware graphics and the existing small KMS set. Board images keep
+   their board-specific drivers. On the NVIDIA kernels the driver helper
+   includes the matching modules, options and firmware. The early probe runs
+   after `modules=` so any configured `gpu_unlock` loads first.
+3. Before udev is available the daemon uses direct device access. When the
+   native driver leaves only card1, the helper temporarily aliases it as card0.
+   The hooks recheck the device and driver at the later boot checkpoints,
+   update Plymouth's root at `switch_root` and recheck after OpenRC hardware
+   discovery. A working renderer stays in place. If the init wrapper cannot
+   recognize Alpine's script, it runs the original and OpenRC can start Plymouth.
+4. On a graphical boot the installed inittab sends OpenRC output to
+   `/run/uflinux-splash/openrc.log`. Before greetd starts, the private two-step
+   plugin freezes the spinner and redraws only the public theme assets into a
+   fresh buffer. Password prompts and console contents are excluded. The
+   root-owned frame files under `/run/uflinux-handoff` are readable by the
+   greeter group. After Plymouth deactivates, a one-use marker lets the first
+   greetd greeter on active VT1 skip the text-mode reset and screen clear.
+   Greeter diagnostics go to `/run/uflinux-splash/greeter.log`.
+5. The greeter or first-run compositor covers matching displays with the
+   saved splash until its first window has painted and been presented. It
+   fades the cover over 180 ms, then acknowledges the uncovered presentation
+   so Plymouth can quit with `--retain-splash`. The fade respects an explicit
+   reduced-motion setting for the greeter. Missing frames or a display change
+   allow an immediate handoff. A ten-second cover timeout and a fifteen-second
+   daemon timeout bound failures. Temporary frame files are removed on exit.
 
-Alpine's early userspace uses mdev. Before the udev database exists,
-the helper passes `plymouth.ignore-udev` and `plymouth.use-legacy-input`
-directly to the daemon so it can open the available graphics device.
-On x86_64 the live image includes i915 for early Intel graphics. The installed
-system includes the detected GPU modules. If a native driver replaces simpledrm
-and leaves only card1, the helper temporarily links card0 to the available
-device during direct startup. After udev settles it checks the actual renderer
-held by the daemon and restarts Plymouth if that device disappeared.
-The renderer uses the local VT and DRM/framebuffer device. Serial output remains
-available. Machines without a local VT or graphics device skip the splash. Add
-`splash=no`, `nosplash`, or `plymouth.enable=0` to the kernel command line to disable
-it and retain normal boot output. Renderer detection waits at most half a second after the splash request.
+Machines without a local VT or graphics device skip the splash. A serial login
+remains available where configured. Add `splash=no`, `nosplash` or
+`plymouth.enable=0` to skip Plymouth. Single-user and initramfs recovery
+paths leave the console available.
 
 Daemon startup and client calls are bounded. Renderer failure continues boot and
 records a short message; details are in `/run/uflinux-splash/daemon.log`. Runtime
@@ -102,9 +119,25 @@ checks daemon exit and restarts greetd. The installed 512 MiB acceptance test al
 runs through the normal splash-to-greetd handoff. Other graphics hardware requires
 separate validation; architecture support does not guarantee a usable local GPU.
 
-QMP samples during actual boots record resolution, black frames and colour
-counts in `*-frames.json`. Inspect the screenshots and verify transitions on
-physical displays with a camera. Sampling can miss brief black frames.
+Installed QMP capture targets one sample every 25 ms. The
+`installed-frames.json` report records the first spinner, largest sampling
+gap, mode changes, and times of black or text-like frames after the spinner.
+The test saves suspect images for review and checks that greetd acknowledged
+presentation and temporary frames were removed. The text test looks for a
+sparse bright strip on the left of the stock black theme. Review flagged
+frames and check physical displays with a camera. Sampling can miss brief
+interruptions.
+
+### Installed boot checks, 26 December 2026
+
+Disposable x86_64 installations from the 24 December development ISO were
+updated with the changed boot files and locally built binaries. QEMU/KVM
+with SeaBIOS and OVMF, VirtIO VGA and standard VGA, and 512 MiB reached the
+greeter with a visible crossfade. The final samples showed no black or
+console frames from the first spinner to sign-in. BIOS still went blank
+briefly before the first spinner. Both VirtIO guests completed graphical
+password login. These checks cover the installed path on emulated displays.
+Physical GPUs, board firmware and the first-run wizard need separate testing.
 
 ### Isolated early boot checks, 15 December 2026
 

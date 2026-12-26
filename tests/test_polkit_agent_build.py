@@ -36,13 +36,20 @@ class PolkitAgentBuildTests(unittest.TestCase):
         # A crate compiles the agent when its own build script calls the shared
         # recipe; the recipe itself lives in shared/build.rs, which is included,
         # not run, and only defines the function.
-        builders = sorted(p.relative_to(SETTINGS).as_posix()
-                          for p in SETTINGS.glob('*/build.rs')
-                          if p != SHARED_BUILD and 'polkit_agent()' in p.read_text())
-        self.assertEqual(builders, ['app/build.rs', 'ui/build.rs'],
+        builders = {}
+        for build in SETTINGS.glob('*/build.rs'):
+            if build == SHARED_BUILD:
+                continue
+            script = build.read_text()
+            self.assertNotIn('polkit-agent.c', script)
+            calls = script.count('native_helpers()')
+            if calls:
+                builders[build.relative_to(SETTINGS).as_posix()] = calls
+        self.assertEqual(builders, {'app/build.rs': 1, 'ui/build.rs': 1},
                          'each interface compiles the agent exactly once, and no other crate does')
-        self.assertIn('pub fn polkit_agent()', SHARED_BUILD.read_text(),
-                      'the recipe is defined once')
+        recipe = SHARED_BUILD.read_text()
+        self.assertEqual(recipe.count('pub fn native_helpers()'), 1)
+        self.assertEqual(recipe.count('"../shared/polkit-agent.c"'), 1)
         for build in (UI_BUILD, APP_BUILD):
             self.assertIn('include!("../shared/build.rs")', build.read_text(),
                           'both interfaces share one script')

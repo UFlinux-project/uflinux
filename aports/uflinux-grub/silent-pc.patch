@@ -1,0 +1,78 @@
+--- a/grub-core/boot/i386/pc/boot.S
++++ b/grub-core/boot/i386/pc/boot.S
+@@ -249,9 +249,6 @@
+ 	/* save drive reference first thing! */
+ 	pushw	%dx
+ 
+-	/* print a notification message on the screen */
+-	MSG(notification_string)
+-
+ 	/* set %si to the disk address packet */
+ 	movw	$disk_address_packet, %si
+ 
+--- a/grub-core/boot/i386/pc/diskboot.S
++++ b/grub-core/boot/i386/pc/diskboot.S
+@@ -50,11 +50,6 @@
+ 	/* save drive reference first thing! */
+ 	pushw	%dx
+ 
+-	/* print a notification message on the screen */
+-	pushw	%si
+-	MSG(notification_string)
+-	popw	%si
+-
+ 	/* this sets up for the first run through "bootloop" */
+ 	movw	$LOCAL(firstlist), %di
+ 
+@@ -276,10 +271,8 @@
+ 	rep		/* sets a repeat */
+ 	movsw		/* this runs the actual copy */
+ 
+-	/* restore addressing regs and print a dot with correct DS
+-	   (MSG modifies SI, which is saved, and unused AX and BX) */
++	/* restore addressing regs */
+ 	popw	%ds
+-	MSG(notification_step)
+ 	popa
+ 
+ 	/* check if finished with this dataset */
+@@ -295,8 +288,6 @@
+ /* END OF MAIN LOOP */
+ 
+ LOCAL(bootit):
+-	/* print a newline */
+-	MSG(notification_done)
+ 	popw	%dx	/* this makes sure %dl is our "boot" drive */
+ 	ljmp	$0, $(GRUB_BOOT_MACHINE_KERNEL_ADDR + 0x200)
+ 
+--- a/grub-core/kern/main.c
++++ b/grub-core/kern/main.c
+@@ -319,7 +319,7 @@
+   grub_boot_time ("After machine init.");
+ 
+   /* This breaks flicker-free boot on EFI systems, so disable it there. */
+-#ifndef GRUB_MACHINE_EFI
++#if !defined (GRUB_MACHINE_EFI) && !defined (GRUB_MACHINE_PCBIOS)
+   /* Hello.  */
+   grub_setcolorstate (GRUB_TERM_COLOR_HIGHLIGHT);
+   grub_printf ("Welcome to GRUB!\n\n");
+--- a/grub-core/video/i386/pc/vbe.c
++++ b/grub-core/video/i386/pc/vbe.c
+@@ -27,6 +27,7 @@
+ #include <grub/misc.h>
+ #include <grub/mm.h>
+ #include <grub/video.h>
++#include <grub/env.h>
+ #include <grub/i386/pc/int.h>
+ #include <grub/i18n.h>
+ #include <grub/cpu/cpuid.h>
+@@ -995,6 +996,9 @@
+       grub_vbe_get_preferred_mode (&width, &height);
+       if (grub_errno == GRUB_ERR_NONE)
+ 	preferred_mode = 1;
++      else if (grub_env_get ("uflinux_prefer_edid"))
++	/* Let the caller try its explicit 32-bit fallback modes. */
++	return grub_errno;
+       else
+ 	{
+ 	  /* Fall back to 640x480.  This is conservative, but the largest

@@ -19,6 +19,7 @@ mod menu_icons;
 mod moonlight;
 mod notifications;
 mod osd;
+mod overview;
 mod panel;
 #[path = "../../shared/popup.rs"]
 mod popup;
@@ -151,6 +152,10 @@ fn forward() -> bool {
         "quit"
     } else if args.iter().any(|arg| arg == "--hide") {
         "hide"
+    } else if args.iter().any(|arg| arg == "--applications") {
+        "applications"
+    } else if args.iter().any(|arg| arg == "--overview") {
+        "overview"
     } else if args.iter().any(|arg| arg == "--panel") {
         "panel"
     } else {
@@ -166,7 +171,10 @@ fn forward() -> bool {
         .and_then(|index| args.get(index + 1))
         .cloned()
         .unwrap_or_default();
-    let arguments = if matches!(action, "start-menu" | "search") {
+    let arguments = if matches!(
+        action,
+        "start-menu" | "search" | "overview" | "applications"
+    ) {
         vec![output.to_variant()]
     } else if action == "panel" {
         let Some(panel) = args
@@ -174,11 +182,11 @@ fn forward() -> bool {
             .position(|arg| arg == "--panel")
             .and_then(|i| args.get(i + 1))
         else {
-            eprintln!("Missing panel name");
+            eprintln!("{}", tr("Missing panel name"));
             std::process::exit(2)
         };
         let Some(panel) = settings_ui::app::quick_panel(&panel) else {
-            eprintln!("Unknown panel: {panel}");
+            eprintln!("{}", tr("Unknown panel: {panel}").replace("{panel}", panel));
             std::process::exit(2);
         };
         vec![(panel, output.as_str()).to_variant()]

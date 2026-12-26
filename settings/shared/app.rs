@@ -90,6 +90,7 @@ pub struct App {
     loaded: Cell<bool>,
     bluetooth_send: RefCell<Option<Vec<String>>>,
     bluetooth_device: RefCell<Option<String>>,
+    network_connection: RefCell<Option<String>>,
     desktop_mode: bool,
     pub(crate) network_addresses: std::cell::OnceCell<Rc<pages::network_addresses::Watch>>,
     desktop_quicks: RefCell<std::collections::HashMap<String, DesktopQuick>>,
@@ -121,7 +122,7 @@ struct BuiltPage {
 /// cache is over it.
 const PAGE_CACHE: usize = 4;
 
-const fn mark(s: &str) -> &str {
+pub(crate) const fn mark(s: &str) -> &str {
     s
 }
 
@@ -144,7 +145,7 @@ pub const PAGES: &[(&str, &str, bool)] = &[
     ("haptics", mark("Buttplug"), false),
     ("pointing-devices", mark("Pointing Devices"), false),
     ("displays", mark("Displays"), true),
-    ("graphics", mark("Graphics"), false),
+    ("graphics", mark("Graphics"), true),
     ("audio", mark("Sound"), false),
     ("power", mark("Power"), true),
     ("performance", mark("Performance"), true),
@@ -158,7 +159,6 @@ pub const PAGES: &[(&str, &str, bool)] = &[
     ("screen-capture", mark("Screen Capture"), true),
     ("remote-desktop", mark("Remote Desktop"), true),
     ("printing", mark("Printing"), true),
-    ("nvidia", mark("NVIDIA Graphics"), true),
     ("about", mark("About"), true),
 ];
 /// The quick panels `--panel` accepts and the shell is willing to build. The
@@ -263,6 +263,7 @@ pub fn run() {
             loaded: Cell::new(false),
             bluetooth_send: RefCell::new(None),
             bluetooth_device: Default::default(),
+            network_connection: Default::default(),
             desktop_mode: false,
             network_addresses: Default::default(),
             desktop_quicks: RefCell::new(std::collections::HashMap::new()),
@@ -314,6 +315,8 @@ pub fn run() {
             }
         } else if let Some(path) = value("--bluetooth-device") {
             app.open_bluetooth_device(&path);
+        } else if let Some(path) = value("--network-connection") {
+            app.open_network_connection(&path);
         } else if args.iter().any(|s| s == "--quick-settings") || value("--panel").is_some() {
             let asked = value("--panel").unwrap_or_else(|| "network".into());
             let Some(panel) = quick_panel(&asked) else {
@@ -327,7 +330,18 @@ pub fn run() {
             }
             app.show_auth();
         } else {
-            app.open_page(&value("--page").unwrap_or_else(|| "network".into()));
+            let page = value("--page").unwrap_or_else(|| "network".into());
+            app.open_page(&page);
+            #[cfg(uflinux_adwaita)]
+            if let Some(target) = value("--target")
+                && let Some(dest) = search_index::index()
+                    .into_iter()
+                    .map(|e| e.destination)
+                    .find(|d| d.page == page && d.target == target)
+            {
+                app.destination.set(Some(dest));
+                crate::search::reveal(&app);
+            }
         }
         glib::ExitCode::SUCCESS
     });
@@ -434,6 +448,7 @@ impl App {
             loaded: Cell::new(false),
             bluetooth_send: RefCell::new(None),
             bluetooth_device: Default::default(),
+            network_connection: Default::default(),
             desktop_mode: true,
             network_addresses: Default::default(),
             desktop_quicks: RefCell::new(std::collections::HashMap::new()),
@@ -678,6 +693,9 @@ impl App {
             let mut previous = self.take_full_bindings(&page);
             previous.retain(|callback| callback(state));
             self.restore_full_bindings(&page, previous);
+        }
+        if let Some(path) = self.network_connection.take() {
+            self.show_network_connection(&path);
         }
         let mut chrome = self.chrome_bindings.take();
         chrome.retain(|callback| callback(state));
@@ -1045,6 +1063,48 @@ impl App {
             self.bluetooth_device.replace(Some(path.into()));
         }
     }
+    pub fn open_network_connection(self: &Rc<Self>, path: &str) {
+        if validate::service(path).is_err() {
+            return;
+        }
+        if self.desktop_mode {
+            self.launch_settings(["--network-connection", path]);
+            return;
+        }
+        self.open_page("network");
+        if self.loaded.get() {
+            self.show_network_connection(path);
+        } else {
+            self.network_connection.replace(Some(path.into()));
+        }
+    }
+    fn show_network_connection(self: &Rc<Self>, path: &str) {
+        let service = self
+            .state
+            .borrow()
+            .network
+            .services
+            .iter()
+            .find(|service| service.path == path)
+            .cloned();
+        let Some(service) = service else {
+            self.toast(mark("The connection is no longer available"));
+            return;
+        };
+        #[cfg(uflinux_adwaita)]
+        if let Some(page) = self
+            .stack
+            .borrow()
+            .as_ref()
+            .and_then(|s| s.child_by_name("network"))
+            && let Some(tabs) = widgets::find_widget::<adw::ViewStack>(&page)
+            && let Some(tab) = tabs.child_by_name(&service.kind)
+            && tabs.page(&tab).is_visible()
+        {
+            tabs.set_visible_child(&tab);
+        }
+        pages::configure_network_connection(self, service);
+    }
     pub fn open_page(self: &Rc<Self>, page: &str) {
         let page = if page == "mouse" {
             "pointing-devices"
@@ -1058,10 +1118,14 @@ impl App {
             self.launch_settings(["--page", page]);
             return;
         }
+        self.network_connection.take();
         let quick = self.quick.borrow_mut().take();
         if let Some(window) = quick {
             window.close();
         }
+        #[cfg(uflinux_adwaita)]
+        let nvidia_link = page == "nvidia";
+        let page = if page == "nvidia" { "graphics" } else { page };
         let page = if PAGES.iter().any(|p| p.0 == page) {
             page
         } else {
@@ -1078,6 +1142,14 @@ impl App {
         if let Some(window) = &*self.full.borrow() {
             widgets::show_full_page(window);
             window.present();
+        }
+        #[cfg(uflinux_adwaita)]
+        if nvidia_link {
+            self.destination.set(Some(search_index::Destination {
+                page: "graphics",
+                target: "nvidia",
+            }));
+            crate::search::reveal(self);
         }
         self.close_start();
     }
@@ -1098,21 +1170,21 @@ impl App {
     /// a query in the user's own language is matched against the label they are
     /// reading rather than the English text behind it.
     pub fn search_match(self: &Rc<Self>, query: &str) {
-        use search_index::{rank, vrr_monitor};
+        use search_index::{DisplayTargets, rank};
         let entries = self.searched.clone();
         let found = rank(&entries, query);
         if found.is_empty() {
             return;
         }
         let state = self.state.borrow();
-        let vrr = vrr_monitor(&state.displays, None).is_some();
+        let monitors = DisplayTargets::new(&state.displays);
         for index in found {
             let page = entries[index].destination.page;
             // A result on a page that cannot answer is not an answer, which is the
             // filter the result list applies row by row.
             if (state.haptics.visible() || page != "haptics")
                 && (state.bluetooth.available || page != "bluetooth")
-                && (vrr || entries[index].destination.target != "Variable refresh rate")
+                && monitors.includes(entries[index].destination)
             {
                 drop(state);
                 self.open_page(page);
@@ -1123,6 +1195,7 @@ impl App {
     /// The window is gone: drop the pages it held and every binding with them.
     pub fn close_full(&self) {
         self.full.borrow_mut().take();
+        self.network_connection.take();
         self.stack.borrow_mut().take();
         self.built.borrow_mut().clear();
         self.chrome_bindings.borrow_mut().clear();
@@ -1190,6 +1263,8 @@ impl App {
         #[cfg(uflinux_adwaita)]
         crate::search::reveal(self);
         if PAGES.iter().any(|(id, _, refresh)| *refresh && *id == page) {
+            // Graphics includes the driver's snapshot, which the service refreshes by this id.
+            let page = if page == "graphics" { "nvidia" } else { page };
             self.execute(Action::RefreshPage { page: page.into() }, None);
         }
     }
@@ -1263,6 +1338,18 @@ impl App {
         }
         remote_action("org.uflinux.Desktop", "/org/uflinux/Desktop", "hide");
     }
+    fn quick_content(self: &Rc<Self>, panel: &str) -> gtk::Box {
+        let content = widgets::column();
+        content.add_css_class("quick");
+        let (banner, strip) = widgets::error_banner();
+        // A collapsed banner still occupies a row gap in GtkBox.
+        strip.bind_property("revealed", &strip, "visible").sync_create().build();
+        content.append(&strip);
+        self.banner.borrow_mut().push(banner);
+        pages::quick(self, &content, panel);
+        content
+    }
+
     pub fn open_quick(self: &Rc<Self>, output: String, panel: &str) {
         if self.desktop_mode {
             // The resident shell does not run Settings' command-line handler.
@@ -1343,12 +1430,7 @@ impl App {
         empty.set_hexpand(true);
         empty.set_vexpand(true);
         root.set_child(Some(&empty));
-        let content = widgets::column();
-        content.add_css_class("quick");
-        let (banner, strip) = widgets::error_banner();
-        content.append(&strip);
-        self.banner.borrow_mut().push(banner);
-        pages::quick(self, &content, panel);
+        let content = self.quick_content(panel);
         let scroll = pages::quick_scroll(&content);
         scroll.set_max_content_height(available_height);
         let card = gtk::Box::new(gtk::Orientation::Vertical, 0);
@@ -1357,16 +1439,18 @@ impl App {
         card.set_valign(gtk::Align::End);
         card.set_margin_end(8);
         card.set_margin_start(8);
-        card.set_margin_bottom(crate::popup::PANEL_INSET);
+        let prefs = self.appearance().desktop;
+        crate::popup::position(&card, &prefs, true);
         card.set_size_request(available_width.min(400), -1);
         card.append(&scroll);
         root.add_overlay(&card);
         window.set_child(Some(&root));
         if gtk4_layer_shell::is_supported() {
-            window.connect_realize(|window| {
+            window.connect_realize(move |window| {
+                let prefs = prefs.clone();
                 if let Some(surface) = window.surface() {
-                    surface.connect_layout(|surface, width, height| {
-                        crate::popup::set_input_region(surface, width, height, None);
+                    surface.connect_layout(move |surface, width, height| {
+                        crate::popup::set_input_region(surface, width, height, &prefs, None);
                     });
                 }
             });

@@ -19,6 +19,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr ""
 
+msgid "Incoming"
+msgstr ""
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr ""
 
@@ -106,13 +109,45 @@ msgstr ""
 msgid "Boot configuration has not been read yet"
 msgstr ""
 
+msgid "Missing video bus"
+msgstr ""
+
+msgid "Video pipeline timed out"
+msgstr ""
+
+msgid "No video received"
+msgstr ""
+
+#, rust-format
+msgid "{program} is not installed"
+msgstr ""
+
+msgid "Missing PipeWire runtime directory"
+msgstr ""
+
+#, rust-format
+msgid "Cannot connect to PipeWire: {error}"
+msgstr ""
+
+#, rust-format
+msgid "Cannot start recorder: {error}"
+msgstr ""
+
 msgid "Recorder did not write any video"
+msgstr ""
+
+#, rust-format
+msgid "Recorder failed (exit {code})"
 msgstr ""
 
 msgid "Recording was interrupted"
 msgstr ""
 
 msgid "Recorder exited before the request finished"
+msgstr ""
+
+#, rust-format
+msgid "Unexpected recorder reply: {reply}"
 msgstr ""
 
 msgid ""
@@ -167,7 +202,15 @@ msgstr ""
 msgid "--target needs a value"
 msgstr ""
 
+#, rust-format
+msgid "unknown option: {option}"
+msgstr ""
+
 msgid "--target needs --screenshot or --record"
+msgstr ""
+
+#, rust-format
+msgid "unknown target: {target}"
 msgstr ""
 
 msgid "Drag to select an area"
@@ -206,10 +249,139 @@ msgstr ""
 msgid "Finding windows…"
 msgstr ""
 
+msgid "Window discovery was interrupted"
+msgstr ""
+
 msgid "No windows available"
 msgstr ""
 
 msgid "Bad GetState reply"
+msgstr ""
+
+msgid "A screen recording is already running"
+msgstr ""
+
+msgid "Missing session object"
+msgstr ""
+
+msgid "Missing display connector"
+msgstr ""
+
+msgid "Missing stream object"
+msgstr ""
+
+msgid "Capture source disappeared"
+msgstr ""
+
+msgid "PipeWire stream unavailable"
+msgstr ""
+
+msgid "Missing video pipeline"
+msgstr ""
+
+msgid "Missing video output"
+msgstr ""
+
+msgid "Missing crop filter"
+msgstr ""
+
+msgid "Missing video canvas"
+msgstr ""
+
+msgid "Missing crop input"
+msgstr ""
+
+msgid "Untitled window"
+msgstr ""
+
+msgid "The selected window was closed"
+msgstr ""
+
+msgid "Could not encode WebP screenshot"
+msgstr ""
+
+msgid "Invalid window list"
+msgstr ""
+
+msgid "Capture cancelled"
+msgstr ""
+
+msgid "PipeWire frame unavailable"
+msgstr ""
+
+msgid "Invalid window crop"
+msgstr ""
+
+msgid "Frame exceeds capture limit"
+msgstr ""
+
+msgid "Invalid window stride"
+msgstr ""
+
+msgid "Missing capture pipeline"
+msgstr ""
+
+msgid "Missing frame sink"
+msgstr ""
+
+msgid "No frame format"
+msgstr ""
+
+msgid "No frame"
+msgstr ""
+
+msgid "Invalid capture region"
+msgstr ""
+
+msgid "Truncated PipeWire frame"
+msgstr ""
+
+msgid "Window capture is unavailable on this compositor"
+msgstr ""
+
+msgid "Window capture unavailable"
+msgstr ""
+
+msgid "Screen capture unavailable"
+msgstr ""
+
+msgid "The selected screen is unavailable"
+msgstr ""
+
+msgid "Image capture unavailable"
+msgstr ""
+
+msgid "Shared memory unavailable"
+msgstr ""
+
+msgid "Source exceeds capture size limit"
+msgstr ""
+
+msgid "Source exceeds low-memory preview limit"
+msgstr ""
+
+msgid "Unsupported capture format"
+msgstr ""
+
+msgid "Capture stopped"
+msgstr ""
+
+msgid "Cannot allocate capture buffer"
+msgstr ""
+
+msgid "Cannot map capture buffer"
+msgstr ""
+
+msgid "Unsupported capture transform"
+msgstr ""
+
+msgid "Cancelled"
+msgstr ""
+
+msgid "Capture timed out"
+msgstr ""
+
+msgid "Wayland disconnected"
 msgstr ""
 
 msgid "Screen Capture"

@@ -1,7 +1,6 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
-#include <libudev.h>
-#include <sys/stat.h>
+#include "mouse.h"
 #include "backends/meta-input-settings-private.h"
 
 static const char *uf_device_kind(ClutterInputDevice *device)
@@ -17,17 +16,42 @@ static const char *uf_device_kind(ClutterInputDevice *device)
     }
 }
 
+// The seat and input thread enumerate independently. Select the same motion
+// interface on both, even when the auxiliary interface was added last.
+static ClutterInputDevice *uf_mouse_primary(ClutterInputDevice *device, GList *devices)
+{
+    const char *node = clutter_input_device_get_device_node(device);
+    g_autoptr(UfEvent) dev = uf_event(node);
+    if (!dev) return device;
+    UfMouseNode current = uf_mouse_node(dev);
+    ClutterInputDevice *best = current.rank ? device : NULL;
+    UfMouseNode chosen = current;
+    g_autoptr(UfEvent) owner = NULL;
+    for (GList *l = devices; l; l = l->next) {
+        ClutterInputDevice *other = l->data;
+        if (other == device || g_strcmp0(uf_device_kind(other), "mouse") ||
+            !clutter_input_device_is_grouped(device, other)) continue;
+        const char *other_node = clutter_input_device_get_device_node(other);
+        g_autoptr(UfEvent) peer = uf_event(other_node);
+        if (!peer) continue;
+        UfMouseNode candidate = uf_mouse_node(peer);
+        if (!candidate.rank || !uf_same_mouse(current, candidate)) continue;
+        if (uf_prefer_mouse(candidate, chosen)) {
+            best = other;
+            chosen = candidate;
+            g_clear_pointer(&owner, udev_device_unref);
+            owner = g_steal_pointer(&peer);
+        }
+    }
+    return best;
+}
+
 static char *uf_profile_id(ClutterInputDevice *device)
 {
     // Serial-less mice use their connection path. Do not silently link
     // identical devices together when neither identity is available.
     const char *node = clutter_input_device_get_device_node(device);
-    struct stat st;
-    if (!node || stat(node, &st) || !S_ISCHR(st.st_mode)) return NULL;
-    struct udev *udev = udev_new();
-    if (!udev) return NULL;
-    struct udev_device *dev = udev_device_new_from_devnum(udev, 'c', st.st_rdev);
-    udev_unref(udev);
+    g_autoptr(UfEvent) dev = uf_event(node);
     if (!dev) return NULL;
     const char *serial = udev_device_get_property_value(dev, "ID_SERIAL_SHORT");
     const char *path = udev_device_get_property_value(dev, "ID_PATH");
@@ -39,7 +63,6 @@ static char *uf_profile_id(ClutterInputDevice *device)
             clutter_input_device_get_device_name(device), key == serial ? "serial" : "port", key);
         result = g_compute_checksum_for_string(G_CHECKSUM_SHA256, identity, -1);
     }
-    udev_device_unref(dev);
     return result;
 }
 
@@ -62,7 +85,9 @@ static void uf_input_override(MetaInputSettings *settings, ClutterInputDevice *d
     gboolean mouse = g_str_equal(kind, "mouse");
     gboolean ball = g_str_equal(kind, "trackball");
     gboolean stick = g_str_equal(kind, "trackpoint");
-    g_autofree char *id = mouse ? uf_profile_id(device) : NULL;
+    ClutterInputDevice *primary = mouse ? uf_mouse_primary(device, priv->devices) : device;
+    if (!primary) return;
+    g_autofree char *id = mouse ? uf_profile_id(primary) : NULL;
     g_autoptr(GVariant) params = id ? g_variant_lookup_value(profiles, id, G_VARIANT_TYPE("a{sd}")) : NULL;
     if (!params) params = g_variant_lookup_value(profiles, kind, G_VARIANT_TYPE("a{sd}"));
     g_object_set_data(G_OBJECT(device), "uf-scroll", NULL);

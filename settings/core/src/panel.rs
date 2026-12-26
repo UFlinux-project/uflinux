@@ -49,12 +49,11 @@ pub fn network_status_in(s: &Snapshot, tr: impl Fn(&str) -> String) -> (String, 
         } else {
             "network-transmit-receive-symbolic".into()
         };
-        let name = if service.name.is_empty() {
-            &service.kind
+        let mut text = if service.display_name().is_empty() {
+            service.kind.clone()
         } else {
-            &service.name
+            service.display_name().to_owned()
         };
-        let mut text = name.clone();
         if service.state == "ready" {
             text = tr(crate::mark("{name} · limited connectivity")).replace("{name}", &text);
         }
@@ -70,7 +69,7 @@ pub fn network_status_in(s: &Snapshot, tr: impl Fn(&str) -> String) -> (String, 
                 "network-wireless-acquiring-symbolic"
             }
             .into(),
-            tr(crate::mark("Connecting to {name}")).replace("{name}", &service.name),
+            tr(crate::mark("Connecting to {name}")).replace("{name}", service.display_name()),
         )
     } else if network.wifi_hardware_blocked
         || network.wifi_software_blocked
@@ -192,10 +191,12 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(network_status(&state).1, "Connecting to Wired");
+        state.network.services[0].interface = "enp3s0".into();
+        assert_eq!(network_status(&state).1, "Connecting to enp3s0");
         state.network.services[0].state = "ready".into();
-        assert_eq!(network_status(&state).1, "Wired · limited connectivity");
+        assert_eq!(network_status(&state).1, "enp3s0 · limited connectivity");
         state.network.services[0].state = "online".into();
-        assert_eq!(network_status(&state).1, "Wired");
+        assert_eq!(network_status(&state).1, "enp3s0");
     }
 
     #[test]

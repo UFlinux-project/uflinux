@@ -1,61 +1,13 @@
-/* Keep these selectors off buttons inside the panel's popovers. */
-.panel-strip > button, .panel-strip > menubutton > button, .panel-task {
-    background: transparent;
-    color: var(--window-fg-color);
-    border: 0;
-    box-shadow: none;
-    border-radius: 10px;
-    padding: 0 6px;
-    min-height: 34px;
-    margin: 3px 1px;
-}
-.panel-strip > button:hover, .panel-strip > menubutton > button:hover, .panel-task:hover {
-    background-color: alpha(currentColor, 0.09);
-}
-.panel-strip > button:active, .panel-strip > menubutton > button:checked,
-.panel-strip > button.popup-active, .panel-strip > button.open, .panel-task:active {
-    background-color: alpha(currentColor, 0.11);
-}
-.panel-strip > button:focus-visible, .panel-strip > menubutton > button:focus-visible,
-.panel-task:focus-visible {
-    outline: 2px solid var(--accent-bg-color);
-    outline-offset: -2px;
-}
-.panel-strip > button.quick-button { min-width: 20px; }
-.panel-strip .panel-task { min-width: 26px; }
-.panel-strip .panel-task.open {
-    --task-dot: alpha(currentColor, 0.6);
-    background-image: radial-gradient(circle, var(--task-dot) 1.5px, transparent 2.5px);
-    background-position: center bottom;
-    background-size: 4px 4px;
-    background-repeat: no-repeat;
-}
-.panel-strip .panel-task.focused {
-    --task-dot: var(--accent-bg-color);
-    background-color: alpha(currentColor, 0.10);
-}
-.panel-strip .panel-task.focused:hover {
-    background-color: alpha(currentColor, 0.15);
-}
 .uflinux-panel .desktop-clock { font-size: 0.86em; font-weight: 500; font-feature-settings: "tnum"; padding: 0 10px; }
 popover.uflinux-popup-surface { padding: var(--panel-gap); }
-/* Direct button anchors start inside the strip by their 3px margin.
-   Keep the extra space inside the hover target. The clock anchors to
-   the full-height MenuButton and needs no correction. */
-popover.uflinux-task-popup,
-popover.uflinux-preview-popup,
-popover.uflinux-tray-popover { padding-bottom: calc(var(--panel-gap) + 3px); }
 popover.uflinux-task-popup > contents,
 popover.uflinux-tray-popover > contents { padding: 6px; }
 .uflinux-panel.software-renderer popover.uflinux-popup-surface > contents { box-shadow: none; }
 /* The StatusNotifier flyout is a popover, so it sits outside .uflinux-panel and
-   needs its own rules. Cells stay square so the grid reads as one block of
-   icons rather than a list of buttons. */
+   needs its own rules. Cell sizing follows TRAY_CELL in panel-controls.css. */
 .uflinux-tray-popover { padding: 4px; }
 .uflinux-tray-scroll { min-width: 44px; }
 .uflinux-tray-flyout { padding: 2px; }
-.uflinux-tray-flyout button { background: transparent; color: @theme_fg_color; border: none; box-shadow: none; border-radius: 10px; padding: 0; min-height: 40px; min-width: 40px; margin: 1px; }
-.uflinux-tray-flyout button:hover { background: alpha(@theme_fg_color, 0.10); }
 /* The clock popover is a popover too, so it sits outside .uflinux-panel and
    needs its own rules. The card has a fixed width so the calendar and the
    notification list never resize the popover. */
@@ -134,22 +86,22 @@ popover.uflinux-preview-popup > contents {
     outline-offset: -2px;
 }
 
-.desktop-icon {
+.desktop-icon > box {
     padding: 4px;
     border-radius: 9px;
     color: white;
     text-shadow: 0 1px 2px black, 0 0 3px black;
 }
-.desktop-icon:hover {
+.desktop-icon:hover > box {
     background: alpha(black, 0.32);
     box-shadow: inset 0 0 0 1px alpha(white, 0.7), 0 1px 3px alpha(black, 0.55);
 }
-.desktop-icon.selected, .desktop-icon.selected:hover {
+.desktop-icon.selected > box {
     background: alpha(mix(@theme_selected_bg_color, black, 0.22), 0.78);
     box-shadow: inset 0 0 0 2px alpha(white, 0.94), inset 0 0 0 4px @theme_selected_bg_color,
                 0 0 0 1px alpha(black, 0.72), 0 2px 4px alpha(black, 0.32);
 }
-.desktop-icon:focus-visible {
+.desktop-icon:focus-visible > box {
     outline: 2px solid white;
     outline-offset: -5px;
 }
@@ -167,19 +119,20 @@ popover.uflinux-preview-popup > contents {
     background: @theme_selected_bg_color;
     box-shadow: 0 0 0 1px white, 0 1px 4px black;
 }
-.desktop-icon.desktop-drop, .desktop-icon.desktop-drop:hover {
+.desktop-icon.desktop-drop > box {
     background-color: alpha(@theme_selected_bg_color, 0.88);
     color: @theme_selected_fg_color;
     box-shadow: inset 0 0 0 2px white, 0 0 0 2px alpha(black, 0.76);
 }
 .desktop-selection-layer { color: @theme_selected_bg_color; }
 
-.uflinux-panel .uflinux-recording {
+.uflinux-panel .recording-base {
   background: alpha(#ed3548, .14);
   border: 1px solid alpha(#ed3548,.24);
   border-radius: 16px;
-  padding: 0 3px 0 10px;
-  margin: 4px 3px;
+  margin: 4px 1px;
+}
+.uflinux-panel .recording-controls {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
 }
@@ -187,20 +140,12 @@ popover.uflinux-preview-popup > contents {
   background: #fa394b;
   min-width: 9px;
   min-height: 9px;
-  margin-right: 4px;
+  margin: 0 5px 0 12px;
   border-radius: 50%;
 }
-.uflinux-panel .uflinux-recording.paused { background: alpha(@theme_fg_color,.10); border-color: alpha(@theme_fg_color,.14); }
+.panel-strip.side .recording-dot { margin: 12px 0 4px; }
+.uflinux-panel .uflinux-recording.paused > .recording-base { background: alpha(@theme_fg_color,.10); border-color: alpha(@theme_fg_color,.14); }
 .uflinux-recording.paused .recording-dot { background: #f5ad27; }
-.uflinux-panel .uflinux-recording button {
-  padding: 0;
-  margin: 1px;
-  min-width: 26px;
-  min-height: 26px;
-  border-radius: 50%;
-}
-.uflinux-panel .uflinux-recording button:hover { background: alpha(@theme_fg_color,.13); }
-
 .uflinux-notification-window,
 .uflinux-notification-list,
 .uflinux-osd-window {
@@ -229,7 +174,7 @@ popover.uflinux-preview-popup > contents {
 .uflinux-osd-window.muted progressbar progress { opacity: 0.45; }
 
 .uflinux-notification-list .uflinux-notification-card {
-    background: alpha(currentColor, 0.07);
+    background: transparent;
     margin-bottom: 4px;
 }
 
@@ -245,19 +190,26 @@ popover.uflinux-preview-popup > contents {
     padding: 0 5px;
 }
 
-/* The pointer can reach the screen edge while hover fills stay inset. */
-.uflinux-panel button.panel-icon {
-    margin: 0;
-    padding: 3px 1px;
-    min-height: 0;
-    background-clip: content-box;
-}
-.uflinux-panel button.panel-icon:first-child { border-bottom-left-radius: 0; }
-/* The inset pill in search.css draws the focus ring inside the hit target. */
-.panel-strip > button.search-box { padding: 0; margin: 0; background: transparent; outline: none; }
-.uflinux-panel button.show-desktop { min-width: 9px; min-height: 0; padding: 0; margin: 0 0 0 3px; border-radius: 0; border-left: 1px solid alpha(@theme_fg_color, 0.27); }
-.uflinux-panel button.show-desktop:hover { background: alpha(@theme_fg_color, 0.19); }
-
-.uflinux-panel button.insert-before { box-shadow: inset 3px 0 @theme_selected_bg_color; }
-.uflinux-panel button.insert-after { box-shadow: inset -3px 0 @theme_selected_bg_color; }
 window.uf-wallpaper { background: transparent; }
+.panel-strip.side .desktop-clock { font-size: 11px; }
+/* Keep a render node when the dock is hidden so GSK submits the transparent frame. */
+window.uf-dock {background:alpha(var(--window-bg-color),0.005);}
+
+.uflinux-panel.split-bar .desktop-clock { font-weight: 650; font-size: 0.96em; }
+.uflinux-panel.split-bar .active-name { padding: 0 10px; font-weight: 650; }
+.dock-base { background:var(--window-bg-color); }
+.dock-layer.sliding { transition: opacity 140ms ease-out; }
+.dock-layer.concealed { opacity: 0; }
+
+.global-menu menubar, .global-menu menubar > item {
+    background: transparent;
+    color: var(--window-fg-color);
+    padding: 0;
+    border-radius: 0;
+}
+.global-menu menubar > item > label {
+    padding: 0 10px;
+    margin: 3px 1px;
+    border-radius: 10px;
+}
+.global-menu menubar > item:hover > label { background: alpha(currentColor,.09); }

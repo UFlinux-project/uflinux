@@ -53,7 +53,7 @@ fi
 export ENV=/etc/profile.d/30-uflinux-prompt.sh
 # Respect existing XDG paths and initialize standard places before any UI caches them.
 xdg-user-dirs-update || :
-if [ -f "$HOME/.uflinux-seed" ] || [ -f "$HOME/.uflinux-desktop-seed" ]; then
+if [ -f "$HOME/.uflinux-appearance" ] || [ -f "$HOME/.uflinux-seed" ] || [ -f "$HOME/.uflinux-desktop-seed" ]; then
     uflinux-settingsctl seed-home || :
 fi
 # PAM/elogind owns XDG_RUNTIME_DIR. Do not create a shared fallback in /tmp.

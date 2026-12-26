@@ -167,6 +167,8 @@ def apply_setup():
     write(Path("/"), "etc/doas.d/uflinux.conf", "permit persist :wheel as root\n", 0o600)
     write(Path("/"), "etc/sudoers.d/uflinux-owner", "%wheel ALL=(ALL:ALL) ALL\n", 0o440)
     progress.report(5)
+    from uflinux_setup import seed_appearance
+    seed_appearance(Path("/"), request)
     run("chpasswd", input=f"{user}:{account['password']}\n")
     if request.get("console"):
         write(Path("/"), "run/uflinux-oobe-console", f"{request['console']} {user}\n", 0o600)

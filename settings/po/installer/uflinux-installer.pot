@@ -1,12 +1,12 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the uflinux-installer package.
+# This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: uflinux-installer\n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
@@ -98,6 +98,9 @@ msgstr ""
 msgid "Finishing installation"
 msgstr ""
 
+msgid "Could not unmount an installation filesystem"
+msgstr ""
+
 msgid "Installation complete"
 msgstr ""
 
@@ -179,7 +182,7 @@ msgstr ""
 msgid "New partitions"
 msgstr ""
 
-msgid "remaining space"
+msgid "LVM thin pool (remaining space)"
 msgstr ""
 
 msgid "Estimated free space after installation and swap"
@@ -197,12 +200,16 @@ msgstr ""
 msgid "Account"
 msgstr ""
 
-msgid "None"
+msgid "Personalize your desktop"
 msgstr ""
 
-msgid ""
-"UFLinux will download the NVIDIA driver. Restart after setup to use it. The "
-"stock kernel stays available in the boot menu."
+msgid "Light"
+msgstr ""
+
+msgid "Dark"
+msgstr ""
+
+msgid "None"
 msgstr ""
 
 msgid ""
@@ -290,13 +297,6 @@ msgstr ""
 msgid "Could not install optional software"
 msgstr ""
 
-msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
-msgstr ""
-
-msgid ""
-"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
-msgstr ""
-
 msgid "Photography & Design"
 msgstr ""
 
@@ -315,10 +315,17 @@ msgstr ""
 msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft and LoopCraft"
 msgstr ""
 
+msgid "FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio"
+msgstr ""
+
 msgid "3D CAD and Fabrication"
 msgstr ""
 
 msgid "CADCraft, SolidCraft, StencilCraft, TextureCraft and MaterialCraft"
+msgstr ""
+
+msgid ""
+"CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender"
 msgstr ""
 
 msgid "Office and Productivity"
@@ -411,6 +418,15 @@ msgstr ""
 msgid "Repeat password"
 msgstr ""
 
+msgid "Desktop layout"
+msgstr ""
+
+msgid "Theme"
+msgstr ""
+
+msgid "Color mode"
+msgstr ""
+
 msgid "No"
 msgstr ""
 
@@ -477,6 +493,15 @@ msgstr ""
 msgid "English installer · selected language will be installed"
 msgstr ""
 
+msgid "The live session is required"
+msgstr ""
+
+msgid "uflinux-installer-tui requires an interactive terminal"
+msgstr ""
+
+msgid "Usage: uflinux-installer-tui"
+msgstr ""
+
 msgid "Search"
 msgstr ""
 
@@ -508,6 +533,9 @@ msgstr ""
 msgid "Network"
 msgstr ""
 
+msgid "Steps"
+msgstr ""
+
 msgid "Try UFlinux"
 msgstr ""
 
@@ -517,10 +545,13 @@ msgstr ""
 msgid "Installation details"
 msgstr ""
 
-msgid "Steps"
+msgid "Return to installer"
 msgstr ""
 
-msgid "Return to installer"
+msgid "Use defaults"
+msgstr ""
+
+msgid "Dark mode with the UFlinux layout and theme"
 msgstr ""
 
 msgid "Power"
@@ -651,6 +682,15 @@ msgid "Remove this VPN connection?"
 msgstr ""
 
 msgid "The configuration is missing a [Interface] value"
+msgstr ""
+
+msgid "The configuration is missing a [Peer] value"
+msgstr ""
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr ""
+
+msgid "The [Peer] Endpoint has no host"
 msgstr ""
 
 msgid "Open"
@@ -924,6 +964,9 @@ msgstr ""
 msgid "Cannot read certificate"
 msgstr ""
 
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+
 msgid "Enterprise Wi-Fi"
 msgstr ""
 
@@ -1030,6 +1073,9 @@ msgstr ""
 msgid "Window gaps must be between 0 and 128 pixels"
 msgstr ""
 
+msgid "Incoming"
+msgstr ""
+
 msgid "Bluetooth service lookup requires sdptool"
 msgstr ""
 
@@ -1094,6 +1140,15 @@ msgid "Choose boot_menu menu or hidden"
 msgstr ""
 
 msgid "Boot configuration has not been read yet"
+msgstr ""
+
+msgid "Limited connectivity"
+msgstr ""
+
+msgid "Disconnecting…"
+msgstr ""
+
+msgid "Unknown"
 msgstr ""
 
 msgid "ConnMan unavailable"
@@ -1313,7 +1368,7 @@ msgstr ""
 msgid "The requested color mode is unavailable on this display"
 msgstr ""
 
-msgid "VRR control is unavailable on this compositor"
+msgid "No Adaptive-Sync modes are available on this connection."
 msgstr ""
 
 msgid "SSID must contain 1–32 bytes"
@@ -1430,6 +1485,11 @@ msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
 
 msgid "Value is outside the supported monitor control range"
+msgstr ""
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
 msgstr ""
 
 msgid "The monitor disconnected or its identity changed"
@@ -1740,4 +1800,10 @@ msgid "The user was removed, but some files remain in /home/.uflinux-removed/."
 msgstr ""
 
 msgid "Install UFlinux on this computer"
+msgstr ""
+
+msgid "A PAM/elogind login session is required"
+msgstr ""
+
+msgid "Live installer exited unexpectedly. Starting the desktop."
 msgstr ""

@@ -18,6 +18,20 @@ class ThinStorage(unittest.TestCase):
             self.assertEqual(size - data - 2*meta, min(2048, size//200*4))
             self.assertGreaterEqual(meta, 64)
 
+    def test_guided_capacity_before_erasure(self):
+        check = storage['check']
+        for mib in (9248, 9543, 9544):
+            with self.subTest(mib=mib), patch.dict(check.__globals__, call=lambda *_: str(mib << 20)), \
+                    patch('shutil.which', return_value=None):
+                if mib < 9544:
+                    with self.assertRaisesRegex(ValueError, '8 GiB'):
+                        check('/dev/example')
+                else:
+                    # Tool discovery comes after the capacity check.
+                    with self.assertRaisesRegex(RuntimeError, 'Missing lvm'):
+                        check('/dev/example')
+                    self.assertEqual(storage['sizes'](mib - 1024 - 32)[0], 8192)
+
     def test_no_fixed_split(self):
         create = storage['create']
         calls = []

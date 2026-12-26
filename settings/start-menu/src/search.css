@@ -27,12 +27,17 @@
 .panel-strip > button.search-box label,
 .uflinux-start-menu entry > text > placeholder { opacity: 0.76; font-weight: normal; }
 .panel-strip > button.search-box image { opacity: 0.7; }
-/* The disabled entry is translucent when the provider is unavailable. */
-.panel-strip > button.search-box.popup-active > box { opacity: 0; }
+.panel-strip > button.search-box.overview-query label { opacity: 1; }
+/* The bottom taskbar's editable can be translucent with a custom theme
+   or disabled provider. Leave the pill behind it, without a second label. */
+.panel-strip > button.search-box.taskbar-overlay.popup-active > box > * { opacity: 0; }
+.uflinux-start-menu entry.taskbar-entry:disabled { opacity: 1; }
+.uflinux-start-menu entry.taskbar-entry:disabled > * { opacity: 0.5; }
 .panel-strip > button.search-box:hover > box,
 .uflinux-start-menu entry:hover {
     background: color-mix(in srgb, var(--window-fg-color) 12%, var(--window-bg-color));
 }
+.panel-strip > button.search-box.overview-query > box,
 .panel-strip > button.search-box:focus-visible > box,
 .uflinux-start-menu entry:focus-within {
     outline: 2px solid var(--accent-bg-color);

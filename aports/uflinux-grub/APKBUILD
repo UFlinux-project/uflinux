@@ -1,7 +1,7 @@
 # Maintainer: UFlinux contributors <noreply@example.invalid>
 pkgname=uflinux-grub
 pkgver=2.14
-pkgrel=0
+pkgrel=1
 pkgdesc="Private GRUB tools and platform modules for UFlinux boot media"
 url="https://www.gnu.org/software/grub/"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -10,7 +10,8 @@ depends="grub"
 makedepends="bison flex python3 gawk bsd-compat-headers linux-headers gettext-dev xz-dev"
 options="!strip"
 source="https://ftp.gnu.org/gnu/grub/grub-2.14.tar.xz
-	uflinux-menu.patch"
+	uflinux-menu.patch
+	silent-pc.patch"
 builddir="$srcdir/grub-$pkgver"
 _prefix=/usr/lib/uflinux/grub
 
@@ -63,4 +64,5 @@ package() {
 sha512sums="
 5008e3b70072798d2b34301219fe174cc6bcfead40a9ab25fe32f30c62a392ffb7bf2eb629d481f4a6c19c2925324af3f08d7043e62623e746be2d8b3cbd1182  grub-2.14.tar.xz
 da37f48b4100df69c0824d33061d2f7b6984911a30dfba4e6672bcc0bb6fdba7532ac3fc4cb24fa7eda00671d17914f6e5a54a4461c6e9a9878cde9edbd93c85  uflinux-menu.patch
+dc8d6dda5db4fac5e6f5381e4f033b2860289416261f306dbf4b8acc468aa89c61c09f4a151516267ee29720d67814ad797b1403dff1f7448b3dd647d282c04b  silent-pc.patch
 "

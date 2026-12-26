@@ -2,6 +2,16 @@
 # GPL-3.0-only. Optional graphical boot decoration must never block startup.
 set -u
 state=/run/uflinux-splash
+handoff=/run/uflinux-handoff
+smooth=no
+cmdline=$(cat /proc/cmdline)
+case " $cmdline " in
+	*" uflinux.smooth_boot=1 "*) [ -f /run/uflinux-live ] || smooth=yes ;;
+esac
+cleanup_handoff() {
+	rm -f /run/uflinux-first-frame "$state/released" "$state/export" "$state"/frame-* "$handoff"/frame-*
+	rmdir "$handoff" 2>/dev/null || :
+}
 process_identity() {
 	case "$1" in ''|*[!0-9]*|0|1) return 1 ;; esac
 	IFS= read -r stat < "/proc/$1/stat" || return 1
@@ -63,8 +73,8 @@ renderer_alive() {
 }
 case "${1:-}" in
 	start|settled)
-		case " $(cat /proc/cmdline) " in
-			*" splash=no "*|*" nosplash "*|*" plymouth.enable=0 "*) exit 0 ;;
+		case " $cmdline " in
+			*" splash=no "*|*" nosplash "*|*" plymouth.enable=0 "*|*" rc_runlevel=tty "*|*" single "*|*" debug_init "*|*" 1 "*|*" s "*) exit 0 ;;
 		esac
 		[ -c /dev/tty1 ] || exit 0
 		graphics=no
@@ -75,19 +85,15 @@ case "${1:-}" in
 		umask 077
 		mkdir -p "$state" || exit 0
 		if [ -e "$state/started" ]; then
-			if [ "$1" != settled ]; then
-				# Direct rendering cannot track a DRM device replaced by udev.
-				[ ! -f "$state/renderer" ] || renderer_alive || stop_splash
-				[ ! -e "$state/started" ] || exit 0
-			else
-				early=$(cat "$state/renderer" 2>/dev/null || :)
-				if renderer_alive && [ "$early" = "$(cat "$state/renderer")" ]; then
-					exit 0
-				fi
-				echo 'Reacquiring graphics after device discovery' >> "$state/daemon.log"
-				stop_splash
-				[ ! -e "$state/started" ] || exit 0
+			early=$(cat "$state/renderer" 2>/dev/null || :)
+			# Wait for coldplug to settle before retrying a pending renderer.
+			[ "$1" = settled ] || [ -n "$early" ] || exit 0
+			if renderer_alive && { [ -z "$early" ] || [ "$early" = "$(cat "$state/renderer")" ]; }; then
+				exit 0
 			fi
+			echo 'Reacquiring graphics after device discovery' >> "$state/daemon.log"
+			if [ "$smooth" = yes ]; then stop_splash --retain-splash; else stop_splash; fi
+			[ ! -e "$state/started" ] || exit 0
 		fi
 		rm -f "$state/renderer"
 		echo "$1: available graphics devices" >> "$state/daemon.log"
@@ -100,6 +106,11 @@ case "${1:-}" in
 		phase=$1
 		alias_target=
 		set --
+		options=
+		# Plymouth otherwise waits for native KMS on common VBE resolutions.
+		if [ "$smooth" = yes ]; then
+			options=" plymouth.splash=uflinux-boot plymouth.use-simpledrm=2"
+		fi
 		if [ "$phase" != settled ] && [ -f "$state/initramfs-ready" ] && [ ! -d /run/udev/data ]; then
 			# With no udev, Plymouth opens card0 by name. After native KMS
 			# replaces simpledrm the only card may be card1. Expose that
@@ -111,8 +122,9 @@ case "${1:-}" in
 					break
 				done
 			fi
-			set -- "--kernel-command-line=$(cat /proc/cmdline) plymouth.ignore-udev plymouth.use-legacy-input"
+			options="$options plymouth.ignore-udev plymouth.use-legacy-input"
 		fi
+		[ -z "$options" ] || set -- "--kernel-command-line=$cmdline$options"
 		timeout 4 plymouthd "$@" --mode=boot --tty=/dev/tty1 --no-boot-log \
 			--ignore-serial-consoles --graphical-boot --pid-file="$state/pid" \
 			>>"$state/daemon.log" 2>&1
@@ -127,7 +139,7 @@ case "${1:-}" in
 			touch "$state/shown"
 			# The daemon forks before opening its renderer. Keep the temporary
 			# alias until it has opened the real card, bounded on failure.
-			for attempt in 1 2 3 4 5; do
+			for _ in 1 2 3 4 5; do
 				renderer_alive && break
 				sleep 0.1
 			done
@@ -145,27 +157,47 @@ case "${1:-}" in
 		[ -e "$state/started" ] || exit 0
 		owner=greetd
 		[ ! -f /run/uflinux-live ] || owner=live
+		umask 077
+		if [ "$smooth" = yes ] && renderer_alive; then
+			touch "$state/export"
+		fi
 		if ! install -m 600 -o "$owner" /dev/null /run/uflinux-first-frame ||
 			! timeout 2 plymouth deactivate; then
-			rm -f /run/uflinux-first-frame
+			cleanup_handoff
 			stop_splash
 			exit 0
+		fi
+		if [ -f "$state/export" ]; then
+			rm -f "$state/export"
+			# The greeter can read the theme pixels, never the daemon state or logs.
+			if install -d -m 750 -g greetd "$handoff"; then
+				for frame in "$state"/frame-*; do
+					[ -s "$frame" ] || continue
+					chgrp greetd "$frame" && chmod 640 "$frame" && mv "$frame" "$handoff/"
+				done
+			fi
+			touch "$state/greeter.log" "$state/released"
 		fi
 		# Do not block greetd, which is ordered after this service.
 		(
 			for _ in $(seq 1 150); do
 				[ -e "$state/started" ] || exit 0
 				if [ -s /run/uflinux-first-frame ]; then
+					role=$(head -c 24 /run/uflinux-first-frame)
+					case "$role" in
+						greeter|oobe|'greeter crossfade'|'oobe crossfade')
+							printf 'Presented %s\n' "$role" >> "$state/daemon.log" ;;
+					esac
 					stop_splash --retain-splash
 					break
 				fi
 				sleep 0.1
 			done
 			stop_splash
-			rm -f /run/uflinux-first-frame
+			cleanup_handoff
 		) </dev/null >/dev/null 2>&1 &
 		;;
-	stop) stop_splash ;;
+	stop) stop_splash; cleanup_handoff ;;
 	*) echo 'Usage: uflinux-bootsplash start|settled|release|stop' >&2; exit 2 ;;
 esac
 exit 0

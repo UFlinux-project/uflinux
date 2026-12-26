@@ -8,7 +8,7 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
     let mut refreshers = Vec::new();
     for (name, types) in [
         (
-            "Web browser",
+            mark("Web browser"),
             &[
                 "x-scheme-handler/http",
                 "x-scheme-handler/https",
@@ -16,12 +16,15 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
                 "application/xhtml+xml",
             ][..],
         ),
-        ("Email", &["x-scheme-handler/mailto", "message/rfc822"]),
-        ("File manager", &["inode/directory"]),
-        ("Text", &["text/plain"]),
-        ("PDF", &["application/pdf"]),
         (
-            "Images",
+            mark("Email"),
+            &["x-scheme-handler/mailto", "message/rfc822"],
+        ),
+        (mark("File manager"), &["inode/directory"]),
+        (mark("Text"), &["text/plain"]),
+        (mark("PDF"), &["application/pdf"]),
+        (
+            mark("Images"),
             &[
                 "image/png",
                 "image/jpeg",
@@ -33,7 +36,7 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
             ],
         ),
         (
-            "Music",
+            mark("Music"),
             &[
                 "audio/mpeg",
                 "audio/ogg",
@@ -45,7 +48,7 @@ pub fn defaults(app: &Rc<App>, parent: &gtk::Box) {
             ],
         ),
         (
-            "Video",
+            mark("Video"),
             &[
                 "video/mp4",
                 "video/x-matroska",
@@ -423,7 +426,11 @@ fn manual_time(app: &Rc<App>, parent: &gtk::Box) {
         minute.set_value(now.minute() as f64);
         second.set_value(now.second() as f64);
     }
-    for (name, control) in [("Hour", &hour), ("Minute", &minute), ("Second", &second)] {
+    for (name, control) in [
+        (mark("Hour"), &hour),
+        (mark("Minute"), &minute),
+        (mark("Second"), &second),
+    ] {
         time.add(&row(name, control));
     }
     let save = gtk::Button::with_label(&crate::widgets::tr("Set date and time"));

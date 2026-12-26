@@ -260,10 +260,8 @@ impl Page {
                     .count()
                     > 1,
         );
-        visible.update_property(&[gtk::accessible::Property::Label(&format!(
-            "Show {}",
-            layout.name
-        ))]);
+        let show = tr("Show {layout}").replace("{layout}", &layout.name);
+        visible.update_property(&[gtk::accessible::Property::Label(&show)]);
         let weak = Rc::downgrade(self);
         visible.connect_toggled(move |b| {
             if let Some(page) = weak.upgrade() {
@@ -443,10 +441,10 @@ impl Editor {
         {
             let model = gtk::StringList::new(&[]);
             for n in 1..=nodes.len().div_ceil(2) {
-                model.append(&format!("Tile {n}"))
+                model.append(&tr("Tile {number}").replace("{number}", &n.to_string()));
             }
             for n in 1..=nodes.len() / 2 {
-                model.append(&format!("Divider {n}"))
+                model.append(&tr("Divider {number}").replace("{number}", &n.to_string()));
             }
             self.pick.set_model(Some(&model));
         }

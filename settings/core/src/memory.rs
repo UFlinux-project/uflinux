@@ -20,7 +20,29 @@ pub fn constrained() -> bool {
     })
 }
 
+/// A thumbnail batch and preview paints can make hundreds of decisions in
+/// one frame. Reuse a short sample on that thread without an idle timer.
 pub fn pressure() -> bool {
+    use std::{
+        cell::Cell,
+        time::{Duration, Instant},
+    };
+    thread_local! {
+        static SAMPLE: Cell<Option<(Instant,bool)>> = const { Cell::new(None) };
+    }
+    SAMPLE.with(|last| {
+        if let Some((at, pressure)) = last.get()
+            && at.elapsed() < Duration::from_millis(250)
+        {
+            return pressure;
+        }
+        let pressure = sample_pressure();
+        last.set(Some((Instant::now(), pressure)));
+        pressure
+    })
+}
+
+fn sample_pressure() -> bool {
     std::fs::read_to_string("/proc/meminfo")
         .ok()
         .and_then(|text| kib(&text, "MemAvailable:"))

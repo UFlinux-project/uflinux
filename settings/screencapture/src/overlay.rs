@@ -600,7 +600,7 @@ async fn load_windows(weak: std::rc::Weak<Controls>) {
     }
     let windows = gio::spawn_blocking(still::windows)
         .await
-        .unwrap_or_else(|_| Err("Window discovery was interrupted".into()));
+        .unwrap_or_else(|_| Err(crate::mark("Window discovery was interrupted").into()));
     let Some(c) = weak.upgrade() else { return };
     let windows = match windows {
         Ok(w) if !w.is_empty() => w,
@@ -609,7 +609,7 @@ async fn load_windows(weak: std::rc::Weak<Controls>) {
             return;
         }
         Err(e) => {
-            c.hint.set_text(&e);
+            c.hint.set_text(&tr(&e));
             return;
         }
     };

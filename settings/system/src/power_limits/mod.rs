@@ -36,6 +36,19 @@ struct Device {
     backend: Backend,
 }
 
+fn write_cap(file: &mut impl Write, value: u64) -> io::Result<()> {
+    // Each sysfs write is a complete request. Formatting directly into the
+    // file can send a second, invalid request containing just the newline.
+    let request = format!("{value}\n");
+    if file.write(request.as_bytes())? != request.len() {
+        return Err(io::Error::new(
+            io::ErrorKind::WriteZero,
+            "short power cap write",
+        ));
+    }
+    Ok(())
+}
+
 impl Device {
     fn new(
         id: String,
@@ -69,10 +82,11 @@ impl Device {
     fn set(&self, value: u64) -> Result<u64> {
         let (actual, tolerance) = match &self.backend {
             Backend::Sysfs { path, tolerance_uw } => {
-                let mut file = OpenOptions::new()
+                OpenOptions::new()
                     .write(true)
                     .truncate(true)
                     .open(path)
+                    .and_then(|mut file| write_cap(&mut file, value))
                     .map_err(|error| {
                         eprintln!(
                             "uflinux-settings-system: writing {}: {error}",
@@ -80,13 +94,6 @@ impl Device {
                         );
                         crate::mark("The driver refused the power limit")
                     })?;
-                writeln!(file, "{value}").map_err(|error| {
-                    eprintln!(
-                        "uflinux-settings-system: writing {}: {error}",
-                        path.display()
-                    );
-                    crate::mark("The driver refused the power limit")
-                })?;
                 (
                     number(path).ok_or(crate::mark("Could not read back the power limit"))?,
                     *tolerance_uw,
@@ -321,6 +328,57 @@ mod tests {
     impl Drop for Fixture {
         fn drop(&mut self) {
             let _ = fs::remove_dir_all(&self.path);
+        }
+    }
+
+    #[test]
+    fn sysfs_cap_is_one_complete_request() {
+        #[derive(Default)]
+        struct Capture(Vec<Vec<u8>>);
+        impl Write for Capture {
+            fn write(&mut self, data: &[u8]) -> io::Result<usize> {
+                self.0.push(data.to_vec());
+                Ok(data.len())
+            }
+            fn flush(&mut self) -> io::Result<()> {
+                Ok(())
+            }
+        }
+        let mut cap = Capture::default();
+        write_cap(&mut cap, 230 * WATT).unwrap();
+        assert_eq!(cap.0, [b"230000000\n"]);
+    }
+
+    #[test]
+    fn radeon_caps_use_device_and_revision_and_distinguish_matching_cards() {
+        let root = Fixture::new();
+        let ids: std::sync::LazyLock<String> = std::sync::LazyLock::new(|| {
+            "731F,\tC0,\tOther revision\n731F,\tC1,\tAMD Radeon RX 5700 XT\n".to_owned()
+        });
+        for index in 1..=2 {
+            let slot = format!("devices/pci0000:00/0000:0{index}:00.0");
+            let hwmon = format!("{slot}/hwmon/hwmon{index}");
+            root.write(&format!("{slot}/class"), "0x030000");
+            root.write(&format!("{slot}/device"), "0x731f\n");
+            root.write(&format!("{slot}/revision"), "0xc1\n");
+            root.write(&format!("{hwmon}/name"), "amdgpu");
+            root.write(&format!("{hwmon}/power1_cap"), "240000000");
+            root.write(&format!("{hwmon}/power1_cap_min"), "120000000");
+            root.write(&format!("{hwmon}/power1_cap_max"), "240000000");
+            root.link(&format!("{hwmon}/device"), &slot);
+            root.link(&format!("class/hwmon/hwmon{index}"), &hwmon);
+            let cards = hwmon::discover_with_ids(&root.path, &ids);
+            assert_eq!(cards.len(), index);
+            if index == 1 {
+                assert_eq!(cards[0].limit.name, "AMD Radeon RX 5700 XT");
+            } else {
+                assert_ne!(cards[0].limit.name, cards[1].limit.name);
+                assert!(
+                    cards
+                        .iter()
+                        .all(|c| c.limit.name.starts_with("AMD Radeon RX 5700 XT · 0000:0"))
+                );
+            }
         }
     }
 

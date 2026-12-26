@@ -26,26 +26,26 @@ pub struct Shape {
     pub rows: u16,
     pub width: i32,
     pub height: i32,
-    pub inset: i32,
+    pub inset: [i32; 2],
 }
 impl Shape {
     fn point(self, x: f64, y: f64) -> Option<Pos> {
         if self.columns == 0 || self.rows == 0 {
             return None;
         }
-        let at = |v: f64, step: i32, n: u16| {
-            ((v as i32 - self.inset) / step.max(1)).clamp(0, i32::from(n) - 1) as u16
+        let at = |v: f64, step: i32, n: u16, i: usize| {
+            ((v as i32 - self.inset[i]) / step.max(1)).clamp(0, i32::from(n) - 1) as u16
         };
         Some(Pos {
             monitor: self.monitor,
-            col: at(x, self.width, self.columns),
-            row: at(y, self.height, self.rows),
+            col: at(x, self.width, self.columns, 0),
+            row: at(y, self.height, self.rows, 1),
         })
     }
     fn rect(self, p: Pos) -> (f64, f64, f64, f64) {
         (
-            (self.inset + i32::from(p.col) * self.width) as f64,
-            (self.inset + i32::from(p.row) * self.height) as f64,
+            (self.inset[0] + i32::from(p.col) * self.width) as f64,
+            (self.inset[1] + i32::from(p.row) * self.height) as f64,
             self.width as f64,
             self.height as f64,
         )

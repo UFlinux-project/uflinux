@@ -2,6 +2,19 @@
 use crate::{Action, Result, SystemAction, bus, connman, vpn};
 use std::time::Duration;
 
+/// Display label for a ConnMan service state.
+pub fn service_state_label(state: &str) -> &'static str {
+    match state {
+        "online" => crate::mark("Connected"),
+        "ready" => crate::mark("Limited connectivity"),
+        "association" | "configuration" => crate::mark("Connecting…"),
+        "disconnect" => crate::mark("Disconnecting…"),
+        "failure" => crate::mark("Connection failed"),
+        "idle" => crate::mark("Disconnected"),
+        _ => crate::mark("Unknown"),
+    }
+}
+
 pub async fn execute(
     system: &gio::DBusConnection,
     network: Option<&connman::Client>,

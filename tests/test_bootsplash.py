@@ -42,6 +42,7 @@ exit 0
         original = (ROOT / 'aports/uflinux/uflinux-bootsplash').read_text()
         self.helper = self.root / 'helper'
         self.helper.write_text(original.replace('state=/run/uflinux-splash', 'state=' + str(self.state))
+                               .replace('/run/uflinux-handoff', str(self.root / 'handoff'))
                                .replace('/run/uflinux-first-frame', str(self.root / 'frame'))
                                .replace('install -m 600 -o "$owner"', 'install -m 600')
                                .replace('/proc/cmdline', str(self.cmdline))
@@ -88,6 +89,30 @@ exit 0
         self.assertEqual(self.log.read_text().count('plymouthd '), 2)
         self.assertTrue(card.is_char_device())
 
+    def test_only_opted_in_graphical_boot_uses_private_theme_and_frame(self):
+        self.devices()
+        self.cmdline.write_text('quiet uflinux.smooth_boot=1 splash')
+        self.helper.write_text(self.helper.read_text()
+                               .replace('&& renderer_alive; then', '&& true; then')
+                               .replace('install -d -m 750 -g greetd', 'install -d -m 750')
+                               .replace('chgrp greetd "$frame" && ', ''))
+        self.run_helper('start')
+        self.assertIn('plymouth.splash=uflinux-boot', self.log.read_text())
+        (self.state / 'frame-4x4').write_bytes(bytes(64))
+        self.run_helper('release')
+        frame = self.root / 'handoff/frame-4x4'
+        self.assertEqual(frame.stat().st_mode & 0o777, 0o640)
+        self.assertTrue((self.state / 'released').exists())
+        self.assertFalse((self.state / 'export').exists())
+        (self.root / 'frame').write_text('greeter crossfade')
+        for _ in range(100):
+            if not frame.exists():
+                break
+            time.sleep(.02)
+        self.assertFalse(frame.exists())
+        self.assertIn("Presented greeter crossfade", (self.state / "daemon.log").read_text())
+        self.assertFalse((self.state / 'released').exists())
+
     def test_handoff_waits_for_paint(self):
         self.devices()
         self.run_helper('start')
@@ -131,9 +156,34 @@ exit 0
             finally:
                 unrelated.terminate()
 
+    def test_openrc_output_is_private_only_during_opted_in_graphical_startup(self):
+        self.devices()
+        self.state.mkdir(mode=0o700)
+        service = self.bin / "openrc"
+        service.write_text('#!/bin/sh\necho "$1 service" >&2\n')
+        service.chmod(0o755)
+        script = (ROOT / 'aports/uflinux/uflinux-openrc').read_text()
+        script = (script.replace('/proc/cmdline', str(self.cmdline))
+                  .replace('/run/uflinux-splash', str(self.state))
+                  .replace('/dev/tty1', str(self.root / 'dev/tty1'))
+                  .replace('/sbin/openrc', str(service)))
+        def boot(options):
+            self.cmdline.write_text(options)
+            return subprocess.run(['sh', '-c', script, 'test', 'boot'], check=True,
+                                  capture_output=True, text=True).stderr
+        flag = "quiet splash uflinux.smooth_boot=1"
+        self.assertIn("boot service", boot(flag))
+        (self.state / 'started').touch()
+        self.assertIn("boot service", boot("quiet splash"))
+        self.assertIn("boot service", boot(flag + " debug_init"))
+        self.assertEqual(boot(flag), "")
+        log = self.state / 'openrc.log'
+        self.assertEqual(log.stat().st_mode & 0o777, 0o600)
+        self.assertEqual(log.read_text(), "boot service\n")
+
     def test_explicit_opt_out_never_starts_renderer(self):
         self.devices()
-        for option in ('splash=no', 'nosplash', 'plymouth.enable=0'):
+        for option in ('splash=no', 'nosplash', 'plymouth.enable=0', 'single', 'debug_init', 'rc_runlevel=tty'):
             self.cmdline.write_text('quiet ' + option + ' console=ttyS0')
             self.run_helper('start')
         self.assertEqual(self.log.read_text(), '')

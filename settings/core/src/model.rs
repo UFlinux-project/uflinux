@@ -115,6 +115,15 @@ pub struct Service {
     pub proxy: Proxy,
     pub config: ConnectionConfig,
 }
+impl Service {
+    pub fn display_name(&self) -> &str {
+        if self.kind == "ethernet" && !self.interface.is_empty() {
+            &self.interface
+        } else {
+            &self.name
+        }
+    }
+}
 /// Device modules publish data only. The desktop owns the GTK controls.
 #[derive(Clone, Debug, Default, PartialEq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
@@ -141,7 +150,7 @@ pub struct BluetoothPrompt {
 /// the user has not answered yet. The UI keys its accept button off this value,
 /// so it is a contract between two processes rather than display text, and it is
 /// spelled once: rewording it on either side would silently remove the button.
-pub const TRANSFER_INCOMING: &str = "Incoming";
+pub const TRANSFER_INCOMING: &str = crate::mark("Incoming");
 
 #[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
 pub struct BluetoothTransfer {
@@ -357,6 +366,16 @@ pub struct Output {
     pub six_bpc_control: bool,
     pub current: Option<Mode>,
     pub modes: Vec<Mode>,
+    /// Parallel to modes. Empty for backends without per-mode scale information.
+    /// Keep capabilities out of Mode, which is also sent in apply requests.
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub mode_scales: Vec<ModeScales>,
+}
+#[derive(Clone, Default, PartialEq, Serialize, Deserialize)]
+pub struct ModeScales {
+    pub fixed: Vec<f64>,
+    #[serde(default, skip_serializing_if = "Vec::is_empty")]
+    pub variable: Vec<f64>,
 }
 impl Output {
     pub fn identity(&self) -> String {

@@ -1,5 +1,5 @@
 use super::*;
-use settings_core::theme::{self, Choice, Color, Family, Palette, Preferences};
+use settings_core::theme::{self, Choice, Color, Family, Policy, Preferences, Surface as Layer};
 use std::cell::{Cell, RefCell};
 use std::path::PathBuf;
 
@@ -22,7 +22,7 @@ fn library() -> Result<Vec<Family>> {
     if !library_path().exists() {
         return Ok(vec![]);
     }
-    let list: Vec<Family> = theme::read(&library_path(), 262144)?;
+    let list: Vec<Family> = theme::read(&library_path(), 1048576)?;
     for item in &list {
         item.validate()?
     }
@@ -69,88 +69,7 @@ fn select(app: &Rc<App>, id: u8, custom: Option<Family>) {
     apply(app, next);
 }
 
-// Keep previews independent of the current application stylesheet.
-fn draw(c: &gtk::cairo::Context, w: i32, h: i32, p: Palette) {
-    let (w, h) = (w as f64, h as f64);
-    let rect = |x: f64, y: f64, width: f64, height: f64, r: f64, color: Color, a: f64| {
-        let [red, g, b] = color.rgb();
-        c.set_source_rgba(red, g, b, a);
-        let q = std::f64::consts::FRAC_PI_2;
-        c.new_sub_path();
-        for (i, (cx, cy)) in [
-            (x + width - r, y + r),
-            (x + width - r, y + height - r),
-            (x + r, y + height - r),
-            (x + r, y + r),
-        ]
-        .into_iter()
-        .enumerate()
-        {
-            c.arc(cx, cy, r, (i as f64 - 1.) * q, i as f64 * q);
-        }
-        c.close_path();
-        let _ = c.fill();
-    };
-    rect(0., 0., w, h, 8., p.window, 1.);
-    rect(4., 4., w - 8., h * 0.19, 4., p.header, 1.);
-    rect(w - 15., h * 0.095 + 1., 6., 6., 3., p.text, 0.5);
-    rect(4., h * 0.27, w * 0.28, h * 0.73 - 4., 4., p.sidebar, 1.);
-    rect(7., h * 0.38, w * 0.28 - 6., h * 0.14, 3., p.accent, 0.55);
-    rect(
-        w * 0.34,
-        h * 0.27,
-        w * 0.66 - 4.,
-        h * 0.73 - 4.,
-        4.,
-        p.view,
-        1.,
-    );
-    rect(w * 0.39, h * 0.36, w * 0.51, h * 0.2, 3., p.card, 1.);
-    rect(w * 0.42, h * 0.43, w * 0.27, 3., 1.5, p.text, 0.75);
-    rect(w * 0.63, h * 0.66, w * 0.27, h * 0.17, 4., p.accent, 1.);
-}
-fn sample() -> gtk::DrawingArea {
-    gtk::DrawingArea::builder()
-        .content_width(108)
-        .content_height(72)
-        .hexpand(true)
-        .build()
-}
-fn preview(area: &gtk::DrawingArea, p: Palette) {
-    area.set_draw_func(move |_, c, w, h| draw(c, w, h, p))
-}
-
-fn card(name: &str) -> (gtk::ToggleButton, gtk::DrawingArea) {
-    let col = gtk::Box::new(gtk::Orientation::Vertical, 6);
-    let area = sample();
-    col.append(&area);
-    col.append(
-        &gtk::Label::builder()
-            .label(name)
-            .ellipsize(gtk::pango::EllipsizeMode::End)
-            .max_width_chars(14)
-            .build(),
-    );
-    let b = gtk::ToggleButton::builder()
-        .child(&col)
-        .tooltip_text(name)
-        .css_classes(["theme-tile", "flat"])
-        .build();
-    b.update_property(&[gtk::accessible::Property::Label(name)]);
-    (b, area)
-}
-
-fn grid() -> gtk::FlowBox {
-    gtk::FlowBox::builder()
-        .selection_mode(gtk::SelectionMode::None)
-        .homogeneous(true)
-        .min_children_per_line(1)
-        .max_children_per_line(4)
-        .column_spacing(4)
-        .row_spacing(4)
-        .build()
-}
-
+use crate::gallery::*;
 fn refresh_custom(app: &Rc<App>, flow: &gtk::FlowBox) {
     while let Some(c) = flow.first_child() {
         flow.remove(&c)
@@ -245,6 +164,7 @@ pub fn build(app: &Rc<App>, parent: &gtk::Box) {
         });
         row.append(&b);
     }
+    layouts(app, parent);
     let presets = group(parent, "Themes");
     let flow = grid();
     presets.add(&flow);
@@ -331,6 +251,8 @@ pub fn build(app: &Rc<App>, parent: &gtk::Box) {
             let choice = app.state.borrow().theme.choice.clone();
             let mut family = choice.custom.clone().unwrap_or_else(|| Family {
                 version: 1,
+                base: choice.base(),
+                policy: choice.policy(),
                 name: format!("{} {}", theme::NAMES[choice.preset as usize], tr("Copy")),
                 light: choice.palette(false),
                 dark: choice.palette(true),
@@ -359,7 +281,11 @@ pub fn build(app: &Rc<App>, parent: &gtk::Box) {
         mark("Blur and transparency"),
         "",
         false,
-        |s| s.theme.choice.blur,
+        |s| {
+            s.theme
+                .choice
+                .transparent(s.glass_available && !s.high_contrast)
+        },
         move |value| {
             let mut theme = weak.upgrade().unwrap().state.borrow().theme.clone();
             theme.choice.blur = value;
@@ -369,8 +295,14 @@ pub fn build(app: &Rc<App>, parent: &gtk::Box) {
     let weak = effect.downgrade();
     app.bind_for(Surface::Full, &effect, move |s| {
         if let Some(e) = weak.upgrade() {
+            let policy = s.theme.choice.policy();
+            e.set_sensitive(policy == Policy::Follow && s.glass_available && !s.high_contrast);
             e.set_subtitle(&if s.high_contrast {
                 tr("High contrast temporarily disables custom colors and blur.")
+            } else if policy == Policy::Off {
+                tr("This theme always uses solid backgrounds.")
+            } else if s.glass_available && policy == Policy::On {
+                tr("This theme always uses transparency.")
             } else if s.glass_available {
                 tr("Soften the background behind panels and supported controls.")
             } else {
@@ -479,6 +411,16 @@ fn editor(app: &Rc<App>, flow: &gtk::FlowBox, item: Family, editing: bool) {
         .text(&item.name)
         .build();
     group(&body, NO_TEXT).add(&name);
+    let names = gtk::StringList::new(&[]);
+    for label in [mark("Follow system"), mark("Always on"), mark("Always off")] {
+        names.append(&tr(label));
+    }
+    let policy = adw::ComboRow::builder()
+        .title(tr("Transparency"))
+        .model(&names)
+        .selected(item.policy as u32)
+        .build();
+    group(&body, NO_TEXT).add(&policy);
     let modes = adw::ViewStack::builder().vhomogeneous(false).build();
     let tabs = flyout::inline_switcher(&modes);
     tabs.set_halign(gtk::Align::Center);
@@ -499,6 +441,7 @@ fn editor(app: &Rc<App>, flow: &gtk::FlowBox, item: Family, editing: bool) {
         let rows = group(&col, NO_TEXT);
         let current = Rc::new(Cell::new(p));
         let mut fields = Vec::new();
+        let swatches = Rc::new(RefCell::new(Vec::<gtk::DrawingArea>::new()));
         for (i, (label, color)) in [
             (mark("Window"), p.window),
             (mark("Text"), p.text),
@@ -534,6 +477,7 @@ fn editor(app: &Rc<App>, flow: &gtk::FlowBox, item: Family, editing: bool) {
             });
             let cur = current.clone();
             let display = area.clone();
+            let samples = swatches.clone();
             f.connect_changed(move |f| {
                 let Ok(c) = Color::try_from(f.text().to_string()) else {
                     f.add_css_class("error");
@@ -552,11 +496,98 @@ fn editor(app: &Rc<App>, flow: &gtk::FlowBox, item: Family, editing: bool) {
                 } = c;
                 cur.set(p);
                 preview(&display, p);
+                for sample in samples.borrow().iter() {
+                    sample.queue_draw();
+                }
                 pick.set_rgba(&gtk::gdk::RGBA::parse(f.text()).unwrap());
             });
             rows.add(&f);
             fields.push(f);
         }
+        let defaults = theme::preset(item.base.into(), mode == "dark", 0);
+        let mut levels = Vec::new();
+        for (title, controls) in [
+            (
+                mark("Window transparency (%)"),
+                &[
+                    (Layer::Window, mark("Window background")),
+                    (Layer::Content, mark("Main content")),
+                    (Layer::Sidebar, mark("Sidebar transparency (%)")),
+                    (Layer::Header, mark("Header bars")),
+                    (Layer::Card, mark("Cards")),
+                    (Layer::Dialog, mark("Dialogs")),
+                    (Layer::Control, mark("Buttons and inputs")),
+                ][..],
+            ),
+            (
+                mark("Desktop transparency (%)"),
+                &[
+                    (Layer::Taskbar, mark("Taskbar")),
+                    (Layer::Start, mark("Start menu")),
+                    (Layer::Search, mark("Search")),
+                    (Layer::Quick, mark("Quick settings")),
+                    (Layer::Menu, mark("Menus and popovers")),
+                    (Layer::Notification, mark("Notifications")),
+                    (Layer::Osd, mark("Volume and brightness")),
+                    (Layer::Overview, mark("Overview and snap layouts")),
+                    (Layer::Login, mark("Lock and sign-in cards")),
+                ][..],
+            ),
+        ] {
+            let rows = group(&col, title);
+            for &(role, title) in controls {
+                let level = adw::SpinRow::with_range(0., 100., 1.);
+                level.set_title(&tr(title));
+                level.set_value(f64::from(p.level(role)));
+                let cur = current.clone();
+                let display = area.clone();
+                // Keep a preview in view even when the main preview has scrolled away.
+                let sample = gtk::DrawingArea::builder()
+                    .content_width(30)
+                    .content_height(20)
+                    .valign(gtk::Align::Center)
+                    .build();
+                let colors = current.clone();
+                sample.set_draw_func(move |_, c, w, h| {
+                    let p = colors.get();
+                    let color = match role {
+                        Layer::Content => p.view,
+                        Layer::Sidebar => p.sidebar,
+                        Layer::Header => p.header,
+                        Layer::Card | Layer::Control | Layer::Menu => p.card,
+                        _ => p.window,
+                    };
+                    let (w, h) = (w as f64, h as f64);
+                    let [r, g, b] = p.accent.rgb();
+                    c.set_source_rgb(r, g, b);
+                    let _ = c.paint();
+                    c.set_source_rgb(1. - r, 1. - g, 1. - b);
+                    c.rectangle(w / 2., 0., w / 2., h);
+                    let _ = c.fill();
+                    let [r, g, b] = color.rgb();
+                    c.set_source_rgba(r, g, b, p.opacity(role));
+                    let _ = c.paint();
+                });
+                level.add_prefix(&sample);
+                swatches.borrow_mut().push(sample.clone());
+                level.connect_value_notify(move |level| {
+                    sample.queue_draw();
+                    let mut palette = cur.get();
+                    palette.set_level(role, level.value().round() as u8);
+                    cur.set(palette);
+                    preview(&display, palette);
+                });
+                rows.add(&level);
+                levels.push((level, defaults.level(role)));
+            }
+        }
+        let reset = gtk::Button::with_label(&tr("Reset transparency levels"));
+        reset.connect_clicked(move |_| {
+            for (level, value) in &levels {
+                level.set_value(f64::from(*value));
+            }
+        });
+        col.append(&reset);
         modes.add_titled(&col, Some(mode), &tr(label));
         variants.push((current, fields));
     }
@@ -580,6 +611,12 @@ fn editor(app: &Rc<App>, flow: &gtk::FlowBox, item: Family, editing: bool) {
         let Some(app) = weak.upgrade() else { return };
         let family = Family {
             version: 1,
+            base: item.base,
+            policy: match policy.selected() {
+                1 => Policy::On,
+                2 => Policy::Off,
+                _ => Policy::Follow,
+            },
             name: name.text().trim().to_owned(),
             light: variants[0].0.get(),
             dark: variants[1].0.get(),
@@ -595,7 +632,10 @@ fn editor(app: &Rc<App>, flow: &gtk::FlowBox, item: Family, editing: bool) {
             if editing {
                 list.retain(|v| v.name != item.name)
             }
-            if list.iter().any(|v| v.name == family.name) {
+            if (theme::NAMES.contains(&family.name.as_str())
+                && (!editing || family.name != item.name))
+                || list.iter().any(|v| v.name == family.name)
+            {
                 return Err(mark("That theme name is already in use.").into());
             }
             if list.len() >= 256 {
@@ -782,12 +822,19 @@ fn login(app: &Rc<App>) {
         accent.downgrade(),
         blur.downgrade(),
     );
+    let saved = Cell::new(initial.choice.blur);
     let read = Rc::new(move || {
         let mut choice = choices[controls.0.upgrade()?.selected() as usize].1.clone();
         let accent = controls.2.upgrade()?;
         accent.set_visible(choice.stock());
         choice.accent = accent.selected() as u8;
-        choice.blur = controls.3.upgrade()?.is_active();
+        let switch = controls.3.upgrade()?;
+        if switch.is_sensitive() {
+            saved.set(switch.is_active());
+        }
+        choice.blur = saved.get();
+        switch.set_sensitive(choice.policy() == Policy::Follow);
+        switch.set_active(choice.transparent(true));
         let light = controls.1.upgrade()?.is_active();
         preview(&area, choice.palette(!light));
         Some(theme::Login { choice, light })
@@ -828,4 +875,174 @@ fn login(app: &Rc<App>) {
         }
     });
     d.present();
+}
+
+fn layouts(app: &Rc<App>, parent: &gtk::Box) {
+    use settings_core::desktop::{Edge, Layout};
+    let section = group(parent, "Desktop layout");
+    let flow = grid();
+    section.add(&flow);
+    for layout in Layout::ALL {
+        let (button, area) = card(layout.name());
+        let target = button.downgrade();
+        let last = Cell::new(None);
+        app.bind_for(Surface::Full, &button, move |s| {
+            let Some(b) = target.upgrade() else { return };
+            let d = &s.appearance.desktop;
+            b.set_active(d.layout == layout);
+            let p = s
+                .theme
+                .choice
+                .effective(s.high_contrast)
+                .palette(s.appearance.color_scheme != theme::LIGHT);
+            let key = (p, d.positions);
+            if last.replace(Some(key)) != Some(key) {
+                layout_preview(&area, p, layout, d.positions);
+            }
+        });
+        let weak = Rc::downgrade(app);
+        button.connect_clicked(move |b| {
+            let Some(app) = weak.upgrade() else { return };
+            let mut appearance = app.appearance();
+            let old = appearance.desktop.layout;
+            b.set_active(old == layout);
+            if old == layout {
+                return;
+            }
+            appearance.desktop.layout = layout;
+            app.execute_with_completion(
+                Action::SetAppearance { appearance },
+                None,
+                move |app, ok| {
+                    if ok && let Some(overlay) = crate::widgets::toast_overlay(None) {
+                        let toast = adw::Toast::builder()
+                            .title(tr("Desktop layout applied"))
+                            .button_label(tr("Undo"))
+                            .timeout(6)
+                            .build();
+                        let weak = Rc::downgrade(app);
+                        toast.connect_button_clicked(move |_| {
+                            if let Some(app) = weak.upgrade() {
+                                let mut appearance = app.appearance();
+                                appearance.desktop.layout = old;
+                                app.execute(Action::SetAppearance { appearance }, None);
+                            }
+                        });
+                        overlay.add_toast(toast);
+                    }
+                },
+            );
+        });
+        flow.insert(&button, -1);
+    }
+    let labels = [tr("Bottom"), tr("Left"), tr("Right"), tr("Top")];
+    let labels = labels.iter().map(|s| s.as_str()).collect::<Vec<_>>();
+    for dock in [false, true] {
+        let row = adw::ComboRow::builder()
+            .title(if dock {
+                tr("Dock position")
+            } else {
+                tr("Taskbar position")
+            })
+            .model(&gtk::StringList::new(&labels[..if dock { 3 } else { 4 }]))
+            .build();
+        section.add(&row);
+        let target = row.downgrade();
+        let busy = Rc::new(Cell::new(false));
+        let flag = busy.clone();
+        app.bind_for(Surface::Full, &row, move |s| {
+            if let Some(row) = target.upgrade() {
+                let d = &s.appearance.desktop;
+                let visible = if dock {
+                    d.layout.dock()
+                } else {
+                    !d.layout.split()
+                };
+                row.set_visible(visible);
+                flag.set(true);
+                if visible {
+                    row.set_selected(d.layout.edge(d.positions) as u32);
+                }
+                flag.set(false);
+            }
+        });
+        let weak = Rc::downgrade(app);
+        row.connect_selected_notify(move |row| {
+            if busy.get() {
+                return;
+            }
+            let Some(app) = weak.upgrade() else { return };
+            let Some(&edge) = Edge::ALL.get(row.selected() as usize) else {
+                return;
+            };
+            let mut appearance = app.appearance();
+            let d = &mut appearance.desktop;
+            let p = &mut d.positions;
+            match d.layout {
+                Layout::Uflinux => p.uflinux = edge,
+                Layout::Eleven => p.eleven = edge,
+                Layout::Gate => p.gate = edge,
+                Layout::Ubuntu => p.ubuntu = edge,
+                _ => return,
+            }
+            app.execute(Action::SetAppearance { appearance }, None);
+        });
+    }
+    let hide = adw::SwitchRow::builder()
+        .title(tr("Automatically hide dock"))
+        .build();
+    section.add(&hide);
+    let target = hide.downgrade();
+    app.bind_for(Surface::Full, &hide, move |s| {
+        if let Some(h) = target.upgrade() {
+            let d = &s.appearance.desktop;
+            h.set_visible(d.layout.dock());
+            h.set_active(d.layout.auto_hide(d.positions));
+        }
+    });
+    let weak = Rc::downgrade(app);
+    hide.connect_active_notify(move |h| {
+        if let Some(app) = weak.upgrade() {
+            let mut appearance = app.appearance();
+            let d = &mut appearance.desktop;
+            if d.layout.auto_hide(d.positions) == h.is_active() {
+                return;
+            }
+            match d.layout {
+                Layout::Gate => d.positions.gate_hide = h.is_active(),
+                Layout::Ubuntu => d.positions.ubuntu_hide = h.is_active(),
+                _ => return,
+            }
+            app.execute(Action::SetAppearance { appearance }, None);
+        }
+    });
+    let menu = adw::SwitchRow::builder()
+        .title(tr("Global menu"))
+        .subtitle(tr("Show supported application menus in the top panel"))
+        .build();
+    section.add(&menu);
+    let target = menu.downgrade();
+    app.bind_for(Surface::Full, &menu, move |s| {
+        if let Some(h) = target.upgrade() {
+            let d = &s.appearance.desktop;
+            h.set_visible(matches!(d.layout, Layout::Gate | Layout::Gnome));
+            h.set_active(d.layout.global_menu(d.positions));
+        }
+    });
+    let weak = Rc::downgrade(app);
+    menu.connect_active_notify(move |h| {
+        if let Some(app) = weak.upgrade() {
+            let mut appearance = app.appearance();
+            let d = &mut appearance.desktop;
+            if d.layout.global_menu(d.positions) == h.is_active() {
+                return;
+            }
+            match d.layout {
+                Layout::Gate => d.positions.gate_global_menu = h.is_active(),
+                Layout::Gnome => d.positions.gnome_global_menu = h.is_active(),
+                _ => return,
+            }
+            app.execute(Action::SetAppearance { appearance }, None);
+        }
+    });
 }

@@ -1219,6 +1219,10 @@ class Builder:
                     spec = LOCK["sources"][family + suffix]
                     font = download(spec, self.cache / "downloads")
                     shutil.copy2(font, self.root / "var/cache/distfiles" / spec["filename"])
+            for name in ("greetd-boot", "plymouth-boot"):
+                spec = LOCK["sources"][name]
+                shutil.copy2(download(spec, self.cache / "downloads"),
+                             self.root / "var/cache/distfiles" / Path(spec["url"]).name)
             artwork = download(LOCK["sources"]["gnome-backgrounds"], self.cache / "downloads")
             shutil.copy2(artwork, self.root / "var/cache/distfiles/gnome-backgrounds-3.38.0.tar.xz")
         if "simp1e-cursors" in selected:

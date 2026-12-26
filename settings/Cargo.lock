@@ -3818,9 +3818,11 @@ name = "uflinux-installer"
 version = "0.1.0"
 dependencies = [
  "async-channel",
+ "cc",
  "gtk4",
  "libadwaita",
  "libc",
+ "pkg-config",
  "serde_json",
  "settings-core",
  "uflinux-installer-core",
@@ -3876,6 +3878,7 @@ dependencies = [
  "gtk4-session-lock",
  "libadwaita",
  "libc",
+ "pkg-config",
  "settings-core",
  "uflinux-locale",
  "zeroize",

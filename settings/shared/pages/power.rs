@@ -21,7 +21,7 @@ fn overview(app: &Rc<App>, parent: &gtk::Box) {
                 let name = if part.id == "device" {
                     name.into()
                 } else {
-                    format!("{name} · {}", part.label)
+                    format!("{name} · {}", tr(&part.label))
                 };
                 if batteries.iter().any(|b| b.name == name) {
                     continue;
@@ -444,6 +444,162 @@ fn inactivity(app: &Rc<App>, parent: &gtk::Box) {
     primary(&apply);
 }
 
+pub const SESSION_ACTIONS: [(&str, &str, &str); 3] = [
+    (
+        flyout::mark("Suspend"),
+        "system-suspend-symbolic",
+        "Suspend",
+    ),
+    settings_core::power::SESSION_RESTART,
+    settings_core::power::SESSION_SHUTDOWN,
+];
+
+pub fn check_session_action(button: &gtk::Button, label: &'static str, action: &'static str) {
+    button.set_sensitive(false);
+    button.set_tooltip_text(Some(&tr("Checking whether this action is available…")));
+    let target = button.downgrade();
+    glib::MainContext::default().spawn_local(async move {
+        let result = async {
+            let connection = gio::bus_get_future(gio::BusType::System)
+                .await
+                .map_err(|e| e.to_string())?;
+            let reply = connection
+                .call_future(
+                    Some("org.freedesktop.login1"),
+                    "/org/freedesktop/login1",
+                    "org.freedesktop.login1.Manager",
+                    &format!("Can{action}"),
+                    None,
+                    None,
+                    gio::DBusCallFlags::NO_AUTO_START,
+                    5000,
+                )
+                .await
+                .map_err(|e| e.to_string())?;
+            Ok::<_, String>(reply.get::<(String,)>().map(|v| v.0).unwrap_or_default())
+        }
+        .await;
+        if let Some(button) = target.upgrade() {
+            let allowed = matches!(result.as_deref(), Ok("yes" | "challenge"));
+            button.set_sensitive(allowed);
+            button.set_tooltip_text(Some(&match result {
+                Ok(v) if allowed => {
+                    if v == "challenge" {
+                        format!("{} · {}", tr(label), tr("Authorization may be required"))
+                    } else {
+                        tr(label).to_string()
+                    }
+                }
+                Ok(_) => tr("This action is unavailable on this system").to_string(),
+                Err(e) => format!("{}: {e}", tr("Session manager unavailable")),
+            }));
+        }
+    });
+}
+
+fn session_actions(app: &Rc<App>, parent: &gtk::Box) {
+    use settings_core::desktop::Layout;
+    // Keep confirmation inside the layer surface, which owns pointer input
+    // over the desktop even when a separate dialog has keyboard focus.
+    let stack = gtk::Stack::new();
+    let row = flyout::line();
+    row.set_homogeneous(true);
+    stack.add_named(&row, Some("actions"));
+    stack.connect_unmap(|stack| stack.set_visible_child_name("actions"));
+    let target = stack.downgrade();
+    app.bind_for(Surface::Quick, &stack, move |s| {
+        if let Some(stack) = target.upgrade() {
+            stack.set_visible(matches!(
+                s.appearance.desktop.layout,
+                Layout::Gnome | Layout::Ubuntu
+            ));
+        }
+    });
+    for (label, icon, method) in SESSION_ACTIONS {
+        let button = gtk::Button::new();
+        let tile = gtk::Box::new(gtk::Orientation::Vertical, 4);
+        tile.append(&gtk::Image::from_icon_name(&format!("uflinux-menu-{icon}")));
+        let caption = gtk::Label::new(Some(&tr(label)));
+        caption.set_ellipsize(gtk::pango::EllipsizeMode::End);
+        tile.append(&caption);
+        button.set_child(Some(&tile));
+        flyout::named(&button, &tr(label));
+        let target = button.downgrade();
+        stack.connect_map(move |_| {
+            if let Some(button) = target.upgrade() {
+                check_session_action(&button, label, method);
+            }
+        });
+        row.append(&button);
+        let activate = if method == "Suspend" {
+            button
+        } else {
+            let prompt = gtk::Grid::builder()
+                .column_homogeneous(true)
+                .column_spacing(8)
+                .build();
+            let cancel = gtk::Button::with_label(&tr("Cancel"));
+            let confirm = gtk::Button::with_label(&tr(label));
+            confirm.add_css_class("destructive-action");
+            // Keep the destructive target clear of both original buttons:
+            // a second click at the same position can only cancel.
+            prompt.attach(&confirm, 0, 0, 1, 1);
+            prompt.attach(&cancel, 1, 0, 2, 1);
+            stack.add_named(&prompt, Some(method));
+            let target = stack.downgrade();
+            let focus = button.downgrade();
+            cancel.connect_clicked(move |_| {
+                if let Some(stack) = target.upgrade() {
+                    stack.set_visible_child_name("actions");
+                    if let Some(button) = focus.upgrade() {
+                        button.grab_focus();
+                    }
+                }
+            });
+            let target = stack.downgrade();
+            button.connect_clicked(move |_| {
+                if let Some(stack) = target.upgrade() {
+                    stack.set_visible_child_name(method);
+                    cancel.grab_focus();
+                }
+            });
+            confirm
+        };
+        let weak = Rc::downgrade(app);
+        let target = stack.downgrade();
+        activate.connect_clicked(move |_| {
+            let Some(stack) = target.upgrade() else {
+                return;
+            };
+            if !stack.is_mapped() || !stack.is_sensitive() {
+                return;
+            }
+            stack.set_sensitive(false);
+            let target = stack.downgrade();
+            let weak = weak.clone();
+            glib::spawn_future_local(async move {
+                let result = settings_core::power::session_action(method).await;
+                let Some(stack) = target.upgrade() else {
+                    return;
+                };
+                stack.set_sensitive(true);
+                if stack.is_mapped()
+                    && let Some(app) = weak.upgrade()
+                {
+                    match result {
+                        Ok(()) => app.hide_quick(),
+                        Err(error) => {
+                            stack.set_visible_child_name("actions");
+                            app.error(&error);
+                        }
+                    }
+                }
+            });
+        });
+    }
+    parent.append(&stack);
+}
+
 pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
     let slot = flyout::header(app, parent, "power");
     let status = gtk::Label::builder()
@@ -451,6 +607,7 @@ pub fn quick(app: &Rc<App>, parent: &gtk::Box) {
         .build();
     status.add_css_class("dim-label");
     slot.append(&status);
+    session_actions(app, parent);
     let batteries = flyout::compound_list(parent);
     let target = batteries.downgrade();
     let last = std::cell::RefCell::new(None);

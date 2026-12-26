@@ -2,6 +2,7 @@ import importlib.util
 import tempfile
 from pathlib import Path
 import unittest
+from unittest.mock import patch
 
 spec = importlib.util.spec_from_file_location('compositor_performance',
     Path(__file__).resolve().parents[1] / 'scripts/compositor-performance.py')
@@ -10,6 +11,31 @@ spec.loader.exec_module(probe)
 
 
 class PerformanceTests(unittest.TestCase):
+    def test_live_scheduler_overrides_launch_default(self):
+        with tempfile.TemporaryDirectory() as directory:
+            proc = Path(directory)
+            (proc / 'environ').write_bytes(b'UFLINUX_FRAME_SCHEDULER=adaptive\0')
+            with patch.object(probe.subprocess, 'check_output', return_value="('immediate',)\n"):
+                self.assertEqual(probe.frame_scheduler(proc), 'immediate')
+            with patch.object(probe.subprocess, 'check_output', side_effect=FileNotFoundError):
+                self.assertEqual(probe.frame_scheduler(proc), 'adaptive')
+
+    def test_per_output_diagnostics(self):
+        lines = ['UF_TIMING DP-1 900 50 30 100',
+                 'UF_TIMING DP-1 1000 4210 210 67000',
+                 'UF_WAKE DP-1 1001 1000 210',
+                 'irrelevant log message',
+                 'UF_TIMING DP-1 1200 -20 0 0',
+                 'UF_TIMING HDMI-1 1200 40 7 0',
+                 'UF_WAKE DP-1 1201 1000 222']
+        outputs = probe.frame_diagnostics(lines, 1000, 1200)
+        self.assertEqual(outputs['DP-1']['dispatch_lateness_us']['median'], 105)
+        self.assertEqual(outputs['DP-1']['advance_us']['maximum'], 210)
+        self.assertEqual(outputs['DP-1']['presentation_error_us']['samples'], 2)
+        self.assertEqual(outputs['HDMI-1']['dispatch_lateness_us']['p99'], 7)
+        with self.assertRaises(ValueError):
+            probe.frame_diagnostics(lines, 2000, 2100)
+
     def test_presentation_intervals(self):
         rows = ['0 10000000 1', 'discarded', '10000000 10000000 1', '30000000 10000000 1']
         metrics = probe.summarize(rows, 100)
@@ -97,7 +123,7 @@ class PerformanceTests(unittest.TestCase):
 
     def test_pairs_require_independent_matched_runs(self):
         for change in (dict(pair=0), dict(output='DP-2'), dict(binary='different'),
-                       dict(session=['boot', 1, 'baseline']), dict(workload=['stress']),
+                       dict(session=['boot', 1, 'baseline']), dict(workload=['stress']), dict(frame_clocks={}),
                        dict(energy_j=None), dict(idle_cpu=float('nan')), dict(presented=600)):
             with self.subTest(change=change):
                 rows = self.reports()

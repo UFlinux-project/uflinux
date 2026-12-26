@@ -2,7 +2,7 @@
 """Operate real GTK controls over AT-SPI and the private Wayland input protocol."""
 import atexit
 import json
-from compositor_control import window as compositor_window
+from compositor_control import pointer_click as press_at, window as compositor_window
 import os
 from pathlib import Path
 import select
@@ -198,9 +198,24 @@ def date_page_shown():
     return (row is not None and row.getState().contains(pyatspi.STATE_SELECTED)
             and find('Manual date and time') is not None)
 
+def pointer_click(node,shown,description,tries=5):
+    """Press a row with the virtual pointer until the press has an effect.
+
+    An AdwActionRow offers no AT-SPI action, so the only way to open one is a click at
+    its measured centre, and a compositor running under emulation can drop that click.
+    One dropped click is one dead end, so measure the row again and press it again: an
+    attempt either reveals what it was for or leaves the row as it was.
+    """
+    for attempt in range(tries):
+        rect=node.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
+        press_at(rect.x+rect.width//2, rect.y+rect.height//2)
+        try: return wait(shown,description)
+        except AssertionError:
+            if attempt==tries-1: raise
+
 date_row = wait(lambda: sidebar_row('Date & Time'), 'The Date & Time sidebar label is missing')
-assert date_row.parent.querySelection().selectChild(date_row.getIndexInParent())
-wait(date_page_shown, 'Selecting Date & Time did not open its page')
+# AdwSidebar exposes selection but no AT-SPI action on the row.
+pointer_click(date_row, date_page_shown, lambda: 'Clicking Date & Time did not open its page '+diagnostics())
 assert any(node.name == 'Date & Time' and node.getRoleName() == 'grouping'
            and node.getState().contains(pyatspi.STATE_SHOWING) for node in tree()), \
     'The Date & Time page heading is missing'
@@ -352,32 +367,26 @@ position=wait(lambda:find('Position','list item'),'Missing Position expander')
 assert not any(a.name.startswith(('Horizontal position','Vertical position','Drag displays to arrange'))
                for a in tree() if a.getState().contains(pyatspi.STATE_SHOWING))
 scale=wait(lambda:find('Scale','slider'),'Missing stepped Scale slider')
-stops=sorted({step/4 for step in range(2,17)} | {outputs[0]['scale']})
+output=outputs[0]
+if output.get('mode_scales'):
+    index=next(i for i,mode in enumerate(output['modes'])
+               if all(mode[k]==output['current'][k] for k in ('width','height','refresh')))
+    stops=output['mode_scales'][index]['variable' if output['adaptive_sync'] else 'fixed']
+else:
+    stops=sorted({step/4 for step in range(2,17)} | {output['scale']})
+assert scale.queryValue().maximumValue==len(stops)-1, 'Scale has unadvertised stops'
 percent=f"{outputs[0]['scale']*100:.2f}".rstrip('0').rstrip('.')+'%'
 assert scale.queryValue().currentValue==stops.index(outputs[0]['scale']) and find(percent,'label'), \
     'Scale must show the current percentage at its matching stop'
-if outputs[0]['adaptive_sync_control']:
+if output['adaptive_sync_control']:
     assert find('Variable refresh rate','switch'), 'VRR must be a switch'
 else:
     assert find('Variable refresh rate') is None, 'Unsupported display offered VRR'
+assert find('High dynamic range (HDR)'), 'Missing HDR status'
+assert bool(find('High dynamic range (HDR)','switch')) == output['hdr_control']
 width=max(o['x']+o['current']['width']/o['scale'] for o in outputs if o['enabled'])
 height=max(o['y']+o['current']['height']/o['scale'] for o in outputs if o['enabled'])
 driver=str(Path('/tmp/uflinux-ui-driver/pointer-driver'))
-def pointer_click(node,shown,description,tries=5):
-    """Press a row with the virtual pointer until the press has an effect.
-
-    An AdwActionRow offers no AT-SPI action, so the only way to open one is a click at
-    its measured centre, and a compositor running under emulation can drop that click.
-    One dropped click is one dead end, so measure the row again and press it again: an
-    attempt either reveals what it was for or leaves the row as it was.
-    """
-    for attempt in range(tries):
-        rect=node.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
-        x,y=str(rect.x+rect.width//2),str(rect.y+rect.height//2)
-        command(driver,x,y,x,y,str(int(width)),str(int(height)))
-        try: return wait(shown,description)
-        except AssertionError:
-            if attempt==tries-1: raise
 # The expander's header is an AdwActionRow without an AT-SPI click action.
 field=pointer_click(position,lambda:find('Horizontal position · '+first['name'],'spin button'),
                     lambda:'Horizontal position is unavailable: '+diagnostics())

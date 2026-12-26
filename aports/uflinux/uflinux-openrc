@@ -1,0 +1,13 @@
+#!/bin/sh
+# BusyBox init opens the last console= for these invocations. In parallel
+# runlevels an unrelated service can still be writing when greetd takes VT1.
+case " $(cat /proc/cmdline) " in
+	*" nosplash "*|*" splash=no "*|*" plymouth.enable=0 "*|*" rc_runlevel=tty "*|*" single "*|*" debug_init "*|*" s "*|*" 1 "*) ;;
+	*" uflinux.smooth_boot=1 "*)
+		if [ -c /dev/tty1 ] && [ -f /run/uflinux-splash/started ]; then
+			if (umask 077; : >> /run/uflinux-splash/openrc.log); then
+				exec /sbin/openrc "$@" >> /run/uflinux-splash/openrc.log 2>&1
+			fi
+		fi ;;
+esac
+exec /sbin/openrc "$@"

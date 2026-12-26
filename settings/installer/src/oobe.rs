@@ -4,6 +4,7 @@ use super::*;
 pub(super) struct Setup {
     pub lock: Option<std::fs::File>,
     pub keyboard: bool,
+    pub personalize: bool,
     pub done: bool,
     pub network: Option<Rc<app::App>>,
     pub network_view: Option<gtk::Box>,
@@ -77,23 +78,29 @@ pub(super) fn navigation(state: &Installer) {
     state.back.set_label(&tr("Back"));
     forward(state);
     let current = index(state);
-    while let Some(dot) = s.dots.first_child() {
-        s.dots.remove(&dot);
+    if s.dots.first_child().is_none() {
+        for _ in 0..10 {
+            let dot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
+            dot.add_css_class("setup-dot");
+            s.dots.append(&dot);
+        }
     }
-    for i in 0..9 {
-        let dot = gtk::Box::new(gtk::Orientation::Horizontal, 0);
-        dot.add_css_class("setup-dot");
-        if i <= current {
-            dot.add_css_class("filled");
+    let mut next = s.dots.first_child();
+    let mut i = 0;
+    while let Some(dot) = next {
+        for (class, active) in [("filled", i <= current), ("current", i == current)] {
+            if active {
+                dot.add_css_class(class);
+            } else {
+                dot.remove_css_class(class);
+            }
         }
-        if i == current {
-            dot.add_css_class("current");
-        }
-        s.dots.append(&dot);
+        next = dot.next_sibling();
+        i += 1;
     }
     s.dots
         .update_property(&[gtk::accessible::Property::Label(&format!(
-            "{} / 9",
+            "{} / 10",
             current + 1
         ))]);
     session::power(state);
@@ -106,7 +113,26 @@ fn index(state: &Installer) -> usize {
     match state.wizard.step {
         0 => 0,
         1 if !state.setup.keyboard => 1,
+        4 if state.setup.personalize => 6,
+        step if step >= 5 => step + 2,
         step => step + 1,
+    }
+}
+
+// GTK may finish immediately with reduced motion, or interrupt a slide on Back.
+pub(super) fn prune_pages(stack: &gtk::Stack) {
+    if stack.is_transition_running() {
+        return;
+    }
+    let Some(visible) = stack.visible_child() else {
+        return;
+    };
+    let mut next = stack.first_child();
+    while let Some(child) = next {
+        next = child.next_sibling();
+        if child != visible {
+            stack.remove(&child);
+        }
     }
 }
 
@@ -116,7 +142,6 @@ pub(super) fn page(state: &mut Installer) {
     if s.last_page == Some(current) {
         return;
     }
-    let old = state.page.clone();
     state.page = gtk::Box::new(gtk::Orientation::Vertical, 16);
     state.page.add_css_class("installer-page");
     state.page.set_valign(gtk::Align::Center);
@@ -128,12 +153,7 @@ pub(super) fn page(state: &mut Installer) {
             gtk::StackTransitionType::SlideLeft
         });
     s.stack.set_visible_child(&state.page);
-    if s.last_page.is_some() {
-        let stack = s.stack.clone();
-        glib::timeout_add_local_once(std::time::Duration::from_millis(260), move || {
-            stack.remove(&old)
-        });
-    }
+    prune_pages(&s.stack);
     s.last_page = Some(current);
 }
 
@@ -168,11 +188,16 @@ pub(super) fn heading(state: &Installer) {
             mark("Use at least eight characters for your password."),
         ),
         6 => (
+            "preferences-desktop-theme-symbolic",
+            mark("Personalize your desktop"),
+            "",
+        ),
+        7 => (
             "view-app-grid-symbolic",
             mark("Software suites"),
             mark("Choose the apps you want. You can always add more later."),
         ),
-        7 => (
+        8 => (
             "object-select-symbolic",
             mark("Review your choices"),
             mark("Select a setting to change it."),
@@ -216,15 +241,19 @@ pub(super) fn heading(state: &Installer) {
 }
 
 pub(super) fn editable_review_row(ui: &Ui, row: &adw::ActionRow, index: usize) {
-    // Match the shared personal summary: language, region, layout, zone, account, apps.
-    let (step, keyboard) = [
+    // Match the shared personal summary: language, region, layout, zone, account, personalization, apps.
+    let Some(&(step, keyboard)) = [
         (0, false),
         (1, false),
         (1, true),
         (2, false),
         (4, false),
+        (4, false),
         (5, false),
-    ][index];
+    ]
+    .get(index) else {
+        return; // Additional hardware notices are informational.
+    };
     row.set_activatable(true);
     row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
     let weak = Rc::downgrade(ui);
@@ -236,6 +265,7 @@ pub(super) fn editable_review_row(ui: &Ui, row: &adw::ActionRow, index: usize) {
             let mut state = ui.borrow_mut();
             state.wizard.step = step;
             state.setup.keyboard = keyboard;
+            state.setup.personalize = index == 5;
         }
         if step == 5 {
             software::probe(&ui);

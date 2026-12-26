@@ -209,9 +209,10 @@ fn refresh() -> Result<(ScreenCapture, PathBuf), String> {
 }
 
 fn startup_error(message: &str, silent: bool) -> ExitCode {
+    let message = tr(message);
     eprintln!("uflinux-screencapture: {message}");
     if !silent {
-        notify(&tr("Capture failed"), &tr(message));
+        notify(&tr("Capture failed"), &message);
     }
     ExitCode::from(1)
 }
@@ -383,9 +384,10 @@ fn finish(
         Outcome::Cancelled => {}
         Outcome::Failed(message) => {
             RESULT.with(|status| status.set(ExitCode::from(1)));
+            let message = tr(&message);
             eprintln!("uflinux-screencapture: {message}");
             if !silent {
-                notify(&tr("Capture failed"), &tr(&message));
+                notify(&tr("Capture failed"), &message);
             }
         }
     }
@@ -466,7 +468,7 @@ fn parse_args(args: impl Iterator<Item = String>) -> Result<Options, String> {
                 let value = args.next().ok_or(crate::tr("--target needs a value"))?;
                 options.target = Some(parse_target(&value)?);
             }
-            other => return Err(format!("unknown option: {other}")),
+            other => return Err(tr("unknown option: {option}").replace("{option}", other)),
         }
     }
     if options.target.is_some() && !matches!(options.mode, Some(Mode::Screenshot | Mode::Record)) {
@@ -480,7 +482,7 @@ fn parse_target(value: &str) -> Result<CaptureTarget, String> {
         "screen" => Ok(CaptureTarget::Screen),
         "window" => Ok(CaptureTarget::Window),
         "area" => Ok(CaptureTarget::Area),
-        other => Err(format!("unknown target: {other}")),
+        other => Err(tr("unknown target: {target}").replace("{target}", other)),
     }
 }
 

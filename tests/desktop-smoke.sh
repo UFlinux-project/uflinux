@@ -28,6 +28,8 @@ export GSK_RENDERER=cairo
 export UFLINUX_PREVIEW_LOW_MEMORY=1
 # The private session has no input method daemon for the keyboard compose test.
 export GTK_IM_MODULE=gtk-im-context-simple
+# The Start menu compose test sends dead_acute, which plain US lacks.
+export XKB_DEFAULT_LAYOUT=us XKB_DEFAULT_VARIANT=intl
 results=/tmp/uflinux-smoke-results
 mkdir -p "$results"
 pids=""
@@ -264,6 +266,7 @@ python3 "$(dirname "$0")/compositor_control.py" minimize org.gnome.Ptyxis
 python3 "$(dirname "$0")/compositor_control.py" focus org.gnome.Ptyxis
 if [ "$(uname -m)" = x86_64 ]; then
     python3 /project/tests/desktop-tiling.py
+    python3 /project/tests/desktop-layouts.py
 fi
 sleep 3
 alive "$panel" 'Resident desktop' "$results/desktop.log"

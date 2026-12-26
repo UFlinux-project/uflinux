@@ -138,7 +138,7 @@ def main():
         pages = ("install", "complete")
     else:
         pages = ("welcome", "Region & Keyboard", "Time zone", "Connect to a network",
-                 "disk", "Storage", "account", "Create your account", "Software suites", "review")
+                 "disk", "Storage", "account", "Create your account", "Personalize your desktop", "Software suites", "review")
     for page in pages:
         limit = time.monotonic() + (1500 if page == "complete" else 90)
         while time.monotonic() < limit:

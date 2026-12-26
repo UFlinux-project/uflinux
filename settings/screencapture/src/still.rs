@@ -25,7 +25,7 @@ pub fn windows() -> Result<Vec<Window>, String> {
                 (false, false) => format!("{} — {}", window.title, window.app),
                 (false, true) => window.title.clone(),
                 (true, false) => window.app.clone(),
-                (true, true) => "Untitled window".into(),
+                (true, true) => crate::tr("Untitled window"),
             },
         })
         .collect();
@@ -54,7 +54,7 @@ fn capture_image(target: &Target, cursor: bool) -> Result<gdk_pixbuf::Pixbuf, St
                 .windows()?
                 .find(|window| window.identifier == *identifier)
                 .cloned()
-                .ok_or("The selected window was closed")?;
+                .ok_or(crate::mark("The selected window was closed"))?;
             client.window_frame(&window, cursor, None, &cancel)?
         }
         Target::Screen(monitor, _) | Target::Area(monitor, _) => {
@@ -103,7 +103,7 @@ fn save(image: &gdk_pixbuf::Pixbuf, path: &Path, format: CaptureFormat) -> Resul
                 )
             };
             if len == 0 {
-                return Err("Could not encode WebP screenshot".into());
+                return Err(crate::mark("Could not encode WebP screenshot").into());
             }
             let result = write_image(path, unsafe { std::slice::from_raw_parts(output, len) });
             unsafe { WebPFree(output.cast()) };
@@ -146,7 +146,7 @@ pub fn preview(id: &str, limit: (u32, u32)) -> Result<(i32, i32, Vec<u8>), Strin
         .windows()?
         .find(|window| window.identifier == id)
         .cloned()
-        .ok_or("Window closed")?;
+        .ok_or(crate::mark("The selected window was closed"))?;
     client.window_frame(&window, false, Some(limit), &cancel)
 }
 

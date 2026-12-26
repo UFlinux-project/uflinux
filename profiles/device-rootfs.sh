@@ -32,6 +32,7 @@ esac
 
 # Use the same graphical boot payload on every installed image.
 features="base $rootfs lvm uflinux-thin phy mmc usb scsi nvme ata virtio kms uflinux-plymouth"
+[ "$boot" != pc ] || features="$features uflinux-driver"
 
 # The mkinitfs trigger fires on every /lib/modules change and would build an
 # initramfs from the ISO feature set (and abort the transaction if that
@@ -180,9 +181,9 @@ printf '%s\n' "uflinux-$device" > /etc/hostname
 # An installed system has no live-session getty, so the serial console is
 # configured from the board description instead of the architecture default.
 cat > /etc/inittab <<EOF
-::sysinit:/sbin/openrc sysinit
-::sysinit:/sbin/openrc boot
-::wait:/sbin/openrc default
+::sysinit:/usr/libexec/uflinux-openrc sysinit
+::sysinit:/usr/libexec/uflinux-openrc boot
+::wait:/usr/libexec/uflinux-openrc default
 tty2::respawn:/sbin/getty 38400 tty2
 $serial::respawn:/sbin/getty -L 115200 $serial vt100
 # Stuff to do for the 3-finger-virtue key sequence.
@@ -294,6 +295,8 @@ fi
 # Alpine passes root= to BusyBox mount, which resolves UUID= and LABEL= but
 # not PARTUUID=. Kernel PARTUUID support cannot resolve a userspace mount.
 rootargs="root=UUID=$root_partuuid rootwait rootfstype=$rootfs rootflags=ro"
+# The RV2 uses its own length-limited, firmware-specific command line.
+[ "$device" = spacemit-k1 ] || rootargs="$rootargs uflinux.smooth_boot=1"
 case "$cmdline" in
 *console=*) consoleargs="" ;;
 *) consoleargs=" console=$serial,115200n8 console=tty0" ;;

@@ -4,13 +4,14 @@ use glib::variant::ToVariant;
 use gtk::prelude::*;
 use std::collections::HashMap;
 
-struct Node {
-    id: i32,
-    properties: HashMap<String, glib::Variant>,
-    children: Vec<Node>,
+#[derive(PartialEq)]
+pub(crate) struct Node {
+    pub(crate) id: i32,
+    pub(crate) properties: HashMap<String, glib::Variant>,
+    pub(crate) children: Vec<Node>,
 }
 fn parse(value: &glib::Variant, depth: usize, budget: &mut usize) -> Option<Node> {
-    if depth > 8 || *budget == 0 || value.n_children() != 3 {
+    if depth > 8 || *budget == 0 || value.type_().as_str() != "(ia{sv}av)" {
         return None;
     }
     *budget -= 1;
@@ -20,7 +21,10 @@ fn parse(value: &glib::Variant, depth: usize, budget: &mut usize) -> Option<Node
         .get::<HashMap<String, glib::Variant>>()?;
     let children = value.child_value(2);
     let mut parsed = Vec::new();
-    for i in 0..children.n_children() {
+    for i in 0..children.n_children().min(*budget) {
+        if *budget == 0 {
+            break;
+        }
         let child = children.child_value(i).as_variant()?;
         if let Some(child) = parse(&child, depth + 1, budget) {
             parsed.push(child);
@@ -32,26 +36,27 @@ fn parse(value: &glib::Variant, depth: usize, budget: &mut usize) -> Option<Node
         children: parsed,
     })
 }
-fn string(node: &Node, name: &str) -> String {
+pub(crate) fn string(node: &Node, name: &str) -> String {
     node.properties
         .get(name)
         .and_then(|v| v.get::<String>())
         .unwrap_or_default()
 }
-fn boolean(node: &Node, name: &str, default: bool) -> bool {
+pub(crate) fn boolean(node: &Node, name: &str, default: bool) -> bool {
     node.properties
         .get(name)
         .and_then(|v| v.get::<bool>())
         .unwrap_or(default)
 }
-fn event(bus: &gio::DBusConnection, item: &crate::tray::Item, id: i32) {
+pub(crate) fn event(bus: &gio::DBusConnection, service: &str, path: &str, id: i32) {
     let bus = bus.clone();
-    let item = item.clone();
+    let service = service.to_string();
+    let path = path.to_string();
     glib::MainContext::default().spawn_local(async move {
         let _ = bus
             .call_future(
-                Some(&item.service),
-                &item.menu,
+                Some(&service),
+                &path,
                 "com.canonical.dbusmenu",
                 "Event",
                 Some(&(id, "clicked", 0i32.to_variant(), 0u32).to_variant()),
@@ -83,6 +88,7 @@ fn fill(
         let enabled = boolean(node, "enabled", true);
         if !node.children.is_empty() || string(node, "children-display") == "submenu" {
             let button = gtk::MenuButton::new();
+            button.set_has_frame(false);
             button.set_label(&label);
             // dbusmenu labels carry menu accelerators as "_F", so they must be read as
             // mnemonics. Without this the underscore is drawn literally.
@@ -121,7 +127,7 @@ fn fill(
                 if toggle_type == "radio" && !check.is_active() {
                     return;
                 }
-                event(&bus, &item, id);
+                event(&bus, &item.service, &item.menu, id);
                 if let Some(root) = root.upgrade() {
                     root.popdown();
                 }
@@ -129,6 +135,7 @@ fn fill(
             container.append(&check);
         } else {
             let button = gtk::Button::with_mnemonic(&label);
+            button.set_has_frame(false);
             button.set_sensitive(enabled);
             let icon = string(node, "icon-name");
             if !icon.is_empty() {
@@ -146,7 +153,7 @@ fn fill(
             let id = node.id;
             let root = root.downgrade();
             button.connect_clicked(move |_| {
-                event(&bus, &item, id);
+                event(&bus, &item.service, &item.menu, id);
                 if let Some(root) = root.upgrade() {
                     root.popdown();
                 }
@@ -174,6 +181,24 @@ pub async fn load(
             1000,
         )
         .await;
+    let Some(root) = layout(&bus, &item.service, &item.menu, 256).await else {
+        return;
+    };
+    if !popover.is_visible() {
+        return;
+    }
+    while let Some(child) = content.first_child() {
+        content.remove(&child);
+    }
+    fill(&content, &root.children, &bus, &item, &popover);
+}
+
+pub(crate) async fn layout(
+    bus: &gio::DBusConnection,
+    service: &str,
+    path: &str,
+    mut budget: usize,
+) -> Option<Node> {
     let properties = [
         "label",
         "enabled",
@@ -183,11 +208,12 @@ pub async fn load(
         "toggle-type",
         "toggle-state",
         "icon-name",
+        "shortcut",
     ];
     let Ok(reply) = bus
         .call_future(
-            Some(&item.service),
-            &item.menu,
+            Some(service),
+            path,
             "com.canonical.dbusmenu",
             "GetLayout",
             Some(&(0i32, -1i32, properties.as_slice()).to_variant()),
@@ -197,16 +223,10 @@ pub async fn load(
         )
         .await
     else {
-        return;
+        return None;
     };
-    if !popover.is_visible() || reply.n_children() != 2 {
-        return;
+    if reply.type_().as_str() != "(u(ia{sv}av))" || reply.size() > 4 * 1024 * 1024 {
+        return None;
     }
-    let Some(root) = parse(&reply.child_value(1), 0, &mut 256) else {
-        return;
-    };
-    while let Some(child) = content.first_child() {
-        content.remove(&child);
-    }
-    fill(&content, &root.children, &bus, &item, &popover);
+    parse(&reply.child_value(1), 0, &mut budget)
 }

@@ -1,0 +1,79 @@
+--- a/src/platform/linux/process.cpp
++++ b/src/platform/linux/process.cpp
+@@ -11,6 +11,7 @@
+ #include <cerrno>
+ #include <condition_variable>
+ #include <mutex>
++#include <unordered_set>
+ 
+ #include <filesystem> // for path
+ #include <fstream>    // for ifstream
+@@ -35,6 +36,28 @@
+ }
+ 
+ #if defined(USE_BPF_PROC_IMPL)
++// Exec notifications can be missed during a burst without a perf loss
++// notification. Check for new PIDs after activity, without repeatedly
++// applying rules to existing tasks or scanning an idle desktop.
++struct EventState {
++  ProcessQueue &listener;
++  std::unordered_set<pid_t> known;
++
++  void reconcile() {
++    std::unordered_set<pid_t> current;
++    for (const auto &entry : fs::directory_iterator("/proc")) {
++      const auto name = entry.path().filename().string();
++      if (!isdigit(name[0]))
++        continue;
++      const auto pid = to_int<std::int32_t>(name);
++      current.insert(pid);
++      if (!known.contains(pid))
++        queue_process(listener.process_queue, pid);
++    }
++    known.swap(current);
++  }
++};
++
+ extern "C" void handle_event(void *ctx, int32_t, void *data, uint32_t size) {
+   struct event {
+     pid_t pid;
+@@ -44,24 +67,35 @@
+   };
+   if (size >= sizeof(event)) {
+     const auto *received = static_cast<const event *>(data);
+-    queue_process(static_cast<ProcessQueue *>(ctx)->process_queue, received->pid);
++    auto &state = *static_cast<EventState *>(ctx);
++    state.known.insert(received->pid);
++    queue_process(state.listener.process_queue, received->pid);
+   }
+ }
+ 
+ extern "C" void handle_lost_events(void *ctx, int cpu, __u64 lost) {
+   spdlog::warn("Lost {} process events on CPU {}; rescanning /proc", lost, cpu);
+-  static_cast<ProcessQueue *>(ctx)->full_scan();
++  static_cast<EventState *>(ctx)->listener.full_scan();
+ }
+ #endif
+ 
+ void ProcessQueue::start() {
+   event_thread = std::jthread([this](std::stop_token stop) {
+ #if defined(USE_BPF_PROC_IMPL)
+-    if (m_bpf_program.initialize(this)) {
++    EventState state{*this, {}};
++    if (m_bpf_program.initialize(&state)) {
+       spdlog::info("Using eBPF process events");
+-      full_scan();
++      state.reconcile();
++      using Clock = std::chrono::steady_clock;
++      auto next = Clock::time_point::max();
+       while (!stop.stop_requested()) {
+         const int result = m_bpf_program.pool_event();
++        if (result > 0 && next == Clock::time_point::max())
++          next = Clock::now() + std::chrono::seconds(2);
++        if (Clock::now() >= next) {
++          state.reconcile();
++          next = Clock::time_point::max();
++        }
+         if (result < 0 && result != -EINTR) {
+           spdlog::warn("eBPF process events stopped: {}", get_error_string(-result));
+           break;

@@ -432,6 +432,20 @@ systems. `uflinux-defaults` supplies `rc_parallel="YES"` in
 Edit this file to set `rc_parallel="NO"` when diagnosing boot issues. APK preserves
 local edits during upgrades. This setting takes effect on the next boot.
 
+OpenRC supervises ConnMan, iwd, the thin-pool monitor (`uflinux-device`) and
+the power-button handler (`uflinux-acpid`). A daemon that exits while its
+service is running restarts after three seconds. After five restarts within
+60 seconds, another exit leaves the service stopped. Check `/var/log/messages`
+for `supervise-daemon` diagnostics, correct the problem and start the service
+again with e.g. `doas rc-service connman start`. Use `rc-service` to stop a
+service intentionally. The normal boot dependencies and runlevels still apply.
+
+The defaults are in `/etc/rc.conf.d/uflinux-supervision.conf`. Administrators
+can override `respawn_delay`, `respawn_max` and `respawn_period` in the
+corresponding `/etc/conf.d/` file or set `supervisor="start-stop-daemon"`
+to disable supervision for just that service. Reboot after changing supervisors.
+The power-button daemon keeps its own PID in `/run/uflinux-acpid.pid`.
+
 `uflinux-defaults` also supplies the system-wide shell prompt in
 `/etc/profile.d/30-uflinux-prompt.sh`: a cyan `user@host path ❯` prompt for the
 busybox ash that every account logs into. `/etc/profile` sources it for login

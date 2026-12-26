@@ -24,6 +24,9 @@ typedef struct {
     int monitor;
     gboolean ready, sent, closed;
     uint32_t last_serial;
+    int overlap;
+    GHashTable *members;
+    guint overlaps;
     MtkRectangle bounds;
 } UfLayer;
 typedef MetaWaylandShellSurfaceClass UfLayerClass;
@@ -33,6 +36,82 @@ G_DEFINE_TYPE(UfLayer, uf_layer, META_TYPE_WAYLAND_SHELL_SURFACE)
 static MetaWaylandSurface *layer_surface(UfLayer *layer)
 {
     return meta_wayland_surface_role_get_surface(META_WAYLAND_SURFACE_ROLE(layer));
+}
+
+// Membership is rebuilt on workspace, visibility and layout changes. A
+// moving window only needs one rectangle test per smart dock.
+static gboolean dock_intersects(UfLayer *dock, MetaWindow *win)
+{
+    if (win->minimized || !win->mapped || meta_window_is_skip_taskbar(win)) return FALSE;
+    MtkRectangle frame;
+    meta_window_get_frame_rect(win, &frame);
+    return mtk_rectangle_overlap(&dock->bounds, &frame);
+}
+
+static gboolean update_docks(gpointer data)
+{
+    UfPlugin *self = data;
+    self->dock_check = 0;
+    if (!self->bus || !self->smart_docks || locked()) return G_SOURCE_REMOVE;
+    MetaDisplay *display = meta_plugin_get_display(META_PLUGIN(self));
+    MetaWorkspace *space = meta_workspace_manager_get_active_workspace(
+        meta_display_get_workspace_manager(display));
+    gboolean rebuild = self->dock_rebuild;
+    self->dock_rebuild = FALSE;
+    g_autoptr(GList) windows = rebuild && !space->showing_desktop ?
+        meta_display_get_tab_list(display, META_TAB_LIST_NORMAL, space) : NULL;
+    for (GSList *d = self->smart_docks; d; d = d->next) {
+        UfLayer *dock = d->data;
+        if (!dock->ready || dock->closed || !dock->output) continue;
+        MetaMonitor *output = meta_wayland_output_get_monitor(dock->output);
+        if (!output) continue;
+        if (rebuild) {
+            g_hash_table_remove_all(dock->members);
+            dock->overlaps = 0;
+            for (GList *l = windows; l; l = l->next) {
+                gboolean hit = dock_intersects(dock, l->data);
+                // Borrowed keys are only compared, never dereferenced.
+                g_hash_table_insert(dock->members, l->data, GINT_TO_POINTER(hit));
+                if (hit) dock->overlaps++;
+            }
+        }
+        gboolean overlap = dock->overlaps > 0;
+        if (dock->overlap == overlap) continue;
+        dock->overlap = overlap;
+        g_dbus_connection_emit_signal(self->bus, NULL, PATH, BUS, "DockOverlap",
+            g_variant_new("(sb)", meta_monitor_get_connector(output), overlap), NULL);
+    }
+    return G_SOURCE_REMOVE;
+}
+
+static void queue_docks(UfPlugin *self)
+{
+    if (!self->dock_check)
+        self->dock_check = g_idle_add_full(G_PRIORITY_DEFAULT_IDLE, update_docks,
+                                           g_object_ref(self), g_object_unref);
+}
+
+static void check_docks(UfPlugin *self)
+{
+    if (!self->smart_docks) return;
+    self->dock_rebuild = TRUE;
+    queue_docks(self);
+}
+
+static void dock_geometry_changed(MetaWindow *win, UfPlugin *self)
+{
+    if (self->dock_rebuild || locked()) return;
+    for (GSList *d = self->smart_docks; d; d = d->next) {
+        UfLayer *dock = d->data;
+        gpointer old;
+        if (!g_hash_table_lookup_extended(dock->members, win, NULL, &old)) continue;
+        gboolean hit = dock_intersects(dock, win);
+        if (GPOINTER_TO_INT(old) == hit) continue;
+        g_hash_table_insert(dock->members, win, GINT_TO_POINTER(hit));
+        if (hit) dock->overlaps++;
+        else dock->overlaps--;
+        if (dock->overlap != (dock->overlaps > 0)) queue_docks(self);
+    }
 }
 
 static void layer_close(MetaWaylandShellSurface *shell)
@@ -71,9 +150,18 @@ static void layer_layout(UfLayer *layer, MetaWindow *window)
     int y = area.y + (top && !bottom ? s.margin[0] : bottom && !top ?
         area.height-h-s.margin[2] : (area.height-h+s.margin[0]-s.margin[2])/2);
     layer->bounds = (MtkRectangle){x,y,w,h};
+    check_docks(layer->plugin);
     if (output && s.level == 0)
         g_object_set_data_full(G_OBJECT(window), "uf-output", g_strdup(meta_monitor_get_connector(output)), g_free);
     g_object_set_data(G_OBJECT(window), "uf-no-keyboard", GINT_TO_POINTER(!s.keyboard));
+    g_object_set_data(G_OBJECT(window), "uf-on-demand", GINT_TO_POINTER(s.keyboard == 2));
+    // A dock can be raised on hover or click. Keep overlays above it even
+    // when an already mapped menu extends its input region over the panel.
+    gboolean overlay = s.level == ZWLR_LAYER_SHELL_V1_LAYER_OVERLAY;
+    if (overlay != !!g_object_get_data(G_OBJECT(window), "uf-overlay")) {
+        g_object_set_data(G_OBJECT(window), "uf-overlay", GINT_TO_POINTER(overlay));
+        if (meta_window_is_in_stack(window)) meta_window_update_layer(window);
+    }
     meta_window_set_type(window, s.level < 2 ? META_WINDOW_DESKTOP : META_WINDOW_DOCK);
     meta_window_hide_from_window_list(window);
     meta_window_stick(window);
@@ -90,8 +178,12 @@ static void layer_layout(UfLayer *layer, MetaWindow *window)
             strut.rect.width = CLAMP(s.zone+s.margin[edge == 4 ? 3 : 1], 0, area.width);
             if (edge == 8) strut.rect.x += area.width-strut.rect.width;
         }
-        g_object_set_data_full(G_OBJECT(window), "uf-panel-strut", g_memdup2(&strut, sizeof(strut)), g_free);
-        reserve_panels(layer->plugin);
+        // Raising the panel for Overview must not invalidate every work area.
+        const MetaStrut *old = g_object_get_data(G_OBJECT(window), "uf-panel-strut");
+        if (!old || old->side != strut.side || !mtk_rectangle_equal(&old->rect, &strut.rect)) {
+            g_object_set_data_full(G_OBJECT(window), "uf-panel-strut", g_memdup2(&strut, sizeof(strut)), g_free);
+            reserve_panels(layer->plugin);
+        }
     } else if (g_object_get_data(G_OBJECT(window), "uf-panel-strut")) {
         g_object_set_data(G_OBJECT(window), "uf-panel-strut", NULL);
         reserve_panels(layer->plugin);
@@ -136,6 +228,25 @@ static void layer_apply(MetaWaylandSurfaceRole *role_, MetaWaylandSurfaceState *
     }
 }
 
+// A layer can commit its only frame before Mutter puts it in the stack.
+// Give exclusive layers focus when they become visible, even without a repaint.
+static void preview_windows(UfPlugin *self, GVariant *params, GList *windows);
+
+static void layer_focus(MetaWindow *window, UfLayer *layer)
+{
+    if (g_object_get_data(G_OBJECT(window), "uf-returning")) return;
+    if (layer->plugin->activities == window && window->mapped && !locked()) {
+        g_autoptr(GVariant) rects = g_object_steal_data(G_OBJECT(window), "uf-pending");
+        if (rects) {
+            g_autoptr(GList) windows = meta_display_list_all_windows(window->display);
+            preview_windows(layer->plugin,rects,windows);
+        }
+    }
+    if (layer->resource && !layer->closed && layer->state.keyboard == 1 && !locked()
+        && meta_window_is_in_stack(window) && window != meta_display_get_focus_window(window->display))
+        meta_window_focus(window, meta_display_get_current_time_roundtrip(window->display));
+}
+
 static void layer_post_apply(MetaWaylandSurfaceRole *role_, MetaWaylandSurfaceState *pending)
 {
     UfLayer *layer = (UfLayer *)role_;
@@ -148,9 +259,7 @@ static void layer_post_apply(MetaWaylandSurfaceRole *role_, MetaWaylandSurfaceSt
         meta_window_wayland_finish_move_resize(window, geometry, pending);
         meta_window_move_frame(window, FALSE, layer->bounds.x, layer->bounds.y);
     }
-    if (layer->state.keyboard == 1 && !locked() && meta_window_is_in_stack(window)
-        && window != meta_display_get_focus_window(window->display))
-        meta_window_focus(window, meta_display_get_current_time_roundtrip(window->display));
+    layer_focus(window, layer);
 }
 
 static void layer_forget(UfLayer *layer)
@@ -158,8 +267,14 @@ static void layer_forget(UfLayer *layer)
     if (!layer->resource) return;
     wl_resource_set_user_data(layer->resource, NULL);
     layer->resource = NULL;
+    layer->plugin->smart_docks = g_slist_remove(layer->plugin->smart_docks, layer);
+    g_clear_pointer(&layer->members, g_hash_table_unref);
     g_clear_object(&layer->output);
     MetaWindow *window = meta_wayland_surface_get_window(layer_surface(layer));
+    if (window && layer->plugin->activities == window) {
+        layer->plugin->activities = NULL;
+        g_object_set_data(G_OBJECT(window),"uf-previews",NULL);
+    }
     if (window) g_object_set_data(G_OBJECT(window), "uf-layer", NULL);
     meta_wayland_shell_surface_destroy_window(META_WAYLAND_SHELL_SURFACE(layer));
 }
@@ -279,6 +394,22 @@ static void layer_create(struct wl_client *client, struct wl_resource *manager, 
     MetaWindow *window = meta_window_wayland_new(display, surface);
     meta_wayland_shell_surface_set_window(META_WAYLAND_SHELL_SURFACE(layer), window);
     g_object_set_data(G_OBJECT(window), "uf-layer", layer);
+    if (!strcmp(name, "uflinux-desktop-panel"))
+        g_object_set_data(G_OBJECT(window), "uf-panel", GINT_TO_POINTER(1));
+    if (!strcmp(name, "uflinux-start-menu") || !strcmp(name, "uflinux-status-menu"))
+        g_object_set_data(G_OBJECT(window), "uf-panel-popup", GINT_TO_POINTER(1));
+    if (!strcmp(name, "uflinux-smart-dock")) {
+        layer->overlap = -1;
+        layer->members = g_hash_table_new(g_direct_hash, g_direct_equal);
+        layer->plugin->smart_docks = g_slist_prepend(layer->plugin->smart_docks, layer);
+    }
+    if (!strcmp(name, "uflinux-activities")) {
+        cancel_resizes(layer->plugin);
+        layer->plugin->activities = window;
+        // The role is detached before Mutter runs the destroy effect.
+        g_object_set_data(G_OBJECT(window), "uf-activities", GINT_TO_POINTER(1));
+    }
+    g_signal_connect_object(window, "shown", G_CALLBACK(layer_focus), layer, 0);
 }
 
 static void layer_bind(struct wl_client *client, void *data, uint32_t version, uint32_t id)

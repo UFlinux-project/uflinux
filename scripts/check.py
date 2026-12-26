@@ -62,11 +62,13 @@ check(re.fullmatch(r"[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+", kernels["repository"]), \
 check(re.fullmatch(r"[0-9a-f]{64}", kernels["key"]["sha256"]), \
     "The kernel signing key needs its SHA-256")
 check(kernels["site"] == lock["apps"]["url"] == FEED, "the feed URL differs from config/feed.url")
-# Every file that quotes the feed has to quote the canonical URL. A match that only
-# reaches part of it is a concatenation with the Alpine series, not a stale copy.
+# Check source files, skipping generated images, build trees and VM logs. A match
+# that only reaches part of the URL can be a concatenation with the Alpine series.
+generated = {".cache", ".cargo", ".state", "out", "out-settings", "dist"}
 for directory, subdirectories, files in os.walk(ROOT):
     subdirectories[:] = [name for name in sorted(subdirectories)
-                         if name not in {".git", "__pycache__", "target"}]
+                         if name not in {".git", "__pycache__", "target"}
+                         and not (Path(directory) == ROOT and name in generated)]
     for name in sorted(files):
         try:
             contents = (Path(directory) / name).read_text()
@@ -165,7 +167,7 @@ for device_id, device in devices.items():
 for path in [*ROOT.glob("scripts/*.py"), *ROOT.glob("tests/*.py"), ROOT / "aports/uflinux/uflinux-storage", ROOT / "aports/uflinux-install/uflinux-install", ROOT / "aports/uflinux/uflinux_setup.py", ROOT / "settings/oobe/data/uflinux-oobe-apply", ROOT / "aports/uflinux/uflinux-boot-assets.py", ROOT / "aports/uflinux/grub-theme.py"]:
     ast.parse(path.read_text(), filename=str(path))
 for path in [*ROOT.glob("scripts/*.sh"), *ROOT.glob("tests/*.sh"), *ROOT.glob("profiles/*.sh"), *ROOT.glob("aports/*/APKBUILD"),
-             *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-live-session", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh", "uflinux-motd.initd")], *[ROOT / "settings/oobe/data" / ("uflinux-oobe-" + suffix) for suffix in ("console", "prepare", "session")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
+             *[ROOT / "aports/uflinux" / n for n in ("uflinux-session", "uflinux-autostart", "uflinux-live.initd", "uflinux-live-console", "uflinux-live-session", "uflinux-image-user", "uflinux-compositor", "uflinux-network-init", "uflinux-printing-sync", "uflinux-bootsplash", "uflinux-openrc", "greetd.initd", "uflinux-initramfs-init", "uflinux-initramfs-splash", "uflinux-splash.initd", "uflinux-splash-stop.initd", "uflinux-device.initd", "uflinux-zram.initd", "uflinux-prompt.sh", "uflinux-motd.initd")], *[ROOT / "settings/oobe/data" / ("uflinux-oobe-" + suffix) for suffix in ("console", "prepare", "session")], *ROOT.glob("settings/data/*.initd"), ROOT / "settings/data/uflinux-power-button"]:
     subprocess.run(["sh", "-n", str(path)], check=True)
 for path in (ROOT / "aports/uflinux").glob("*.xml"):
     ET.parse(path)

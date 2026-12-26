@@ -3,7 +3,11 @@
 # its own bus so that no installer services or renderer overrides reach UFlinux Compositor.
 set -eu
 [ -f /run/uflinux-live ] || exit 1
-: "${XDG_RUNTIME_DIR:?A PAM/elogind login session is required}"
+if [ -z "${XDG_RUNTIME_DIR:-}" ]; then
+	gettext uflinux-installer 'A PAM/elogind login session is required' >&2
+	printf '\n' >&2
+	exit 1
+fi
 state=$(mktemp -d "$XDG_RUNTIME_DIR/uflinux-live.XXXXXX")
 cleanup() {
 	rm -f "$state/desktop" "$state/painted"
@@ -57,7 +61,8 @@ while :; do
 	fi
 	# Retry only initialization failures. Never replay a running installation.
 	if [ "$renderer" = software ] || [ -f "$state/painted" ]; then
-		echo "Live installer exited unexpectedly. Starting the desktop." >&2
+		gettext uflinux-installer 'Live installer exited unexpectedly. Starting the desktop.' >&2
+		printf '\n' >&2
 		break
 	fi
 	renderer=software

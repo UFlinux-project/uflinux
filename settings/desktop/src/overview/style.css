@@ -1,0 +1,64 @@
+window.background.activities, window.activities { background: alpha(#0c1120,.38); color: white; border-radius:0; backdrop-filter:none; }
+window.activities:not(.spread) { background-image:linear-gradient(175deg,alpha(#121722,.72),alpha(#10131d,.83)); }
+window.activities.spread .floating-dock-area {box-shadow:0 0 0 64px rgba(7,10,16,.80);}
+/* Keep the grid cell stationary and rectangular. Only the image or box
+   inside it paints the rounded hover, focus and drop feedback. */
+.activities button {
+    --tile-fill: transparent;
+    --tile-ring: transparent;
+    padding: 0;
+    min-height: 0;
+    min-width: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 0;
+    color: inherit;
+    background: transparent;
+    box-shadow: none;
+    backdrop-filter: none;
+}
+.activities button:hover { --tile-fill: alpha(white,.13); }
+.activities button:focus-visible, .activities button.active-space,
+.activities button.destination, .activities button:drop(active) {
+    --tile-ring: var(--accent-bg-color);
+    outline: none;
+}
+.activities button:drop(active), .activities button.destination {
+    --tile-fill: alpha(var(--accent-bg-color),.36);
+}
+.activities button > box, .activities button > image {
+    background-color: var(--tile-fill);
+    border-radius: 14px;
+    outline: 2px solid var(--tile-ring);
+    outline-offset: -2px;
+}
+.activities .overview-search { border-radius: 24px; padding: 0 16px; min-height: 42px; background:alpha(var(--window-bg-color),0.93); color:var(--window-fg-color); box-shadow:0 2px 6px alpha(black,.18);}
+.activities .space { --tile-fill: alpha(white,.10); }
+.activities .space > box { margin: 0 3px; border-radius: 8px; }
+.activities .space:hover:not(.destination) { --tile-fill: alpha(white,.24); }
+.activities .window-hit > box { border-radius: 12px; }
+.activities .window-hit:hover { --tile-fill: alpha(black,.12); }
+.activities button.window-close > image {background: #292b30; color:white; border-radius:50%;box-shadow:0 1px 5px alpha(black,.32);}
+.activities button.window-close:hover > image { background:var(--destructive-bg-color); }
+.activities .window-title {background:alpha(black,.76); padding:0 8px; border-radius:12px;}
+.activities .badge { -gtk-icon-shadow:0 1px 5px alpha(black,.50); }
+.activities .dash {background:alpha(var(--window-bg-color),.95); color:var(--window-fg-color);border-radius:24px;padding:8px;}
+.activities .dash > button.running > image {background-image:radial-gradient(circle, currentColor 1.5px, transparent 2.5px); background-position:center bottom; background-size:5px 5px;background-repeat:no-repeat;}
+.activities .dash .show-apps { -gtk-icon-size:26px; }
+.activities .app-tile { font-weight:500; text-shadow:0 1px 2px alpha(black,.4); }
+.activities .app-tile > box { margin:3px 4px; padding:5px; border-radius:20px; }
+.activities .result-list .app-tile > box { margin:4px 2px; }
+.activities.motion .app-tile > box { transition:background-color 130ms ease-out,transform 120ms ease-out; }
+.activities.motion .app-tile:hover > box { transform:scale(1.035); }
+.activities .folder-sheet {background:alpha(#343843,.96); border-radius:28px;outline:1px solid alpha(white,.14);outline-offset:-1px;}
+.activities .folder-icon {background:alpha(white,.17);padding:6px;border-radius:16px;}
+.activities .page-dot > box { background-image:radial-gradient(circle,alpha(white,.42) 3px,transparent 4px); }
+.activities .page-dot.current > box { background-image:radial-gradient(circle,white 5px,transparent 6px); }
+.activities .page-arrow { --tile-fill:alpha(white,.10); }
+.activities .page-arrow > image { margin:0 1px; border-radius:50%; }
+.activities .result-row { --tile-fill:alpha(white,.095); }
+.activities .result-row > box { margin:4px 0; padding:10px 16px; }
+.activities .result-row:hover, .activities .result-list button.selected { --tile-fill:alpha(white,.20); }
+.activities popover contents {color:var(--window-fg-color);padding:6px;}
+.activities popover button.flat {border-radius:14px;color:var(--window-fg-color);padding:8px 14px;}
+.activities popover button.flat:hover {background:alpha(currentColor,.12);}

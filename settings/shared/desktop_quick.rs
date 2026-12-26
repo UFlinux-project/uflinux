@@ -4,7 +4,6 @@ struct DesktopQuick {
     hidden: Option<Instant>,
     window: gtk::ApplicationWindow,
     card: gtk::Box,
-    fade: crate::popup::CardFade,
     scroll: gtk::ScrolledWindow,
 }
 
@@ -54,7 +53,7 @@ impl App {
         let weak = Rc::downgrade(self);
         let delay = match quick_grace().saturating_sub(age) {
             0 => 10,
-            remaining => remaining as u32,
+            remaining => remaining.min(15) as u32,
         };
         glib::timeout_add_seconds_local_once(delay, move || {
             let Some(app) = weak.upgrade() else { return };
@@ -159,13 +158,8 @@ impl App {
         empty.set_hexpand(true);
         empty.set_vexpand(true);
         root.set_child(Some(&empty));
-        let content = widgets::column();
-        content.add_css_class("quick");
-        let (banner, strip) = widgets::error_banner();
-        content.append(&strip);
-        self.banner.borrow_mut().push(banner);
         let start = self.quick_bindings.borrow().len();
-        pages::quick(self, &content, panel);
+        let content = self.quick_content(panel);
         let bindings = self.quick_bindings.borrow_mut().split_off(start);
         let scroll = pages::quick_scroll(&content);
         scroll.set_max_content_height(536);
@@ -175,15 +169,26 @@ impl App {
         card.set_valign(gtk::Align::End);
         card.set_margin_end(8);
         card.set_margin_start(8);
-        card.set_margin_bottom(crate::popup::PANEL_INSET);
+        let weak_layout = Rc::downgrade(self);
+        let prefs = self.appearance().desktop;
+        crate::popup::position(&card, &prefs, true);
         card.append(&scroll);
         root.add_overlay(&card);
         window.set_child(Some(&root));
         if gtk4_layer_shell::is_supported() {
-            window.connect_realize(|window| {
+            window.connect_realize(move |window| {
+                let shell = weak_layout.clone();
                 if let Some(surface) = window.surface() {
-                    surface.connect_layout(|surface, width, height| {
-                        crate::popup::set_input_region(surface, width, height, None)
+                    surface.connect_layout(move |surface, width, height| {
+                        if let Some(app) = shell.upgrade() {
+                            crate::popup::set_input_region(
+                                surface,
+                                width,
+                                height,
+                                &app.appearance().desktop,
+                                None,
+                            )
+                        }
                     });
                 }
             });
@@ -260,7 +265,6 @@ impl App {
                 bindings,
                 window: window.clone(),
                 card,
-                fade: Default::default(),
                 scroll,
             },
         );
@@ -287,6 +291,7 @@ impl App {
         if let Some(monitor) = crate::popup::select_monitor(&window, &output) {
             let geometry = monitor.geometry();
             if let Some(quick) = self.desktop_quicks.borrow().get(panel) {
+                crate::popup::position(&quick.card, &self.appearance().desktop, true);
                 quick
                     .card
                     .set_size_request((geometry.width() - 16).max(200).min(400), -1);
@@ -304,12 +309,16 @@ impl App {
             self.desktop_monitor.replace(Some((monitor, id)));
         }
         self.quick.replace(Some(window.clone()));
-        window.present();
-        if let Some(quick) = self.desktop_quicks.borrow().get(panel) {
-            quick
-                .fade
-                .play(&quick.card, self.state.borrow().appearance.desktop.popups);
+        if !gtk4_layer_shell::is_supported()
+            && std::env::var("UFLINUX_COMPOSITOR").as_deref() == Ok("mutter")
+        {
+            // Use the private desktop fallback role and keep the accessible menu name.
+            if let Some(title) = window.title().filter(|s| !s.starts_with("uflinux:")) {
+                window.update_property(&[gtk::accessible::Property::Label(title.as_str())]);
+            }
+            window.set_title(Some(&format!("uflinux:status:{output}")));
         }
+        window.present();
         // Apply the newest snapshot before the first frame after a hidden interval.
         self.refresh_quick_bindings(&self.state.borrow());
         self.report_first_frame(&window);

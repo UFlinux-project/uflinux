@@ -14,6 +14,7 @@ if [ "$(/bin/busybox grep -c '^# shared memory area (later system will need it)'
    [ "$(/bin/busybox grep -c 'cat "\$ROOT"/proc/mounts 2>/dev/null | while read -r _dev DIR _type _opts' "$original")" = 2 ] &&
    [ "$(/bin/busybox grep -c '^[[:space:]]*if echo "\$KOPT_modules \$rootfstype" | grep -qw btrfs; then' "$original")" = 1 ]; then
 	/bin/busybox sed \
+		-e '/^recovery_shell() {/a [ ! -e /run/uflinux-splash/started ] || /usr/libexec/uflinux-bootsplash stop' \
 		-e '/^# read the kernel options\./i /usr/libexec/uflinux-initramfs-splash prepare' \
 		-e '/^\$MOCK mount -t tmpfs .*tmpfs "\$sysroot"$/i [ -s /desktop.sha256 ] \&\& /usr/libexec/uflinux-initramfs-splash live-root "$sysroot" "$rootflags" || \\' \
 		-e '/^# workaround for vmware/i /usr/libexec/uflinux-initramfs-splash start' \

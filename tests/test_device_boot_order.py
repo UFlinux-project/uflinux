@@ -73,3 +73,35 @@ boot_arguments standard "console=ttyS0,115200n8 $rootargs"
         self.assertIn("root=UUID=test", line)
         self.assertIn("rootflags=ro", line)
         self.assertIn("mitigations=off", line)
+
+
+class OpenRcRecoveryTests(unittest.TestCase):
+    def test_only_persistent_services_get_restart_defaults(self):
+        defaults = ROOT / "aports/uflinux/uflinux-supervision.conf"
+        script = """
+            RC_SVCNAME=$1
+            . "$2"
+            echo "${supervisor-}" "${respawn_delay-}" "${respawn_max-}" "${respawn_period-}"
+        """
+        supervised = ("connman", "iwd", "uflinux-device", "uflinux-acpid")
+        for service in (*supervised, "dbus", "greetd", "elogind", "connman-vpn",
+                        "uflinux-bluetooth", "uflinux-routes", "uflinux-zram", ""):
+            with self.subTest(service=service):
+                settings = subprocess.check_output(
+                    ["sh", "-ec", script, "sh", service, defaults], text=True, env={}).split()
+                expected = ["supervise-daemon", "3", "5", "60"] if service in supervised else []
+                self.assertEqual(settings, expected)
+
+    def test_acpid_keeps_its_own_pid_with_supervision(self):
+        script = """
+            supervisor=$1
+            . "$2"
+            echo "$pidfile"
+            echo "$command_args"
+        """
+        for supervisor in ("supervise-daemon", "start-stop-daemon"):
+            pidfile, args = subprocess.check_output(
+                ["sh", "-ec", script, "sh", supervisor, ROOT / "settings/data/uflinux-acpid.initd"],
+                text=True).splitlines()
+            self.assertIn("-p /run/uflinux-acpid.pid ", args)
+            self.assertEqual(pidfile == "/run/uflinux-acpid.pid", supervisor == "start-stop-daemon")

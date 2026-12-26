@@ -5,14 +5,14 @@ use std::cell::Cell;
 const fn mark(s: &str) -> &str {
     s
 }
-fn choice(
+pub(super) fn choice(
     app: &Rc<App>,
     group: &adw::PreferencesGroup,
     title: &str,
     items: &[&str],
     get: fn(&Desktop) -> u32,
     set: fn(&mut Desktop, u32),
-) {
+) -> adw::ComboRow {
     let translated = items.iter().map(|s| tr(s)).collect::<Vec<_>>();
     let combo = combo_row(
         group,
@@ -40,6 +40,7 @@ fn choice(
             flag.set(false);
         }
     });
+    combo
 }
 pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     macro_rules! switch {
@@ -63,6 +64,18 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
         }};
     }
     let bar = group(parent, "Taskbar");
+    let layout_row = adw::ActionRow::builder()
+        .title(tr("Desktop layout"))
+        .activatable(true)
+        .build();
+    layout_row.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+    let weak = Rc::downgrade(app);
+    layout_row.connect_activated(move |_| {
+        if let Some(app) = weak.upgrade() {
+            app.open_page("appearance")
+        }
+    });
+    bar.add(&layout_row);
     choice(
         app,
         &bar,
@@ -168,6 +181,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
     switch!(effects, "Minimize and restore", minimize);
     switch!(effects, "Switch desktops", slide);
     switch!(effects, "Overview", spread);
+    switch!(effects, "Move and resize windows", move_resize);
     switch!(effects, "Shell popups", popups);
     rules(app, parent);
     shortcuts(app, parent);

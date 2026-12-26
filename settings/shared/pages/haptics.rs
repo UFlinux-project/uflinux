@@ -167,11 +167,11 @@ fn info(app: &Rc<App>, d: &Device, compact: bool) -> gtk::Box {
     }
     if compact {
         wrap.append(&device_icon(d));
-        let transport = caption(if bt.is_some() {
-            "Bluetooth LE"
+        let transport = if bt.is_some() {
+            caption(&htr("Bluetooth LE"))
         } else {
-            &d.name
-        });
+            caption(&d.name)
+        };
         transport.add_css_class("dim-label");
         transport.add_css_class("caption");
         meta.append(&transport);

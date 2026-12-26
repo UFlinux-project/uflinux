@@ -8,9 +8,14 @@ software suites to the owner. After installation, shut down and remove the media
 
 On [device images](device-images.md) the first boot starts directly in setup.
 The owner chooses their language, region, keyboard, time zone and network,
-creates an administrator account and selects optional software. Offline setup
+creates an administrator account, chooses a [layout and theme](themes.md)
+and selects optional software. Offline setup
 works without any suites. **Get Started** opens the desktop or completing
 console once. Later logins use the ordinary password prompt.
+
+On **Personalize your desktop**, **Use defaults** starts on. It selects dark
+mode with the UFlinux layout and theme. Turn it off to customize these
+choices. Switching it off again restores your last choices during setup.
 
 Graphical first boot uses the Settings Network page, including hidden and
 enterprise Wi-Fi, advanced Ethernet and Wi-Fi settings, additional routes and

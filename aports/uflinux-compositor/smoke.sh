@@ -17,6 +17,7 @@ headless --role=installer -- python3 "$1"
 export XDG_CONFIG_HOME="$runtime/config"
 mkdir -p "$XDG_CONFIG_HOME/gtk-4.0"
 echo "window.background { background-color: rgba(40,40,40,.84); backdrop-filter: blur(12px); }" > "$XDG_CONFIG_HOME/gtk-4.0/gtk.css"
+unset UFLINUX_FRAME_SCHEDULER
 headless --role=test -- sh -ec '
 	test "$UFLINUX_COMPOSITOR" = mutter
 	test -n "$UFLINUX_RENDERER"
@@ -38,6 +39,15 @@ headless --role=test -- sh -ec '
 			}
 			control Configure "{\"motion\": 1, \"themed\": 1, \"surface\": 3028032, \"accent\": 8962256, \"foreground\": 15593460, \"card\": 4343888, \"link\": 8962256}"
 			control Bindings "{}"
+			control GetFrameScheduler | grep -q adaptive
+			control Configure "{\"frame-scheduler\": 1}"
+			control GetFrameScheduler | grep -q mutter
+			control Configure "{\"frame-scheduler\": 2}"
+			control GetFrameScheduler | grep -q immediate
+			control Configure "{\"frame-scheduler\": 3}"
+			control GetFrameScheduler | grep -q immediate
+			control Configure "{\"frame-scheduler\": 0}"
+			control GetFrameScheduler | grep -q adaptive
 			control WindowRules "[]"
 			control InputProfiles "{}"
 			control TestOutput 1024 768

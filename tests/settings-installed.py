@@ -62,9 +62,9 @@ memory = int(next(l.split()[1] for l in Path("/proc/meminfo").read_text().splitl
 assert memory <= 512 * 1024, "Run the reference test with 512 MiB RAM"
 
 def processes(name, argument=None):
-    for path in Path("/proc").glob("[0-9]*/comm"):
+    for path in Path("/proc").glob("[0-9]*/exe"):
         try:
-            if path.read_text().strip() != name or path.stat().st_uid != user.pw_uid:
+            if path.parent.stat().st_uid != user.pw_uid or path.readlink().name != name:
                 continue
             if argument and argument not in (path.parent / "cmdline").read_bytes().split(b"\0"):
                 continue

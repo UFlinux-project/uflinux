@@ -28,6 +28,9 @@ class InitramfsWrapperTest(unittest.TestCase):
 
     def test_injects_both_boot_paths_and_handoffs(self):
         script = '''exit 0
+recovery_shell() {
+ echo "Entering recovery"
+}
 # shared memory area (later system will need it)
 # read the kernel options.
 # workaround for vmware
@@ -48,6 +51,7 @@ cat "$ROOT"/proc/mounts 2>/dev/null | while read -r _dev DIR _type _opts ; do :;
         patched = self.run_wrapper(script)
         self.assertEqual(patched.count('uflinux-initramfs-splash live-root'), 1)
         self.assertIn('/desktop.sha256', patched)
+        self.assertLess(patched.index("uflinux-bootsplash stop"), patched.index("Entering recovery"))
         self.assertEqual(patched.count('uflinux-initramfs-splash prepare'), 1)
         self.assertEqual(patched.count('uflinux-initramfs-splash start'), 3)
         self.assertEqual(patched.count('uflinux-initramfs-splash handoff'), 2)

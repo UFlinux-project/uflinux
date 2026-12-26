@@ -1,4 +1,4 @@
-use super::{Choice, Color, Palette};
+use super::{Choice, Color, Palette, Surface};
 use std::fmt::Write;
 
 impl Palette {
@@ -64,6 +64,8 @@ impl Palette {
                 ("dialog-fg-color", self.text),
                 ("popover-bg-color", self.card),
                 ("popover-fg-color", self.text),
+                ("overview-bg-color", self.window),
+                ("overview-fg-color", self.text),
                 ("thumbnail-bg-color", self.card),
                 ("thumbnail-fg-color", self.text),
             ]);
@@ -110,15 +112,160 @@ impl Choice {
                 .unwrap();
             }
         }
-        if gtk4 && glass && self.blur {
-            // GTK 4.24 maps background blur nodes to ext-background-effect.
-            // Keep the content area opaque, including documents and web views.
-            css.push_str("@media not (prefers-contrast: more) { popover > contents { background-color: alpha(var(--popover-bg-color, @theme_bg_color), .90); backdrop-filter: blur(12px); }
-headerbar:not(.flat) { background-color: alpha(var(--headerbar-bg-color, @theme_bg_color), .88); backdrop-filter: blur(12px); } }\n");
+        let enabled = self.transparent(glass);
+        if gtk4 && (enabled || mask || !self.stock()) {
+            self.surfaces(&mut css, dark, enabled, mask);
+        } else if !gtk4 && self.base() >= 7 {
+            writeln!(
+                css,
+                "headerbar, button:not(.close):not(.minimize):not(.maximize):not(.titlebutton), entry, popover {{ border-radius: {}px; }}",
+                self.radii().1
+            )
+            .unwrap();
         }
         css
     }
+
+    fn radii(&self) -> (u8, u8) {
+        match self.base() {
+            7 => (0, 0),
+            8 => (8, 4),
+            9 => (14, 8),
+            10 => (18, 10),
+            _ => (14, 9),
+        }
+    }
+
+    fn surfaces(&self, css: &mut String, dark: bool, enabled: bool, mask: bool) {
+        use Surface::*;
+        let palette = self.palette(dark);
+        css.push_str("@media not (prefers-contrast: more) {\n");
+        let (radius, control) = self.radii();
+        if self.base() >= 7 || mask {
+            // A single outside shadow frames the surface without a bright
+            // inset edge bleeding through translucent content.
+            let outer_shadow = match self.base() {
+                7 => "0 2px 5px alpha(black,.14)",
+                8 => "0 6px 20px alpha(black,.16)",
+                9 => "0 10px 24px alpha(black,.20)",
+                10 => "0 8px 26px alpha(black,.18)",
+                _ => "0 4px 16px alpha(black,.20)",
+            };
+            writeln!(css,"window.csd:not(.maximized):not(.fullscreen):not(.tiled):not(.uflinux-panel):not(.start-shell):not(.status-shell):not(.uflinux-notification-window):not(.uflinux-osd-window):not(.uf-wallpaper).background,
+            dialog > .dialog, dialog > floating-sheet > sheet, .setup-panel.signin, .uflinux-popup-card, .uflinux-notification-window .uflinux-notification-card:not(.urgent), .uflinux-osd-card, popover > contents {{ border-radius:{radius}px; box-shadow:{outer_shadow}; outline: none; }}
+            .card, .boxed-list, button:not(.close):not(.minimize):not(.maximize):not(.titlebutton):not(.image-button):not(.circular):not(.flat), entry, searchentry {{border-radius:{control}px;}}
+            window > headerbar.titlebar {{border-top-left-radius:{radius}px; border-top-right-radius:{radius}px;}}").unwrap();
+        }
+        // Only the content header gets a separate tint. The sidebar pane
+        // paints one continuous background behind its title and list.
+        let header = if enabled { palette.opacity(Header) } else { 1. };
+        let filter = if header < 1. { "blur(12px)" } else { "none" };
+        writeln!(css,"navigation-split-view .content-pane toolbarview > .top-bar, overlay-split-view .content-pane toolbarview > .top-bar {{
+            background-color: alpha(var(--headerbar-bg-color, @theme_bg_color), {header:.2});
+            background-image: none; backdrop-filter: {filter}; border-radius: 0; box-shadow: none;
+        }}
+        navigation-split-view > .sidebar-pane toolbarview > .top-bar,
+        overlay-split-view > .sidebar-pane toolbarview > .top-bar,
+        navigation-split-view toolbarview > .top-bar headerbar, overlay-split-view toolbarview > .top-bar headerbar {{
+            background: transparent; backdrop-filter: none; border-radius: 0; box-shadow: none;
+        }}").unwrap();
+        css.push_str(
+            "taboverview > .overview > .top-bar, taboverview > .overview > .top-bar headerbar {
+            background: transparent; backdrop-filter: none; box-shadow: none;
+        }
+        taboverview tabthumbnail .card picture { border-radius: inherit; }\n",
+        );
+        if enabled || mask {
+            // Files also has a nested split for previews. Only the outer
+            // content pane needs its window backing moved below the header.
+            css.push_str(
+                "window#settings-window, window.uflinux-sidebar-window { background-color: transparent; }
+            #settings-window navigation-split-view > .content-pane,
+            #settings-window .settings-sidebar,
+            .uflinux-sidebar-window taboverview > widget > overlay-split-view > .content-pane {
+                background: transparent; backdrop-filter: none; box-shadow: none; border: none;
+            }\n",
+            );
+            for (role, selector, var) in [
+                (
+                    Window,
+                    "window.background.csd:not(.activities):not(.uf-dock):not(.uf-wallpaper):not(.uflinux-notification-window):not(.uflinux-osd-window):not(.uflinux-panel):not(.start-shell):not(.uflinux-settings):not(.uflinux-sidebar-window):not(#settings-window), #settings-window navigation-split-view > .content-pane navigation-view-page > toolbarview > :not(.top-bar), #settings-window navigation-split-view > navigation-view, .uflinux-sidebar-window taboverview > widget > overlay-split-view > .content-pane > toolbarview > :not(.top-bar)",
+                    "window",
+                ),
+                (
+                    Content,
+                    ".view:not(:selected), textview.view > text, .background .content-view",
+                    "view",
+                ),
+                (
+                    Sidebar,
+                    "navigation-split-view > .sidebar-pane, overlay-split-view > .sidebar-pane",
+                    "sidebar",
+                ),
+                (Overview, "taboverview > .overview", "overview"),
+                (Header, "headerbar:not(.flat)", "headerbar"),
+                (Card, ".card, .boxed-list", "card"),
+                (
+                    Menu,
+                    "popover > contents, popover.uflinux-popup-surface > contents",
+                    "popover",
+                ),
+                (
+                    Dialog,
+                    "window.dialog.background, dialog > .dialog, dialog > floating-sheet > sheet, .dialog-sheet",
+                    "dialog",
+                ),
+                (
+                    Control,
+                    "entry:not(.error):not(.warning), searchentry, button:not(.close):not(.minimize):not(.maximize):not(.titlebutton):not(.image-button):not(.flat):not(.panel-icon):not(.panel-task):not(.search-box):not(.show-desktop):not(.suggested-action):not(.destructive-action):not(:hover):not(:active):not(:checked):not(.circular)",
+                    "card",
+                ),
+                (Taskbar, ".uflinux-panel", "window"),
+                (Quick, ".uflinux-popup-card", "window"),
+                (Start, ".uflinux-start-menu .start-card", "window"),
+                (
+                    Search,
+                    ".uflinux-start-menu .start-card.search-surface",
+                    "window",
+                ),
+                (
+                    Notification,
+                    ".uflinux-notification-window .uflinux-notification-card, popover.uflinux-clock-popup > contents",
+                    "window",
+                ),
+                (Osd, ".uflinux-osd-card", "window"),
+                (Login, ".setup-panel.signin", "window"),
+            ] {
+                if matches!(role, Control | Content | Card | Dialog)
+                    && self.base() < 7
+                    && palette.level(role) == 0
+                    && !mask
+                {
+                    continue;
+                }
+                let opacity = if enabled { palette.opacity(role) } else { 1. };
+                let filter = if opacity < 1. { "blur(12px)" } else { "none" };
+                writeln!(css,"{selector} {{ background-color: alpha(var(--{var}-bg-color, @theme_bg_color), {opacity:.2}); backdrop-filter: {filter}; }}").unwrap();
+            }
+            // Start and Search share a ListView. Popup lists sit directly on
+            // their enclosing surface, including when masking startup CSS.
+            // Leave row backgrounds alone for hover, focus and selection.
+            css.push_str(
+                ".uflinux-start-menu listview.start-apps,
+                .uflinux-popup-card listview.view:not(:selected), .uflinux-popup-card gridview.view:not(:selected),
+                popover listview.view:not(:selected), popover gridview.view:not(:selected),
+                .uflinux-clock-card calendar.view:not(:selected), .uflinux-clock-card listview.uflinux-notification-list:not(:selected) {
+                    background: transparent; backdrop-filter: none;
+                }\n",
+            );
+        }
+        css.push_str("}\n");
+    }
+
     pub fn browser_css(&self) -> String {
+        self.browser_chrome(false)
+    }
+    pub fn browser_chrome(&self, glass: bool) -> String {
         let mut css = String::new();
         if self.stock() && self.accent == 0 {
             return css;
@@ -165,6 +312,29 @@ headerbar:not(.flat) { background-color: alpha(var(--headerbar-bg-color, @theme_
             }
             for (key, col) in vars {
                 writeln!(css, "--gnome-{key}: {} !important;", String::from(col)).unwrap()
+            }
+            if self.transparent(glass) && !self.stock() {
+                use Surface::*;
+                for (key, col, role) in [
+                    ("window", p.window, Window),
+                    ("view", p.view, Content),
+                    ("sidebar", p.sidebar, Sidebar),
+                    ("secondary-sidebar", p.header, Sidebar),
+                    ("headerbar", p.header, Header),
+                    ("toolbar", p.header, Header),
+                    ("tabbar", p.sidebar, Header),
+                    ("entry", p.view, Control),
+                    ("card", p.card, Card),
+                    ("menu", p.card, Menu),
+                ] {
+                    let alpha = (p.opacity(role) * 255.).round() as u8;
+                    writeln!(
+                        css,
+                        "--gnome-{key}-background: {}{alpha:02x} !important;",
+                        String::from(col)
+                    )
+                    .unwrap();
+                }
             }
             css.push_str("} }\n");
         }

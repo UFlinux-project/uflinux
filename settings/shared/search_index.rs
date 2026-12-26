@@ -42,6 +42,7 @@ pub const SETTINGS: &[(&str,&str,&str,&str)] = &[
     ("displays", mark("Scale"), "Scale", mark("zoom dpi size")),
     ("displays", mark("Orientation"), "Orientation", mark("rotation rotate")),
     ("displays", mark("Variable refresh rate"), "Variable refresh rate", mark("vrr adaptive sync")),
+    ("displays", mark("High dynamic range (HDR)"), "High dynamic range (HDR)", mark("hdr10")),
     ("displays", mark("Brightness"), "Brightness", mark("backlight ddc")),
     ("audio", mark("Output volume"), "output", mark("sound speakers headphones mute balance playback")),
     ("audio", mark("Microphone"), "input", mark("sound mic input volume mute recording")),
@@ -86,6 +87,8 @@ pub const SETTINGS: &[(&str,&str,&str,&str)] = &[
     ("appearance", mark("Text size"), "Text size", mark("text scaling larger smaller fonts")),
     ("appearance", mark("Background"), "Background", mark("wallpaper desktop picture solid color photo")),
     ("appearance", mark("Image fit"), "Fit", mark("crop stretch tile")),
+    ("appearance", mark("Desktop layout"), "Desktop layout", mark("taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu")),
+    ("desktop", mark("Move and resize windows"), "Move and resize windows", mark("animation snapping")),
     ("desktop", mark("Search"), "Search", mark("files apps launcher box icon hidden")),
     ("desktop", mark("Show search in Start menu"), "Show search in Start menu", mark("launcher box hide show")),
     ("desktop", mark("Overview button"), "Overview button", mark("windows spread super tab")),
@@ -137,8 +140,10 @@ pub const SETTINGS: &[(&str,&str,&str,&str)] = &[
     ("printing", mark("Printers"), "Printers", mark("printer cups queue add test page")),
     ("printing", mark("Scanners"), "Scanners", mark("scan document sane")),
     ("printing", mark("Sharing and discovery"), "Sharing and discovery", mark("printer network share")),
-    ("nvidia", mark("NVIDIA driver"), mark("Install the NVIDIA driver"), mark("gpu graphics nouveau open kernel module turing cuda geforce quadro")),
-    ("nvidia", mark("NVIDIA graphics cards"), "NVIDIA graphics cards", mark("gpu hardware compatibility")),
+    ("graphics", mark("Frame scheduler"), "Frame scheduler", mark("gpu desktop rendering frame pacing adaptive mutter immediate refresh rate latency")),
+    ("graphics", mark("NVIDIA Graphics"), "nvidia", ""),
+    ("graphics", mark("NVIDIA driver"), mark("Install the NVIDIA driver"), mark("gpu graphics nouveau open kernel module turing cuda geforce quadro")),
+    ("graphics", mark("NVIDIA graphics cards"), "NVIDIA graphics cards", mark("gpu hardware compatibility")),
     ("about", mark("Hardware"), "Hardware", mark("system information memory ram processor cpu storage")),
     ("about", mark("Software"), "Software", mark("distribution linux kernel version")),
     ("about", mark("Graphics"), "Graphics", mark("renderer displays monitors")),
@@ -252,14 +257,47 @@ pub fn rank(entries: &[Entry], query: &str) -> Vec<usize> {
     results.into_iter().map(|(_, i)| i).collect()
 }
 
-pub fn vrr_monitor<'a>(displays: &'a Displays, selected: Option<&str>) -> Option<&'a str> {
-    if !displays.available {
-        return None;
+#[derive(Clone, Copy, PartialEq, Eq)]
+pub struct DisplayTargets {
+    hdr: bool,
+    vrr: bool,
+}
+
+impl DisplayTargets {
+    pub fn new(displays: &Displays) -> Self {
+        Self {
+            hdr: displays.available && !displays.outputs.is_empty(),
+            vrr: displays.available && displays.outputs.iter().any(|o| o.adaptive_sync_control),
+        }
     }
-    displays
-        .outputs
-        .iter()
-        .filter(|o| o.adaptive_sync_control)
-        .min_by_key(|o| (Some(o.name.as_str()) != selected, !o.enabled))
-        .map(|o| o.name.as_str())
+
+    pub fn includes(self, destination: Destination) -> bool {
+        match destination.target {
+            "Variable refresh rate" => self.vrr,
+            "High dynamic range (HDR)" => self.hdr,
+            _ => true,
+        }
+    }
+}
+
+impl Destination {
+    pub fn capable_monitor<'a>(
+        self,
+        displays: &'a Displays,
+        selected: Option<&str>,
+    ) -> Option<&'a str> {
+        if !displays.available {
+            return None;
+        }
+        displays
+            .outputs
+            .iter()
+            .filter(|o| match self.target {
+                "Variable refresh rate" => o.adaptive_sync_control,
+                "High dynamic range (HDR)" => o.hdr_control,
+                _ => false,
+            })
+            .min_by_key(|o| (Some(o.name.as_str()) != selected, !o.enabled))
+            .map(|o| o.name.as_str())
+    }
 }

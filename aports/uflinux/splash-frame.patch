@@ -1,0 +1,54 @@
+--- a/plymouth-26.134.222/src/plugins/splash/two-step/plugin.c
++++ b/plymouth-26.134.222/src/plugins/splash/two-step/plugin.c
+@@ -617,6 +617,15 @@
+ 
+         width = ply_pixel_buffer_get_width (image_buffer);
+         height = ply_pixel_buffer_get_height (image_buffer);
++        /* Leave room for the spinner even on a 640x480 firmware display. */
++        ply_pixel_buffer_t *scaled = NULL;
++        int limit = screen_height * 3 / 10;
++        if (limit > 0 && height > limit) {
++                width = width * limit / height;
++                height = limit;
++                scaled = ply_pixel_buffer_resize (image_buffer, width, height);
++                image_buffer = scaled;
++        }
+         x_offset = (screen_width - width) / 2;
+         y_offset = screen_height * 382 / 1000 - height / 2;
+ 
+@@ -624,6 +633,8 @@
+         ply_pixel_buffer_set_device_scale (view->background_buffer, screen_scale);
+         ply_pixel_buffer_fill_with_hex_color (view->background_buffer, NULL, 0x000000);
+         ply_pixel_buffer_fill_with_buffer (view->background_buffer, image_buffer, x_offset, y_offset);
++        if (scaled)
++                ply_pixel_buffer_free (scaled);
+ }
+ 
+ static bool
+@@ -1473,6 +1484,8 @@
+         free (plugin);
+ }
+ 
++static bool freeze_boot_frame (view_t *view);
++
+ static void
+ start_end_animation (ply_boot_splash_plugin_t *plugin,
+                      ply_trigger_t            *trigger)
+@@ -1490,6 +1503,8 @@
+                 while (node != NULL) {
+                         view = ply_list_node_get_data (node);
+ 
++                        if (freeze_boot_frame (view))
++                                ply_pixel_display_pause_updates (view->display);
+                         ply_progress_bar_hide (view->progress_bar);
+ 
+                         if (view->throbber != NULL)
+@@ -1666,6 +1681,8 @@
+                 ply_pixel_buffer_fill_with_argb32_data (pixel_buffer, &view->secure_boot_area, data);
+         }
+ }
++
++#include "splash-frame.h"
+ 
+ static void
+ on_draw (view_t             *view,

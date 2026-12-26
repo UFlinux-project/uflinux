@@ -144,6 +144,10 @@ impl Background {
     /// Paints the appearance the service published. Called once the service
     /// state has arrived and again whenever `Changed` carries a different one.
     pub fn set(self: &Rc<Self>, appearance: Appearance) {
+        let insets = appearance.desktop.insets();
+        if self.icons.insets.replace(insets) != insets {
+            self.icons.schedule();
+        }
         *self.appearance.borrow_mut() = appearance;
         let appearance = self.appearance.borrow();
         for surface in self.surfaces.borrow().iter() {
@@ -365,15 +369,23 @@ impl Surface {
     fn retarget(&self, appearance: &Appearance) {
         let output = self.output.borrow();
         let (wallpaper, color) = appearance.background(&output);
-        let entry = wallpaper.map(|wallpaper| (wallpaper.file.clone(), wallpaper.fit.clone()));
-        let unchanged = entry == *self.entry.borrow() && *self.color.borrow() == color;
-        *self.entry.borrow_mut() = entry;
-        *self.color.borrow_mut() = color.to_owned();
+        let changed = match (wallpaper.as_ref(), self.entry.borrow().as_ref()) {
+            (Some(w), Some((path, fit))) => w.file != *path || w.fit != *fit,
+            (None, None) => false,
+            _ => true,
+        };
         let retry = self.failed.take().is_some();
-        if !unchanged || retry {
-            self.clear_native();
+        if !changed && !retry && *self.color.borrow() == color {
+            return;
+        }
+        *self.color.borrow_mut() = color.to_owned();
+        // Native wallpapers include the composited background color.
+        self.clear_native();
+        self.desired.take();
+        if changed || retry {
+            self.entry
+                .replace(wallpaper.map(|w| (w.file.clone(), w.fit.clone())));
             self.image.take();
-            self.desired.take();
         }
         self.canvas.queue_draw();
     }

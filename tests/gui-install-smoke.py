@@ -22,10 +22,60 @@ def discover_disk():
     return next(item for item in discovery["disks"] if item["device"]["path"] == DISK)
 
 
+def install_request(entry):
+    return {
+        "version": 5,
+        "storage": {"mode": "erase", "disk": DISK,
+                    "fingerprint": entry["fingerprint"]},
+        "account": {"name": "Alice", "user": "alice", "hostname": "uflinux-gui",
+                    "password": "uflinux-test-password"},
+        "locale": "en_US.UTF-8", "region": "cs_CZ.UTF-8", "keyboard_variant": "intl", "keyboard": "us", "timezone": "Etc/UTC", "suites": [], "nvidia": False,
+    }
+
+
+def check_rejections():
+    # A logical volume using only the target PV must still be rejected if
+    # another PV in the same VG is outside the disk. Use disposable live RAM.
+    backing = Path("/run/uflinux-extra-pv")
+    with backing.open("xb") as stream:
+        stream.truncate(64 << 20)
+    other = subprocess.check_output(["losetup", "-f", "--show", backing], text=True).strip()
+    pv = DISK + "1"
+    run("vgcreate", "uf_test_span", pv, other)
+    run("lvcreate", "-L", "16M", "-n", "sample", "uf_test_span", pv)
+
+    def metadata():
+        with Path(pv).open("rb") as stream:
+            return stream.read(2 << 20)
+
+    for active in (True, False):
+        if not active:
+            run("vgchange", "-an", "uf_test_span")
+        run("udevadm", "settle")
+        entry = discover_disk()
+        assert entry["unavailable"] is None, entry
+        before = metadata()
+        request = install_request(entry)
+        result = subprocess.run([BACKEND, "--install"], input=json.dumps(request),
+                                text=True, capture_output=True)
+        assert result.returncode and "Drive is in use" in result.stdout, result
+        assert metadata() == before
+    run("vgremove", "-fy", "uf_test_span")
+    run("pvremove", "-y", pv, other)
+    run("losetup", "-d", other)
+    backing.unlink()
+    request = install_request(discover_disk())
+    request["account"]["user"] = "guest"
+    result = subprocess.run([BACKEND, "--install"], input=json.dumps(request),
+                            text=True, capture_output=True)
+    assert result.returncode and "Invalid user name" in result.stdout, result
+
+
 def main(mode):
     # Reinstall over the same active LVM thin layout left by a previous install.
     run("sfdisk", DISK, input="label: gpt\nsize=256M,type=L\ntype=L\n", text=True)
     run("udevadm", "settle")
+    check_rejections()
     run("mkfs.ext4", "-F", DISK + "1")
     vg = subprocess.check_output(
         ["/usr/libexec/uflinux-storage", "create", DISK + "2"], text=True).strip()
@@ -37,14 +87,7 @@ def main(mode):
     run("udevadm", "settle")
     entry = discover_disk()
     assert entry["unavailable"] is None, entry["unavailable"]
-    request = {
-        "version": 5,
-        "storage": {"mode": "erase", "disk": DISK,
-                    "fingerprint": entry["fingerprint"]},
-        "account": {"name": "Alice", "user": "alice", "hostname": "uflinux-gui",
-                    "password": "uflinux-test-password"},
-        "locale": "en_US.UTF-8", "region": "cs_CZ.UTF-8", "keyboard_variant": "intl", "keyboard": "us", "timezone": "Etc/UTC", "suites": [], "nvidia": False,
-    }
+    request = install_request(entry)
     started = time.monotonic()
     phases = {}
     events = []

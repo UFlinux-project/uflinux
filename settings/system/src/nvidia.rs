@@ -260,6 +260,23 @@ esac
 "#,
             );
         }
+        // mkinitfs recreates /lib/firmware after processing feature files.
+        // Add driver firmware at its final custom_files stage, only for new
+        // installations and only when generating this driver's image.
+        let assets = if driver.flavour == FLAVOUR {
+            "usr/lib/modprobe.d/nvidia.conf lib/firmware/nvidia/[0-9]*/gsp*.bin lib/firmware/gpu-unlock/*/*"
+        } else {
+            "usr/lib/modprobe.d/uflinux-nvdriver.conf lib/firmware/nvdriver/*/* lib/firmware/nvidia-rs/*/* lib/firmware/nvidia/*/gsp/*580*"
+        };
+        contents.push_str(&format!(
+            r#"case " $features " in
+    *" uflinux-driver "*)
+        custom_files="$custom_files $(cd / && for file in {assets}; do
+            [ ! -f "$file" ] || echo "$file"
+        done)" ;;
+esac
+"#
+        ));
         files::atomic(&config, contents.as_bytes(), 0o600)?;
         command(
             "mkinitfs",
@@ -476,9 +493,12 @@ fn install_at(root: &Path, driver: DriverBoot, previous_unlock: Option<&str>) ->
     if block.is_empty() {
         return Err(crate::mark("The boot menu generator produced no entries").to_string());
     }
-    if driver.flavour == NVDRIVER.flavour {
-        // A hidden experimental-driver boot still needs time for Escape to
-        // expose the stock entry, even on systems using the old flat menu.
+    if driver.flavour == NVDRIVER.flavour
+        && !arguments
+            .split_whitespace()
+            .any(|arg| arg == "uflinux.smooth_boot=1")
+    {
+        // Older menus lack the zero-time recovery key check.
         block.splice(
             1..1,
             [

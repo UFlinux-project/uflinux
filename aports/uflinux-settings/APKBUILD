@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=105
+pkgrel=139
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -9,7 +9,7 @@ license="GPL-3.0-only AND CC-BY-SA-3.0"
 # The desktop and the standalone window both use native Adwaita controls.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
 	libadwaita>=1.9 vulkan-tools"
-makedepends="git dbus-dev gstreamer-dev gst-plugins-base-dev linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev polkit-dev libx11-dev
+makedepends="git dbus-dev gstreamer-dev gst-plugins-base-dev linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev libmnl-dev linux-headers polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev ddcutil-dev>=2.2.1 pkgconf"
 checkdepends="icu-data-full xkeyboard-config pax-utils"
 install="$pkgname-system.post-upgrade"
@@ -138,6 +138,7 @@ desktop() {
 	pkgdesc="UFlinux panel, session settings, desktop portals and notifications"
 	license="GPL-3.0-only AND LGPL-2.1-only AND CC-BY-SA-3.0"
 	depends="$pkgname-system=$pkgver-r$pkgrel icu-data-full xkeyboard-config xkeyboard-config-lang font-noto-emoji dbus dconf libsecret gsettings-desktop-schemas elogind mesa-vulkan-ati gtk4.0>=4.24 libadwaita>=1.9 xdg-desktop-portal uflinux-files-picker=1"
+	depends="$depends gst-plugin-pipewire gst-plugins-base"
 	case "$CARCH" in
 		x86_64) depends="$depends mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-virtio" ;;
 		aarch64) depends="$depends mesa-vulkan-asahi mesa-vulkan-broadcom mesa-vulkan-freedreno mesa-vulkan-imagination mesa-vulkan-intel mesa-vulkan-nouveau mesa-vulkan-panfrost mesa-vulkan-virtio" ;;
@@ -177,7 +178,7 @@ daemon() {
 }
 system() {
 	pkgdesc="Authorized UFlinux system settings helper"
-	depends="shadow linux-pam polkit-elogind ddcutil tzdata openssl busybox-openrc lsblk tlp~1.11 tlp-openrc tlp-udev
+	depends="shadow linux-pam polkit-elogind ddcutil libdrm tzdata openssl busybox-openrc lsblk tlp~1.11 tlp-openrc tlp-udev
 		!tlp-pd !power-profiles-daemon !acpid !acpid-openrc $pkgname-system-openrc=$pkgver-r$pkgrel"
 	# The x86 graphics driver helper builds initramfs images with mkinitfs -C zstd.
 	if [ "$CARCH" = x86_64 ]; then

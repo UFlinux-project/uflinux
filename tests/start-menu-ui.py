@@ -89,9 +89,15 @@ def launcher_button(name):
                  and role_of(a) in ('button', 'push button', 'toggle button')
                  and a.queryAction().nActions), None)
 
+def click_popup_button(frame, button):
+    # A grabbing Wayland popup needs an input serial from this mapping.
+    # AT-SPI activation can reuse a key release from before Start reopened.
+    x, y, w, h = surface_bounds(button)
+    pointer_click(x + w // 2, primary_size()[1] - surface_bounds(frame)[3] + y + h // 2)
+
 def open_user_menu():
-    # GtkMenuButton exposes activation on its internal toggle button.
-    click(wait(lambda: launcher_button('User menu'), 'Profile button missing'))
+    profile = wait(lambda: launcher_button('User menu'), 'Profile button missing')
+    click_popup_button(menu(), profile)
     wait(lambda: launcher_button('User Settings'), 'User Settings missing')
     lock = wait(lambda: launcher_button('Lock'), 'Lock missing from profile')
     if 'UFLINUX_RDS_MODE' in os.environ:
@@ -422,7 +428,10 @@ try:
 
     search_button = wait(lambda: find('Search', 'button') or find('Search', 'push button'),
                          'Taskbar search button did not appear')
-    click(search_button)
+    # Switch in place from Start. A real panel click raises the dock in Mutter.
+    panel_click('Start')
+    wait(menu, 'Start did not open before switching to Search')
+    panel_click('Search')
     search_frame = wait(lambda: find('Search', 'frame'), 'Taskbar search did not open')
     wait(search_running, 'Taskbar search did not start its provider on demand')
     button_x, _, button_width, _ = surface_bounds(search_button)
@@ -430,6 +439,13 @@ try:
         field = wait(lambda: find('Search applications and files'), 'Search field missing')
         wait(lambda: surface_bounds(field) == (button_x, surface_bounds(search_frame)[3] - 35, 240, 30),
              'The editable search field did not align with the taskbar pill')
+        # With the pointer still over the pill a second click must reach the
+        # entry, not toggle the panel button underneath it.
+        panel_click('Search')
+        command('wtype', '-k', 'f')
+        wait(lambda: find('Search', 'frame') and search_text() == 'f',
+             'The taskbar covered the editable Search field')
+        search('')
     tabs = [wait(lambda: search_tab(name), f'{name} search tab missing')
             for name in ('All', 'Apps', 'Files')]
     widths = [surface_bounds(tab)[2] for tab in tabs]
@@ -528,13 +544,27 @@ try:
     wait(lambda: find('UFLinux Fixture Added'), 'New desktop file was not discovered while open')
     search('UFLinux Fixture Broken')
     wait(lambda: find('UFLinux Fixture Broken'), 'Broken launcher fixture is not listed')
+    # Hold the reply so a successful spawn cannot hide a wait-for-completion bug.
+    pending = []
+    interface = Gio.DBusNodeInfo.new_for_xml(
+        '<node><interface name="org.freedesktop.Application"><method name="Activate">'
+        '<arg type="a{sv}" direction="in"/></method></interface></node>')
+    registration = bus.register_object('/org/uflinux/NonexistentFixture', interface.interfaces[0],
+                                       lambda *args: pending.append(args[-1]), None, None)
+    bus.call_sync('org.freedesktop.DBus', '/org/freedesktop/DBus', 'org.freedesktop.DBus',
+                  'RequestName', GLib.Variant('(su)', ('org.uflinux.NonexistentFixture', 4)),
+                  None, 0, 5000, None)
     # Focus the results list as in the successful keyboard launch above.
     command('wtype', '-k', 'Down')
     command('wtype', '-k', 'Return')
-    wait(lambda: any('Could not launch application' in (name_of(a) or '') for a in tree()), 'Launch error was not shown inline')
-    assert menu(), 'Failed launch dismissed the menu'
-    command('wtype', '-k', 'Escape')
-    wait(lambda: find('Favorites'), 'Escape did not clear search')
+    wait(lambda: pending, 'Start never activated the delayed application')
+    wait(lambda: not menu(), 'Start waited for the application to reply')
+    open_menu()
+    pending.pop().return_dbus_error('org.uflinux.Test.Failed', 'Delayed failure')
+    bus.unregister_object(registration)
+    wait(lambda: any('Could not launch application' in (name_of(a) or '') for a in tree()), 'Missing launch error notification')
+    assert menu(), 'A late launch failure closed the reopened menu'
+    wait(lambda: find('Favorites'), 'Reopened Start did not reset search')
     # Never actually end a session in this headless build harness.
     shutdown = wait(lambda: find('Shut down', 'button') or find('Shut down', 'push button'), 'Shutdown control missing')
     power = [surface_bounds(launcher_button(name)) for name in ('Suspend', 'Restart', 'Shut down')]
@@ -684,6 +714,10 @@ try:
     # click is captured by the dismissal layer, without reopening on release.
     panel_click('Start')
     wait(menu, 'Desktop Start button did not open the launcher')
+    # Keep both the panel and menu alive past Mutter's default ping timeout.
+    # Layer-shell has no pong, so a false timeout drops subsequent pointer focus.
+    time.sleep(6)
+    assert menu(), 'Start disappeared while waiting for the pointer test'
     panel_click('Start')
     time.sleep(.5); assert not menu(), 'Repeated Start click reopened instead of toggling closed'
     # A rounded button must still accept a click at the physical screen edge.
@@ -723,7 +757,8 @@ try:
     click(wait(lambda: search_tab('Apps'), 'Apps filter missing'))
     search('STRASSE launchprobe')
     wait(lambda: find('UFLinux Fixture Straße'), 'Compact application search failed')
-    click(wait(lambda: launcher_button('More options'), 'Compact actions missing'))
+    more = wait(lambda: launcher_button('More options'), 'Compact actions missing')
+    click_popup_button(find('Search', 'frame'), more)
     wait(lambda: launcher_button('Open'), 'Compact result cannot be opened')
     command('wtype', '-k', 'Escape')
     wait(lambda: not launcher_button('Open'), 'Compact actions did not close')
@@ -737,7 +772,7 @@ try:
     close_menu()
 
     (results / 'start-menu.json').write_text(json.dumps({'gio_launch': True, 'unicode_search': True, 'visibility': True,
-        'catalog_refresh': True, 'inline_errors': True, 'confirmation_cancel': True, 'super_keys': True,
+        'catalog_refresh': True, 'launch_notifications': True, 'confirmation_cancel': True, 'super_keys': True,
         'outside_click': True, 'panel_toggle': True, 'small_display': True, 'fractional_scaling': True, 'output_removal': True, 'application_browser': True,
         'unified_search': True, 'start_menu_search_opt_in': True, 'type_to_search': True}, indent=2) + '\n')
 except BaseException:

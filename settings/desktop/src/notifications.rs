@@ -34,6 +34,8 @@ struct Preferences {
 }
 
 struct Notice {
+    revision: u64,
+    card: glib::WeakRef<gtk::Box>,
     id: u32,
     sender: String,
     app: String,
@@ -56,6 +58,7 @@ struct Notice {
 struct Model {
     notices: VecDeque<Notice>,
     next_id: u32,
+    revision: u64,
 }
 
 impl Model {
@@ -63,6 +66,7 @@ impl Model {
         Self {
             notices: VecDeque::new(),
             next_id: 0,
+            revision: 0,
         }
     }
 
@@ -121,6 +125,23 @@ pub struct Center {
     timer: RefCell<Option<glib::SourceId>>,
     unread: Cell<usize>,
     badge: gtk::Label,
+}
+
+fn update_history(history: &gtk::StringList, keys: &[&str]) {
+    let count = history.n_items() as usize;
+    let matches = |i: usize, j: usize| history.string(i as u32).as_deref() == Some(keys[j]);
+    let limit = count.min(keys.len());
+    let prefix = (0..limit).take_while(|&i| matches(i, i)).count();
+    let suffix = (0..limit - prefix)
+        .take_while(|&i| matches(count - 1 - i, keys.len() - 1 - i))
+        .count();
+    if prefix + suffix != count || count != keys.len() {
+        history.splice(
+            prefix as u32,
+            (count - prefix - suffix) as u32,
+            &keys[prefix..keys.len() - suffix],
+        );
+    }
 }
 
 impl Center {
@@ -213,8 +234,9 @@ impl Center {
     }
 
     pub fn report(self: &Rc<Self>, title: &str, body: &str) {
+        let source = crate::tr("UFlinux Desktop");
         let args = (
-            "UFlinux Desktop",
+            source.as_str(),
             0u32,
             "dialog-error-symbolic",
             title,
@@ -386,7 +408,11 @@ impl Center {
         let image = ["image-data", "image_data", "icon_data"]
             .into_iter()
             .find_map(|key| hints.get(key).and_then(image_data));
+        model.revision = model.revision.wrapping_add(1);
+        let revision = model.revision;
         model.notices.push_front(Notice {
+            revision,
+            card: glib::WeakRef::new(),
             id,
             sender: sender.to_string(),
             app,
@@ -515,7 +541,7 @@ impl Center {
         let badge = gtk::Label::new(None);
         badge.add_css_class("uflinux-notification-badge");
         badge.set_valign(gtk::Align::Center);
-        badge.set_visible(self.badge.is_visible());
+        badge.set_halign(gtk::Align::Center);
         self.badge
             .bind_property("label", &badge, "label")
             .sync_create()
@@ -524,7 +550,18 @@ impl Center {
             .bind_property("visible", &badge, "visible")
             .sync_create()
             .build();
-        box_.append(&badge);
+        // Measure the largest count in the panel's own font. Only the
+        // overlay changes, so even vertical clocks keep their allocation.
+        let reserve = gtk::Label::builder()
+            .label(LIMIT.to_string())
+            .accessible_role(gtk::AccessibleRole::Presentation)
+            .opacity(0.0)
+            .build();
+        reserve.add_css_class("uflinux-notification-badge");
+        let slot = gtk::Overlay::new();
+        slot.set_child(Some(&reserve));
+        slot.add_overlay(&badge);
+        box_.append(&slot);
     }
 
     pub fn open(self: &Rc<Self>, container: &gtk::Box) {
@@ -590,7 +627,7 @@ impl Center {
             let Some(id) = item
                 .item()
                 .and_downcast::<gtk::StringObject>()
-                .and_then(|id| id.string().parse::<u32>().ok())
+                .and_then(|key| key.string().split_once(':')?.0.parse::<u32>().ok())
             else {
                 return;
             };
@@ -723,24 +760,27 @@ impl Center {
         self.badge.set_visible(unread != 0);
         let model = self.model.borrow();
         if let Some((_, history)) = self.history.borrow().as_ref() {
-            let mut keys = BTreeSet::new();
-            let ids: Vec<_> = model
-                .notices
-                .iter()
-                .filter(|entry| !entry.transient && keys.insert(&entry.app_key))
-                .flat_map(|group| {
-                    model
-                        .notices
-                        .iter()
-                        .filter(move |entry| !entry.transient && entry.app_key == group.app_key)
-                })
-                .map(|entry| entry.id.to_string())
-                .collect();
-            let ids: Vec<_> = ids.iter().map(String::as_str).collect();
-            // The factory re-enters the model during splice.
-            let history = history.clone();
+            // Group in arrival order. Replacements can keep their public ID,
+            // so include the revision and the visible action state in each key.
+            let prefs = self.preferences.borrow();
+            let mut groups: Vec<Vec<String>> = Vec::new();
+            let mut indexes = HashMap::new();
+            for entry in model.notices.iter().filter(|e| !e.transient) {
+                let index = indexes.entry(&entry.app_key).or_insert_with(|| {
+                    groups.push(Vec::new());
+                    groups.len() - 1
+                });
+                let muted = prefs.muted_banners.contains(&entry.app_key);
+                groups[*index].push(format!(
+                    "{}:{}:{}:{muted}",
+                    entry.id, entry.revision, entry.active
+                ));
+            }
+            let keys: Vec<_> = groups.iter().flatten().map(String::as_str).collect();
+            drop(prefs);
             drop(model);
-            history.splice(0, history.n_items(), &ids);
+            // Splicing re-enters the model via the list item factory.
+            update_history(history, &keys);
             return;
         }
         let prefs = self.preferences.borrow();
@@ -805,12 +845,35 @@ impl Center {
                 monitor.connector().unwrap_or_default()
             )));
         }
-        let root = gtk::Box::new(gtk::Orientation::Vertical, 8);
-        root.set_width_request(350);
+        let root = window
+            .child()
+            .and_downcast::<gtk::Box>()
+            .unwrap_or_else(|| {
+                let root = gtk::Box::new(gtk::Orientation::Vertical, 8);
+                root.set_width_request(350);
+                window.set_child(Some(&root));
+                root
+            });
+        let mut previous = None;
         for entry in entries.iter().rev() {
-            root.append(&self.card(entry, false));
+            let card = entry
+                .card
+                .upgrade()
+                .filter(|card| card.parent().as_ref() == Some(root.upcast_ref()))
+                .unwrap_or_else(|| {
+                    let card = self.card(entry, false);
+                    entry.card.set(Some(&card));
+                    root.append(&card);
+                    card
+                });
+            root.reorder_child_after(&card, previous.as_ref());
+            previous = Some(card);
         }
-        window.set_child(Some(&root));
+        if let Some(last) = previous {
+            while let Some(stale) = last.next_sibling() {
+                root.remove(&stale);
+            }
+        }
         window.set_visible(true);
         self.window.replace(Some(window));
     }
@@ -1152,4 +1215,29 @@ fn haptics_notification_lifetime() {
     assert!(center.model.borrow().notices.is_empty());
     assert_eq!(center.unread.get(), 0);
     window.destroy();
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn calendar_badge_keeps_its_allocation() {
+    gtk::init().unwrap();
+    let app = gtk::Application::builder()
+        .application_id("org.uflinux.TestCalendarBadge")
+        .build();
+    app.register(gio::Cancellable::NONE).unwrap();
+    let center = Center::new(&app);
+    let clock = gtk::Box::new(gtk::Orientation::Horizontal, 4);
+    clock.append(&gtk::Label::new(Some("12:34")));
+    center.add_indicator(&clock);
+    let badge = clock.last_child().unwrap().last_child().unwrap();
+    for axis in [gtk::Orientation::Horizontal, gtk::Orientation::Vertical] {
+        clock.set_orientation(axis);
+        let size = clock.measure(axis, -1);
+        for count in [1, 9, 10, 99, LIMIT, 0] {
+            center.unread.set(count);
+            center.refresh();
+            assert_eq!(badge.is_visible(), count != 0);
+            assert_eq!(clock.measure(axis, -1), size);
+        }
+    }
 }

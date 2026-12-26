@@ -42,7 +42,7 @@ def message_codes(args):
 def message_catalog(args, domain="uflinux-install"):
     catalog = gettext.NullTranslations()
     for code in message_codes(args):
-        path = Path("/usr/share/locale") / code / "LC_MESSAGES/uflinux-install.mo"
+        path = Path("/usr/share/locale") / code / "LC_MESSAGES" / f"{domain}.mo"
         try:
             with path.open("rb") as stream:
                 catalog.add_fallback(gettext.GNUTranslations(stream))
@@ -280,3 +280,17 @@ def suite_command(name, arch):
     if name == "gaming":
         return ["flatpak", "install", "--system", "--noninteractive", "-y", "flathub", *packages]
     return ["apk", "--timeout", "25", "--progress", "--cache-predownload", "add", *packages]
+
+
+def seed_appearance(root, request):
+    """Pass only the validated non-secret choices to the new user's first login."""
+    choice = request.get("personalization")
+    if choice is None:
+        return
+    user = request["account"]["user"]
+    home = root / "home" / user
+    with tempfile.NamedTemporaryFile(mode="w", dir=home, delete=False) as stream:
+        json.dump(choice, stream)
+        owner = home.stat()
+        os.fchown(stream.fileno(), owner.st_uid, owner.st_gid)
+    os.replace(stream.name, home / ".uflinux-appearance")

@@ -14,7 +14,7 @@ pub const ACCENTS: [(&str, u32); 9] = [
     ("purple", 0x9141ac),
     ("slate", 0x6f8396),
 ];
-pub const NAMES: [&str; 7] = [
+pub const NAMES: [&str; 11] = [
     "UFlinux",
     "Nord",
     "Catppuccin",
@@ -22,6 +22,10 @@ pub const NAMES: [&str; 7] = [
     "Rosé Pine",
     "Solarized",
     "Everforest",
+    "Ten",
+    "Eleven",
+    "Gate",
+    "Glass",
 ];
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(try_from = "String", into = "String")]
@@ -82,9 +86,65 @@ impl Color {
             .0
     }
 }
+
+#[derive(Clone, Copy, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
+#[serde(rename_all = "snake_case")]
+pub enum Policy {
+    #[default]
+    Follow,
+    On,
+    Off,
+}
+impl Policy {
+    pub fn for_preset(id: u8) -> Self {
+        if matches!(id, 8..=10) {
+            Self::On
+        } else {
+            Self::Follow
+        }
+    }
+}
+fn is_default<T: Default + PartialEq>(v: &T) -> bool {
+    v == &T::default()
+}
+
+// Stable order in version 1 files. Sidebar retains its historical field.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum Surface {
+    Window,
+    Content,
+    Header,
+    Card,
+    Taskbar,
+    Start,
+    Search,
+    Quick,
+    Menu,
+    Dialog,
+    Notification,
+    Osd,
+    Control,
+    Overview,
+    Login,
+    Sidebar,
+}
+fn default_levels() -> [u8; 15] {
+    [0, 0, 12, 0, 16, 16, 16, 16, 10, 0, 16, 16, 0, 4, 10]
+}
+fn legacy_levels(v: &[u8; 15]) -> bool {
+    *v == default_levels()
+}
+
 #[derive(Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Palette {
+    #[serde(default = "default_levels", skip_serializing_if = "legacy_levels")]
+    pub transparency: [u8; 15],
+    #[serde(
+        default = "default_sidebar_transparency",
+        skip_serializing_if = "is_default_transparency"
+    )]
+    pub sidebar_transparency: u8,
     pub window: Color,
     pub text: Color,
     pub view: Color,
@@ -93,8 +153,41 @@ pub struct Palette {
     pub card: Color,
     pub accent: Color,
 }
+fn default_sidebar_transparency() -> u8 {
+    20
+}
+
+fn is_default_transparency(value: &u8) -> bool {
+    *value == default_sidebar_transparency()
+}
+
 impl Palette {
+    pub fn level(self, role: Surface) -> u8 {
+        if role == Surface::Sidebar {
+            self.sidebar_transparency
+        } else {
+            self.transparency[role as usize]
+        }
+    }
+    pub fn set_level(&mut self, role: Surface, value: u8) {
+        if role == Surface::Sidebar {
+            self.sidebar_transparency = value
+        } else {
+            self.transparency[role as usize] = value
+        }
+    }
+    pub fn opacity(self, role: Surface) -> f64 {
+        f64::from(100u8.saturating_sub(self.level(role))) / 100.
+    }
+
+    pub fn sidebar_opacity(self) -> f64 {
+        f64::from(100u8.saturating_sub(self.sidebar_transparency)) / 100.
+    }
+
     pub fn validate(self) -> Result<()> {
+        if self.sidebar_transparency > 100 || self.transparency.iter().any(|&v| v > 100) {
+            return Err(mark("Transparency must be between 0 and 100 percent.").into());
+        }
         if [self.window, self.view, self.sidebar, self.header, self.card]
             .iter()
             .any(|c| self.text.contrast(*c) < 4.5)
@@ -123,6 +216,10 @@ impl Palette {
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Family {
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub policy: Policy,
+    #[serde(default, skip_serializing_if = "is_default")]
+    pub base: u8,
     pub version: u8,
     pub name: String,
     pub light: Palette,
@@ -134,7 +231,8 @@ impl Family {
             || self.name.trim().is_empty()
             || self.name.len() > 80
             || self.name.chars().any(char::is_control)
-            || NAMES.contains(&self.name.as_str())
+            || self.base as usize >= NAMES.len()
+            || NAMES[..7].contains(&self.name.as_str())
         {
             return Err(mark("Choose a unique theme name and a version 1 palette.").into());
         }
@@ -204,6 +302,30 @@ pub fn preset(id: usize, dark: bool, accent: u8) -> Palette {
         (6, true) => [
             0x2d353b, 0xd3c6aa, 0x252d31, 0x303d3b, 0x343f40, 0x394549, 0xa7c080,
         ],
+        (7, false) => [
+            0xf2f2f2, 0x101010, 0xffffff, 0xe6e6e6, 0xffffff, 0xffffff, 0x0078d7,
+        ],
+        (7, true) => [
+            0x202020, 0xffffff, 0x121212, 0x292929, 0x1f1f1f, 0x333333, 0x0078d7,
+        ],
+        (8, false) => [
+            0xf3f3f3, 0x1a1a1a, 0xffffff, 0xe9eef6, 0xf5f7fc, 0xfdfdfd, 0x0067c0,
+        ],
+        (8, true) => [
+            0x202020, 0xfafafa, 0x191919, 0x252831, 0x24262c, 0x2d2d2d, 0x60cdff,
+        ],
+        (9, false) => [
+            0xf5f5f7, 0x1d1d1f, 0xffffff, 0xdbe3ee, 0xeff1f6, 0xfefeff, 0x007aff,
+        ],
+        (9, true) => [
+            0x242428, 0xf5f5f7, 0x1c1c1e, 0x303540, 0x303036, 0x38383c, 0x0a84ff,
+        ],
+        (10, false) => [
+            0xe0f3ff, 0x102336, 0xf2fbff, 0xc0e5f7, 0xe5faff, 0xfaffff, 0x007f9c,
+        ],
+        (10, true) => [
+            0x102136, 0xeafaff, 0x0a1929, 0x1d394d, 0x244057, 0x28465c, 0x68e4ff,
+        ],
         (_, false) => [
             0xfafafb,
             0x2e2e32,
@@ -224,7 +346,22 @@ pub fn preset(id: usize, dark: bool, accent: u8) -> Palette {
         ],
     }
     .map(Color);
+    let (sidebar_transparency, transparency) = match id {
+        7 => (15, [0, 0, 5, 0, 25, 15, 10, 15, 10, 0, 10, 15, 0, 10, 10]),
+        8 => (20, [5, 0, 12, 5, 20, 18, 15, 20, 15, 5, 15, 20, 5, 15, 15]),
+        9 => (
+            35,
+            [12, 5, 25, 12, 35, 28, 25, 30, 25, 15, 25, 30, 10, 25, 20],
+        ),
+        10 => (
+            65,
+            [45, 30, 55, 35, 70, 55, 50, 55, 50, 35, 45, 55, 25, 50, 35],
+        ),
+        _ => (default_sidebar_transparency(), default_levels()),
+    };
     Palette {
+        sidebar_transparency,
+        transparency,
         window,
         text,
         view,
@@ -244,6 +381,22 @@ pub struct Choice {
     pub blur: bool,
 }
 impl Choice {
+    pub fn base(&self) -> u8 {
+        self.custom.as_ref().map_or(self.preset, |f| f.base)
+    }
+    pub fn policy(&self) -> Policy {
+        self.custom
+            .as_ref()
+            .map_or_else(|| Policy::for_preset(self.preset), |f| f.policy)
+    }
+    pub fn transparent(&self, available: bool) -> bool {
+        available
+            && match self.policy() {
+                Policy::Follow => self.blur,
+                Policy::On => true,
+                Policy::Off => false,
+            }
+    }
     pub fn effective(&self, high_contrast: bool) -> Self {
         if high_contrast {
             Self::default()
@@ -252,7 +405,7 @@ impl Choice {
         }
     }
     pub fn validate(&self) -> Result<()> {
-        if self.preset >= 7 || self.accent >= 9 {
+        if self.preset as usize >= NAMES.len() || self.accent >= 9 {
             return Err(mark("Unknown theme or accent").into());
         }
         if let Some(c) = &self.custom {
@@ -364,8 +517,199 @@ mod tests {
         assert_eq!(choice.effective(false), choice);
     }
     #[test]
+    fn sidebar_transparency_round_trip_and_fallbacks() {
+        let mut family = Family {
+            base: 0,
+            policy: Policy::Follow,
+            name: "Dusk".into(),
+            version: 1,
+            light: preset(1, false, 0),
+            dark: preset(1, true, 0),
+        };
+        let legacy = serde_json::to_string(&family).unwrap();
+        assert!(!legacy.contains("sidebar_transparency"));
+        let old: Family = serde_json::from_str(&legacy).unwrap();
+        assert_eq!(old.light.sidebar_transparency, 20);
+        family.light.sidebar_transparency = 0;
+        family.dark.sidebar_transparency = 65;
+        let json = serde_json::to_string(&family).unwrap();
+        let choice = Choice {
+            custom: Some(serde_json::from_str(&json).unwrap()),
+            blur: true,
+            ..Default::default()
+        };
+        choice.validate().unwrap();
+        assert!(
+            choice
+                .gtk_css(true, true, true)
+                .contains("@theme_bg_color), 0.35)")
+        );
+        assert!(
+            choice
+                .gtk_css(false, true, true)
+                .contains("@theme_bg_color), 1.00)")
+        );
+        assert!(
+            !choice
+                .gtk_css(true, true, false)
+                .contains("alpha(var(--sidebar-bg-color")
+        );
+        assert!(!choice.gtk_css(true, false, true).contains(".sidebar-pane"));
+        assert!(
+            !choice
+                .effective(true)
+                .gtk_css(true, true, true)
+                .contains(".sidebar-pane")
+        );
+        family.dark.sidebar_transparency = 100;
+        assert_eq!(family.dark.sidebar_opacity(), 0.);
+        family.dark.sidebar_transparency = 101;
+        assert!(family.validate().is_err());
+    }
+
+    #[test]
+    fn forced_policies_and_levels() {
+        for preset in 7..=10 {
+            let mut choice = Choice {
+                preset,
+                ..Default::default()
+            };
+            assert_eq!(choice.transparent(true), preset != 7);
+            assert!(!choice.transparent(false));
+            assert!(!choice.effective(true).transparent(true));
+            choice.blur = true;
+            assert!(choice.transparent(true));
+            assert!(!choice.gtk_css(true, true, false).contains("blur("));
+        }
+        let mut f = Family {
+            version: 1,
+            name: "Mist".into(),
+            base: 10,
+            policy: Policy::Off,
+            light: preset(10, false, 0),
+            dark: preset(10, true, 0),
+        };
+        for role in [
+            Surface::Window,
+            Surface::Content,
+            Surface::Header,
+            Surface::Card,
+            Surface::Taskbar,
+            Surface::Start,
+            Surface::Search,
+            Surface::Quick,
+            Surface::Menu,
+            Surface::Dialog,
+            Surface::Notification,
+            Surface::Osd,
+            Surface::Control,
+            Surface::Overview,
+            Surface::Login,
+            Surface::Sidebar,
+        ] {
+            f.light.set_level(role, 101);
+            assert!(f.validate().is_err());
+            f.light.set_level(role, 100);
+            f.dark.set_level(role, 0);
+        }
+        f.validate().unwrap();
+        let data = serde_json::to_string(&f).unwrap();
+        assert_eq!(serde_json::from_str::<Family>(&data).unwrap(), f);
+        let mut choice = Choice {
+            custom: Some(f),
+            blur: true,
+            ..Default::default()
+        };
+        assert!(!choice.transparent(true));
+        choice.custom.as_mut().unwrap().policy = Policy::On;
+        choice.blur = false;
+        assert!(
+            choice
+                .gtk_css(false, true, true)
+                .contains("@theme_bg_color), 0.00)")
+        );
+        assert!(!choice.gtk_css(true, true, true).contains("blur("));
+        assert!(choice.browser_chrome(true).contains("#e0f3ff00"));
+        assert!(!choice.browser_css().contains("#e0f3ff00"));
+    }
+    #[test]
+    fn split_headers_and_native_window_controls() {
+        for preset in 7..=10 {
+            let choice = Choice {
+                preset,
+                blur: true,
+                ..Default::default()
+            };
+            for dark in [false, true] {
+                let css = choice.gtk_css(dark, true, true);
+                assert!(css.contains("--overview-bg-color:"));
+                assert!(css.contains("--overview-fg-color:"));
+                assert!(css.contains(
+                    "taboverview > .overview { background-color: alpha(var(--overview-bg-color"
+                ));
+                assert!(!css.contains(".sidebar-pane > toolbarview > :not(.top-bar)"));
+                for split in ["navigation-split-view", "overlay-split-view"] {
+                    assert!(
+                        css.contains(&format!("{split} > .sidebar-pane toolbarview > .top-bar"))
+                    );
+                    assert!(css.contains(&format!("{split} toolbarview > .top-bar headerbar")));
+                }
+                for selector in css.lines().filter(|line| line.contains("button:not(")) {
+                    for class in ["close", "minimize", "maximize", "titlebutton"] {
+                        assert!(selector.contains(&format!(":not(.{class})")));
+                    }
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn launcher_lists_share_the_popup_background() {
+        let glass = Choice {
+            preset: 10,
+            ..Default::default()
+        };
+        for css in [
+            glass.gtk_css(true, true, true),
+            glass.live_css(false, true, false),
+            Choice::default().live_css(true, true, true),
+        ] {
+            // GtkSettings can still have Glass loaded after switching to stock.
+            assert!(css.contains(".view:not(:selected),"));
+            let (_, lists) = css
+                .split_once(".uflinux-start-menu listview.start-apps,")
+                .unwrap();
+            let rule = lists.split_once('}').unwrap().0;
+            assert!(rule.contains("popover listview.view"));
+            assert!(rule.contains("background: transparent; backdrop-filter: none;"));
+            assert!(!rule.contains("row"));
+        }
+    }
+
+    #[test]
+    fn clock_history_and_calendar_share_one_surface() {
+        for preset in 7..=10 {
+            let choice = Choice {
+                preset,
+                blur: true,
+                ..Default::default()
+            };
+            for dark in [false, true] {
+                let css = choice.gtk_css(dark, true, true);
+                assert!(!css.contains("alpha(white,"));
+                assert!(css.contains(".uflinux-clock-card calendar.view"));
+                let opacity = choice.palette(dark).opacity(Surface::Notification);
+                assert!(css.contains(&format!("popover.uflinux-clock-popup > contents {{ background-color: alpha(var(--window-bg-color, @theme_bg_color), {opacity:.2})")));
+                assert!(!css.contains(".uflinux-notification-card { background-color: alpha"));
+            }
+        }
+    }
+
+    #[test]
     fn theme_data_only() {
         let mut item = Family {
+            base: 0,
+            policy: Policy::Follow,
             version: 1,
             name: "Twilight".into(),
             light: preset(1, false, 0),

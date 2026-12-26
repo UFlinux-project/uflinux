@@ -1,0 +1,114 @@
+/* GTK clips pointer hits to the border radius. Tile rectangular buttons
+   without gaps and paint only their inset children. Keep popovers out of
+   these selectors so their controls retain their own styling. */
+.panel-strip > button, .panel-strip > menubutton > button, .panel-clock > button,
+.panel-task, .uflinux-tray-icon, .recording-controls > button, .activities .dash > button {
+    --panel-fill: transparent;
+    --panel-ring: transparent;
+    background: transparent;
+    color: var(--window-fg-color);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    outline: none;
+    margin: 0;
+    padding: 0;
+    min-width: 32px;
+    min-height: 40px;
+}
+.panel-strip > button:hover, .panel-strip > menubutton > button:hover,
+.panel-clock > button:hover, .panel-task:hover, .uflinux-tray-icon:hover,
+.recording-controls > button:hover, .activities .dash > button:hover {
+    --panel-fill: alpha(currentColor,.09);
+}
+.panel-strip > button:active, .panel-strip > menubutton > button:checked,
+.panel-clock > button:checked, .panel-strip > button.popup-active,
+.panel-strip > button.open, .panel-task:active, .uflinux-tray-icon:active,
+.recording-controls > button:active, .activities .dash > button:active {
+    --panel-fill: alpha(currentColor,.14);
+}
+.panel-strip > button:focus-visible, .panel-strip > menubutton > button:focus-visible,
+.panel-clock > button:focus-visible, .panel-task:focus-visible, .uflinux-tray-icon:focus-visible,
+.recording-controls > button:focus-visible, .activities .dash > button:focus-visible,
+.activities .dash > button:drop(active) {
+    --panel-ring: var(--accent-bg-color);
+}
+/* Wide search already draws its own pill and focus ring in search.css. */
+.panel-strip > button > image, .panel-strip > button > label,
+.panel-strip > button:not(.search-box) > box, .panel-strip > menubutton > button > box,
+.panel-clock > button > box, .panel-task > image, .uflinux-tray-icon > image,
+.recording-controls > button > image, .activities .dash > button > image {
+    background-color: var(--panel-fill);
+    border-radius: 10px;
+    margin: 3px 1px;
+    outline: 2px solid var(--panel-ring);
+    outline-offset: -2px;
+}
+.panel-strip > button.quick-button { min-width: 34px; }
+.panel-strip > button.activities-button > label { padding: 0 13px; font-weight: 650; }
+.panel-strip > button.show-desktop {
+    min-width: 12px;
+    border-left: 1px solid alpha(currentColor,.27);
+    background-color: var(--panel-fill);
+    outline: 2px solid var(--panel-ring);
+    outline-offset: -2px;
+}
+.panel-strip .panel-task { min-width: 40px; }
+.panel-strip .panel-task.open > image {
+    --task-dot: alpha(currentColor,.6);
+    background-image: radial-gradient(circle, var(--task-dot) 1.5px, transparent 2.5px);
+    background-position: center bottom;
+    background-size: 4px 4px;
+    background-repeat: no-repeat;
+}
+.panel-strip .panel-task.focused > image { --task-dot: var(--accent-bg-color); }
+.panel-strip .panel-task.focused { --panel-fill: alpha(currentColor,.10); }
+.panel-strip .panel-task.focused:hover { --panel-fill: alpha(currentColor,.15); }
+.panel-strip.side > button > image, .panel-strip.side > button > box,
+.panel-strip.side > menubutton > button > box, .panel-strip.side .panel-task > image {
+    margin: 1px 3px;
+}
+.panel-strip.side .panel-task.open > image { background-position: left center; }
+.panel-strip.side > button.show-desktop {
+    min-height: 12px;
+    border-left: none;
+    border-top: 1px solid alpha(currentColor,.27);
+}
+.panel-strip button.insert-before { box-shadow: inset 3px 0 @theme_selected_bg_color; }
+.panel-strip button.insert-after { box-shadow: inset -3px 0 @theme_selected_bg_color; }
+.panel-strip.side button.insert-before { box-shadow: inset 0 3px @theme_selected_bg_color; }
+.panel-strip.side button.insert-after { box-shadow: inset 0 -3px @theme_selected_bg_color; }
+
+.dock-strip .panel-task, .dock-strip > button.panel-icon { min-width: 46px; min-height: 46px; }
+.dock-strip > button > image, .dock-strip .panel-task > image { margin: 6px 2px; border-radius: 12px; }
+.dock-strip.side > button > image, .dock-strip.side .panel-task > image { margin: 2px 6px; }
+.dock-strip .panel-task.focused { --panel-fill: alpha(var(--accent-bg-color),.20); }
+.dock-strip .panel-task:hover { --panel-fill: alpha(currentColor,.15); }
+.dock-strip .panel-task.first-unpinned > image { margin-left: 10px; box-shadow: -5px 0 alpha(currentColor,.12); }
+.dock-strip.side .panel-task.first-unpinned > image { margin-left: 6px; margin-top: 10px; box-shadow: 0 -4px alpha(currentColor,.12); }
+.dock-strip .panel-task.open > image { background-size: 6px 6px; }
+.dock-strip.moving .panel-task > image { transition: background-color 100ms ease-out, transform 120ms ease-out; }
+.dock-strip.moving .panel-task:hover > image { transform: scale(1.055); }
+
+.uflinux-tray-icon { min-width: 44px; min-height: 44px; }
+.uflinux-tray-icon > image { margin: 2px; }
+.recording-controls > button { min-width: 34px; min-height: 34px; }
+.recording-controls > button > image { margin: 7px 4px; border-radius: 50%; }
+.panel-strip.side .recording-controls > button > image { margin: 4px 15px; }
+.activities .dash > button > image { margin: 0 2px; padding: 6px; min-width: 36px; border-radius: 16px; }
+
+/* Gate carries the overview dash onto the desktop. Keep the hit targets
+   flush with the output edge even where the backdrop is inset. */
+.floating > .dock-base { margin: 5px; background: alpha(var(--window-bg-color),.95); border-radius: 24px; }
+.floating .dock-strip { padding: 0 12px; }
+.floating .dock-strip.side { padding: 12px 0; }
+.floating .dock-strip .panel-task, .floating .dock-strip > button.panel-icon { min-width: 62px; min-height: 62px; }
+.floating .dock-strip .panel-task > image, .floating .dock-strip > button.panel-icon > image {
+    margin: 13px 2px; padding: 6px; border-radius: 16px; box-shadow: none;
+}
+.floating .dock-strip.side .panel-task > image, .floating .dock-strip.side > button.panel-icon > image { margin: 2px 13px; }
+.floating .dock-strip > separator { margin: 21px 6px; background: alpha(currentColor,.22); }
+.floating .dock-strip.side > separator { margin: 6px 21px; }
+.floating .dock-strip .panel-task.focused { --panel-fill: transparent; }
+.floating .dock-strip .panel-task:hover { --panel-fill: alpha(currentColor,.09); }
+.floating .dock-strip .panel-task.open > image { --task-dot: currentColor; background-size: 5px 5px; }

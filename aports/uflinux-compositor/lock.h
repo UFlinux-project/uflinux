@@ -302,6 +302,7 @@ static void lock_request(struct wl_client *client, struct wl_resource *manager, 
     }
     screen_lock.owner = resource;
     if (!screen_lock.cover) {
+        cancel_resizes(screen_lock.plugin);
         close_overview(wl_resource_get_user_data(manager));
         ClutterActor *stage = meta_backend_get_stage(screen_lock.backend);
         MetaWaylandCompositor *wayland = screen_lock.wayland;

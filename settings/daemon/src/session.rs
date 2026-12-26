@@ -248,11 +248,6 @@ impl Session {
         });
         app.view.borrow_mut().displays.renderer = std::env::var("UFLINUX_RENDERER")
             .unwrap_or_else(|_| "User-selected / compositor default".into());
-        app.view.borrow_mut().displays.hdr_status = if crate::compositor::active() {
-            "Color modes are available per display".into()
-        } else {
-            "This display supports SDR output only".into()
-        };
         let info = gio::DBusNodeInfo::for_xml(bus::SESSION_XML)
             .map_err(|e| e.to_string())?
             .interfaces()[0]
@@ -475,6 +470,17 @@ impl Session {
                             topology(&app.view.borrow().displays.outputs) != topology(&outputs);
                         {
                             let mut view = app.view.borrow_mut();
+                            // Report the compositor's state, including hotplug and rollback.
+                            let active = outputs.iter().any(|o| o.enabled && o.hdr);
+                            view.displays.hdr_requested = active;
+                            view.displays.hdr_status = if active {
+                                "HDR active"
+                            } else if outputs.iter().any(|o| o.hdr_control) {
+                                "HDR available"
+                            } else {
+                                "HDR unavailable"
+                            }
+                            .into();
                             view.displays.outputs = outputs;
                             view.displays.available = true;
                         }
@@ -493,6 +499,7 @@ impl Session {
                     }
                     display::Event::Unavailable(reason) => {
                         app.view.borrow_mut().displays.available = false;
+                        app.view.borrow_mut().displays.hdr_requested = false;
                         app.view.borrow_mut().displays.hdr_status = reason;
                         app.publish();
                     }
@@ -1078,6 +1085,15 @@ impl App {
         let colors = choice.palette(view.appearance.color_scheme != theme::LIGHT);
         let options = std::collections::BTreeMap::from([
             ("themed", (!choice.stock()) as u32),
+            (
+                "overview-transparency",
+                if choice.transparent(view.glass_available) {
+                    u32::from(colors.level(theme::Surface::Overview))
+                } else {
+                    0
+                },
+            ),
+            ("material", u32::from(choice.base())),
             ("surface", colors.window.0),
             ("card", colors.card.0),
             ("foreground", colors.text.0),
@@ -1085,7 +1101,10 @@ impl App {
             ("link", colors.link().0),
             ("priority", desktop.prioritize as u32),
             ("motion", desktop.motion() as u32),
+            ("move-resize", desktop.move_resize as u32),
+            ("super-overview", desktop.layout.split() as u32),
             ("speed", desktop.animation_speed),
+            ("frame-scheduler", desktop.frame_scheduler),
             ("map", desktop.open as u32),
             ("destroy", desktop.close as u32),
             ("minimize", desktop.minimize as u32),
@@ -1959,7 +1978,7 @@ impl App {
     }
     async fn apply_displays(
         self: &Rc<Self>,
-        outputs: Vec<OutputConfig>,
+        mut outputs: Vec<OutputConfig>,
         hdr: bool,
         caller: &str,
     ) -> Result<serde_json::Value> {
@@ -1969,6 +1988,13 @@ impl App {
         let _applying = Applying(&self.applying);
         if self.pending.borrow().is_some() {
             return Err(crate::mark("Confirm or revert the previous display change first").into());
+        }
+        // Legacy clients can request HDR globally. Preserve explicit per-output
+        // choices in mixed configurations and validate before touching hardware.
+        if hdr && !outputs.iter().any(|o| o.enabled && o.hdr) {
+            for output in outputs.iter_mut().filter(|o| o.enabled) {
+                output.hdr = true;
+            }
         }
         validate::displays(&outputs, &self.view.borrow().displays.outputs)?;
         let client = self
@@ -1984,9 +2010,6 @@ impl App {
             .iter()
             .map(Output::config)
             .collect();
-        if hdr {
-            return Err(crate::mark("This display supports SDR output only").into());
-        }
         let id = files::unique();
         let pending = Pending {
             id,
@@ -2001,11 +2024,7 @@ impl App {
             return Err(error);
         }
         self.pending.replace(Some(pending));
-        {
-            let mut v = self.view.borrow_mut();
-            v.displays.pending = Some(id);
-            v.displays.hdr_requested = hdr;
-        }
+        self.view.borrow_mut().displays.pending = Some(id);
         self.publish();
         let owner = bus::call(
             &self.bus,

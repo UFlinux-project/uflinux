@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-3.0-only
 #pragma once
 
-enum { MAP, DESTROY, MINIMIZE, WORKSPACE, OVERVIEW, POPUP };
+enum { MAP, DESTROY, MINIMIZE, WORKSPACE, OVERVIEW, POPUP, RESIZE };
 
 static guint option(GVariant *dict, const char *name, guint fallback)
 {
@@ -12,20 +12,31 @@ static guint option(GVariant *dict, const char *name, guint fallback)
 static void configure(UfPlugin *self, GVariant *params)
 {
     g_autoptr(GVariant) options = g_variant_get_child_value(params, 0);
+    guint mode = option(options, "frame-scheduler", uf_scheduler);
+    if (!scheduler_override && mode < G_N_ELEMENTS(scheduler_names) && mode != uf_scheduler) {
+        uf_scheduler = mode;
+        ClutterStage *stage = CLUTTER_STAGE(meta_backend_get_stage(self->backend));
+        for (GList *l = clutter_stage_peek_stage_views(stage); l; l = l->next)
+            uf_frame_clock_apply_scheduler(clutter_stage_view_get_frame_clock(l->data));
+    }
+    self->super_overview = option(options,"super-overview",0);
     self->themed = option(options, "themed", 0);
+    self->overview_transparency = MIN(100u, option(options, "overview-transparency", 0));
+    self->material = option(options, "material", 0);
     self->surface = option(options, "surface", 0x222226) & 0xffffff;
     self->card_color = option(options, "card", 0x353539) & 0xffffff;
     self->foreground = option(options, "foreground", 0xffffff) & 0xffffff;
     self->accent = option(options, "accent", 0x3584e4) & 0xffffff;
     self->link = option(options, "link", 0x61a7ff) & 0xffffff;
-    const char *names[] = {"map", "destroy", "minimize", "workspace", "overview", "popups"};
-    const guint duration[] = {120, 90, 120, 150, 150, 100};
+    const char *names[] = {"map", "destroy", "minimize", "workspace", "overview", "popups", "move-resize"};
+    const guint duration[] = {120, 90, 120, 150, 250, 100, 145};
     const guint percent[] = {150, 100, 65};
     const guint thresholds[] = {24, 44, 68};
     guint scale = percent[MIN(2, option(options, "speed", 1))];
     for (guint i = 0; i < G_N_ELEMENTS(names); i++)
         self->duration[i] = option(options, "motion", 0) && option(options, names[i], 1)
             ? duration[i] * scale / 100 : 0;
+    if (!self->duration[RESIZE]) cancel_resizes(self);
     self->indicator = option(options, "indicator", 1);
     self->threshold = thresholds[MIN(2, option(options, "sensitivity", 1))];
     self->preview = option(options, "preview", 1);
@@ -77,10 +88,22 @@ static void animate_window(MetaPlugin *plugin, MetaWindowActor *window, int kind
     ClutterActor *actor = CLUTTER_ACTOR(window);
     gboolean show = kind == MAP || complete == meta_plugin_unminimize_completed;
     end_effect(plugin, window);
+    cancel_resize(win);
     if (show) clutter_actor_show(actor);
     MetaWindowType type = meta_window_get_window_type(win);
     guint ms = self->duration[kind];
-    if (type == META_WINDOW_POPUP_MENU || type == META_WINDOW_DROPDOWN_MENU)
+    // Remember panel popovers before their transient parent detaches.
+    gboolean popup = type == META_WINDOW_POPUP_MENU || type == META_WINDOW_DROPDOWN_MENU;
+    MetaWindow *parent = show && popup ? meta_window_get_transient_for(win) : NULL;
+    if (parent && g_object_get_data(G_OBJECT(parent), "uf-panel"))
+        g_object_set_data(G_OBJECT(win), "uf-panel-popup", GINT_TO_POINTER(1));
+    // Keep the full-size GTK buffer static while the stage animates the
+    // wallpaper, shell and live window previews on the same frame clock.
+    if (g_object_get_data(G_OBJECT(win), "uf-panel-popup"))
+        ms = 0;
+    else if (g_object_get_data(G_OBJECT(win), "uf-activities"))
+        ms = self->duration[OVERVIEW] * (show ? 3 : 2) / 5;
+    else if (popup)
         ms = self->duration[POPUP];
     else if (type != META_WINDOW_NORMAL && type != META_WINDOW_DIALOG && type != META_WINDOW_MODAL_DIALOG)
         ms = 0;
@@ -118,3 +141,5 @@ static void destroy_window(MetaPlugin *p, MetaWindowActor *a)
 {
     animate_window(p, a, DESTROY, meta_plugin_destroy_completed);
 }
+
+#include "resize.h"

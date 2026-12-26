@@ -12,6 +12,7 @@ $(DOMAIN).pot:
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Desktop -o $@ ../../data/org.uflinux.Settings.desktop
 	xgettext --its=its/metadata.its --from-code=UTF-8 --no-location -j -o $@ ../../data/org.uflinux.settings.policy
 	xgettext --its=its/metadata.its --from-code=UTF-8 --no-location -j -o $@ ../../data/metainfo/org.uflinux.Settings.metainfo.xml
+	xgettext --from-code=UTF-8 --no-location -j -L Shell --keyword --keyword=gettext:2 -o $@ ../../../aports/uflinux/uflinux-lock
 	sed -i '/^"POT-Creation-Date:/d' $@
 update: pot
 	@set -e; for po in $(POS); do msgmerge -U --backup=none "$$po" $(DOMAIN).pot; done

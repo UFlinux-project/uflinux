@@ -42,17 +42,21 @@ pub fn pipeline(job: &Job, node: u32) -> Result<gst::Pipeline, String> {
     let pipe = gst::parse::launch(&description)
         .map_err(|e| e.to_string())?
         .downcast::<gst::Pipeline>()
-        .map_err(|_| "Missing video pipeline")?;
+        .map_err(|_| crate::mark("Missing video pipeline"))?;
     pipe.by_name("file")
-        .ok_or("Missing video output")?
+        .ok_or(crate::mark("Missing video output"))?
         .set_property("location", job.path.to_string_lossy().as_ref());
-    let crop = pipe.by_name("crop").ok_or("Missing crop filter")?;
-    let canvas = pipe.by_name("canvas").ok_or("Missing video canvas")?;
+    let crop = pipe
+        .by_name("crop")
+        .ok_or(crate::mark("Missing crop filter"))?;
+    let canvas = pipe
+        .by_name("canvas")
+        .ok_or(crate::mark("Missing video canvas"))?;
     let target = job.target.clone();
     let configured = std::sync::Once::new();
     let filter = crop.downgrade();
     crop.static_pad("sink")
-        .ok_or("Missing crop input")?
+        .ok_or(crate::mark("Missing crop input"))?
         .add_probe(gst::PadProbeType::BUFFER, move |pad, info| {
             let Some(crop) = filter.upgrade() else {
                 return gst::PadProbeReturn::Remove;

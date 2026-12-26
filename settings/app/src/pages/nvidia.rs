@@ -519,12 +519,14 @@ fn pre_turing(nvidia: &Nvidia) -> String {
     }
 }
 
-/// Secondary text inside a card row: the machine's own data, so not translated.
+/// Secondary text inside a card row, with the machine's PCI identifiers.
 fn gpu_detail(gpu: &NvidiaGpu) -> String {
     if gpu.pci_address.is_empty() {
-        format!("PCI id {}", gpu.device_id)
+        tr("PCI ID {device}").replace("{device}", &gpu.device_id)
     } else {
-        format!("PCI {} · device ID {}", gpu.pci_address, gpu.device_id)
+        tr("PCI {address} · device ID {device}")
+            .replace("{address}", &gpu.pci_address)
+            .replace("{device}", &gpu.device_id)
     }
 }
 

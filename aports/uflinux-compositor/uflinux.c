@@ -26,6 +26,10 @@
 #include "backends/meta-crtc-mode.h"
 #include "core/meta-workspace-manager-private.h"
 #include "priority.h"
+#include "../clutter/clutter/pacing.h"
+
+static const char *const scheduler_names[] = {"adaptive", "mutter", "immediate"};
+static gboolean scheduler_override;
 #include "backends/native/meta-seat-native.h"
 #include "backends/native/meta-input-thread.h"
 #include "pointing.h"
@@ -50,8 +54,21 @@ typedef struct {
     gboolean workspace_dirty, pref_listener;
     ClutterGrab *grab;
     gboolean switching, previews, prioritize, hot, indicator, preview, snap_key;
-    guint threshold, duration[6];
+    MetaWindow *activities;
+    gboolean super_overview;
+    guint threshold, duration[7];
+    ClutterActor *edge_preview;
+    MtkRectangle edge_rect;
+    int edge_x, edge_y;
+    MetaWindow *drag_window, *grab_window;
+    GSList *resizes;
+    guint batch;
+    gboolean collecting, layout_change, snapping;
+    guint reflow, dock_check;
+    gboolean dock_rebuild;
+    GSList *smart_docks;
     gboolean themed;
+    guint overview_transparency, material;
     guint surface, card_color, foreground, accent, link;
     guint64 moving;
     MtkRectangle drag_origin;
@@ -65,7 +82,9 @@ typedef struct {
     GVariant *layouts, *rules, *bindings;
     GDBusConnection *bus;
     char *portal_owner;
-    guint portal_watch;
+    guint portal_watch, menu_watches[2];
+    char *menu_owners[2];
+    gboolean menu_dirty, menu_locked;
     GHashTable *portal_keys;
     guint bus_id, registration, pending, portal_id, portal_registration;
     int key_fd;
@@ -87,7 +106,20 @@ static gchar **command;
 
 static const char xml[] =
  "<node><interface name='" BUS "'>"
+ "<method name='OverviewScene'><arg type='u' direction='out'/><arg type='aa(tssiiii)' direction='out'/></method>"
+ "<signal name='OverviewSwipe'><arg type='d'/><arg type='d'/><arg type='u'/><arg type='s'/></signal>"
+ "<method name='OverviewState'><arg type='u' direction='out'/><arg type='aa(ts)' direction='out'/></method>"
+ "<method name='PreviewWindows'><arg type='a(tiiii)' direction='in'/></method>"
+ "<method name='SlideScene'><arg type='a(tiiii)' direction='in'/><arg type='u' direction='in'/>"
+ "<arg type='i' direction='in'/><arg type='u' direction='in'/><arg type='i' direction='in'/><arg type='i' direction='in'/></method>"
+ "<method name='PreviewScene'><arg type='a(tiiii)' direction='in'/><arg type='u' direction='in'/></method>"
+ "<method name='WorkspaceAction'><arg type='t' direction='in'/><arg type='u' direction='in'/></method>"
  "<method name='WindowBounds'><arg type='t' direction='in'/><arg type='(iiii)' direction='out'/></method>"
+ "<method name='MenuInfo'><arg type='t' direction='in'/><arg type='(sssss)' direction='out'/>"
+ "<arg type='s' direction='out'/><arg type='s' direction='out'/><arg type='u' direction='out'/>"
+ "<arg type='u' direction='out'/><arg type='s' direction='out'/></method>"
+ "<signal name='WindowMenuChanged'/>"
+ "<method name='WindowMenu'><arg type='t' direction='in'/><arg type='(sssss)' direction='out'/></method>"
  "<method name='ListWindows'><arg type='a(tssbbbb)' direction='out'/></method>"
  "<method name='WindowAction'><arg type='t' direction='in'/><arg type='s' direction='in'/></method>"
  "<method name='TestState'><arg type='a(sbiiiiiiii)' direction='out'/><arg type='aat' direction='out'/>"
@@ -106,6 +138,7 @@ static const char xml[] =
  "<signal name='Shortcut'><arg type='u'/><arg type='b'/><arg type='t'/></signal>"
  "<method name='WindowRules'><arg type='a(sssuu)' direction='in'/></method>"
  "<method name='Bindings'><arg type='a{ss}' direction='in'/></method>"
+ "<method name='GetFrameScheduler'><arg type='s' direction='out'/></method>"
  "<method name='Configure'><arg type='a{su}' direction='in'/></method>"
  "<method name='Preferences'><arg type='b' direction='in'/><arg type='b' direction='in'/>"
  "<arg type='u' direction='in'/><arg type='u' direction='in'/><arg type='u' direction='in'/>"
@@ -113,6 +146,7 @@ static const char xml[] =
  "<method name='InputProfiles'><arg type='a{sa{sd}}' direction='in'/></method>"
  "<method name='ListPointing'><arg type='a(ssss)' direction='out'/></method>"
  "<signal name='DevicesChanged'/>"
+ "<signal name='DockOverlap'><arg type='s'/><arg type='b'/></signal>"
  "<method name='Quit'/>"
  "<signal name='WindowsChanged'/>"
  "</interface>"
@@ -136,6 +170,8 @@ static void list_pointing(UfPlugin *self, GDBusMethodInvocation *call)
     for (GList *l = devices; l; l = l->next) {
         const char *kind = uf_device_kind(l->data);
         if (!kind) continue;
+        if (g_str_equal(kind, "mouse") && uf_mouse_primary(l->data, devices) != l->data)
+            continue;
         const char *node = clutter_input_device_get_device_node(l->data);
         g_autofree char *id = g_str_equal(kind, "mouse") ? uf_profile_id(l->data) : NULL;
         g_variant_builder_add(&list, "(ssss)", kind, clutter_input_device_get_device_name(l->data),
@@ -179,10 +215,22 @@ static void sync_workspaces(UfPlugin *self)
             meta_workspace_manager_get_workspace_by_index(manager, last), time);
 }
 
+static void check_docks(UfPlugin *self);
+
+static gboolean locked(void);
+static void close_overview(UfPlugin *self);
+static void cancel_resize(MetaWindow *win);
+static void cancel_resizes(UfPlugin *self);
 static gboolean publish(gpointer data)
 {
     UfPlugin *self = data;
     self->pending = 0;
+    if (self->menu_dirty || self->menu_locked != locked()) {
+        self->menu_dirty = FALSE;
+        self->menu_locked = locked();
+        g_dbus_connection_emit_signal(self->bus, NULL, PATH, BUS, "WindowMenuChanged", NULL, NULL);
+    }
+    check_docks(self);
     if (self->workspace_dirty) {
         self->workspace_dirty = FALSE;
         sync_workspaces(self);
@@ -213,7 +261,6 @@ static void workspace_pref_changed(MetaPreference pref, gpointer data)
         workspaces_changed(data);
 }
 
-static gboolean locked(void);
 
 static gboolean update_priority(gpointer data)
 {
@@ -246,6 +293,8 @@ static void focus_changed(UfPlugin *self)
     self->priority.timer = g_timeout_add(150, update_priority, self);
 }
 
+static gboolean reflow_panels(gpointer data);
+
 static void reserve_panels(UfPlugin *self)
 {
     MetaDisplay *display = meta_plugin_get_display(META_PLUGIN(self));
@@ -259,10 +308,26 @@ static void reserve_panels(UfPlugin *self)
     for (GList *l = meta_workspace_manager_get_workspaces(manager); l; l = l->next)
         meta_workspace_set_builtin_struts(l->data, struts);
     g_slist_free(struts);
+    if (!self->reflow) self->reflow = g_idle_add(reflow_panels, self);
 }
 
 static void removed(MetaWindow *window, UfPlugin *self)
 {
+    cancel_resize(window);
+    if (self->grab_window == window) self->grab_window = NULL;
+    if (self->drag_window == window) {
+        if (self->drag_grid) close_overview(self);
+        self->moving = 0;
+        self->drag_window = NULL;
+        self->edge_rect = (MtkRectangle){0};
+        self->edge_x = 0;
+        g_clear_pointer(&self->edge_preview, clutter_actor_destroy);
+        g_clear_pointer(&self->indicator_actor, clutter_actor_destroy);
+    }
+    if (self->activities == window) {
+        self->activities = NULL;
+        g_object_set_data(G_OBJECT(window), "uf-previews", NULL);
+    }
     if (g_object_get_data(G_OBJECT(window), "uf-panel-strut")) {
         g_object_set_data(G_OBJECT(window), "uf-panel-strut", NULL);
         reserve_panels(self);
@@ -283,11 +348,12 @@ static void shell_role(MetaWindow *window, GParamSpec *spec, UfPlugin *self)
     if (g_strcmp0(exe, "/usr/bin/uflinux-desktop")) return;
     g_auto(GStrv) fields = g_strsplit(title, ":", 3);
     if (!fields[2]) return;
-    gboolean panel = g_str_equal(fields[1], "panel");
+    gboolean panel = g_str_has_prefix(fields[1], "panel");
     gboolean wallpaper = g_str_equal(fields[1], "wallpaper");
     gboolean banner = g_str_equal(fields[1], "banner");
     gboolean osd = g_str_equal(fields[1], "osd");
-    gboolean menu = g_str_equal(fields[1], "menu");
+    gboolean status = g_str_equal(fields[1], "status");
+    gboolean menu = status || g_str_equal(fields[1], "menu");
     if (!panel && !wallpaper && !banner && !osd && !menu) return;
     MetaMonitorManager *manager = meta_backend_get_monitor_manager(self->backend);
     int index = meta_monitor_manager_get_monitor_for_connector(manager, fields[2]);
@@ -300,18 +366,27 @@ static void shell_role(MetaWindow *window, GParamSpec *spec, UfPlugin *self)
     meta_window_set_type(window, wallpaper ? META_WINDOW_DESKTOP : META_WINDOW_DOCK);
     meta_window_hide_from_window_list(window);
     meta_window_stick(window);
+    if (menu) g_object_set_data(G_OBJECT(window), "uf-panel-popup", GINT_TO_POINTER(1));
     if (banner || osd || menu) {
         MtkRectangle bounds;
         meta_window_get_frame_rect(window, &bounds);
-        int x = r.x + (banner ? r.width - bounds.width - 12 : menu ? 8 : (r.width - bounds.width) / 2);
+        int x = r.x + (banner || status ? r.width - bounds.width - 12 : menu ? 8 : (r.width - bounds.width) / 2);
         int y = r.y + MAX(0, r.height - bounds.height - 52);
         meta_window_move_frame(window, FALSE, x, y);
         return;
     }
     if (panel) {
-        r.y += r.height - 40;
-        r.height = 40;
-        MetaStrut strut = { .rect = r, .side = META_SIDE_BOTTOM };
+        g_object_set_data(G_OBJECT(window), "uf-panel", GINT_TO_POINTER(1));
+        char edge = fields[1][5];
+        gboolean vertical = edge == '1' || edge == '2';
+        if (edge == '2') r.x += r.width - 56;
+        if (vertical) r.width = 56;
+        else {
+            if (edge != '3') r.y += r.height - 40;
+            r.height=40;
+        }
+        MetaStrut strut = { .rect = r, .side = edge == '1' ? META_SIDE_LEFT :
+            edge == '2' ? META_SIDE_RIGHT : edge == '3' ? META_SIDE_TOP : META_SIDE_BOTTOM };
         g_object_set_data_full(G_OBJECT(window), "uf-panel-strut",
                                g_memdup2(&strut, sizeof(strut)), g_free);
         reserve_panels(self);
@@ -319,8 +394,33 @@ static void shell_role(MetaWindow *window, GParamSpec *spec, UfPlugin *self)
     meta_window_move_resize_frame(window, FALSE, r.x, r.y, r.width, r.height);
 }
 
+static void desktop_action(UfPlugin *self, const char *action)
+{
+    if (!self->bus) return;
+    GVariantBuilder args;
+    g_variant_builder_init(&args, G_VARIANT_TYPE("av"));
+    if (!strcmp(action,"overview") || !strcmp(action,"applications")) {
+        MetaDisplay *display = meta_plugin_get_display(META_PLUGIN(self));
+        MetaMonitorManager *manager = meta_backend_get_monitor_manager(self->backend);
+        int n = meta_display_get_current_monitor(display);
+        const char *output = "";
+        for (GList *l = meta_monitor_manager_get_monitors(manager); l; l=l->next) {
+            const char *connector=meta_monitor_get_connector(l->data);
+            if (n == meta_monitor_manager_get_monitor_for_connector(manager,connector)) output=connector;
+        }
+        g_variant_builder_add(&args,"v",g_variant_new_string(output));
+    }
+    g_dbus_connection_call(self->bus,"org.uflinux.Desktop","/org/uflinux/Desktop",
+        "org.gtk.Actions","Activate",g_variant_new("(sava{sv})",action,&args,NULL),
+        NULL,G_DBUS_CALL_FLAGS_NO_AUTO_START,1000,NULL,NULL,NULL);
+}
+
 static void close_overview(UfPlugin *self)
 {
+    if (self->activities) {
+        g_object_set_data(G_OBJECT(self->activities),"uf-previews",NULL);
+        desktop_action(self,"hide");
+    }
     self->switching = FALSE;
     g_clear_pointer(&self->snap_cells, g_array_unref);
     self->active_preview = NULL;
@@ -341,6 +441,7 @@ static gboolean locked(void) { return screen_lock.cover != NULL; }
 #include <clutter/clutter-pango.h>
 #include "effects.h"
 #include "layers.h"
+#include "appmenu.h"
 
 static gboolean dismiss_overview(ClutterActor *actor, const ClutterEvent *event, UfPlugin *self)
 {
@@ -412,8 +513,8 @@ static void overview(UfPlugin *self)
     ClutterActor *stage = meta_backend_get_stage(self->backend);
     ClutterActor *grid = self->overview = clutter_actor_new();
     CoglColor shade;
-    if (self->themed) theme_color(&shade, self->surface, .96f);
-    else cogl_color_init_from_4f(&shade, .075f, .08f, .10f, .96f);
+    if (self->themed) theme_color(&shade, self->surface, 1.f - self->overview_transparency / 100.f);
+    else cogl_color_init_from_4f(&shade, .075f, .08f, .10f, 1.f - self->overview_transparency / 100.f);
     clutter_actor_set_background_color(grid, &shade);
     clutter_actor_set_position(grid, bounds.x, bounds.y);
     clutter_actor_set_size(grid, bounds.width, bounds.height);
@@ -471,7 +572,32 @@ static void overview(UfPlugin *self)
     clutter_actor_grab_key_focus(grid);
 }
 
+static void activities(UfPlugin *self)
+{
+    if (self->overview) close_overview(self);
+    else if (!locked()) desktop_action(self,"overview");
+}
 #include "desktop.h"
+#include "overview.h"
+
+// Coalesce removal and recreation of the desktop layers when switching layouts.
+static gboolean reflow_panels(gpointer data)
+{
+    UfPlugin *self = data;
+    self->reflow = 0;
+    self->collecting = TRUE;
+    if (!++self->batch) self->batch++;
+    MetaDisplay *display = meta_plugin_get_display(META_PLUGIN(self));
+    g_autoptr(GList) windows = meta_display_list_all_windows(display);
+    for (GList *w = windows; w; w = w->next)
+        if (w->data != self->grab_window) reflow_snap(self, w->data);
+    self->collecting = FALSE;
+    for (GSList *l = self->resizes; l; l = l->next) {
+        UfResize *r = l->data;
+        if (r->batch == self->batch) release_resizes(r, FALSE);
+    }
+    return G_SOURCE_REMOVE;
+}
 
 static void toggle_desktop(MetaDisplay *display)
 {
@@ -506,6 +632,7 @@ static Binding bindings[] = {
     {"XF86WLAN", "uflinux-settings --page network"},
     {"<Super>d", "show-desktop"},
     {"<Super>Tab", "overview"},
+    {"<Super>a", "applications"},
     {"<Super>m", "minimize"},
     {"<Super>z", "snap"},
     {"<Super><Control>Left", "previous"},
@@ -534,6 +661,7 @@ static Binding bindings[] = {
 static void overlay_key(MetaDisplay *display, UfPlugin *self)
 {
     if (screen_lock.cover) return;
+    if (self->super_overview || self->activities) { activities(self); return; }
     close_overview(self);
     g_spawn_command_line_async("uflinux-desktop --start-menu", NULL);
 }
@@ -548,7 +676,8 @@ static void shortcut(MetaDisplay *display, guint action, ClutterInputDevice *dev
         if (g_str_has_suffix(bindings[i].key, "Mute")) return;
         if (g_str_equal(cmd, "next") || g_str_equal(cmd, "previous") || g_str_has_prefix(cmd, "move-"))
             navigate_workspace(display, cmd, time);
-        else if (g_str_equal(cmd, "overview")) overview(self);
+        else if (g_str_equal(cmd, "overview")) activities(self);
+        else if (g_str_equal(cmd, "applications")) desktop_action(self, "applications");
         else if (g_str_equal(cmd, "snap")) snap_layouts(self);
         else if (g_str_equal(cmd, "show-desktop")) toggle_desktop(display);
         else if (g_str_equal(cmd, "minimize")) {
@@ -562,6 +691,8 @@ static void shortcut(MetaDisplay *display, guint action, ClutterInputDevice *dev
 
 static void layout_changed(UfPlugin *self)
 {
+    cancel_resizes(self);
+    self->layout_change = TRUE;
     close_overview(self);
     lock_layout();
     MetaDisplay *display = meta_plugin_get_display(META_PLUGIN(self));
@@ -572,6 +703,7 @@ static void layout_changed(UfPlugin *self)
         else shell_role(w->data, NULL, self);
         reflow_snap(self, w->data);
     }
+    self->layout_change = FALSE;
 }
 
 static void watch_window(MetaDisplay *display, MetaWindow *window, UfPlugin *self)
@@ -582,10 +714,19 @@ static void watch_window(MetaDisplay *display, MetaWindow *window, UfPlugin *sel
             meta_window_make_fullscreen(window);
         return;
     }
+    const char *menu_props[] = { "notify::main-monitor", "notify::gtk-unique-bus-name",
+        "notify::gtk-application-object-path", "notify::gtk-window-object-path",
+        "notify::gtk-app-menu-object-path", "notify::gtk-menubar-object-path" };
+    for (guint i = 0; i < G_N_ELEMENTS(menu_props); i++)
+        g_signal_connect_object(window, menu_props[i], G_CALLBACK(menu_notify), self, 0);
     g_signal_connect_object(window, "notify::title", G_CALLBACK(shell_role), self, 0);
     g_signal_connect_object(window, "unmanaged", G_CALLBACK(removed), self, 0);
     g_signal_connect_object(window, "notify::fullscreen", G_CALLBACK(focus_changed), self, G_CONNECT_SWAPPED);
     g_signal_connect_object(window, "notify::title", G_CALLBACK(changed), self, G_CONNECT_SWAPPED);
+    g_signal_connect_object(window, "position-changed", G_CALLBACK(dock_geometry_changed), self, 0);
+    g_signal_connect_object(window, "size-changed", G_CALLBACK(dock_geometry_changed), self, 0);
+    g_signal_connect_object(window, "notify::skip-taskbar", G_CALLBACK(check_docks), self, G_CONNECT_SWAPPED);
+    g_signal_connect_object(window, "notify::on-all-workspaces", G_CALLBACK(check_docks), self, G_CONNECT_SWAPPED);
     g_signal_connect_object(window, "notify::minimized", G_CALLBACK(changed), self, G_CONNECT_SWAPPED);
     if (meta_window_get_client_type(window) == META_WINDOW_CLIENT_TYPE_WAYLAND)
         g_signal_connect_object(window, "notify::mapped", G_CALLBACK(changed), self, G_CONNECT_SWAPPED);
@@ -627,6 +768,10 @@ static void method(GDBusConnection *bus, const char *sender, const char *path,
                                                           "Shortcut unavailable");
         return;
     }
+    if (g_str_equal(name, "GetFrameScheduler")) {
+        g_dbus_method_invocation_return_value(call, g_variant_new("(s)", scheduler_names[uf_scheduler]));
+        return;
+    }
     if (g_str_equal(name, "Configure")) {
         configure(data, params);
         g_dbus_method_invocation_return_value(call, NULL);
@@ -665,7 +810,37 @@ static void method(GDBusConnection *bus, const char *sender, const char *path,
     MetaDisplay *display = meta_plugin_get_display(data);
     MetaWorkspace *active = meta_workspace_manager_get_active_workspace(
         meta_display_get_workspace_manager(display));
+    if (g_str_equal(name, "MenuInfo")) {
+        menu_info(data, display, params, call);
+        return;
+    }
+    if (g_str_equal(name,"OverviewState") || g_str_equal(name,"OverviewScene")) {
+        overview_state(display, call, g_str_equal(name,"OverviewScene"));
+        return;
+    }
     g_autoptr(GList) windows = meta_display_list_all_windows(display);
+    if (g_str_equal(name,"PreviewWindows") || g_str_equal(name,"PreviewScene") || g_str_equal(name,"SlideScene") || g_str_equal(name,"WorkspaceAction")) {
+        if (g_str_equal(name,"WorkspaceAction")) workspace_action(data,params,windows);
+        else preview_windows(data,params,windows);
+        g_dbus_method_invocation_return_value(call,NULL);
+        return;
+    }
+    if (g_str_equal(name, "WindowMenu")) {
+        guint64 id;
+        g_variant_get(params, "(t)", &id);
+        MetaWindow *win = meta_display_get_focus_window(display);
+        if (!win || meta_window_get_id(win) != id || meta_window_is_skip_taskbar(win)) {
+            g_dbus_method_invocation_return_value(call, g_variant_new("((sssss))", "", "", "", "", ""));
+            return;
+        }
+        g_dbus_method_invocation_return_value(call, g_variant_new("((sssss))",
+            meta_window_get_gtk_unique_bus_name(win) ?: "",
+            meta_window_get_gtk_application_object_path(win) ?: "",
+            meta_window_get_gtk_window_object_path(win) ?: "",
+            meta_window_get_gtk_app_menu_object_path(win) ?: "",
+            meta_window_get_gtk_menubar_object_path(win) ?: ""));
+        return;
+    }
     if (g_str_equal(name, "WindowBounds")) {
         guint64 id;
         g_variant_get(params, "(t)", &id);
@@ -768,6 +943,7 @@ static void method(GDBusConnection *bus, const char *sender, const char *path,
             }
             int selected = -1;
             MtkRectangle preview = {0};
+            if (self->preview && self->edge_preview) preview=self->edge_rect;
             if (self->snap_cells) {
                 selected = self->selected;
                 if (selected >= 0 && self->preview)
@@ -779,7 +955,7 @@ static void method(GDBusConnection *bus, const char *sender, const char *path,
             }
             g_dbus_method_invocation_return_value(call,
                 g_variant_new("(a(sbiiiiiiii)aata(iiii)ibbb(iiii))", &outputs, &workspaces,
-                    &cells, selected, !!self->overview, self->drag_grid, !!self->moving,
+                    &cells, selected, !!self->overview || !!self->activities, self->drag_grid, !!self->moving,
                     preview.x, preview.y, preview.width, preview.height));
             return;
         }
@@ -850,7 +1026,7 @@ static void method(GDBusConnection *bus, const char *sender, const char *path,
     const char *action;
     g_variant_get(params, "(t&s)", &id, &action);
     if (!id && (g_str_equal(action, "show-desktop") || g_str_equal(action, "overview") || g_str_equal(action, "snap"))) {
-        if (g_str_equal(action, "overview")) overview(data);
+        if (g_str_equal(action, "overview")) activities(data);
         else if (g_str_equal(action, "snap")) snap_layouts(data);
         else toggle_desktop(display);
         g_dbus_method_invocation_return_value(call, NULL);
@@ -860,11 +1036,14 @@ static void method(GDBusConnection *bus, const char *sender, const char *path,
         MetaWindow *win = l->data;
         if (meta_window_get_id(win) != id || meta_window_is_override_redirect(win)) continue;
         guint32 time = meta_display_get_current_time_roundtrip(display);
-        if (g_str_equal(action, "focus")) meta_window_activate(win, time);
+        if (g_str_equal(action, "overview-focus")) {
+            meta_window_activate(win, time);
+            return_from_overview(data, win);
+        } else if (g_str_equal(action, "focus")) meta_window_activate(win, time);
         else if (g_str_equal(action, "minimize")) meta_window_minimize(win);
         else if (g_str_equal(action, "maximize")) meta_window_maximize(win);
         else if (g_str_equal(action, "restore")) {
-            restore_snap(win);
+            restore_snap(data, win);
             meta_window_unminimize(win);
         } else if (g_str_equal(action, "close")) meta_window_delete(win, time);
         else break;
@@ -930,22 +1109,27 @@ static MetaKeymapDescription *reset_keys(MetaBackend *backend, UfPlugin *self)
     return self->keymap ? meta_keymap_description_ref(self->keymap) : NULL;
 }
 
+#include "boot.h"
+
 static void presented(ClutterStage *stage, ClutterStageView *view, ClutterFrameInfo *info,
                       UfPlugin *self)
 {
     if (!painted || !info->presentation_time) return;
+    if (!boot_presented(stage, view, info)) return;
     g_signal_handlers_disconnect_by_func(stage, presented, self);
     int fd = open("/run/uflinux-first-frame", O_WRONLY | O_CLOEXEC | O_NOFOLLOW | O_NONBLOCK);
     if (fd >= 0) {
-        if (write(fd, role, strlen(role)) < 0) g_warning("Splash handoff failed");
+        g_autofree char *ack = g_strconcat(role, boot_crossfaded ? " crossfade" : "", NULL);
+        if (write(fd, ack, strlen(ack)) < 0) g_warning("Splash handoff failed");
         close(fd);
     }
 }
 
 static void first_frame(MetaWindowActor *actor, UfPlugin *self)
 {
-    if (clutter_actor_is_mapped(CLUTTER_ACTOR(actor))) {
+    if (!painted && clutter_actor_is_mapped(CLUTTER_ACTOR(actor))) {
         painted = TRUE;
+        if (boot_cover && !boot_views) boot_wait(CLUTTER_STAGE(meta_backend_get_stage(self->backend)));
         clutter_actor_queue_redraw(CLUTTER_ACTOR(actor));
     }
 }
@@ -957,9 +1141,29 @@ static void map_window(MetaPlugin *plugin, MetaWindowActor *actor)
         shell_role(window, NULL, (UfPlugin *)plugin);
         apply_rules((UfPlugin *)plugin, window);
     }
-    if (kiosk && !painted)
+    if (kiosk && !painted &&
+        (!boot_cover || meta_window_get_window_type(meta_window_actor_get_meta_window(actor)) == META_WINDOW_NORMAL))
         g_signal_connect_object(actor, "first-frame", G_CALLBACK(first_frame), plugin, 0);
     animate_window(plugin, actor, MAP, meta_plugin_map_completed);
+}
+
+// Paint-level regression tests need the rendered actor, not just the
+// requested frame geometry. Never connect this handler in desktop sessions.
+static void trace_paint(ClutterStage *stage, ClutterStageView *view, ClutterFrame *frame, UfPlugin *self)
+{
+    MetaWindow *win = meta_display_get_focus_window(meta_plugin_get_display(META_PLUGIN(self)));
+    if (!win) return;
+    ClutterActor *a = CLUTTER_ACTOR(meta_window_get_compositor_private(win));
+    if (!a || !clutter_actor_is_mapped(a)) return;
+    MtkRectangle r, b;
+    float x, y, w, h;
+    meta_window_get_frame_rect(win, &r);
+    meta_window_get_buffer_rect(win, &b);
+    clutter_actor_get_transformed_position(a, &x, &y);
+    clutter_actor_get_transformed_size(a, &w, &h);
+    g_printerr("PAINT %" G_GINT64_FORMAT " %d %d %d %d %d %d %d %d %.1f %.1f %.1f %.1f %d\n",
+        g_get_monotonic_time(), r.x, r.y, r.width, r.height, b.x, b.y, b.width, b.height,
+        x, y, w, h, clutter_actor_get_opacity(a));
 }
 
 static void start(MetaPlugin *plugin)
@@ -971,9 +1175,12 @@ static void start(MetaPlugin *plugin)
     ClutterActor *stage = meta_backend_get_stage(backend);
     g_signal_connect_object(display, "window-created", G_CALLBACK(watch_window), self, 0);
     g_signal_connect_object(backend, "reset-keymap-description", G_CALLBACK(reset_keys), self, 0);
+    if (g_str_equal(role, "test") && g_getenv("UFLINUX_MOTION_TRACE"))
+        g_signal_connect_object(stage, "after-paint", G_CALLBACK(trace_paint), self, 0);
     self->key_fd = parent_fd;
     apply_keys(self, g_getenv("XKB_DEFAULT_LAYOUT") ?: "us", g_getenv("XKB_DEFAULT_VARIANT") ?: "");
     if (kiosk) {
+        boot_start(self, stage);
         g_signal_connect_object(stage, "presented", G_CALLBACK(presented), self, 0);
         MetaRemoteAccessController *remote = meta_backend_get_remote_access_controller(backend);
         if (remote) meta_remote_access_controller_inhibit_remote_access(remote);
@@ -994,7 +1201,9 @@ static void start(MetaPlugin *plugin)
             self->bus_id = g_bus_own_name_on_connection(self->bus, BUS, G_BUS_NAME_OWNER_FLAGS_NONE,
                                                          NULL, NULL, NULL, NULL);
         }
+        swipe_shell = self;
         init_layers(self, display);
+        init_appmenu(self, display);
         if (strcmp(role, "rds")) {
             init_lock(self, display, stage);
             wl_global_create(screen_lock.wayland->wayland_display, &ext_idle_notifier_v1_interface,
@@ -1033,6 +1242,8 @@ static void start(MetaPlugin *plugin)
         g_signal_connect_object(display, "notify::focus-window", G_CALLBACK(focus_changed), self, G_CONNECT_SWAPPED);
         g_signal_connect_object(meta_display_get_workspace_manager(display), "active-workspace-changed",
                                 G_CALLBACK(workspaces_changed), self, G_CONNECT_SWAPPED);
+        g_signal_connect_object(meta_display_get_workspace_manager(display), "showing-desktop-changed",
+                                G_CALLBACK(check_docks), self, G_CONNECT_SWAPPED);
         meta_prefs_add_listener(workspace_pref_changed, self);
         self->pref_listener = TRUE;
         workspaces_changed(self);
@@ -1043,6 +1254,10 @@ static void start(MetaPlugin *plugin)
 static void dispose(GObject *object)
 {
     UfPlugin *self = (UfPlugin *)object;
+    boot_clear();
+    cancel_resizes(self);
+    if (swipe_shell == self) swipe_shell = NULL;
+    g_clear_handle_id(&self->reflow, g_source_remove);
     g_clear_object(&self->test_keyboard);
     if (self->pref_listener) {
         meta_prefs_remove_listener(workspace_pref_changed, self);
@@ -1066,6 +1281,10 @@ static void dispose(GObject *object)
     if (self->registration) {
         g_dbus_connection_unregister_object(self->bus, self->registration);
         self->registration = 0;
+    }
+    for (int i = 0; i < 2; i++) {
+        g_clear_handle_id(&self->menu_watches[i], g_bus_unwatch_name);
+        g_clear_pointer(&self->menu_owners[i], g_free);
     }
     g_clear_handle_id(&self->portal_watch, g_bus_unwatch_name);
     g_clear_pointer(&self->portal_owner, g_free);
@@ -1093,10 +1312,14 @@ static void uf_plugin_class_init(UfPluginClass *klass)
     klass->keybinding_filter = filter_binding;
     klass->start = start;
     klass->map = map_window;
+    klass->size_change = resize_window;
+    klass->size_changed = resize_changed;
     klass->switch_workspace = workspace_effect;
     klass->destroy = destroy_window;
     klass->minimize = minimize_window;
     klass->unminimize = restore_window;
+    // Mutter calls this before every size_change. Preserve the current
+    // visible rectangle until the next effect can take it over.
     klass->kill_window_effects = end_effect;
 }
 
@@ -1196,12 +1419,22 @@ int main(int argc, char **argv)
         child_fd = fds[1];
     }
     g_setenv("UFLINUX_COMPOSITOR", "mutter", TRUE);
-    g_setenv("UFLINUX_FRAME_SCHEDULER", "adaptive", FALSE);
+    const char *policy = g_getenv("UFLINUX_FRAME_SCHEDULER");
+    for (guint i = 0; i < G_N_ELEMENTS(scheduler_names); i++) {
+        if (g_strcmp0(policy, scheduler_names[i]) == 0) {
+            uf_scheduler = i;
+            scheduler_override = TRUE;
+            break;
+        }
+    }
     char pid[32];
     g_snprintf(pid, sizeof(pid), "%d", (int)getpid());
     g_setenv("UFLINUX_COMPOSITOR_PID", pid, TRUE);
     meta_context_set_plugin_gtype(context, uf_plugin_get_type());
-    if (!meta_context_setup(context, &error) || !meta_context_start(context, &error)) {
+    gboolean ready = meta_context_setup(context, &error);
+    // Register before MetaDisplay routes touchpad events to Wayland clients.
+    if (ready && !kiosk) clutter_event_add_filter(NULL, overview_swipe, NULL, NULL);
+    if (!ready || !meta_context_start(context, &error)) {
         g_printerr("Backend initialization failed: %s\n", error->message);
         return 75;
     }

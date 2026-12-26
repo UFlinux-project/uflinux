@@ -324,20 +324,29 @@ impl Panel {
                         "",
                     ));
                 }
+                let state = |active| {
+                    if output.enabled && active {
+                        mark("On")
+                    } else {
+                        mark("Off")
+                    }
+                };
                 if output.adaptive_sync_control {
                     info_group.add(&info(
                         "Desktop variable refresh rate",
-                        if output.adaptive_sync { "On" } else { "Off" },
+                        state(output.adaptive_sync),
                         "",
                     ));
                 }
-                if !snapshot.displays.hdr_status.is_empty() {
-                    info_group.add(&info(
-                        "Desktop HDR status",
-                        &snapshot.displays.hdr_status,
-                        "",
-                    ));
-                }
+                info_group.add(&info(
+                    "Desktop HDR status",
+                    if output.hdr_control {
+                        state(output.hdr)
+                    } else {
+                        mark("Unavailable on this connection")
+                    },
+                    "",
+                ));
             }
         }
         content.append(&info_group);

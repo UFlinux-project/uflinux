@@ -9,6 +9,7 @@ trap 'rm -f "$listing"' EXIT
 }
 for file in init usr/share/mkinitfs/initramfs-init usr/libexec/uflinux-initramfs-splash usr/libexec/uflinux-bootsplash \
     usr/bin/plymouth usr/sbin/plymouthd usr/lib/plymouth/two-step.so \
+    usr/lib/plymouth/uflinux-two-step.so usr/share/plymouth/themes/uflinux-boot/uflinux-boot.plymouth \
     usr/lib/plymouth/renderers/drm.so usr/lib/plymouth/renderers/frame-buffer.so \
     etc/plymouth/plymouthd.conf usr/share/plymouth/themes/uflinux/uflinux.plymouth \
     usr/share/plymouth/themes/uflinux/bgrt-fallback.png \

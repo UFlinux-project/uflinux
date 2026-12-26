@@ -3,6 +3,11 @@ use std::io::{BufRead, BufReader};
 use std::os::unix::process::CommandExt;
 use std::process::{Command, Stdio};
 
+pub use settings_core::{
+    desktop::{Layout as DesktopLayout, Personalization},
+    network::service_state_label,
+    theme::NAMES as THEMES,
+};
 pub mod backend;
 pub mod live;
 mod software;
@@ -27,8 +32,21 @@ pub const fn install_msg(s: &str) -> &str {
 
 pub const BACKEND: &str = "/usr/libexec/uflinux-installer-backend";
 pub const VERSION: u8 = 5;
-pub const MIN_ROOT: u64 = 8 * 1024 * 1024 * 1024;
-pub const MIN_DISK: u64 = MIN_ROOT + 1024 * 1024 * 1024 + 32 * 1024 * 1024;
+const MIB: u64 = 1 << 20;
+pub const MIN_ROOT: u64 = 8192 * MIB;
+// 1 GiB boot plus GPT, BIOS/PReP, alignment and PV headers on every layout.
+const DISK_OVERHEAD: u64 = (1024 + 32) * MIB;
+pub const MIN_DISK: u64 = DISK_OVERHEAD + 8488 * MIB;
+
+// Mirror uflinux-storage sizes() on the conservative number of 4 MiB extents.
+// The privileged storage helper checks the real disk again before erasure.
+fn thin_capacity(bytes: u64) -> u64 {
+    let total = bytes.saturating_sub(DISK_OVERHEAD) / (4 * MIB) * 4;
+    let metadata = (total.div_ceil(2048) * 4).clamp(64, 15872);
+    let reserve = (total / 200 * 4).min(2048);
+    total.saturating_sub(2 * metadata + reserve) * MIB
+}
+
 pub const STEPS: [&str; 8] = [
     mark("Welcome"),
     mark("Region & Keyboard"),
@@ -124,6 +142,8 @@ pub struct Account {
 #[derive(Clone, Deserialize, Serialize)]
 #[serde(deny_unknown_fields)]
 pub struct Request {
+    #[serde(default)]
+    pub personalization: Personalization,
     #[serde(default)]
     pub oem: bool,
     pub version: u8,
@@ -236,7 +256,8 @@ impl Discovery {
             return Err(reason.clone());
         }
         match storage.mode.as_str() {
-            "erase" if disk.device.size >= MIN_DISK => {}
+            "erase"
+                if disk.device.size >= MIN_DISK && thin_capacity(disk.device.size) >= MIN_ROOT => {}
             "erase" => {
                 return Err(install_msg(
                     "Select a drive with room for an 8 GiB root and the boot partitions",
@@ -252,6 +273,7 @@ impl Discovery {
 }
 
 pub struct Wizard {
+    pub personalization: Personalization,
     pub mode: Mode,
     pub step: usize,
     pub reached: usize,
@@ -275,6 +297,7 @@ impl Default for Wizard {
     fn default() -> Self {
         Self {
             mode: Mode::Standard,
+            personalization: Personalization::default(),
             step: 0,
             reached: 0,
             language: Language::session(),
@@ -394,7 +417,11 @@ impl Wizard {
                 Ok(())
             }
             4 => {
-                validate_account(&self.account)?;
+                if self.mode == Mode::FirstBoot {
+                    validate_account_fields(&self.account)?;
+                } else {
+                    validate_account(&self.account)?;
+                }
                 if self.account.password != self.repeat {
                     return Err(mark("Passwords do not match").into());
                 }
@@ -429,6 +456,7 @@ impl Wizard {
             return Err(install_msg("I understand the listed disk changes").into());
         }
         Ok(Request {
+            personalization: self.personalization,
             oem: self.mode == Mode::Oem,
             version: VERSION,
             storage: self.storage()?,
@@ -446,10 +474,8 @@ impl Wizard {
     // Approximation from the full live package database. Kernel, filesystem
     // metadata and optional software downloads can alter the result.
     fn estimate(&self, _storage: &Storage) -> Option<(f64, f64)> {
-        const MIB: u64 = 1 << 20;
         let disk = &self.selected_disk()?.device;
-        let raw = disk.size.saturating_sub(MIN_DISK - MIN_ROOT);
-        let capacity = raw.saturating_sub((raw / 50).min(2048 * MIB) + 144 * MIB + raw / 256);
+        let capacity = thin_capacity(disk.size);
         let installed = std::fs::read_to_string("/lib/apk/db/installed")
             .ok()?
             .lines()
@@ -528,11 +554,7 @@ impl Wizard {
             };
             rows.push((
                 install_tr("New partitions"),
-                format!(
-                    "{boot} · {} ({})",
-                    "LVM thin pool",
-                    install_tr("remaining space")
-                ),
+                format!("{boot} · {}", install_tr("LVM thin pool (remaining space)")),
             ));
         }
         if let Some((free, swap)) = self.estimate(&storage) {
@@ -583,6 +605,16 @@ impl Wizard {
                     ),
                 ),
             ]);
+            let p = self.personalization;
+            rows.push((
+                tr("Personalize your desktop"),
+                format!(
+                    "{} · {} · {}",
+                    p.layout.name(),
+                    THEMES.get(p.theme as usize).unwrap_or(&THEMES[0]),
+                    tr(if p.light { mark("Light") } else { mark("Dark") })
+                ),
+            ));
             let selected = suites(&self.discovery.arch)
                 .filter(|s| self.suites.contains(s.id))
                 .map(|s| tr(s.name))
@@ -598,7 +630,7 @@ impl Wizard {
         }
         if self.software.nvidia {
             let note = if self.software.connected && self.mode == Mode::FirstBoot {
-                install_msg(
+                setup_msg(
                     "UFLinux will download the NVIDIA driver. Restart after setup to use it. The stock kernel stays available in the boot menu.",
                 )
             } else if self.software.connected {
@@ -606,15 +638,28 @@ impl Wizard {
                     "UFlinux will download the NVIDIA driver and boot its kernel by default. The stock kernel stays available in the boot menu.",
                 )
             } else {
-                install_msg("Offline. Install the NVIDIA driver later in Settings.")
+                mark("Offline. Install the NVIDIA driver later in Settings.")
             };
-            rows.push((tr(install_msg("NVIDIA graphics detected")), tr(note)));
+            rows.push((tr(mark("NVIDIA graphics detected")), tr(note)));
         }
         Ok(rows)
     }
 }
 
+// Shared with the mounted installer. The live image also creates a temporary
+// "user" account, so its passwd database is not the target account list.
 pub fn validate_account(account: &Account) -> Result<(), String> {
+    if include_str!("../reserved-logins")
+        .lines()
+        .any(|name| name == account.user)
+    {
+        return Err(mark("Invalid user name").into());
+    }
+    validate_account_fields(account)
+}
+
+// First boot checks the installed passwd database and its resumable journal.
+fn validate_account_fields(account: &Account) -> Result<(), String> {
     use settings_core::users::{valid_login, valid_name, valid_password};
     let valid_lower = |c: u8| c.is_ascii_lowercase() || c.is_ascii_digit();
     if !valid_login(&account.user) {
@@ -878,12 +923,13 @@ mod tests {
             ("ppc64le", true),
             ("riscv64", false),
         ] {
-            for (id, extra) in [
-                ("video-animation-audio", "OBS Studio"),
-                ("3d-cad-fabrication", "Blender"),
+            for (id, extra, icon) in [
+                ("video-animation-audio", "OBS Studio", "obs-studio.svg"),
+                ("3d-cad-fabrication", "Blender", "blender.svg"),
             ] {
                 let suite = suites(arch).find(|suite| suite.id == id).unwrap();
                 assert_eq!(suite.description(arch).contains(extra), has_extras);
+                assert_eq!(suite.icons(arch).any(|file| file == icon), has_extras);
             }
         }
         let mut w = wizard();
@@ -914,6 +960,17 @@ mod tests {
             let (layout, b, r) = state.layout().unwrap();
             assert_eq!((b, r), (boot, root));
             assert_eq!(layout.len(), usize::from(root));
+            let mut w = wizard();
+            w.discovery.arch = arch.into();
+            w.discovery.mode = mode.into();
+            w.discovery.disks[0].device.size = 9544 * MIB;
+            assert!(w.storage().is_ok());
+            assert_eq!(thin_capacity(9544 * MIB), MIN_ROOT);
+            for size in [9248 * MIB, MIN_DISK - 1] {
+                w.discovery.disks[0].device.size = size;
+                assert!(w.storage().is_err());
+                assert!(thin_capacity(size) < MIN_ROOT);
+            }
         }
         let unsupported = Discovery {
             arch: "aarch64".into(),
@@ -981,8 +1038,22 @@ mod tests {
     #[test]
     fn reserved_users_and_password_delimiters_are_rejected() {
         let mut wizard = wizard();
-        wizard.account.user = "root".into();
-        assert!(validate_account(&wizard.account).is_err());
+        for name in [
+            "root",
+            "live",
+            "guest",
+            "mail",
+            "games",
+            "nobody",
+            "messagebus",
+            "polkitd",
+        ] {
+            wizard.account.user = name.into();
+            assert!(validate_account(&wizard.account).is_err());
+            assert!(wizard.validate(4).is_err());
+        }
+        wizard.account.user = "user".into();
+        assert!(wizard.validate(4).is_ok());
         wizard.account.user = "alice".into();
         wizard.account.password = "example:password".into();
         assert!(validate_account(&wizard.account).is_err());

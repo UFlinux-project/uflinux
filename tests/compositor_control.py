@@ -138,8 +138,12 @@ def reset_input():
     _activate_pointer.cache_clear()
 
 
-def pointer_click(x, y):
+def pointer_move(x, y):
     _request(dict(cmd='move', x=x, y=y))
+
+
+def pointer_click(x, y):
+    pointer_move(x, y)
     _request(dict(cmd='button', button='left'))
 
 
@@ -182,7 +186,7 @@ def _request(request):
             if cmd == 'key':
                 _key(request['key'], down)
             else:
-                _notify('PointerButton', '(ib)', {'left': 272, 'right': 273}[request['button']], down)
+                _notify('PointerButton', '(ib)', {'left': 272, 'right': 273, 'middle': 274}[request['button']], down)
     else:
         raise ValueError(request)
     time.sleep(.015 if cmd == 'move' else .05)

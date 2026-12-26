@@ -4,7 +4,7 @@ POS := $(sort $(wildcard *.po))
 .PHONY: pot update check install $(DOMAIN).pot
 pot: $(DOMAIN).pot
 $(DOMAIN).pot:
-	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -ktoggle:2 -kpreference:2 -kcapture_label -kmark -ktranslate -ktrn:1,2 -ktrc:1c,2 -o $@ $$(find ../../core/src/model.rs ../../screencapture/src -name "*.rs" | LC_ALL=C sort)
+	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -L Rust -ktr -ktoggle:2 -kpreference:2 -kcapture_label -kmark -ktranslate -ktrn:1,2 -ktrc:1c,2 -o $@ $$(find ../../core/src/model.rs ../../screencapture/src ../../shared/mutter_capture.rs ../../shared/wayland_capture.rs -name "*.rs" | LC_ALL=C sort)
 	xgettext --from-code=UTF-8 --package-name=$(DOMAIN) --add-comments=Translators: --no-location -j -L Desktop -o $@ ../../data/org.uflinux.ScreenCapture.desktop
 	sed -i '/^"POT-Creation-Date:/d' $@
 update: pot

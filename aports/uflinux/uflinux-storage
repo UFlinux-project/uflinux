@@ -35,7 +35,12 @@ def check(disk=None):
     import shutil
 
     if disk:
-        sizes(int(call('blockdev', '--getsize64', disk)) // 1048576)
+        total = int(call('blockdev', '--getsize64', disk)) // 1048576
+        sizes(total)  # Keep the existing maximum disk size check.
+        # Match the guided installer's boot/alignment allowance and VG extents.
+        data, _ = sizes((total - 1024 - 32) // 4 * 4)
+        if data < 8192:
+            raise ValueError('Insufficient space for an 8 GiB root volume')
     for tool in ('lvm', 'thin_check', 'mkfs.xfs', 'dmsetup', 'lvcreate', 'vgcreate', 'pvcreate'):
         if not shutil.which(tool):
             raise RuntimeError('Missing ' + tool)

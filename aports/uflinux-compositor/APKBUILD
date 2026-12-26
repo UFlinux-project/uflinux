@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-compositor
 pkgver=51.2
-pkgrel=7
+pkgrel=24
 pkgdesc="UFlinux Wayland compositor and session host"
 url="https://gitlab.gnome.org/GNOME/mutter"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -74,17 +74,24 @@ esac
 source="https://download.gnome.org/sources/mutter/51/mutter-51.2.tar.xz
 	uflinux.patch
 	uflinux.c
+	boot.h
 	pacing.h
 	priority.h
 	idle.h
 	desktop.h
+	overview.h
 	effects.h
+	resize.h
 	wallpaper.h
+	mouse.h
+	test-mouse.c
 	pointing.h
 	rules.h
 	portal.h
 	layers.h
 	layer-shell.xml
+	appmenu.xml
+	appmenu.h
 	lock.h
 	scope.c
 	test-pacing.c
@@ -98,8 +105,8 @@ builddir="$srcdir/mutter-$pkgver"
 
 prepare() {
 	default_prepare
-	cp "$srcdir"/uflinux.c "$srcdir"/priority.h "$srcdir"/idle.h "$srcdir"/desktop.h "$srcdir"/effects.h "$srcdir"/wallpaper.h "$srcdir"/pointing.h "$srcdir"/rules.h "$srcdir"/portal.h "$srcdir"/layers.h "$srcdir"/lock.h src/
-	cp "$srcdir"/layer-shell.xml src/wayland/protocol/
+	cp "$srcdir"/uflinux.c "$srcdir"/boot.h "$srcdir"/priority.h "$srcdir"/idle.h "$srcdir"/desktop.h "$srcdir"/overview.h "$srcdir"/effects.h "$srcdir"/resize.h "$srcdir"/wallpaper.h "$srcdir"/mouse.h "$srcdir"/pointing.h "$srcdir"/rules.h "$srcdir"/portal.h "$srcdir"/layers.h "$srcdir"/appmenu.h "$srcdir"/lock.h src/
+	cp "$srcdir"/layer-shell.xml "$srcdir"/appmenu.xml src/wayland/protocol/
 	cp "$srcdir"/pacing.h clutter/clutter/
 }
 
@@ -203,6 +210,8 @@ build() {
 check() {
 	clang-23 -UNDEBUG "$srcdir"/test-pacing.c -o output/test-pacing
 	output/test-pacing
+	clang-23 -UNDEBUG "$srcdir"/test-mouse.c $(pkg-config --cflags --libs glib-2.0 libudev) -o output/test-mouse
+	output/test-mouse
 	sh "$srcdir/smoke.sh" "$srcdir/check-keymap.py"
 }
 
@@ -215,25 +224,32 @@ package() {
 
 sha512sums="
 248e48582434469630ad20671e4489ced735df3a829a4d3efdd4e01912f671acf581393322e138c23499d7b975c8ed97d07a0b509a2163bcd4640374a1945d55  mutter-51.2.tar.xz
-efae9d88836ca3fc8afc152d1b1476098c9a9004afb31fee7ad467b1ddb851e60e1a1d62c0c03e4fd3c9eb8a5411654f43bb29d5dd0252702c75b5b58e5d9ea0  uflinux.patch
-6f3a0d655b1ffead467e7ac530ac49ac533af56977aaf3d289b0793a6555d777961c19def6f0c8d543fed8d9bc117d2b49a7bf7fc5353b9e80c41c681e007957  uflinux.c
-a69c3e4edf67c7fdd6e7663fd66e870840f01cffa8198bd18fbe958cf919674eec8c66ed6fabae53af2860085783a109f93151de8bd61c9d51c42fa7f2f45ec3  pacing.h
+e7f659191b7acf972033880834d1443b2a7a877804e68afc97c6c86578038c2ed6c5d20617343ad4c7db7e3a71f0fe1e6fb09aacdb7597515245fd3f73f170e8  uflinux.patch
+97d4f33f5dfc1bc4322aef1e6cd951b25dc360752a81a6a782e11d9dd8c939a4b57226d14833cf9697da064a5dcf3427337f7c76ead08f3ff810294957f97f91  uflinux.c
+10b276dfb151a1e46f4850a1bed68e5994707b3151c2c4459b079dce551bd2f135991ab2f56e4e5b4ebddb98d22106d9112f04df55349ed9a3411b74fb34fa5c  boot.h
+99f29f2bf1b3c242054fec54a5c3b203578302120077dff25d49658b726c339db1fa685b32c22e5759ac95ab2eb7b4f81e666a9387ec85a6396bea044c926017  pacing.h
 957c188bf5b0de08e546587b0abbd68f2921747600f79ab57935b3f30347051005fc48eb3028ae92c4644060e292593e57813c19b1f855b7bb09db6e2c9ad57e  priority.h
 160419dfa82f86b434c54e7a72027d19c1d6a8b199c0bdd5be712d2ba4c1a0e148f69256a77aba619e99dc9da04e790d70bdccbe3da5b7aea27423c50380d87f  idle.h
-76cc7e097e0ac9e760395717181ef2fddf70a5245656be12702f6b3d91196bfc2dccaa8bec1f0b73ed79a1191dcd543d95f812f0ffd420699b63be4402ce2d24  desktop.h
-909ecc68b36f304f4089a6f58f672bbc2f55aa074a2b2698ae240f1fec8ca6c19bea394ce324656e89f00764f44d13ac5f46a1db403be2d28141c1105fdfd2dd  effects.h
+bb74f8277d1c39a3f365c0ea391713f1b2226ef436f7c1cde8b5f0d876eeb615872e820b91cb0ddc944e545f528fbcf08fb212dad1a6d0ce061e6d7e3fdc79a1  desktop.h
+5ac5f48341dd99bb14a130a0cc1cd7e7f22a6919d3b5c615d9e3ec4a908ac51a8e6bfdb19f2838a3840ff6d3d035f0325610f3ba5b8ba5a2e96125fbda9e6273  overview.h
+a0e981aac249cb2a64556d53004d6d19a4f45da19e4b324506097c1aef92123d7ba7a375346f0b9c3d084b0da71f41b49ecd1bbabd22f536a4cd997143eed490  effects.h
+cc5f7dc62500883ed4a248191462965dcc9acc852dc2f56d1b50e3eb5181a9d5bda7dd3d37e5eb19a0410642384a2b36cb9af308f51f7613d8b52a6c5c214537  resize.h
 23df17b31f003d6d0b2e24c4c596870bd2f590f80dc7278bb0897069471dfe0ff36ee9769531d250354adfd1c3da17822e8445bc153249f78298a4c5f6458602  wallpaper.h
-23fc92c4aea44e9ccece2d32b08872c878d0202866f0f21b93c7859b03d5b97af0b1e2b8461a81722ac14656bc71b394fd3a46bc1c7334973daf0f7419827073  pointing.h
-b850a1b81125de78554c0a8bd6428bd10eb455044c81992dba8673fac299462de713833f94ea710c200ffb60fbd2a37e81d7064feebf2a5682be1654671a0ea0  rules.h
+880a80812000b0162a6f2b3fd116a1fc82f93d3842e83a8ce97fa97a8ecb56d0708928e408ea5235aa20628e18e7bfaf0c9a9bed8f3733b17046f9214399fd8a  mouse.h
+d3e125baf27dfc2fe048d6a16d7cd7fbcacb569dcea8dec216d3687de852bf1589d2378eec42125e7f33f0c228ceb2545c788a225c8ea1d3aa45dbdbbc76a63f  test-mouse.c
+4cd7dd5efd99188fb67e5fb69b1972bfc67bf1c79b98799530ed537d1c9ba706bf93d695801bd8107aa5c17e1a509d5677719178971b23a453a88baac1fafe00  pointing.h
+f2201d6956080a30f0e6760e80bc822187571be72d7082a52cc1e57530803223432f0dae5be83cc3f50e83cfaf3d41eba3711fe1c811b64c17c7e789ef5f320f  rules.h
 a436206956522a1179ba612e4f3903bcbf23448cd5aabeff61fe56e57d33653277f8b966da1afdc3c30f797091d7b660944ab2cb64c61b525e05b6da47595a64  portal.h
-ce05e97e87ff76b45a990a944b54e03b770f9e4d645394d625cb08405adc9b6e3413f79f9f12315d91965a31c72eb3f1ff87a9734802241dd45d0ca937025584  layers.h
+26664a6fc51242851e19a5dea3ac7297f500b1c14ec49cefe535b971146fd5c88b6df26bf8223aa06090c2c97f04ad662d521f963cbce36368853318592f3647  layers.h
 573418825ce22537e05c95716bb1227085813f77e4731438ee8c3e6f431ed00967870a89122cb4a3628f9887db00758caae4722d4df11fb47c6c336c2945d9b7  layer-shell.xml
-2d1a6b0360fc226bb7fef71bccad9f4005ad2735d1c0ba3e088f067d560460d813e66f86b38d134ae05008e01fa0b63a2ca4ed7bf260cae76225e8cd1e5a6e99  lock.h
+a27f3085a395ccbffd20a743928e9bbe1bdf13f3a46008b444c49415c689ae0408345fdb3ffa8ef5e377bd92772d60939125b73b7879f63c7ecefb428ba62846  appmenu.xml
+da2a4f8f9605c6975850983f2ecff58e09d32cfcc97e1e8b6b1305afcd1f4226f27ec0eaf5ae3234a78a893abafaaed11aa1014c5b959fe1289a5054a6267dcc  appmenu.h
+9dd208463d472679fbac35472d6a07b0ac4a463ee29aca229123d99580cf7c68fdfe9c51dad153798b01570da04a3c568eb53148e6999a74eb6e6c1922747b0e  lock.h
 21e87252318e93a3a17781bade899863ad6ebf0de189d02158e2aef23eddfa54b159861efafa54b4fb2d5909cda640b53489526974d60883c2bdc89ac53c69b2  scope.c
-fae78090cbf1dabd4f5f0df6588b1f024b2b29f7575ee67a77395623ba04ceea4de1d38374f5e476f90a64882c95fffe53a40aa2a6eb2318741b55402f653112  test-pacing.c
+702ac75233369adb3177316f5316e5da6c0928249303378d04cbd64cda0a39a3373b28923cb67978a368185850bf809b4d54b3d1c9869d06e72c49079810feb9  test-pacing.c
 f9e9069787e5b60464dfbed1d839dbb68083ce09a7fe081477b4a51880a2d9aa01b3f0e07e36f0f63bfd53411c443a38a88e3682e48d771d353832c2d7430e1c  check-keymap.py
 47db42750e0e89b8ef069e66c6d40a456f340fc030a6e929b641566ee416cf0aa2e2fe633898c299a437ff3f4ecdfb0057479fc6e31b12a3c1bbc7b240692800  pgo-train.py
 ff63b6ab6a137fbca85d139517ea18db68458576d5e8ede86c2a13c9ba5fc451474de407d96fd831c17637a3c4f446c4f5a56fbec20d7748c388c359f31ecc40  pgo-train.sh
-966f71a5a8374b71ad36529c159d5b3858d7a20046ac96070b58880868da1980cfa1713d007a2c11d20cad412e315878722cf3b32a8b42a90d2ccd8315d826bf  smoke.sh
+136aa422f0d5b21a7a4f1f010df04b8552434d8a5fbe57749d103bfd0d1df0f9ca87ef32c343ff87a1ffcf2d4512a4d451e91bfcba003264d4d9ea5e2e6f41ac  smoke.sh
 5ba9005b712af06df27838575bfedfb01754c5fd95c90c16a76cd2c6c99b1ac74e88ffc455f3fd5648a424a2fa2a3befff54f51d224029b4e4a47035008a9d9b  headless.sh
 "

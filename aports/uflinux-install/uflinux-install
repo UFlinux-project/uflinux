@@ -5,6 +5,7 @@ from collections import deque
 import configparser
 import contextlib
 import fcntl
+import fnmatch
 import getpass
 import io
 import json
@@ -25,6 +26,7 @@ from uflinux_setup import (InstallError, Progress, SUITES, TRACE_LINE, connected
 
 
 tr = message_catalog(sys.argv[1:]).gettext
+RESERVED_LOGINS = Path("/usr/share/uflinux/reserved-logins")
 
 
 class InstallerHelp(argparse.HelpFormatter):
@@ -119,6 +121,32 @@ def configure_early_graphics(target, kernel, drm=Path('/sys/class/drm')):
         module = card / 'device/driver/module'
         if module.exists():
             modules.add(module.resolve().name.replace('-', '_'))
+    # SimpleDRM can be the only bound display on the live image. Use the
+    # installed kernel's PCI IDs for unclaimed GPUs, including hybrid laptops.
+    # Respect bound drivers and leave ambiguous IDs to normal coldplug.
+    aliases = target / 'lib/modules' / kernel / 'modules.alias'
+    unbound = []
+    for device in (drm.parent.parent / 'bus/pci/devices').glob('*'):
+        if (device / 'driver').exists():
+            continue
+        try:
+            modalias = (device / 'modalias').read_text().strip()
+        except OSError:
+            continue
+        if modalias.startswith('pci:') and 'bc03' in modalias:
+            unbound.append(modalias)
+    if unbound and aliases.is_file():
+        patterns = []
+        with aliases.open() as stream:
+            for line in stream:
+                parts = line.split()
+                if (len(parts) == 3 and parts[0] == 'alias' and parts[1].startswith('pci:')
+                        and parts[2] in {'i915', 'xe', 'amdgpu', 'radeon', 'nouveau'}):
+                    patterns.append(parts[1:])
+        for modalias in unbound:
+            matches = {name for pattern, name in patterns if fnmatch.fnmatchcase(modalias, pattern)}
+            if len(matches) == 1:
+                modules.update(matches)
     gpu = target / 'lib/modules' / kernel / 'kernel/drivers/gpu'
     paths = set()
     if gpu.exists():
@@ -205,8 +233,10 @@ def preflight(args):
     if getattr(args, "oem", False):
         if args.user or args.suite or args.hostname != "uflinux":
             raise InstallError("OEM installation defers personal settings to first boot")
-    elif not re.fullmatch(r"[a-z_][a-z0-9_-]{0,30}", args.user) or args.user in {"root", "live", "greetd"}:
+    elif not re.fullmatch(r"[a-z_][a-z0-9_-]{0,30}", args.user):
         raise InstallError("Choose a normal user name other than root, live, or greetd")
+    elif args.user in RESERVED_LOGINS.read_text().splitlines():
+        raise InstallError("Choose a user name that is not already in use")
     if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", args.hostname):
         raise InstallError("Invalid hostname")
     target = Path(args.target).resolve()
@@ -347,8 +377,8 @@ def make_overlay(directory, args, repositories, uefi=False):
     write(directory, "etc/shadow", "root:!:19000:0:99999:7:::\n", 0o600)
     write(directory, "etc/network/interfaces", "auto lo\niface lo inet loopback\n")
     serial = {"aarch64": "ttyAMA0", "ppc64le": "hvc0"}.get(args.arch, "ttyS0")
-    write(directory, "etc/inittab", "::sysinit:/sbin/openrc sysinit\n::sysinit:/sbin/openrc boot\n"
-          "::wait:/sbin/openrc default\ntty2::respawn:/sbin/getty 38400 tty2\n"
+    write(directory, "etc/inittab", "::sysinit:/usr/libexec/uflinux-openrc sysinit\n::sysinit:/usr/libexec/uflinux-openrc boot\n"
+          "::wait:/usr/libexec/uflinux-openrc default\ntty2::respawn:/sbin/getty 38400 tty2\n"
           f"{serial}::respawn:/sbin/getty -L 115200 {serial} vt100\n"
           "::ctrlaltdel:/sbin/reboot\n::shutdown:/sbin/openrc shutdown\n")
     write(directory, "etc/apk/repositories", repositories)
@@ -507,7 +537,7 @@ def install_grub(target, plan, records):
         variant = "nvidia"
     config = output("chroot", str(target), "/usr/libexec/uflinux-boot-menu",
                     f"/vmlinuz-{flavor}{extension}", " ".join(initrds), "",
-                    f"root=UUID={plan['root']['uuid']} rootfstype={plan['root']['fstype']} rw {consoles}",
+                    f"root=UUID={plan['root']['uuid']} rootfstype={plan['root']['fstype']} rw {consoles} uflinux.smooth_boot=1",
                     "/grub", variant,
                     env=dict(os.environ, UFLINUX_MITIGATIONS=boot_mitigations(records),
                              UFLINUX_BOOT_MENU=boot_menu(records)))
@@ -957,15 +987,13 @@ def install(args, plan, password):
         raise InstallError("Installed kernel modules are missing; cannot build initramfs")
     configure_early_graphics(target, kernels[-1].name)
     with initfs_conf.open("a") as config:
-        config.write('\nfeatures="$features xfs lvm uflinux-thin kms uflinux-graphics uflinux-plymouth"\ninit=/usr/libexec/uflinux-initramfs-init\n')
+        config.write('\nfeatures="$features xfs lvm uflinux-thin kms uflinux-graphics uflinux-driver uflinux-plymouth"\ninit=/usr/libexec/uflinux-initramfs-init\n')
     optional_software(target, plan, args.user, progress)
     progress.report(4)
     run("chroot", str(target), "mkinitfs", "-o", f"/boot/initramfs-{flavor}", kernels[-1].name)
     if plan["mode"] == "uefi" and args.arch == "aarch64":
         install_arm64_efi_hook(target, flavor)
     progress.report(4, .65)
-    if plan.get("driver_ready"):
-        boot_records.setdefault("boot_menu", "menu")
     install_grub(target, plan, boot_records)
     try:
         install_network(target, profiles)
@@ -997,6 +1025,8 @@ def apply_mounted():
     install(args, plan, account["password"])
     if not oem:
         write_localization(target, request)
+        from uflinux_setup import seed_appearance
+        seed_appearance(target, request)
 
 
 def main(argv=None):

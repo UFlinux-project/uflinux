@@ -6,7 +6,7 @@ pub(crate) mod haptics;
 pub(crate) use flyout::{panel_height, scroll as quick_scroll};
 mod network;
 pub(crate) mod network_addresses;
-mod power;
+pub(crate) mod power;
 mod power_limits;
 // Only the standalone Settings application includes the full page catalog.
 #[cfg(uflinux_adwaita)]
@@ -19,6 +19,7 @@ use crate::{
 use adw::prelude::*;
 pub use displays::confirmation as display_confirmation;
 pub use network::authentication as network_auth;
+pub(crate) use network::connection as configure_network_connection;
 use settings_core::*;
 use std::rc::Rc;
 

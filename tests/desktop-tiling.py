@@ -65,6 +65,25 @@ def drag(offset=0):
     return wait(lambda s: s["snap_preview"])["snap_preview"]
 
 
+def edge_snap(area, col, row):
+    g = window(send("state"))["geometry"]
+    send("move", x=g["x"] + g["w"] // 2, y=g["y"] + g["h"] // 2)
+    send("key", key="Super_L", state="press")
+    send("button", button="left", state="press")
+    send("move", x=center, y=area["y"] + 135)
+    send("move", x=area["x"] + (area["w"] - 1 if col else 0),
+         y=area["y"] + (area["h"] // 2 if row is None else row * (area["h"] - 1)))
+    preview = wait(lambda s: s["snap_preview"])["snap_preview"]
+    assert abs(preview["w"] - area["w"] // 2) < 16
+    assert abs(preview["h"] - area["h"] // (1 if row is None else 2)) < 16
+    assert abs(preview["x"] - area["x"] - col * area["w"] // 2) < 16
+    assert abs(preview["y"] - area["y"] - (row or 0) * area["h"] // 2) < 16
+    release()
+    wait(lambda s: window(s)["geometry"] == preview and not s["snap_preview"])
+    combo("Super+Down")
+    wait(lambda s: window(s)["snapped"] is None and window(s)["geometry"] == g)
+
+
 def release():
     send("button", button="left", state="release")
     send("key", key="Super_L", state="release")
@@ -164,6 +183,9 @@ if __name__ == "__main__":
              and window(s)["geometry"]["w"] == preview["w"] and not s["snap_layouts"])
         combo("Super+Down")
         wait(lambda s: window(s)["snapped"] is None)
+        for col in (0, 1):
+            for row in (0, None, 1):
+                edge_snap(area, col, row)
         if os.environ.get("UFLINUX_TEST_TILING_HOTPLUG") == "1":
             check_output_removal()
         assert not send("state")["snap_layouts"] and not send("state")["moving"]

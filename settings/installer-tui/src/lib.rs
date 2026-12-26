@@ -198,7 +198,8 @@ impl App {
                         } else {
                             service.name.clone()
                         };
-                        rows.push(Field::Action(format!("{name} · {}", service.state)));
+                        let status = self.tr(service_state_label(&service.state));
+                        rows.push(Field::Action(format!("{name} · {status}")));
                     }
                 }
                 rows
@@ -218,6 +219,28 @@ impl App {
                 input(mark("Computer name"), &w.account.hostname, false),
                 input(mark("Password"), &w.account.password, true),
                 input(mark("Repeat password"), &w.repeat, true),
+                Field::Choice(
+                    self.tr(mark("Desktop layout")),
+                    DesktopLayout::ALL
+                        .iter()
+                        .map(|l| (l.name().into(), l.name().into()))
+                        .collect(),
+                    w.personalization.layout.name().into(),
+                ),
+                Field::Choice(
+                    self.tr(mark("Theme")),
+                    THEMES.iter().map(|&s| (s.into(), s.into())).collect(),
+                    THEMES[w.personalization.theme as usize].into(),
+                ),
+                choices(
+                    mark("Color mode"),
+                    &[("dark", mark("Dark")), ("light", mark("Light"))],
+                    if w.personalization.light {
+                        "light"
+                    } else {
+                        "dark"
+                    },
+                ),
             ],
             5 => {
                 let mut fields = suites(&w.discovery.arch)
@@ -403,6 +426,7 @@ impl App {
                     self.reply = Some(reply);
                     let logs = self.logs.clone();
                     let new_logs = self.new_logs.clone();
+                    let language = self.wizard.language;
                     std::thread::spawn(move || {
                         let status = install(
                             request,
@@ -412,7 +436,7 @@ impl App {
                                     if logs.len() >= 500 {
                                         logs.pop_front();
                                     }
-                                    logs.push_back(event.message);
+                                    logs.push_back(translate(&event.message, language));
                                     new_logs.fetch_add(1, Ordering::Release);
                                 } else {
                                     let _ = sender.send(Update::Phase(event));
@@ -436,6 +460,17 @@ impl App {
                 self.time.clear();
                 self.refresh_time();
             }
+            (4, 5) => {
+                w.personalization.layout = DesktopLayout::ALL
+                    .into_iter()
+                    .find(|l| l.name() == value)
+                    .unwrap_or_default()
+            }
+            (4, 6) => {
+                w.personalization.theme =
+                    THEMES.iter().position(|&s| s == value).unwrap_or_default() as u8
+            }
+            (4, 7) => w.personalization.light = value == "light",
             (6, 1) => {
                 w.acknowledgement = value == "yes";
                 return;
@@ -913,7 +948,11 @@ impl App {
                 match result {
                     Ok(()) => self.restart_accepted = true,
                     Err(error) => {
-                        self.error = format!("{} {error}", self.tr(install_msg("Restart failed.")))
+                        self.error = format!(
+                            "{} {}",
+                            self.tr(install_msg("Restart failed.")),
+                            self.tr(&error)
+                        );
                     }
                 }
             }
@@ -1522,7 +1561,7 @@ fn ascii_box(style: Style) -> Block<'static> {
 
 fn restart_live_session(marker: &Path, doas: impl AsRef<std::ffi::OsStr>) -> Result<(), String> {
     if !marker.is_file() {
-        return Err("The live session is required".into());
+        return Err(install_msg("The live session is required").into());
     }
     let output = Command::new(doas)
         .args(["-n", "/sbin/reboot"])
@@ -1569,21 +1608,22 @@ fn ensure_window_size() {
 }
 
 pub fn run(first: bool) -> io::Result<()> {
-    if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
-        return Err(io::Error::other(
-            "uflinux-installer-tui requires an interactive terminal",
-        ));
-    }
-    ensure_window_size();
     if first {
         use_setup_catalog();
     }
+    let tr = |message| translate(message, Language::session());
+    if !io::stdin().is_terminal() || !io::stdout().is_terminal() {
+        return Err(io::Error::other(tr(
+            "uflinux-installer-tui requires an interactive terminal",
+        )));
+    }
+    ensure_window_size();
     let boot_console = match std::env::args().skip(1).collect::<Vec<_>>().as_slice() {
         [] if !first || pending() => false,
         [arg] if !first && arg == "--boot-console" && Path::new("/run/uflinux-live").is_file() => {
             true
         }
-        _ => return Err(io::Error::other("Usage: uflinux-installer-tui")),
+        _ => return Err(io::Error::other(tr("Usage: uflinux-installer-tui"))),
     };
     let (sender, receiver) = mpsc::channel();
     let mut app = App::new(sender);

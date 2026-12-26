@@ -32,6 +32,17 @@ pub fn read_json<T: serde::de::DeserializeOwned + Default>(path: &Path) -> T {
 }
 /// Same-directory, no-follow temporary file; readers see complete old or new data.
 pub fn atomic(path: &Path, data: &[u8], mode: u32) -> Result<()> {
+    atomic_checked(path, data, mode, || Ok(()))
+}
+
+/// Run the caller's final validation after syncing the temporary file,
+/// immediately before replacing the destination.
+pub fn atomic_checked(
+    path: &Path,
+    data: &[u8],
+    mode: u32,
+    validate: impl FnOnce() -> Result<()>,
+) -> Result<()> {
     let parent = path
         .parent()
         .ok_or(crate::mark("Missing parent directory"))?;
@@ -50,6 +61,7 @@ pub fn atomic(path: &Path, data: &[u8], mode: u32) -> Result<()> {
             .map_err(|e| e.to_string())?;
         file.set_permissions(fs::Permissions::from_mode(mode))
             .map_err(|e| e.to_string())?;
+        validate()?;
         fs::rename(&temporary, path).map_err(|e| e.to_string())?;
         fs::File::open(parent)
             .and_then(|d| d.sync_all())

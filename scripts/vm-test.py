@@ -533,10 +533,19 @@ fi
 def wait_handoff(child, live=False):
     guest(child, """
         for i in $(seq 1 60); do
-            test ! -f /run/uflinux-splash/completed || break
+            if [ -f /run/uflinux-splash/completed ] && [ ! -e /run/uflinux-splash/started ] &&
+                [ ! -e /run/uflinux-first-frame ] && [ ! -d /run/uflinux-handoff ]; then break; fi
             sleep 1
         done
     """ + SPLASH_HANDOFF)
+    if not live:
+        guest(child, """
+            grep -qw 'uflinux[.]smooth_boot=1' /proc/cmdline
+            grep -q '^Presented greeter crossfade$' /run/uflinux-splash/daemon.log
+            test ! -e /run/uflinux-splash/released
+            test ! -e /run/uflinux-first-frame
+            test ! -d /run/uflinux-handoff
+        """)
     if live:
         guest(child, """
             grep -q ' / overlay ' /proc/mounts &&
@@ -713,6 +722,10 @@ def main():
             guest(child, f"! uflinux-install --target /mnt --user live --dry-run; uflinux-install --target /mnt --user alice --boot-mode {args.mode} --boot-disk /dev/vda --dry-run")
             install_to_mounted_target(child, args.mode)
             guest(child, "test $(findmnt -n -o FSTYPE /mnt) = xfs; ! grep -q '^live:' /mnt/etc/passwd; ! grep -q initial_session /mnt/etc/greetd/config.toml; sha256sum -c /tmp/preserved.sha256; sfdisk --dump /dev/vda > /tmp/table.after; cmp /tmp/table.before /tmp/table.after")
+            # New target package accounts must be reserved before disk erasure.
+            guest(child, """awk -F: 'NR==FNR {reserved[$1]=1; next}
+                $1 != "alice" && !($1 in reserved) {print "Unreserved account", $1; exit 1}' """
+                "/usr/share/uflinux/reserved-logins /mnt/etc/passwd")
             # The measurement arch-boot-smoke.py records on the other
             # architectures, so the two can be compared against the size the
             # installer documents. Read back from a file: the console is 80
@@ -733,6 +746,7 @@ def main():
             # message about four different things, and what the machine will
             # actually do at its next boot is worth having in the log either way.
             guest(child, "cat /mnt/etc/uflinux/boot.conf; ls -l /mnt/boot/grub")
+            guest(child, "grep -q '^set timeout_style=hidden$' /mnt/boot/grub/grub.cfg")
             guest(child, "grep -q '^set uflinux_menu=0$' /mnt/boot/grub/grub.cfg")
             guest(child, "grep -q '^boot_menu=hidden$' /mnt/etc/uflinux/boot.conf")
             guest(child, "! grep -q '^menuentry.*[Mm]emtest' /mnt/boot/grub/grub.cfg")
@@ -850,6 +864,8 @@ def main():
                         print("GTK masked character counts:", lengths, flush=True)
                         press_key(request, "ret")
                 guest(child, command_line + "check-" + action)
+            transfer(child, ROOT / "tests/service-recovery-vm.py", "/run/service-recovery-vm.py")
+            guest(child, "touch /run/uflinux-test-vm; python3 /run/service-recovery-vm.py")
             transfer(child, ROOT / "tests/settings-power-vm.py", "/run/uflinux-settings-power.py")
             power = guest(child, "python3 /run/uflinux-settings-power.py")
             power_report = json.loads(re.search(r"UFLINUX_POWER_VM:(\{[^\r\n]*\})", power).group(1))

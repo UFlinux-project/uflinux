@@ -20,6 +20,9 @@ msgstr ""
 msgid "Taskbar"
 msgstr ""
 
+msgid "Desktop layout"
+msgstr ""
+
 msgid "Search box"
 msgstr ""
 
@@ -259,6 +262,39 @@ msgstr ""
 msgid "Specific GPU"
 msgstr ""
 
+msgid "Desktop rendering"
+msgstr ""
+
+msgid ""
+"UFLINUX_FRAME_SCHEDULER overrides this preference. Sign in without it to use "
+"your selection."
+msgstr ""
+
+msgid "Adaptive (default)"
+msgstr ""
+
+msgid "Mutter"
+msgstr ""
+
+msgid "Immediate"
+msgstr ""
+
+msgid "Use Mutter’s built-in frame timing."
+msgstr ""
+
+msgid "Start rendering as early as possible. This can increase input latency."
+msgstr ""
+
+msgid ""
+"Adjust timing to each display’s refresh rate and recover from missed frames."
+msgstr ""
+
+msgid "Applications"
+msgstr ""
+
+msgid "NVIDIA Graphics"
+msgstr ""
+
 msgid "Date & Time"
 msgstr ""
 
@@ -361,6 +397,9 @@ msgid "Desktop resolution and refresh rate"
 msgstr ""
 
 msgid "Desktop variable refresh rate"
+msgstr ""
+
+msgid "Unavailable on this connection"
 msgstr ""
 
 msgid "Desktop HDR status"
@@ -566,6 +605,14 @@ msgstr ""
 msgid " Cards that have to stay on nouveau: {ids}."
 msgstr ""
 
+#, rust-format
+msgid "PCI ID {device}"
+msgstr ""
+
+#, rust-format
+msgid "PCI {address} · device ID {device}"
+msgstr ""
+
 msgid ""
 "The NVIDIA driver is only needed for NVIDIA hardware, and it is only "
 "published for 64-bit x86 PCs, so this computer stays on the open-source "
@@ -734,6 +781,30 @@ msgstr ""
 msgid "Media"
 msgstr ""
 
+msgid "Web browser"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "File manager"
+msgstr ""
+
+msgid "Text"
+msgstr ""
+
+msgid "PDF"
+msgstr ""
+
+msgid "Images"
+msgstr ""
+
+msgid "Music"
+msgstr ""
+
+msgid "Video"
+msgstr ""
+
 msgid "No application installed"
 msgstr ""
 
@@ -816,6 +887,15 @@ msgid ""
 msgstr ""
 
 msgid "Local time"
+msgstr ""
+
+msgid "Hour"
+msgstr ""
+
+msgid "Minute"
+msgstr ""
+
+msgid "Second"
 msgstr ""
 
 msgid "Set date and time"
@@ -1397,9 +1477,6 @@ msgstr ""
 msgid "Align letters to pixels for small text"
 msgstr ""
 
-msgid "Text"
-msgstr ""
-
 msgid "Some applications need to be reopened to show changes."
 msgstr ""
 
@@ -1496,6 +1573,12 @@ msgstr ""
 msgid "High contrast temporarily disables custom colors and blur."
 msgstr ""
 
+msgid "This theme always uses solid backgrounds."
+msgstr ""
+
+msgid "This theme always uses transparency."
+msgstr ""
+
 msgid "Soften the background behind panels and supported controls."
 msgstr ""
 
@@ -1529,6 +1612,18 @@ msgstr ""
 msgid "Name"
 msgstr ""
 
+msgid "Follow system"
+msgstr ""
+
+msgid "Always on"
+msgstr ""
+
+msgid "Always off"
+msgstr ""
+
+msgid "Transparency"
+msgstr ""
+
 msgid "Light"
 msgstr ""
 
@@ -1550,6 +1645,60 @@ msgstr ""
 msgid "Card"
 msgstr ""
 
+msgid "Window transparency (%)"
+msgstr ""
+
+msgid "Window background"
+msgstr ""
+
+msgid "Main content"
+msgstr ""
+
+msgid "Sidebar transparency (%)"
+msgstr ""
+
+msgid "Header bars"
+msgstr ""
+
+msgid "Cards"
+msgstr ""
+
+msgid "Dialogs"
+msgstr ""
+
+msgid "Buttons and inputs"
+msgstr ""
+
+msgid "Desktop transparency (%)"
+msgstr ""
+
+msgid "Start menu"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Quick settings"
+msgstr ""
+
+msgid "Menus and popovers"
+msgstr ""
+
+msgid "Notifications"
+msgstr ""
+
+msgid "Volume and brightness"
+msgstr ""
+
+msgid "Overview and snap layouts"
+msgstr ""
+
+msgid "Lock and sign-in cards"
+msgstr ""
+
+msgid "Reset transparency levels"
+msgstr ""
+
 msgid "Save and apply"
 msgstr ""
 
@@ -1560,9 +1709,6 @@ msgid "The theme library is full."
 msgstr ""
 
 msgid "Apply themes to Flatpak apps"
-msgstr ""
-
-msgid "Applications"
 msgstr ""
 
 msgid "No Flatpak apps installed."
@@ -1586,6 +1732,36 @@ msgid "Theme"
 msgstr ""
 
 msgid "Sign-in theme saved"
+msgstr ""
+
+msgid "Desktop layout applied"
+msgstr ""
+
+msgid "Bottom"
+msgstr ""
+
+msgid "Left"
+msgstr ""
+
+msgid "Right"
+msgstr ""
+
+msgid "Top"
+msgstr ""
+
+msgid "Dock position"
+msgstr ""
+
+msgid "Taskbar position"
+msgstr ""
+
+msgid "Automatically hide dock"
+msgstr ""
+
+msgid "Global menu"
+msgstr ""
+
+msgid "Show supported application menus in the top panel"
 msgstr ""
 
 msgid ""
@@ -1627,6 +1803,10 @@ msgid "Restore"
 msgstr ""
 
 #, rust-format
+msgid "Show {layout}"
+msgstr ""
+
+#, rust-format
 msgid "{layout} options"
 msgstr ""
 
@@ -1637,6 +1817,14 @@ msgid "Move later"
 msgstr ""
 
 msgid "Delete layout?"
+msgstr ""
+
+#, rust-format
+msgid "Tile {number}"
+msgstr ""
+
+#, rust-format
+msgid "Divider {number}"
 msgstr ""
 
 msgid "Edit Layout"
@@ -1839,6 +2027,15 @@ msgstr ""
 msgid "This setting is unavailable on this device."
 msgstr ""
 
+msgid "Connectivity"
+msgstr ""
+
+msgid "Personalization"
+msgstr ""
+
+msgid "System"
+msgstr ""
+
 msgid "Applying…"
 msgstr ""
 
@@ -1846,6 +2043,9 @@ msgid "Search settings"
 msgstr ""
 
 msgid "Window gaps must be between 0 and 128 pixels"
+msgstr ""
+
+msgid "Incoming"
 msgstr ""
 
 msgid "Bluetooth service lookup requires sdptool"
@@ -2034,6 +2234,9 @@ msgstr ""
 msgid "Recycle Bin"
 msgstr ""
 
+msgid "Unknown theme or accent"
+msgstr ""
+
 msgid "Text Document"
 msgstr ""
 
@@ -2152,10 +2355,20 @@ msgstr ""
 msgid "Move to Trash"
 msgstr ""
 
+msgid "More"
+msgstr ""
+
+msgid "Missing panel name"
+msgstr ""
+
+#, rust-format
+msgid "Unknown panel: {panel}"
+msgstr ""
+
 msgid "Desktop is shutting down"
 msgstr ""
 
-msgid "Notifications"
+msgid "UFlinux Desktop"
 msgstr ""
 
 msgid "Do Not Disturb"
@@ -2200,6 +2413,60 @@ msgstr ""
 msgid "Search apps"
 msgstr ""
 
+msgid "Rename folder"
+msgstr ""
+
+msgid "Back"
+msgstr ""
+
+msgid "Show applications"
+msgstr ""
+
+msgid "New window"
+msgstr ""
+
+msgid "Unpin from taskbar"
+msgstr ""
+
+msgid "Pin to taskbar"
+msgstr ""
+
+msgid "Remove from folder"
+msgstr ""
+
+msgid "Remove folder"
+msgstr ""
+
+msgid "Folder"
+msgstr ""
+
+msgid "Open windows"
+msgstr ""
+
+msgid "Files and folders"
+msgstr ""
+
+msgid "Could not open file"
+msgstr ""
+
+msgid "Searching…"
+msgstr ""
+
+msgid "No results"
+msgstr ""
+
+msgid "Close"
+msgstr ""
+
+msgid "The application layout changed on disk"
+msgstr ""
+
+msgid "Could not save application layout"
+msgstr ""
+
+msgid "Application layout writer stopped"
+msgstr ""
+
 msgid "Show 1 hidden icon"
 msgstr ""
 
@@ -2217,19 +2484,13 @@ msgstr ""
 msgid "{id} could not be found. Right-click its icon to unpin it."
 msgstr ""
 
+msgid "Could not launch application"
+msgstr ""
+
 msgid "Close window"
 msgstr ""
 
-msgid "New Window"
-msgstr ""
-
 msgid "Activate"
-msgstr ""
-
-msgid "Unpin from taskbar"
-msgstr ""
-
-msgid "Pin to taskbar"
 msgstr ""
 
 msgid "Close all windows"
@@ -2244,13 +2505,16 @@ msgstr ""
 msgid "Search (Super+S)"
 msgstr ""
 
-msgid "Search"
-msgstr ""
-
 msgid "Overview (Super+Tab)"
 msgstr ""
 
 msgid "Show desktop (Super+D)"
+msgstr ""
+
+msgid "Activities"
+msgstr ""
+
+msgid "UFlinux Dock"
 msgstr ""
 
 msgid "Hidden icons"
@@ -2276,6 +2540,14 @@ msgid "Previous window"
 msgstr ""
 
 msgid "Next window"
+msgstr ""
+
+#, rust-format
+msgid "Close {title}"
+msgstr ""
+
+#, rust-format
+msgid "Preview of {title}"
 msgstr ""
 
 msgid "Pause recording"
@@ -2353,9 +2625,6 @@ msgstr ""
 msgid "Remote Desktop"
 msgstr ""
 
-msgid "NVIDIA Graphics"
-msgstr ""
-
 msgid "About"
 msgstr ""
 
@@ -2393,6 +2662,9 @@ msgstr ""
 
 #, rust-format
 msgid "Could not start desktop authorization agent: {error}"
+msgstr ""
+
+msgid "The connection is no longer available"
 msgstr ""
 
 msgid "Loading settings…"
@@ -2453,6 +2725,48 @@ msgid "Partially translated · English fallback"
 msgstr ""
 
 msgid "UFlinux will use English where translations are unavailable"
+msgstr ""
+
+msgid "Invalid window list"
+msgstr ""
+
+msgid "Capture cancelled"
+msgstr ""
+
+msgid "Missing session object"
+msgstr ""
+
+msgid "Missing stream object"
+msgstr ""
+
+msgid "PipeWire frame unavailable"
+msgstr ""
+
+msgid "Invalid window crop"
+msgstr ""
+
+msgid "Frame exceeds capture limit"
+msgstr ""
+
+msgid "Invalid window stride"
+msgstr ""
+
+msgid "Missing capture pipeline"
+msgstr ""
+
+msgid "Missing frame sink"
+msgstr ""
+
+msgid "No frame format"
+msgstr ""
+
+msgid "No frame"
+msgstr ""
+
+msgid "Invalid capture region"
+msgstr ""
+
+msgid "Truncated PipeWire frame"
 msgstr ""
 
 msgid "Output"
@@ -2827,6 +3141,9 @@ msgid ""
 "opens. The connection preset returns when the last matching stream closes."
 msgstr ""
 
+msgid "This resolution and refresh rate allow only one refresh mode."
+msgstr ""
+
 msgid "Display layout"
 msgstr ""
 
@@ -2875,6 +3192,12 @@ msgstr ""
 msgid "High dynamic range (HDR)"
 msgstr ""
 
+msgid "No HDR mode is available. If DisplayPort MST is enabled, try SST."
+msgstr ""
+
+msgid "No HDR mode is available on this connection."
+msgstr ""
+
 msgid "6-bit color (SDR only)"
 msgstr ""
 
@@ -2918,9 +3241,6 @@ msgid "Revert"
 msgstr ""
 
 msgid "The new settings stay until they revert on their own in a few seconds."
-msgstr ""
-
-msgid "Back"
 msgstr ""
 
 msgid "Bluetooth Settings…"
@@ -3018,6 +3338,15 @@ msgid "Remove this VPN connection?"
 msgstr ""
 
 msgid "The configuration is missing a [Interface] value"
+msgstr ""
+
+msgid "The configuration is missing a [Peer] value"
+msgstr ""
+
+msgid "The configuration has no [Peer] Endpoint"
+msgstr ""
+
+msgid "The [Peer] Endpoint has no host"
 msgstr ""
 
 msgid "Import WireGuard configuration"
@@ -3285,6 +3614,9 @@ msgstr ""
 msgid "Cannot read certificate"
 msgstr ""
 
+msgid "Cannot import certificate/key; use a PEM file smaller than 128 KiB"
+msgstr ""
+
 msgid "Enterprise Wi-Fi"
 msgstr ""
 
@@ -3419,6 +3751,18 @@ msgstr ""
 msgid "Apply inactivity settings"
 msgstr ""
 
+msgid "Checking whether this action is available…"
+msgstr ""
+
+msgid "Authorization may be required"
+msgstr ""
+
+msgid "This action is unavailable on this system"
+msgstr ""
+
+msgid "Session manager unavailable"
+msgstr ""
+
 msgid "On battery"
 msgstr ""
 
@@ -3522,6 +3866,9 @@ msgstr ""
 msgid "vrr adaptive sync"
 msgstr ""
 
+msgid "hdr10"
+msgstr ""
+
 msgid "backlight ddc"
 msgstr ""
 
@@ -3577,19 +3924,10 @@ msgstr ""
 msgid "boot recovery console firmware"
 msgstr ""
 
-msgid "Web browser"
-msgstr ""
-
 msgid "internet http https"
 msgstr ""
 
-msgid "Email"
-msgstr ""
-
 msgid "mail mailto"
-msgstr ""
-
-msgid "File manager"
 msgstr ""
 
 msgid "files folders directory"
@@ -3598,25 +3936,13 @@ msgstr ""
 msgid "editor documents"
 msgstr ""
 
-msgid "PDF"
-msgstr ""
-
 msgid "viewer documents"
-msgstr ""
-
-msgid "Images"
 msgstr ""
 
 msgid "photos pictures"
 msgstr ""
 
-msgid "Music"
-msgstr ""
-
 msgid "player audio"
-msgstr ""
-
-msgid "Video"
 msgstr ""
 
 msgid "player movies"
@@ -3700,6 +4026,16 @@ msgstr ""
 msgid "crop stretch tile"
 msgstr ""
 
+msgid ""
+"taskbar dock position auto hide global menu UFlinux Eleven Gate GNOME Ubuntu"
+msgstr ""
+
+msgid "Move and resize windows"
+msgstr ""
+
+msgid "animation snapping"
+msgstr ""
+
 msgid "files apps launcher box icon hidden"
 msgstr ""
 
@@ -3770,9 +4106,6 @@ msgid "Reduced motion"
 msgstr ""
 
 msgid "animation accessibility software rendering"
-msgstr ""
-
-msgid "Open windows"
 msgstr ""
 
 msgid "animations"
@@ -3928,9 +4261,6 @@ msgstr ""
 msgid "gamestream pin pairing streaming"
 msgstr ""
 
-msgid "Connectivity"
-msgstr ""
-
 msgid "rdp port web https"
 msgstr ""
 
@@ -3953,6 +4283,14 @@ msgid "scan document sane"
 msgstr ""
 
 msgid "printer network share"
+msgstr ""
+
+msgid "Frame scheduler"
+msgstr ""
+
+msgid ""
+"gpu desktop rendering frame pacing adaptive mutter immediate refresh rate "
+"latency"
 msgstr ""
 
 msgid "NVIDIA driver"
@@ -4021,19 +4359,22 @@ msgstr ""
 msgid "Unsupported capture transform"
 msgstr ""
 
+msgid "Cancelled"
+msgstr ""
+
 msgid "Capture timed out"
+msgstr ""
+
+msgid "Wayland disconnected"
 msgstr ""
 
 msgid "All"
 msgstr ""
 
-msgid "New window"
-msgstr ""
-
 msgid "Open containing folder"
 msgstr ""
 
-msgid "Start menu"
+msgid "Could not open folder"
 msgstr ""
 
 msgid "Favorites"
@@ -4060,9 +4401,6 @@ msgstr ""
 msgid "Try again"
 msgstr ""
 
-msgid "Files and folders"
-msgstr ""
-
 msgid "Applications and files"
 msgstr ""
 
@@ -4073,9 +4411,6 @@ msgid "Search applications…"
 msgstr ""
 
 msgid "Back to favorites"
-msgstr ""
-
-msgid "Searching…"
 msgstr ""
 
 msgid "File search unavailable"
@@ -4099,10 +4434,10 @@ msgstr ""
 msgid "No applications available"
 msgstr ""
 
-msgid "This application is no longer available"
+msgid "Terminal is not installed"
 msgstr ""
 
-msgid "Could not open file"
+msgid "This application is no longer available"
 msgstr ""
 
 msgid "Home"
@@ -4120,28 +4455,16 @@ msgstr ""
 msgid "Videos"
 msgstr ""
 
-msgid "Could not launch application"
-msgstr ""
-
-msgid "Terminal is not installed"
-msgstr ""
-
-msgid "Could not open folder"
-msgstr ""
-
 msgid "This folder is not configured or does not exist"
 msgstr ""
 
-msgid "Checking whether this action is available…"
+msgid "Log out?"
 msgstr ""
 
-msgid "Authorization may be required"
+msgid "Restart?"
 msgstr ""
 
-msgid "This action is unavailable on this system"
-msgstr ""
-
-msgid "Session manager unavailable"
+msgid "Shut down?"
 msgstr ""
 
 msgid "Action could not be completed"
@@ -4175,6 +4498,11 @@ msgid "Power action unavailable"
 msgstr ""
 
 msgid "Welcome"
+msgstr ""
+
+msgid ""
+"Usage: uflinux-lockscreen --greeter | --moonlight | --lock | --preview [--"
+"private]"
 msgstr ""
 
 msgid "Wi-Fi password"
@@ -4214,12 +4542,6 @@ msgid "No matching Samsung message"
 msgstr ""
 
 msgid "No recognized device response"
-msgstr ""
-
-msgid "Left"
-msgstr ""
-
-msgid "Right"
 msgstr ""
 
 msgid "Case"
@@ -4864,9 +5186,6 @@ msgstr ""
 msgid "Display event polling failed"
 msgstr ""
 
-msgid "Wayland disconnected"
-msgstr ""
-
 msgid "Output manager disappeared"
 msgstr ""
 
@@ -5040,9 +5359,6 @@ msgstr ""
 msgid "Output management is unavailable"
 msgstr ""
 
-msgid "This display supports SDR output only"
-msgstr ""
-
 msgid "The requesting application closed; the display change was reverted"
 msgstr ""
 
@@ -5208,6 +5524,9 @@ msgstr ""
 msgid "Request expired"
 msgstr ""
 
+msgid "Receiving"
+msgstr ""
+
 msgid "Pair this device first"
 msgstr ""
 
@@ -5224,6 +5543,9 @@ msgid "Device did not accept the transfer"
 msgstr ""
 
 msgid "Bluetooth turned off"
+msgstr ""
+
+msgid "Sending"
 msgstr ""
 
 msgid "Invalid transfer"
@@ -5263,9 +5585,6 @@ msgid "Invalid Settings reply"
 msgstr ""
 
 msgid "Settings service is already running"
-msgstr ""
-
-msgid "The connection is no longer available"
 msgstr ""
 
 msgid "Invalid ConnMan properties"
@@ -5311,6 +5630,12 @@ msgid "Unsupported wallpaper image"
 msgstr ""
 
 msgid "No connected display has a usable mode"
+msgstr ""
+
+msgid "Limited connectivity"
+msgstr ""
+
+msgid "Disconnecting…"
 msgstr ""
 
 msgid "ConnMan unavailable"
@@ -5371,13 +5696,13 @@ msgstr ""
 msgid "Use a color in #RRGGBB format."
 msgstr ""
 
+msgid "Transparency must be between 0 and 100 percent."
+msgstr ""
+
 msgid "Text needs at least 4.5:1 contrast on every surface."
 msgstr ""
 
 msgid "Choose a unique theme name and a version 1 palette."
-msgstr ""
-
-msgid "Unknown theme or accent"
 msgstr ""
 
 msgid "Invalid application selection"
@@ -5533,7 +5858,7 @@ msgstr ""
 msgid "The requested color mode is unavailable on this display"
 msgstr ""
 
-msgid "VRR control is unavailable on this compositor"
+msgid "No Adaptive-Sync modes are available on this connection."
 msgstr ""
 
 msgid "SSID must contain 1–32 bytes"
@@ -5668,6 +5993,11 @@ msgid "The monitor does not expose a writable control for this feature"
 msgstr ""
 
 msgid "Value is outside the supported monitor control range"
+msgstr ""
+
+msgid ""
+"No DDC/CI response over DisplayPort MST. Check the monitor’s DDC/CI setting "
+"or try a direct connection."
 msgstr ""
 
 msgid "The monitor disconnected or its identity changed"
@@ -6096,4 +6426,13 @@ msgid "Audio"
 msgstr ""
 
 msgid "First release shipped with UFlinux."
+msgstr ""
+
+msgid "Screen not locked"
+msgstr ""
+
+msgid "Log out to end this remote session."
+msgstr ""
+
+msgid "The lock could not be acquired."
 msgstr ""

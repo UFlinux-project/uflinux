@@ -245,11 +245,7 @@ fn refresh_review(ui: &Ui) {
         return;
     }
     let setup = state.wizard.mode == Mode::FirstBoot;
-    let mut data = state.wizard.review().unwrap_or_default();
-    if setup {
-        // First boot has editable rows for the six personal choices.
-        data.truncate(6);
-    }
+    let data = state.wizard.review().unwrap_or_default();
     let Some((group, rows)) = &mut state.software_view.review else {
         return;
     };
@@ -292,26 +288,27 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
         .row_spacing(10)
         .build();
     let mut cards = Vec::new();
+    let icon_dir = if setup_process() { "oobe" } else { "installer" };
     for suite in suites(&w.discovery.arch) {
         let apps = tr(suite.description(&w.discovery.arch));
         let content = gtk::Box::new(gtk::Orientation::Vertical, 7);
         let header = gtk::Box::new(gtk::Orientation::Horizontal, 5);
-        for id in suite.icons {
-            let icon = if id.ends_with("-symbolic") {
-                gtk::Image::from_icon_name(id)
-            } else {
-                gtk::Image::from_file(format!(
-                    "/usr/share/uflinux/{}-icons/{id}.svg",
-                    if setup_process() { "oobe" } else { "installer" }
-                ))
-            };
+        let icons = adw::WrapBox::builder()
+            .child_spacing(5)
+            .line_spacing(5)
+            .hexpand(true)
+            .build();
+        for filename in suite.icons(&w.discovery.arch) {
+            let file =
+                gtk::gio::File::for_path(format!("/usr/share/uflinux/{icon_dir}-icons/{filename}"));
+            let icon = gtk::Image::from_gicon(&gtk::gio::FileIcon::new(&file));
             icon.set_pixel_size(28);
             icon.add_css_class("suite-icon");
-            header.append(&icon);
+            icons.append(&icon);
         }
+        header.append(&icons);
         let tick = gtk::Image::new();
-        tick.set_hexpand(true);
-        tick.set_halign(gtk::Align::End);
+        tick.set_valign(gtk::Align::Start);
         tick.add_css_class("accent");
         let selected = w.suites.contains(suite.id);
         header.append(&tick);
@@ -416,4 +413,36 @@ pub(super) fn progress(state: &Installer, p: &Progress) {
         ));
     }
     state.stages.set_text(&lines.join("\n"));
+}
+
+#[test]
+#[ignore = "requires a private GTK display"]
+fn first_boot_keeps_driver_notice_read_only() {
+    adw::init().unwrap();
+    let app = adw::Application::builder()
+        .application_id("org.uflinux.TestDriverReview")
+        .build();
+    app.register(gtk::gio::Cancellable::NONE).unwrap();
+    let ui = build(&app, true, None, keymap::Keymap::new(false));
+    {
+        let mut state = ui.borrow_mut();
+        let w = &mut state.wizard;
+        assert!(w.mode == Mode::FirstBoot);
+        w.step = 6;
+        w.reached = 6;
+        w.software.nvidia = true;
+        w.software.connected = true;
+    }
+    for connected in [true, false] {
+        ui.borrow_mut().wizard.software.connected = connected;
+        render(&ui);
+        let state = ui.borrow();
+        let rows = &state.software_view.review.as_ref().unwrap().1;
+        let expected = state.wizard.review().unwrap();
+        assert_eq!(rows.len(), 8);
+        assert!(rows[..7].iter().all(|row| row.is_activatable()));
+        assert!(!rows[7].is_activatable());
+        assert_eq!(rows[7].title(), expected[7].0);
+        assert_eq!(rows[7].subtitle().as_deref(), Some(expected[7].1.as_str()));
+    }
 }

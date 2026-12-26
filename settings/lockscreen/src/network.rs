@@ -1,10 +1,13 @@
 use super::*;
+#[path = "../../shared/pages/network_link.rs"]
+mod link;
 use settings_core::{
     Action, Network,
     connman::{Client, Role},
 };
 
 pub struct Panel {
+    status: Column,
     pub toggle: gtk::Button,
     client: RefCell<Option<Rc<Client>>>,
     list: gtk::ListBox,
@@ -20,6 +23,7 @@ pub struct Panel {
 impl Panel {
     pub fn new() -> Self {
         Self {
+            status: Column::new(Vertical, 3),
             toggle: icon("network-offline-symbolic", "Network"),
             client: RefCell::default(),
             list: gtk::ListBox::builder()
@@ -35,6 +39,32 @@ impl Panel {
                 .build(),
             join: button("Connect"),
             prompt_box: Column::new(Vertical, 8),
+        }
+    }
+
+    pub fn bind_status(&self, image: &gtk::Image) {
+        self.toggle
+            .bind_property("icon-name", image, "icon-name")
+            .sync_create()
+            .build();
+        let status = self.status.clone();
+        image.set_has_tooltip(true);
+        image.connect_query_tooltip(move |_, _, _, _, tooltip| {
+            tooltip.set_custom(Some(&status));
+            status.first_child().is_some()
+        });
+    }
+
+    fn update_status(&self, status: &str, active: Option<&settings_core::Service>) {
+        // Keep the locked session read-only and omit SSIDs and addresses.
+        while let Some(child) = self.status.first_child() {
+            self.status.remove(&child);
+        }
+        self.status.append(&label(status, "heading"));
+        if let Some(service) = active {
+            let info = label("", "dim-label");
+            link::bind(&info, service, "", false);
+            self.status.append(&info);
         }
     }
 
@@ -172,23 +202,30 @@ impl Ui {
         let online = |kind: &str| {
             view.services
                 .iter()
-                .any(|s| s.kind == kind && matches!(s.state.as_str(), "online" | "ready"))
+                .find(|s| s.kind == kind && matches!(s.state.as_str(), "online" | "ready"))
         };
-        let wired = online("ethernet");
-        let (symbol, status) = if !view.available {
-            ("network-offline-symbolic", "Network unavailable")
-        } else if wired {
-            ("network-wired-symbolic", "Wired")
-        } else if online("wifi") {
-            (
-                "network-wireless-signal-excellent-symbolic",
-                settings_core::mark("Wi-Fi"),
-            )
-        } else {
-            ("network-offline-symbolic", "Disconnected")
+        let active = view
+            .available
+            .then(|| online("ethernet").or_else(|| online("wifi")))
+            .flatten();
+        let (symbol, status) = match active {
+            Some(s) if s.kind == "ethernet" => (
+                "network-wired-symbolic",
+                if s.interface.is_empty() {
+                    tr("Wired")
+                } else {
+                    s.interface.clone()
+                },
+            ),
+            Some(_) => ("network-wireless-signal-excellent-symbolic", tr("Wi-Fi")),
+            None if view.available => ("network-offline-symbolic", tr("Disconnected")),
+            None => ("network-offline-symbolic", tr("Network unavailable")),
         };
+        if self.mode == Mode::Lock {
+            net.update_status(&status, active);
+        }
         net.toggle.set_icon_name(symbol);
-        let text = format!("{} · {}", tr("Network"), tr(status));
+        let text = format!("{} · {}", tr("Network"), status);
         net.toggle.set_tooltip_text(Some(&text));
         net.toggle
             .update_property(&[gtk::accessible::Property::Label(&text)]);
@@ -238,25 +275,36 @@ impl Ui {
         if net.note.text() == tr("Network unavailable") {
             net.note.set_text("");
         }
-        let row = |name: &str, info: &str| {
+        let row = |name: &str, service: Option<&settings_core::Service>, info: &str| {
             let row = adw::ActionRow::new();
-            row.set_use_markup(false);
-            row.set_title(name);
-            row.set_subtitle(info);
+            row.set_use_markup(true);
+            row.set_title(&glib::markup_escape_text(name));
+            if let Some(service) = service {
+                link::watch(&row, service, "", false, |row, markup| {
+                    row.set_subtitle(markup)
+                });
+            } else {
+                row.set_subtitle(&glib::markup_escape_text(info));
+            }
             row.set_title_lines(1);
             row.set_activatable(false);
             net.list.append(&row);
             row
         };
-        row(
-            &tr("Wired"),
-            &if wired {
-                tr("Connected")
-            } else {
-                tr("Disconnected")
-            },
-        )
-        .add_prefix(&gtk::Image::from_icon_name("network-wired-symbolic"));
+        let wired = view.services.iter().filter(|s| s.kind == "ethernet");
+        if wired.clone().next().is_none() {
+            row(&tr("Wired"), None, &tr("Disconnected"))
+                .add_prefix(&gtk::Image::from_icon_name("network-wired-symbolic"));
+        }
+        for service in wired {
+            let connected = matches!(service.state.as_str(), "online" | "ready");
+            row(
+                service.display_name(),
+                connected.then_some(service),
+                &tr("Disconnected"),
+            )
+            .add_prefix(&gtk::Image::from_icon_name("network-wired-symbolic"));
+        }
         for service in view
             .services
             .iter()
@@ -268,10 +316,7 @@ impl Ui {
             } else {
                 tr("Open")
             };
-            let entry = row(
-                &service.name,
-                &if connected { tr("Connected") } else { security },
-            );
+            let entry = row(&service.name, connected.then_some(service), &security);
             let b = if connected {
                 button("Disconnect")
             } else {
@@ -294,4 +339,58 @@ impl Ui {
             entry.add_suffix(&b);
         }
     }
+}
+
+#[cfg(test)]
+impl Panel {
+    pub fn check_preview(&self) {
+        let row = self
+            .list
+            .row_at_index(1)
+            .unwrap()
+            .downcast::<adw::ActionRow>()
+            .unwrap();
+        assert_eq!(row.title(), "Studio");
+        assert_eq!(
+            row.subtitle().unwrap(),
+            format!("<b>{}</b>", tr("Connected"))
+        );
+    }
+}
+
+#[test]
+#[ignore = "requires a private GTK display and an active Ethernet interface"]
+fn lock_link_status() {
+    adw::init().unwrap();
+    let interface = std::env::var("UFLINUX_TEST_INTERFACE").unwrap();
+    let speed = fs::read_to_string(format!("/sys/class/net/{interface}/speed")).unwrap();
+    let panel = Panel::new();
+    let service = settings_core::Service {
+        kind: "ethernet".into(),
+        interface: interface.clone(),
+        ..Default::default()
+    };
+    panel.update_status(&interface, Some(&service));
+    let window = gtk::Window::builder().child(&panel.status).build();
+    window.present();
+    let main = glib::MainLoop::new(None, false);
+    let timer = main.clone();
+    glib::timeout_add_local_once(Duration::from_secs(1), move || timer.quit());
+    main.run();
+    let info = panel
+        .status
+        .last_child()
+        .unwrap()
+        .downcast::<gtk::Label>()
+        .unwrap();
+    let rate = speed.trim().parse::<u32>().unwrap() * 10;
+    assert!(rate > 0);
+    println!("{}", info.text());
+    assert!(
+        info.text()
+            .ends_with(&link::rate_label(rate).replace(' ', "\u{a0}"))
+    );
+    panel.update_status("Disconnected", None);
+    assert!(!info.is_mapped());
+    window.destroy();
 }

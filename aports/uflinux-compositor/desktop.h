@@ -66,7 +66,7 @@ static gboolean corner_timeout(gpointer data)
 {
     UfPlugin *self = data;
     self->corner_timer = 0;
-    if (!screen_lock.cover && !self->overview) overview(self);
+    if (!screen_lock.cover && !self->overview && !self->activities) activities(self);
     return G_SOURCE_REMOVE;
 }
 
@@ -145,7 +145,7 @@ static gboolean snap_bounds(MetaWindow *win, Snap *target, MtkRectangle area, in
            target->rect.height >= MAX(1, win->size_hints.min_height);
 }
 
-static void apply_snap(MetaWindow *win, Snap target, const MtkRectangle *original)
+static void apply_snap(UfPlugin *self, MetaWindow *win, Snap target, const MtkRectangle *original)
 {
     SavedSnap *saved = g_object_get_data(G_OBJECT(win), "uf-snap");
     if (!saved) {
@@ -155,29 +155,29 @@ static void apply_snap(MetaWindow *win, Snap target, const MtkRectangle *origina
         g_object_set_data_full(G_OBJECT(win), "uf-snap", saved, g_free);
     }
     saved->target = target;
-    meta_window_unmaximize(win);
-    MtkRectangle r = target.rect;
-    meta_window_move_resize_frame(win, TRUE, r.x, r.y, r.width, r.height);
+    move_to_snap(self, win, target.rect);
 }
 
-static void restore_snap(MetaWindow *win)
+static void restore_snap(UfPlugin *self, MetaWindow *win)
 {
     g_autofree SavedSnap *saved = g_object_steal_data(G_OBJECT(win), "uf-snap");
-    meta_window_unmaximize(win);
-    if (!saved || meta_window_get_monitor(win) < 0) return;
+    if (!saved || meta_window_get_monitor(win) < 0) {
+        meta_window_unmaximize(win);
+        return;
+    }
     MtkRectangle r = saved->floating, area;
     meta_window_get_work_area_current_monitor(win, &area);
     r.width = MIN(r.width, area.width);
     r.height = MIN(r.height, area.height);
     r.x = CLAMP(r.x, area.x, area.x + area.width - r.width);
     r.y = CLAMP(r.y, area.y, area.y + area.height - r.height);
-    meta_window_move_resize_frame(win, TRUE, r.x, r.y, r.width, r.height);
+    move_to_snap(self, win, r);
 }
 
 static void unmaximize_key(MetaDisplay *display, MetaWindow *win, const ClutterEvent *event,
                            MetaKeyBinding *binding, gpointer data)
 {
-    if (win && !locked()) restore_snap(win);
+    if (win && !locked()) restore_snap(data, win);
 }
 
 static void reflow_snap(UfPlugin *self, MetaWindow *win)
@@ -188,8 +188,8 @@ static void reflow_snap(UfPlugin *self, MetaWindow *win)
     MtkRectangle area;
     meta_window_get_work_area_current_monitor(win, &area);
     if (snap_bounds(win, &saved->target, area, self->gaps))
-        apply_snap(win, saved->target, NULL);
-    else restore_snap(win);
+        apply_snap(self,win, saved->target, NULL);
+    else restore_snap(self, win);
 }
 
 static gboolean snap_pick(ClutterActor *cell, const ClutterEvent *event, UfPlugin *self)
@@ -203,7 +203,7 @@ static gboolean snap_pick(ClutterActor *cell, const ClutterEvent *event, UfPlugi
     for (GList *w = windows; w; w = w->next) {
         MetaWindow *win = w->data;
         if (meta_window_get_id(win) != target.id) continue;
-        apply_snap(win, target, NULL);
+        apply_snap(self,win, target, NULL);
         meta_window_activate(win, clutter_event_get_time(event));
         break;
     }
@@ -317,6 +317,8 @@ static void open_grid(UfPlugin *self, MetaWindow *win, int monitor, gboolean dra
     ClutterActor *stage = meta_backend_get_stage(self->backend);
     ClutterActor *grid = self->overview = clutter_actor_new();
     self->drag_grid = drag;
+    if (drag && g_str_equal(role, "test") && g_getenv("UFLINUX_MOTION_TRACE"))
+        g_printerr("DRAG_PICKER\n");
     self->selected = -1;
     clutter_actor_set_position(grid, r.x, r.y);
     clutter_actor_set_size(grid, r.width, r.height);
@@ -330,6 +332,11 @@ static void open_grid(UfPlugin *self, MetaWindow *win, int monitor, gboolean dra
                                                          g_free, g_object_unref);
     self->highlight = card(styles, grid, 0, 0, 128, 128, 4, self->accent, 82);
     clutter_actor_hide(self->highlight);
+    ClutterActor *cards = grid;
+    if (drag) {
+        cards = clutter_actor_new();
+        clutter_actor_add_child(grid, cards);
+    }
     int cols = MIN(4, MIN(count, MAX(1, (r.width-24)/112)));
     int rows = (count + cols - 1) / cols;
     int width = MIN(142, (r.width-24) / cols), height = MIN(90, (r.height-32)/rows);
@@ -341,14 +348,16 @@ static void open_grid(UfPlugin *self, MetaWindow *win, int monitor, gboolean dra
     g_autoptr(GSettings) theme = g_settings_new("org.gnome.desktop.interface");
     g_autofree char *scheme = g_settings_get_string(theme, "color-scheme");
     gboolean dark = g_str_equal(scheme, "prefer-dark");
-    card(styles, grid, left-7, top-7, self->grid_width+2, self->grid_height+2, 19, 0x101018, 55);
-    card(styles, grid, left-6, top-6, self->grid_width, self->grid_height, 18,
-         self->themed ? self->surface : dark ? 0x26262a : 0xfafafa, 252);
+    guint alpha = (100 - self->overview_transparency) * 255 / 100;
+    int radius = self->material == 7 ? 0 : self->material == 8 ? 8 : 18;
+    card(styles, cards, left-7, top-7, self->grid_width+2, self->grid_height+2, radius + 1, 0x101018, alpha * 55 / 255);
+    card(styles, cards, left-6, top-6, self->grid_width, self->grid_height, radius,
+         self->themed ? self->surface : dark ? 0x26262a : 0xfafafa, alpha);
     self->snap_cells = g_array_sized_new(FALSE, FALSE, sizeof(SnapCell), count * 3);
     for (int i = 0; i < count; i++) {
         g_autoptr(GVariant) layout = g_variant_get_child_value(self->layouts, i);
         int x = left + i%cols * width, y = top + i/cols * height;
-        card(styles, grid, x+3, y+3, width-6, height-6, 10, self->themed ? self->card_color : dark ? 0x39393f : 0xe2e5eb, 255);
+        card(styles, cards, x+3, y+3, width-6, height-6, MIN(radius, 10), self->themed ? self->card_color : dark ? 0x39393f : 0xe2e5eb, alpha);
         for (gsize j = 0; j < MIN(12, g_variant_n_children(layout)); j++) {
             int l,t,b,right;
             g_variant_get_child(layout, j, "(iiii)", &l,&t,&right,&b);
@@ -359,7 +368,7 @@ static void open_grid(UfPlugin *self, MetaWindow *win, int monitor, gboolean dra
                 x+10+(width-17)*l/12000, y+10+(height-17)*t/12000,
                 MAX(1,(width-17)*(right-l)/12000-3), MAX(1,(height-17)*(b-t)/12000-3)
             };
-            ClutterActor *cell = card(styles, grid, bounds.x, bounds.y, bounds.width, bounds.height,
+            ClutterActor *cell = card(styles, cards, bounds.x, bounds.y, bounds.width, bounds.height,
                 5, valid ? (self->themed || self->accent != 0x3584e4 ? self->link : dark ? 0x61a7ff : 0x2271d5) : 0x929298, valid ? 152 : 56);
             if (!valid) continue;
             // Pointer events are in stage coordinates, independent of the entrance animation.
@@ -377,17 +386,14 @@ static void open_grid(UfPlugin *self, MetaWindow *win, int monitor, gboolean dra
     if (drag) {
         guint ms = self->duration[POPUP];
         if (ms) {
-            // Animate the panel without changing layout coordinates or the placement preview.
-            for (ClutterActor *part = clutter_actor_get_next_sibling(self->highlight); part;
-                 part = clutter_actor_get_next_sibling(part)) {
-                clutter_actor_set_translation(part, 0, -22, 0);
-                clutter_actor_save_easing_state(part);
-                clutter_actor_set_easing_duration(part, ms);
-                clutter_actor_set_easing_mode(part, CLUTTER_EASE_OUT_CUBIC);
-                clutter_actor_set_translation(part, 0, 0, 0);
-                clutter_actor_restore_easing_state(part);
-            }
-            fade_in(grid, ms);
+            // Keep the placement preview and hit rectangles in stage space.
+            clutter_actor_set_translation(cards, 0, -22, 0);
+            clutter_actor_save_easing_state(cards);
+            clutter_actor_set_easing_duration(cards, ms);
+            clutter_actor_set_easing_mode(cards, CLUTTER_EASE_OUT_CUBIC);
+            clutter_actor_set_translation(cards, 0, 0, 0);
+            clutter_actor_restore_easing_state(cards);
+            fade_in(cards, ms);
         }
         return;
     }
@@ -410,6 +416,10 @@ static void snap_layouts(UfPlugin *self)
 static void drag_begin(MetaDisplay *display, MetaWindow *win, MetaGrabOp op,
                        ClutterSprite *sprite, UfPlugin *self)
 {
+    self->grab_window = win;
+    cancel_resize(win);
+    if (meta_grab_op_is_resizing(op) && META_IS_WINDOW_WAYLAND(win))
+        begin_resize(self, win, TRUE);
     if ((op != META_GRAB_OP_MOVING && op != META_GRAB_OP_MOVING_UNCONSTRAINED) ||
         !self->layouts || !g_variant_n_children(self->layouts) ||
         self->overview || locked() || !meta_window_allows_resize(win) ||
@@ -417,12 +427,55 @@ static void drag_begin(MetaDisplay *display, MetaWindow *win, MetaGrabOp op,
     g_object_set_data(G_OBJECT(win), "uf-snap-radius", GINT_TO_POINTER(112));
     meta_window_get_frame_rect(win, &self->drag_origin);
     self->moving = meta_window_get_id(win);
+    self->drag_window = win;
     if (self->indicator) {
         MtkRectangle r;
         meta_window_get_work_area_current_monitor(win, &r);
         self->indicator_actor = card(NULL, meta_backend_get_stage(self->backend),
             r.x+r.width/2-48, r.y+10, 96, 6, 3, self->link, 225);
     }
+}
+
+// Resolve edge placement against the target work area on the same frame as the drag.
+static void edge_motion(UfPlugin *self, int monitor, MtkRectangle bounds, int x, int y)
+{
+    MetaWindow *win = self->drag_window;
+    MtkRectangle area;
+    meta_window_get_work_area_for_monitor(win, monitor, &area);
+    int h = self->threshold;
+    int side = x <= area.x+12 ? -1 : x >= area.x+area.width-13 ? 1 : 0;
+    int row = y < area.y+h ? -1 : y >= area.y+area.height-h ? 1 : 0;
+    if (row && (y <= bounds.y+10 || y >= bounds.y+bounds.height-11))
+        side = x < area.x+h ? -1 : x >= area.x+area.width-h ? 1 : side;
+    if (self->drag_grid) side = 0;
+    g_object_set_data(G_OBJECT(win), "uf-edge-target", GINT_TO_POINTER(side));
+    Snap target = { .id=self->moving, .left=side>0?6000:0, .right=side<0?6000:12000,
+                    .top=row>0?6000:0, .bottom=row<0?6000:12000 };
+    self->edge_x = 0;
+    if (side && snap_bounds(win,&target,area,self->gaps)) {
+        self->edge_x = side;
+        self->edge_y = row;
+    } else if (!side && !self->drag_grid && y <= area.y && meta_window_can_maximize(win)
+               && ABS(x-bounds.x-bounds.width/2)>112) {
+        target.rect = area;
+    } else target.rect = (MtkRectangle){0};
+    MtkRectangle r = target.rect;
+    if (!r.width || !self->preview) {
+        if (self->edge_preview) clutter_actor_hide(self->edge_preview);
+    } else if (!self->edge_preview || !mtk_rectangle_equal(&r,&self->edge_rect)) {
+        if (!self->edge_preview) self->edge_preview = card(NULL,meta_backend_get_stage(self->backend),
+            0,0,128,128,3,self->accent,84);
+        ClutterActor *a=self->edge_preview;
+        clutter_actor_set_position(a,r.x,r.y);
+        clutter_actor_set_size(a,r.width,r.height);
+        clutter_actor_show(a);
+        clutter_actor_set_opacity(a,0);
+        clutter_actor_save_easing_state(a);
+        clutter_actor_set_easing_duration(a,self->duration[POPUP]);
+        clutter_actor_set_opacity(a,84);
+        clutter_actor_restore_easing_state(a);
+    }
+    self->edge_rect=r;
 }
 
 static void drag_motion(MetaDisplay *display, int x, int y, UfPlugin *self)
@@ -437,18 +490,16 @@ static void drag_motion(MetaDisplay *display, int x, int y, UfPlugin *self)
     float dx = ABS(x - r.x - r.width / 2);
     gboolean trigger = dy >= 0 && dy <= self->threshold && dx <= 112;
     if (self->drag_grid && (monitor != self->grid_monitor || dy < 0 ||
-            dy > self->grid_height + 28 || dx > self->grid_width / 2 + 20 ||
+            dy > self->grid_height + 28 || (!trigger && dx > self->grid_width / 2 + 20) ||
             (dy <= 3 && !trigger)))
         close_overview(self);
-    if (!self->overview && trigger) {
-        g_autoptr(GList) windows = meta_display_list_all_windows(display);
-        for (GList *w = windows; w; w = w->next)
-            if (meta_window_get_id(w->data) == self->moving) open_grid(self, w->data, monitor, TRUE);
-    }
+    if (!self->overview && trigger && self->drag_window)
+        open_grid(self, self->drag_window, monitor, TRUE);
     if (self->indicator_actor) {
         clutter_actor_set_position(self->indicator_actor, r.x+r.width/2-48, r.y+10);
         clutter_actor_set_opacity(self->indicator_actor, self->drag_grid || dy <= 3 ? 0 : 225);
     }
+    edge_motion(self, monitor, r, x, y);
     if (!self->drag_grid) return;
     int selected = -1;
     for (guint i = 0; i < self->snap_cells->len; i++) {
@@ -462,16 +513,34 @@ static void drag_motion(MetaDisplay *display, int x, int y, UfPlugin *self)
 
 static void drag_end(MetaDisplay *display, MetaWindow *win, MetaGrabOp op, UfPlugin *self)
 {
+    self->grab_window = NULL;
+    UfResize *resize = window_resize(win);
+    if (resize && resize->interactive) {
+        if (resize->pending) resize->released = TRUE;
+        else cancel_resize(win);
+    }
     if (self->indicator_actor) clutter_actor_destroy(g_steal_pointer(&self->indicator_actor));
     g_object_set_data(G_OBJECT(win), "uf-snap-radius", NULL);
     gboolean accept = self->moving == meta_window_get_id(win) && !locked() &&
         g_object_get_data(G_OBJECT(win), "uf-snap-released");
+    if (self->edge_preview) clutter_actor_destroy(g_steal_pointer(&self->edge_preview));
+    g_object_set_data(G_OBJECT(win), "uf-edge-target", NULL);
+    if (accept && self->edge_x && !self->drag_grid) {
+        int col=self->edge_x, row=self->edge_y;
+        Snap target = { self->moving, self->edge_rect, col>0?6000:0, row>0?6000:0,
+                        col<0?6000:12000, row<0?6000:12000 };
+        apply_snap(self,win,target,&self->drag_origin);
+        accept=FALSE;
+    }
+    self->edge_rect=(MtkRectangle){0};
+    self->edge_x=0;
+    self->drag_window=NULL;
     self->moving = 0;
     if (!self->drag_grid) {
         if (accept) g_object_set_data(G_OBJECT(win), "uf-snap", NULL);
         return;
     }
     if (accept && self->selected >= 0)
-        apply_snap(win, snap_cell(self, self->selected)->target, &self->drag_origin);
+        apply_snap(self,win, snap_cell(self, self->selected)->target, &self->drag_origin);
     close_overview(self);
 }

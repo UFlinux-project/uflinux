@@ -5,6 +5,8 @@ pub mod app;
 mod append;
 #[path = "../../shared/auth.rs"]
 mod auth;
+#[path = "../../shared/gallery.rs"]
+mod gallery;
 #[path = "../../shared/locale_ui.rs"]
 mod locale_ui;
 mod menu_icons;

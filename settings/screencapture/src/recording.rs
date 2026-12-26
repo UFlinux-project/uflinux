@@ -45,7 +45,7 @@ impl Controls {
             )
             .map_err(|error| error.to_string())?;
         if result.get::<(u32,)>() != Some((1,)) {
-            return Err("A screen recording is already running".into());
+            return Err(crate::mark("A screen recording is already running").into());
         }
         Ok(controls)
     }
@@ -78,7 +78,7 @@ impl Controls {
         let path = reply
             .child_value(0)
             .str()
-            .ok_or("Missing session object")?
+            .ok_or(crate::mark("Missing session object"))?
             .to_owned();
         self.session = Some(path.clone());
         let closed = Rc::new(Cell::new(false));
@@ -112,7 +112,7 @@ impl Controls {
             }
             Target::Screen(connector, _) | Target::Area(connector, _) => {
                 if connector.is_empty() {
-                    return Err("Missing display connector".into());
+                    return Err(crate::mark("Missing display connector").into());
                 }
                 ("RecordMonitor", (connector, props).to_variant())
             }
@@ -127,7 +127,7 @@ impl Controls {
             Some(CAST),
             Some("org.gnome.Mutter.ScreenCast.Stream"),
             Some("PipeWireStreamAdded"),
-            Some(stream.str().ok_or("Missing stream object")?),
+            Some(stream.str().ok_or(crate::mark("Missing stream object"))?),
             None,
             gio::DBusSignalFlags::NONE,
             move |signal| notify.set(signal.parameters.child_value(0).get::<u32>()),
@@ -137,14 +137,14 @@ impl Controls {
             .map_err(|e| e.to_string())?;
         for _ in 0..300 {
             if closed.get() {
-                return Err("Capture source disappeared".into());
+                return Err(crate::mark("Capture source disappeared").into());
             }
             if let Some(node) = id.get() {
                 return Ok(node);
             }
             glib::timeout_future(Duration::from_millis(10)).await;
         }
-        Err("PipeWire stream unavailable".into())
+        Err(crate::mark("PipeWire stream unavailable").into())
     }
 
     pub fn attach(&self, recorder: &Recorder) {

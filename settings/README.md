@@ -21,8 +21,9 @@ query. When adding a setting, update `app/src/search.rs` with its page id,
 label, target and synonyms. Targets are native preference row/group titles,
 named widgets or tab ids. Only rows explicitly marked as subpages are activated.
 
-Open `uflinux-settings`, use `--page network|bluetooth|displays|audio|power|performance|default-apps|datetime|language|appearance|desktop|tiling|screen-capture|remote-desktop|printing|users|nvidia|about`,
+Open `uflinux-settings`, use `--page network|bluetooth|displays|graphics|audio|power|performance|default-apps|datetime|language|appearance|desktop|tiling|screen-capture|remote-desktop|printing|users|nvidia|about`,
 or `--panel network|bluetooth|sound|power --output DP-1` for the taskbar menus.
+`--page nvidia` opens the NVIDIA Graphics tab inside Graphics.
 `--quick-settings` remains an alias for the Network panel. CLI hotkeys use
 `uflinux-settingsctl volume 5`, `brightness -5`, and `mute`. `status` prints JSON.
 `request` reads one typed JSON request from standard input; passwords must never
@@ -32,9 +33,10 @@ be put in command arguments. Types and validation live in `core/src/model.rs`.
 
 | Shortcut | Action |
 | --- | --- |
-| Super | Toggle Start |
-| Super+S or the Search key | Open taskbar search |
-| Super+Tab | Toggle Pila Overview |
+| Super | Toggle Start on UFlinux and Eleven, Overview on Gate, GNOME and Ubuntu |
+| Super+S or the Search key | Search in Start on UFlinux and Eleven, or Overview on Gate, GNOME and Ubuntu |
+| Super+A | Open the full-screen applications grid |
+| Super+Tab | Toggle Overview |
 | Super+Ctrl+Left or Right | Switch desktops |
 | Super+Ctrl+Shift+Left or Right | Move the focused window and follow it |
 | Super+D | Minimize or restore windows on the current desktop |
@@ -51,9 +53,10 @@ move actions from the preview pane into **More options**. The Start profile
 button opens User Settings, Lock and Log out. User Settings uses the existing
 `--page users` route.
 
+Open **Settings → Appearance** to select a layout, panel edge and dock visibility.
 Open **Settings → Desktop** to choose taskbar controls, file search options,
 desktops, a hot corner and animation preferences. The hot corner starts off.
-Single desktop is the default. Dynamic mode keeps an empty desktop at the end up to Pila's 32-desktop limit.
+Single desktop is the default. Dynamic mode keeps an empty desktop at the end up to the 32-desktop limit.
 Minimized windows keep their desktop alive. Single desktop mode brings all
 windows together. Pinned apps remain visible with either running-app filter.
 Automatic reduced motion disables effects on software and unknown renderers.

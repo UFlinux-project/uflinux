@@ -10,6 +10,7 @@ mod auth;
 mod metrics;
 #[path = "../../shared/pages/mod.rs"]
 mod pages;
+pub use pages::power::{SESSION_ACTIONS, check_session_action};
 #[path = "../../shared/popup.rs"]
 mod popup;
 #[path = "../../shared/widgets.rs"]

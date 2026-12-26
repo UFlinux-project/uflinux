@@ -32,6 +32,16 @@ def config(outputs):
     return [{**{k:o[k] for k in ['name','enabled','x','y','scale','transform','adaptive_sync']},'mode':o['current']} for o in outputs]
 
 
+def confirm_layout(identifier, expected):
+    # Apply returns before MonitorsChanged reaches Settings. Confirm saves the
+    # last observed outputs, which are restored on the next hotplug.
+    def active(outputs):
+        return {o['name']: o for o in outputs if o['enabled']}
+
+    wait(lambda s: active(config(s['displays']['outputs'])) == active(expected))
+    call({'action':'confirm-displays','id':identifier})
+
+
 desktop=os.environ.get('UFLINUX_DESKTOP_PID','')
 desktop_log=os.environ.get('UFLINUX_DESKTOP_LOG','')
 
@@ -156,8 +166,7 @@ except GLib.Error:
 changed=[dict(o) for o in before]
 changed[-1]['scale']=1.25
 identifier=call({'action':'apply-displays','outputs':changed,'hdr':False})['id']
-wait(lambda s:s['displays']['outputs'][-1]['scale']==changed[-1]['scale'])
-call({'action':'confirm-displays','id':identifier})
+confirm_layout(identifier, changed)
 assert state()['displays']['pending'] is None
 temporary=[dict(o) for o in changed]
 temporary[-1]['scale']=1.5
@@ -177,24 +186,24 @@ wait(lambda s:s['displays']['pending'] is None)
 wait(lambda s:s['displays']['outputs'][-1]['scale']==changed[-1]['scale'])
 # Leave the reference compositor in its original layout.
 identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']
-wait(lambda s:s['displays']['outputs'][-1]['scale']==before[-1]['scale'])
-call({'action':'confirm-displays','id':identifier})
+confirm_layout(identifier, before)
 # Exercise fractional scale and rotation against the actual compositor.
 scaled=[dict(o) for o in before]
 scaled[0].update(scale=1.25,transform=1)
 identifier=call({'action':'apply-displays','outputs':scaled,'hdr':False})['id']
-wait(lambda s:abs(s['displays']['outputs'][0]['scale']-1.25)<.01 and s['displays']['outputs'][0]['transform']==1)
-call({'action':'confirm-displays','id':identifier})
+confirm_layout(identifier, scaled)
 identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']
-call({'action':'confirm-displays','id':identifier})
+confirm_layout(identifier, before)
 # Private Mutter control requests create and remove a real headless output.
 hotplug_output(True)
 wait(lambda s:any(o['name']=='Meta-1' for o in s['displays']['outputs']))
 adopted('Meta-1')
 with_virtual=config(state()['displays']['outputs'])
 virtual_only=[dict(o,enabled=o['name']=='Meta-1') for o in with_virtual]
+virtual=next(o for o in virtual_only if o['enabled'])
+virtual.update(x=0, y=0)
 identifier=call({'action':'apply-displays','outputs':virtual_only,'hdr':False})['id']
-call({'action':'confirm-displays','id':identifier})
+confirm_layout(identifier, virtual_only)
 hotplug_output(False)
 wait(lambda s:len(s['displays']['outputs'])==len(before) and any(o['enabled'] for o in s['displays']['outputs']))
 # The confirmed change above leaves the stored configuration describing a head that
@@ -212,7 +221,7 @@ while True:
                 or time.monotonic() >= deadline):
             raise
         time.sleep(.05)
-call({'action':'confirm-displays','id':identifier})
+confirm_layout(identifier, before)
 settle()
 # A disappearing output during an unconfirmed change must also release the transaction.
 hotplug_output(True)
@@ -229,6 +238,6 @@ hotplug_output(False)
 wait(lambda s:s['displays']['pending'] is None and len(s['displays']['outputs'])==len(before) and any(o['enabled'] for o in s['displays']['outputs']))
 settle()
 identifier=call({'action':'apply-displays','outputs':before,'hdr':False})['id']
-call({'action':'confirm-displays','id':identifier})
+confirm_layout(identifier, before)
 settle()
 print('Display test/apply, timeout, caller loss, scaling, rotation, hotplug and last-output recovery passed')

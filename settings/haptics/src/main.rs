@@ -494,7 +494,7 @@ impl Engine {
             Server { enabled } => {
                 if enabled {
                     if !self.state.visible() {
-                        return Err("No haptic device connected".into());
+                        return Err(hmark("No haptic device connected").into());
                     }
                     if self.server.is_none() {
                         self.server = Some(

@@ -1,7 +1,7 @@
 # UFLinux
 
-A minimal Alpine Linux desktop with a [libmutter compositor](docs/compositor.md) and a Windows 10-inspired taskbar built in
-GTK4 with libadwaita quick settings. The initial source baseline is Alpine **3.25.0**.
+A minimal Alpine Linux desktop with a [libmutter compositor](docs/compositor.md) and [five desktop layouts](docs/themes.md) built in
+GTK4 with independent libadwaita quick settings. The initial source baseline is Alpine **3.25.0**.
 
 The repository builds Alpine packages and ISO images for `x86_64`, `aarch64`,
 `ppc64le`, and `riscv64`.

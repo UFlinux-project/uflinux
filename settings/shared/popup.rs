@@ -4,6 +4,13 @@ use gtk4_layer_shell::LayerShell;
 
 /// Paint the same surface on overlay cards and on the GTK node that frames a popover.
 pub const CSS: &str = "
+/* Taskbar menus map fully visible, independent of application motion.
+   Leave button feedback, previews and the dock's own transitions intact. */
+.uflinux-start-menu.start-shell, .status-shell, .uflinux-popup-card,
+popover.uflinux-clock-popup, popover.uflinux-clock-popup > contents {
+    animation: none;
+    transition: none;
+}
 .uflinux-panel,
 .uflinux-popup-card,
 popover.uflinux-popup-surface > contents {
@@ -154,49 +161,51 @@ pub fn set_input_region(
     surface: &gtk::gdk::Surface,
     width: i32,
     height: i32,
+    prefs: &settings_core::desktop::Desktop,
     panel_span: Option<(i32, i32)>,
 ) {
+    let [bottom, left, right, top] = prefs.insets();
     let region = gtk::cairo::Region::create_rectangle(&gtk::cairo::RectangleInt::new(
-        0,
-        0,
-        width,
-        (height - PANEL_HEIGHT).max(0),
+        left,
+        top,
+        (width - left - right).max(0),
+        (height - top - bottom).max(0),
     ));
-    if let Some((x, span)) = panel_span {
+    if let Some((x, span)) = panel_span
+        && prefs.panel() == settings_core::desktop::Edge::Bottom
+    {
         let _ = region.union_rectangle(&gtk::cairo::RectangleInt::new(
             x,
-            (height - PANEL_HEIGHT).max(0),
+            height - bottom,
             span.min((width - x).max(0)),
-            PANEL_HEIGHT.min(height),
+            bottom,
         ));
     }
     surface.set_input_region(Some(&region));
 }
 
-/// One reusable fade per popup. Never snapshot the full-output input surface.
-#[derive(Default)]
-pub struct CardFade(std::cell::OnceCell<adw::TimedAnimation>);
-
-impl CardFade {
-    /// Play after mapping. Adwaita stops the tick callback on unmap even if
-    /// the user closes and reopens the popup between two animation frames.
-    pub fn play(&self, card: &gtk::Box, enabled: bool) {
-        use adw::prelude::AnimationExt;
-        if !enabled || !card.settings().is_gtk_enable_animations() {
-            card.set_opacity(1.);
-            return;
-        }
-        let fade = self.0.get_or_init(|| {
-            adw::TimedAnimation::builder()
-                .widget(card)
-                .target(&adw::PropertyAnimationTarget::new(card, "opacity"))
-                .value_from(0.65)
-                .value_to(1.)
-                .duration(100)
-                .easing(adw::Easing::EaseOutCubic)
-                .build()
-        });
-        card.set_opacity(0.65);
-        fade.play();
-    }
+pub fn position(card: &gtk::Box, prefs: &settings_core::desktop::Desktop, quick: bool) {
+    use gtk::Align::*;
+    use settings_core::desktop::{Edge, Layout};
+    let [b, l, r, t] = prefs.insets();
+    let edge = prefs.panel();
+    let centered = !quick && prefs.layout == Layout::Eleven;
+    card.set_margin_bottom(b + 8);
+    card.set_margin_top(t + 8);
+    card.set_margin_start(l + 8);
+    card.set_margin_end(r + 8);
+    card.set_halign(if centered && !edge.vertical() {
+        Center
+    } else if edge == Edge::Right || (quick && edge != Edge::Left) {
+        End
+    } else {
+        Start
+    });
+    card.set_valign(if centered && edge.vertical() {
+        Center
+    } else if edge == Edge::Top || (edge.vertical() && !quick) {
+        Start
+    } else {
+        End
+    });
 }

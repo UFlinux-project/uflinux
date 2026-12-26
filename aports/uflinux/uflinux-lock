@@ -1,7 +1,11 @@
 #!/bin/sh
+lock_failure() {
+    notify-send -u critical "$(gettext uflinux-settings 'Screen not locked')" "$1"
+}
+
 # RDP has only a virtual keyboard. Remote sessions do not offer local authentication.
 if [ -n "${UFLINUX_RDS_MODE:-}" ]; then
-    notify-send -u critical "Screen not locked" "Log out to end this remote session."
+    lock_failure "$(gettext uflinux-settings 'Log out to end this remote session.')"
     exit 1
 fi
 
@@ -25,7 +29,7 @@ exec 3<"$lock/ready"
 if ! IFS= read -r ready <&3; then
     rm -f "$lock/ready"
     rmdir "$lock"
-    notify-send -u critical "Screen not locked" "The lock could not be acquired."
+    lock_failure "$(gettext uflinux-settings 'The lock could not be acquired.')"
     exit 1
 fi
 # Keep the reader open for fallback readiness following a late crash.

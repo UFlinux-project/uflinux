@@ -1,0 +1,25 @@
+#!/sbin/openrc-run
+# shellcheck shell=sh disable=SC2034
+# Based on Alpine's greetd-openrc. Keep the system daemon for all other boots.
+name=greetd
+description="Greeter daemon"
+: "${cfgfile:=/etc/greetd/config.toml}"
+command=/usr/sbin/greetd
+command_args="--config $cfgfile ${command_args:-}"
+command_background=yes
+pidfile="/run/$RC_SVCNAME.pid"
+required_files="$cfgfile"
+
+start_pre() {
+	homedir="$(getent passwd greetd | cut -d: -f6)"
+	checkpath -d -m750 -o greetd:greetd "$homedir" || return 1
+	if [ -f /run/uflinux-splash/released ] && [ -x /usr/libexec/uflinux-greetd ]; then
+		command=/usr/libexec/uflinux-greetd
+	fi
+}
+
+depend() {
+	need localmount
+	after seatd uflinux-splash-stop
+	provide display-manager
+}

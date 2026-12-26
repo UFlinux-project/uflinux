@@ -1,16 +1,23 @@
 use super::*;
 use std::cell::{Cell, RefCell};
 
-fn scale_choices(current: f64) -> (Vec<f64>, usize) {
+fn scale_choices(supported: Option<&[f64]>, current: f64) -> (Vec<f64>, usize) {
+    if let Some(values) = supported {
+        // Keep the advertised doubles intact, including non-terminating ratios.
+        let selected = settings_core::layout::nearest_scale(values, current);
+        return match selected {
+            Some(i) => (values.to_vec(), i),
+            None => (vec![current], 0),
+        };
+    }
+    // Older services and wlroots do not publish scale capabilities.
     let mut scales = (2..=16).map(|step| step as f64 / 4.).collect::<Vec<_>>();
-    // Keep an existing custom scale selectable without rounding the saved value.
-    let selected = match scales.binary_search_by(|scale| scale.total_cmp(&current)) {
-        Ok(index) => index,
-        Err(index) => {
+    let selected = scales
+        .binary_search_by(|scale| scale.total_cmp(&current))
+        .unwrap_or_else(|index| {
             scales.insert(index, current);
             index
-        }
-    };
+        });
     (scales, selected)
 }
 
@@ -19,35 +26,86 @@ fn scale_label(scale: f64) -> String {
     format!("{}%", percent.trim_end_matches('0').trim_end_matches('.'))
 }
 
-fn scale_slider(current: f64, changed: impl Fn(f64) + 'static) -> gtk::Scale {
-    // Use one integer stop per choice, including any custom scale.
-    let (scales, selected) = scale_choices(current);
-    let scale = gtk::Scale::with_range(
-        gtk::Orientation::Horizontal,
-        0.,
-        (scales.len() - 1) as f64,
-        1.,
-    );
-    scale.set_hexpand(true);
-    scale.set_width_request(180);
-    scale.set_valign(gtk::Align::Center);
-    scale.set_draw_value(true);
-    scale.set_value_pos(gtk::PositionType::Right);
-    scale.set_digits(0);
-    scale.set_round_digits(0);
-    for index in 0..scales.len() {
-        scale.add_mark(index as f64, gtk::PositionType::Bottom, None);
+struct ScaleSlider {
+    widget: gtk::Scale,
+    modes: Vec<ModeScales>,
+    changed: Rc<dyn Fn(f64)>,
+}
+
+impl ScaleSlider {
+    fn new(output: &Output, changed: impl Fn(f64) + 'static) -> Rc<Self> {
+        let scale = gtk::Scale::new(gtk::Orientation::Horizontal, None::<&gtk::Adjustment>);
+        scale.set_hexpand(true);
+        scale.set_width_request(180);
+        scale.set_valign(gtk::Align::Center);
+        scale.set_draw_value(true);
+        scale.set_value_pos(gtk::PositionType::Right);
+        scale.set_digits(0);
+        scale.set_round_digits(0);
+        Rc::new(Self {
+            widget: scale,
+            modes: output.mode_scales.clone(),
+            changed: Rc::new(changed),
+        })
     }
-    let labels = scales.iter().copied().map(scale_label).collect::<Vec<_>>();
-    scale.set_format_value_func(move |_, index| labels[index.round() as usize].clone());
-    scale.set_value(selected as f64);
-    scale.update_property(&[gtk::accessible::Property::ValueText(&scale_label(current))]);
-    scale.connect_value_changed(move |slider| {
-        let value = scales[slider.value().round() as usize];
-        slider.update_property(&[gtk::accessible::Property::ValueText(&scale_label(value))]);
-        changed(value);
+
+    fn set_mode(&self, index: u32, config: &mut OutputConfig) {
+        let supported = self.modes.get(index as usize)
+            .map(|mode| mode.choices(&mut config.adaptive_sync));
+        let (values, selected) = scale_choices(supported, config.scale);
+        config.scale = values[selected];
+        let scale = &self.widget;
+        // Replace the adjustment and its callback together. A mode change
+        // must never interpret an old slider index using the new stops.
+        let adjustment =
+            gtk::Adjustment::new(selected as f64, 0., (values.len() - 1) as f64, 1., 1., 0.);
+        scale.clear_marks();
+        scale.set_adjustment(&adjustment);
+        scale.set_sensitive(values.len() > 1);
+        for index in 0..values.len() {
+            scale.add_mark(index as f64, gtk::PositionType::Bottom, None);
+        }
+        let labels = values.iter().copied().map(scale_label).collect::<Vec<_>>();
+        scale.update_property(&[gtk::accessible::Property::ValueText(&labels[selected])]);
+        scale.set_format_value_func(move |_, index| {
+            labels
+                .get(index.round() as usize)
+                .cloned()
+                .unwrap_or_default()
+        });
+        let target = scale.downgrade();
+        let changed = self.changed.clone();
+        adjustment.connect_value_changed(move |adjustment| {
+            let Some(scale) = target.upgrade() else {
+                return;
+            };
+            let value = values[adjustment.value().round() as usize];
+            scale.update_property(&[gtk::accessible::Property::ValueText(&scale_label(value))]);
+            changed(value);
+        });
+    }
+
+    fn can_toggle_vrr(&self, index: u32) -> bool {
+        self.modes
+            .get(index as usize)
+            .is_none_or(|m| !m.fixed.is_empty() && !m.variable.is_empty())
+    }
+}
+
+fn update_vrr(
+    #[cfg(uflinux_adwaita)] toggle: &adw::SwitchRow,
+    #[cfg(not(uflinux_adwaita))] toggle: &gtk::Switch,
+    adjustable: bool,
+    active: bool,
+) {
+    toggle.set_sensitive(adjustable);
+    toggle.set_active(active);
+    #[cfg(uflinux_adwaita)]
+    toggle.set_subtitle(&if adjustable {
+        Default::default()
+    } else {
+        tr("This resolution and refresh rate allow only one refresh mode.")
     });
-    scale
 }
 
 fn extent(c: &OutputConfig) -> (f64, f64) {
@@ -298,6 +356,7 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                     && old.iter().zip(outputs).all(|(a, b)| {
                         a.name == b.name
                             && a.modes == b.modes
+                            && a.mode_scales == b.mode_scales
                             && a.make == b.make
                             && a.model == b.model
                             && a.adaptive_sync_control == b.adaptive_sync_control
@@ -366,27 +425,22 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                 })
                 .collect::<Vec<_>>();
             let strings = modes.iter().map(String::as_str).collect::<Vec<_>>();
+            // ComboRow does not emit a change when its initial row stays
+            // selected. Seed the draft even for a currently disabled output.
+            let initial = settings_core::layout::mode_index(output, output.current.as_ref());
+            enabled.set_sensitive(initial.is_some());
+            configurations.borrow_mut()[index].mode = initial.map(|i| output.modes[i].clone());
             let mode = combo_row(
                 &form,
                 "Resolution and refresh rate",
                 &strings,
-                output
-                    .current
-                    .as_ref()
-                    .and_then(|current| {
-                        output.modes.iter().position(|m| {
-                            m.width == current.width
-                                && m.height == current.height
-                                && m.refresh == current.refresh
-                        })
-                    })
-                    .unwrap_or(0) as u32,
+                initial.unwrap_or(0) as u32,
             );
             let name = output.name.clone();
             let state = configurations.clone();
             let dirty = changed.clone();
             let draw = drawing.clone();
-            let scale = scale_slider(output.scale, move |value| {
+            let scale = ScaleSlider::new(output, move |value| {
                 if let Some(c) = state.borrow_mut().iter_mut().find(|c| c.name == name) {
                     c.scale = value;
                     dirty.set_revealed(true);
@@ -395,7 +449,8 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                     draw.queue_draw();
                 }
             });
-            form.append(&row("Scale", &scale));
+            scale.set_mode(mode.selected(), &mut configurations.borrow_mut()[index]);
+            form.append(&row("Scale", &scale.widget));
             let rotation = choose(
                 &form,
                 "Orientation",
@@ -412,11 +467,13 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                 &output.transform.to_string(),
             );
             let mut color_modes = Vec::new();
-            for (supported, active, label, set) in [
+            let mut vrr = None;
+            for (supported, active, label, unavailable, set) in [
                 (
                     output.adaptive_sync_control,
                     output.adaptive_sync,
                     flyout::mark("Variable refresh rate"),
+                    None,
                     (|c: &mut OutputConfig, value| c.adaptive_sync = value)
                         as fn(&mut OutputConfig, bool),
                 ),
@@ -424,16 +481,28 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                     output.hdr_control,
                     output.hdr,
                     flyout::mark("High dynamic range (HDR)"),
+                    Some(if output.name.starts_with("DP-") {
+                        flyout::mark("No HDR mode is available. If DisplayPort MST is enabled, try SST.")
+                    } else {
+                        flyout::mark("No HDR mode is available on this connection.")
+                    }),
                     |c, value| c.hdr = value,
                 ),
                 (
                     output.six_bpc_control,
                     output.six_bpc,
                     flyout::mark("6-bit color (SDR only)"),
+                    None,
                     |c, value| c.six_bpc = value,
                 ),
             ] {
                 if !supported {
+                    if let Some(reason) = unavailable {
+                        form.append(&adw::ActionRow::builder()
+                            .title(tr(label))
+                            .subtitle(tr(reason))
+                            .build());
+                    }
                     continue;
                 }
                 #[cfg(uflinux_adwaita)]
@@ -457,15 +526,28 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
                     form.append(&row(label, &switch));
                     switch
                 };
-                if label != "Variable refresh rate" {
+                if label == "Variable refresh rate" {
+                    update_vrr(&toggle, scale.can_toggle_vrr(mode.selected()), configurations.borrow()[index].adaptive_sync);
+                    vrr = Some(toggle.downgrade());
+                } else {
                     color_modes.push(toggle.clone());
                 }
+                let mode = mode.downgrade();
+                let scale = scale.clone();
+                let draw = drawing.clone();
                 let name = output.name.clone();
                 let state = configurations.clone();
                 let dirty = changed.clone();
                 toggle.connect_active_notify(move |switch| {
                     if let Some(c) = state.borrow_mut().iter_mut().find(|c| c.name == name) {
+                        let was_variable = c.adaptive_sync;
                         set(c, switch.is_active());
+                        if c.adaptive_sync != was_variable && let Some(mode) = mode.upgrade() {
+                            scale.set_mode(mode.selected(), c);
+                            if let Some(draw) = draw.upgrade() {
+                                draw.queue_draw();
+                            }
+                        }
                         dirty.set_revealed(true);
                     }
                 });
@@ -535,13 +617,18 @@ pub fn page(app: &Rc<App>, parent: &gtk::Box) {
             let available = output.modes.clone();
             let draw = drawing.clone();
             mode.connect_selected_notify(move |d| {
-                if let (Some(c), Some(m)) = (
-                    state.borrow_mut().iter_mut().find(|c| c.name == name),
-                    available.get(d.selected() as usize),
-                ) {
+                let Some(m) = available.get(d.selected() as usize) else { return };
+                let variable = {
+                    let mut configs = state.borrow_mut();
+                    let Some(c) = configs.iter_mut().find(|c| c.name == name) else { return };
                     c.mode = Some(m.clone());
-                    dirty.set_revealed(true);
+                    scale.set_mode(d.selected(), c);
+                    c.adaptive_sync
+                };
+                if let Some(toggle) = vrr.as_ref().and_then(|weak| weak.upgrade()) {
+                    update_vrr(&toggle, scale.can_toggle_vrr(d.selected()), variable);
                 }
+                dirty.set_revealed(true);
                 if let Some(draw) = draw.upgrade() {
                     draw.queue_draw();
                 }
@@ -807,15 +894,72 @@ pub fn confirmation(app: &Rc<App>, id: u64) {
 mod tests {
     use super::*;
     #[test]
-    fn percentage_presets_and_custom_scales_round_trip() {
-        let (scales, selected) = scale_choices(1.25);
+    fn compositor_scales_keep_precision_and_follow_mode_changes() {
+        let fractional = f64::from(4f32 / 3.);
+        let native = [1., 1.25, fractional, f64::from(5f32 / 3.), 2.];
+        let (values, selected) = scale_choices(Some(&native), fractional);
+        assert_eq!(values, native);
+        assert_eq!(values[selected], fractional);
+        assert_eq!(scale_label(values[selected]), "133.33%");
+        assert_eq!(scale_label(values[3]), "166.67%");
+        let (values, selected) = scale_choices(Some(&native), 1.5);
+        assert!(!values.contains(&1.5));
+        assert_eq!(values[selected], fractional);
+        assert_eq!(scale_choices(Some(&[1.]), 1.25), (vec![1.], 0));
+        assert_eq!(scale_choices(Some(&[]), 1.), (vec![1.], 0));
+    }
+
+    #[gtk::test]
+    #[ignore = "requires a private GTK display"]
+    fn slider_rebinds_to_resolution_and_refresh_mode_without_emitting_edits() {
+        let fractional = f64::from(4f32 / 3.);
+        let output = Output {
+            scale: 1.5,
+            mode_scales: vec![
+                ModeScales {
+                    fixed: vec![1., 1.25, 1.5],
+                    variable: vec![1., fractional],
+                },
+                ModeScales {
+                    fixed: vec![1.],
+                    ..Default::default()
+                },
+            ],
+            ..Default::default()
+        };
+        let mut config = output.config();
+        let edits = Rc::new(RefCell::new(Vec::new()));
+        let log = edits.clone();
+        let slider = ScaleSlider::new(&output, move |v| log.borrow_mut().push(v));
+        slider.set_mode(0, &mut config);
+        assert!(slider.can_toggle_vrr(0));
+        assert_eq!(slider.widget.value(), 2.);
+        config.adaptive_sync = true;
+        slider.set_mode(0, &mut config);
+        assert_eq!(config.scale, fractional);
+        assert_eq!(slider.widget.value(), 1.);
+        assert!(edits.borrow().is_empty());
+        slider.widget.set_value(0.);
+        slider.widget.set_value(1.);
+        assert_eq!(*edits.borrow(), [1., fractional]);
+        slider.set_mode(1, &mut config);
+        assert!(!slider.can_toggle_vrr(1));
+        assert!(!config.adaptive_sync);
+        assert_eq!(config.scale, 1.);
+        assert!(!slider.widget.is_sensitive());
+        assert_eq!(edits.borrow().len(), 2);
+    }
+
+    #[test]
+    fn legacy_presets_and_custom_scales_round_trip() {
+        let (scales, selected) = scale_choices(None, 1.25);
         assert_eq!(scales.len(), 15);
         assert_eq!(scale_label(scales[0]), "50%");
         assert_eq!(scale_label(scales[2]), "100%");
         assert_eq!(scale_label(scales[selected]), "125%");
         assert_eq!(scale_label(scales[14]), "400%");
 
-        let (scales, selected) = scale_choices(1.375);
+        let (scales, selected) = scale_choices(None, 1.375);
         assert_eq!(scales[selected], 1.375);
         assert_eq!(scale_label(scales[selected]), "137.5%");
         assert!(scales.windows(2).all(|pair| pair[0] < pair[1]));

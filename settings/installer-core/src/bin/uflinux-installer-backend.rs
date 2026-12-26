@@ -159,7 +159,8 @@ fn lvm_holders(disk: &Device) -> Result<DriveUse> {
             _ => return Ok(DriveUse::Unavailable(DRIVE_IN_USE)),
         }
     }
-    Ok(if groups.is_empty() {
+    // An inactive VG has no device-mapper holders.
+    Ok(if groups.is_empty() && !disk.tree().any(is_pv) {
         DriveUse::Idle
     } else {
         DriveUse::Lvm(groups)
@@ -202,7 +203,8 @@ fn discover() -> Result<Discovery> {
 }
 
 fn validate_request(request: &Request) -> Result<()> {
-    if request.version != VERSION
+    if !request.personalization.valid()
+        || request.version != VERSION
         || !uflinux_locale::valid(&request.locale)
         || !(request.region == "auto" || uflinux_locale::valid(&request.region))
         || !uflinux_locale::valid_keyboard(&request.keyboard, &request.keyboard_variant)
@@ -301,63 +303,114 @@ fn refresh_disk(reviewed: &Device) -> Result<Device> {
         })
 }
 
-fn deactivate_lvm(disk: &Device, groups: &BTreeSet<String>) -> Result<()> {
-    let devices = disk
-        .tree()
-        .filter(|d| matches!(d.kind.as_str(), "disk" | "part"))
-        .map(|d| d.path.as_str())
-        .collect::<Vec<_>>()
-        .join(",");
-    // Restrict LVM's scan to this drive. A VG with any missing PV may span
-    // other drives, even if its active LVs only depend on this drive.
-    let report = text(
-        "vgs",
-        &[
-            "--readonly",
-            "--devices",
-            &devices,
-            "--noheadings",
-            "-o",
-            "vg_uuid,vg_missing_pv_count",
-        ],
-    )?;
-    let local_groups: HashMap<_, _> = report
-        .lines()
-        .filter_map(|line| {
-            let mut fields = line.split_whitespace();
-            let uuid = fields.next()?;
-            (fields.next() == Some("0")).then(|| (uuid.replace('-', ""), uuid))
-        })
-        .collect();
-    if !groups.iter().all(|group| local_groups.contains_key(group)) {
+fn is_pv(device: &Device) -> bool {
+    device.fstype.as_deref() == Some("LVM2_member")
+}
+
+#[derive(Deserialize)]
+struct LvmReport {
+    report: [PvList; 1],
+}
+
+#[derive(Deserialize)]
+struct PvList {
+    pv: Vec<PhysicalVolume>,
+}
+
+#[derive(Deserialize)]
+struct PhysicalVolume {
+    pv_name: String,
+    pv_uuid: String,
+    vg_uuid: String,
+    vg_missing_pv_count: String,
+    pv_count: String,
+}
+
+// The scan is restricted to this disk. Any missing PV can therefore mean
+// that erasing even an inactive VG would also damage another disk.
+fn local_groups(disk: &Device, volumes: &[PhysicalVolume]) -> Result<HashMap<String, String>> {
+    let mut seen = BTreeSet::new();
+    let mut ids = BTreeSet::new();
+    let mut groups = HashMap::new();
+    for pv in volumes {
+        let device = disk
+            .tree()
+            .find(|d| d.path == pv.pv_name && matches!(d.kind.as_str(), "disk" | "part"))
+            .ok_or(DRIVE_IN_USE)?;
+        if pv.pv_uuid.is_empty()
+            || !seen.insert(&pv.pv_name)
+            || !ids.insert(&pv.pv_uuid)
+            || (is_pv(device) && device.uuid.as_ref().is_some_and(|id| id != &pv.pv_uuid))
+        {
+            return Err(DRIVE_IN_USE.into());
+        }
+        if pv.vg_uuid.is_empty() {
+            continue; // An unassigned physical volume has no other members.
+        }
+        let id = pv.vg_uuid.replace('-', "");
+        let count = volumes.iter().filter(|v| v.vg_uuid == pv.vg_uuid).count();
+        if id.len() != 32
+            || !id.bytes().all(|b| b.is_ascii_alphanumeric())
+            || pv.vg_missing_pv_count != "0"
+            || pv.pv_count.parse::<usize>() != Ok(count)
+        {
+            return Err(DRIVE_IN_USE.into());
+        }
+        groups.insert(id, pv.vg_uuid.clone());
+    }
+    if disk.tree().any(|d| is_pv(d) && !seen.contains(&d.path)) {
         return Err(DRIVE_IN_USE.into());
     }
-    for group in groups {
-        check_disk(disk)?;
-        let select = format!("vg_uuid={} && vg_missing_pv_count=0", local_groups[group]);
-        text(
-            "vgchange",
-            &["--devices", &devices, "-an", "--select", &select],
-        )?;
-    }
-    Ok(())
+    Ok(groups)
 }
 
 fn prepare_erase(reviewed: &Device) -> Result<Device> {
-    let disk = refresh_disk(reviewed)?;
-    match drive_use(&disk, &active_swaps()?)? {
-        DriveUse::Idle => Ok(disk),
-        DriveUse::Unavailable(reason) => Err(reason.into()),
-        DriveUse::Lvm(groups) => {
-            deactivate_lvm(&disk, &groups)?;
-            let disk = refresh_disk(reviewed)?;
-            match drive_use(&disk, &active_swaps()?)? {
-                DriveUse::Idle => Ok(disk),
-                DriveUse::Unavailable(reason) => Err(reason.into()),
-                DriveUse::Lvm(_) => Err(DRIVE_IN_USE.into()),
-            }
+    for attempt in 0..2 {
+        let disk = refresh_disk(reviewed)?;
+        let active = match drive_use(&disk, &active_swaps()?)? {
+            DriveUse::Unavailable(reason) => return Err(reason.into()),
+            DriveUse::Idle => BTreeSet::new(),
+            DriveUse::Lvm(groups) => groups,
+        };
+        let devices = disk
+            .tree()
+            .filter(|d| matches!(d.kind.as_str(), "disk" | "part"))
+            .map(|d| d.path.as_str())
+            .collect::<Vec<_>>()
+            .join(",");
+        // Query even when lsblk has no cached filesystem signature. Validate
+        // every group before attempting to deactivate any of the active ones.
+        let report = text(
+            "pvs",
+            &[
+                "--readonly",
+                "--devices",
+                &devices,
+                "--reportformat",
+                "json",
+                "-o",
+                "pv_name,pv_uuid,vg_uuid,vg_missing_pv_count,pv_count",
+            ],
+        )?;
+        let report: LvmReport = serde_json::from_str(&report)?;
+        let local = local_groups(&disk, &report.report[0].pv)?;
+        if active.is_empty() {
+            check_disk(&disk)?;
+            return Ok(disk);
+        }
+        if attempt != 0 || !active.iter().all(|id| local.contains_key(id)) {
+            return Err(DRIVE_IN_USE.into());
+        }
+        for group in active {
+            check_disk(&disk)?;
+            let select = format!("vg_uuid={} && vg_missing_pv_count=0", local[&group]);
+            text(
+                "vgchange",
+                &["--devices", &devices, "-an", "--select", &select],
+            )?;
         }
     }
+    Err(DRIVE_IN_USE.into())
 }
 
 fn erase(state: &Discovery, disk: &Device) -> Result<(String, String)> {
@@ -547,7 +600,7 @@ fn execute(request: Request) -> Result<()> {
         mounted_boot = true;
         event("phase", mark("Installing system packages and bootloader"));
         let payload = serde_json::to_vec(&json!({
-            "oem": request.oem, "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
+            "personalization":request.personalization, "oem": request.oem, "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
             "boot_mode": state.mode, "account": request.account,
             "locale": request.locale, "region":request.region, "keyboard_variant":request.keyboard_variant, "keyboard": request.keyboard, "timezone": request.timezone,
             "suites":request.suites, "nvidia":request.nvidia,
@@ -577,7 +630,7 @@ fn execute(request: Request) -> Result<()> {
     };
     let root_cleanup = run("umount", &[target_str], None, "", None);
     if boot_cleanup.is_err() || home_cleanup.is_err() || root_cleanup.is_err() {
-        event("log", "Could not unmount an installation filesystem");
+        event("log", mark("Could not unmount an installation filesystem"));
     }
     let cleanup = boot_cleanup
         .and(home_cleanup)
@@ -642,6 +695,69 @@ mod tests {
             })
             .is_err()
         );
+    }
+
+    #[test]
+    fn inactive_physical_volume_requires_metadata_check() {
+        // Absolute fixture paths let sys_device() resolve the temporary tree with Path::join.
+        // Probe the classifier only. No device nodes or storage commands are involved.
+        let tree = tempfile::tempdir().unwrap();
+        let disk_path = tree.path().join("vda");
+        let pv_path = disk_path.join("vda1");
+        fs::create_dir_all(disk_path.join("holders")).unwrap();
+        fs::create_dir_all(pv_path.join("holders")).unwrap();
+        let disk = Device {
+            path: "/dev/vda".into(),
+            kind: "disk".into(),
+            size: 64 << 30,
+            diskseq: Some(42),
+            major_minor: disk_path.display().to_string(),
+            children: vec![Device {
+                kind: "part".into(),
+                path: "/dev/vda1".into(),
+                fstype: Some("LVM2_member".into()),
+                uuid: Some("physical-volume-A".into()),
+                major_minor: pv_path.display().to_string(),
+                ..Default::default()
+            }],
+            ..Default::default()
+        };
+        let use_state = lvm_holders(&disk).unwrap();
+        assert!(matches!(use_state, DriveUse::Lvm(groups) if groups.is_empty()));
+    }
+
+    #[test]
+    fn all_group_members_must_be_accounted_for_on_the_selected_disk() {
+        let disk = Device {
+            kind: "disk".into(),
+            children: [1, 2]
+                .into_iter()
+                .map(|n| Device {
+                    path: format!("/dev/vda{n}"),
+                    kind: "part".into(),
+                    fstype: Some("LVM2_member".into()),
+                    uuid: Some(format!("pv{n}")),
+                    ..Default::default()
+                })
+                .collect(),
+            ..Default::default()
+        };
+        let pv = |n, group: &str, count: &str, missing: &str| PhysicalVolume {
+            pv_name: format!("/dev/vda{n}"),
+            pv_uuid: format!("pv{n}"),
+            vg_uuid: group.repeat(32),
+            pv_count: count.into(),
+            vg_missing_pv_count: missing.into(),
+        };
+        assert!(local_groups(&disk, &[]).is_err());
+        assert!(local_groups(&disk, &[pv(1, "a", "1", "0")]).is_err());
+        for (count, missing) in [("2", "1"), ("2", "0"), ("1", "")] {
+            assert!(
+                local_groups(&disk, &[pv(1, "a", "1", "0"), pv(2, "b", count, missing)]).is_err()
+            );
+        }
+        let groups = local_groups(&disk, &[pv(1, "a", "2", "0"), pv(2, "a", "2", "0")]).unwrap();
+        assert_eq!(groups.len(), 1);
     }
 
     #[test]
