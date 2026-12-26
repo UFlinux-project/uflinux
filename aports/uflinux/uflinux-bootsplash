@@ -183,21 +183,32 @@ case "${1:-}" in
 			printf 'Handed off %s\n' "${frames:-nothing}" >> "$state/daemon.log"
 			touch "$state/greeter.log" "$state/released"
 		fi
-		# Do not block greetd, which is ordered after this service.
+		# Do not block greetd, which is ordered after this service. The wait is counted
+		# from the moment the display is let go, so it has to cover everything between
+		# that and a greeter on screen: greetd and its session bus, a compositor that
+		# only reaches the handoff at its own plugin start, and a sign-in that reads
+		# fonts and a theme before its first frame, each of them seconds on a slow
+		# disk. The compositor holds its own cover for ten of those seconds.
 		(
-			for _ in $(seq 1 150); do
+			ack=no
+			for _ in $(seq 1 400); do
 				[ -e "$state/started" ] || exit 0
 				if [ -s /run/uflinux-first-frame ]; then
 					role=$(head -c 24 /run/uflinux-first-frame)
 					case "$role" in
 						greeter|oobe|'greeter crossfade'|'oobe crossfade')
 							printf 'Presented %s\n' "$role" >> "$state/daemon.log" ;;
+						*) printf 'First frame said %s\n' "$role" >> "$state/daemon.log" ;;
 					esac
+					ack=yes
 					stop_splash --retain-splash
 					break
 				fi
 				sleep 0.1
 			done
+			# Say so when the greeter let the pixels expire without ever answering,
+			# because the frame that would have crossfaded is gone by the next check.
+			[ "$ack" = yes ] || echo 'No first frame' >> "$state/daemon.log"
 			stop_splash
 			cleanup_handoff
 		) </dev/null >/dev/null 2>&1 &
