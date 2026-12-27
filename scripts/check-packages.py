@@ -35,7 +35,7 @@ required.update({"linux-lts", "xfsprogs", "alpine-conf", "rust", "cargo", "cargo
                  "gtk4.0-dev", "gtk4-layer-shell-dev", "pulseaudio-dev", "openssl-dev", "abuild"})
 required.update({"wlroots0.20-dev", "wayland-protocols", "libseat-dev", "libinput-dev", "pipewire-dev", "clang23-dev", "foot", "grim", "mesa-egl", "xwayland"})
 required.update({"polkit-dev", "eudev-dev", "vulkan-loader-dev", "mesa-dev", "pkgconf",
-                 "ddcutil", "tzdata", "vulkan-loader", "mesa-vulkan-ati"})
+                 "ddcutil", "tzdata", "vulkan-loader", "mesa-vulkan-ati", "mesa-vulkan-swrast"})
 required.update({"bison", "flex", "gawk", "bsd-compat-headers", "gettext-dev", "xz-dev"})
 required.update({"grub-mkfont", "py3-fonttools", "py3-pillow", "rsvg-convert", "libx11-dev", "make"})
 required.update({"tlp", "tlp-openrc", "tlp-udev"})
