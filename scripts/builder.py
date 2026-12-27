@@ -2031,7 +2031,9 @@ class Builder:
         report.mkdir(parents=True, exist_ok=True)
         try:
             with self.verification_services(report):
-                smoke_env = "UFLINUX_TEST_PORTALS=1 " if self.args.arch == "x86_64" else ""
+                smoke_env = f"UFLINUX_TEST_ARCH='{self.args.arch}' "
+                if self.args.arch == "x86_64":
+                    smoke_env += "UFLINUX_TEST_PORTALS=1 "
                 self.chroot("su", "-s", "/bin/sh", "smoke", "-c",
                             smoke_env + "UFLINUX_TEST_CONNMAN_FIXTURE=1 sh -x /project/tests/desktop-smoke.sh")
         finally:
