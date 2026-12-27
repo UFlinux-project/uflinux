@@ -297,6 +297,15 @@ fn capture_virtual_monitor_and_thumbnail() {
 #[test]
 fn thumbnails_fit_the_visible_window_without_borders() {
     use gstreamer_video::{VideoCropMeta, VideoFormat, VideoInfo};
+    // Scaling is library code, so nothing here asks a plugin for anything, and a
+    // build root on an emulated architecture is not a place to trust the loader
+    // that reading a registry of them needs. The variables are set before the
+    // start, which is the only moment they are read.
+    for name in ["GST_PLUGIN_SYSTEM_PATH", "GST_PLUGIN_PATH"] {
+        // SAFETY: this is the only test in the binary that starts GStreamer, and
+        // the environment lock keeps the write clear of any concurrent read.
+        unsafe { std::env::set_var(name, "") };
+    }
     gstreamer::init().unwrap();
     let info = VideoInfo::builder(VideoFormat::Bgrx, 800, 600)
         .build()
@@ -307,14 +316,20 @@ fn thumbnails_fit_the_visible_window_without_borders() {
         (400, 400, (180, 180)),
         (47, 21, (47, 21)),
     ] {
-        let mut data = vec![0u8; info.size()];
-        for y in 12..12 + height {
-            for x in 20..20 + width {
-                let index = ((y * 800 + x) * 4) as usize;
-                data[index..index + 4].copy_from_slice(&[30, 70, 180, 0]);
+        // Filled through a buffer of the kind a frame really arrives in, so the
+        // converter is given memory of the kind it is written to be given.
+        let mut frame = gstreamer::Buffer::with_size(info.size()).unwrap();
+        {
+            let mut buffer = frame.make_mut();
+            let mut map = buffer.map_writable().unwrap();
+            let data = map.as_mut_slice();
+            for y in 12..12 + height {
+                for x in 20..20 + width {
+                    let index = ((y * 800 + x) * 4) as usize;
+                    data[index..index + 4].copy_from_slice(&[30, 70, 180, 0]);
+                }
             }
         }
-        let mut frame = gstreamer::Buffer::from_mut_slice(data);
         VideoCropMeta::add(frame.make_mut(), (20, 12, width, height));
         let (w, h, pixels) = thumbnail(&frame, &info, (320, 180)).unwrap();
         assert_eq!((w, h), expected);
@@ -323,7 +338,13 @@ fn thumbnails_fit_the_visible_window_without_borders() {
     }
 
     let alpha = VideoInfo::builder(VideoFormat::Bgra, 2, 1).build().unwrap();
-    let rgba = gstreamer::Buffer::from_mut_slice(vec![12u8, 39, 42, 87, 0, 0, 0, 0]);
+    let mut rgba = gstreamer::Buffer::with_size(8).unwrap();
+    {
+        let mut buffer = rgba.make_mut();
+        let mut map = buffer.map_writable().unwrap();
+        map.as_mut_slice()
+            .copy_from_slice(&[12, 39, 42, 87, 0, 0, 0, 0]);
+    }
     assert_eq!(
         thumbnail(&rgba, &alpha, (320, 180)).unwrap().2,
         [42, 39, 12, 87, 0, 0, 0, 0]
