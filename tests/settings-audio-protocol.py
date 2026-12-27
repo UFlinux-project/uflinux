@@ -5,6 +5,7 @@ import platform
 from pathlib import Path
 from compositor_control import headless_key, pointer_click, pointer_move, primary_size
 import subprocess
+import sys
 import tempfile
 import time
 import wave
@@ -88,16 +89,42 @@ try:
         # abandoning the rest of the queue.
         try: return [child for child in item if child is not None]
         except Exception: return []
-    def find_control(name):
+    def find_control(name, roles=('button','push button','toggle button','list item')):
         queue=[app for app in pyatspi.Registry.getDesktop(0) if app.name=='uflinux-desktop']
         while queue:
             item=queue.pop(0)
             try:
-                if (item.name==name and item.getRoleName() in ('button','push button','toggle button','list item')
+                if (item.name==name and item.getRoleName() in roles
                         and item.getState().contains(pyatspi.STATE_SHOWING)): return item
             except (RuntimeError,LookupError,AttributeError): pass
             queue.extend(accessible_children(item))
         return None
+    def report(missing):
+        # The control is looked for over the accessibility bus, so say what the bus
+        # holds rather than only that the wait ran out: whether the popup is open at
+        # all, then every name the shell publishes with the state the bus cached for
+        # it. A page that is drawn but reported hidden and a page that really closed
+        # need different fixes, and the run is not repeated often enough to guess.
+        try:
+            status=subprocess.run(['uflinux-desktop','--status'],capture_output=True,text=True,check=True)
+            print('Desktop status: '+status.stdout.strip(), file=sys.stderr)
+        except Exception as error:
+            print(f'Desktop status unavailable: {error}', file=sys.stderr)
+        print(f'Controls the bus reports while waiting for: {missing}', file=sys.stderr)
+        shown=0
+        for app in pyatspi.Registry.getDesktop(0):
+            if app.name!='uflinux-desktop': continue
+            queue=[(app,0)]
+            while queue and shown<200:
+                item,depth=queue.pop(0)
+                try:
+                    name=item.name
+                    if name:
+                        shown+=1
+                        print('  '*depth+f'{item.getRoleName()} {name!r} '
+                              f'showing={item.getState().contains(pyatspi.STATE_SHOWING)}', file=sys.stderr)
+                except (RuntimeError,LookupError,AttributeError): continue
+                if depth<8: queue.extend((child,depth+1) for child in accessible_children(item))
     def wait_control(*names):
         for _ in range(600):
             while GLib.MainContext.default().pending(): GLib.MainContext.default().iteration(False)
@@ -105,6 +132,7 @@ try:
                 item=find_control(name)
                 if item: return item
             time.sleep(.05)
+        report(' or '.join(names))
         raise AssertionError('Missing accessible sound control: '+' or '.join(names))
     def click(item):
         rect=item.queryComponent().getExtents(pyatspi.WINDOW_COORDS)
@@ -117,6 +145,16 @@ try:
     click(wait_control('Choose output device'))
     wait_control('UFLinux-Alternate-Output (selected)')
     headless_key('Escape')
+    if not find_control('Choose output device'):
+        # An injected key reaches the shell only while the menu holds the keyboard.
+        # The click that opened the picker usually gives it the keyboard; where the
+        # compositor left the keyboard with another window, click the page's own
+        # title, which is what a user does to put the keyboard in the menu, and press
+        # Escape again. The pop itself is still what has to happen.
+        header = find_control('Choose output device', ('label', 'static text'))
+        if header:
+            click(header)
+            headless_key('Escape')
     # Escape changes the popup geometry asynchronously. The first two
     # visits exercise real pointer input. For this keyboard/back path,
     # activate the accessible button directly while the popup resizes.
