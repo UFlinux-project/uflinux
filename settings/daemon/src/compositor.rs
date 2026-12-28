@@ -18,6 +18,21 @@ pub struct Service {
 }
 impl Service {
     pub fn call(&self, method: &str, params: Option<&glib::Variant>) -> Result<glib::Variant> {
+        self.call_within(method, params, 2000)
+    }
+
+    /// Ask the compositor something that is answered only once it has done the work.
+    /// A reconfiguration is replied to after every surface of the new layout exists,
+    /// which a compositor that renders in software takes seconds for, and an emulator
+    /// or a panel that needs to re-sync is on top of that. The short timeout of `call`
+    /// is right where the point of the question is to notice a compositor that is not
+    /// answering, and wrong where the compositor is known to be busy.
+    pub fn call_within(
+        &self,
+        method: &str,
+        params: Option<&glib::Variant>,
+        timeout_ms: i32,
+    ) -> Result<glib::Variant> {
         self.bus
             .call_sync(
                 Some(self.interface),
@@ -27,7 +42,7 @@ impl Service {
                 params,
                 None,
                 gio::DBusCallFlags::NO_AUTO_START,
-                2000,
+                timeout_ms,
                 gio::Cancellable::NONE,
             )
             .map_err(|e| e.to_string())

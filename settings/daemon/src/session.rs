@@ -2091,9 +2091,19 @@ impl App {
             .borrow()
             .clone()
             .ok_or(crate::mark("Output management disappeared"))?;
-        if client.apply(configs).await.is_err() {
-            client.apply(layout::fallback(&current)?).await?;
-        }
+        // Whether the compositor answered is not whether it obeyed. The answer is the part
+        // that is late while a layout is being rebuilt, and what the daemon hears about
+        // afterwards is the layout the compositor settled on. Holding the marker because an
+        // acknowledgement is missing left the confirmation sheet counting down forever over
+        // a change that had already happened, and the next apply was refused as well, so the
+        // marker goes either way and the failed write is what the caller is told.
+        let applied = match client.apply(configs).await {
+            Ok(()) => Ok(()),
+            Err(first) => match client.apply(layout::fallback(&current)?).await {
+                Ok(()) => Ok(()),
+                Err(_) => Err(first),
+            },
+        };
         self.clear_display_journal()?;
         self.pending.take();
         {
@@ -2101,7 +2111,7 @@ impl App {
             view.displays.pending = None;
         }
         self.publish();
-        Ok(())
+        applied
     }
 
     async fn restore_displays(self: &Rc<Self>) -> Result<()> {

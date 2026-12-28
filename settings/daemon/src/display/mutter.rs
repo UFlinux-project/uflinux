@@ -9,6 +9,13 @@ type Monitor = (Spec, Vec<Timing>, Props);
 type Logical = (i32, i32, f64, u32, bool, Vec<Spec>, Props);
 type State = (u32, Vec<Monitor>, Vec<Logical>, Props);
 
+/// The worker's round trip to the compositor gets the same budget the caller already
+/// waits on. What the compositor does while it is re-laying-out the seat is the same work
+/// whether the machine is fast or slow, so a call that is answered late is not a call that
+/// will never be answered, and a worker that gives up on it takes output management down
+/// for the rest of the session with it.
+const CHANGE_TIMEOUT_MS: i32 = APPLY_TIMEOUT_SECS as i32 * 1000;
+
 fn variable(props: &Props) -> bool {
     props.get("refresh-rate-mode").and_then(Variant::str) == Some("variable")
 }
@@ -133,7 +140,7 @@ fn request(state: &State, configs: &[OutputConfig], method: u32) -> Result<Varia
 }
 
 fn current(bus: &compositor::Service) -> Result<State> {
-    bus.call("GetCurrentState", None)?
+    bus.call_within("GetCurrentState", None, CHANGE_TIMEOUT_MS)?
         .get()
         .ok_or_else(|| "Invalid Mutter display state".into())
 }
@@ -150,7 +157,19 @@ pub(super) fn worker(
         "MonitorsChanged",
         |bus, changed| {
             if changed {
-                let _ = events.send_blocking(Event::Outputs(outputs(&current(bus)?)));
+                // A refresh the compositor was not ready to answer is reported, not fatal.
+                // The next signal or command reads the state again and the daemon marks
+                // output management available once it does; a worker that gave up here took
+                // output management down for the rest of the session, which is what made a
+                // slow answer permanent.
+                match current(bus) {
+                    Ok(state) => {
+                        let _ = events.send_blocking(Event::Outputs(outputs(&state)));
+                    }
+                    Err(reason) => {
+                        let _ = events.send_blocking(Event::Unavailable(reason));
+                    }
+                }
             }
             while let Ok(Command::Apply(configs, reply, canceled)) = rx.try_recv() {
                 let result = (|| {
@@ -161,7 +180,7 @@ pub(super) fn worker(
                         if canceled.load(Ordering::Acquire) {
                             return Err("Display change canceled".into());
                         }
-                        bus.call("ApplyMonitorsConfig", Some(&args))?;
+                        bus.call_within("ApplyMonitorsConfig", Some(&args), CHANGE_TIMEOUT_MS)?;
                     }
                     Ok(())
                 })();
@@ -296,7 +315,11 @@ mod tests {
                 let outputs = outputs(&state);
                 assert_eq!(outputs[0].name, "Meta-0");
                 let configs: Vec<_> = outputs.iter().map(Output::config).collect();
-                bus.call("ApplyMonitorsConfig", Some(&request(&state, &configs, 0)?))?;
+                bus.call_within(
+                    "ApplyMonitorsConfig",
+                    Some(&request(&state, &configs, 0)?),
+                    CHANGE_TIMEOUT_MS,
+                )?;
                 Ok(false)
             },
         )

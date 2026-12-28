@@ -26,6 +26,18 @@ pub enum Event {
     Outputs(Vec<Output>),
     Unavailable(String),
 }
+
+/// What a display reconfiguration is allowed to take, both in the round trip to the
+/// compositor and in the wait for it. The compositor answers once every surface of the
+/// new layout exists, which is as long as the hardware takes to re-sync and to repaint:
+/// seconds for a compositor that renders in software, longer still while the machine is
+/// also emulating it. Eight seconds was chosen to sit inside the fifteen seconds an
+/// unconfirmed layout is reverted after, but that window is armed when the answer
+/// arrives rather than when the change is asked for, so a layout that is still being
+/// applied at eight seconds is not a compositor that will never answer. The same budget
+/// for both halves is what makes the sentence a user reads the one below instead of a
+/// bus error, and it is what lets the worker survive to take the next change.
+pub(crate) const APPLY_TIMEOUT_SECS: u64 = 20;
 enum Command {
     Apply(
         Vec<OutputConfig>,
@@ -103,7 +115,7 @@ impl Client {
             pin_mut,
         };
         let reply = recv.recv();
-        let deadline = glib::timeout_future(std::time::Duration::from_secs(8));
+        let deadline = glib::timeout_future(std::time::Duration::from_secs(APPLY_TIMEOUT_SECS));
         pin_mut!(reply, deadline);
         match select(reply, deadline).await {
             Either::Left((result, _)) => {

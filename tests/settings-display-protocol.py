@@ -13,24 +13,28 @@ bus = Gio.bus_get_sync(Gio.BusType.SESSION, None)
 name = 'org.uflinux.Settings1'
 path = '/org/uflinux/Settings'
 
+# What the daemon is allowed to take to answer, and what a wait is allowed to take. A
+# display change is answered once the compositor has built every surface of the new
+# layout, and the daemon's own budget for that is the same one the caller is given, so
+# the client has to be the patient half of the pair. The two architectures compiled
+# through qemu-user TCG do that building through an emulator as well, and the layout does
+# reach the same state there, so the patience is a property of the architecture rather
+# than of the call site. A layout the daemon has not confirmed is reverted after fifteen
+# seconds, and the check for that revert asks for the layout the revert restores, so a
+# wait may outlive the window it started in as long as a layout that was reverted from
+# under it is asked for again, which confirm_layout does.
+emulated = platform.machine() in ('riscv64', 'ppc64le')
+read_timeout = 20000 if emulated else 5000
+change_timeout = 90000 if emulated else 30000
+settled = 60 if emulated else 5
+
 
 def state():
-    return json.loads(bus.call_sync(name,path,name,'GetState',None,None,0,5000,None).unpack()[0])
+    return json.loads(bus.call_sync(name,path,name,'GetState',None,None,0,read_timeout,None).unpack()[0])
 
 
 def call(action, connection=bus):
-    return json.loads(connection.call_sync(name,path,name,'Execute',GLib.Variant('(s)',(json.dumps(action),)),None,0,20000,None).unpack()[0])
-
-
-# What a wait is allowed to take. A layout the daemon has not confirmed is reverted
-# after fifteen seconds, and the check for that revert asks for the layout the revert
-# restores, so a wait can outlive the window it started in as long as a layout that
-# was reverted from under it is asked for again, which confirm_layout does. Under
-# qemu-user TCG a software-rendered compositor does the same work as on a machine,
-# through an emulator as well, so the patience is what the architecture needs rather
-# than what a native run has always used.
-emulated = platform.machine() in ('riscv64', 'ppc64le')
-settled = 60 if emulated else 5
+    return json.loads(connection.call_sync(name,path,name,'Execute',GLib.Variant('(s)',(json.dumps(action),)),None,0,change_timeout,None).unpack()[0])
 
 
 def wait(predicate, timeout=None):
@@ -129,7 +133,7 @@ def layout():
     return surfaces,(sorted(drawn) if drawn and all(drawn) else None)
 
 
-def settle(timeout=60):
+def settle(timeout=120 if emulated else 60):
     """Hand the session over only once the output list has gone quiet.
 
     The last apply rebuilds the outputs, and the add/remove pairs it produces
@@ -160,7 +164,7 @@ def settle(timeout=60):
     raise AssertionError('The output layout never settled after the hotplug cycles')
 
 
-def adopted(name, timeout=60):
+def adopted(name, timeout=120 if emulated else 60):
     """Wait until the shell has drawn a named wallpaper for one compositor head.
 
     GDK binds a freshly announced output the moment it sees it, and the head's
