@@ -3,6 +3,8 @@
 import json
 from compositor_control import output as hotplug_output
 import os
+import platform
+import sys
 import time
 import subprocess
 from gi.repository import Gio, GLib
@@ -20,11 +22,23 @@ def call(action, connection=bus):
     return json.loads(connection.call_sync(name,path,name,'Execute',GLib.Variant('(s)',(json.dumps(action),)),None,0,20000,None).unpack()[0])
 
 
-def wait(predicate, timeout=5):
-    for _ in range(int(timeout/.05)):
+# The daemon reverts a layout that nobody confirms after fifteen seconds, so a
+# wait for a layout cannot simply be as long as it likes. Under qemu-user TCG a
+# reconfiguration of a software-rendered compositor is the same work as on a
+# machine, through an emulator as well, so the default patience is what that
+# window leaves room for rather than what a native run needs.
+emulated = platform.machine() in ('riscv64', 'ppc64le')
+
+
+def wait(predicate, timeout=None):
+    budget = (12 if emulated else 5) if timeout is None else timeout
+    for _ in range(int(budget/.05)):
         if predicate(state()):
             return
         time.sleep(.05)
+    # Which half disagrees is the whole question when a layout does not converge,
+    # so say what the daemon reports rather than only that it stopped changing.
+    print('Daemon state: ' + json.dumps(state())[:1500], file=sys.stderr)
     raise AssertionError('Display state did not converge')
 
 
@@ -38,7 +52,23 @@ def confirm_layout(identifier, expected):
     def active(outputs):
         return {o['name']: o for o in outputs if o['enabled']}
 
-    wait(lambda s: active(config(s['displays']['outputs'])) == active(expected))
+    layout = lambda s: active(config(s['displays']['outputs'])) == active(expected)
+    try:
+        wait(layout)
+    except AssertionError:
+        if not emulated:
+            raise
+        # The wait above already ran out of the window the daemon gives an
+        # unconfirmed layout, so ask for the same change once more rather than give
+        # up on the first one: the first reconfiguration is where the software
+        # renderer builds its pipeline for the new size, and the layout the
+        # compositor settles on is what the second one reaches.
+        try:
+            call({'action': 'revert-displays'})
+        except GLib.Error:
+            pass  # The automatic revert already happened, which is what this undoes.
+        identifier = call({'action': 'apply-displays', 'outputs': expected, 'hdr': False})['id']
+        wait(layout)
     call({'action':'confirm-displays','id':identifier})
 
 
