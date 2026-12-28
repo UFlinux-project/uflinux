@@ -22,23 +22,27 @@ def call(action, connection=bus):
     return json.loads(connection.call_sync(name,path,name,'Execute',GLib.Variant('(s)',(json.dumps(action),)),None,0,20000,None).unpack()[0])
 
 
-# The daemon reverts a layout that nobody confirms after fifteen seconds, so a
-# wait for a layout cannot simply be as long as it likes. Under qemu-user TCG a
-# reconfiguration of a software-rendered compositor is the same work as on a
-# machine, through an emulator as well, so the default patience is what that
-# window leaves room for rather than what a native run needs.
+# What a wait is allowed to take. A layout the daemon has not confirmed is reverted
+# after fifteen seconds, and the check for that revert asks for the layout the revert
+# restores, so a wait can outlive the window it started in as long as a layout that
+# was reverted from under it is asked for again, which confirm_layout does. Under
+# qemu-user TCG a software-rendered compositor does the same work as on a machine,
+# through an emulator as well, so the patience is what the architecture needs rather
+# than what a native run has always used.
 emulated = platform.machine() in ('riscv64', 'ppc64le')
+settled = 60 if emulated else 5
 
 
 def wait(predicate, timeout=None):
-    budget = (12 if emulated else 5) if timeout is None else timeout
+    budget = settled if timeout is None else max(timeout, settled if emulated else timeout)
     for _ in range(int(budget/.05)):
         if predicate(state()):
             return
         time.sleep(.05)
     # Which half disagrees is the whole question when a layout does not converge,
-    # so say what the daemon reports rather than only that it stopped changing.
-    print('Daemon state: ' + json.dumps(state())[:1500], file=sys.stderr)
+    # so say what the daemon makes of the outputs rather than only that it stopped
+    # changing. The rest of its state is not what the layout is judged on.
+    print('Daemon displays: ' + json.dumps(state()['displays'])[:1500], file=sys.stderr)
     raise AssertionError('Display state did not converge')
 
 
@@ -58,15 +62,17 @@ def confirm_layout(identifier, expected):
     except AssertionError:
         if not emulated:
             raise
-        # The wait above already ran out of the window the daemon gives an
-        # unconfirmed layout, so ask for the same change once more rather than give
-        # up on the first one: the first reconfiguration is where the software
-        # renderer builds its pipeline for the new size, and the layout the
-        # compositor settles on is what the second one reaches.
+        # The wait above is longer than the window the daemon gives an unconfirmed
+        # layout, so by now the layout may have reverted while the daemon's view of
+        # the outputs was still catching up with the compositor. Ask for the same
+        # layout once more, from a state with nothing pending, and judge the check on
+        # what that reaches: the compositor does settle on the layout, the question is
+        # only whether the daemon has seen it yet.
         try:
             call({'action': 'revert-displays'})
         except GLib.Error:
             pass  # The automatic revert already happened, which is what this undoes.
+        wait(lambda s: s['displays']['pending'] is None)
         identifier = call({'action': 'apply-displays', 'outputs': expected, 'hdr': False})['id']
         wait(layout)
     call({'action':'confirm-displays','id':identifier})
@@ -241,7 +247,7 @@ wait(lambda s:len(s['displays']['outputs'])==len(before) and any(o['enabled'] fo
 # The recovered head can already be visible while the daemon's automatic
 # Wayland transaction is still pending. Wait for it to accept the original
 # layout before introducing another head.
-deadline = time.monotonic() + 10
+deadline = time.monotonic() + (60 if emulated else 10)
 while True:
     try:
         identifier = call({'action':'apply-displays','outputs':before,'hdr':False})['id']
