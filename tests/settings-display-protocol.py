@@ -1,9 +1,8 @@
 #!/usr/bin/env python3
 """Exercise real uflinux-compositor output test/apply/confirmation/rollback, not a display mock."""
 import json
-from compositor_control import output as hotplug_output
+from compositor_control import emulated, output as hotplug_output
 import os
-import platform
 import sys
 import time
 import subprocess
@@ -19,11 +18,10 @@ path = '/org/uflinux/Settings'
 # the client has to be the patient half of the pair. The two architectures compiled
 # through qemu-user TCG do that building through an emulator as well, and the layout does
 # reach the same state there, so the patience is a property of the architecture rather
-# than of the call site. A layout the daemon has not confirmed is reverted after fifteen
-# seconds, and the check for that revert asks for the layout the revert restores, so a
-# wait may outlive the window it started in as long as a layout that was reverted from
-# under it is asked for again, which confirm_layout does.
-emulated = platform.machine() in ('riscv64', 'ppc64le')
+# than of the call site, as `emulated` from the shared driver says. A layout the daemon has
+# not confirmed is reverted after fifteen seconds, and the check for that revert asks for
+# the layout the revert restores, so a wait may outlive the window it started in as long as
+# a layout that was reverted from under it is asked for again, which confirm_layout does.
 read_timeout = 20000 if emulated else 5000
 change_timeout = 90000 if emulated else 30000
 settled = 60 if emulated else 5

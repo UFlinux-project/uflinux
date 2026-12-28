@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Real GTK/UFlinux launcher interactions in the private desktop smoke session."""
 import json
-from compositor_control import mode, scale, screenshot, state as compositor_state, output as hotplug_output, pointer_click, pointer_move, primary_size
+from compositor_control import emulated, mode, scale, screenshot, state as compositor_state, output as hotplug_output, pointer_click, pointer_move, primary_size
 import os
 from pathlib import Path
 import signal
@@ -11,6 +11,12 @@ import sys
 import select
 import pyatspi
 from gi.repository import Gio, GLib
+
+# What one step of driving the launcher is allowed to take, and how long a state it is
+# waiting for has to arrive in. See compositor_control: the patience belongs to the
+# architecture, since an emulated run does the same work more slowly.
+step_timeout = 120 if emulated else 20
+wait_timeout = 60 if emulated else 5
 
 results = Path('/tmp/uflinux-settings-smoke-results')
 results.mkdir(exist_ok=True)
@@ -36,8 +42,8 @@ def command(*args):
             index += 2
         return
     with log.open('a') as stream:
-        subprocess.run(args, check=True, stdout=stream, stderr=stream, timeout=20)
-def wait(predicate, description, timeout=5):
+        subprocess.run(args, check=True, stdout=stream, stderr=stream, timeout=step_timeout)
+def wait(predicate, description, timeout=wait_timeout):
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         while GLib.MainContext.default().pending(): GLib.MainContext.default().iteration(False)
@@ -169,7 +175,7 @@ def stop_search_provider():
 
 def set_start_search(enabled, taskbar_search=None, files=None):
     appearance = json.loads(subprocess.check_output(
-        ['uflinux-settingsctl', 'status'], text=True, timeout=10))['appearance']
+        ['uflinux-settingsctl', 'status'], text=True, timeout=step_timeout))['appearance']
     appearance['desktop']['start_menu_search'] = enabled
     if taskbar_search is not None:
         appearance['desktop']['search'] = taskbar_search
@@ -177,7 +183,7 @@ def set_start_search(enabled, taskbar_search=None, files=None):
         appearance['desktop']['files'] = files
     subprocess.run(['uflinux-settingsctl', 'request'], input=json.dumps({
         'action': 'set-appearance', 'appearance': appearance,
-    }), text=True, check=True, timeout=15)
+    }), text=True, check=True, timeout=step_timeout)
 
 def search_tab(name):
     frame = find('Search', 'frame')

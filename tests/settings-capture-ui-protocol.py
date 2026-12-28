@@ -9,7 +9,13 @@ import time
 
 import pyatspi
 from gi.repository import GLib
-from compositor_control import _request, window as compositor_window
+from compositor_control import _request, emulated, window as compositor_window
+
+# See compositor_control: the patience a step gets belongs to the architecture. A recording
+# overlay that has to be brought up, drawn and torn down again is the same program
+# everywhere, and an emulator is in the way of it on two of the architectures.
+step_timeout = 120 if emulated else 15
+budget_after_start = 400 if emulated else 80
 
 SWITCH_ROLES = ('switch', 'toggle button', 'check box')
 CHECKED = (pyatspi.STATE_CHECKED, pyatspi.STATE_PRESSED)
@@ -17,7 +23,7 @@ CHECKED = (pyatspi.STATE_CHECKED, pyatspi.STATE_PRESSED)
 
 def state():
     return json.loads(subprocess.check_output(['uflinux-settingsctl', 'status'],
-                                              text=True, timeout=15))
+                                              text=True, timeout=step_timeout))
 
 
 def tree():
@@ -147,7 +153,7 @@ print('Screen Capture page controls, switch round-trip and state echo passed')
 def write_capture(value):
     subprocess.run(['uflinux-settingsctl', 'request'], input=json.dumps({
         'action': 'set-screen-capture', 'screen_capture': value
-    }), text=True, check=True, timeout=15)
+    }), text=True, check=True, timeout=step_timeout)
     wait(lambda: state()['screen_capture'] == value, 'Cannot set capture fixture')
 
 try:
@@ -195,7 +201,7 @@ with tempfile.TemporaryDirectory() as testdir:
                 budget = STARTUP
                 wait(lambda: active(capture_control(process, 'Window')), 'Saved Window target was not selected', budget)
                 if not args:
-                    budget = 80
+                    budget = budget_after_start
                     record = wait(lambda: capture_control(process, 'Record'), 'Missing Record toggle')
                     click(record)
                 wait(lambda: active(capture_control(process, 'Window')), 'Recording changed the target', budget)
@@ -204,11 +210,11 @@ with tempfile.TemporaryDirectory() as testdir:
                 start = wait(lambda: capture_control(process, 'Start Recording'), 'Missing recording action')
                 assert not start.getState().contains(pyatspi.STATE_SENSITIVE)
                 click(wait(lambda: capture_control(process, 'Cancel'), 'Missing Cancel button'))
-                assert process.wait(timeout=5) == 0
+                assert process.wait(timeout=step_timeout) == 0
             finally:
                 if process.poll() is None:
                     process.terminate()
-                    process.wait(timeout=5)
+                    process.wait(timeout=step_timeout)
     finally:
         write_capture(before)
 print('Overlay, recording shortcut and explicit Window recording target passed')

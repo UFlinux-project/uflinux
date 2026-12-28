@@ -4,6 +4,7 @@ import subprocess
 import ctypes
 import functools
 import json
+import platform
 import re
 import sys
 import time
@@ -13,6 +14,16 @@ from gi.repository import Gio, GLib
 SHELL = 'org.uflinux.Compositor1'
 REMOTE = 'org.gnome.Mutter.RemoteDesktop'
 CAST = 'org.gnome.Mutter.ScreenCast'
+
+# What the compositor and the recorder are given to answer. A screencast stream appears
+# once the compositor has wired the monitor to PipeWire, and a frame is written once a
+# pipeline has converted and encoded the whole screen. Both are the same work everywhere,
+# and the two architectures built through qemu-user TCG do it through an emulator as well,
+# which is seconds of emulation rather than seconds of desktop. Nothing about the session
+# being tested is slower to be correct, so the patience follows the architecture.
+emulated = platform.machine() in ('riscv64', 'ppc64le')
+STREAM_TIMEOUT_SECS = 60 if emulated else 5
+ENCODE_TIMEOUT_SECS = 180 if emulated else 10
 
 
 @functools.cache
@@ -106,7 +117,7 @@ def _activate_pointer(node):
                              '!', 'video/x-raw', '!', 'fakesink'])
     def close():
         sink.terminate()
-        sink.wait(timeout=5)
+        sink.wait(timeout=STREAM_TIMEOUT_SECS)
     atexit.register(close)
     time.sleep(.35)
     assert sink.poll() is None
@@ -201,7 +212,7 @@ def _node(session, stream, start):
     bus = _bus()
     subscription = bus.signal_subscribe(CAST, CAST+'.Stream', 'PipeWireStreamAdded',
                                         stream, None, 0, added)
-    timer = GLib.timeout_add_seconds(5, loop.quit)
+    timer = GLib.timeout_add_seconds(STREAM_TIMEOUT_SECS, loop.quit)
     try:
         start()
         loop.run()
@@ -220,7 +231,7 @@ def screenshot(path):
         node = _node(session, stream, lambda: _call(CAST, session, CAST+'.Session', 'Start'))
         subprocess.run(['gst-launch-1.0', '-q', 'pipewiresrc', f'path={node}', 'num-buffers=1',
                         '!', 'videoconvert', '!', 'pngenc', '!', 'filesink', f'location={path}'],
-                       check=True, timeout=10)
+                       check=True, timeout=ENCODE_TIMEOUT_SECS)
     finally:
         _call(CAST, session, CAST+'.Session', 'Stop')
 

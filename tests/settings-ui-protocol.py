@@ -2,7 +2,7 @@
 """Operate real GTK controls over AT-SPI and the private Wayland input protocol."""
 import atexit
 import json
-from compositor_control import pointer_click as press_at, window as compositor_window
+from compositor_control import emulated, pointer_click as press_at, window as compositor_window
 import os
 from pathlib import Path
 import select
@@ -41,6 +41,16 @@ def close_keyboard():
     except Exception:
         keyboard.kill(); keyboard.wait(timeout=10)
 atexit.register(close_keyboard)
+# What one step of driving the interface is allowed to take. A pointer command sets up a
+# RemoteDesktop and a ScreenCast session, records a monitor and starts a PipeWire sink
+# before it moves anything, and the interface is read over the accessibility bus; all of
+# that is the same work as on a machine, done through an emulator as well on the two
+# architectures compiled under qemu-user TCG, as `emulated` from the shared driver says.
+# The patience is the architecture's, as the other checks of this suite already concede.
+step_timeout = 120 if emulated else 15
+wait_rounds = 800 if emulated else 80
+
+
 def command(*args):
     if args[0]=='wtype':
         # Keep the device attached across popups and focus changes: see the
@@ -57,13 +67,13 @@ def command(*args):
             keyboard.stdin.write(request+'\n'); keyboard.stdin.flush()
             assert keyboard_reply()=='ok\n','Virtual keyboard request failed: '+request
         return
-    subprocess.run(args,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=15)
-def state(): return json.loads(subprocess.check_output(['uflinux-settingsctl','status'],text=True,timeout=15))
+    subprocess.run(args,check=True,stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,timeout=step_timeout)
+def state(): return json.loads(subprocess.check_output(['uflinux-settingsctl','status'],text=True,timeout=step_timeout))
 def wait(predicate,description):
     # A description can be a function, which is only called when the wait fails:
     # a probe of what the interface looks like has to run then, not before the
     # controls had a chance to appear.
-    for _ in range(80):
+    for _ in range(wait_rounds):
         while GLib.MainContext.default().pending(): GLib.MainContext.default().iteration(False)
         try:
             value=predicate()
