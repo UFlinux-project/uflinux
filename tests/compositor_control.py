@@ -25,6 +25,16 @@ emulated = platform.machine() in ('riscv64', 'ppc64le')
 STREAM_TIMEOUT_SECS = 60 if emulated else 5
 ENCODE_TIMEOUT_SECS = 180 if emulated else 10
 
+# How long one pointer step is given before the next one is sent. A motion and a press
+# sent back to back reach the compositor as one burst, and a press handled in the same
+# round of the input queue as the motion in front of it is routed by where the pointer
+# was before that motion, not where the check aimed it: the press lands on whatever the
+# last click left under the pointer and looks like a press that did nothing. A pointer
+# moved by a hand is never pressed within one repaint of the screen it points at, and an
+# emulated machine takes longer than a machine to finish one, so the gap follows the
+# architecture like the rest of the patience in this suite.
+POINTER_SETTLE_SECS = 3 if emulated else .05
+
 
 @functools.cache
 def _bus():
@@ -119,7 +129,13 @@ def _activate_pointer(node):
         sink.terminate()
         sink.wait(timeout=STREAM_TIMEOUT_SECS)
     atexit.register(close)
-    time.sleep(.35)
+    # The compositor drops an absolute motion that arrives before the stream it is
+    # measured against is recording, and the recorder here is a GStreamer consumer that
+    # has to load its plugins and link the stream first. On an emulated machine that is
+    # seconds of emulation, so a motion sent too early is the one thing a check cannot
+    # retry its way out of: the pointer stays where it started and every later press is
+    # aimed by a position the compositor never accepted.
+    time.sleep(3 if emulated else .35)
     assert sink.poll() is None
 
 
@@ -200,7 +216,7 @@ def _request(request):
                 _notify('PointerButton', '(ib)', {'left': 272, 'right': 273, 'middle': 274}[request['button']], down)
     else:
         raise ValueError(request)
-    time.sleep(.015 if cmd == 'move' else .05)
+    time.sleep(POINTER_SETTLE_SECS if cmd in ('move', 'button') else .05)
 
 
 def _node(session, stream, start):
