@@ -68,7 +68,14 @@ def domain(p):
                          ("uflinux-webbrowser/", "webbrowser")):
         if marker in s:
             return name
-    return "settings-" + p.parent.name
+    # Nothing matched. This script is also copied into the application repositories,
+    # where none of the markers above appear, so say which repository and which po
+    # subdirectory the row came from rather than claiming a settings domain that the
+    # catalog belongs to.
+    parts = Path(s).parts
+    repo = parts[0] if parts else "catalogs"
+    sub = p.parent.name if p.parent.name != "po" else ""
+    return f"{repo}/{sub}" if sub else repo
 
 
 def parse_entries(path):
