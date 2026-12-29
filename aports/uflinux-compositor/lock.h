@@ -293,10 +293,8 @@ static void lock_request(struct wl_client *client, struct wl_resource *manager, 
     wl_resource_set_implementation(resource, &iface, NULL, lock_owner_gone);
     pid_t pid;
     wl_client_get_credentials(client, &pid, NULL, NULL);
-    g_autofree char *path = g_strdup_printf("/proc/%d/exe", pid);
-    g_autofree char *exe = g_file_read_link(path, NULL);
-    if (screen_lock.owner || (g_strcmp0(exe, "/usr/bin/uflinux-lockscreen") &&
-                              g_strcmp0(exe, "/usr/bin/swaylock"))) {
+    if (screen_lock.owner || (!uf_process_is(pid, "/usr/bin/uflinux-lockscreen") &&
+                              !uf_process_is(pid, "/usr/bin/swaylock"))) {
         ext_session_lock_v1_send_finished(resource);
         return;
     }

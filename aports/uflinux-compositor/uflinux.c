@@ -26,6 +26,7 @@
 #include "backends/meta-crtc-mode.h"
 #include "core/meta-workspace-manager-private.h"
 #include "priority.h"
+#include "trust.h"
 #include "../clutter/clutter/pacing.h"
 
 static const char *const scheduler_names[] = {"adaptive", "mutter", "immediate"};
@@ -343,9 +344,7 @@ static void shell_role(MetaWindow *window, GParamSpec *spec, UfPlugin *self)
     const char *title = meta_window_get_title(window);
     if (!meta_window_is_ready(window) || !title || !g_str_has_prefix(title, "uflinux:") ||
         meta_window_get_client_type(window) != META_WINDOW_CLIENT_TYPE_WAYLAND) return;
-    g_autofree char *proc = g_strdup_printf("/proc/%d/exe", meta_window_get_pid(window));
-    g_autofree char *exe = g_file_read_link(proc, NULL);
-    if (g_strcmp0(exe, "/usr/bin/uflinux-desktop")) return;
+    if (!uf_process_is(meta_window_get_pid(window), "/usr/bin/uflinux-desktop")) return;
     g_auto(GStrv) fields = g_strsplit(title, ":", 3);
     if (!fields[2]) return;
     gboolean panel = g_str_has_prefix(fields[1], "panel");
