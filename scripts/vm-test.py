@@ -566,10 +566,15 @@ def wait_handoff(child, live=False, *, overlay=True, state=None, out=None):
             """)
         except RuntimeError:
             # Once the daemon has cleaned its state away the screen is the only
-            # witness left, so record what the greeter actually drew.
-            if state is not None and out is not None:
-                with qmp(state) as request:
-                    request("screendump", {"filename": str(out / "handoff-failure.ppm")})
+            # witness left, so record what the greeter actually drew. A guest that is
+            # too busy to answer its monitor must not become the reason the handoff is
+            # reported as failing, because the reason is already printed above.
+            try:
+                if state is not None and out is not None:
+                    with qmp(state) as request:
+                        request("screendump", {"filename": str(out / "handoff-failure.ppm")})
+            except (OSError, RuntimeError) as error:
+                print("Could not capture the screen of the failed handoff:", error, file=sys.stderr)
             raise
     elif not overlay:
         # A failed SquashFS check still boots live, using the offline APKs.

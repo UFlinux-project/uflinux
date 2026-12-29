@@ -188,10 +188,13 @@ case "${1:-}" in
 		# that and a greeter on screen: greetd and its session bus, a compositor that
 		# only reaches the handoff at its own plugin start, and a sign-in that reads
 		# fonts and a theme before its first frame, each of them seconds on a slow
-		# disk. The compositor holds its own cover for ten of those seconds.
+		# disk. The compositor's share of that is the seconds it holds its cover over a
+		# sign-in it has not seen a frame from, plus the seconds it gives a crossfade it
+		# has already started, both counted from a plugin start that is itself seconds
+		# after this moment, so the wait has to be longer than their sum.
 		(
 			ack=no
-			for _ in $(seq 1 400); do
+			for _ in $(seq 1 550); do
 				[ -e "$state/started" ] || exit 0
 				if [ -s /run/uflinux-first-frame ]; then
 					role=$(head -c 24 /run/uflinux-first-frame)

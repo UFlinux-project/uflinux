@@ -45,7 +45,10 @@ static void boot_clear(void)
 
 static gboolean boot_expired(gpointer data)
 {
-    g_message("Splash handoff: no presented frame before the deadline");
+    // The same deadline covers the two ways a handoff can fail to be seen: no frame
+    // arriving at all, and a fade that the display pipeline never carried away.
+    g_message(boot_fading ? "Splash handoff: the crossfade did not finish before the deadline"
+                          : "Splash handoff: no presented frame before the deadline");
     boot_timeout = 0;
     boot_clear();
     return G_SOURCE_REMOVE;
@@ -104,6 +107,14 @@ static gboolean boot_presented(ClutterStage *stage, ClutterStageView *view, Clut
         return FALSE;
     }
     g_message("Splash handoff: fading the frozen frame away");
+    // The deadline is a wait for a first frame, and there is one by now. A page flip
+    // that takes its time must not retire a crossfade that is already on its way out,
+    // so what is left of that wait is replaced by one that only guards against a
+    // compositor that stops painting mid-fade. It stays short because a cover that
+    // outlives its frame hides a sign-in the person is already looking at, and it
+    // stays under the release service's own wait so the answer is still recorded.
+    g_clear_handle_id(&boot_timeout, g_source_remove);
+    boot_timeout = g_timeout_add_seconds(15, boot_expired, NULL);
     g_signal_connect(boot_cover, "transition-stopped::opacity", G_CALLBACK(boot_finished), stage);
     clutter_actor_save_easing_state(boot_cover);
     clutter_actor_set_easing_duration(boot_cover, 180);
