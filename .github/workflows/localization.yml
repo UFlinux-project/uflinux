@@ -84,15 +84,16 @@ jobs:
           # negotiated past. Repairing the 184 rows this checkout carried is what allowed the floor;
           # the same audit run over docs/, webpage/, store/ and uflinux-files/ is also at zero.
           python3 scripts/localization-script-audit.py --max-foreign 0
-      - name: Report rows too short to be a translation
+      - name: Reject rows too short to be a translation
         run: |
           # A fill pass that truncates a row leaves the first letters of the sentence behind, and,
           # like the wrong-script row above, every other gate accepts it. Length alone cannot see
           # the damage, because what a row has to be long is a property of its script: Chinese and
           # Japanese answer a long English label in three characters, Khmer and Burmese expand it.
           # The audit therefore compares a row with its own script's median and reports a list to
-          # read rather than a proof, so this is a budget and not a ceiling: 135 rows in this
-          # repository are known, 348 of the wider 704 are documentation prose where a short
-          # answer is often honest. Lower the number as the list is worked through; a round that
-          # truncates new rows raises it and has to say so.
-          python3 scripts/localization-truncation-audit.py --max-short 135 .
+          # read rather than a proof. The list is worked through now: what was 704 rows is none,
+          # including the 348 documentation fragments, so the budget is zero and a new truncated
+          # row fails the job rather than joining a backlog. Rows whose source is a key binding or
+          # a hardware acronym were answered with the locale's own wording for that term, so
+          # nothing legitimate is short enough to trip this.
+          python3 scripts/localization-truncation-audit.py --max-short 0 .
