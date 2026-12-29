@@ -2023,10 +2023,10 @@ msgid "Delete layout?"
 msgstr "Тартиб ўчирилсинми?"
 
 msgid "Tile {number}"
-msgstr "Плитка {нўмбер}"
+msgstr "Плитка {number}"
 
 msgid "Divider {number}"
-msgstr "Боʻлинўвчи {нўмбер}"
+msgstr "Боʻлинўвчи {number}"
 
 msgid "Edit Layout"
 msgstr "Жойлашувни таҳрирлаш"
@@ -2589,7 +2589,7 @@ msgid "Missing panel name"
 msgstr "Панел номи йо'қ"
 
 msgid "Unknown panel: {panel}"
-msgstr "Номаʼлўм панел: {панел}"
+msgstr "Номаʼлўм панел: {panel}"
 
 msgid "Desktop is shutting down"
 msgstr "Иш столи ёпилмоқда"
@@ -2767,10 +2767,10 @@ msgid "Next window"
 msgstr "Кейинги ойна"
 
 msgid "Close {title}"
-msgstr "{титле} ойнасини йопиш"
+msgstr "{title} ойнасини йопиш"
 
 msgid "Preview of {title}"
-msgstr "{титле}ни ко'риб чиқиш"
+msgstr "{title}ни ко'риб чиқиш"
 
 msgid "Pause recording"
 msgstr "Ёзувни паузага олиш"
@@ -5844,12 +5844,8 @@ msgstr "Қидиришдан олдин Wi-Fi ни ёқинг"
 msgid "Connection disappeared"
 msgstr "Алоқа йўқолди"
 
-msgid ""
-"ConnMan rejected {key} for {name}. Earlier fields may already have been "
-"applied; review the connection."
-msgstr ""
-"Cоннман {наме} ўчўн {кей} қийматини рад етди. Олдинги майдонлар "
-"аллақачонқо'лланган бо'лиши мўмкин; ўланишни ко'риб чиқинг."
+msgid "ConnMan rejected {key} for {name}. Earlier fields may already have been applied; review the connection."
+msgstr "Cоннман {name} ўчўн {key} қийматини рад етди. Олдинги майдонлар аллақачонқо'лланган бо'лиши мўмкин; ўланишни ко'риб чиқинг."
 
 msgid "Not a networking operation"
 msgstr "Бу тармоқ амали эмас"
@@ -6142,10 +6138,10 @@ msgid "The VPN endpoint is not a valid host name or address"
 msgstr "VPN нуқтаси тўғри хост номи ёки манзил эмас"
 
 msgid "{key} is not a valid value"
-msgstr "{кей} тоʻгʻри қиймат емас"
+msgstr "{key} тоʻгʻри қиймат емас"
 
 msgid "The configuration is missing {required}"
-msgstr "Созламада {реқўиред} йоʻқ"
+msgstr "Созламада {required} йоʻқ"
 
 msgid "Not a VPN action"
 msgstr "Бу VPN амали эмас"
@@ -6232,7 +6228,7 @@ msgid "Invalid monitor request"
 msgstr "Экран сўрови нотўғри"
 
 msgid "Monitor operation failed ({status})"
-msgstr "Монитор оператсийаси бажарилмади ({статўс})"
+msgstr "Монитор оператсийаси бажарилмади ({status})"
 
 msgid "The monitor returned an invalid brightness range"
 msgstr "Экран ёрқинликнинг нотўғри оралиғини қайтарди"
@@ -6248,7 +6244,7 @@ msgid "The monitor does not expose a writable control for this feature"
 msgstr "Экран бу функция учун ёзиш мумкин бўлган бошқарув элементини бермайди"
 
 msgid "The monitor reported {actual} after the write"
-msgstr "Монитор йозишдан кейин {аcтўал} деб хабар берди"
+msgstr "Монитор йозишдан кейин {actual} деб хабар берди"
 
 msgid "Value is outside the supported monitor control range"
 msgstr "Қиймат қўллаб-қувватланадиган экран бошқаруви оралиғидан ташқарида"
@@ -6276,7 +6272,7 @@ msgid "The profile contains a feature that cannot be restored"
 msgstr "Профилда тиклаб бўлмайдиган функция бор"
 
 msgid "VCP {code} is unavailable"
-msgstr "Вcп {cоде} мавжўд емас"
+msgstr "Вcп {code} мавжўд емас"
 
 msgid "A driver operation is already running"
 msgstr "Драйвер амали аллақачон бажарилмоқда"
@@ -6294,7 +6290,7 @@ msgid "The NVIDIA kernel is missing"
 msgstr "NVIDIA ядроси мавжуд эмас"
 
 msgid "The boot kernel {version} has no matching installed modules"
-msgstr "Йўкланўвчи йадро {версион} ўчўн мос оʻрнатилган модўллар йоʻқ"
+msgstr "Йўкланўвчи йадро {version} ўчўн мос оʻрнатилган модўллар йоʻқ"
 
 msgid "Invalid mkinitfs configuration path"
 msgstr "mkinitfs созлама йўли нотўғри"
@@ -6359,10 +6355,10 @@ msgid "The kernel did not report an unlock for this GPU"
 msgstr "Йадро ушбу ГПУ учун блокдан чиқаришни хабар қилмади"
 
 msgid "{executable} rejected the operation"
-msgstr "{ехеcўтабле} оператсийани рад етди"
+msgstr "{executable} оператсийани рад етди"
 
 msgid "{executable} timed out"
-msgstr "{ехеcўтабле} вақти тўгади"
+msgstr "{executable} вақти тўгади"
 
 msgid "No authorization rule is defined for this operation"
 msgstr "Ушбу амал учун рухсат қоидаси белгиланмаган"
@@ -6479,7 +6475,7 @@ msgid "The Ryzen SMU driver is unavailable"
 msgstr "Рйзен SMU драйвери мавжуд эмас"
 
 msgid "{name} is not a configured printer"
-msgstr "{наме} созланган принтер емас"
+msgstr "{name} созланган принтер емас"
 
 msgid "The CUPS test page is missing from this image"
 msgstr "Ушбу образда CUPS синов саҳифаси йўқ"
