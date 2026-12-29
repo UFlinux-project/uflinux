@@ -151,14 +151,23 @@ def network_tabs():
     return labels
 def diagnostics():
     try:
-        network=state().get('network')
+        snapshot=state()
     except Exception as error:
-        network='status failed: '+repr(error)
+        return json.dumps({'status failed':repr(error)})
     try:
         nodes=sorted({(a.getRoleName(),a.name) for a in tree()})
     except Exception as error:
         nodes='tree failed: '+repr(error)
-    return json.dumps({'network':network,'atspi':nodes})
+    # Which applications the accessibility bus reports, because a press that lands on a
+    # window other than the one under test looks exactly like a press that did nothing,
+    # and a session that gained an overlay or switched its display off under the check
+    # shows here before it shows anywhere else.
+    try:
+        apps=sorted(a.name for a in pyatspi.Registry.getDesktop(0))
+    except Exception as error:
+        apps='desktop failed: '+repr(error)
+    return json.dumps({'network':snapshot.get('network'),'displays':snapshot.get('displays'),
+                       'apps':apps,'atspi':nodes})
 
 compositor_window('focus', app_id='org.uflinux.Settings')
 

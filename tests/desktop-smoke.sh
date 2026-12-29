@@ -23,6 +23,17 @@ export XDG_RUNTIME_DIR
 XDG_RUNTIME_DIR=$(mktemp -d)
 chmod 700 "$XDG_RUNTIME_DIR"
 export XDG_CONFIG_HOME="$XDG_RUNTIME_DIR/preferences" XDG_DATA_HOME="$XDG_RUNTIME_DIR/data" XDG_CACHE_HOME="$XDG_RUNTIME_DIR/cache"
+# A session that switches its own display off half way through a check reports a
+# click that never arrived. The panel watches the seat on the idle timers of this
+# policy, and the default one turns the display off after fifteen minutes with no
+# seat input; a check that reads the interface over the accessibility bus injects
+# no seat input at all, so an interface leg that takes longer than that on an
+# emulated architecture ends with the screen dark and the next pointer press
+# swallowed by whatever wakes it. A disposable session is not where the blanking
+# policy belongs, and no check of this suite is about it: say "never" for all of
+# the timers, which is the value the policy uses for a disabled one.
+mkdir -p "$XDG_CONFIG_HOME/uflinux"
+printf '%s\n' '{"ac":[0,0,0,0],"battery":[0,0,0,0]}' > "$XDG_CONFIG_HOME/uflinux/idle.json"
 export GSK_RENDERER=cairo
 # Exercise the default on software rendering, even in the low-memory profile.
 export UFLINUX_PREVIEW_LOW_MEMORY=1
