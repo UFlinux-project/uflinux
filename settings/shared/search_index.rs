@@ -50,6 +50,7 @@ pub const SETTINGS: &[(&str,&str,&str,&str)] = &[
     ("audio", mark("Mute output"), "Mute output", mark("sound speakers")),
     ("audio", mark("Device profiles"), "Device profiles", mark("sound cards output")),
     ("audio", mark("Application volume"), "Applications", mark("mixer stream playback")),
+    ("ai", mark("UFlinux AI"), "UFlinux AI", mark("assistant wizard chat provider model semantic vector folders search cloud local remote")),
     ("power", mark("Battery"), "Battery", mark("charge energy")),
     ("power", mark("Power mode"), "Power mode", mark("saver balanced performance profile tlp")),
     ("power", mark("Power limits"), "Power limits", mark("tdp power cap watt watts cpu gpu rapl")),

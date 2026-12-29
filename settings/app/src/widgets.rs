@@ -40,6 +40,7 @@ const SIDEBAR_SECTIONS: &[(&str, &[&str])] = &[
     (
         mark("System"),
         &[
+            "ai",
             "power",
             "performance",
             "default-apps",
@@ -488,6 +489,7 @@ pub fn page_icon(id: &str) -> &'static str {
         "haptics" => "input-gaming-symbolic",
         "displays" => "video-display-symbolic",
         "audio" => "audio-speakers-symbolic",
+        "ai" => "tools-wizard",
         "power" => "battery-full-symbolic",
         "performance" => "power-profile-performance-symbolic",
         "default-apps" => "application-x-executable-symbolic",

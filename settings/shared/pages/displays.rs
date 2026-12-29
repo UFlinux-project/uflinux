@@ -818,7 +818,7 @@ pub fn brightness(app: &Rc<App>, parent: &gtk::Box, surface: Surface) {
 /// "in 15 seconds" and then sits there for a quarter of a minute is a sentence the
 /// user stops believing, and the promise is the reason the sheet is allowed to
 /// decide for itself if nobody answers.
-fn seconds_left(seconds: u32) -> String {
+pub(crate) fn seconds_left(seconds: u32) -> String {
     glib::dngettext(
         Some("uflinux-settings"),
         "The previous configuration returns automatically in {count} second if you do not confirm.",

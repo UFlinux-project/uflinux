@@ -40,3 +40,6 @@ pub const MAX_REQUEST: usize = 256 * 1024;
 pub const fn mark(text: &str) -> &str {
     text
 }
+
+pub use uflinux_ai_client as ai;
+pub mod assistant;

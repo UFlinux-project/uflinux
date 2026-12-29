@@ -359,7 +359,7 @@ check(glibc_string["sha512"] in musl, "musl must verify the locked glibc-string 
 check(glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
     "musl glibc-string source URL differs from the source lock"
 ))
-for origin in ("uflinux-grub", "musl", "connman", "gpu-screen-recorder", "uflinux-lockscreen", "uflinux-compositor", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
+for origin in ("uflinux-grub", "musl", "connman", "gpu-screen-recorder", "oo7", "key-rack", "uflinux-lockscreen", "uflinux-compositor", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
     recipe_arches = re.search(r'^arch="([^"]+)"$', (ROOT / "aports" / origin / "APKBUILD").read_text(), re.M)
     check(recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix")
 for name, digest in lock["image"]["patches"].items():

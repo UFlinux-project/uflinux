@@ -289,6 +289,9 @@ def check_apps(arch, catalog):
     for _, name, op, wanted in CONSTRAINTS:
         if name in APPS_PACKAGES and not any(satisfies(v, op, wanted) for v in versions[name]):
             outdated.add(name)
+    browser_capabilities = capabilities.get("uflinux-webbrowser", ())
+    if arch in {"x86_64", "aarch64"} and "uflinux-webbrowser-secret-service=1" not in browser_capabilities:
+        outdated.add("uflinux-webbrowser")
     if outdated:
         raise RuntimeError(f"{arch}: publish {', '.join(sorted(outdated))} before assembling images")
     if not any(name.partition("=")[0] == "uflinux-rds-moonlight-session"

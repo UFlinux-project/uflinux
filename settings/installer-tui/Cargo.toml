@@ -6,6 +6,8 @@ rust-version.workspace = true
 license.workspace = true
 
 [dependencies]
+uflinux-ai-client = { path = "../ai-client" }
+serde_json.workspace = true
 uflinux-locale = { path = "../locale" }
 uflinux-installer-core = { path = "../installer-core" }
 libc = "0.2"

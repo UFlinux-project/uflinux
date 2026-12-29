@@ -1,3 +1,5 @@
+#[path = "../../shared/ai_wizard.rs"]
+mod ai_wizard;
 mod app;
 #[path = "../../shared/append.rs"]
 mod append;
@@ -744,7 +746,12 @@ fn render(ui: &Ui) {
                             0 => w.account.name = value,
                             1 => w.account.user = value,
                             2 => w.account.hostname = value,
-                            3 => w.account.password = value,
+                            3 => {
+                                if w.account.password != value && !w.ai.sealed.is_empty() {
+                                    w.ai = Default::default();
+                                }
+                                w.account.password = value
+                            }
                             _ => w.repeat = value,
                         });
                     }

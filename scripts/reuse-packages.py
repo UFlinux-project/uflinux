@@ -49,7 +49,7 @@ import subprocess
 # package is listed too, but its version is the distribution version rather
 # than a lockfile entry, so it only matches on a release tag that reuses an
 # already published release.
-REUSABLE_ORIGINS = ("uflinux-grub", "musl", "connman", "gpu-screen-recorder", "uflinux-lockscreen", "uflinux-compositor",
+REUSABLE_ORIGINS = ("uflinux-grub", "musl", "connman", "gpu-screen-recorder", "oo7", "key-rack", "uflinux-lockscreen", "uflinux-compositor",
                     "uflinux-settings", "uflinux-install", "uflinux-oobe",
                     "simp1e-cursors", "uflinux", "uflinux-nvidia", ananicy_sources.PACKAGE)
 APK_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+~-]*\.apk")

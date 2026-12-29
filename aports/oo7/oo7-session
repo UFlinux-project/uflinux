@@ -1,0 +1,9 @@
+#!/bin/sh
+set -eu
+# Local and remote desktops use private buses. The PAM helper and the login
+# keyring belong to the account, so only one daemon may own them at a time.
+runtime="/run/user/$(id -u)"
+[ -d "$runtime" ] && [ -O "$runtime" ] || exit 1
+umask 077
+exec /usr/bin/flock --nonblock --no-fork --conflict-exit-code 75 \
+	"$runtime/uflinux-oo7.lock" /usr/libexec/oo7-daemon

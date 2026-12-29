@@ -1,5 +1,6 @@
 mod app;
 mod app_drag;
+mod assistant;
 mod auth;
 mod background;
 #[path = "../../start-menu/src/catalog.rs"]

@@ -203,7 +203,9 @@ fn discover() -> Result<Discovery> {
 }
 
 fn validate_request(request: &Request) -> Result<()> {
-    if !request.personalization.valid()
+    if !request.ai.valid()
+        || (request.oem && request.ai.config != uflinux_ai_client::Config::default())
+        || !request.personalization.valid()
         || request.version != VERSION
         || !uflinux_locale::valid(&request.locale)
         || !(request.region == "auto" || uflinux_locale::valid(&request.region))
@@ -600,7 +602,7 @@ fn execute(request: Request) -> Result<()> {
         mounted_boot = true;
         event("phase", mark("Installing system packages and bootloader"));
         let payload = serde_json::to_vec(&json!({
-            "personalization":request.personalization, "oem": request.oem, "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
+            "ai":request.ai,"personalization":request.personalization, "oem": request.oem, "target": target_str, "boot_disk": if state.mode == "uefi" { None } else { Some(&disk.path) },
             "boot_mode": state.mode, "account": request.account,
             "locale": request.locale, "region":request.region, "keyboard_variant":request.keyboard_variant, "keyboard": request.keyboard, "timezone": request.timezone,
             "suites":request.suites, "nvidia":request.nvidia,

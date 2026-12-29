@@ -277,6 +277,65 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
     let state = ui.borrow();
     let w = &state.wizard;
     let tr = |s| translate(s, w.language);
+    if w.mode != Mode::Oem {
+        let group = adw::PreferencesGroup::builder()
+            .title(&tr("UFlinux AI"))
+            .build();
+        let enable = adw::SwitchRow::builder()
+            .title(&tr("Enable AI"))
+            .active(w.ai.config.enabled)
+            .build();
+        let button = adw::ActionRow::builder()
+            .activatable(true)
+            .title(&tr("Set up AI"))
+            .subtitle(
+                w.ai.config
+                    .active()
+                    .map_or("Optional · You can set this up later in Settings", |p| {
+                        &p.provider
+                    }),
+            )
+            .visible(w.ai.config.enabled)
+            .build();
+        button.add_prefix(&gtk::Image::from_icon_name("tools-wizard"));
+        button.add_suffix(&gtk::Image::from_icon_name("go-next-symbolic"));
+        group.add(&enable);
+        group.add(&button);
+        page.append(&group);
+        let weak = Rc::downgrade(ui);
+        enable.connect_active_notify(glib::clone!(
+            #[weak]
+            button,
+            move |row| {
+                button.set_visible(row.is_active());
+                if let Some(ui) = weak.upgrade() {
+                    let mut state = ui.borrow_mut();
+                    state.wizard.ai = Default::default();
+                    state.wizard.ai.config.enabled = row.is_active();
+                    button.set_subtitle("Optional · You can set this up later in Settings");
+                }
+            }
+        ));
+        let weak = Rc::downgrade(ui);
+        button.connect_activated(move |row| {
+            let Some(ui) = weak.upgrade() else { return };
+            let password = ui.borrow().wizard.account.password.clone();
+            let language = ui.borrow().wizard.language;
+            crate::ai_wizard::show(
+                row,
+                Some(password),
+                move |s| translate(s, language),
+                glib::clone!(
+                    #[weak]
+                    row,
+                    move |setup| {
+                        row.set_subtitle(&setup.config.active().unwrap().provider);
+                        ui.borrow_mut().wizard.ai = setup;
+                    }
+                ),
+            );
+        });
+    }
     let summary = label(&w.software_summary());
     summary.add_css_class("dim-label");
     let grid = gtk::FlowBox::builder()

@@ -143,6 +143,8 @@ pub struct Account {
 #[serde(deny_unknown_fields)]
 pub struct Request {
     #[serde(default)]
+    pub ai: uflinux_ai_client::Setup,
+    #[serde(default)]
     pub personalization: Personalization,
     #[serde(default)]
     pub oem: bool,
@@ -273,6 +275,7 @@ impl Discovery {
 }
 
 pub struct Wizard {
+    pub ai: uflinux_ai_client::Setup,
     pub personalization: Personalization,
     pub mode: Mode,
     pub step: usize,
@@ -310,6 +313,7 @@ impl Default for Wizard {
                 .trim()
                 .into(),
             suites: BTreeSet::new(),
+            ai: Default::default(),
             software: Software::default(),
             sizes: Sizes::default(),
             discovery: Discovery::default(),
@@ -456,6 +460,7 @@ impl Wizard {
             return Err(install_msg("I understand the listed disk changes").into());
         }
         Ok(Request {
+            ai: self.ai.clone(),
             personalization: self.personalization,
             oem: self.mode == Mode::Oem,
             version: VERSION,
@@ -613,6 +618,19 @@ impl Wizard {
                     p.layout.name(),
                     THEMES.get(p.theme as usize).unwrap_or(&THEMES[0]),
                     tr(if p.light { mark("Light") } else { mark("Dark") })
+                ),
+            ));
+            rows.push((
+                tr("UFlinux AI"),
+                self.ai.config.active().map_or_else(
+                    || {
+                        tr(if self.ai.config.enabled {
+                            "Set up later"
+                        } else {
+                            "Disabled"
+                        })
+                    },
+                    |p| p.provider.clone(),
                 ),
             ));
             let selected = suites(&self.discovery.arch)

@@ -48,6 +48,6 @@ def refresh(path):
         path.write_text(updated)
 
 
-for origin in ("uflinux", "uflinux-ananicy", "uflinux-grub", "uflinux-install", "uflinux-compositor",
-               "uflinux-rv2-powervr"):
+for origin in ("uflinux", "oo7", "key-rack", "uflinux-ananicy", "uflinux-grub", "uflinux-install", "uflinux-compositor",
+               "uflinux-ai-local", "uflinux-rv2-powervr"):
     refresh(root / "aports" / origin / "APKBUILD")

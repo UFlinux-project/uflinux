@@ -1,0 +1,41 @@
+[package]
+name = "uflinux-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+rust-version = "1.97.1"
+
+[[bin]]
+name = "uflinux-ai-service"
+path = "src/main.rs"
+
+[dependencies]
+uflinux-ai-client = { path = "../ai-client" }
+settings-core.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+libc.workspace = true
+futures-util.workspace = true
+anyhow = "1"
+base64 = "0.22"
+sha2 = "0.10"
+ring = "0.17"
+uuid = { version = "1", features = ["v4"] }
+zeroize = "1"
+tokio = { version = "1", features = ["rt", "macros", "process", "time", "sync", "io-util", "fs"] }
+zbus = {version = "5", default-features = false, features = ["tokio"]}
+rig = { package = "rig-core", version = "=0.47.2", default-features = false, features = ["reqwest", "rustls"] }
+rig-agent = {version = "=0.47.2", default-features = false}
+rig-reqwest = {version = "=0.47.2", default-features = false, features = ["rustls"]}
+turso = { version = "=0.8.4", default-features = false }
+reqwest = {version = "0.13", default-features = false, features = ["json", "rustls", "stream"]}
+scraper = {version = "0.24",default-features = false}
+walkdir = "2"
+image = { version = "0.25", default-features = false, features = ["jpeg","png","webp","gif"] }
+ash = {version = "0.38",default-features = false,features=["loaded"]}
+age = {version = "0.11", default-features = false}
+
+rmcp = { version = "=3.15.0", default-features = false, features = ["server","client","transport-async-rw"] }
+
+[dev-dependencies]
+tempfile = "3"

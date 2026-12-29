@@ -112,3 +112,26 @@
 .floating .dock-strip .panel-task.focused { --panel-fill: transparent; }
 .floating .dock-strip .panel-task:hover { --panel-fill: alpha(currentColor,.09); }
 .floating .dock-strip .panel-task.open > image { --task-dot: currentColor; background-size: 5px 5px; }
+
+/* Align the 16px glyph with the magnifier's 12px inset on both pills. */
+button.search-wand, .panel-strip > button.search-wand {
+    margin: 0 6px;
+    min-width: 28px;
+    min-height: 28px;
+    padding: 0;
+    border-radius: 999px;
+}
+.panel-strip > button.search-wand > image {
+    margin: 0;
+    border-radius: 999px;
+}
+.panel-strip > button.search-box.taskbar-overlay.popup-active + button.search-wand {
+    opacity: 0;
+}
+.uflinux-start-menu #with-wand > entry, .activities #with-wand > entry {
+    padding-right: 38px;
+}
+.uflinux-start-menu #with-wand > entry:dir(rtl), .activities #with-wand > entry:dir(rtl) {
+    padding-left: 38px;
+    padding-right: 12px;
+}

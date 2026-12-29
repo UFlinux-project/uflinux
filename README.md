@@ -66,7 +66,12 @@ uBlock Origin as `uflinux-webbrowser-ublock`, and a codec filter that tells a we
 page only what the machine can really decode, so no separate ad blocker package is
 asked for.
 Firefox uses a streamlined toolbar with horizontal tabs and a hidden
-bookmarks bar; users can change these defaults.
+bookmarks bar. Open **Key Rack** from Start to manage saved passwords and
+app secrets. oo7 unlocks the Login keyring on password sign-in through the
+local greeter, RDP or Moonlight. The Chromium-based UFLinux Web Browser and
+Alpine Chromium use it by default. If you have multiple desktops open under
+one account, the first desktop owns the keyring until it signs out. After that,
+another desktop can open it and may prompt for its password.
 Settings offers TLP Power saver, Balanced and Performance modes. Physical
 power-button actions are configured in Settings and handled by BusyBox acpid.
 Printing and scanning (CUPS, SANE and GNOME Document Scanner) ship installed but

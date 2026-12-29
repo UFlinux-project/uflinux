@@ -25,6 +25,9 @@ Image builds verify the signed `Packages.adb` and filter it to application origi
 This keeps the staged OS packages and exact kernel release authoritative during assembly.
 The temporary application index is signed using a disposable build key.
 Publish new applications before raising minimum desktop dependency versions.
+For the oo7 rollout, publish Hylki with its virtual Secret Service dependency
+before building the image. Publish the revised Chromium-based UFLinux Web
+Browser for x86_64 and aarch64 before assembling the release images.
 
 Kernel packages are fetched from the [kernel releases](https://github.com/UFlinux-project/kernel/releases)
 and are not pinned by tag either: a build resolves the newest release and checks
@@ -90,12 +93,12 @@ the development image key. The import key stays out of the system keyring.
 digest. The override applies only to development ISOs and cannot be combined
 with `--release` or `--device`. Other kernel flavours keep their usual source.
 
-GitHub compiles fourteen portable origins per architecture. These include `connman`,
+GitHub compiles sixteen portable origins per architecture. These include `connman`,
 `gpu-screen-recorder`, `musl`, `uflinux-compositor`, `simp1e-cursors`, `uflinux`,
-`uflinux-install`, `uflinux-oobe`, `uflinux-lockscreen` and `uflinux-settings`, plus
+`uflinux-install`, `uflinux-oobe`, `uflinux-lockscreen`, `uflinux-settings`, `oo7` and `key-rack`, plus
 `uflinux-nvidia` on x86_64 only, since the NVIDIA driver is published for that
 architecture alone, and `uflinux-rv2-powervr` on riscv64. PR/main builds schedule
-fifteen compile jobs on x86_64.
+seventeen compile jobs on x86_64.
 A release tag or a full-matrix manual run schedules one job per architecture and
 origin, with at most eight compile jobs running together.
 Each origin has its own VM, development signing key, timeout and cache. Heavy Rust

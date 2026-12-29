@@ -255,6 +255,136 @@ a vendor sleep hook, and `apk del` takes the drop-in away again. An option left
 enabled with the driver unloaded makes elogind abort the suspend, which is why
 the file belongs to the driver package rather than to the base system.
 
+## AI and semantic search
+
+Choose **Settings → AI** or select the magic wand on the desktop. On a new
+installation the wand opens setup. You can also finish setup in the installer
+or on first boot. Skipping it leaves the wand available and the AI service
+stopped. Turn off **Enable AI** to hide the buttons and stop the worker. Turn
+it back on to use your saved configuration.
+
+| Option | What to provide |
+| --- | --- |
+| Cloud | Choose a chat provider and model. Select **Sign in with ChatGPT** to use an eligible plan, or **OpenAI** for an API key. Other providers use their own key or token. File search is optional. |
+| Remote | Enter an OpenAI-compatible API base URL including `/v1`, a chat model and a multimodal embedding model. The embedding base URL may use another port or path on the same host. Use HTTPS beyond the loopback interface. |
+| Local | Allow the UFlinux AI package and about 4.4 GB of model downloads. Setup tests both models before saving. |
+
+For Cloud, choose **Skip for now** to use chat alone. For file search, use
+the same provider where available, a separate search account, your own
+multimodal server or local Qwen3 VL. The local search download omits Spark.
+Setup tests a short streamed reply and a harmless tool. A model that can
+only reply in text can still chat. In **Settings → AI**, choose **Manage
+usage** to review ChatGPT plan usage.
+
+Local requires a GPU supported by llama.cpp’s Vulkan backend and at least
+4 GiB of device-local memory. Integrated graphics also needs 4 GiB of
+available device-local budget.
+Spark handles chat. Qwen3 VL and its vision projector embed text and pictures.
+Switching tasks can take a moment because only one model is loaded at a time.
+
+### Find a document or photo
+
+1. Open **Settings → AI → Add folder** and select a local folder.
+2. Enable **Text and documents**, **Images**, or both. For Cloud and Remote,
+   the search provider receives the selected content and search queries.
+   The chat provider receives matching filenames and text excerpts when
+   chat uses search. Local search with cloud chat keeps indexing on the
+   device and shares those matches with the chat provider.
+3. Choose the magic wand in desktop search or Files. Try a phrase such as
+   “recipe for chocolate biscuits”. Select the wand again for ordinary search.
+
+Indexing runs when you approve content, when you use AI search, or when you
+choose **Refresh index**. Give a large folder time to finish. A later search
+picks up changes. Hidden files, symbolic links and several sensitive file
+types are skipped. The local index stores paths, file metadata and vectors.
+Remove a folder by selecting its minus button.
+
+### Chat and permissions
+
+Choose the wand on the right of the taskbar search field to open chat.
+On compact taskbars, the wand sits beside the search button. When you
+open search, the wand in the editable field toggles semantic file search.
+
+Start a conversation with **Ctrl+N**. Press **Enter** to send and
+**Shift+Enter** for a new line. Use **Ctrl+F** to search saved titles and
+messages on this device. Choose a result to resume that chat. On small
+screens use the back arrow to browse chats. **F9** switches the sidebar.
+
+For questions about approved documents or photos, the assistant can search
+by meaning. Select **Search files** beside **Tools** to run a search before
+the next message. Expand **Sources** to open a matching file or show its
+folder. A matching photo is a search result. It does not mean the chat
+model has inspected the picture. Other conversations are excluded.
+
+Chat formats Markdown replies as they arrive. Your prompts stay literal.
+Use the copy button above a code block to copy its contents. Numbered
+links below a response show their web addresses before you open them.
+Chat does not automatically download images from replies.
+
+Open **Tools → Visual answers** to try a chart, fact sheet or expandable
+guide. Choose an example to put it in the message field, then edit it
+before sending. Examples start with `/visual`, which uses only this
+message and the model's own knowledge. It skips previous messages and
+disables tool calls for this reply. Your configured provider still receives
+the message.
+
+For a chart or fact sheet based on live readings, ask without the prefix.
+Try “Check my CPU, GPU and power profile and show a fact sheet”.
+
+Use a bar chart to compare amounts or a line chart for values in time
+order. Expand **All values** under a line chart to read each point.
+**Copy data** copies the title and rows as text. Visual answers show what
+the assistant reported at the time. Ask again for current readings.
+
+Ask a question or request an action. Try “Find the
+UFlinux documentation for keyboard shortcuts” or “Show me the current power
+profile”. Review the target of each proposed change before choosing **Allow
+once**. System actions can also ask for your normal authorization.
+
+Select **Tools** in the chat header to browse available controls. Expand a
+category and choose **Use example** to put a question in the message field.
+You can edit it before sending. Try “Set speaker volume to 40 percent” or
+“Which screenshot format am I using?”
+
+You can combine tasks in one message. For example, ask “Check my speaker
+volume, set it to 37%, then change the screenshot format to PNG and verify
+both changes.” Chat checks results between steps. Expand **Tool activity**
+to review each operation. Each change needs its own **Allow once**.
+
+**Verified** means Settings reported the requested value after the change.
+**Could not verify** means the request was accepted but the new value could
+not be confirmed. The agent stops at that point. Check Settings before
+trying again. You can also choose **Stop** to end a run.
+Stopping or denying a later step leaves earlier changes in place.
+
+Check the activity line above the reply. **No tools used** means the assistant
+did not call a system tool. **Request accepted** means the tool accepted the
+request. Some jobs, such as a package update, can still be in progress.
+**Deny** ends the request. A later change needs a new approval.
+
+For Cloud and Remote, review the prompt before sharing device information.
+Access to files follows your folder settings. Account credentials, pairing
+codes and some advanced changes still require the corresponding app.
+
+To try a display mode, ask “Switch my resolution to 1920 × 1080 at 60 Hz”.
+The agent stops at the preview so you can select the monitor and mode.
+Select **Change resolution…**, review the selection, and choose
+**Preview**. Choose **Keep settings** to save it or **Revert** to go back.
+If you do nothing for 15 seconds, Settings restores the previous mode.
+
+To share a browser page, ask AI to read a tab. Choose a regular tab in the
+browser and confirm. Only that page is shared. A new navigation, closing the
+tab or chat, or five minutes passing ends access. Private tabs are excluded.
+Page text may contain personal information.
+
+New setups save completed conversations locally. Existing opt-outs stay
+off. Choose **Enable history** in a new chat to start saving. Use a chat's
+menu to rename or delete it. Turning off **Save chat history on this device**
+lets you keep earlier chats hidden or delete them. Switching the chat
+provider, account or model clears saved conversations. Changing only the
+search provider preserves chats and resets folder permissions. Turning off
+AI keeps downloaded models and local data.
+
 ## Services and authorization
 
 The session Settings service runs inside `uflinux-desktop`. A sleeping Wayland

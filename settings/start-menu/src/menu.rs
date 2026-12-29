@@ -25,6 +25,8 @@ enum Row {
 }
 
 struct SearchUi {
+    bar: gtk::Overlay,
+    semantic: gtk::ToggleButton,
     entry: gtk::SearchEntry,
     status: gtk::Label,
     retry: gtk::Button,
@@ -749,7 +751,10 @@ impl Menu {
                 .get_or_init(|| Rc::new(DedicatedSearch::new(self)))
                 .clone()
         });
+        let (bar, semantic) = crate::assistant::search_bar(&entry);
         let search = Rc::new(SearchUi {
+            bar,
+            semantic,
             entry,
             status,
             retry,
@@ -765,7 +770,14 @@ impl Menu {
             .insert_child_after(&search.status, Some(&self.error));
         self.left
             .insert_child_after(&search.retry, Some(&search.status));
-        self.left.append(&search.entry);
+        self.left.append(&search.bar);
+        let weak = self.me.clone();
+        let source = Rc::downgrade(&search);
+        search.semantic.connect_toggled(move |_| {
+            if let (Some(menu), Some(search)) = (weak.upgrade(), source.upgrade()) {
+                menu.query(&search);
+            }
+        });
 
         let file_group = |object: &glib::Object| {
             matches!(
@@ -889,10 +901,10 @@ impl Menu {
         self.selection.set_model(Some(&self.store));
         self.view
             .update_property(&[gtk::accessible::Property::Label(&tr("Applications"))]);
-        if search.entry.parent().as_ref() == Some(self.root.upcast_ref()) {
-            self.root.remove_overlay(&search.entry);
+        if search.bar.parent().as_ref() == Some(self.root.upcast_ref()) {
+            self.root.remove_overlay(&search.bar);
         } else {
-            self.left.remove(&search.entry);
+            self.left.remove(&search.bar);
         }
         self.left.remove(&search.status);
         self.left.remove(&search.retry);
@@ -984,8 +996,10 @@ impl Menu {
         search.indexed.set_text(
             &search.entry.text(),
             crate::start_search::Options {
-                apps: scope.as_deref() != Some("files"),
-                files: prefs.files && scope.as_deref() != Some("apps"),
+                semantic: search.semantic.is_active(),
+                apps: !search.semantic.is_active() && scope.as_deref() != Some("files"),
+                files: search.semantic.is_active()
+                    || prefs.files && scope.as_deref() != Some("apps"),
                 content: prefs.content,
                 hidden: prefs.hidden,
             },
@@ -1505,7 +1519,7 @@ impl Menu {
             glib::Propagation::Stop
         });
     }
-    fn place_entry(&self, entry: &gtk::SearchEntry, overlay: bool, offset: i32, column_width: i32) {
+    fn place_entry(&self, entry: &gtk::Overlay, overlay: bool, offset: i32, column_width: i32) {
         let moved = entry.parent().as_ref() == Some(self.root.upcast_ref()) && !overlay
             || entry.parent().as_ref() == Some(self.left.upcast_ref()) && overlay;
         if moved {
@@ -1533,8 +1547,11 @@ impl Menu {
         } else {
             gtk::Align::Fill
         });
-        if moved && self.window.is_visible() {
-            entry.grab_focus();
+        if moved
+            && self.window.is_visible()
+            && let Some(field) = entry.child()
+        {
+            field.grab_focus();
         }
     }
     pub fn monitor_connector(&self) -> Option<glib::GString> {
@@ -1624,7 +1641,7 @@ impl Menu {
                 self.show_details();
             }
             controls.fit_filters(if wide { column_width } else { card_width - 24 });
-            self.place_entry(&search.entry, overlay, offset, column_width);
+            self.place_entry(&search.bar, overlay, offset, column_width);
         }
         if let Some(surface) = self.window.surface() {
             crate::popup::set_input_region(

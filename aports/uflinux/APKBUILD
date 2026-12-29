@@ -28,7 +28,7 @@ source="https://distfiles.alpinelinux.org/distfiles/edge/greetd-0.10.3.tar.gz
 	uflinux-motd.initd fastfetch-motd.jsonc leaf-ubuntu-mono.txt
 	uflinux-bootsplash uflinux-initramfs-init uflinux-initramfs-splash uflinux-storage storage-monitor.c uflinux-plymouth.files uflinux-driver.modules kms.modules scsi.modules uflinux-splash.initd uflinux-splash-stop.initd LICENSE uflinux-session uflinux-compositor uflinux-rv2-graphics uflinux-prompt.sh uflinux-autostart uflinux-wait-pipewire uflinux-lock uflinux-bluetooth.initd uflinux-bluetooth-hotplug 61-uflinux-bluetooth.rules uflinux-printing-sync
 	uflinux-live.initd uflinux-live-console uflinux-live-session uflinux_setup.py uflinux-device.initd uflinux-zram.initd uflinux-zram.confd uflinux.desktop uflinux-logo.svg artwork-NOTICE
-	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js
+	gtk-settings.ini flathub.flatpakrepo flatpark.flatpakrepo uflinux-mimeapps.list uflinux-alpine-package.xml 90-uflinux.gschema.override 45-uflinux-fonts.conf firefox-defaults.js uflinux-chromium.conf
 	uflinux-portals.conf greetd-installed.toml greetd-live.toml greetd.pam
 	connman.conf connman.confd iwd.conf uflinux-network-init uflinux-connman.conf uflinux-2026.ec384.pub
 	uflinux-sysctl.conf uflinux-fq-codel.conf uflinux-bfq.rules uflinux-device-names.awk
@@ -175,6 +175,7 @@ package() {
 	# while anyone who later installs Alpine's firefox gets the same defaults.
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox/browser/defaults/preferences/uflinux.js"
 	install -Dm644 "$srcdir/firefox-defaults.js" "$pkgdir/usr/lib/firefox-esr/browser/defaults/preferences/uflinux.js"
+	install -Dm644 "$srcdir/uflinux-chromium.conf" "$pkgdir/etc/chromium/uflinux-keyring.conf"
 	install -Dm644 "$srcdir/45-uflinux-fonts.conf" "$pkgdir/etc/fonts/conf.d/45-uflinux-fonts.conf"
 	install -Dm644 "$srcdir/flathub.flatpakrepo" "$pkgdir/usr/share/flatpak/remotes.d/flathub.flatpakrepo"
 	install -Dm644 "$srcdir/flatpark.flatpakrepo" "$pkgdir/usr/share/flatpak/remotes.d/flatpark.flatpakrepo"
@@ -259,7 +260,7 @@ defaults() {
 	# directories, so etc/conf.d is named per-file: amoving the directory
 	# here would delete etc/conf.d/uflinux-zram before the later zram()
 	# split can claim it.
-	amove etc/fonts etc/rc.conf.d etc/xdg etc/gtk-3.0 etc/gtk-4.0 etc/greetd etc/pam.d etc/connman etc/iwd etc/conf.d/connman usr/bin \
+	amove etc/fonts etc/rc.conf.d etc/xdg etc/gtk-3.0 etc/gtk-4.0 etc/greetd etc/pam.d etc/chromium etc/connman etc/iwd etc/conf.d/connman usr/bin \
 		etc/sysctl.d/60-uflinux.conf usr/lib/udev/rules.d usr/lib/modules-load.d \
 		etc/profile.d/30-uflinux-prompt.sh \
 		etc/init.d/uflinux-motd etc/runlevels/boot/uflinux-motd usr/share/uflinux/motd \
@@ -287,7 +288,7 @@ desktop() {
 	depends="desktop-file-utils uflinux-release=$pkgver-r$pkgrel uflinux-defaults=$pkgver-r$pkgrel uflinux-bootsplash-openrc=$pkgver-r$pkgrel
 		uflinux-zram=$pkgver-r$pkgrel python3
 		swaylock swayidle brightnessctl playerctl xdg-user-dirs flatpak libnotify uflinux-desktop>=0.1.0-r104 uflinux-settings uflinux-screencapture gpu-screen-recorder
-		xdg-desktop-portal ptyxis loupe htop gnome-text-editor amberol papers
+		xdg-desktop-portal oo7>=0.7.3_p20261210-r0 key-rack ptyxis loupe htop gnome-text-editor amberol papers
 		snapshot gnome-calculator gnome-characters gnome-font-viewer
 		fragments celluloid gnome-disk-utility file-roller
 		udisks2 libblockdev dosfstools exfatprogs ntfs-3g ntfs-3g-progs e2fsprogs e2fsprogs-extra
@@ -313,7 +314,7 @@ desktop() {
 	depends="$depends $vaapi_drivers"
 	# Desktop applications from the apps repository that uflinux-release subscribes to.
 	depends="$depends uflinux-files>=0.1.0-r53 uflinux-files-desktop>=0.1.0-r53 uflinux-files-searchd uflinux-software>=0.1.0-r30
-		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center hylki"
+		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center hylki>=2.3.2-r1"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
 	depends="$depends sshfs fuse3 rclone poppler-utils unzip fwupd vulkan-tools"
@@ -450,7 +451,7 @@ b5af280d82e376cfd2ac743f89ace033c68f1c8e18c2769faf85c0ba313e0504577947b42be7e633
 7059ae90b1368d64aecd3fe9692f8a0f43328da44806d2572e67a1845ecb9d6ab6dbd02cab526393263115a7c61deaf72b749ff20a8e404abc1a48476d50fd03  uflinux-splash-stop.initd
 d361e5e8201481c6346ee6a886592c51265112be550d5224f1a7a6e116255c2f1ab8788df579d9b8372ed7bfd19bac4b6e70e00b472642966ab5b319b99a2686  LICENSE
 079b17c986d2998ed9bd4a57b2e195f48fdfc5ad5b07ea864116567c2a62dc8677f02421405bf5c75c572b4f16fc6c9e197954a83964fc5e5966b69faf916b00  uflinux-session
-7958fbad07d9df472c8f946303bdd9e666d101366c42ea61f9558ff42ac78c42edec013843e8e7bcf189922196b0de26a9926a52386a2e21693854e00c2de91e  uflinux-compositor
+9e0df7c8e02661e13f3417ef38299d4696e1c2eb8720cc76fd636f497ce1050b3af1b2daa8ff43e9f24522f4993dbafaef1877ed2745703e9e834eed48c305f3  uflinux-compositor
 754114aa698cc0da9f75ed11d8b3941dc319a0a933f028174e0e6c56a9771903ecf930bbe3d2133060984a6d1213c6a32aba7f5512505da92cd5c13efb1c0e95  uflinux-rv2-graphics
 6f63af7e1354355c53e4ed1719e7f863aea26a1c62c67d4576331adeb68ee663967746a0594b3dd192955e6933782bd7093b73f2a4f1bb8502d0403a864276b7  uflinux-prompt.sh
 d09b329b9ee2f663dbd2c9d73d398fb23b33f78121042b4e5aae486ec008d96763abc64b16ffc9cd58e349ee972450b79831f527f0e769f700ee67906996135c  uflinux-autostart
@@ -463,7 +464,7 @@ b78e5c0b78e282e7a46e6aff15bd41ecf0f8b807d1e0a838eaae9c19486cc6b2ab0e7203e4544e0e
 8a8137b92aca40f6309ac9cb5cb4c352846a7e0bcb142c22a5dcfab78dc3a5cc8f56e2ebcf5e0c7ab2b8e478f8d6fc350aa6200b74ee2d310f1a02801a5a8516  uflinux-live.initd
 a396a541c635eb04ec4d52be172d72f30879d48a50e0c3e1fd72a84a0473737c85a184e6cc1ccfc46bd679f987dfd4cc0edb3c646aa4496db74de8c724aa8aac  uflinux-live-console
 4ef46a401263f3aee10dcfe772b302f7e5264d45488dcf8df672658cf939ff4cd34d0c7e1b2d9e70adce469e3b9c3a2710e6f5f0318dc043f47fcffc0f48e7d8  uflinux-live-session
-445dbccb9efe059e1d63f186e4ab71561023e75323fd1f1ef5d3fe60ea7e1427de96f179d1ff4096a849aeef6f2a6e821d818a5ded1ed97665befb814a35cc9e  uflinux_setup.py
+e78f644a5ae31465103c934b5d26abc4439cd91538825a631853a0432bd2104b527a63115bb178a76e412f32e6f8acf9c54e98d462c75972657c4137425d56e9  uflinux_setup.py
 d755cce2e951c6d67229873b41a77c26a069018e226e22c9f5ba30e168756019a2cfed0cfb35472c23b4bb0a4202742a06e369aad164b15f69e002ebef60e4a9  uflinux-device.initd
 13467747aab4284908f96ce0ceeca8bd825856f719c3b88b53e082e297234f57ea9980d2aabe1bd8b6837f2f28a8045f5f4d1204cc803595c15ae60fa75f1e94  uflinux-zram.initd
 3eb4ad627e4065fd14512b7894261f04155e904db79d8398faf8869083919ed30eaa726f870f48cb302a8467733658afae50fe7c60e55a127f4cfd93e1235436  uflinux-zram.confd
@@ -478,7 +479,8 @@ c695c493550386d622db35d800616b5c7c748a2ec0907ac0dc3606d00aa682844115f757094ec346
 a8be21412137b65183355d94bd62103e1a0403b3f8d38705520dd03ff880f7bd083d735c20d1fb0686586502646e32bc490903dac7bf5229aeec0b6577c0474d  90-uflinux.gschema.override
 0233ac359f17c3ee19aa4cf6983216f821ab0f78660a0f3ff3f105139695cd10639163731ee99c2748d182daef1d6027e478e1587f639b5dfef05736e12c1a0a  45-uflinux-fonts.conf
 e66c6e8e3c9381090221eb26517651c62dae180f1df7afac010d9e900da1e552fa22aa7b759724ad1a12592c50a44c119f0ed2103baacc3befa381fdeaa5096c  firefox-defaults.js
-a1b6af3ca590d7b597b019a6d89d00833b51fbe09a61eb8c7f9d8e5881d2ddb56b7cdf267bd80277126dda4349ae2655b7e42a60ede267ecff7e06aa178537d5  uflinux-portals.conf
+2d31f37c3c3534414056d15d868f5c3bf9a83c34fc5f376a3223c381e3c853c3ccead4beecd3cee65439567a38ce00032956a8ec437c8945ac644bd55f524824  uflinux-chromium.conf
+b8d70d89c6a34115dd5185edcd081cc48e3862aaea975f45ed279ea3f237a73854ab7ffbe3f8c4e6154c3ec35c18dd28687c5b5a98eaf0fbf08a48d226cfb5b4  uflinux-portals.conf
 500f2d053dca7bad561db6243ea4dae415297d0d2fa6f013eb7c8da0e8f514941fffa7fc0433a614fcd44ab19848f920b7d07fbffdb8ecfe5076a43b94642fa5  greetd-installed.toml
 8e62b096b1fd9fbdff19d48c1fc6448b186abaa22708d65da0d4c80c45f2eeac305eeea95dc290ac5e7791a1429a7cb4699b95f4372e6dba588712ee96ef07b7  greetd-live.toml
 bbf0435b3dba10dc9950f1db4cf1e19ef99d445d1f23a2ca8fc0163007fa860ec405d9f92c9ac05f6a9dd72028b8fc7e0f6d8dfc492acc0850df806672093f73  greetd.pam

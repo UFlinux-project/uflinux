@@ -27,6 +27,8 @@ gtk = { package = "gtk4", version = "0.11", features = ["v4_12"] }
 adw = { package = "libadwaita", version = "0.9", features = ["v1_9", "gtk_v4_20"] }
 gtk4-layer-shell = "0.8"
 gdk-pixbuf = "0.22"
+pulldown-cmark = { version = "0.13", default-features = false }
+sourceview5 = "0.11"
 
 [build-dependencies]
 cc = "1"

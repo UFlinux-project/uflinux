@@ -16,6 +16,12 @@ has_only_simpledrm() (
 )
 
 : "${XDG_RUNTIME_DIR:?A login session is required}"
+# Consume PAM's short-lived login handoff on the private desktop bus before
+# renderer startup. A slow keyring or another owner must never block sign-in.
+if [ -x /usr/libexec/oo7-session ]; then
+    gdbus call --session --timeout 30 --dest org.freedesktop.DBus --object-path /org/freedesktop/DBus \
+        --method org.freedesktop.DBus.StartServiceByName org.freedesktop.secrets 0 >/dev/null 2>&1 &
+fi
 export UFLINUX_COMPOSITOR=mutter UFLINUX_COMPOSITOR_PID=$$
 export QT_QPA_PLATFORM="${QT_QPA_PLATFORM:-wayland;xcb}" XCURSOR_THEME="${XCURSOR_THEME:-simp1e-cursors-adw-dark}"
 # Never source arbitrary shell input as keyboard settings.

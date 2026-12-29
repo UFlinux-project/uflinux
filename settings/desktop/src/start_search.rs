@@ -87,6 +87,7 @@ pub struct Results {
 
 #[derive(Clone, Copy, PartialEq, Default)]
 pub struct Options {
+    pub semantic: bool,
     pub apps: bool,
     pub files: bool,
     pub hidden: bool,
@@ -205,7 +206,7 @@ impl Search {
         state.files.pending = options.files;
         let weak = Rc::downgrade(self);
         state.timer = Some(glib::timeout_add_local_once(
-            Duration::from_millis(120),
+            Duration::from_millis(if options.semantic { 550 } else { 120 }),
             move || {
                 if let Some(search) = weak.upgrade() {
                     search.query.borrow_mut().timer.take();
@@ -255,6 +256,18 @@ impl Search {
             }
             let opts = search.query.borrow().options;
             let apps = matches!(index, Index::Apps);
+            if !apps && opts.semantic {
+                let body = serde_json::json!({"method":"search","text":text,"page_size":PAGE_SIZE});
+                let result = settings_core::assistant::call(body).await;
+                if !call.is_cancelled() {
+                    search.finish(
+                        index,
+                        &call,
+                        result.ok().and_then(|raw| decode((raw,).to_variant())),
+                    );
+                }
+                return;
+            }
             let prepare = async {
                 let bus = search.connection().await.ok()?;
                 let state = Self::prepare(&bus, apps, !apps).await?;

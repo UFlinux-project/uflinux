@@ -200,6 +200,8 @@ struct Surface {
     geometry_watch: Option<glib::SignalHandlerId>,
     popup_buttons: Vec<(&'static str, gtk::Button)>,
     search: gtk::Button,
+    search_area: gtk::Overlay,
+    wizard: gtk::ToggleButton,
     search_label: gtk::Label,
     overview: gtk::Button,
     desktop: gtk::Button,
@@ -277,6 +279,29 @@ impl Surface {
             Layout::Gate => true,
             _ => p.search != 2,
         });
+        let inside = wide && self.search.get_visible();
+        self.search_area.set_visible(self.search.get_visible());
+        if let Some(controls) = self.search_area.parent().and_downcast::<gtk::Box>() {
+            let placed = self.wizard.parent().as_ref() == Some(self.search_area.upcast_ref());
+            if inside && !placed {
+                controls.remove(&self.wizard);
+                self.wizard.set_halign(gtk::Align::End);
+                self.wizard.add_css_class("search-wand");
+                self.search_area.add_overlay(&self.wizard);
+            } else if !inside && placed {
+                self.search_area.remove_overlay(&self.wizard);
+                self.wizard.remove_css_class("search-wand");
+                self.wizard.set_halign(gtk::Align::Center);
+                controls.insert_child_after(&self.wizard, Some(&self.search_area));
+            }
+        }
+        self.wizard.set_child_visible(self.search.get_visible());
+        self.search_label
+            .set_margin_end(if inside && self.wizard.get_visible() {
+                32
+            } else {
+                0
+            });
         self.search_label.set_visible(wide);
         if let Some(content) = self.search.child() {
             content.set_valign(if wide {
@@ -1542,7 +1567,30 @@ impl Panel {
                 app.open_menu(&output, true)
             }
         });
-        controls.append(&search);
+        let search_area = gtk::Overlay::new();
+        // Retain the direct-child button styling of the original panel strip.
+        search_area.add_css_class("panel-strip");
+        if edge.vertical() {
+            search_area.add_css_class("side");
+        }
+        search_area.set_child(Some(&search));
+        controls.append(&search_area);
+        let wizard = crate::assistant::wizard(true);
+        wizard.connect_visible_notify(glib::clone!(
+            #[weak]
+            search_area,
+            #[weak]
+            search_label,
+            move |button| {
+                let inside = button.parent().as_ref() == Some(search_area.upcast_ref());
+                search_label.set_margin_end(if inside && button.get_visible() {
+                    32
+                } else {
+                    0
+                });
+            }
+        ));
+        controls.append(&wizard);
         if let Some(menu) = &global_menu {
             controls.append(&menu.root);
         }
@@ -2078,6 +2126,8 @@ impl Panel {
             geometry_watch: None,
             popup_buttons,
             search,
+            search_area,
+            wizard,
             search_label,
             overview,
             desktop,

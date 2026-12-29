@@ -282,6 +282,32 @@ def suite_command(name, arch):
     return ["apk", "--timeout", "25", "--progress", "--cache-predownload", "add", *packages]
 
 
+def seed_ai(root, request):
+    """Import under the owner's uid. Only encrypted setup data crosses the installer boundary."""
+    setup = request.get("ai")
+    if not setup or setup["config"] == {"enabled": True, "profile": None}:
+        return
+    account = request["account"]
+    user = account["user"]
+    profile = setup["config"].get("profile") or {}
+    prefix = [] if root == Path("/") else ["chroot", str(root)]
+    if "Local" in (profile.get("provider"), profile.get("embedding_provider")):
+        run(*prefix, "apk", "add", "uflinux-ai-local")
+    # Keep secrets out of argv, environment, logs and the installation journal.
+    # su sets the owner's primary and supplementary groups, including render.
+    command = """umask 077
+    XDG_RUNTIME_DIR=$(mktemp -d) || exit 1
+    export XDG_RUNTIME_DIR
+    trap 'rm -rf "$XDG_RUNTIME_DIR"' EXIT
+    unset DBUS_SESSION_BUS_ADDRESS GNOME_KEYRING_CONTROL
+    dbus-run-session -- /usr/libexec/uflinux-ai-service --import
+    """
+    run(*prefix, "su", "-s", "/bin/sh", user, "-c", command,
+        input=json.dumps({"password": account["password"], "setup": setup}),
+        env={"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "HOME": "/home/" + user},
+        stdout=subprocess.DEVNULL)
+
+
 def seed_appearance(root, request):
     """Pass only the validated non-secret choices to the new user's first login."""
     choice = request.get("personalization")

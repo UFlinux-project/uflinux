@@ -23,7 +23,41 @@
     "glibc_string_version": "2.43.1",
     "source_date_epoch": 1792597816
   },
+  "uflinux-ai-local": {
+    "version": "1.2.0"
+  },
+  "oo7": {
+    "version": "0.7.3_p20261210"
+  },
+  "key-rack": {
+    "version": "0.6.0"
+  },
   "sources": {
+    "oo7": {
+      "url": "https://codeload.github.com/linux-credentials/oo7/tar.gz/be38822ac08b6fd64c60de1f61dc7921490f2fff",
+      "filename": "oo7-be38822ac08b6fd64c60de1f61dc7921490f2fff.tar.gz",
+      "sha512": "2475625a9048d93100cd711c9d101bdf0cc93b31c00041c24f93858a4c18318c66cafadf5256ff71717aa5be9072873044b502d2fdfe29a54da2f69b657bb70f"
+    },
+    "oo7-item-index": {
+      "url": "https://github.com/linux-credentials/oo7/commit/564c2cee437854b6f2ddd0fde857c1b1ec5c152f.patch",
+      "filename": "item-index.patch",
+      "sha512": "0477a1aa14c8de52326f4a99ad3ac1a0c35b41106d50456dc0b1395293e1993a318abdda151ce75bef4b5513545e4d76833098bd00ec9378d6d1807410b7652e"
+    },
+    "oo7-delete-one-item": {
+      "url": "https://github.com/linux-credentials/oo7/commit/e1e763ea64d52edad962fe61976fec3b8a2dbaa3.patch",
+      "filename": "delete-one-item.patch",
+      "sha512": "63907604b85b6a8006f022c09aba519ca3d9ac403b6f7ee7182cfc6bcf1305c349cecffce9985b341fa93a9eff191a483e8a8119f87e41613f67e9ff2473b964"
+    },
+    "key-rack": {
+      "url": "https://gitlab.gnome.org/World/key-rack/-/archive/274afb41a192297176f80cc7e6234a51076b65e5/key-rack-274afb41a192297176f80cc7e6234a51076b65e5.tar.gz",
+      "filename": "key-rack-274afb41a192297176f80cc7e6234a51076b65e5.tar.gz",
+      "sha512": "9512477de6b6262b57a10c4b420608ee088345fd312a9eae4fcb91360edb586d7c7521f6cc66b7acc9f1052d83fc68963cd4335e960b3944d73f5d847101a400"
+    },
+    "uflinux-ai-local": {
+      "url": "https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/v1.2.0",
+      "filename": "uflinux-ai-local-1.2.0.tar.gz",
+      "sha512": "90e9f994d3f545b3958eb86dd1b90b99f24eb43465d8c1e469f07fa7c01de3dd80f564e25e42393f5c035aa71c05e2ab6651610e7e8060e167908e1fd2c95ac4"
+    },
     "mesa-rv2": {
       "url": "https://archive.mesa3d.org/mesa-26.3.2.tar.xz",
       "sha512": "5310730e3f3e4b8c258667dc0d38cb363da9ba29898ab20f47616e229817ca023ba6b2e660abf4392f72911e3211320d36ead699d09a615b3316060cbfd3b31a"

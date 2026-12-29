@@ -162,7 +162,8 @@ class PublicationTests(unittest.TestCase):
             self.assertFalse(publisher.required_in_iso(name), name)
             present = any(name in builder.device_packages(device, arch)
                           for device in builder.DEVICES.values() for arch in device["arches"])
-            self.assertEqual(present, name not in builder.PACKAGE_NAMES["uflinux-nvidia"], name)
+            optional = builder.PACKAGE_NAMES["uflinux-nvidia"] | {"uflinux-ai-local"}
+            self.assertEqual(present, name not in optional, name)
             # ... and the live system must really not pull it in, or the exemption
             # would hide a missing ISO package.
             for recipe in ("profiles/genapkovl-uflinux.sh", "profiles/mkimg.uflinux.sh"):

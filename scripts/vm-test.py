@@ -246,6 +246,21 @@ def graphical_unlock(child, state, out):
                  'sleep 1; done; echo "The desktop did not unlock"; exit 1')
 
 
+def keyring_login(child):
+    guest(child, r"""
+        pid=$(pgrep -u alice -f '^/usr/bin/uflinux-desktop --daemon')
+        bus=$(tr '\000' '\n' < "/proc/$pid/environ" | sed -n 's/^DBUS_SESSION_BUS_ADDRESS=//p')
+        test -n "$bus"
+        export DBUS_SESSION_BUS_ADDRESS="$bus"
+        alias=$(gdbus call --session --timeout 30 --dest org.freedesktop.secrets \
+            --object-path /org/freedesktop/secrets --method org.freedesktop.Secret.Service.ReadAlias default)
+        path=$(printf '%s\n' "$alias" | sed -n "s/.*'\([^']*\)'.*/\1/p")
+        test -n "$path" && test "$path" != /
+        gdbus call --session --timeout 10 --dest org.freedesktop.secrets --object-path "$path" \
+            --method org.freedesktop.DBus.Properties.Get org.freedesktop.Secret.Collection Locked | grep -qw false
+    """, admin=False, timeout=60)
+
+
 def start(args, state, log, installed=False, usb=False):
     cmd = command(args, state, installed, usb)
     log.write(shlex.join(cmd) + "\n")
@@ -822,6 +837,7 @@ def main():
             try:
                 handoff_seconds = time.monotonic() - installed_start
                 panel_seconds = graphical_login(child, state)
+                keyring_login(child)
                 transfer(child, ROOT / "tests/ananicy-vm.py", "/run/uflinux-ananicy-test.py")
                 guest(child, "python3 /run/uflinux-ananicy-test.py", timeout=60)
                 collect_idle(child, out / "session-idle-512m.json")

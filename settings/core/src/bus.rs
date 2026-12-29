@@ -3,6 +3,9 @@ use glib::variant::ToVariant;
 use std::collections::HashMap;
 
 pub const SESSION_XML: &str = r#"<node><interface name="org.uflinux.Settings1">
+<method name="GetAIState"><arg type="s" direction="out"/><arg type="b" direction="out"/></method>
+<method name="ReloadAI"/>
+<signal name="AIChanged"><arg type="s"/><arg type="b"/></signal>
 <method name="GetCachedState"><arg type="s" direction="out"/></method>
 <method name="GetState"><arg type="s" direction="out"/></method>
 <method name="Execute"><arg type="s" direction="in"/><arg type="s" direction="out"/></method>

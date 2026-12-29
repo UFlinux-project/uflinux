@@ -1,15 +1,15 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=142
+pkgrel=143
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
 license="GPL-3.0-only AND CC-BY-SA-3.0"
 # The desktop and the standalone window both use native Adwaita controls.
 depends="uflinux-desktop=$pkgver-r$pkgrel $pkgname-system=$pkgver-r$pkgrel
-	libadwaita>=1.9 vulkan-tools"
-makedepends="git dbus-dev gstreamer-dev gst-plugins-base-dev linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev libmnl-dev linux-headers polkit-dev libx11-dev
+	libadwaita>=1.9 vulkan-tools libsecret dbus:org.freedesktop.Secrets dbus"
+makedepends="gtksourceview5-dev cmake perl git dbus-dev gstreamer-dev gst-plugins-base-dev linux-pam-dev glib-dev icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 gtk4-layer-shell-dev pulseaudio-dev libmnl-dev linux-headers polkit-dev libx11-dev
 	eudev-dev vulkan-loader-dev mesa-dev libwebp-dev ddcutil-dev>=2.2.1 pkgconf"
 checkdepends="icu-data-full xkeyboard-config pax-utils"
 install="$pkgname-system.post-upgrade"
@@ -57,6 +57,7 @@ build() {
 		PATH="$srcdir/pgo-tools/bin:/usr/lib/llvm23/bin:$PATH" \
 		RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-settings" \
 			sh scripts/pgo-build.sh "$CTARGET"
+		cargo auditable build -p uflinux-ai --release --frozen
 		return
 	fi
 	RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-settings" \
@@ -80,6 +81,8 @@ package() {
 	install -Dm755 "$target/uflinux-supervisor" "$pkgdir/usr/bin/uflinux-supervisor"
 	install -Dm755 "$target/uflinux-desktop" "$pkgdir/usr/bin/uflinux-desktop"
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
+	install -Dm755 "$target/uflinux-ai-service" "$pkgdir/usr/libexec/uflinux-ai-service"
+	install -Dm644 data/tools-wizard.svg "$pkgdir/usr/share/icons/hicolor/scalable/actions/tools-wizard.svg"
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
 	install -Dm755 "$target/uflinux-settingsctl" "$pkgdir/usr/bin/uflinux-settingsctl"
 	install -Dm755 "$target/uflinux-gpu" "$pkgdir/usr/libexec/uflinux-gpu"

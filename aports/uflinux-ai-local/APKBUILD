@@ -1,0 +1,37 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=uflinux-ai-local
+pkgver=1.2.0
+pkgrel=0
+pkgdesc="UFlinux AI package — Vulkan inference for Spark and Qwen3 VL"
+url="https://github.com/ggml-org/llama.cpp"
+arch="x86_64 aarch64 riscv64 ppc64le"
+license="MIT AND Apache-2.0"
+depends="vulkan-loader"
+makedepends="cmake samurai python3 vulkan-headers vulkan-loader-dev linux-headers"
+# The upstream shaderc sub-build fetches four SHA256-pinned sources.
+options="net"
+source="uflinux-ai-local-1.2.0.tar.gz::https://codeload.github.com/ggml-org/llama.cpp/tar.gz/refs/tags/v1.2.0
+    vulkan-only.patch"
+builddir="$srcdir/llama.cpp-$pkgver"
+
+build() {
+    cmake -B build -G Ninja -DCMAKE_BUILD_TYPE=Release \
+        -DGGML_NATIVE=OFF -DGGML_VULKAN=ON -DGGML_OPENMP=OFF \
+        -DBUILD_SHARED_LIBS=OFF -DLLAMA_OPENSSL=OFF \
+        -DLLAMA_BUILD_EXAMPLES=OFF -DLLAMA_BUILD_TESTS=OFF \
+        -DLLAMA_BUILD_UI=OFF -DLLAMA_BUILD_SERVER=ON
+    cmake --build build --target llama-server
+}
+
+check() {
+    build/bin/llama-server --version
+}
+
+package() {
+    install -Dm755 build/bin/llama-server "$pkgdir/usr/libexec/uflinux-ai/llama-server"
+    install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
+}
+sha512sums="
+90e9f994d3f545b3958eb86dd1b90b99f24eb43465d8c1e469f07fa7c01de3dd80f564e25e42393f5c035aa71c05e2ab6651610e7e8060e167908e1fd2c95ac4  uflinux-ai-local-1.2.0.tar.gz
+0bde477e96c88f93d7123796f4fd088c9aa90ca3c9c73b886ee5d2ea489b4d744447e5fa0e529721a6fdda4697af0fe73a11ac62906b8b3e4c831548f9bec646  vulkan-only.patch
+"

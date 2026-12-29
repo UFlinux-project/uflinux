@@ -18,6 +18,8 @@ use crate::{
 };
 use adw::prelude::*;
 pub use displays::confirmation as display_confirmation;
+#[cfg(uflinux_adwaita)]
+pub(crate) use displays::seconds_left as display_seconds_left;
 pub use network::authentication as network_auth;
 pub(crate) use network::connection as configure_network_connection;
 use settings_core::*;

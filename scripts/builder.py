@@ -447,6 +447,9 @@ PROFILE_ARCHES = {"x86_64", "aarch64"}
 CLANG_APORTS = {"connman", "gpu-screen-recorder", "uflinux-compositor"}
 CLANG_APORT_PROFILES = "clang-aport-profiles.tar.gz"
 PACKAGE_NAMES = {
+    "uflinux-ai-local": {"uflinux-ai-local"},
+    "oo7": {"oo7", "oo7-cli", "oo7-pam", "oo7-portal", "oo7-server"},
+    "key-rack": {"key-rack"},
     ananicy_sources.PACKAGE: {ananicy_sources.PACKAGE},
     "uflinux-rv2-powervr": {"uflinux-rv2-powervr"},
     "uflinux-grub": {"uflinux-grub"},
@@ -472,7 +475,7 @@ PACKAGE_NAMES = {
                        "uflinux-nvidia-firmware", "uflinux-nvidia-opencl"},
 }
 WORKSPACE_ORIGINS = {"uflinux-settings", "uflinux-install", "uflinux-oobe", "uflinux-lockscreen"}
-CARGO_ORIGINS = WORKSPACE_ORIGINS
+CARGO_ORIGINS = WORKSPACE_ORIGINS | {"oo7", "key-rack"}
 DISTRIBUTION_ORIGINS = ("uflinux", "uflinux-install", "uflinux-oobe", "uflinux-lockscreen")
 # Origins that exist on some architectures only. The NVIDIA driver is published for
 # x86_64 alone because the open kernel modules the kernel repository builds for the
@@ -545,7 +548,7 @@ def stage_musl_aport(archive, destination):
 # the in-kernel nouveau driver instead; shipping the vendor blob on the ISO would
 # put it on every image to serve a minority of them.
 ISO_EXCLUDED_PACKAGES = ({"uflinux-settings-daemon"} | PACKAGE_NAMES["uflinux-nvidia"]
-                         | PACKAGE_NAMES["uflinux-rv2-powervr"])
+                         | PACKAGE_NAMES["uflinux-rv2-powervr"] | PACKAGE_NAMES["uflinux-ai-local"])
 
 
 def omit_modloop_firmware(update_kernel):
@@ -1183,8 +1186,15 @@ class Builder:
         if ananicy_sources.PACKAGE in selected:
             ananicy_sources.stage_recipe(source / ananicy_sources.PACKAGE, self.ananicy_inputs, self.ananicy,
                                         self.cache / "downloads")
+        for origin, sources in (("oo7", ("oo7", "oo7-item-index", "oo7-delete-one-item")),
+                                ("key-rack", ("key-rack",))):
+            if origin in selected:
+                for name in sources:
+                    spec = LOCK["sources"][name]
+                    shutil.copy2(download(spec, self.cache / "downloads"),
+                                 self.root / "var/cache/distfiles" / spec["filename"])
         # Only fetch the selected origin's sources in a package shard.
-        for origin in ("connman", "uflinux-compositor", "gpu-screen-recorder"):
+        for origin in ("connman", "uflinux-compositor", "gpu-screen-recorder", "uflinux-ai-local"):
             if origin in selected or (origin == "uflinux-compositor" and getattr(self.args, "settings_pgo", False)):
                 archive = download(LOCK["sources"][origin], self.cache / "downloads")
                 if origin == "uflinux-compositor":
@@ -1938,7 +1948,7 @@ class Builder:
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb",
                     "uflinux", *browser_packages(self.args.arch))
         self.chroot("sh", "-ec", """
-            for package in xdg-desktop-portal-gnome nautilus papers-nautilus; do
+            for package in xdg-desktop-portal-gnome nautilus papers-nautilus gnome-keyring; do
                 if apk info -e "$package"; then
                     echo "Default desktop pulled in $package" >&2
                     exit 1
@@ -1965,13 +1975,17 @@ class Builder:
         # Check the bundled entry points and split packages in the installed root.
         self.chroot("apk", "info", "--installed",
                     "gpu-screen-recorder", "uflinux-screencapture",
-                    "gnome-text-editor", "amberol", "papers", "hylki",
+                    "gnome-text-editor", "amberol", "papers", "hylki", "key-rack",
+                    "oo7-server", "oo7-pam", "oo7-portal",
                     "uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
                     "uflinux-files-mount-helper", "uflinux-software", "uflinux-software-system",
                     "uflinux-software-data", "uflinux-hardinfo2", "mission-center",
                     "uflinux-rds", "uflinux-rds-server", "uflinux-rds-web",
                     "uflinux-rds-system", "uflinux-rds-vaapi", "uflinux-rds-moonlight",
                     "sshfs", "fuse3", "rclone", "poppler-utils", "unzip", "fwupd", "vulkan-tools")
+        self.chroot("sh", "-ec", "id keyring-smoke >/dev/null 2>&1 || adduser -D keyring-smoke; "
+                    "install -d -m700 -o keyring-smoke \"/run/user/$(id -u keyring-smoke)\"")
+        self.chroot("su", "-s", "/bin/sh", "keyring-smoke", "-c", "sh /project/tests/keyring-smoke.sh")
         for program in ("gpu-screen-recorder", "gsr-kms-server", "uflinux-screencapture"):
             self.chroot("test", "-x", f"/usr/bin/{program}")
         for mime, desktop in (

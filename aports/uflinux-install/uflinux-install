@@ -1027,6 +1027,10 @@ def apply_mounted():
         write_localization(target, request)
         from uflinux_setup import seed_appearance
         seed_appearance(target, request)
+        if request.get("ai", {}).get("config") not in (None, {"enabled": True, "profile": None}):
+            from uflinux_setup import seed_ai
+            with target_runtime(target):
+                seed_ai(target, request)
 
 
 def main(argv=None):

@@ -37,6 +37,8 @@ pub enum Submission {
 #[serde(deny_unknown_fields)]
 pub struct SetupRequest {
     #[serde(default)]
+    pub ai: uflinux_ai_client::Setup,
+    #[serde(default)]
     pub personalization: Personalization,
     pub version: u8,
     pub account: Account,
@@ -51,7 +53,8 @@ pub struct SetupRequest {
 
 impl SetupRequest {
     pub fn validate(&self, arch: &str) -> Result<(), String> {
-        if !self.personalization.valid()
+        if !self.ai.valid()
+            || !self.personalization.valid()
             || self.version != VERSION
             || !uflinux_locale::valid(&self.locale)
             || !(self.region == "auto" || uflinux_locale::valid(&self.region))
@@ -154,6 +157,7 @@ impl Wizard {
             self.validate(step)?;
         }
         let setup = SetupRequest {
+            ai: self.ai.clone(),
             personalization: self.personalization,
             version: VERSION,
             account: self.account.clone(),

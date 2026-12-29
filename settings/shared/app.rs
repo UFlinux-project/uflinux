@@ -147,6 +147,7 @@ pub const PAGES: &[(&str, &str, bool)] = &[
     ("displays", mark("Displays"), true),
     ("graphics", mark("Graphics"), true),
     ("audio", mark("Sound"), false),
+    ("ai", mark("AI"), false),
     ("power", mark("Power"), true),
     ("performance", mark("Performance"), true),
     ("default-apps", mark("Default Applications"), false),
@@ -1274,7 +1275,7 @@ impl App {
         widgets::clear(container);
         let (content, scroller) = widgets::page_body();
         container.append(&scroller);
-        if !self.loaded.get() {
+        if !self.loaded.get() && page != "ai" {
             content.add_css_class("loading");
             content.append(&widgets::description("Loading settings…"));
             return;

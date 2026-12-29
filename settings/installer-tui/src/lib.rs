@@ -1,3 +1,4 @@
+mod assistant;
 mod picker;
 use ratatui::crossterm::event::{
     self, Event as Input, KeyCode, KeyEvent, KeyEventKind, KeyModifiers,
@@ -49,6 +50,7 @@ struct App {
     picker: Option<picker::Picker>,
     drive_cursor: usize,
     drive_columns: usize,
+    setup_ai: bool,
     open_shell: bool,
     scroll: Option<usize>,
     editing: bool,
@@ -86,6 +88,7 @@ impl App {
             picker: None,
             drive_cursor: 0,
             drive_columns: 1,
+            setup_ai: false,
             open_shell: false,
             scroll: None,
             editing: false,
@@ -267,6 +270,19 @@ impl App {
                     })
                     .collect::<Vec<_>>();
                 fields.push(Field::Action(self.tr(CHECK)));
+                if w.mode != Mode::Oem {
+                    fields.push(Field::Action(format!(
+                        "UFlinux AI · {}",
+                        w.ai.config.active().map_or(
+                            if w.ai.config.enabled {
+                                "Set up"
+                            } else {
+                                "Disabled"
+                            },
+                            |p| &p.provider
+                        )
+                    )));
+                }
                 fields
             }
             6 if w.mode == Mode::FirstBoot => vec![Field::Review],
@@ -563,7 +579,14 @@ impl App {
                 (4, 0) => &mut w.account.name,
                 (4, 1) => &mut w.account.user,
                 (4, 2) => &mut w.account.hostname,
-                (4, 3) => &mut w.account.password,
+                (4, 3) => {
+                    if !w.ai.sealed.is_empty()
+                        && matches!(key.code, KeyCode::Char(_) | KeyCode::Backspace)
+                    {
+                        w.ai = Default::default();
+                    }
+                    &mut w.account.password
+                }
                 (4, 4) => &mut w.repeat,
                 _ => {
                     self.editing = false;
@@ -761,6 +784,12 @@ impl App {
                             }
                         }
                         (3, _) => self.refresh(),
+                        (5, i)
+                            if i == suites(&self.wizard.discovery.arch).count() + 1
+                                && self.wizard.mode != Mode::Oem =>
+                        {
+                            self.setup_ai = true
+                        }
                         (5, _) => self.probe(),
                         (7, _) if self.done && self.wizard.mode == Mode::FirstBoot => return true,
                         (7, 0) if self.done && self.wizard.mode == Mode::Oem => {
@@ -1663,6 +1692,14 @@ pub fn run(first: bool) -> io::Result<()> {
                     Input::Key(key) => {
                         if app.key(key) {
                             break;
+                        }
+                        if std::mem::take(&mut app.setup_ai) {
+                            if let Err(e) = assistant::configure(&mut app.wizard)
+                                && e.kind() != io::ErrorKind::Interrupted
+                            {
+                                app.error = e.to_string();
+                            }
+                            terminal.clear()?;
                         }
                         dirty = true;
                     }

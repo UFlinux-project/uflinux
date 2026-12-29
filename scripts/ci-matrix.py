@@ -64,7 +64,7 @@ def main():
     # fingerprints and package-scoped clean in prepare() still rebuild project code.
     dependencies = hashlib.sha256(json.dumps({k: lock[k] for k in ("alpine", "rootfs", "sources")}, sort_keys=True).encode())
     dependencies.update((root / "aports/musl/APKBUILD").read_bytes())
-    for name in ("aports/uflinux-grub/APKBUILD", "aports/uflinux-rv2-powervr/APKBUILD", "settings/Cargo.lock", "settings/Cargo.toml", "aports/connman/APKBUILD", "aports/gpu-screen-recorder/APKBUILD", "aports/uflinux-lockscreen/APKBUILD", "aports/uflinux-compositor/APKBUILD", "aports/uflinux-settings/APKBUILD", "aports/uflinux-install/APKBUILD", "aports/uflinux-oobe/APKBUILD", "aports/simp1e-cursors/APKBUILD"):
+    for name in ("aports/uflinux-ai-local/APKBUILD", "aports/uflinux-grub/APKBUILD", "aports/uflinux-rv2-powervr/APKBUILD", "settings/Cargo.lock", "settings/Cargo.toml", "aports/connman/APKBUILD", "aports/gpu-screen-recorder/APKBUILD", "aports/oo7/APKBUILD", "aports/key-rack/APKBUILD", "aports/uflinux-lockscreen/APKBUILD", "aports/uflinux-compositor/APKBUILD", "aports/uflinux-settings/APKBUILD", "aports/uflinux-install/APKBUILD", "aports/uflinux-oobe/APKBUILD", "aports/simp1e-cursors/APKBUILD"):
         dependencies.update((root / name).read_bytes().split(b'sha512sums=')[0])
     with open(os.environ["GITHUB_OUTPUT"], "a") as output:
         for key, value in {**configuration(os.environ.get("EVENT", ""),os.environ.get("REF", ""),

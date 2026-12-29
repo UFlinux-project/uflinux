@@ -255,78 +255,103 @@ impl Session {
         let weak = Rc::downgrade(&app);
         let registration = connection
             .register_object(SESSION_PATH, &info)
-            .method_call(move |_, sender, _, _, method, parameters, invocation| {
-                let Some(app) = weak.upgrade() else {
-                    return;
-                };
-                if matches!(method, "GetState" | "GetCachedState") {
-                    if method == "GetState" {
-                        app.start_details();
-                        app.poll_clock();
-                    }
-                    invocation.return_value(Some(
-                        &(serde_json::to_string(&*app.view.borrow()).unwrap_or_default(),)
-                            .to_variant(),
-                    ));
-                    return;
-                }
-                if !matches!(method, "Execute" | "ExecuteHotkey") {
-                    invocation.return_dbus_error(
-                        "org.freedesktop.DBus.Error.UnknownMethod",
-                        "Unknown operation",
-                    );
-                    return;
-                }
-                let Some((request,)) = parameters.get::<(String,)>() else {
-                    invocation.return_dbus_error(
-                        "org.uflinux.Settings.Error.Invalid",
-                        crate::mark("Invalid request"),
-                    );
-                    return;
-                };
-                if request.len() > MAX_REQUEST {
-                    invocation.return_dbus_error(
-                        "org.uflinux.Settings.Error.Invalid",
-                        "Request too large",
-                    );
-                    return;
-                }
-                let Ok(action) = serde_json::from_str::<Action>(&request) else {
-                    invocation.return_dbus_error(
-                        "org.uflinux.Settings.Error.Invalid",
-                        crate::mark("Unknown typed operation"),
-                    );
-                    return;
-                };
-                let hotkey = method == "ExecuteHotkey";
-                if hotkey
-                    && !matches!(
-                        action,
-                        Action::AdjustVolume { .. }
-                            | Action::ToggleMute { .. }
-                            | Action::AdjustBrightness { .. }
-                    )
-                {
-                    invocation.return_dbus_error(
-                        "org.uflinux.Settings.Error.Invalid",
-                        crate::mark("Unknown typed operation"),
-                    );
-                    return;
-                }
-                let feedback = (hotkey && app.desktop_event.is_some() && !app.lock_marker.exists())
-                    .then(|| app.lock_generation.get());
-                let sender = sender.unwrap_or_default().to_string();
-                glib::MainContext::default().spawn_local(async move {
-                    let result = app.perform(action, &sender, feedback).await;
-                    match result {
-                        Ok(value) => {
-                            invocation.return_value(Some(&(value.to_string(),).to_variant()))
+            .method_call(
+                move |connection, sender, _, _, method, parameters, invocation| {
+                    if matches!(method, "GetAIState" | "ReloadAI") {
+                        let config = ai::Config::load();
+                        let can_search = config.active().is_some_and(ai::Profile::searchable);
+                        let state = match config.state() {
+                            ai::State::Ready => "ready",
+                            ai::State::Disabled => "disabled",
+                            ai::State::Unconfigured => "unconfigured",
+                        };
+                        if method == "ReloadAI" {
+                            let _ = connection.emit_signal(
+                                None,
+                                SESSION_PATH,
+                                SESSION_NAME,
+                                "AIChanged",
+                                Some(&(state, can_search).to_variant()),
+                            );
+                            invocation.return_value(None);
+                        } else {
+                            invocation.return_value(Some(&(state, can_search).to_variant()));
                         }
-                        Err(error) => invocation
-                            .return_dbus_error("org.uflinux.Settings.Error.Failed", &error),
+                        return;
                     }
-                });
-            })
+                    let Some(app) = weak.upgrade() else {
+                        return;
+                    };
+                    if matches!(method, "GetState" | "GetCachedState") {
+                        if method == "GetState" {
+                            app.start_details();
+                            app.poll_clock();
+                        }
+                        invocation.return_value(Some(
+                            &(serde_json::to_string(&*app.view.borrow()).unwrap_or_default(),)
+                                .to_variant(),
+                        ));
+                        return;
+                    }
+                    if !matches!(method, "Execute" | "ExecuteHotkey") {
+                        invocation.return_dbus_error(
+                            "org.freedesktop.DBus.Error.UnknownMethod",
+                            "Unknown operation",
+                        );
+                        return;
+                    }
+                    let Some((request,)) = parameters.get::<(String,)>() else {
+                        invocation.return_dbus_error(
+                            "org.uflinux.Settings.Error.Invalid",
+                            crate::mark("Invalid request"),
+                        );
+                        return;
+                    };
+                    if request.len() > MAX_REQUEST {
+                        invocation.return_dbus_error(
+                            "org.uflinux.Settings.Error.Invalid",
+                            "Request too large",
+                        );
+                        return;
+                    }
+                    let Ok(action) = serde_json::from_str::<Action>(&request) else {
+                        invocation.return_dbus_error(
+                            "org.uflinux.Settings.Error.Invalid",
+                            crate::mark("Unknown typed operation"),
+                        );
+                        return;
+                    };
+                    let hotkey = method == "ExecuteHotkey";
+                    if hotkey
+                        && !matches!(
+                            action,
+                            Action::AdjustVolume { .. }
+                                | Action::ToggleMute { .. }
+                                | Action::AdjustBrightness { .. }
+                        )
+                    {
+                        invocation.return_dbus_error(
+                            "org.uflinux.Settings.Error.Invalid",
+                            crate::mark("Unknown typed operation"),
+                        );
+                        return;
+                    }
+                    let feedback =
+                        (hotkey && app.desktop_event.is_some() && !app.lock_marker.exists())
+                            .then(|| app.lock_generation.get());
+                    let sender = sender.unwrap_or_default().to_string();
+                    glib::MainContext::default().spawn_local(async move {
+                        let result = app.perform(action, &sender, feedback).await;
+                        match result {
+                            Ok(value) => {
+                                invocation.return_value(Some(&(value.to_string(),).to_variant()))
+                            }
+                            Err(error) => invocation
+                                .return_dbus_error("org.uflinux.Settings.Error.Failed", &error),
+                        }
+                    });
+                },
+            )
             .build()
             .map_err(|e| e.to_string())?;
         if let Err(error) = bus::request_name(&connection, SESSION_NAME) {

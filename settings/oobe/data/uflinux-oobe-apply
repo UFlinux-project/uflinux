@@ -169,6 +169,8 @@ def apply_setup():
     progress.report(5)
     from uflinux_setup import seed_appearance
     seed_appearance(Path("/"), request)
+    from uflinux_setup import seed_ai
+    seed_ai(Path("/"), request)
     run("chpasswd", input=f"{user}:{account['password']}\n")
     if request.get("console"):
         write(Path("/"), "run/uflinux-oobe-console", f"{request['console']} {user}\n", 0o600)

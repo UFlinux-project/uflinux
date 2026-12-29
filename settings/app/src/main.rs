@@ -1,10 +1,13 @@
 //! Standalone Settings window and the shared Quick Settings panels.
+#[path = "../../shared/ai_wizard.rs"]
+mod ai_wizard;
 #[path = "../../shared/app.rs"]
 pub mod app;
 #[path = "../../shared/append.rs"]
 mod append;
 #[path = "../../shared/auth.rs"]
 mod auth;
+mod chat;
 #[path = "../../shared/gallery.rs"]
 mod gallery;
 #[path = "../../shared/locale_ui.rs"]
@@ -39,6 +42,10 @@ fn main() {
             .exec();
         eprintln!("Could not start the launcher: {error}");
         std::process::exit(1);
+    }
+    if std::env::args().any(|a| a == "--ai-chat") {
+        chat::run();
+        return;
     }
     app::run();
 }

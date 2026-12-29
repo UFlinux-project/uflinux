@@ -1,0 +1,46 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=key-rack
+pkgver=0.6.0
+pkgrel=0
+pkgdesc="GNOME app to view and edit secrets in the desktop keyring"
+url="https://gitlab.gnome.org/World/key-rack"
+arch="x86_64 aarch64 ppc64le riscv64"
+license="GPL-3.0-or-later"
+depends="dbus:org.freedesktop.Secrets hicolor-icon-theme"
+makedepends="cargo cargo-auditable desktop-file-utils gettext-dev glib-dev gtk4.0-dev libadwaita-dev meson pkgconf"
+options="net"
+_commit=274afb41a192297176f80cc7e6234a51076b65e5
+source="key-rack-274afb41a192297176f80cc7e6234a51076b65e5.tar.gz::https://gitlab.gnome.org/World/key-rack/-/archive/274afb41a192297176f80cc7e6234a51076b65e5/key-rack-274afb41a192297176f80cc7e6234a51076b65e5.tar.gz
+	key-rack-lock.patch"
+builddir="$srcdir/key-rack-$_commit"
+export CARGO_INCREMENTAL=0
+
+prepare() {
+	# Match the 0.6.0 manifest and use a rustix with the STATX fix on POWER and RISC-V.
+	default_prepare
+	# Use the desktop Exec entry so a cold launch presents the first window.
+	sed -i '/^DBusActivatable=true$/d' data/app.drey.KeyRack.desktop.in
+	# Use abuild's shared cache and the upstream lockfile for the Meson build.
+	sed -i -e "/'CARGO_HOME':/d" -e "/cargo_options = \[/a\  '--frozen'," \
+		-e "s/cargo_bin, 'build'/cargo_bin, 'auditable', 'build'/" src/meson.build
+	cargo fetch --locked --target="$CTARGET"
+}
+
+build() {
+	abuild-meson -Dprofile=release . output
+	meson compile -C output
+}
+
+check() {
+	desktop-file-validate output/data/app.drey.KeyRack.desktop
+}
+
+package() {
+	DESTDIR="$pkgdir" meson install --no-rebuild -C output
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/key-rack/LICENSE"
+}
+
+sha512sums="
+9512477de6b6262b57a10c4b420608ee088345fd312a9eae4fcb91360edb586d7c7521f6cc66b7acc9f1052d83fc68963cd4335e960b3944d73f5d847101a400  key-rack-274afb41a192297176f80cc7e6234a51076b65e5.tar.gz
+1ade8cfe4915bc347dc6c40c32ad90272e7644e7eee239fdf31a29af161d84ea3eb0d50fa36ecde7d7a7217e6a4ec1e0041cc3cebc873c3c64fe352b74588c2a  key-rack-lock.patch
+"

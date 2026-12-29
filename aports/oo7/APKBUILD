@@ -1,0 +1,85 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=oo7
+pkgver=0.7.3_p20261210
+pkgrel=0
+pkgdesc="Tools and services for the freedesktop keyring"
+url="https://github.com/linux-credentials/oo7"
+arch="x86_64 aarch64 ppc64le riscv64"
+license="MIT"
+depends="oo7-cli=$pkgver-r$pkgrel oo7-server=$pkgver-r$pkgrel oo7-pam=$pkgver-r$pkgrel oo7-portal=$pkgver-r$pkgrel"
+makedepends="cargo cargo-auditable gettext-dev linux-pam-dev pkgconf"
+subpackages="oo7-cli:cli oo7-server:server oo7-pam:pam oo7-portal:portal"
+options="net"
+_commit=be38822ac08b6fd64c60de1f61dc7921490f2fff
+source="oo7-be38822ac08b6fd64c60de1f61dc7921490f2fff.tar.gz::https://codeload.github.com/linux-credentials/oo7/tar.gz/be38822ac08b6fd64c60de1f61dc7921490f2fff
+	item-index.patch::https://github.com/linux-credentials/oo7/commit/564c2cee437854b6f2ddd0fde857c1b1ec5c152f.patch
+	delete-one-item.patch::https://github.com/linux-credentials/oo7/commit/e1e763ea64d52edad962fe61976fec3b8a2dbaa3.patch
+	org.freedesktop.secrets.service org.freedesktop.impl.portal.desktop.oo7.service oo7-session"
+builddir="$srcdir/oo7-$_commit"
+export CARGO_INCREMENTAL=0
+export OO7_DAEMON_LOGIN_PATH=/usr/libexec/oo7-daemon-login
+
+prepare() {
+	default_prepare
+	cargo fetch --locked --target="$CTARGET"
+}
+
+build() {
+	cargo auditable build --frozen --release -p oo7-daemon -p oo7-pam -p oo7-portal -p oo7-cli
+}
+
+check() {
+	cargo test --frozen -p oo7-daemon -p oo7-pam -- --test-threads 2
+}
+
+package() {
+	local target="${CARGO_TARGET_DIR:-target}/release"
+	install -Dm755 "$target/oo7-daemon" "$pkgdir/usr/libexec/oo7-daemon"
+	install -Dm755 "$target/oo7-daemon-login" "$pkgdir/usr/libexec/oo7-daemon-login"
+	install -Dm755 "$target/libpam_oo7.so" "$pkgdir/usr/lib/security/pam_oo7.so"
+	install -Dm755 "$target/oo7-portal" "$pkgdir/usr/libexec/oo7-portal"
+	install -Dm755 "$target/oo7-cli" "$pkgdir/usr/bin/oo7-cli"
+	install -Dm755 "$srcdir/oo7-session" "$pkgdir/usr/libexec/oo7-session"
+	install -Dm644 "$srcdir/org.freedesktop.secrets.service" "$pkgdir/usr/share/dbus-1/services/org.freedesktop.secrets.service"
+	install -Dm644 "$srcdir/org.freedesktop.impl.portal.desktop.oo7.service" "$pkgdir/usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.oo7.service"
+	install -d "$pkgdir/usr/share/xdg-desktop-portal/portals"
+	sed 's/@dbus_name@/org.freedesktop.impl.portal.desktop.oo7/' portal/data/oo7-portal.portal.in \
+		> "$pkgdir/usr/share/xdg-desktop-portal/portals/oo7-portal.portal"
+	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/oo7/LICENSE"
+}
+
+cli() {
+	pkgdesc="Command-line client for the system keyring"
+	depends="dbus:org.freedesktop.Secrets"
+	amove usr/bin/oo7-cli
+}
+
+server() {
+	pkgdesc="oo7 implementation of the D-Bus Secret Service"
+	depends="dbus flock gcr !gnome-keyring"
+	provides="dbus:org.freedesktop.Secrets"
+	provider_priority=40
+	amove usr/libexec/oo7-daemon usr/libexec/oo7-session usr/share/dbus-1/services/org.freedesktop.secrets.service
+}
+
+pam() {
+	pkgdesc="PAM login and password changes for the oo7 keyring"
+	depends="oo7-server=$pkgver-r$pkgrel"
+	amove usr/lib/security/pam_oo7.so usr/libexec/oo7-daemon-login
+}
+
+portal() {
+	pkgdesc="oo7 Secret portal backend"
+	depends="oo7-server=$pkgver-r$pkgrel"
+	amove usr/libexec/oo7-portal usr/share/dbus-1/services/org.freedesktop.impl.portal.desktop.oo7.service \
+		usr/share/xdg-desktop-portal/portals/oo7-portal.portal
+}
+
+sha512sums="
+2475625a9048d93100cd711c9d101bdf0cc93b31c00041c24f93858a4c18318c66cafadf5256ff71717aa5be9072873044b502d2fdfe29a54da2f69b657bb70f  oo7-be38822ac08b6fd64c60de1f61dc7921490f2fff.tar.gz
+0477a1aa14c8de52326f4a99ad3ac1a0c35b41106d50456dc0b1395293e1993a318abdda151ce75bef4b5513545e4d76833098bd00ec9378d6d1807410b7652e  item-index.patch
+63907604b85b6a8006f022c09aba519ca3d9ac403b6f7ee7182cfc6bcf1305c349cecffce9985b341fa93a9eff191a483e8a8119f87e41613f67e9ff2473b964  delete-one-item.patch
+e52154bdc51ecbe6a0a8068acf82fbac9c93f978d56c81a74eb913d24c38fd4209480592e49849a93f7bffc6c2f0c28e4fd405e1a25cf35b02c3da08d7a2b57e  org.freedesktop.secrets.service
+6e3bf64033210c4c23d557f026d0a57c2f7841402f80149ba828e62cd267d1fd413bea633d3e7a7e39525187a397d0d86316206d2c12c37c6303539754c62d26  org.freedesktop.impl.portal.desktop.oo7.service
+67f27eeb08faed1edd45c9904d85fa92752bf5d5cda15069dec08098791d804519eafc4a6662fa6cad3fc74a39866de2769dfdce6c3bb36d8e95705d7d6a7edd  oo7-session
+"

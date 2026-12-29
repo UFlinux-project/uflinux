@@ -7,6 +7,7 @@ pub(super) const fn mark(text: &str) -> &str {
     text
 }
 
+mod ai;
 mod desktop;
 mod graphics;
 mod language;
@@ -26,6 +27,7 @@ mod users;
 /// Builds one of these pages, or reports that the name is not one of ours.
 pub fn page(app: &Rc<App>, page: &str, parent: &gtk::Box) -> bool {
     match page {
+        "ai" => ai::page(parent),
         "performance" => performance::page(app, parent),
         "pointing-devices" => pointing::page(app, parent),
         "default-apps" => preferences::defaults(app, parent),

@@ -76,6 +76,8 @@ pub struct Overview {
     menu: RefCell<Option<gtk::Popover>>,
     focus_name: glib::WeakRef<gtk::Entry>,
 
+    bar: gtk::Overlay,
+    semantic: gtk::ToggleButton,
     entry: gtk::SearchEntry,
     taskbar_search: Cell<bool>,
     view: Cell<View>,
@@ -197,12 +199,13 @@ impl App {
             overlay.add_overlay(&scroll);
             dash
         });
-        entry.set_halign(gtk::Align::Center);
-        entry.set_valign(gtk::Align::Start);
-        entry.set_margin_top(if height < 660 { 12 } else { 24 });
+        let (bar, semantic) = crate::assistant::search_bar(&entry);
+        bar.set_halign(gtk::Align::Center);
+        bar.set_valign(gtk::Align::Start);
+        bar.set_margin_top(if height < 660 { 12 } else { 24 });
         entry.add_css_class("overview-search");
         entry.set_width_request((width / 4).clamp(420, 560).min(width - 32));
-        overlay.add_overlay(&entry);
+        overlay.add_overlay(&bar);
         window.set_child(Some(&overlay));
         let v = Rc::new(Overview {
             landing: Default::default(),
@@ -233,6 +236,8 @@ impl App {
             drag: Default::default(),
             menu: Default::default(),
             focus_name: Default::default(),
+            bar,
+            semantic,
             entry,
             taskbar_search: Cell::new(false),
             view: Cell::new(if apps { View::Apps } else { View::Windows }),
@@ -307,8 +312,9 @@ impl Overview {
             }
         }
         let options = Options {
-            apps: true,
-            files: prefs.files,
+            semantic: self.semantic.is_active(),
+            apps: !self.semantic.is_active(),
+            files: prefs.files || self.semantic.is_active(),
             hidden: prefs.hidden,
             content: prefs.content,
         };
@@ -326,6 +332,7 @@ impl Overview {
         let changed = self.entry.get_visible() != enabled;
         if changed {
             self.window.child().unwrap().set_focusable(!enabled);
+            self.bar.set_visible(enabled);
             self.entry.set_visible(enabled);
             if self.window.is_mapped() {
                 self.focus_input();
@@ -358,8 +365,8 @@ impl Overview {
         if self.taskbar_search.replace(on_bar) == on_bar {
             return false;
         }
-        self.entry.set_can_target(!on_bar);
-        self.entry.set_opacity(if on_bar { 0. } else { 1. });
+        self.bar.set_can_target(!on_bar);
+        self.bar.set_opacity(if on_bar { 0. } else { 1. });
         true
     }
 
@@ -412,6 +419,17 @@ impl Overview {
             }
         });
         let weak = Rc::downgrade(self);
+        let me = weak.clone();
+        self.semantic.connect_toggled(move |b| {
+            if let Some(v) = me.upgrade() {
+                let mut opts = v.options.get();
+                opts.semantic = b.is_active();
+                opts.apps = !opts.semantic;
+                opts.files = true;
+                v.options.set(opts);
+                v.search.set_text(&v.entry.text(), opts);
+            }
+        });
         self.entry.connect_changed(move |entry| {
             let Some(v) = weak.upgrade() else { return };
             v.close_menu();
