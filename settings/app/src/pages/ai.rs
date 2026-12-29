@@ -324,7 +324,14 @@ pub fn page(root: &gtk::Box) {
                 row,
                 async move {
                     match ai_wizard::helper("--forget", json!({})).await {
-                        Ok(_) => commit(&root, Config::default(), false),
+                        Ok(_) => commit(
+                            &root,
+                            Config {
+                                enabled: true,
+                                profile: None,
+                            },
+                            false,
+                        ),
                         Err(e) => row.set_subtitle(&e),
                     }
                 }

@@ -277,7 +277,7 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
     let state = ui.borrow();
     let w = &state.wizard;
     let tr = |s| translate(s, w.language);
-    if w.mode != Mode::Oem {
+    if SHOW_AI_SETUP && w.mode != Mode::Oem {
         let group = adw::PreferencesGroup::builder()
             .title(&tr("UFlinux AI"))
             .build();

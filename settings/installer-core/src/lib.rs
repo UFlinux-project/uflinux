@@ -32,6 +32,8 @@ pub const fn install_msg(s: &str) -> &str {
 
 pub const BACKEND: &str = "/usr/libexec/uflinux-installer-backend";
 pub const VERSION: u8 = 5;
+// Keep AI setup in Settings only until onboarding is ready.
+pub const SHOW_AI_SETUP: bool = false;
 const MIB: u64 = 1 << 20;
 pub const MIN_ROOT: u64 = 8192 * MIB;
 // 1 GiB boot plus GPT, BIOS/PReP, alignment and PV headers on every layout.
@@ -620,19 +622,21 @@ impl Wizard {
                     tr(if p.light { mark("Light") } else { mark("Dark") })
                 ),
             ));
-            rows.push((
-                tr("UFlinux AI"),
-                self.ai.config.active().map_or_else(
-                    || {
-                        tr(if self.ai.config.enabled {
-                            "Set up later"
-                        } else {
-                            "Disabled"
-                        })
-                    },
-                    |p| p.provider.clone(),
-                ),
-            ));
+            if SHOW_AI_SETUP {
+                rows.push((
+                    tr("UFlinux AI"),
+                    self.ai.config.active().map_or_else(
+                        || {
+                            tr(if self.ai.config.enabled {
+                                "Set up later"
+                            } else {
+                                "Disabled"
+                            })
+                        },
+                        |p| p.provider.clone(),
+                    ),
+                ));
+            }
             let selected = suites(&self.discovery.arch)
                 .filter(|s| self.suites.contains(s.id))
                 .map(|s| tr(s.name))
@@ -874,6 +878,8 @@ mod tests {
                 .any(|(k, _)| k == "NVIDIA graphics detected")
         );
         let mut data = serde_json::to_value(w.submission().unwrap()).unwrap();
+        assert!(w.review().unwrap().iter().all(|(k, _)| k != "UFlinux AI"));
+        assert_eq!(data["ai"]["config"]["enabled"], false);
         assert!(data.get("storage").is_none() && data.get("nvidia").is_none());
         let mut request: SetupRequest = serde_json::from_value(data.clone()).unwrap();
         request.console = Some("../bad".into());
@@ -913,6 +919,8 @@ mod tests {
         });
         w.acknowledgement = true;
         let request = w.request().unwrap();
+        assert!(!request.ai.config.enabled);
+        assert!(w.review().unwrap().iter().all(|(k, _)| k != "UFlinux AI"));
         assert!(request.nvidia);
         assert_eq!(request.suites, w.suites);
         assert!(

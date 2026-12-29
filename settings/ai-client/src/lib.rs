@@ -212,8 +212,8 @@ impl Profile {
 #[derive(Default, Clone, Copy, Debug, PartialEq, Eq, Serialize, Deserialize)]
 #[serde(rename_all = "kebab-case")]
 pub enum State {
-    Disabled,
     #[default]
+    Disabled,
     Unconfigured,
     Ready,
 }
@@ -227,7 +227,7 @@ pub struct Config {
 impl Default for Config {
     fn default() -> Self {
         Self {
-            enabled: true,
+            enabled: false,
             profile: None,
         }
     }
@@ -331,6 +331,10 @@ mod tests {
     #[test]
     fn states() {
         let mut c = Config::default();
+        assert_eq!(c.state(), State::Disabled);
+        assert_eq!(State::default(), State::Disabled);
+        assert_eq!(Setup::default().config, c);
+        c.enabled = true;
         assert_eq!(c.state(), State::Unconfigured);
         c.profile = Some(Profile {
             provider: "Local".into(),

@@ -270,7 +270,7 @@ impl App {
                     })
                     .collect::<Vec<_>>();
                 fields.push(Field::Action(self.tr(CHECK)));
-                if w.mode != Mode::Oem {
+                if SHOW_AI_SETUP && w.mode != Mode::Oem {
                     fields.push(Field::Action(format!(
                         "UFlinux AI · {}",
                         w.ai.config.active().map_or(
@@ -785,7 +785,8 @@ impl App {
                         }
                         (3, _) => self.refresh(),
                         (5, i)
-                            if i == suites(&self.wizard.discovery.arch).count() + 1
+                            if SHOW_AI_SETUP
+                                && i == suites(&self.wizard.discovery.arch).count() + 1
                                 && self.wizard.mode != Mode::Oem =>
                         {
                             self.setup_ai = true
@@ -1746,6 +1747,24 @@ mod tests {
             },
             fingerprint: fingerprint.into(),
             unavailable: disabled.then(|| "Drive is in use".into()),
+        }
+    }
+
+    #[test]
+    fn software_step_has_no_ai_action() {
+        let mut a = app();
+        a.wizard.step = 5;
+        for mode in [Mode::Standard, Mode::FirstBoot] {
+            a.wizard.mode = mode;
+            let actions = a
+                .fields()
+                .into_iter()
+                .filter_map(|field| match field {
+                    Field::Action(name) => Some(name),
+                    _ => None,
+                })
+                .collect::<Vec<_>>();
+            assert_eq!(actions, [a.tr(CHECK), a.tr("Back"), a.tr("Next")]);
         }
     }
 

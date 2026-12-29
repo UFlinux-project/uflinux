@@ -21,6 +21,10 @@ fn offline_states_do_not_start_or_touch_user_data() {
         None,
         Some(Config::default()),
         Some(Config {
+            enabled: true,
+            profile: None,
+        }),
+        Some(Config {
             enabled: false,
             profile: ready.clone(),
         }),

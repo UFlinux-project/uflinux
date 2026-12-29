@@ -285,7 +285,7 @@ def suite_command(name, arch):
 def seed_ai(root, request):
     """Import under the owner's uid. Only encrypted setup data crosses the installer boundary."""
     setup = request.get("ai")
-    if not setup or setup["config"] == {"enabled": True, "profile": None}:
+    if not setup or setup["config"] == {"enabled": False, "profile": None}:
         return
     account = request["account"]
     user = account["user"]

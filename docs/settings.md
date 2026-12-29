@@ -257,11 +257,11 @@ the file belongs to the driver package rather than to the base system.
 
 ## AI and semantic search
 
-Choose **Settings → AI** or select the magic wand on the desktop. On a new
-installation the wand opens setup. You can also finish setup in the installer
-or on first boot. Skipping it leaves the wand available and the AI service
-stopped. Turn off **Enable AI** to hide the buttons and stop the worker. Turn
-it back on to use your saved configuration.
+AI is off by default. To opt in after installation, open **Settings → AI**,
+turn on **Enable AI**, then choose **Set up AI**. Until setup is complete,
+the magic wand opens Settings and the AI service stays stopped. Turning AI
+off hides the buttons and stops the worker. Your saved configuration stays
+available when you turn AI back on.
 
 | Option | What to provide |
 | --- | --- |

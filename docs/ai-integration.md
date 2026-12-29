@@ -7,6 +7,10 @@ session bus. No AI daemon is registered for automatic activation.
 
 ## Lifecycle
 
+AI defaults to disabled when no preferences exist. Setup is available in
+Settings only. The graphical and terminal installers and first boot skip
+the controls and review row. Existing preferences still take precedence.
+
 * `org.uflinux.Settings1` exposes `GetAIState() → (sb)`. Values are
   `disabled`, `unconfigured` and `ready`. The boolean reports whether the
   user has also enabled search on selected folders. Settings calls
