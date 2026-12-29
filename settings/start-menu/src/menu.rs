@@ -378,6 +378,10 @@ impl Menu {
             crate::popup::select_monitor(&window, &output);
         } else if uflinux_settings_daemon::compositor::active() {
             window.set_title(Some(&format!("uflinux:menu:{output}")));
+            // That title is the role a compositor without the layer shell reads, so
+            // the name a reader is told has to be said separately. It is the same
+            // name the surface carries wherever the shell is available.
+            window.update_property(&[gtk::accessible::Property::Label(&crate::tr("Start menu"))]);
         }
         let root = gtk::Overlay::new();
         let empty = gtk::Box::new(gtk::Orientation::Vertical, 0);

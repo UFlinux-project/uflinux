@@ -425,12 +425,11 @@ static void layer_bind(struct wl_client *client, void *data, uint32_t version, u
 static MetaWaylandAccess layer_access(const struct wl_client *client, const struct wl_global *global,
                                       gpointer data)
 {
+    static const char *const shells[] = {"/usr/bin/uflinux-desktop", "/usr/bin/uflinux-screencapture"};
     pid_t pid;
     wl_client_get_credentials((struct wl_client *)client, &pid, NULL, NULL);
-    g_autofree char *path = g_strdup_printf("/proc/%d/exe", pid);
-    g_autofree char *exe = g_file_read_link(path, NULL);
-    if (!g_strcmp0(exe, "/usr/bin/uflinux-desktop") || !g_strcmp0(exe, "/usr/bin/uflinux-screencapture"))
-        return META_WAYLAND_ACCESS_ALLOWED;
+    for (guint i = 0; i < G_N_ELEMENTS(shells); i++)
+        if (uf_process_is(pid, shells[i])) return META_WAYLAND_ACCESS_ALLOWED;
     return META_WAYLAND_ACCESS_DENIED;
 }
 

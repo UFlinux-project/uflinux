@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-compositor
 pkgver=51.2
-pkgrel=28
+pkgrel=29
 pkgdesc="UFlinux Wayland compositor and session host"
 url="https://gitlab.gnome.org/GNOME/mutter"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -89,6 +89,7 @@ source="https://download.gnome.org/sources/mutter/51/mutter-51.2.tar.xz
 	rules.h
 	portal.h
 	layers.h
+	trust.h
 	layer-shell.xml
 	appmenu.xml
 	appmenu.h
@@ -105,7 +106,7 @@ builddir="$srcdir/mutter-$pkgver"
 
 prepare() {
 	default_prepare
-	cp "$srcdir"/uflinux.c "$srcdir"/boot.h "$srcdir"/priority.h "$srcdir"/idle.h "$srcdir"/desktop.h "$srcdir"/overview.h "$srcdir"/effects.h "$srcdir"/resize.h "$srcdir"/wallpaper.h "$srcdir"/mouse.h "$srcdir"/pointing.h "$srcdir"/rules.h "$srcdir"/portal.h "$srcdir"/layers.h "$srcdir"/appmenu.h "$srcdir"/lock.h src/
+	cp "$srcdir"/uflinux.c "$srcdir"/boot.h "$srcdir"/priority.h "$srcdir"/idle.h "$srcdir"/desktop.h "$srcdir"/overview.h "$srcdir"/effects.h "$srcdir"/resize.h "$srcdir"/wallpaper.h "$srcdir"/mouse.h "$srcdir"/pointing.h "$srcdir"/rules.h "$srcdir"/portal.h "$srcdir"/layers.h "$srcdir"/trust.h "$srcdir"/appmenu.h "$srcdir"/lock.h src/
 	cp "$srcdir"/layer-shell.xml "$srcdir"/appmenu.xml src/wayland/protocol/
 	cp "$srcdir"/pacing.h clutter/clutter/
 }
@@ -225,7 +226,7 @@ package() {
 sha512sums="
 248e48582434469630ad20671e4489ced735df3a829a4d3efdd4e01912f671acf581393322e138c23499d7b975c8ed97d07a0b509a2163bcd4640374a1945d55  mutter-51.2.tar.xz
 e7f659191b7acf972033880834d1443b2a7a877804e68afc97c6c86578038c2ed6c5d20617343ad4c7db7e3a71f0fe1e6fb09aacdb7597515245fd3f73f170e8  uflinux.patch
-73319009d818529540700f9b2bf0fe372c092122ad030074ce3f2a5385b8c3e8aa8334279298f44205e6910d5c1a337a904aeef0e7d111e82b25b5807de9c025  uflinux.c
+201f760bc4cd4b8ad53e291a7d9fee326de5d97eca8e6738cd00cffa6990091718e93ada9b1d3a713f32c6b23603b6c2e05a6da47030b9431578f9f816af91ef  uflinux.c
 5f90bd388a165f8f15c8d0550ec122386b1e90c62a0b81052bcb8cd81e25735b0331b0d624714942e738a3114526d0c3656fa99af41f2722fe58219f1776bb51  boot.h
 99f29f2bf1b3c242054fec54a5c3b203578302120077dff25d49658b726c339db1fa685b32c22e5759ac95ab2eb7b4f81e666a9387ec85a6396bea044c926017  pacing.h
 957c188bf5b0de08e546587b0abbd68f2921747600f79ab57935b3f30347051005fc48eb3028ae92c4644060e292593e57813c19b1f855b7bb09db6e2c9ad57e  priority.h
@@ -240,11 +241,12 @@ d3e125baf27dfc2fe048d6a16d7cd7fbcacb569dcea8dec216d3687de852bf1589d2378eec42125e
 4cd7dd5efd99188fb67e5fb69b1972bfc67bf1c79b98799530ed537d1c9ba706bf93d695801bd8107aa5c17e1a509d5677719178971b23a453a88baac1fafe00  pointing.h
 f2201d6956080a30f0e6760e80bc822187571be72d7082a52cc1e57530803223432f0dae5be83cc3f50e83cfaf3d41eba3711fe1c811b64c17c7e789ef5f320f  rules.h
 a436206956522a1179ba612e4f3903bcbf23448cd5aabeff61fe56e57d33653277f8b966da1afdc3c30f797091d7b660944ab2cb64c61b525e05b6da47595a64  portal.h
-26664a6fc51242851e19a5dea3ac7297f500b1c14ec49cefe535b971146fd5c88b6df26bf8223aa06090c2c97f04ad662d521f963cbce36368853318592f3647  layers.h
+db697cf60b99a74191a693085d8dac9cc2aa922fb2d8e266f1eeb4536bb122187c4674d7e6147bb4b56f195bee8f7a45942e8615eaa6f2f3640b0787314678d9  layers.h
+9eb6d441696d900a5afcdca8881cda9592f1b791385a89f507ab3ef5af400c2258e791a0ad6d22dcc089e1f449a514b5941c73df777ea2b024598de1dd2c10c0  trust.h
 573418825ce22537e05c95716bb1227085813f77e4731438ee8c3e6f431ed00967870a89122cb4a3628f9887db00758caae4722d4df11fb47c6c336c2945d9b7  layer-shell.xml
 a27f3085a395ccbffd20a743928e9bbe1bdf13f3a46008b444c49415c689ae0408345fdb3ffa8ef5e377bd92772d60939125b73b7879f63c7ecefb428ba62846  appmenu.xml
 da2a4f8f9605c6975850983f2ecff58e09d32cfcc97e1e8b6b1305afcd1f4226f27ec0eaf5ae3234a78a893abafaaed11aa1014c5b959fe1289a5054a6267dcc  appmenu.h
-9dd208463d472679fbac35472d6a07b0ac4a463ee29aca229123d99580cf7c68fdfe9c51dad153798b01570da04a3c568eb53148e6999a74eb6e6c1922747b0e  lock.h
+3ebf72e42b047b5c612c1e733cfc739947edf8218d9ae6936dcb22125b625517c900e6053f47fdbbee63f503c6afded4b61d07e233a59850ece2ba541ac34023  lock.h
 21e87252318e93a3a17781bade899863ad6ebf0de189d02158e2aef23eddfa54b159861efafa54b4fb2d5909cda640b53489526974d60883c2bdc89ac53c69b2  scope.c
 702ac75233369adb3177316f5316e5da6c0928249303378d04cbd64cda0a39a3373b28923cb67978a368185850bf809b4d54b3d1c9869d06e72c49079810feb9  test-pacing.c
 f9e9069787e5b60464dfbed1d839dbb68083ce09a7fe081477b4a51880a2d9aa01b3f0e07e36f0f63bfd53411c443a38a88e3682e48d771d353832c2d7430e1c  check-keymap.py

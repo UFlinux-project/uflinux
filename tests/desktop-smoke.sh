@@ -178,6 +178,11 @@ for _attempt in $(seq 1 120); do
 done
 test -n "$panel"
 grep -q 'UFlinux Desktop' "$results/notifications.txt"
+# The compositor offers the layer shell to this session's own shell process and to
+# nothing else, so the registry that shell itself received is what proves the run
+# exercises the surfaces a session really has and not the fallback meant for a
+# foreign compositor. Recognising the shell has to survive an emulated architecture.
+grep -q zwlr_layer_shell_v1 "$results/desktop.log"
 settings_daemon=$panel
 # The shell is its own portal backend, so a client that touches a portal starts
 # the shell, and a desktop that activates itself inherits the session bus's
