@@ -13,7 +13,7 @@ msgstr ""
 "Plural-Forms: nplurals=2; plural=(n > 1);\n"
 
 msgid "Usage:"
-msgstr "Użu:"
+msgstr "Usage:"
 
 msgid "uflinux-install: the failed step left no trace"
 msgstr "uflinux-install: etap ech falha ma ddejjaq lachek"
@@ -22,13 +22,13 @@ msgid "uflinux-install: the failed step stopped after:"
 msgstr "uflinux-install: etap ech falha waqaf wara:"
 
 msgid "uflinux-install: the target holds no var/log/apk.log"
-msgstr "uflinux-install: il-mira ma fiha l-ebda var/log/apk.log"
+msgstr "uflinux-install: aḍiskin n niya ur sɛi ara var/log/apk.log"
 
 msgid "uflinux-install: var/log/apk.log holds no errors or warnings"
-msgstr "uflinux-install: var/log/apk.log ma fiha l-ebda żbalji jew twissijiet"
+msgstr "uflinux-install: var/log/apk.log ur sɛi ara tuccḍawin d yizmumen"
 
 msgid "uflinux-install: last apk log records:"
-msgstr "uflinux-install: l-aħħar rekords tal-log apk:"
+msgstr "uflinux-install: inegmazen n uɣmis apk ineggura:"
 
 #, python-brace-format
 msgid "{path} must be an explicit mount point"
@@ -36,7 +36,7 @@ msgstr "{path} irid ikun punt mount esplicit"
 
 #, python-brace-format
 msgid "Expected exactly one mount at {path}"
-msgstr "Huwa mistenni biss mount wieħed f'{path}"
+msgstr "Arjuɣ yiwet n tsertit ɣef {path}"
 
 #, python-brace-format
 msgid "{path} must be mounted as {filesystem}"
@@ -44,94 +44,84 @@ msgstr "{path} dwez tinstalla komo {filesystem}"
 
 #, python-brace-format
 msgid "{path} must be writable and have a filesystem UUID"
-msgstr "{path} dwez tiktuba u jkoll sistema fichiers UUID"
+msgstr "{path} ilaq ad yettwagza u ad yesɛu UUID n unagraw n yifuyla"
 
 #, python-brace-format
 msgid "{path} must be backed by a block device"
 msgstr "{path} dwez tappooyi yon aparat blok"
 
-msgid ""
-"BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
-msgstr "BIOS fuq GPT dwez yon partiçi boot dedicat BIOS ta 1 MiB omwen"
+msgid "BIOS on GPT requires one dedicated BIOS boot partition of at least 1 MiB"
+msgstr "BIOS ɣef GPT yesra tewzamt n usebdu BIOS tameflalt n 1 MiB neɣ ugar"
 
 msgid "BIOS on MBR requires at least 1 MiB before the first partition"
-msgstr "BIOS fuq MBR dwez 1 MiB omwen qabel l-partiçi yewwel"
+msgstr "BIOS ɣef MBR yesra 1 MiB neɣ ugar send tewzamt tamezwarut"
 
-msgid ""
-"/boot must be a directly attached EFI system partition with the EFI "
-"partition type"
-msgstr "/boot dwez partiçi sistema EFI mwaqqaḍ diretament, bi tip partiçi EFI"
+msgid "/boot must be a directly attached EFI system partition with the EFI partition type"
+msgstr "/boot ilaq ad tili d tewzamt n unagraw EFI i d-yettwaqqnen srid s unnal n tewzamt EFI"
 
 msgid "Run this installer with doas from the live session"
-msgstr "Chdir din installer b'doas minn sessioun live"
+msgstr "Seddu amsebded-a s doas seg tɣimit s rid"
 
 msgid "OEM installation defers personal settings to first boot"
-msgstr ""
-"Installazzjoni OEM tiddifferixxi l-issettjar personali għall-ewwel boot"
+msgstr "Usebded OEM ittaǧǧa iseɣdacen uḍrisen i usebdu amezwaru"
 
 msgid "Choose a normal user name other than root, live, or greetd"
-msgstr "Agħżel isem utent normali ħlief root, live, jew greetd"
+msgstr "Fren isem n useqdac amezwi, mačči root, live neɣ greetd"
 
 msgid "Choose a user name that is not already in use"
-msgstr "Agħżel ism utent li mhuwiex diġà qed jintuża"
+msgstr "Fren isem n useqdac ur nettwaseqdec ara"
 
 # Matched against installed GNOME translation catalogs.
 msgid "Invalid hostname"
 msgstr "Isem asenneftaɣ d arameɣtu"
 
 msgid "Refusing to use a live system directory as the installation root"
-msgstr "Irrifjut li tuża direttori sistema live bħala root tal-installazzjoni"
+msgstr "Nrefeḍ aseqdec n ukaram n unagraw live am agzu n usebded"
 
 msgid "/boot must be a separate filesystem"
-msgstr "/boot dwez sistema fichiers separata"
+msgstr "/boot ilaq ad yili d unagraw n yifuyla meglan"
 
 msgid "Target root must be empty apart from home, boot and lost+found"
 msgstr "Aḥric aẓar anican ilaq ad yili d ilem, ala home, boot d lost+found"
 
 #, python-brace-format
 msgid "Unsupported architecture: {arch}"
-msgstr "Arkitetura mhux appoġġjata: {arch}"
+msgstr "Tuddsa n tsebyect ur nettwamdeḥ ara: {arch}"
 
 msgid "BIOS mode is only available for x86_64"
-msgstr "Il-modalità BIOS hija disponibbli biss għal x86_64"
+msgstr "Askar BIOS yella kan i x86_64"
 
 #, python-brace-format
 msgid "UEFI is not supported for {arch}"
-msgstr "UEFI mhuwiex appoġġjat għal {arch}"
+msgstr "UEFI ur nettwamdeḥ ara i {arch}"
 
 msgid "The EFI system partition must be FAT32"
-msgstr "Il-partizzjoni tas-sistema EFI trid tkun FAT32"
+msgstr "Tewzamt n unagraw EFI ilaq ad tettkun FAT32"
 
 msgid "--boot-disk is required for BIOS and PowerPC installations"
-msgstr "--boot-disk huwa meħtieġ għall-installazzjonijiet ta' BIOS u PowerPC"
+msgstr "--boot-disk yettusutra i usebded BIOS d PowerPC"
 
 #, python-brace-format
-msgid ""
-"Boot the {arch} ISO through UEFI; board-specific U-Boot installation is "
-"outside this installer"
-msgstr ""
-"Ibda l-ISO {arch} permezz ta' UEFI; l-installazzjoni ta' U-Boot speċifika "
-"għall-bord hija barra minn dan l-installer"
+msgid "Boot the {arch} ISO through UEFI; board-specific U-Boot installation is outside this installer"
+msgstr "Sbedu ISO n {arch} s UEFI; usebded n U-Boot i yagi amud ulac-it deg usebded-a"
 
 msgid "--boot-disk must identify a whole block device"
-msgstr "--boot-disk irid jidentifika apparat blokka sħiħ"
+msgstr "--boot-disk ilaq ad d-yini ibenk n wafud ummid"
 
 msgid "--boot-disk must identify a whole disk, not a partition"
-msgstr "--boot-disk irid jidentifika disk sħiħ, mhux partizzjoni"
+msgstr "--boot-disk ilaq ad d-yini uḍisken ummid, mačči tawzamt"
 
 msgid "Refusing to write a bootloader to a disk containing mounted live media"
-msgstr "Ir-rifiut li tikteb bootloader fuq disk li fih media live immontata"
+msgstr "Ur nettaǧǧa ara aseger n usebdu ɣef uḍiskin deg-s aɛemmer s rid yettwaserkben"
 
 msgid "The boot filesystem is not on --boot-disk"
-msgstr "Is-sistema tal-fajls tal-boot mhi fuq --boot-disk"
+msgstr "Anagraw n yifuyla n usebdu ulac ɣef --boot-disk"
 
 msgid "PowerPC requires an existing PReP boot partition"
-msgstr "PowerPC jeħtieġ partizzjoni tal-boot PReP eżistenti"
+msgstr "PowerPC yesra tawzamt n usebdu PReP tellan"
 
 msgid "Cannot inspect the BIOS boot disk partition table"
-msgstr ""
-"Ma jistax jiġi spezzjonat it-tabella tal-partizzjonijiet tad-disk tal-boot "
-"BIOS"
+msgstr "Ur nezmir ad neḥqeq tabdart n tewzamin n uḍisken n usebdu BIOS"
 
 msgid "BIOS /boot must be FAT32"
 msgstr "BIOS /boot dwez FAT32"
@@ -140,20 +130,19 @@ msgid "Target home must be empty"
 msgstr "Aḥric home anican ilaq ad yili d ilem"
 
 msgid "NVIDIA hardware changed since review"
-msgstr "NVIDIA hardware tchennan minn d l reviżjoni"
+msgstr "Aselkim NVIDIA ibeddel send usekbel"
 
 msgid "Unexpected NVIDIA GPU unlock default"
 msgstr "Asekkir amezwer n GPU NVIDIA ur yettwarǧi ara"
 
 msgid "UEFI variables are unavailable; boot the installer in UEFI mode"
-msgstr "UEFI variables m'hiex disponibbli; boot l'installer f'mod UEFI"
+msgstr "Izmamen UEFI ulan-aɣen; bdu amsebded s uɣawas UEFI"
 
 msgid "Signed installation media repository is unavailable"
-msgstr "Repository tal-midja tal-installazzjoni ssiġnata mhuwiex disponibbli"
+msgstr "Aɣbalu n uɛemmer n usebded yettwazmlen ulac-it"
 
 msgid "Installation media is missing its kernel repository"
-msgstr ""
-"Il-midja tal-installazzjoni ma għandhiex ir-repository tal-kernel tagħha"
+msgstr "Aɛemmer n usebded ur yesɛi ara aɣbalu n yukal-is"
 
 msgid "Signed installation media index is missing"
 msgstr "Ulac amatar yettwazemlen n umidya n usebded"
@@ -169,59 +158,55 @@ msgstr ""
 "deg Iɣewwaṛen."
 
 msgid "Live account contamination detected; do not boot this installation"
-msgstr ""
-"Kontaminazzjoni tal-kont Live intqalbet; tibqax boot din l-installazzjoni"
+msgstr "Amiḍan n tɣimit s rid yettwagdel; ur bdu ara usebded-a"
 
 msgid "Installed kernel modules are missing; cannot build initramfs"
-msgstr "Il-moduli tal-kernel installati nieqsa; ma jistax jiġi mibni initramfs"
+msgstr "Iḥricen n yukal yettwasebdeden nnqasen; ur nezmir ad nabnu initramfs"
 
 msgid "Skipped software"
 msgstr "Software skippjat"
 
 msgid "The installer backend requires the UFLinux live session"
-msgstr "Il-backend tal'installer jeħtieġ is-sessjoni UFLinux live"
+msgstr "Tayni n usebded yesra tɣimit UFLinux live"
 
 msgid "Invalid installer target"
-msgstr "Destinazzjoni tal'installer mhux valida"
+msgstr "Azwi n usebded mačči d ameɣtu"
 
 msgid "Install to mounted, preformatted partitions without formatting them."
-msgstr ""
-"Ssakir fuq partisjonijiet montej, preformaté, mingħajr ma tiffurmatalhom."
+msgstr "Sbedu ɣef tewzamin yettwaserkben, yettwabedren, war ad ttwabedrent."
 
 msgid "Options"
-msgstr "Għażliet"
+msgstr "Iɣewwaren"
 
 msgid "Show this help message and exit."
-msgstr "Wera din il-messaġġ ta' għajnuna u ħruġ."
+msgstr "Sken izri-a n tallalt d tuffɣa."
 
 msgid "Mount point of the installation root."
-msgstr "Punt tal-muntar tar-radix tal-installazzjoni."
+msgstr "Aḍer n usergu n uɣbalu n usebded."
 
 msgid "Let the owner complete setup on first boot."
-msgstr "Ħalli lis-sid jikkompleta l-setup fl-ewwel boot."
+msgstr "Eǧǧ bab ad ifekked usebded deg usebdu amezwaru."
 
 msgid "User name for the new account."
-msgstr "Isem l-utent għall-kont il-ġdid."
+msgstr "Isem n useqdac n umiḍan amaynut."
 
 msgid "Host name for the installed system."
-msgstr "Isem l-host għas-sistema installata."
+msgstr "Isem n uqeddac n unagraw yettwasebdeden."
 
 msgid "Whole disk to use for the bootloader."
-msgstr "Id-diska kollha li għandha tintuża għall-bootloader."
+msgstr "Uḍisken ummid i useqdec n umsebdu."
 
 msgid "Select the boot mode."
-msgstr "Agħżel il-modalità tal-boot."
+msgstr "Fren askar n usebdu."
 
 msgid "Print the installation plan and exit."
-msgstr "Ipprintja l-pjan tal-installazzjoni u ħruġ."
+msgstr "Sber-d aɣawas n usebded d tuffɣa."
 
 msgid "Download a software suite after installing from media. May be repeated."
-msgstr ""
-"Niżżel suite tas-software wara l-installazzjoni mill-media. Jista' jerġa' "
-"jsir."
+msgstr "Aḍer agraw n useɣẓan send usebded seg uɛemmer. Yezmer ad yettwales."
 
 msgid "Offline. Install the NVIDIA driver later in Settings."
-msgstr "Offline. Sis-tal NVIDIA driver aqebli f'Settings."
+msgstr "War tuqqna. Sebded anuḍaf NVIDIA tickin deg Iseɣdacen."
 
 msgid "Saved network settings and credentials will be copied to this computer."
 msgstr ""
@@ -233,42 +218,39 @@ msgid ""
 "Existing files in the target boot filesystem may be replaced.\n"
 "Type {confirmation} to install: "
 msgstr ""
-"Il-fayls eżistenti fil-sistema tal-fayls boot tal-hdaf jistgħu jiġu "
-"sostitwiti.\n"
-"Daħħal {confirmation} biex tinstalla: "
+"Ifuyla yellan deg unagraw n yifuyla n usebdu n cchaya zemren ad ttwabedblen.\n"
+"Alef {confirmation} i usebded: "
 
 msgid "Installation cancelled"
-msgstr "L-installazzjoni ġiet ikkanċellata"
+msgstr "Usebded yettwaḥebes"
 
 #, python-brace-format
 msgid "Password for {user}: "
-msgstr "Il-password għal {user}: "
+msgstr "Awal n uɛeddi n {user}: "
 
 msgid "Use at least eight characters, without colons or newlines"
-msgstr "Uża mill-inqas tmien karattri, mingħajr kolonni jew linji ġodda"
+msgstr "Seqded ar 8 n isekla, war taseddaḍ neɣ izirizan inamuten"
 
 msgid "Repeat password: "
-msgstr "Erġa' daħħal il-password: "
+msgstr "Ales awal n uɛeddi: "
 
 msgid "Passwords do not match"
 msgstr "Il-passwords ma jaqblux"
 
 msgid "Another UFLinux installation is already running"
-msgstr "Installazzjoni oħra ta' UFLinux diġà qed tmur"
+msgstr "Tella-d usebded UFLinux nniḍen la yetteddu"
 
 msgid "Installation complete. Unmount the target filesystems before rebooting."
-msgstr ""
-"L-installazzjoni hija kompluta. Neħħi l-muntar mill-fs-sistemi fil-mira "
-"qabel ma terġa' tibda."
+msgstr "Usebded yemmed. Kkes aserkeb n yignawen n yifuyla n cchaya send n usebdu nniḍen."
 
 msgid "Unsupported software suite"
-msgstr "Suite software li ma tappoġġjatx"
+msgstr "Agraw n useɣẓan ur nettwamdeḥ ara"
 
 msgid "Preparing storage"
-msgstr "Qed nippreparaw l-ħażna"
+msgstr "Ahegga n usekles"
 
 msgid "Installing base system"
-msgstr "Qed ninstallaw is-sistema bażika"
+msgstr "Asbded n unagraw n uɣbalu"
 
 msgid "Installing NVIDIA drivers"
 msgstr "Qed ninstallaw id-drivers ta' NVIDIA"
@@ -277,13 +259,13 @@ msgid "Installing software suites"
 msgstr "Tqabbil sets software"
 
 msgid "Configuring the system"
-msgstr "Konfigurazzjoni tas-sistema"
+msgstr "Asenɣel n unagraw"
 
 msgid "Finishing installation"
-msgstr "Qed ntemmu l-installazzjoni"
+msgstr "Afuk n usebded"
 
 msgid "Could not install optional software"
 msgstr "Ma tistax ninstall software opzjonel"
 
 msgid "Retry? [y/N] "
-msgstr "Erġa' pprova? [y/N] "
+msgstr "Ɛreḍ tikkelt-nniḍen? [y/N] "
