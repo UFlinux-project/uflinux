@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=143
+pkgrel=144
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -45,8 +45,12 @@ prepare() {
 		sh "$builddir/scripts/build-bolt.sh" "$srcdir"
 	fi
 	# Source bundles normalize timestamps. Never reuse stale workspace binaries.
-	cargo clean -p uflinux-supervisor -p uflinux-desktop -p settings-core -p uflinux-haptics -p haptics-hardware -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
-	cargo clean --release -p uflinux-supervisor -p uflinux-desktop -p settings-core -p uflinux-haptics -p haptics-hardware -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture
+	# Every crate the recipe compiles belongs here, workspace dependencies
+	# included: a crate left out keeps the bytes a cache saved for it however far
+	# its source has moved, and only the cleaned crates are recompiled.
+	local packages="-p uflinux-supervisor -p uflinux-desktop -p settings-core -p uflinux-haptics -p haptics-hardware -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture -p uflinux-ai -p uflinux-ai-client -p uflinux-locale"
+	cargo clean $packages
+	cargo clean --release $packages
 }
 build() {
 	cc $CFLAGS -fPIC -shared -Wl,-soname,libuflinux-format.so.1 $LDFLAGS \
