@@ -20,6 +20,7 @@ option exists so it can become a gate once the list is empty.
 """
 import argparse
 import collections
+import signal
 import statistics
 import sys
 from pathlib import Path
@@ -60,7 +61,7 @@ def script(text):
 
 def domain(p):
     s = str(p)
-    for marker, name in (("/aports/uflinux-install/", "install-cli"),
+    for marker, name in (("aports/uflinux-install/", "install-cli"),
                          ("docs/", "docs"), ("webpage/", "webpage"),
                          ("uflinux-hardinfo2-gtk4", "hardinfo2"),
                          ("store/", "software"), ("uflinux-files/", "files"),
@@ -148,6 +149,9 @@ def _quoted(text):
 
 
 def main():
+    # The list is long and usually read through `head`, whose closed pipe is
+    # the end of the job, not an error.
+    signal.signal(signal.SIGPIPE, signal.SIG_DFL)
     ap = argparse.ArgumentParser(
         description="Report translations too short for their message, in their own script.")
     ap.add_argument("root", nargs="?", default=".", help="tree to walk (default: here)")
