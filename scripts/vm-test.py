@@ -531,8 +531,12 @@ fi
 
 
 def wait_handoff(child, live=False, *, overlay=True, state=None, out=None):
+    # The wait is a bound rather than an expectation: it leaves as soon as the handoff is
+    # over. How long a machine may take to finish it is what the boot itself reports, and
+    # a machine that is emulating its own processor to run this test is given the minutes
+    # it is obviously spending rather than the seconds a real one needs.
     guest(child, """
-        for i in $(seq 1 60); do
+        for i in $(seq 1 300); do
             if [ -f /run/uflinux-splash/completed ] && [ ! -e /run/uflinux-splash/started ] &&
                 [ ! -e /run/uflinux-first-frame ] && [ ! -d /run/uflinux-handoff ]; then break; fi
             sleep 1

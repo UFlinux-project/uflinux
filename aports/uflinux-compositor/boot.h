@@ -124,6 +124,22 @@ static gboolean boot_presented(ClutterStage *stage, ClutterStageView *view, Clut
     return FALSE;
 }
 
+// The seconds the release service is willing to keep a handed-over frame, read from
+// beside the frame itself. That number is chosen by the machine that booted: one that
+// spent two minutes starting is a machine whose sign-in needs two minutes as well, and
+// a machine that booted in seconds is still given the seconds a cold sign-in on a real
+// disk needs, which is what this falls back to whenever the number is missing or says
+// something impossible.
+static int boot_budget(void)
+{
+    g_autofree char *text = NULL;
+    if (!g_file_get_contents("/run/uflinux-handoff/wait", &text, NULL, NULL)) return 25;
+    gchar *end;
+    gint64 seconds = g_ascii_strtoll(g_strstrip(text), &end, 10);
+    if (end == text || seconds < 25) return 25;
+    return seconds > 300 ? 300 : (int) seconds;
+}
+
 static void boot_start(UfPlugin *self, ClutterActor *stage)
 {
     if (strcmp(role, "greeter") && strcmp(role, "oobe")) return;
@@ -162,8 +178,9 @@ static void boot_start(UfPlugin *self, ClutterActor *stage)
     g_signal_connect_object(meta_backend_get_monitor_manager(self->backend), "monitors-changed",
                             G_CALLBACK(boot_clear), self, G_CONNECT_SWAPPED);
     // A cold sign-in reads a theme, a font and an icon set before its first frame,
-    // which is nearer twenty seconds than two on an installed machine. Giving the
-    // cover up early is a handoff answered without a crossfade, so the deadline
-    // stays under the release service's own wait and above that start.
-    boot_timeout = g_timeout_add_seconds(25, boot_expired, NULL);
+    // which is nearer twenty seconds than two on an installed machine, and the machine
+    // itself says how much longer it may need. Giving the cover up early is a handoff
+    // answered without a crossfade, so the deadline stays under the release service's
+    // own wait, which is this same number plus the seconds of starting that precede it.
+    boot_timeout = g_timeout_add_seconds(boot_budget(), boot_expired, NULL);
 }

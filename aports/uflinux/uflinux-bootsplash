@@ -9,7 +9,8 @@ case " $cmdline " in
 	*" uflinux.smooth_boot=1 "*) [ -f /run/uflinux-live ] || smooth=yes ;;
 esac
 cleanup_handoff() {
-	rm -f /run/uflinux-first-frame "$state/released" "$state/export" "$state"/frame-* "$handoff"/frame-*
+	rm -f /run/uflinux-first-frame "$state/released" "$state/export" "$state"/frame-* \
+		"$handoff"/frame-* "$handoff"/wait
 	rmdir "$handoff" 2>/dev/null || :
 }
 process_identity() {
@@ -156,6 +157,7 @@ case "${1:-}" in
 	release)
 		[ -e "$state/started" ] || exit 0
 		owner=greetd
+		patience=25
 		[ ! -f /run/uflinux-live ] || owner=live
 		umask 077
 		if [ "$smooth" = yes ] && renderer_alive; then
@@ -170,8 +172,27 @@ case "${1:-}" in
 		if [ -f "$state/export" ]; then
 			rm -f "$state/export"
 			frames=
+			# The patience a handoff is given is measured against the machine it is on.
+			# A boot that has already taken two minutes is a machine that needs two
+			# minutes to read a theme and a font, and a frame given up on before that
+			# is a smooth boot reported as a broken one. What this machine has already
+			# spent getting here is the only thing known about it, so that is the
+			# floor, and a machine that booted in seconds is still given seconds.
+			patience=0
+			shown=$(stat -c %Y "$state/shown" 2>/dev/null) || shown=
+			case "$shown" in ''|*[!0-9]*) shown= ;; esac
+			if [ -n "$shown" ]; then
+				patience=$(( $(date +%s) - shown ))
+				[ "$patience" -lt 0 ] && patience=0
+			fi
+			[ "$patience" -lt 25 ] && patience=25
+			[ "$patience" -gt 300 ] && patience=300
 			# The greeter can read the theme pixels, never the daemon state or logs.
 			if install -d -m 750 -g greetd "$handoff"; then
+				# The compositor counts its own wait from its plugin start rather than
+				# from here, so it is told the number instead of guessing one.
+				printf '%s\n' "$patience" > "$handoff/wait" && chgrp greetd "$handoff/wait" &&
+					chmod 640 "$handoff/wait"
 				for frame in "$state"/frame-*; do
 					[ -s "$frame" ] || continue
 					chgrp greetd "$frame" && chmod 640 "$frame" && mv "$frame" "$handoff/" &&
@@ -188,13 +209,13 @@ case "${1:-}" in
 		# that and a greeter on screen: greetd and its session bus, a compositor that
 		# only reaches the handoff at its own plugin start, and a sign-in that reads
 		# fonts and a theme before its first frame, each of them seconds on a slow
-		# disk. The compositor's share of that is the seconds it holds its cover over a
-		# sign-in it has not seen a frame from, plus the seconds it gives a crossfade it
-		# has already started, both counted from a plugin start that is itself seconds
-		# after this moment, so the wait has to be longer than their sum.
+		# disk. The compositor holds its cover for the number written above, counted
+		# from that later start, so this wait is that number plus the seconds the start
+		# itself takes. Nothing here keeps a picture on screen: Plymouth is already
+		# let go, and what this holds is the frame a crossfade needs.
 		(
 			ack=no
-			for _ in $(seq 1 550); do
+			for _ in $(seq 1 $(( (patience + 60) * 10 ))); do
 				[ -e "$state/started" ] || exit 0
 				if [ -s /run/uflinux-first-frame ]; then
 					role=$(head -c 24 /run/uflinux-first-frame)
