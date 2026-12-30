@@ -65,6 +65,43 @@ class DevicePcProfileTests(unittest.TestCase):
         self.assertIn("plymouth.enable=0 rc_runlevel=tty", result)
         self.assertIn("fwsetup --is-supported", result)
 
+    def test_power_serial_boot_paths(self):
+        checker = shutil.which("grub-script-check") or shutil.which("grub2-script-check")
+        for port, other in (("hvc0", "hvc1"), ("hvc1", "hvc0")):
+            for variant in ("live", "installed"):
+                with self.subTest(port=port, variant=variant):
+                    consoles = f"console={port}" if variant == "live" else f"console=tty0 console={port},115200"
+                    opts = (f"root=UUID=abc {consoles} modules=ipr rc_runlevel=tty "
+                            "usbdelay=60 quiet splash loglevel=1 uflinux.smooth_boot=1")
+                    menu = self.menu(opts, variant=variant)
+                    if checker:
+                        subprocess.run([checker], input=menu, text=True, check=True)
+                    self.assertIn("terminal_input console", menu)
+                    self.assertIn("terminal_output console", menu)
+                    self.assertNotIn("gfxterm", menu)
+                    self.assertNotIn("function uflinux_stock", menu)
+                    lines = self.command_lines(menu)
+                    self.assertEqual(len(lines), 6 if variant == "live" else 3)
+                    for i, line in enumerate(lines):
+                        words = line.split()
+                        for arg in ("root=UUID=abc", "modules=ipr", "usbdelay=60",
+                                    "loglevel=8", "plymouth.enable=0"):
+                            self.assertIn(arg, words)
+                        self.assertFalse({"quiet", "splash", "uflinux.smooth_boot=1", "loglevel=1"} & set(words))
+                        self.assertEqual([w for w in words if w.startswith("console=")],
+                                         ["console=tty0", "console=" + (port if i < 3 else other)])
+                        self.assertEqual("rc_runlevel=tty" in words, i % 3 != 0)
+                        self.assertEqual("debug_init" in words, i % 3 == 2)
+                        self.assertEqual("uflinux.installer=both" in words, variant == "live" and i % 3 == 1)
+                    if variant == "live":
+                        for name in (port, other):
+                            self.assertIn(f"Text installer (POWER {name})", menu)
+                            self.assertIn(f"Debug mode (POWER {name})", menu)
+                    else:
+                        self.assertIn("set default=0", menu)
+                        self.assertIn("menuentry 'Start UFlinux' --id uflinux-standard", menu.split("linux /")[0])
+                        self.assertIn("menuentry 'UFlinux serial console'", menu)
+
     def test_live_menu_has_one_installer_for_both_consoles(self):
         inherited = "quiet console=tty0 console=ttyAMA0,115200 uflinux.installer=wrong"
         result = self.menu(inherited, variant="live")

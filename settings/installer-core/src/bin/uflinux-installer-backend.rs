@@ -244,7 +244,7 @@ fn check_disk(disk: &Device) -> Result<()> {
     Ok(())
 }
 
-fn wait_partitions(disk: &Device, paths: [&str; 2]) -> Result<()> {
+fn wait_partitions(disk: &Device, paths: &[&str]) -> Result<()> {
     let deadline = Instant::now() + Duration::from_secs(12);
     loop {
         check_disk(disk)?;
@@ -266,11 +266,17 @@ fn wait_partitions(disk: &Device, paths: [&str; 2]) -> Result<()> {
     }
 }
 
+const PREP_BYTES: u64 = 8 * 1024 * 1024;
+
+fn is_guided_prep(part: &Device) -> bool {
+    part.kind == "part" && part.size == PREP_BYTES && part.parttype.as_deref() == Some(PREP_GUID)
+}
+
 fn format_partition(disk: &Device, path: &str, fs: &str) -> Result<()> {
     check_disk(disk)?;
     let devices = block_devices(Some(&disk.path))?;
-    if !devices.first().is_some_and(|d| {
-        d.children.iter().any(|p| {
+    let Some(part) = devices.first().and_then(|d| {
+        d.children.iter().find(|p| {
             p.path == path
                 && !p.ro
                 && p.mountpoints
@@ -280,8 +286,32 @@ fn format_partition(disk: &Device, path: &str, fs: &str) -> Result<()> {
                     .all(|m| m.is_empty())
                 && partition_identity(disk, p)
         })
-    }) {
+    }) else {
         return Err(mark("The target partition changed").into());
+    };
+    // wipefs removes signatures, but GRUB checks the entire PReP area.
+    // Only the guided erase path owns this newly created partition.
+    if fs == "prep" {
+        use std::io::Read;
+        use std::os::unix::fs::OpenOptionsExt;
+        if !is_guided_prep(part) {
+            return Err(mark("The target partition changed").into());
+        }
+        let mut file = File::options()
+            .write(true)
+            .custom_flags(libc::O_EXCL | libc::O_NOFOLLOW)
+            .open(path)?;
+        let info = file.metadata()?;
+        let id = info.rdev();
+        check_disk(disk)?;
+        if !info.file_type().is_block_device()
+            || part.major_minor != format!("{}:{}", libc::major(id), libc::minor(id))
+        {
+            return Err(mark("The target partition changed").into());
+        }
+        io::copy(&mut io::repeat(0).take(PREP_BYTES), &mut file)?;
+        file.sync_all()?;
+        return Ok(());
     }
     let (tool, options) = match fs {
         "ext4" => ("mkfs.ext4", &["-F", "-E", "nodiscard"][..]),
@@ -454,7 +484,13 @@ fn erase(state: &Discovery, disk: &Device) -> Result<(String, String)> {
         "",
         None,
     )?;
-    wait_partitions(disk, [&boot, &root])?;
+    if state.arch == "ppc64le" {
+        let prep = format!("{}{separator}1", disk.path);
+        wait_partitions(disk, &[&prep, &boot, &root])?;
+        format_partition(disk, &prep, "prep")?;
+    } else {
+        wait_partitions(disk, &[&boot, &root])?;
+    }
     format_partition(disk, &boot, state.boot_fs())?;
     Ok((boot, root))
 }
@@ -517,7 +553,7 @@ fn execute(request: Request) -> Result<()> {
     const STORAGE: &str = "/usr/libexec/uflinux-storage";
     text(STORAGE, &["check", &disk.path])?;
     let (boot, pv) = erase(&state, disk)?;
-    wait_partitions(disk, [&boot, &pv])?;
+    wait_partitions(disk, &[&boot, &pv])?;
     // Give the backend and its tools a private mount view.
     if unsafe { libc::unshare(libc::CLONE_NEWNS) } != 0 {
         return Err(io::Error::last_os_error().into());
@@ -664,6 +700,25 @@ fn main() -> std::process::ExitCode {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn only_the_expected_prep_partition_can_be_zeroed() {
+        let mut part = Device {
+            kind: "part".into(),
+            size: PREP_BYTES,
+            parttype: Some(PREP_GUID.into()),
+            ..Default::default()
+        };
+        assert!(is_guided_prep(&part));
+        part.kind = "disk".into();
+        assert!(!is_guided_prep(&part));
+        part.kind = "part".into();
+        part.size *= 2;
+        assert!(!is_guided_prep(&part));
+        part.size = PREP_BYTES;
+        part.parttype = Some(BIOS_GUID.into());
+        assert!(!is_guided_prep(&part));
+    }
 
     #[test]
     fn disk_identity_changes_the_fingerprint() {

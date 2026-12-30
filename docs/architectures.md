@@ -11,8 +11,22 @@ Pull requests and main pushes exercise x86_64. Version tags and manual
 full-matrix runs exercise all four architectures. RISC-V also checks the GRUB menu before starting the installer.
 
 Each installed test boots the machine the installer left and requires the boot
-runlevel to finish: the splash has to hand over to the greeter, and the root has
-to be mounted on XFS alongside a separate XFS home volume in the same thin pool.
+runlevel to finish. Root and home use separate XFS volumes in the same thin
+pool. Graphical boots check the splash handoff. The ppc64le boot test checks
+the active serial terminal, verbose kernel options and, after installation,
+the graphical greeter and an enabled display on the VM's VirtIO GPU.
+
+### POWER serial consoles
+
+The ppc64le live menu offers normal, text installer and debug entries for
+both hvc0 and hvc1. Use hvc0 on QEMU pseries. On the IBM S814 we used hvc1
+at 19,200 baud, 8N1 with flow control disabled. Petitboot and GRUB use the
+firmware terminal. Linux sends kernel and OpenRC output to the chosen HVC
+and the installer carries that choice over to first boot and login.
+Debug mode keeps the early console enabled, so messages may appear twice.
+The default installed **Start UFlinux** entry runs the desktop greeter on
+VT1 alongside a serial login on the selected HVC. **UFlinux serial console**
+and **Debug mode** keep the text runlevel for recovery.
 
 ## Device image targets
 

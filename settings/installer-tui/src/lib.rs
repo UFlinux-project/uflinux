@@ -69,6 +69,7 @@ struct App {
     logs: Arc<Mutex<VecDeque<String>>>,
     new_logs: Arc<AtomicUsize>,
     log_scroll: usize,
+    log_column: u16,
     restarting: bool,
     restart_accepted: bool,
     running: bool,
@@ -107,6 +108,7 @@ impl App {
             logs: Default::default(),
             new_logs: Default::default(),
             log_scroll: 0,
+            log_column: 0,
             restarting: false,
             restart_accepted: false,
             running: false,
@@ -639,6 +641,14 @@ impl App {
                     self.retry = None;
                 }
                 return false;
+            }
+            // The serial console can be just 80 columns wide. GRUB and
+            // storage errors often put the cause at the end of the line.
+            match key.code {
+                KeyCode::Right => self.log_column = self.log_column.saturating_add(8),
+                KeyCode::Left => self.log_column = self.log_column.saturating_sub(8),
+                KeyCode::Home => self.log_column = 0,
+                _ => {}
             }
             let delta = match key.code {
                 KeyCode::PageUp => 8,
@@ -1497,7 +1507,15 @@ impl App {
             .take(height.min(end))
             .map(|line| Line::from(line.as_str()))
             .collect();
-        frame.render_widget(Paragraph::new(lines), sections[0]);
+        let width = lines.iter().map(Line::width).max().unwrap_or_default();
+        let limit = u16::try_from(width)
+            .unwrap_or(u16::MAX)
+            .saturating_sub(sections[0].width);
+        self.log_column = self.log_column.min(limit);
+        frame.render_widget(
+            Paragraph::new(lines).scroll((0, self.log_column)),
+            sections[0],
+        );
         if self.done {
             let lines: Vec<Line> = self
                 .fields()
@@ -1521,7 +1539,7 @@ impl App {
 
     fn draw_footer(&self, frame: &mut Frame, area: Rect) {
         let hint = if self.wizard.step == 7 && !self.done {
-            self.tr(mark("↑↓ Scroll log"))
+            format!("←→ {}", self.tr(mark("↑↓ Scroll log")))
         } else if self.wizard.step == 7 {
             self.tr(mark("↑↓ Move · Enter/Space Activate · PgUp/PgDn Log"))
         } else if self.editing {
@@ -2012,6 +2030,34 @@ mod tests {
         assert!(!app.editing);
         assert_eq!(app.query, "New York");
         assert_eq!(app.focus, 1);
+    }
+
+    #[test]
+    fn serial_console_can_read_the_end_of_a_long_bootloader_error() {
+        let mut app = app();
+        app.wizard.step = 7;
+        app.logs
+            .lock()
+            .unwrap()
+            .push_back(format!("grub-install: {}PReP is not empty", "x".repeat(90)));
+        let mut terminal = Terminal::new(TestBackend::new(80, 24)).unwrap();
+        let mut draw = |app: &mut App| {
+            terminal.draw(|frame| app.draw(frame)).unwrap();
+            terminal
+                .backend()
+                .buffer()
+                .content
+                .iter()
+                .map(|c| c.symbol())
+                .collect::<String>()
+        };
+        assert!(draw(&mut app).contains("grub-install:"));
+        for _ in 0..15 {
+            assert!(!key(&mut app, KeyCode::Right));
+        }
+        assert!(draw(&mut app).contains("PReP is not empty"));
+        assert!(!key(&mut app, KeyCode::Home));
+        assert!(draw(&mut app).contains("grub-install:"));
     }
 
     #[test]

@@ -43,10 +43,25 @@ boot_arguments() {
 	# shellcheck disable=SC2048
 	for word in $*; do
 		case "$word" in
+		console=tty0|console=hvc[01]|console=hvc[01],*)
+			# Rebuild the POWER console pair even on media with only an HVC.
+			if [ -n "${power_console:-}" ]; then continue; fi
+			printf '%s ' "$word" ;;
 		uflinux.smooth_boot=1) smooth=1 ;;
 		uflinux.smooth_boot=*|quiet|splash|vt.global_cursor_default=*|loglevel=*|debug_init|plymouth.enable=*|rc_runlevel=*|uflinux.installer=*|mitigations=*) ;; *) printf '%s ' "$word" ;; esac
 	done
 	printf 'mitigations=%s ' "$(mitigations_policy)"
+	if [ -n "${power_console:-}" ]; then
+		# Keep /dev/console on the HVC. In the default runlevel greetd
+		# owns VT1 independently of the serial getty in inittab.
+		printf 'console=tty0 console=%s loglevel=8 plymouth.enable=0' "$power_console"
+		case "$mode" in
+			debug) printf ' ignore_loglevel keep_bootcon debug_init rc_runlevel=tty' ;;
+			tty) printf ' rc_runlevel=tty' ;;
+			text-installer) printf ' rc_runlevel=tty uflinux.installer=both' ;;
+		esac
+		return 0
+	fi
 	case "$mode" in
 	standard)
 		printf 'quiet splash vt.global_cursor_default=0'
@@ -88,10 +103,11 @@ grub_entry() {
 			done
 		fi
 	else
-		key=" --hotkey=$key"
+		key=" --hotkey=${4:-$key}"
+		[ -z "${5:-}" ] || driver="$5-"
 	fi
 	printf 'menuentry %s --id uflinux-%s%s%s --class %s {\n' "$title" "$driver" "$mode" "$key" "$icon"
-	if [ "$mode" = standard ]; then
+	if [ "$mode" = standard ] && [ -z "${power_console:-}" ]; then
 		cat <<'VIDEO'
     if [ "$grub_platform" = pc ]; then
         if [ "$uflinux_gfx" = 1 ]; then
@@ -149,6 +165,37 @@ fi
 FIRMWARE
 }
 
+# Petitboot parses literal menu entries. Keep both startup and recovery
+# accessible without a graphics card or a PC UART on IEEE 1275 systems.
+power_menu() {
+	local power_console="$1"
+	cat <<CONFIG
+set default=0
+set uflinux_menu=$visible
+terminal_input console
+terminal_output console
+set timeout=0
+set timeout_style=hidden
+if [ "\$uflinux_menu" = 1 ]; then
+    set timeout=$timeout
+    set timeout_style=menu
+fi
+CONFIG
+	if [ "$variant" = live ]; then
+		grub_entry standard "Try or install UFlinux (POWER $power_console)"
+		grub_entry text-installer "Text installer (POWER $power_console)"
+		grub_entry debug "Debug mode (POWER $power_console)"
+		case "$power_console" in hvc0) power_console=hvc1 ;; *) power_console=hvc0 ;; esac
+		grub_entry standard "Try or install UFlinux (POWER $power_console)" "" g "$power_console"
+		grub_entry text-installer "Text installer (POWER $power_console)" "" p "$power_console"
+		grub_entry debug "Debug mode (POWER $power_console)" "" b "$power_console"
+	else
+		grub_entry standard 'Start UFlinux'
+		grub_entry tty 'UFlinux serial console'
+		grub_entry debug 'Debug mode'
+	fi
+}
+
 grub_menu() {
 	local kernel="$1" initrds="$2" dtb="$3" options="$4" dir="$5" mode visible modes="$boot_modes"
 	local variant="${6:-installed}" timeout=5
@@ -164,6 +211,10 @@ grub_menu() {
 	else
 		case "$(menu_visibility)" in hidden) visible=0 ;; *) visible=1 ;; esac
 	fi
+	case " $options " in
+		*" console=hvc0 "*|*" console=hvc0,"*) power_menu hvc0; return ;;
+		*" console=hvc1 "*|*" console=hvc1,"*) power_menu hvc1; return ;;
+	esac
 	cat <<CONFIG
 set default=0
 set timeout=0

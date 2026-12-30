@@ -85,6 +85,14 @@ case "$1" in
 		/usr/libexec/uflinux-bootsplash start
 		;;
 	handoff)
+		# Alpine adds a plain getty for an alternative console. Move the
+		# live installer there instead, before BusyBox init reads inittab.
+		tab=$2/etc/inittab
+		if grep -qw hvc1 /sys/class/tty/console/active 2>/dev/null &&
+		   grep -q '^hvc0::respawn:/usr/libexec/uflinux-live-console serial hvc0 ' "$tab"; then
+			sed -i -e '/^hvc1::respawn:\/sbin\/getty /d' \
+				-e '/^hvc0::respawn:\/usr\/libexec\/uflinux-live-console /s/hvc0/hvc1/g' "$tab"
+		fi
 		if [ -e /run/uflinux-splash/started ]; then
 			timeout 2 plymouth update-root-fs --new-root-dir="$2" >/dev/null 2>&1 || :
 		fi

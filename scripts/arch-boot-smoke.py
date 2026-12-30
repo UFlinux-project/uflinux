@@ -38,6 +38,40 @@ def boot(command, disk, iso, log, arch, command_state):
     return child
 
 
+def check_console(child, arch, *, live=False):
+    if arch != "ppc64le":
+        vm.wait_handoff(child, live=live)
+        return
+    # POWER uses the firmware console through login, without a splash handoff.
+    vm.guest(child, """
+        test "$(tty)" = /dev/hvc0 &&
+        grep -qw hvc0 /sys/class/tty/console/active &&
+        grep -qw loglevel=8 /proc/cmdline &&
+        grep -qw plymouth.enable=0 /proc/cmdline &&
+        ! grep -qw quiet /proc/cmdline &&
+        test ! -e /run/uflinux-splash/started
+    """, admin=False)
+    if live:
+        vm.check_live_root(child)
+    else:
+        # The installed pSeries VM has a virtio GPU as well as hvc0. Check
+        # from the serial session while the greeter owns the local display.
+        vm.guest(child, """
+            test "$(rc-status -r)" = default
+            rc-service greetd status
+            for i in $(seq 1 300); do
+                if pgrep -f '^/usr/bin/uflinux-lockscreen --greeter$' >/dev/null &&
+                   grep -q '^enabled$' /sys/class/drm/card*-*/enabled 2>/dev/null; then
+                    test "$(tty)" = /dev/hvc0
+                    exit 0
+                fi
+                sleep 1
+            done
+            cat /sys/class/drm/card*-*/status
+            exit 1
+        """, admin=False)
+
+
 def run_install(child, mode, result, log):
 
     vm.guest(child, "rc-service ananicy-cpp status")
@@ -123,12 +157,12 @@ def main():
         with boot(command, disk, args.iso, log, args.arch, disk.parent) as child:
             with vm.trace(disk.parent, out, "live"):
                 vm.login(child, "live", "live")
-                vm.wait_handoff(child, live=True)
+                check_console(child, args.arch, live=True)
             result["installed_root_used_mib"] = run_install(child, mode, result, log)
         with boot(command, disk, None, log, args.arch, disk.parent) as child:
             with vm.trace(disk.parent, out, "installed"):
                 vm.login(child, "alice", "uflinux-test-password")
-                vm.wait_handoff(child)
+                check_console(child, args.arch)
             vm.guest(child, "rc-service ananicy-cpp status")
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
             vm.guest(child, f"apk info -e musl={musl} musl-utils={musl}; "

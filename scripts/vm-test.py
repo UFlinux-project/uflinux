@@ -595,7 +595,12 @@ def wait_handoff(child, live=False, *, overlay=True, state=None, out=None):
             except (OSError, RuntimeError) as error:
                 print("Could not capture the screen of the failed handoff:", error, file=sys.stderr)
             raise
-    elif not overlay:
+    else:
+        check_live_root(child, overlay)
+
+
+def check_live_root(child, overlay=True):
+    if not overlay:
         # A failed SquashFS check still boots live, using the offline APKs.
         guest(child, "grep -q ' / tmpfs ' /proc/mounts && test -e /run/uflinux-live")
     else:

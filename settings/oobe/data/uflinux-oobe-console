@@ -4,6 +4,10 @@ set -eu
 pending=/var/lib/uflinux/oobe/pending
 if [ "${1-}" = -- ]; then
 	[ -f "$pending" ] || exit 0
+	# Physical serial terminals may have no reported geometry.
+	if [ "$(stty size 2>/dev/null || :)" = "0 0" ]; then
+		stty rows 24 cols 80 2>/dev/null || :
+	fi
 	# Only the controlling console that completed setup may start a login.
 	token=$(tr -d '-' </proc/sys/kernel/random/uuid)
 	export UFLINUX_SETUP_CONSOLE="$token"

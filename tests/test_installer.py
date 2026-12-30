@@ -28,6 +28,12 @@ loader.exec_module(oobe)
 
 
 class InstallerPackageTests(unittest.TestCase):
+    def test_power_console_tracks_live_selection(self):
+        for active, expected in (("tty0 hvc1", "hvc1"), ("hvc0", "hvc0"), ("tty0", "hvc0")):
+            with patch.object(Path, "read_text", return_value=active):
+                self.assertEqual(installer.serial_console("ppc64le"), expected)
+
+
     def test_installer_is_a_single_distribution_package_with_legacy_names(self):
         old = {"uflinux-installer", "uflinux-installer-ui", "uflinux-installer-backend",
                "uflinux-installer-tui"}
@@ -167,6 +173,19 @@ class InstallerTests(unittest.TestCase):
                     installer.main(["--target", "/mnt", "--user", "alice", "--suite", suite])
                 self.assertIn("invalid choice", errors.getvalue())
                 preflight.assert_not_called()
+
+    def test_power_graphical_boot_keeps_serial_login(self):
+        for port in ("hvc0", "hvc1"):
+            with self.subTest(port=port), tempfile.TemporaryDirectory() as tmp, \
+                    patch.object(installer, "firmware_world", return_value=""), \
+                    patch.object(installer, "serial_console", return_value=port):
+                etc = Path(tmp) / "etc"
+                installer.make_overlay(Path(tmp), self.args("/mnt", arch="ppc64le"), "/media/apks\n")
+                tab = (etc / "inittab").read_text()
+                self.assertIn("::wait:/usr/libexec/uflinux-openrc default", tab)
+                self.assertIn(f"{port}::respawn:/sbin/getty -L 115200 {port} vt100", tab)
+                self.assertEqual((etc / "runlevels/default/greetd").readlink(), Path("/etc/init.d/greetd"))
+                self.assertFalse((etc / "runlevels/tty/greetd").is_symlink())
 
     def test_only_oem_targets_carry_setup(self):
         for oem in (False, True):

@@ -352,6 +352,14 @@ def firmware_world():
     return "".join(line + "\n" for line in kept) or "linux-firmware\n"
 
 
+def serial_console(arch):
+    if arch == "ppc64le":
+        # Carry the live POWER console through both getty and the installed menu.
+        active = Path("/sys/class/tty/console/active").read_text().split()
+        return "hvc1" if "hvc1" in active else "hvc0"
+    return "ttyAMA0" if arch == "aarch64" else "ttyS0"
+
+
 def make_overlay(directory, args, repositories, uefi=False):
     write(directory, "etc/hostname", args.hostname + "\n")
     world = "alpine-base\nmusl\nmusl-utils\nuflinux\nuflinux-ananicy\nuflinux-device\nxfsprogs\n" + firmware_world()
@@ -376,7 +384,7 @@ def make_overlay(directory, args, repositories, uefi=False):
     write(directory, "etc/apk/world", world)
     write(directory, "etc/shadow", "root:!:19000:0:99999:7:::\n", 0o600)
     write(directory, "etc/network/interfaces", "auto lo\niface lo inet loopback\n")
-    serial = {"aarch64": "ttyAMA0", "ppc64le": "hvc0"}.get(args.arch, "ttyS0")
+    serial = serial_console(args.arch)
     write(directory, "etc/inittab", "::sysinit:/usr/libexec/uflinux-openrc sysinit\n::sysinit:/usr/libexec/uflinux-openrc boot\n"
           "::wait:/usr/libexec/uflinux-openrc default\ntty2::respawn:/sbin/getty 38400 tty2\n"
           f"{serial}::respawn:/sbin/getty -L 115200 {serial} vt100\n"
@@ -514,6 +522,8 @@ def boot_policy(records):
 
 def install_grub(target, plan, records):
     arch, mode = plan["arch"], plan["mode"]
+    if arch == "ppc64le":
+        records = {"boot_menu": "menu", **records}
     boot = target / "boot"
     grub = boot / "grub"
     shutil.copytree(target / "usr/share/uflinux/grub-theme", grub / "themes/uflinux", dirs_exist_ok=True)
@@ -526,9 +536,12 @@ def install_grub(target, plan, records):
     extension = ".efi" if arch == "aarch64" else ""
     initrds = ["/" + name for name in ("amd-ucode.img", "intel-ucode.img") if (boot / name).is_file()]
     initrds.append(f"/initramfs-{flavor}")
-    serial = {"aarch64": "ttyAMA0", "ppc64le": "hvc0"}.get(arch, "ttyS0")
+    serial = serial_console(arch)
     consoles = (f"console={serial},115200 console=tty0" if arch == "x86_64"
                 else f"console=tty0 console={serial},115200")
+    if arch == "ppc64le" and Path("/sys/module/ipr").is_dir():
+        # The S814 controller needs time to enumerate both SAS paths.
+        consoles += " modules=ipr usbdelay=60"
     variant = "installed"
     if plan.get("driver_ready"):
         default = target / "usr/share/uflinux/nvidia/gpu-unlock.targets"
@@ -554,7 +567,10 @@ def install_grub(target, plan, records):
         # GUID the partitioning tools report in the other case, so its own
         # grub-install gets no device at all and leaves the machine with nothing
         # to boot. Write the image where the firmware actually looks.
-        run(grub_install, "--target=powerpc-ieee1275", "--boot-directory=" + str(boot), plan["prep"])
+        # Petitboot discovers the menu itself. ofpathname cannot update
+        # Open Firmware variables on an OPAL host.
+        flags = ["--no-nvram"] if Path("/sys/firmware/opal").is_dir() else []
+        run(grub_install, "--target=powerpc-ieee1275", *flags, "--boot-directory=" + str(boot), plan["prep"])
         return
     platform = {"x86_64": "x86_64-efi", "aarch64": "arm64-efi", "riscv64": "riscv64-efi"}[arch]
     run(grub_install, "--target=" + platform, "--no-nvram", "--bootloader-id=UFLinux",

@@ -26,6 +26,28 @@ class InitramfsWrapperTest(unittest.TestCase):
             subprocess.run(['sh', '-c', wrapper], check=True)
             return patched.read_text() if patched.exists() else None
 
+    def test_power_live_handoff_uses_one_getty_on_the_selected_console(self):
+        launcher = "hvc0::respawn:/usr/libexec/uflinux-live-console serial hvc0 115200 vt100\n"
+        extra = "hvc1::respawn:/sbin/getty -L 0 hvc1 vt100\n"
+        installed = "hvc0::respawn:/sbin/getty -L 115200 hvc0 vt100\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "etc").mkdir()
+            tab = root / "etc/inittab"
+            active = root / "active"
+            hook = WRAPPER.with_name("uflinux-initramfs-splash").read_text()
+            hook = hook.replace("/sys/class/tty/console/active", str(active))
+            for console, before, expected in [
+                ("tty0 hvc1", launcher + extra, launcher.replace("hvc0", "hvc1")),
+                ("hvc1", launcher, launcher.replace("hvc0", "hvc1")),
+                ("hvc0", launcher, launcher),
+                ("hvc1", installed, installed),
+            ]:
+                tab.write_text(before)
+                active.write_text(console + "\n")
+                subprocess.run(["sh", "-c", hook, "hook", "handoff", tmp], check=True)
+                self.assertEqual(tab.read_text(), expected)
+
     def test_injects_both_boot_paths_and_handoffs(self):
         script = '''exit 0
 recovery_shell() {
