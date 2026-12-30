@@ -376,13 +376,27 @@ pub fn reveal(app: &Rc<App>) {
         return;
     }
     target.add_css_class("search-target");
-    let waited = std::cell::Cell::new(false);
+    // How long the destination of a search is given to become able to hold the keyboard.
+    const FOCUS_WAIT: std::time::Duration = std::time::Duration::from_secs(5);
+    let asked = std::time::Instant::now();
     target.add_tick_callback(move |target, _| {
-        // A newly selected tab may need a layout pass before scrolling.
-        if target.height() == 0 && !waited.replace(true) {
+        // A row in a page that this jump itself built holds neither the keyboard nor a
+        // position to scroll to before it has an allocation, and the frame on which GTK
+        // gives it one is not the frame on which the row was added. Retrying one frame
+        // covered a machine that lays a page out in a frame; a machine that spends seconds
+        // on a page needs the wait measured in clock time instead, so that the destination
+        // of a search takes the keyboard on a slow device as surely as it does on a fast
+        // one. Each frame asks the row again while the wait lasts. A row that will not take
+        // the keyboard whatever it is given spends the wait and falls back below, as it
+        // always has, and the scroll follows the same answer it always read.
+        if target.height() == 0 {
+            if asked.elapsed() < FOCUS_WAIT {
+                return glib::ControlFlow::Continue;
+            }
+        } else if !target.grab_focus() && asked.elapsed() < FOCUS_WAIT {
             return glib::ControlFlow::Continue;
         }
-        if !target.grab_focus() {
+        if !target.has_focus() {
             target.child_focus(gtk::DirectionType::TabForward);
         }
         if let Some(scroll) = target

@@ -377,13 +377,15 @@ for query, result, target in [
         # second step. Nothing here can be waited for instead. The row is not in the tree,
         # which is why this step reads the daemon at all, and the compositor reports the
         # focused window, not the focused widget, so the value is the only answer to
-        # whether the key landed. The first round is the press this step has always made.
+        # whether the key landed. The first round is the press this step has always made,
+        # and a failure prints the whole tree because the empty answer below is itself the
+        # clue: it says the window had no focus to give, not that the wrong widget held it.
         for attempt in range(3):
             command('wtype', '-k', 'Up' if step == 1 else 'Down')
             try:
                 wait(lambda: state()['screen_capture']['delay_seconds'] == delay + step,
-                     lambda: 'Delay result did not focus the spin control: '
-                             + json.dumps(focused()))
+                     lambda: 'Delay result did not focus the spin control: focused='
+                             + json.dumps(focused()) + diagnostics())
                 break
             except AssertionError:
                 moved = state()['screen_capture']['delay_seconds']
