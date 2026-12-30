@@ -1,0 +1,35 @@
+# shellcheck shell=ash
+# Shared by the distribution and NVDRIVER packaging builds.
+build_vaapi() (
+	set -e
+	local source="$1" headers="$2" build="$3"
+	local codec_prefix="$build-ffnvcodec"
+
+	make -C "$headers" PREFIX="$codec_prefix" install
+	export PKG_CONFIG_PATH="$codec_prefix/lib/pkgconfig${PKG_CONFIG_PATH:+:$PKG_CONFIG_PATH}"
+	# Upstream treats VP9 as optional. Require its parser in both packages.
+	pkg-config --exists gstreamer-codecparsers-1.0
+
+	export CC=clang-23 CC_LD=lld AR=/usr/lib/llvm23/bin/llvm-ar
+	export CFLAGS="${CFLAGS:+$CFLAGS }-Os" LDFLAGS="${LDFLAGS:+$LDFLAGS }-Os"
+	# GNU C11 exposes clock_gettime on musl. Meson's Clang minsize preset uses -Oz.
+	meson setup --prefix=/usr --libdir=lib --buildtype=plain --wrap-mode=nodownload \
+		-Dc_std=gnu11 -Db_lto=true -Db_lto_mode=thin "$build" "$source"
+	meson compile -C "$build"
+)
+
+package_vaapi() (
+	set -e
+	local source="$1" headers="$2" build="$3" dest="$4" license_package="$5"
+	local licenses="$dest/usr/share/licenses/$license_package" header
+
+	DESTDIR="$dest" meson install -C "$build" --no-rebuild
+	test -s "$dest/usr/lib/dri/nvidia_drv_video.so"
+	install -Dm644 "$source/COPYING" "$licenses/nvidia-vaapi-driver-COPYING"
+	# The codec headers carry a separate MIT notice in each file.
+	for header in "$headers"/include/ffnvcodec/*.h; do
+		printf '%s\n' "${header##*/}"
+		sed -n '1,/^ \*\/$/p' "$header"
+		printf '\n'
+	done > "$licenses/nv-codec-headers-COPYING"
+)

@@ -1877,7 +1877,9 @@ class Builder:
                            "mesa", stdout=subprocess.PIPE)
         mesa_version = json.loads(mesa.stdout)[0]["version"]
         # The desktop and its Mesa packages are already installed in this root.
+        # Exercise replacement of the legacy NVIDIA link during installation.
         # Skip boot triggers because the verifier has no target boot partition.
+        self.chroot("apk", "add", "--no-scripts", "libva-vdpau-driver")
         self.chroot("apk", "add", "--no-scripts", "--repository", f"/repo/{arch}/Packages.adb",
                     "--repository", kernel_index("/verify-kernels", arch), "uflinux-nvidia")
         result = self.chroot("apk", "query", "--installed", "--format", "json", "--fields", "name,version",
@@ -1892,9 +1894,10 @@ class Builder:
         env = {"LD_LIBRARY_PATH": dispatch}
         self.chroot("ldd", f"{dispatch}/libGLX.so.0", extra_env=env)
         self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "nvidia", extra_env=env)
+        self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "vaapi", extra_env=env)
         self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "mesa")
         return {"driver": driver, "mesa": installed["mesa"], "kernel_release": release["tag"],
-                "kernel_modules": expected, "nvidia_egl": True, "software_egl": True}
+                "kernel_modules": expected, "nvidia_egl": True, "nvidia_vaapi": True, "software_egl": True}
 
     def verify_nvdriver(self):
         arch = self.args.arch
@@ -1913,10 +1916,18 @@ class Builder:
         self.chroot("ldd", "/usr/lib/libcuda.so.1", extra_env=env)
         self.chroot("ldd", "/usr/lib/libnvidia-ml.so.1", extra_env=env)
         self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "nvidia", extra_env=env)
+        # Older pinned kernel releases can predate the bundled backend.
+        vaapi = self.root / "usr/lib/dri/nvidia_drv_video.so"
+        bundled_vaapi = vaapi.is_file() and not vaapi.is_symlink()
+        if bundled_vaapi:
+            self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "vaapi", extra_env=env)
         self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "mesa")
         self.chroot("apk", "del", "--no-scripts", "uflinux-nvdriver", "uflinux-nvidia")
+        if vaapi.is_file() and not vaapi.is_symlink():
+            raise RuntimeError("The NVIDIA VA-API driver remained after removing both drivers")
         self.chroot("python3", "/project/tests/nvidia-egl-smoke.py", "mesa")
-        return {"available": True, "kernel_release": kernels()["tag"], "egl": True, "software_egl": True}
+        return {"available": True, "kernel_release": kernels()["tag"], "egl": True,
+                "nvidia_vaapi": bundled_vaapi, "software_egl": True}
 
     def verify_installed(self):
         (self.out / "checks" / self.args.arch / "verified.json").unlink(missing_ok=True)

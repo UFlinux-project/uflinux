@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check stock Mesa EGL and NVIDIA's EGL dispatch in separate processes."""
+"""Check stock Mesa EGL and the NVIDIA userspace libraries without a GPU."""
 import ctypes
 import json
 import os
@@ -46,5 +46,16 @@ def check_mesa():
     print("Stock Mesa EGL initialized with software rendering")
 
 
+def check_vaapi():
+    path = Path("/usr/lib/dri/nvidia_drv_video.so")
+    if path.is_symlink() or not path.is_file():
+        raise SystemExit(f"Missing native NVIDIA VA-API driver at {path}")
+    getattr(ctypes.CDLL("libcuda.so.1"), "cuInit")
+    getattr(ctypes.CDLL("libnvcuvid.so.1"), "cuvidCreateDecoder")
+    getattr(ctypes.CDLL("libva.so.2"), "vaInitialize")
+    getattr(ctypes.CDLL(str(path)), "__vaDriverInit_1_0")
+    print("NVIDIA VA-API driver and its CUDA and NVDEC libraries loaded")
+
+
 if __name__ == "__main__":
-    {"mesa": check_mesa, "nvidia": check_nvidia}[sys.argv[1]]()
+    {"mesa": check_mesa, "nvidia": check_nvidia, "vaapi": check_vaapi}[sys.argv[1]]()

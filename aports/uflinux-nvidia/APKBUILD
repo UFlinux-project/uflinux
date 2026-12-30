@@ -12,8 +12,11 @@ pkgname=uflinux-nvidia
 # this in step with the kernel repository: the exact pin below turns a lag into a
 # failed install rather than a broken system.
 _driverver=620.85.02
+_vaapiver=0.0.19
+# Use headers that support the R580 userspace in the NVDRIVER build as well.
+_nvcodecver=13.0.19.0
 pkgver=$_driverver
-pkgrel=7
+pkgrel=8
 pkgdesc="NVIDIA open kernel module userspace driver"
 url="https://www.nvidia.com/Download/index.aspx"
 arch="x86_64"
@@ -40,7 +43,11 @@ depends="
 # script uses whatever zstd is in PATH and only falls back to the glibc binary it
 # embeds when there is none, which cannot run under musl, so zstd has to be
 # present while the tree is unpacked.
-makedepends="gcompat libx11-dev libxext-dev meson patchelf python3 samurai zstd"
+makedepends="
+	clang23 compiler-rt lld23 llvm23
+	gcompat gst-plugins-bad-dev libdrm-dev libva-dev libx11-dev libxext-dev mesa-dev
+	meson patchelf python3 samurai zstd
+"
 # The vendor ships pre-linked, already stripped binaries: stripping them again
 # would only disturb the notes the loader reads, and a -dbg split of third-party
 # blobs has nothing to debug. Neither -dbg nor -doc is in the published package
@@ -56,8 +63,11 @@ source="https://us.download.nvidia.com/XFree86/Linux-x86_64/${_driverver}/$_runn
 	nvidia.conf
 	70-nvidia.rules
 	50-nvidia-sleep.conf
-	libnvcompat.c libnvcompat.map COPYING.chimera build-gl
-	libglvnd-1.7.0.tar.gz::https://codeload.github.com/NVIDIA/libglvnd/tar.gz/refs/tags/v1.7.0"
+	libnvcompat.c libnvcompat.map COPYING.chimera build-gl build-vaapi
+	libglvnd-1.7.0.tar.gz::https://codeload.github.com/NVIDIA/libglvnd/tar.gz/refs/tags/v1.7.0
+	nvidia-vaapi-driver-$_vaapiver.tar.gz::https://codeload.github.com/elFarto/nvidia-vaapi-driver/tar.gz/refs/tags/v$_vaapiver
+	nv-codec-headers-$_nvcodecver.tar.gz::https://codeload.github.com/FFmpeg/nv-codec-headers/tar.gz/refs/tags/n$_nvcodecver
+"
 builddir="$srcdir/NVIDIA-Linux-x86_64-${_driverver}"
 
 # The installer is a shell archive rather than a tarball, so abuild only links it
@@ -73,6 +83,8 @@ build() {
 	cc -fPIC -shared -nodefaultlibs -Wl,-soname,libnvcompat.so.0 -Wl,--no-as-needed \
 		-o libnvcompat.so.0 "$srcdir/libnvcompat.c" -l:libgcompat.so.0
 	build_dispatch
+	. "$srcdir/build-vaapi"
+	build_vaapi "$srcdir/nvidia-vaapi-driver-$_vaapiver" "$srcdir/nv-codec-headers-n$_nvcodecver" "$builddir/vaapi-build"
 }
 
 # Lay the vendor tree out in the FHS shape the split functions expect.
@@ -263,18 +275,23 @@ package() {
 
 libs() {
 	pkgdesc="NVIDIA driver userspace libraries"
+	# Alpine's VDPAU bridge ships a compatibility link with the same filename.
+	replaces="libva-vdpau-driver"
 	depends="
 		musl>=99.1.2.6-r8
 		gcompat
 		libdrm
 		libgcc
 		libstdc++
+		libva
 		libvdpau
 		libx11
 		libxext
 		libxcb
 		libcrypto3
+		mesa-egl
 		mesa-gbm
+		so:libgstcodecparsers-1.0.so.0
 		wayland-libs-client
 		wayland-libs-server
 	"
@@ -302,6 +319,9 @@ libs() {
 		*) amove "usr/lib/${f##*/}" ;;
 		esac
 	done
+	. "$srcdir/build-vaapi"
+	package_vaapi "$srcdir/nvidia-vaapi-driver-$_vaapiver" "$srcdir/nv-codec-headers-n$_nvcodecver" \
+		"$builddir/vaapi-build" "$subpkgdir" "$subpkgname"
 }
 
 utils() {
@@ -346,5 +366,8 @@ ee4c0eadc2d6ad188ba4276006a661c6443174d286897b60dc1556040061a04f9d1dfb43382b3398
 a9b4a3772ee14d2bbcee5d13cfbbc7ab75172c19dbc5c14ca03d8472f234eacdd972cf30a3f811bdcc2b6b52494dff50d05225e17f6a5dc629b0e17a3c216bd8  libnvcompat.map
 cc92a19c37cadf9b1349053a2ca2b4cba1a4b89d4a5be521d6d764c58acd9b60fb4bf6935473c7f7431ed0d5c6bd5dde99150f5c68b9a4ad9dd3625481aec89c  COPYING.chimera
 9ff81e84259ee69fc53b4e3f65de1ef247211f5a49f94e0c6934c734bdec9b330330d4bccce440c44e2e13442726073c80ffa3f2062b99b3380207478482cd11  build-gl
+5f3304eb704e87405e7b62760b86c5306adb16b7b944f73c251b38d32b5f6d53a75493a9f550b3a1b1e739ded6e03cf3e45ceec1924f412dce8ce3052fce54e3  build-vaapi
 793dc1fbbcd6161a9f82aa1640eb633de17c8c9fcbdbe4b1e68907a07024e45ae952dda32fc3c4ca9c445e4751aa67246414bc48c9fac9a8570146b21e86159c  libglvnd-1.7.0.tar.gz
+cfcd66ff516db66fe7afd98020e40ba98f0d46080a5760e149c25d086d62a0fb9479bd7b4418e17a735989716fb64b4a2895de753a3c32dd2f469350431a927a  nvidia-vaapi-driver-0.0.19.tar.gz
+103381914daf92ae11a409b2c9d0a9036bd40e3f7f244fa05202ed19c863f0630818c72e09e829b336754d727672b75d2789978a5875b355c3bc107fa9ca3ec6  nv-codec-headers-13.0.19.0.tar.gz
 "
