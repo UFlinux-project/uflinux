@@ -18,9 +18,19 @@ vm = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(vm)
 
 
+def patience(arch):
+    # What one wait inside a guest is given, in seconds. Every live root is the same tmpfs
+    # carrying the same desktop and the same browser, so the work asked of the guest is the
+    # same everywhere; what differs is the machine it is asked of. This job runs on one
+    # architecture's runners, so each of these three guests is translated instruction by
+    # instruction rather than run on its own processor, and a boot that takes a minute on
+    # the device the release ships to takes minutes here. The bound is the emulator's, not
+    # the desktop's, and it is a bound rather than an expectation: a guest that never
+    # answers its console still fails, on the far side of an hour.
+    return {'riscv64': 3600, 'ppc64le': 2700}.get(arch, 1800)
+
+
 def boot(command, disk, iso, log, arch, command_state):
-    # Every live root is the same tmpfs carrying the same desktop and the same
-    # browser, whatever emulator it is read on, so one budget covers them all.
     memory = str(memory_mib())
     args = command + ["-m", memory, "-smp", "2", "-display", "none", "-serial", "stdio",
                       "-no-reboot"]
@@ -33,7 +43,7 @@ def boot(command, disk, iso, log, arch, command_state):
                  "-drive", f"if=none,id=cd,format=raw,readonly=on,file={iso}",
                  "-device", "scsi-cd,drive=cd,bus=scsi.0,bootindex=1"]
     child = pexpect.spawn(args[0], args[1:], encoding="utf-8",
-                          codec_errors="replace", timeout=900)
+                          codec_errors="replace", timeout=patience(arch))
     child.logfile_read = log
     return child
 
