@@ -9,8 +9,18 @@ glib-compile-schemas "$GSETTINGS_SCHEMA_DIR"
 bin=output/src/uflinux-compositor
 readelf -d "$bin" >"$runtime/deps"
 if grep -E 'NEEDED.*(mutter|clutter|cogl)' "$runtime/deps"; then exit 1; fi
+# What one headless session is given to finish. The session does the same work on every
+# architecture, but on the two built through qemu-user TCG it does it through an emulator,
+# and thirty seconds that leaves room to spare on a machine is spent before the compositor
+# has finished starting there. The patience follows the architecture, as it does in
+# tests/compositor_control.py, and the window poll below grows with it for the same reason.
+case "$(uname -m)" in
+	riscv64|ppc64le) session_secs=300; polls=1000 ;;
+	*) session_secs=30; polls=100 ;;
+esac
+export UFLINUX_SMOKE_POLLS="$polls"
 headless() {
-	timeout 30 dbus-run-session -- "$bin" --headless --virtual-monitor 1280x720@60 --no-x11 "$@"
+	timeout "$session_secs" dbus-run-session -- "$bin" --headless --virtual-monitor 1280x720@60 --no-x11 "$@"
 }
 headless --role=installer -- python3 "$1"
 # Exercise GTK's protocol path explicitly, even on the software test renderer.
@@ -25,7 +35,7 @@ headless --role=test -- sh -ec '
 	WAYLAND_DEBUG=client gtk4-demo 2>"$XDG_RUNTIME_DIR/wayland.log" &
 	pid=$!
 	trap "kill $pid || :" EXIT
-	for i in $(seq 100); do
+	for i in $(seq ${UFLINUX_SMOKE_POLLS:-100}); do
 		if gdbus call --session --dest org.uflinux.Compositor1 --object-path /org/uflinux/Compositor1 \
 			--method org.uflinux.Compositor1.ListWindows | grep -q "true, false, true, false"; then
 			gdbus call --session --dest org.uflinux.Compositor1 --object-path /org/uflinux/Compositor1 \
