@@ -25,6 +25,14 @@ emulated = platform.machine() in ('riscv64', 'ppc64le')
 STREAM_TIMEOUT_SECS = 60 if emulated else 5
 ENCODE_TIMEOUT_SECS = 180 if emulated else 10
 
+# What the session is given to answer a question about itself. Asking for the list of
+# windows is one round trip through the compositor's own loop, and that loop is the same
+# one that is mapping a terminal, animating a panel or drawing a wallpaper. An emulated
+# machine is not slower to be correct, only slower to be asked, so a control call follows
+# the architecture like every other wait here, instead of carrying a fixed five seconds
+# that a busy translator spends before it reaches the reply.
+CONTROL_TIMEOUT_SECS = 30 if emulated else 5
+
 # How long one pointer step is given before the next one is sent. A motion and a press
 # sent back to back reach the compositor as one burst, and a press handled in the same
 # round of the input queue as the motion in front of it is routed by where the pointer
@@ -45,7 +53,8 @@ def _call(dest, path, interface, method, signature='', args=()):
     bus = _bus()
     return bus.call_sync(dest, path, interface, method,
                          GLib.Variant(signature, args) if signature else None,
-                         None, Gio.DBusCallFlags.NO_AUTO_START, 5000, None).unpack()
+                         None, Gio.DBusCallFlags.NO_AUTO_START,
+                         1000 * CONTROL_TIMEOUT_SECS, None).unpack()
 
 
 def control(method, signature='', args=()):
