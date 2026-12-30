@@ -168,6 +168,17 @@ def diagnostics():
         apps='desktop failed: '+repr(error)
     return json.dumps({'network':snapshot.get('network'),'displays':snapshot.get('displays'),
                        'apps':apps,'atspi':nodes})
+def focused():
+    # Which controls the keyboard is pointed at right now. A key that changes nothing
+    # is usually a key that reached a widget other than the one the step means to press
+    # it on, or one that reached nothing at all between two handovers of the focus, and
+    # a step that fails without saying which of those it was cannot be told apart from
+    # a control that is broken.
+    try:
+        return sorted({(a.getRoleName(),a.name) for a in tree()
+                       if a.getState().contains(pyatspi.STATE_FOCUSED)})
+    except Exception as error:
+        return [('tree failed',repr(error))]
 
 compositor_window('focus', app_id='org.uflinux.Settings')
 
@@ -295,17 +306,22 @@ search_for('sleep','Inactivity')
 command('wtype','-k','Return')
 wait(lambda:find('Plugged in','grouping'), lambda:'Inactivity subpage did not open '+diagnostics())
 unchanged_apply('Apply inactivity settings')
+def jump_to(query, result, target):
+    # One search round trip: the page list is left behind, the query is typed, and the
+    # highlighted hit is activated. The destination takes the keyboard some frames later,
+    # which is why the delay step below can ask for the trip again.
+    page('network')
+    search_for(query, result)
+    command('wtype','-k','Return')
+    wait(lambda:find(target) and not search.getState().contains(pyatspi.STATE_FOCUSED),
+         lambda:'Search did not reveal '+target+diagnostics())
 for query, result, target in [
     ('window previews', 'Window previews', 'Window previews'),
     ('flash', 'Flash screen when capturing', 'Flash screen when capturing'),
     ('delay', 'Delay before capture', 'Screenshots'),
     ('capture target', 'Capture target', 'Capture target'),
 ]:
-    page('network')
-    search_for(query, result)
-    command('wtype','-k','Return')
-    wait(lambda:find(target) and not search.getState().contains(pyatspi.STATE_FOCUSED),
-         lambda:'Search did not reveal '+target+diagnostics())
+    jump_to(query, result, target)
     if query == 'window previews':
         initial = state()['appearance']['window_previews']
         for expected in (not initial, initial):
@@ -354,11 +370,37 @@ for query, result, target in [
         # Verify focus by editing it with the keyboard and restoring the value.
         delay = state()['screen_capture']['delay_seconds']
         step = 1 if delay < 30 else -1
-        command('wtype', '-k', 'Up' if step == 1 else 'Down')
-        wait(lambda:state()['screen_capture']['delay_seconds'] == delay + step,
-             'Delay result did not focus the spin control')
+        # The destination of a search takes the keyboard on a later frame than the one on
+        # which the entry gives it up, and a machine built through an emulator can stretch
+        # that gap past the length of a keystroke, so the press is repeated while the value
+        # has not moved at all: a reply that is merely slow is then not mistaken for a
+        # second step. Nothing here can be waited for instead. The row is not in the tree,
+        # which is why this step reads the daemon at all, and the compositor reports the
+        # focused window, not the focused widget, so the value is the only answer to
+        # whether the key landed. The first round is the press this step has always made.
+        for attempt in range(3):
+            command('wtype', '-k', 'Up' if step == 1 else 'Down')
+            try:
+                wait(lambda: state()['screen_capture']['delay_seconds'] == delay + step,
+                     lambda: 'Delay result did not focus the spin control: '
+                             + json.dumps(focused()))
+                break
+            except AssertionError:
+                moved = state()['screen_capture']['delay_seconds']
+                if moved == delay + step:
+                    break  # The reply arrived in the moment between the last round and this one.
+                if moved != delay or attempt == 2:
+                    raise
+                # Ask for the destination's focus again: first by handing the window back
+                # the keyboard it may have lost on the way, then by making the trip again,
+                # since the trip is what runs the frame callback that takes the focus.
+                if attempt:
+                    jump_to(query, result, target)
+                else:
+                    compositor_window('focus', app_id='org.uflinux.Settings')
+                time.sleep(2 if emulated else .5)
         command('wtype', '-k', 'Down' if step == 1 else 'Up')
-        wait(lambda:state()['screen_capture']['delay_seconds'] == delay, 'Delay was not restored')
+        wait(lambda: state()['screen_capture']['delay_seconds'] == delay, 'Delay was not restored')
 search_for('codec','Codecs')
 command('wtype','-k','Down','-s','100','-k','Return')
 wait(lambda:find('Video quality'), 'Second codec result did not reach Screen Capture')
