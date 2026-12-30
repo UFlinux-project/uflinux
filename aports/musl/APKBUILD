@@ -3,7 +3,7 @@
 # Maintainer: Natanael Copa <ncopa@alpinelinux.org>
 pkgname=musl
 pkgver=99.1.2.6
-pkgrel=10
+pkgrel=11
 _upstreamver=1.2.6
 _mimallocver=3.7.0
 _glibc_stringver=2.43.1
@@ -31,6 +31,8 @@ source="https://musl.libc.org/releases/musl-$_upstreamver.tar.gz
 	fstatat-null.patch
 	adjust-paths.patch
 	CVE-2026-107891.patch
+	CVE-2026-107891-2.patch
+	OVE-20261229-0001.patch
 
 	mimalloc-$_mimallocver.tar.gz
 	0001-plumb-in-support-for-externally-provided-allocator-l.patch
@@ -49,6 +51,9 @@ source="https://musl.libc.org/releases/musl-$_upstreamver.tar.gz
 builddir="$srcdir/musl-$_upstreamver"
 
 # secfixes:
+#   1.2.6-r9:
+#     - CVE-2026-107891
+#     - OVE-20261229-0001
 #   1.2.6-r3:
 #     - CVE-2026-107891
 #   1.2.6-r2:
@@ -271,6 +276,8 @@ a64ab7688d1a85e560b5687783df482d2467a79a74400da5a1601382847d6b4e6a79b7529a8dc80c
 f30b0c54150d71ef3250d9683c33447777a1853d61e32f2bff8bb506a11f74c2afab46f17f977de216197f5268dd931c722447e086d6c8967113fab6be18fe75  fstatat-null.patch
 639bc8d43e063460e0f7316e3e8239453ceaec5ad1d3f72c997c351c32aedffa16026f7e1d8ce692ebc3df96f3b53dee40ed36f8db2231f4843bb1099fbbe949  adjust-paths.patch
 df73a35b9da531021ad5b1a6aad12b9d8d69de2bed7fc91b1156d9727476ab25c0d3c2341d60488152ee8ccbddb83786e91fff950cdb177b9b04673da98fdc4e  CVE-2026-107891.patch
+c4db3c35bbf89624f3a5f806456e6d707b137f44629a8ffdc371e35a12aee328f7485759d62265a2b6ad5602a5f915def1304dc14133403b0ab130f1bbec2463  CVE-2026-107891-2.patch
+8cd89cb651750fc030dea445fa55e57121322b20508578234649a5e8d5f35c660aa6ea3de23131413c0dc65b27b411070b00be1f5a11c8802c35a6009d2c2207  OVE-20261229-0001.patch
 74d6f155944337aef80676f220be9dd243e90e30a41af5cf56d62bd2a35a991f8279acd43f9c9d0d6bde9d14d55e70194ccc43cce972a0a2cbe9b7c7959a8cff  mimalloc-3.7.0.tar.gz
 71abbe1c09046d71b88228fb17ec6889f73287f9c449f0acaafb3020ba30f625ef140907ff8d4014fedf60a7ecd70c1dbfcbefb96caed3e69e621786ec5bfebe  0001-plumb-in-support-for-externally-provided-allocator-l.patch
 15f3e9e72fc3924f3ad1bb00e7105c696eb28381ed563c94ce63b09b299ce51dab28597a1f6aa476def5a36f0c36d9c89c52cfc5b4beb404fc9775834cea8e0b  mimalloc-musl-tls.patch
