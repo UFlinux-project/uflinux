@@ -3,6 +3,7 @@
 import argparse
 import concurrent.futures
 import hashlib
+import http.client
 import io
 import json
 import os
@@ -174,20 +175,25 @@ def fresh(url, key):
     return url + ("&" if "?" in url else "?") + "snapshot=" + key
 
 
+def transient(error):
+    # HTTPError is a subclass of URLError. A bad path or denied request
+    # should fail even when a release is waiting for the publisher.
+    if isinstance(error, urllib.error.HTTPError):
+        return error.code == 429 or 500 <= error.code < 600
+    return isinstance(error, (urllib.error.URLError, TimeoutError, ConnectionError,
+                              http.client.IncompleteRead))
+
+
 def fetch(url):
     for attempt in range(RETRIES):
         try:
             with urllib.request.urlopen(url, timeout=60) as response:
-                data = response.read()
-            break
-        except urllib.error.HTTPError as error:
-            if error.code < 500 or attempt + 1 == RETRIES:
-                raise
-        except urllib.error.URLError:
-            if attempt + 1 == RETRIES:
+                return response.read()
+        except (OSError, http.client.IncompleteRead) as error:
+            if not transient(error) or attempt + 1 == RETRIES:
+                error.add_note(f"While fetching {url}")
                 raise
         time.sleep(RETRY_DELAY * (attempt + 1))
-    return data
 
 
 def index_entries(url):
@@ -273,12 +279,16 @@ required_apps_arches = ({job["arch"] for job in json.loads(image_matrix)["includ
                         if image_matrix is not None else set(apps["arches"]))
 
 
+class AppsPending(RuntimeError):
+    """The signed feed does not yet contain the required application versions."""
+
+
 def check_apps(arch, catalog):
     packages = [item for item in catalog[arch].values() if item["project"] == "apps"]
     found = {item["name"] for item in packages}
     missing = APPS_PACKAGES - found
     if missing:
-        raise RuntimeError(f"{arch}: apps packages unavailable: {', '.join(sorted(missing))}")
+        raise AppsPending(f"{arch}: apps packages unavailable: {', '.join(sorted(missing))}")
     capabilities = {}
     versions = {}
     for item in packages:
@@ -293,17 +303,17 @@ def check_apps(arch, catalog):
     if arch in {"x86_64", "aarch64"} and "uflinux-webbrowser-secret-service=1" not in browser_capabilities:
         outdated.add("uflinux-webbrowser")
     if outdated:
-        raise RuntimeError(f"{arch}: publish {', '.join(sorted(outdated))} before assembling images")
+        raise AppsPending(f"{arch}: publish {', '.join(sorted(outdated))} before assembling images")
     if not any(name.partition("=")[0] == "uflinux-rds-moonlight-session"
                for name in capabilities.get("uflinux-rds-server", ())):
-        raise RuntimeError(f"{arch}: publish uflinux-rds-server with the Moonlight session provider")
+        raise AppsPending(f"{arch}: publish uflinux-rds-server with the Moonlight session provider")
     if "uflinux-files-picker=1" not in capabilities.get("uflinux-files", ()):
-        raise RuntimeError(f"{arch}: publish uflinux-files with Picker1 before assembling desktop images")
+        raise AppsPending(f"{arch}: publish uflinux-files with Picker1 before assembling desktop images")
     return f"{arch}: apps index provides {len(found)} packages"
 
 
 def check_keys():
-    published = urllib.request.urlopen(apps["repository_key"], timeout=90).read()
+    published = fetch(apps["repository_key"])
     if hashlib.sha256(published).hexdigest() != apps["repository_key_sha256"]:
         raise RuntimeError("Unexpected UFLinux signing key")
     return "apps repository signing keys match the pinned ones"
@@ -363,8 +373,8 @@ def check_device(device_id):
     return messages
 
 
-def snapshot(destination):
-    from builder import APPS_BUNDLED_KEY, sha
+def signed_manifest():
+    from builder import APPS_BUNDLED_KEY
     url = apps["url"]
     with tempfile.TemporaryDirectory() as work:
         root = Path(work)
@@ -376,7 +386,37 @@ def snapshot(destination):
             (root / name).write_bytes(fetch(fresh(url + "/" + name, nonce)))
         subprocess.run(["openssl", "dgst", "-sha256", "-verify", APPS_BUNDLED_KEY,
                         "-signature", root / "manifest.sig", root / "manifest.json"], check=True)
-        manifest = json.loads((root / "manifest.json").read_bytes())
+        return json.loads((root / "manifest.json").read_bytes())
+
+
+def ready_manifest(wait_seconds):
+    # A release and an apps publication can run concurrently. Poll only the
+    # metadata until it is usable, then stage exactly the snapshot we checked.
+    deadline = time.monotonic() + wait_seconds
+    while True:
+        try:
+            manifest = signed_manifest()
+            for arch in apps["arches"]:
+                try:
+                    print(check_apps(arch, manifest["catalog"]))
+                except AppsPending as error:
+                    if arch in required_apps_arches:
+                        raise
+                    print(f"warning: {error}")
+            print(check_keys())
+            return manifest
+        except (AppsPending, OSError, http.client.IncompleteRead) as error:
+            remaining = deadline - time.monotonic()
+            if remaining <= 0 or not (isinstance(error, AppsPending) or transient(error)):
+                raise
+            delay = min(300, remaining)
+            print(f"{apps['url']}: {error}. Retrying in {delay:.0f}s.", flush=True)
+            time.sleep(delay)
+
+
+def snapshot(destination, manifest):
+    from builder import sha
+    url = apps["url"]
 
     def stage(arch):
         directory = destination / arch
@@ -406,13 +446,14 @@ def snapshot(destination):
     with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
         list(pool.map(stage, required_apps_arches))
     print("Pinned apps from " + manifest["id"])
-    return manifest["catalog"]
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--stage", choices=("build", "apps", "all"), default="all")
     parser.add_argument("--snapshot", type=Path)
+    parser.add_argument("--wait-for-apps", type=int, default=0, metavar="SECONDS",
+                        help="Wait for the signed app feed to recover or catch up")
     args = parser.parse_args()
     stage = args.stage
     if stage in ("all", "build"):
@@ -425,20 +466,9 @@ def main():
                 for line in result:
                     print(line)
     if stage in ("all", "apps"):
-        catalog = (snapshot(args.snapshot) if args.snapshot else
-                   json.loads(fetch(fresh(apps["url"] + "/manifest.json",
-                                          str(time.time_ns()))))["catalog"])
-        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as pool:
-            keys = pool.submit(check_keys)
-            futures = {arch: pool.submit(check_apps, arch, catalog) for arch in apps["arches"]}
-            print(keys.result())
-            for arch, future in futures.items():
-                try:
-                    print(future.result())
-                except Exception as error:
-                    if arch in required_apps_arches:
-                        raise
-                    print(f"warning: {error}")
+        manifest = ready_manifest(args.wait_for_apps)
+        if args.snapshot:
+            snapshot(args.snapshot, manifest)
 
 
 if __name__ == "__main__":

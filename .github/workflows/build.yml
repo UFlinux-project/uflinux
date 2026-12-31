@@ -198,7 +198,9 @@ jobs:
       - name: Check published applications and signing keys
         env:
           IMAGE_MATRIX: ${{ needs.checks.outputs.matrix }}
-        run: python3 scripts/check-packages.py --stage apps --snapshot out/app-snapshot
+          # Wait alongside the emulated compiles only on release tags.
+          WAIT_SECONDS: ${{ needs.checks.outputs.release == 'true' && '10800' || '0' }}
+        run: python3 scripts/check-packages.py --stage apps --wait-for-apps "$WAIT_SECONDS" --snapshot out/app-snapshot
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: pinned-apps
