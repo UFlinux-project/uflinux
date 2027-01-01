@@ -134,6 +134,13 @@ pub const SUITES: &[Suite] = &[
         icons: &["virt-manager.svg", "qemu.svg"],
         extra: None,
     },
+    Suite {
+        id: "compatibility",
+        name: mark("Compatibility"),
+        description: mark("UFlinux Bridge for Windows apps and cross-architecture Debian containers"),
+        icons: &["bridge.svg"],
+        extra: None,
+    },
 ];
 
 pub fn suites(arch: &str) -> impl Iterator<Item = &'static Suite> {

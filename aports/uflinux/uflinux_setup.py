@@ -91,6 +91,7 @@ SUITES = {
     "email-client": ("hylki>=2.3.2-r1",),
     "development": ("gnome-builder", "git", "build-base"),
     "htpc": ("kodi-wayland",),
+    "compatibility": ("uflinux-bridge",),
     "gaming": ("com.valvesoftware.Steam", "com.discordapp.Discord"),
     "virtualization": ("virt-manager", "virt-install", "libvirt-qemu", "libvirt-daemon-openrc",
                        "qemu-img", "qemu-ui-spice-core", "qemu-chardev-spice", "qemu-audio-spice",

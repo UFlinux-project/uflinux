@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-install
 pkgver=0.1.0
-pkgrel=104
+pkgrel=105
 pkgdesc="UFlinux graphical, text and mounted-target installer"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -68,7 +68,7 @@ check() {
 }
 package() {
 	# The release and setup helpers are built by a separate package job.
-	depends="uflinux-grub uflinux-release uflinux-setup-common>=$pkgver-r126 uflinux-settings-system>=0.1.0-r70 connman-vpn
+	depends="uflinux-grub uflinux-release uflinux-setup-common>=$pkgver-r128 uflinux-settings-system>=0.1.0-r70 connman-vpn
 		python3 doas alpine-conf util-linux util-linux-misc
 		sfdisk xfsprogs uflinux-device>=0.1.0-r117 e2fsprogs dosfstools shadow lsblk wipefs eudev
 		icu-data-full tzdata xkeyboard-config xkeyboard-config-lang gtk4.0>=4.24 libadwaita>=1.10"

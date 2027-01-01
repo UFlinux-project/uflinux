@@ -120,6 +120,7 @@ downloads these optional packages after installing the base system.
 | Email client | Hylki for email and calendar |
 | Development | GNOME Builder, Git, GCC, G++, Make and other build tools |
 | HTPC | Kodi for Wayland |
+| Compatibility | UFlinux Bridge for Windows programs and Debian containers on all four architectures |
 | Gaming | Steam and Discord from Flathub, installed system-wide on x86_64 only |
 | Virtualization | Virtual Machine Manager, libvirt and native QEMU/KVM tools |
 
@@ -230,7 +231,7 @@ firmware. Repeat `--suite` to request downloads, for example
 `--suite office-productivity --suite photography-design`. The available names
 are `photography-design`, `layout-publishing`, `video-animation-audio`,
 `3d-cad-fabrication`, `office-productivity`, `email-client`, `development`, `htpc`,
-`virtualization` and, on x86_64, `gaming`.
+`virtualization`, `compatibility` and, on x86_64, `gaming`.
 The dry run lists the suites and any automatic NVIDIA installation.
 
 The live ISO and fresh installation use the matching UFlinux project kernel
