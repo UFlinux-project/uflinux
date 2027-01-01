@@ -49,6 +49,7 @@ class LauncherNames(unittest.TestCase):
     def test_every_launcher_covers_the_display_locales(self):
         locales = {line.split("\t")[0] for line in LOCALES.read_text(encoding="utf-8").splitlines()}
         self.assertEqual(self.catalog[HYLKI]["names"]["en"], "Email")
+        self.assertEqual(self.catalog["app.drey.KeyRack.desktop"]["names"]["en"], "Passwords")
         self.assertEqual(self.catalog[CELLULOID]["names"]["en"], "Video Player")
         self.assertEqual(self.catalog[CELLULOID]["names"]["cs"], "Přehrávač videa")
         for app_id, app in self.catalog.items():
