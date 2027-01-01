@@ -117,6 +117,7 @@ downloads these optional packages after installing the base system.
 | Video, Animation and Audio | FilmCraft, AniCraft, EffectCraft, SoundCraft, LoopCraft and OBS Studio |
 | 3D CAD and Fabrication | CADCraft, SolidCraft, StencilCraft, TextureCraft, MaterialCraft and Blender |
 | Office and Productivity | WordCraft, GridCraft, DeckCraft and NoteCraft |
+| Email client | Hylki for email and calendar |
 | Development | GNOME Builder, Git, GCC, G++, Make and other build tools |
 | HTPC | Kodi for Wayland |
 | Gaming | Steam and Discord from Flathub, installed system-wide on x86_64 only |
@@ -228,7 +229,7 @@ choose and repeat a password of at least eight characters. Optional flags:
 firmware. Repeat `--suite` to request downloads, for example
 `--suite office-productivity --suite photography-design`. The available names
 are `photography-design`, `layout-publishing`, `video-animation-audio`,
-`3d-cad-fabrication`, `office-productivity`, `development`, `htpc`,
+`3d-cad-fabrication`, `office-productivity`, `email-client`, `development`, `htpc`,
 `virtualization` and, on x86_64, `gaming`.
 The dry run lists the suites and any automatic NVIDIA installation.
 

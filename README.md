@@ -49,7 +49,7 @@ which architectures have actually passed.
 The desktop includes Ptyxis, UFLinux Files, the UFLinux Software centre,
 Hardinfo2, Mission Center, Loupe, htop, Fragments, Celluloid, GNOME Disks,
 File Roller, GNOME Text Editor, GNOME Snapshot, GNOME Calculator, GNOME Characters,
-GNOME Fonts, Amberol, GNOME Papers, Hylki, ConnMan with iwd,
+GNOME Fonts, Amberol, GNOME Papers, ConnMan with iwd,
 PipeWire with pipewire-pulse, WirePlumber, and UFLinux Settings in Rust with libadwaita. ConnMan's
 SNTP client handles time synchronization. The taskbar has dedicated Network, Sound and Power menus.
 [Bluetooth](docs/bluetooth.md) appears on systems with a radio and starts off
@@ -60,6 +60,10 @@ web browser, Files and Software pinned, in that order. Print Screen opens a GNOM
 images to your Pictures folder, copies them to the clipboard and records video through a
 patched GPU screen recorder; only the Settings tab for it is always available, the capture
 tool itself runs on demand. GTK3 and GTK4 apps use Alpine’s adw-gtk3 dark theme.
+Select **Email client** in the [installer](docs/installing.md#software-suites)
+or first-boot setup to download Hylki for mail and calendar. Existing installations
+keep it when upgrading.
+
 Every image installs the UFLinux web browser as its web browser: the apps
 repository indexes it for all four target architectures. It carries its own
 uBlock Origin as `uflinux-webbrowser-ublock`, and a codec filter that tells a web

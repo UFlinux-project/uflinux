@@ -8,7 +8,6 @@ import shutil
 import subprocess
 import sys
 
-import ananicy_sources
 import apk3
 from builder import ARCHES, CLANG_APORT_PROFILES, CLANG_APORTS, PROFILE_ARCHES, PROJECT, unsigned_digest, remove_tree, PACKAGE_NAMES, package_output
 
@@ -25,7 +24,6 @@ parser.add_argument("--arch", choices=ARCHES, required=True)
 parser.add_argument("--version", required=True)
 parser.add_argument("--outdir", default="out")
 parser.add_argument("--package", choices=PACKAGE_NAMES)
-parser.add_argument("--ananicy-inputs", type=Path)
 args = parser.parse_args()
 if os.geteuid() != 0:
     parser.error("Run as root on the disposable build host")
@@ -56,13 +54,6 @@ cache.mkdir(parents=True)
 original = PROJECT / ".cache/build"
 if args.package:
     original /= args.package
-source_args = []
-if "ananicy_sources" in compile_record:
-    bundle = args.ananicy_inputs or os.environ.get("UFLINUX_ANANICY_INPUTS") or original / "ananicy-sources"
-    bundle = Path(bundle).resolve()
-    if ananicy_sources.read_bundle(bundle) != compile_record["ananicy_sources"]:
-        raise ValueError("Ananicy source bundle differs from the original build")
-    source_args = ["--ananicy-inputs", str(bundle)]
 for name in ("downloads", args.arch + "/apk", args.arch + "/cargo"):
     if (original / name).exists():
         shutil.copytree(original / name, cache / name)
@@ -76,7 +67,7 @@ try:
     subprocess.run([sys.executable, str(PROJECT / "scripts/builder.py"), "--arch", args.arch,
                     "--version", args.version, "--outdir", str(repeat), "--cache", str(cache),
                     "--workdir", str(work), "--stage", "packages",
-                    *(["--package", args.package] if args.package else []), *optimization_args, *source_args], check=True)
+                    *(["--package", args.package] if args.package else []), *optimization_args], check=True)
     rebuilt_dir = package_output(repeat, args.arch, args.package) / "packages" / args.arch
     rebuilt = {p.name: unsigned_digest(p) for p in rebuilt_dir.glob("*.apk")}
     report = {"arch": args.arch, "version": args.version, "fresh_compiler_target": True,

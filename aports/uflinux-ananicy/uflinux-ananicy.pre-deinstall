@@ -1,5 +1,0 @@
-#!/bin/sh
-if [ -e /run/openrc/started/ananicy-cpp ]; then
-	rc-service ananicy-cpp stop || exit 1
-fi
-rc-update -a del ananicy-cpp >/dev/null 2>&1 || :

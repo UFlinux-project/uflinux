@@ -270,18 +270,20 @@ static gboolean update_priority(gpointer data)
     p->timer = 0;
     MetaDisplay *display = meta_plugin_get_display(META_PLUGIN(self));
     MetaWindow *window = meta_display_get_focus_window(display);
-    g_autofree char *group = NULL;
-    gboolean fullscreen = FALSE;
-    if (self->prioritize && !locked() && window && !meta_window_is_skip_taskbar(window)) {
-        group = uf_application(p, meta_window_get_pid(window));
-        fullscreen = meta_window_is_fullscreen(window);
-    }
-    if (g_strcmp0(group, p->boosted) || fullscreen != p->fullscreen) {
-        uf_weight(p->boosted, FALSE, FALSE);
-        g_free(p->boosted);
+    if (!window || !self->prioritize || locked()) return G_SOURCE_REMOVE;
+    g_autofree char *group = uf_application(p, meta_window_get_pid(window),
+        meta_window_get_client_type(window) == META_WINDOW_CLIENT_TYPE_WAYLAND);
+    if (!group) return G_SOURCE_REMOVE;
+    if (g_strcmp0(group, p->boosted)) {
+        uf_reset_priority(p);
         p->boosted = g_steal_pointer(&group);
+        uf_put(p->boosted, "cpu.weight", "400");
+    }
+    p->window = window;
+    gboolean fullscreen = meta_window_is_fullscreen(window);
+    if (fullscreen != p->fullscreen) {
+        uf_vram(p->boosted, fullscreen);
         p->fullscreen = fullscreen;
-        uf_weight(p->boosted, TRUE, fullscreen);
     }
     return G_SOURCE_REMOVE;
 }
@@ -289,9 +291,23 @@ static gboolean update_priority(gpointer data)
 static void focus_changed(UfPlugin *self)
 {
     changed(self);
-    if (!self->priority.session) return;
-    g_clear_handle_id(&self->priority.timer, g_source_remove);
-    self->priority.timer = g_timeout_add(150, update_priority, self);
+    UfPriority *p = &self->priority;
+    if (!p->session) return;
+    MetaWindow *window = meta_display_get_focus_window(meta_plugin_get_display(META_PLUGIN(self)));
+    gboolean minimized = FALSE;
+    if (window) g_object_get(window, "minimized", &minimized, NULL);
+    if (!self->prioritize || locked() || !window || minimized || meta_window_is_skip_taskbar(window)) {
+        uf_reset_priority(p);
+        return;
+    }
+    // Drop old protection immediately. Debounce only acquisition.
+    if (p->window != window) uf_reset_priority(p);
+    if (p->fullscreen && !meta_window_is_fullscreen(window)) {
+        uf_vram(p->boosted, FALSE);
+        p->fullscreen = FALSE;
+    }
+    if (!p->timer && (!p->boosted || p->fullscreen != meta_window_is_fullscreen(window)))
+        p->timer = g_timeout_add(150, update_priority, self);
 }
 
 static gboolean reflow_panels(gpointer data);
@@ -333,7 +349,7 @@ static void removed(MetaWindow *window, UfPlugin *self)
         g_object_set_data(G_OBJECT(window), "uf-panel-strut", NULL);
         reserve_panels(self);
     }
-    uf_prune(&self->priority);
+    if (self->priority.window == window) uf_reset_priority(&self->priority);
     workspaces_changed(self);
 }
 
@@ -614,6 +630,7 @@ static void toggle_desktop(MetaDisplay *display)
 typedef struct {
     const char *key, *command;
     guint action;
+    gboolean app;
 } Binding;
 
 static Binding bindings[] = {
@@ -623,12 +640,12 @@ static Binding bindings[] = {
     {"<Super>space", "uflinux-desktop --start-menu"},
     {"<Super>s", "uflinux-desktop --search"},
     {"XF86Search", "uflinux-desktop --search"},
-    {"<Super>Return", "ptyxis --new-window"},
-    {"<Super>e", "uflinux-files"},
-    {"<Super>i", "uflinux-settings"},
-    {"<Super>p", "uflinux-settings --page displays"},
-    {"XF86Display", "uflinux-settings --page displays"},
-    {"XF86WLAN", "uflinux-settings --page network"},
+    {"<Super>Return", "ptyxis --new-window", .app = TRUE},
+    {"<Super>e", "uflinux-files", .app = TRUE},
+    {"<Super>i", "uflinux-settings", .app = TRUE},
+    {"<Super>p", "uflinux-settings --page displays", .app = TRUE},
+    {"XF86Display", "uflinux-settings --page displays", .app = TRUE},
+    {"XF86WLAN", "uflinux-settings --page network", .app = TRUE},
     {"<Super>d", "show-desktop"},
     {"<Super>Tab", "overview"},
     {"<Super>a", "applications"},
@@ -638,9 +655,9 @@ static Binding bindings[] = {
     {"<Super><Control>Right", "next"},
     {"<Super><Control><Shift>Left", "move-previous"},
     {"<Super><Control><Shift>Right", "move-next"},
-    {"Print", "uflinux-screencapture"},
-    {"<Shift>Print", "uflinux-screencapture --record"},
-    {"<Control>Print", "uflinux-screencapture --record"},
+    {"Print", "uflinux-screencapture", .app = TRUE},
+    {"<Shift>Print", "uflinux-screencapture --record", .app = TRUE},
+    {"<Control>Print", "uflinux-screencapture --record", .app = TRUE},
     {"XF86AudioRaiseVolume", "uflinux-settingsctl volume 5 --osd"},
     {"XF86AudioLowerVolume", "uflinux-settingsctl volume -5 --osd"},
     {"XF86AudioMute", "uflinux-settingsctl mute --osd"},
@@ -682,6 +699,9 @@ static void shortcut(MetaDisplay *display, guint action, ClutterInputDevice *dev
         else if (g_str_equal(cmd, "minimize")) {
             MetaWindow *window = meta_display_get_focus_window(display);
             if (window && !meta_window_is_skip_taskbar(window)) meta_window_minimize(window);
+        } else if (bindings[i].app && self->priority.session) {
+            g_autofree char *launch = g_strconcat("/usr/libexec/uflinux-workload app ", cmd, NULL);
+            g_spawn_command_line_async(launch, NULL);
         } else g_spawn_command_line_async(cmd, NULL);
         return;
     }
@@ -726,7 +746,7 @@ static void watch_window(MetaDisplay *display, MetaWindow *window, UfPlugin *sel
     g_signal_connect_object(window, "size-changed", G_CALLBACK(dock_geometry_changed), self, 0);
     g_signal_connect_object(window, "notify::skip-taskbar", G_CALLBACK(check_docks), self, G_CONNECT_SWAPPED);
     g_signal_connect_object(window, "notify::on-all-workspaces", G_CALLBACK(check_docks), self, G_CONNECT_SWAPPED);
-    g_signal_connect_object(window, "notify::minimized", G_CALLBACK(changed), self, G_CONNECT_SWAPPED);
+    g_signal_connect_object(window, "notify::minimized", G_CALLBACK(focus_changed), self, G_CONNECT_SWAPPED);
     if (meta_window_get_client_type(window) == META_WINDOW_CLIENT_TYPE_WAYLAND)
         g_signal_connect_object(window, "notify::mapped", G_CALLBACK(changed), self, G_CONNECT_SWAPPED);
     g_signal_connect_object(window, "workspace-changed", G_CALLBACK(workspaces_changed), self, G_CONNECT_SWAPPED);

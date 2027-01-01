@@ -366,7 +366,7 @@ def serial_console(arch):
 
 def make_overlay(directory, args, repositories, uefi=False):
     write(directory, "etc/hostname", args.hostname + "\n")
-    world = "alpine-base\nmusl\nmusl-utils\nuflinux\nuflinux-ananicy\nuflinux-device\nxfsprogs\n" + firmware_world()
+    world = "alpine-base\nmusl\nmusl-utils\nuflinux-desktop-base\nuflinux-device\nxfsprogs\n" + firmware_world()
     world += browser_world(args.arch)
     if uefi:
         world += "grub-efi\n"

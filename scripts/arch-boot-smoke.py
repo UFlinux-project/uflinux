@@ -84,7 +84,7 @@ def check_console(child, arch, *, live=False):
 
 def run_install(child, mode, result, log):
 
-    vm.guest(child, "rc-service ananicy-cpp status")
+    vm.guest(child, "! apk info -e uflinux-ananicy && test ! -e /etc/init.d/ananicy-cpp")
     vm.guest(child, 'ls /media; cat /etc/apk/repositories; df -h; df -i; '
                     'for m in /media/*/apks/.boot_repository; do [ ! -f "$m" ] || '
                     'echo "${m%/.boot_repository}"; done > /tmp/media-repo')
@@ -173,7 +173,7 @@ def main():
             with vm.trace(disk.parent, out, "installed"):
                 vm.login(child, "alice", "uflinux-test-password")
                 check_console(child, args.arch)
-            vm.guest(child, "rc-service ananicy-cpp status")
+            vm.guest(child, "! apk info -e uflinux-ananicy && test ! -e /etc/init.d/ananicy-cpp")
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
             vm.guest(child, f"apk info -e musl={musl} musl-utils={musl}; "
                      + root_filesystem(result["root_filesystem"]) + " && test -s /run/uflinux-pool", admin=False)

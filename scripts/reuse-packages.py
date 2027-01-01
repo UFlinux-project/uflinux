@@ -39,7 +39,6 @@ from builder import (APPS_BUNDLED_KEY, ARCHES, BUILD_KEY, CARGO_ORIGINS, CLANG_A
                      repository_url, sha, unsigned_digest)
 import sbom
 import apk3
-import ananicy_sources
 import subprocess
 
 # Origins whose published packages can stand in for a compile: every origin,
@@ -51,7 +50,7 @@ import subprocess
 # already published release.
 REUSABLE_ORIGINS = ("uflinux-grub", "musl", "connman", "gpu-screen-recorder", "oo7", "key-rack", "uflinux-lockscreen", "uflinux-compositor",
                     "uflinux-settings", "uflinux-install", "uflinux-oobe",
-                    "simp1e-cursors", "uflinux", "uflinux-nvidia", ananicy_sources.PACKAGE)
+                    "simp1e-cursors", "uflinux", "uflinux-nvidia")
 APK_NAME = re.compile(r"[A-Za-z0-9][A-Za-z0-9._+~-]*\.apk")
 RELEASES_LIMIT = 1024 * 1024
 
@@ -99,12 +98,12 @@ def published_files(history, arch):
     return names
 
 
-def expected_files(origin, version, ananicy=None):
-    suffix = package_version(origin, version, ananicy) + "-r" + package_revision(origin)
+def expected_files(origin, version):
+    suffix = package_version(origin, version) + "-r" + package_revision(origin)
     return {pkgname + "-" + suffix + ".apk" for pkgname in PACKAGE_NAMES[origin]}
 
 
-def plan(repository, arch, version, origins=REUSABLE_ORIGINS, ananicy=None):
+def plan(repository, arch, version, origins=REUSABLE_ORIGINS):
     """Return reusable origins mapped to the published filenames they need."""
     history = read_releases(repository)
     if history is None:
@@ -117,9 +116,7 @@ def plan(repository, arch, version, origins=REUSABLE_ORIGINS, ananicy=None):
         if origin not in origins_for(arch):
             # An arch-limited origin is never published for this architecture.
             continue
-        if origin == ananicy_sources.PACKAGE and ananicy is None:
-            continue
-        expected = expected_files(origin, version, ananicy)
+        expected = expected_files(origin, version)
         missing = expected - available
         if missing:
             continue
@@ -145,7 +142,7 @@ def verify_published(path):
         subprocess.run([apk3.binary(), "--keys-dir", trust, "verify", path], check=True)
 
 
-def inspect(path, arch, origin, expected, ananicy=None):
+def inspect(path, arch, origin, expected):
     """Verify a downloaded APK is the package this build would have produced."""
     verify_published(path)
     info = sbom.apk_metadata(path)
@@ -161,13 +158,6 @@ def inspect(path, arch, origin, expected, ananicy=None):
         unsigned_digest(path)
     except ValueError as error:
         raise Unavailable(f"{path.name} is not a valid APKv3 package: {error}") from error
-    if origin == ananicy_sources.PACKAGE:
-        with tempfile.TemporaryDirectory() as tree:
-            subprocess.run([apk3.binary(), "--allow-untrusted", "extract", "--no-chown",
-                            "--destination", tree, path], check=True)
-            provenance = Path(tree) / ananicy_sources.PROVENANCE
-            if json.loads(provenance.read_text()) != ananicy:
-                raise Unavailable(f"{path.name} was built from different upstream sources")
 
 
 def retained_archive(destination, epoch):
@@ -217,8 +207,6 @@ def reuse_record(builder, origin, repository):
         "source_commit": os.environ.get("GITHUB_SHA", "local"),
         "files": files,
     }
-    if builder.ananicy is not None:
-        record["ananicy_sources"] = builder.ananicy
     return record
 
 
@@ -233,20 +221,13 @@ def reuse(builder, origin, names, repository):
     if inputs.exists():
         shutil.rmtree(inputs)
     packages.mkdir(parents=True)
-    expected = package_version(origin, builder.args.version, builder.ananicy) + "-r" + package_revision(origin)
+    expected = package_version(origin, builder.args.version) + "-r" + package_revision(origin)
     for name in names:
         download(repository, builder.args.arch, name, packages / name)
-        if origin == ananicy_sources.PACKAGE:
-            inspect(packages / name, builder.args.arch, origin, expected, builder.ananicy)
-        else:
-            inspect(packages / name, builder.args.arch, origin, expected)
+        inspect(packages / name, builder.args.arch, origin, expected)
     shutil.copy2(APPS_BUNDLED_KEY, packages / BUILD_KEY)
     if os.environ.get("RETAIN_REBUILD_INPUTS", "true") == "true":
         retained_inputs(origin, builder.args.arch, inputs, builder.epoch)
-        if origin == ananicy_sources.PACKAGE:
-            hashes = [entry["sha512"] + ".tar.gz" for entry in builder.ananicy.values()]
-            archive_tree(builder.ananicy_inputs, inputs / "sources.tar.gz", builder.epoch,
-                         [ananicy_sources.MANIFEST, *hashes])
     record = reuse_record(builder, origin, repository)
     metadata.mkdir(parents=True, exist_ok=True)
     (metadata / "compile.json").write_text(json.dumps(record, indent=2, sort_keys=True) + "\n")
@@ -273,7 +254,6 @@ def main():
     parser.add_argument("--version", required=True)
     parser.add_argument("--outdir", default="out")
     parser.add_argument("--repository-url")
-    parser.add_argument("--ananicy-inputs", type=Path)
     parser.add_argument("--package", action="append", choices=sorted(PACKAGE_NAMES),
                         help="restrict reuse to this origin (repeatable)")
     parser.add_argument("--list", action="store_true",
@@ -294,7 +274,7 @@ def main():
     args.cache = Path(os.environ.get("UFLINUX_REUSE_CACHE", ".cache/build/reuse"))
     builder = Builder(args)
     try:
-        available = plan(repository, args.arch, args.version, origins, builder.ananicy)
+        available = plan(repository, args.arch, args.version, origins)
     except (urllib.error.URLError, OSError, ValueError) as error:
         # An unreachable or unreadable repository is not a build failure: the
         # caller compiles whatever this script did not reuse.

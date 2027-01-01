@@ -215,7 +215,7 @@ enable_service default uflinux-splash-stop dbus elogind iwd connman uflinux-blue
 mkdir -p /etc/runlevels/tty
 for service in /etc/runlevels/default/*; do
 	case "${service##*/}" in
-		greetd|ananicy-cpp) ;;
+		greetd) ;;
 		*) cp -P "$service" /etc/runlevels/tty/ ;;
 	esac
 done

@@ -69,7 +69,7 @@ for recipe in (root / "aports").glob("*/APKBUILD"):
 required -= local
 
 
-# The desktop's own software is not Alpine's either: uflinux-desktop-meta asks for
+# The desktop's own software is not Alpine's either: the desktop packages ask for
 # it, and only the apps repository carries it, so these names are held against that
 # index by check_apps() below instead of against Alpine's. The uflinux- prefixed
 # ones were already dropped by the rule that built `required`; the unprefixed

@@ -88,7 +88,7 @@ impl Refresh {
         launcher.set_stdout_file_path(Some(
             glib::user_runtime_dir().join("uflinux-software-refresh.log"),
         ));
-        let argv = ["nice", "-n", "10", HELPER, "refresh", "--login"].map(OsStr::new);
+        let argv = [HELPER, "refresh", "--login"].map(OsStr::new);
         match launcher.spawn(&argv) {
             Ok(child) => {
                 let weak = Rc::downgrade(self);

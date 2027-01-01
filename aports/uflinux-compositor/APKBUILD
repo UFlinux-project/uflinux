@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-compositor
 pkgver=51.2
-pkgrel=29
+pkgrel=31
 pkgdesc="UFlinux Wayland compositor and session host"
 url="https://gitlab.gnome.org/GNOME/mutter"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -95,6 +95,9 @@ source="https://download.gnome.org/sources/mutter/51/mutter-51.2.tar.xz
 	appmenu.h
 	lock.h
 	scope.c
+	workload.c
+	workload.h
+	test-priority.c
 	test-pacing.c
 	check-keymap.py
 	pgo-train.py
@@ -106,7 +109,7 @@ builddir="$srcdir/mutter-$pkgver"
 
 prepare() {
 	default_prepare
-	cp "$srcdir"/uflinux.c "$srcdir"/boot.h "$srcdir"/priority.h "$srcdir"/idle.h "$srcdir"/desktop.h "$srcdir"/overview.h "$srcdir"/effects.h "$srcdir"/resize.h "$srcdir"/wallpaper.h "$srcdir"/mouse.h "$srcdir"/pointing.h "$srcdir"/rules.h "$srcdir"/portal.h "$srcdir"/layers.h "$srcdir"/trust.h "$srcdir"/appmenu.h "$srcdir"/lock.h src/
+	cp "$srcdir"/uflinux.c "$srcdir"/boot.h "$srcdir"/priority.h "$srcdir"/workload.h "$srcdir"/idle.h "$srcdir"/desktop.h "$srcdir"/overview.h "$srcdir"/effects.h "$srcdir"/resize.h "$srcdir"/wallpaper.h "$srcdir"/mouse.h "$srcdir"/pointing.h "$srcdir"/rules.h "$srcdir"/portal.h "$srcdir"/layers.h "$srcdir"/trust.h "$srcdir"/appmenu.h "$srcdir"/lock.h src/
 	cp "$srcdir"/layer-shell.xml "$srcdir"/appmenu.xml src/wayland/protocol/
 	cp "$srcdir"/pacing.h clutter/clutter/
 }
@@ -199,6 +202,7 @@ _profile_build() (
 build() {
 	export CC=clang-23 AR=/usr/lib/llvm23/bin/llvm-ar RANLIB=/usr/lib/llvm23/bin/llvm-ranlib
 	export CFLAGS="$CFLAGS -O3 -flto=full" LDFLAGS="$LDFLAGS -O3 -fuse-ld=lld -flto=full"
+	$CC $CFLAGS "$srcdir"/workload.c $LDFLAGS -o uflinux-workload
 	$CC $CFLAGS -fPIC -shared "$srcdir"/scope.c $LDFLAGS -lpam -o pam_uflinux_scope.so
 	if [ "$_profiled" = yes ]; then
 		_profile_build
@@ -209,6 +213,9 @@ build() {
 }
 
 check() {
+	./uflinux-workload app sh -c 'test "$1" = "argument with spaces"' _ "argument with spaces"
+	clang-23 -UNDEBUG "$srcdir"/test-priority.c $(pkg-config --cflags --libs glib-2.0) -o output/test-priority
+	output/test-priority
 	clang-23 -UNDEBUG "$srcdir"/test-pacing.c -o output/test-pacing
 	output/test-pacing
 	clang-23 -UNDEBUG "$srcdir"/test-mouse.c $(pkg-config --cflags --libs glib-2.0 libudev) -o output/test-mouse
@@ -218,6 +225,7 @@ check() {
 
 package() {
 	install -Dm644 "$srcdir"/headless.sh "$pkgdir/usr/libexec/uflinux-headless.sh"
+	install -Dm755 uflinux-workload "$pkgdir/usr/libexec/uflinux-workload"
 	install -Dm755 pam_uflinux_scope.so "$pkgdir/usr/lib/security/pam_uflinux_scope.so"
 	install -Dm755 output/src/uflinux-compositor "$pkgdir/usr/bin/uflinux-compositor"
 	install -Dm755 output/src/frames/mutter-x11-frames "$pkgdir/usr/libexec/mutter-x11-frames"
@@ -225,11 +233,11 @@ package() {
 
 sha512sums="
 248e48582434469630ad20671e4489ced735df3a829a4d3efdd4e01912f671acf581393322e138c23499d7b975c8ed97d07a0b509a2163bcd4640374a1945d55  mutter-51.2.tar.xz
-e7f659191b7acf972033880834d1443b2a7a877804e68afc97c6c86578038c2ed6c5d20617343ad4c7db7e3a71f0fe1e6fb09aacdb7597515245fd3f73f170e8  uflinux.patch
-201f760bc4cd4b8ad53e291a7d9fee326de5d97eca8e6738cd00cffa6990091718e93ada9b1d3a713f32c6b23603b6c2e05a6da47030b9431578f9f816af91ef  uflinux.c
+096df99680730f43ea37f4009bb921ee08b209030cfc72fe535ff3dcd8662241b69e2902f775ce0b27f8395dd445497f82f457f711221c467f5c20dc55a00949  uflinux.patch
+de5a9ef4b2403f5afede2d06664999f7b83e5039089db385ee62c5151ebf3227872fceac9ddbadbb23a0c3a0a6cbf8f95a9e45a2d4626d94298b214cdbe3dd4a  uflinux.c
 5f90bd388a165f8f15c8d0550ec122386b1e90c62a0b81052bcb8cd81e25735b0331b0d624714942e738a3114526d0c3656fa99af41f2722fe58219f1776bb51  boot.h
 99f29f2bf1b3c242054fec54a5c3b203578302120077dff25d49658b726c339db1fa685b32c22e5759ac95ab2eb7b4f81e666a9387ec85a6396bea044c926017  pacing.h
-957c188bf5b0de08e546587b0abbd68f2921747600f79ab57935b3f30347051005fc48eb3028ae92c4644060e292593e57813c19b1f855b7bb09db6e2c9ad57e  priority.h
+5be7ea8b84098c99b4e8bfa66bba4a77ccccee27d20c42d2948196dd8d5611f4caedb55e12a3409fbf8f0e0d6c78cc6da8326a0df2fff71f7a6b4296d9421e6c  priority.h
 160419dfa82f86b434c54e7a72027d19c1d6a8b199c0bdd5be712d2ba4c1a0e148f69256a77aba619e99dc9da04e790d70bdccbe3da5b7aea27423c50380d87f  idle.h
 bb74f8277d1c39a3f365c0ea391713f1b2226ef436f7c1cde8b5f0d876eeb615872e820b91cb0ddc944e545f528fbcf08fb212dad1a6d0ce061e6d7e3fdc79a1  desktop.h
 5ac5f48341dd99bb14a130a0cc1cd7e7f22a6919d3b5c615d9e3ec4a908ac51a8e6bfdb19f2838a3840ff6d3d035f0325610f3ba5b8ba5a2e96125fbda9e6273  overview.h
@@ -246,8 +254,11 @@ db697cf60b99a74191a693085d8dac9cc2aa922fb2d8e266f1eeb4536bb122187c4674d7e6147bb4
 573418825ce22537e05c95716bb1227085813f77e4731438ee8c3e6f431ed00967870a89122cb4a3628f9887db00758caae4722d4df11fb47c6c336c2945d9b7  layer-shell.xml
 a27f3085a395ccbffd20a743928e9bbe1bdf13f3a46008b444c49415c689ae0408345fdb3ffa8ef5e377bd92772d60939125b73b7879f63c7ecefb428ba62846  appmenu.xml
 da2a4f8f9605c6975850983f2ecff58e09d32cfcc97e1e8b6b1305afcd1f4226f27ec0eaf5ae3234a78a893abafaaed11aa1014c5b959fe1289a5054a6267dcc  appmenu.h
-3ebf72e42b047b5c612c1e733cfc739947edf8218d9ae6936dcb22125b625517c900e6053f47fdbbee63f503c6afded4b61d07e233a59850ece2ba541ac34023  lock.h
-21e87252318e93a3a17781bade899863ad6ebf0de189d02158e2aef23eddfa54b159861efafa54b4fb2d5909cda640b53489526974d60883c2bdc89ac53c69b2  scope.c
+e48872783326ae0e6ecfdb5eb6dd451e2c88f907cb3e9d0dcb44f88b347620e5c93d78990bb68c79bc9089666aa1d73f3d656f03f33a0fa64c87ba67a348ed02  lock.h
+1713c218d074a9e30aec2d8ab4262cfcc57b25dbe287310768600901e373e04f3aed53346915cbcfecd585f7d7df009070725a96f211f28e39ab79ecff9f0fcc  scope.c
+aaa884405d81971281407780e3969b4e9ad9213db0bd0cbed563de80403bbad311d4be930408e24cab5acf9abcd520aa112785f782438e017906d5c17a149bcd  workload.c
+3c06e1d2750cce604170b21b24350fd3847041cebf2d85dc0c16dc8c237529933dc4fce9e66ee70203040dd178049c6ebf1f298cf76c8dd70a9652e5db7550bf  workload.h
+04e92a00fc77751dcb8cc6e89ba17bbd12859df4271e7f105562e2c54a0541dcb4fbf126b8bd5329a65a959ab357ee5379bfc471d903ce262e75e20fdb03aa18  test-priority.c
 702ac75233369adb3177316f5316e5da6c0928249303378d04cbd64cda0a39a3373b28923cb67978a368185850bf809b4d54b3d1c9869d06e72c49079810feb9  test-pacing.c
 f9e9069787e5b60464dfbed1d839dbb68083ce09a7fe081477b4a51880a2d9aa01b3f0e07e36f0f63bfd53411c443a38a88e3682e48d771d353832c2d7430e1c  check-keymap.py
 11046fefed5167faa8064b88f197ea46bad18312804c9b16ac7f921d5d176c457651375252239cc68c58e452f6278591efe2c36ed146357be042f5f3df677a60  pgo-train.py

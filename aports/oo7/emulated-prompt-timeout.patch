@@ -1,0 +1,21 @@
+Under QEMU user emulation, unlocking the collection after dismissing a
+prompt can take longer than five seconds. Keep the deadline bounded for
+both prompter tests and retain the upstream timeout on native builds.
+
+--- a/server/src/service/tests/locking.rs
++++ b/server/src/service/tests/locking.rs
+@@ -514,8 +514,13 @@ async fn unlock_after_prompter_dismissed_impl(
+     // Asking again shows a new one
+     setup.set_password_accept(true).await;
++    let timeout_secs = if std::env::var("UFLINUX_OO7_EMULATED").as_deref() == Ok("1") {
++        120
++    } else {
++        5
++    };
+     tokio::time::timeout(
+-        std::time::Duration::from_secs(5),
++        std::time::Duration::from_secs(timeout_secs),
+         setup.service_api.unlock(&paths, None),
+     )
+     .await
+     .expect("the second prompt should complete")?;

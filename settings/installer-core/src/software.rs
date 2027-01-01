@@ -100,6 +100,13 @@ pub const SUITES: &[Suite] = &[
         extra: None,
     },
     Suite {
+        id: "email-client",
+        name: mark("Email client"),
+        description: mark("Hylki — Email and Calendar"),
+        icons: &["hylki.png"],
+        extra: None,
+    },
+    Suite {
         id: "development",
         name: mark("Development"),
         description: mark("GNOME Builder, Git, GCC, G++, Make and build tools"),

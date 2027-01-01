@@ -271,7 +271,7 @@ static void lock_unlock(struct wl_client *client, struct wl_resource *resource)
     screen_lock.handler = NULL;
     clutter_actor_destroy(g_steal_pointer(&screen_lock.cover));
     meta_compositor_enable_unredirect(screen_lock.compositor);
-    changed(screen_lock.plugin);
+    focus_changed(screen_lock.plugin);
     MetaRemoteAccessController *remote = meta_backend_get_remote_access_controller(screen_lock.backend);
     if (remote) meta_remote_access_controller_uninhibit_remote_access(remote);
     MetaDisplay *display = meta_context_get_display(wayland->context);
@@ -315,7 +315,7 @@ static void lock_request(struct wl_client *client, struct wl_resource *manager, 
         clutter_actor_add_constraint(screen_lock.cover, clutter_bind_constraint_new(stage, CLUTTER_BIND_SIZE, 0));
         clutter_actor_add_child(stage, screen_lock.cover);
         g_object_set_data(G_OBJECT(wayland), "uf-locked", GINT_TO_POINTER(1));
-        changed(screen_lock.plugin);
+        focus_changed(screen_lock.plugin);
         lock_keyboard(NULL);
         screen_lock.handler = meta_wayland_input_attach_event_handler(wayland->seat->input_handler,
                                                                      &input, TRUE, NULL);

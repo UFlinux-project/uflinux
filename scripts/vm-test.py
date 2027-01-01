@@ -719,12 +719,13 @@ def main():
             check_boot_errors(Path(log.name).read_text())
             guest(child, "df -h /; df -i /")
             guest(child, "test -e /run/uflinux-live; test $(id -un) = root; ! rc-service sshd status")
-            guest(child, "rc-service ananicy-cpp status")
+            guest(child, "! apk info -e uflinux-ananicy && test ! -e /etc/init.d/ananicy-cpp")
             if args.mode == "uefi":
                 guest(child, "rc-service hwclock status; hwclock --show")
             musl = LOCK["musl"]["version"] + "-r" + LOCK["musl"]["revision"]
             guest(child, f"apk info -e musl={musl} musl-utils={musl}")
             guest(child, "apk info -e uflinux-install " + shlex.join(DESKTOP_PACKAGES))
+            guest(child, "! apk info -e hylki")
             guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES; apk info -e linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k')
             guest(child, "test -x /usr/bin/uflinux-desktop")
             guest(child, "connmanctl state; connmanctl services")
@@ -831,6 +832,7 @@ def main():
                       + shlex.join(DESKTOP_PACKAGES) + " linux-firmware-i915 linux-firmware-amdgpu linux-firmware-ath11k",
                       admin=False)
                 guest(child, "! apk info -e uflinux-install", admin=False)
+                guest(child, "! apk info -e hylki", admin=False)
                 # Authenticate doas normally before invoking the root-only test harness.
                 guest(child, '. /etc/rc.conf.d/uflinux.conf; test "$rc_parallel" = YES', admin=False)
                 child.sendline("doas true")
@@ -843,9 +845,9 @@ def main():
                 handoff_seconds = time.monotonic() - installed_start
                 panel_seconds = graphical_login(child, state)
                 keyring_login(child)
-                transfer(child, ROOT / "tests/ananicy-vm.py", "/run/uflinux-ananicy-test.py")
-                guest(child, "python3 /run/uflinux-ananicy-test.py", timeout=60)
                 collect_idle(child, out / "session-idle-512m.json")
+                transfer(child, ROOT / "tests/scheduling-vm.py", "/run/uflinux-scheduling-test.py")
+                guest(child, "python3 /run/uflinux-scheduling-test.py", timeout=60)
                 graphical_unlock(child, state, out)
                 transfer(child, ROOT / "tests/settings-installed.py", "/run/uflinux-settings-installed.py")
                 guest(child, "python3 /run/uflinux-settings-installed.py")

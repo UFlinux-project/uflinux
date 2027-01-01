@@ -63,12 +63,13 @@ with tempfile.TemporaryDirectory(prefix="uflinux-device-vm-") as temporary:
                 complete_first_boot(guest)
             guest.sendline('test "$(id -un)" = alice && test "$(hostname)" = uflinux-oem && '
                            'test ! -f /var/lib/uflinux/oobe/pending && ! id user && ! id live && '
+                           'apk info -e uflinux-desktop-base && ! apk info -e hylki && '
                            '! apk info -e uflinux-install && test -x /usr/bin/uflinux-oobe && test ! -e /usr/sbin/uflinux-install && '
                            'test ! -e /usr/libexec/uflinux-installer-backend && '
                            'printf "UFLINUX_%s\\n" SETUP_OK')
             guest.expect("UFLINUX_SETUP_OK")
             guest.sendline(f'test "$(uname -r)" = "{abi}" && test -b /dev/vda && '
-                           'test -e /run/openrc/started/ananicy-cpp && '
+                           '! apk info -e uflinux-ananicy && test ! -e /etc/init.d/ananicy-cpp && '
                            f'test "$(findmnt -no FSTYPE /)" = {filesystem} && test "$(findmnt -no FSTYPE -M /home)" = xfs && '
                            f'read total free < /run/uflinux-pool && test "$total" -gt {original_mib} && printf "UFLINUX_%s\\n" BOOT_OK')
             guest.expect("UFLINUX_BOOT_OK")

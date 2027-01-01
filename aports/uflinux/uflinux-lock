@@ -9,6 +9,10 @@ if [ -n "${UFLINUX_RDS_MODE:-}" ]; then
     exit 1
 fi
 
+if [ "${1:-}" != --lock-role ] && [ -x /usr/libexec/uflinux-workload ]; then
+    exec /usr/libexec/uflinux-workload lock "$0" --lock-role
+fi
+
 # Bluetooth observes this directory. Keep it through locker replacement and
 # release swayidle -w only after the compositor confirms the locked frame.
 lock=${XDG_RUNTIME_DIR:?}/uflinux-locked
@@ -26,7 +30,7 @@ fi
     rmdir "$lock"
 ) 3>"$lock/ready" &
 exec 3<"$lock/ready"
-if ! IFS= read -r ready <&3; then
+if ! IFS= read -r _ <&3; then
     rm -f "$lock/ready"
     rmdir "$lock"
     lock_failure "$(gettext uflinux-settings 'The lock could not be acquired.')"

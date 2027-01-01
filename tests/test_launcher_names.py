@@ -116,6 +116,24 @@ class LauncherNames(unittest.TestCase):
         self.launchers.refresh(self.root, catalog)
         self.launchers.refresh(self.root, catalog, verify=True)
 
+    def test_optional_email_and_calendar_follow_hylki(self):
+        calendar = "co.hyprlab.Hylki.Calendar.desktop"
+        catalog = {key: self.catalog[key] for key in (HYLKI, calendar, CELLULOID)}
+        (self.source / CELLULOID).write_text(DESKTOP_ENTRY.replace("x-scheme-handler/mailto", "video/mp4"))
+        self.assertNotIn("Hylki", (PACKAGE / "uflinux-mimeapps.list").read_text())
+        for installed in (False, True, False):
+            for app in (HYLKI, calendar):
+                if installed:
+                    (self.source / app).write_text(DESKTOP_ENTRY)
+                else:
+                    (self.source / app).unlink(missing_ok=True)
+            self.launchers.refresh(self.root, catalog)
+            self.launchers.refresh(self.root, catalog, verify=True)
+            for app in (HYLKI, calendar):
+                self.assertEqual((self.overrides / app).is_file(), installed)
+            cache = (self.overrides / "mimeinfo.cache").read_text()
+            self.assertEqual("x-scheme-handler/mailto=" in cache, installed)
+
     def test_index_tracks_launcher_additions_changes_and_removals(self):
         catalog = {HYLKI: self.catalog[HYLKI]}
         source = self.source / HYLKI

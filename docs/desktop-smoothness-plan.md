@@ -185,7 +185,7 @@ resource counts for the native fixture. Preserve the existing Cairo-specific
 
 Correlate missed frames with CPU scheduling delay, memory and I/O pressure
 where exposed, swap activity and job duration. The [login refresh](../settings/desktop/src/login_refresh.rs)
-already uses nice +10. BFQ already targets rotational disks. Test background
+uses the background group on supported sessions. BFQ already targets rotational disks. Test background
 worker concurrency and lower priority for identified competing jobs first.
 Compare constrained and normal memory using the [current swap policy](memory-compression.md).
 

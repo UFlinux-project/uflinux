@@ -1,7 +1,6 @@
 #!/usr/bin/env python3
 """Assemble and sign a staged OS repository; retain two previous releases."""
 import argparse
-import ananicy_sources
 import apk3
 import json
 from pathlib import Path
@@ -33,8 +32,15 @@ def safe_extract(archive, target):
 
 def selection(current, history):
     retained = [release for release in history if release["version"] != current["version"]][:2]
-    return [current, *(dict(release, packages={arch: release["packages"][arch] for arch in ARCHES})
-                       for release in retained)]
+    # Do not re-publish retired APKs through the rollback snapshots.
+    releases = [current]
+    for release in retained:
+        packages = {arch: [name for name in release["packages"][arch]
+                           if not name.startswith("uflinux-ananicy-")] for arch in ARCHES}
+        snapshot = dict(release, packages=packages)
+        snapshot.pop("ananicy_sources", None)
+        releases.append(snapshot)
+    return releases
 
 
 # Firmware modes whose boot record gates release publication.
@@ -110,9 +116,6 @@ def main():
                 if check.get("verified_packages") != {p.name: sha(p) for p in (out / "repository" / arch).glob("*.apk")}:
                     raise ValueError("Verification does not cover the current package archives for " + arch)
                 image_record = json.loads((out / "metadata" / arch / "image.json").read_text())
-                upstream = ananicy_sources.validate(image_record.get("ananicy_sources"))
-                if current.setdefault("ananicy_sources", upstream) != upstream:
-                    raise ValueError("Ananicy source selection differs across release architectures")
                 iso = out / "images" / arch / f"uflinux-{args.version}-{arch}.iso"
                 if image_record.get("iso_sha256") != sha(iso):
                     raise ValueError("Image metadata does not describe the current ISO for " + arch)
@@ -168,14 +171,6 @@ def main():
                     payloads = {p.name: unsigned_digest(p) for p in (out / "repository" / arch).glob("*.apk")}
                     if not proof.get("matched") or proof.get("baseline") != payloads or proof.get("rebuilt") != payloads:
                         raise ValueError("The reproducibility record does not cover the current native package set")
-            for previous_release in history:
-                if previous_release.get("ananicy_sources") == current["ananicy_sources"]:
-                    continue
-                for arch in ARCHES:
-                    names = {name for name in current["packages"][arch]
-                             if name.startswith(ananicy_sources.PACKAGE + "-")}
-                    if names.intersection(previous_release["packages"][arch]):
-                        raise ValueError("Bump the uflinux-ananicy revision for changed upstream sources")
             releases = selection(current, history)
             for arch in ARCHES:
                 staging = builder.root / "repo" / arch

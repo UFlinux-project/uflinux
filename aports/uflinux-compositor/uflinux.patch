@@ -851,3 +851,35 @@
 +  prefs_changed (META_PREF_BUTTON_LAYOUT,
 +                 g_object_get_data (G_OBJECT (compositor), "-meta-wayland-gtk-shell"));
 +}
+--- a/src/core/meta-context-main.c
++++ b/src/core/meta-context-main.c
+@@ -25,8 +25,6 @@
+ #include <glib.h>
+ #include <gio/gio.h>
+ 
+-#include <systemd/sd-login.h>
+-
+ #include "backends/meta-monitor-private.h"
+ #include "backends/meta-monitor-manager-private.h"
+ #include "backends/meta-virtual-monitor.h"
+@@ -130,15 +128,16 @@
+ meta_context_main_get_x11_display_policy (MetaContext *context)
+ {
+   MetaContextMain *context_main = META_CONTEXT_MAIN (context);
+-  g_autofree char *unit = NULL;
+ 
+   if (context_main->options.no_x11)
+     return META_X11_DISPLAY_POLICY_DISABLED;
+ 
+-  if (sd_pid_get_user_unit (0, &unit) < 0)
++  /* OpenRC sessions have no systemd user unit. Mutter owns the listening
++   * sockets and can service the first X11 connection in either desktop. */
++  if (g_strcmp0 (g_getenv ("UFLINUX_XWAYLAND"), "mandatory") == 0)
+     return META_X11_DISPLAY_POLICY_MANDATORY;
+-  else
+-    return META_X11_DISPLAY_POLICY_ON_DEMAND;
++
++  return META_X11_DISPLAY_POLICY_ON_DEMAND;
+ }
+ 
+ static gboolean

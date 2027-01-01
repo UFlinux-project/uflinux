@@ -23,7 +23,6 @@ import urllib.request
 import zlib
 import zipfile
 
-import ananicy_sources
 
 from kernel_packages import (KEY as KERNEL_KEY, LIVE_TARGET, kernel_index, kernels,
                              kernel_fingerprint, live_flavor, stage_kernels, stage_local_kernel)
@@ -177,7 +176,7 @@ def device_packages(device, arch):
     # The modules are a separate package that the kernel pins by version; asking
     # for it too keeps the requirement in the image manifest rather than only in
     # the solver.
-    packages = ["uflinux-desktop-meta", ananicy_sources.PACKAGE, "uflinux-device", "uflinux-oobe", f"{kernel}={version}",
+    packages = ["uflinux-desktop-base", "uflinux-device", "uflinux-oobe", f"{kernel}={version}",
                 f"{kernel}-modules={version}"] + list(device["packages"])
     if device["boot"] in ("pc", "efi"):
         packages.append("uflinux-grub")
@@ -451,7 +450,6 @@ PACKAGE_NAMES = {
     "uflinux-ai-local": {"uflinux-ai-local"},
     "oo7": {"oo7", "oo7-cli", "oo7-pam", "oo7-portal", "oo7-server"},
     "key-rack": {"key-rack"},
-    ananicy_sources.PACKAGE: {ananicy_sources.PACKAGE},
     "uflinux-rv2-powervr": {"uflinux-rv2-powervr"},
     "uflinux-grub": {"uflinux-grub"},
     "apk-tools": {"apk-tools", "libapk", "apk-tools-static"},
@@ -467,6 +465,7 @@ PACKAGE_NAMES = {
     "uflinux-install": {"uflinux-install"},
     "uflinux-oobe": {"uflinux-oobe"},
     "uflinux": {"font-ubuntu-sans-variable", "font-ubuntu-sans-mono-variable", "uflinux", "uflinux-defaults", "uflinux-desktop-meta",
+                "uflinux-desktop-base",
                 "uflinux-live", "uflinux-live-openrc", "uflinux-setup-common", "uflinux-release", "uflinux-bootsplash-openrc",
                 "uflinux-initramfs", "uflinux-device", "uflinux-zram", "uflinux-hwdb"},
     "simp1e-cursors": {"simp1e-cursors", "simp1e-cursors-adw-dark"},
@@ -498,11 +497,7 @@ def allowed_packages(arch):
     return names
 
 
-def package_version(origin, distribution_version, ananicy=None):
-    if origin == ananicy_sources.PACKAGE:
-        if not ananicy:
-            raise ValueError(f"{origin} requires a resolved Ananicy source manifest")
-        return ananicy_sources.package_version(ananicy)
+def package_version(origin, distribution_version):
     if origin in DISTRIBUTION_ORIGINS:
         return distribution_version
     if origin == "uflinux-grub":
@@ -548,7 +543,8 @@ def stage_musl_aport(archive, destination):
 # matters on machines with an NVIDIA GPU, and the ISO boots those machines with
 # the in-kernel nouveau driver instead; shipping the vendor blob on the ISO would
 # put it on every image to serve a minority of them.
-ISO_EXCLUDED_PACKAGES = ({"uflinux-settings-daemon"} | PACKAGE_NAMES["uflinux-nvidia"]
+# The original desktop entry points retain Hylki for existing installations.
+ISO_EXCLUDED_PACKAGES = ({"uflinux-settings-daemon", "uflinux", "uflinux-desktop-meta"} | PACKAGE_NAMES["uflinux-nvidia"]
                          | PACKAGE_NAMES["uflinux-rv2-powervr"] | PACKAGE_NAMES["uflinux-ai-local"])
 
 
@@ -887,9 +883,6 @@ class Builder:
         self.cache = Path(args.cache).resolve()
         self.out = package_output(args.outdir, args.arch, getattr(args, "package", None))
         self.packages_dir = self.out / "packages" / args.arch
-        bundle = getattr(args, "ananicy_inputs", None) or os.environ.get("UFLINUX_ANANICY_INPUTS")
-        self.ananicy_inputs = Path(bundle).resolve() if bundle else None
-        self.ananicy = ananicy_sources.read_bundle(self.ananicy_inputs) if self.ananicy_inputs else None
         self.epoch = str(os.environ.get("SOURCE_DATE_EPOCH", LOCK["source_date_epoch"]))
         self.url = repository_url(args.repository_url)
         self.mounts = []
@@ -1118,14 +1111,15 @@ class Builder:
                 # both builder and abuild in the group list, zbus gets ERANGE
                 # while opening oo7's test socket pairs. Dependency handling
                 # is already outside the unprivileged build.
-                single_group = origin == "oo7" and self.args.arch != platform.machine()
-                if single_group:
+                emulated_oo7 = origin == "oo7" and self.args.arch != platform.machine()
+                if emulated_oo7:
+                    env = dict(env, UFLINUX_OO7_EMULATED="1")
                     self.chroot("delgroup", "builder", "abuild")
                 try:
                     self.chroot("su", "-s", "/bin/sh", "builder", "-c",
                                 directory + "abuild", extra_env=env)
                 finally:
-                    if single_group:
+                    if emulated_oo7:
                         self.chroot("addgroup", "builder", "abuild")
         finally:
             self.chroot("sh", "-ec", directory + "abuild -F undeps", extra_env=dependency_env)
@@ -1195,9 +1189,6 @@ class Builder:
         for name in DISTRIBUTION_ORIGINS:
             apkbuild = source / name / "APKBUILD"
             apkbuild.write_text(re.sub(r"^pkgver=.*$", "pkgver=" + self.args.version, apkbuild.read_text(), flags=re.M))
-        if ananicy_sources.PACKAGE in selected:
-            ananicy_sources.stage_recipe(source / ananicy_sources.PACKAGE, self.ananicy_inputs, self.ananicy,
-                                        self.cache / "downloads")
         for origin, sources in (("oo7", ("oo7", "oo7-item-index", "oo7-delete-one-item")),
                                 ("key-rack", ("key-rack",))):
             if origin in selected:
@@ -1331,7 +1322,7 @@ class Builder:
         from sbom import apk_metadata
         versions = {}
         for origin in selected:
-            version = package_version(origin, self.args.version, self.ananicy)
+            version = package_version(origin, self.args.version)
             recipe = (source / origin / "APKBUILD").read_text()
             revision = re.search(r"^pkgrel=([0-9]+)$", recipe, re.M).group(1)
             versions[origin] = version + "-r" + revision
@@ -1376,7 +1367,6 @@ class Builder:
     def sign(self):
         if not list(self.packages_dir.glob("*.apk")):
             raise RuntimeError("No package artifacts; run the packages stage first")
-        self.built_ananicy_sources()
         self.tools()
         incoming = self.root / "incoming"
         incoming.mkdir(exist_ok=True)
@@ -1969,9 +1959,9 @@ class Builder:
             self.chroot("test", "!", "-e", path)
         # Only the live session should pull in the installation tools.
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb",
-                    "uflinux", *browser_packages(self.args.arch))
+                    "uflinux-desktop-base", *browser_packages(self.args.arch))
         self.chroot("sh", "-ec", """
-            for package in xdg-desktop-portal-gnome nautilus papers-nautilus gnome-keyring; do
+            for package in xdg-desktop-portal-gnome nautilus papers-nautilus gnome-keyring hylki; do
                 if apk info -e "$package"; then
                     echo "Default desktop pulled in $package" >&2
                     exit 1
@@ -1980,8 +1970,8 @@ class Builder:
         """)
         self.chroot("sh", "-ec", "! apk info -e uflinux-install")
         self.chroot("sh", "-ec", "! apk info -e uflinux-ananicy")
-        self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", ananicy_sources.PACKAGE)
-        self.verify_ananicy()
+        self.chroot("test", "-x", "/usr/libexec/uflinux-workload")
+        self.chroot("test", "-f", "/usr/lib/security/pam_uflinux_scope.so")
         self.chroot("/usr/libexec/uflinux-launchers.py", "--verify")
         self.chroot("apk", "add", "--repository", f"/repo/{self.args.arch}/Packages.adb", "uflinux-live")
         self.chroot("test", "-x", "/usr/bin/uflinux-compositor")
@@ -1998,7 +1988,7 @@ class Builder:
         # Check the bundled entry points and split packages in the installed root.
         self.chroot("apk", "info", "--installed",
                     "gpu-screen-recorder", "uflinux-screencapture",
-                    "gnome-text-editor", "amberol", "papers", "hylki", "key-rack",
+                    "gnome-text-editor", "amberol", "papers", "key-rack",
                     "oo7-server", "oo7-pam", "oo7-portal",
                     "uflinux-files", "uflinux-files-desktop", "uflinux-files-searchd",
                     "uflinux-files-mount-helper", "uflinux-software", "uflinux-software-system",
@@ -2018,8 +2008,6 @@ class Builder:
             ("audio/mpeg", "io.bassi.Amberol.desktop"),
             ("audio/ogg", "io.bassi.Amberol.desktop"),
             ("audio/flac", "io.bassi.Amberol.desktop"),
-            ("x-scheme-handler/mailto", "co.hyprlab.Hylki.desktop"),
-            ("message/rfc822", "co.hyprlab.Hylki.desktop"),
         ):
             result = self.chroot("gio", "mime", mime, stdout=subprocess.PIPE, text=True,
                                  extra_env={"LC_ALL": "C", "XDG_CURRENT_DESKTOP": "UFlinux",
@@ -2167,56 +2155,6 @@ class Builder:
             for log in logs:
                 log.close()
 
-    def verify_ananicy(self):
-        runlevel = self.root / "etc/runlevels/default/ananicy-cpp"
-        if not runlevel.is_symlink() or not (self.root / "etc/init.d/ananicy-cpp").is_file():
-            raise RuntimeError("Ananicy is missing its default OpenRC runlevel entry")
-        ananicy = self.built_ananicy_sources()
-        if ananicy is not None:
-            source = self.root / ananicy_sources.PROVENANCE
-            if json.loads(source.read_text()) != ananicy:
-                raise RuntimeError("Installed uflinux-ananicy differs from the selected upstream sources")
-
-        def loaded_rules():
-            output = self.chroot("ananicy-cpp", "dump", "rules", stdout=subprocess.PIPE).stdout.decode()
-            return json.loads(output[output.index("\n{") + 1:])
-
-        rules = loaded_rules()
-        shipped = PROJECT / "aports" / ananicy_sources.PACKAGE / "desktop.rules"
-        for line in shipped.read_text().splitlines():
-            if not line.startswith("{"):
-                continue
-            expected = json.loads(line)
-            actual = rules.get(expected["name"], {})
-            if any(actual.get(key) != value for key, value in expected.items()):
-                raise RuntimeError(f"Unexpected Ananicy rule for {expected['name']}")
-        if "pipewire" not in rules:
-            raise RuntimeError("Ananicy did not load the CachyOS audio rules")
-        override = self.put("etc/ananicy.d/90-local/verify.rules", '{"name":"uflinux-compositor","nice":-1}\n')
-        try:
-            if loaded_rules()["uflinux-compositor"].get("nice") != -1:
-                raise RuntimeError("Ananicy did not honor the administrator's override")
-        finally:
-            override.unlink()
-            override.parent.rmdir()
-        self.chroot("rc-update", "del", "ananicy-cpp", "default")
-        self.chroot("apk", "fix", "--reinstall", "--repository", f"/repo/{self.args.arch}/Packages.adb",
-                    ananicy_sources.PACKAGE)
-        if runlevel.is_symlink():
-            raise RuntimeError("Reinstalling the rules re-enabled Ananicy")
-        self.chroot("rc-update", "add", "ananicy-cpp", "default")
-
-    def built_ananicy_sources(self):
-        record = self.out / "metadata" / self.args.arch / "compile.json"
-        if record.is_file():
-            saved = json.loads(record.read_text()).get("ananicy_sources")
-            if saved is not None:
-                ananicy_sources.validate(saved)
-                if self.ananicy is not None and saved != self.ananicy:
-                    raise ValueError("Ananicy source bundle differs from the package build")
-                return saved
-        return self.ananicy
-
     def manifest(self, stage):
         directory = self.out / "metadata" / self.args.arch
         directory.mkdir(parents=True, exist_ok=True)
@@ -2236,9 +2174,6 @@ class Builder:
                     "stage": stage, "package": getattr(self.args, "package", None), "source_date_epoch": int(self.epoch), "sources": LOCK,
                     "repository_url": self.url, "signing": "release" if self.args.release else "development",
                     "files": files, "host": platform.platform(), "source_commit": os.environ.get("GITHUB_SHA", "local")}
-        ananicy = self.ananicy if stage == "compile" else self.built_ananicy_sources()
-        if ananicy is not None:
-            metadata["ananicy_sources"] = ananicy
         if stage == "compile" and getattr(self.args, "settings_pgo", False):
             metadata["settings_pgo"] = True
         if stage == "image":
@@ -2262,7 +2197,6 @@ def main(argv=None):
     parser.add_argument("--device", choices=sorted(DEVICES), help="Build a device disk image instead of an ISO (--stage device, or --stage all)")
     parser.add_argument("--workdir")
     parser.add_argument("--cache")
-    parser.add_argument("--ananicy-inputs", type=Path, help="Reuse a previously resolved Ananicy source bundle")
     parser.add_argument("--repository-url", default=os.environ.get("APK_REPOSITORY_URL"))
     parser.add_argument("--stage", choices=["bootstrap", "packages", "sign", "image", "device", "verify", "all"], default="all")
     parser.add_argument("--release", action="store_true")
@@ -2312,13 +2246,6 @@ def main(argv=None):
         parser.error("Use an Alpine-compatible version, e.g. 0.1.0 or 0.1.0_rc1")
     if os.geteuid() != 0:
         parser.error("Run on a disposable Linux build host as root (sudo scripts/build.sh ...)")
-    if (args.stage in {"packages", "all"} and args.package in {None, ananicy_sources.PACKAGE}
-            and not (args.ananicy_inputs or os.environ.get("UFLINUX_ANANICY_INPUTS"))):
-        args.ananicy_inputs = Path(args.cache).resolve() / "ananicy-sources"
-        try:
-            ananicy_sources.resolve(args.ananicy_inputs)
-        except RuntimeError as error:
-            parser.exit(1, f"{error}\n")
     builder = Builder(args)
     try:
         builder.bootstrap()

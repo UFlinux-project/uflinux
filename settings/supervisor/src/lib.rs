@@ -75,7 +75,15 @@ fn supervise(
 }
 
 fn start(program: &Path, arguments: &[&str]) -> io::Result<Child> {
-    let child = Command::new(program)
+    let launcher = Path::new("/usr/libexec/uflinux-workload");
+    let mut command = if launcher.is_file() && program.ends_with("uflinux-desktop") {
+        let mut command = Command::new(launcher);
+        command.arg("shell").arg(program);
+        command
+    } else {
+        Command::new(program)
+    };
+    let child = command
         .args(arguments)
         // The supervisor owns the session's lifetime, not its input.
         .stdin(Stdio::null())

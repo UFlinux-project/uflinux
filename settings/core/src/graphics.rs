@@ -264,24 +264,47 @@ pub fn app_key(id: &str, path: &Path, flatpak: Option<&str>) -> String {
     }
 }
 
+pub const LAUNCHER: &str = "/usr/libexec/uflinux-workload";
+
+pub fn managed() -> bool {
+    std::env::var("UFLINUX_COMPOSITOR").as_deref() == Ok("mutter") && Path::new(LAUNCHER).is_file()
+}
+
 // Return a temporary desktop entry. GIO still expands URI, icon and file
 // placeholders and handles activation tokens. The installed entry is untouched.
-pub fn entry(path: &Path, id: &str) -> Option<glib::KeyFile> {
-    const MAIN: &str = "Desktop Entry";
-    let key = glib::KeyFile::new();
-    key.load_from_file(path, glib::KeyFileFlags::KEEP_TRANSLATIONS)
-        .ok()?;
-    let flatpak = key.string(MAIN, "X-Flatpak").ok();
-    let preferences = load();
-    let choice = preferences.get(&app_key(id, path, flatpak.as_deref()))?;
-    if *choice == Preference::Automatic {
+pub fn entry(file: &Path, id: &str) -> Option<glib::KeyFile> {
+    let group = managed();
+    if !group && !path().exists() {
         return None;
     }
-    let vars = environment(&devices(), choice);
-    rewrite(&key, path, &vars, flatpak.is_some()).then_some(key)
+    const MAIN: &str = "Desktop Entry";
+    let key = glib::KeyFile::new();
+    key.load_from_file(file, glib::KeyFileFlags::KEEP_TRANSLATIONS)
+        .ok()?;
+    let flatpak = key.string(MAIN, "X-Flatpak").ok();
+    let vars = load()
+        .get(&app_key(id, file, flatpak.as_deref()))
+        .filter(|choice| **choice != Preference::Automatic)
+        .map(|choice| environment(&devices(), choice))
+        .unwrap_or_default();
+    rewrite(&key, file, &vars, flatpak.is_some(), group).then_some(key)
 }
-fn rewrite(key: &glib::KeyFile, path: &Path, vars: &[String], flatpak: bool) -> bool {
-    if vars.is_empty() {
+
+fn rewrite(
+    key: &glib::KeyFile,
+    path: &Path,
+    vars: &[String],
+    flatpak: bool,
+    group_apps: bool,
+) -> bool {
+    // Bus activation has no direct child. Preserve it unless a GPU
+    // preference already requires an explicit Exec launch.
+    if vars.is_empty()
+        && (!group_apps
+            || key
+                .boolean("Desktop Entry", "DBusActivatable")
+                .unwrap_or(false))
+    {
         return false;
     }
     let mut modified = false;
@@ -293,7 +316,9 @@ fn rewrite(key: &glib::KeyFile, path: &Path, vars: &[String], flatpak: bool) -> 
         let Ok(exec) = key.string(group, "Exec") else {
             continue;
         };
-        let command = if flatpak {
+        let command = if vars.is_empty() {
+            exec.to_string()
+        } else if flatpak {
             let Some((head, args)) = exec.split_once(" run ") else {
                 continue;
             };
@@ -328,10 +353,15 @@ fn rewrite(key: &glib::KeyFile, path: &Path, vars: &[String], flatpak: bool) -> 
             "%k",
             &glib::shell_quote(path).to_string_lossy().replace('%', "%%"),
         );
+        let command = if group_apps {
+            format!("{LAUNCHER} app {command}")
+        } else {
+            command
+        };
         key.set_string(group, "Exec", &command);
         modified |= group.as_str() == "Desktop Entry";
     }
-    if modified {
+    if modified && !vars.is_empty() {
         key.set_boolean("Desktop Entry", "DBusActivatable", false);
         key.set_boolean("Desktop Entry", "PrefersNonDefaultGPU", false);
     }
@@ -412,6 +442,33 @@ mod tests {
         );
     }
     #[test]
+    fn direct_launch_groups_actions_and_preserves_fields() {
+        let entry = glib::KeyFile::new();
+        let path = Path::new("/usr/share/applications/Test App.desktop");
+        entry.set_string("Desktop Entry", "Exec", "editor %k %U");
+        entry.set_string("Desktop Action new-window", "Exec", "editor --new %F");
+        entry.set_boolean("Desktop Entry", "PrefersNonDefaultGPU", true);
+        assert!(!rewrite(&entry, path, &[], false, false));
+        assert!(rewrite(&entry, path, &[], false, true));
+        assert_eq!(
+            entry.string("Desktop Entry", "Exec").unwrap().as_str(),
+            "/usr/libexec/uflinux-workload app editor '/usr/share/applications/Test App.desktop' %U"
+        );
+        assert_eq!(
+            entry
+                .string("Desktop Action new-window", "Exec")
+                .unwrap()
+                .as_str(),
+            "/usr/libexec/uflinux-workload app editor --new %F"
+        );
+        assert!(
+            entry
+                .boolean("Desktop Entry", "PrefersNonDefaultGPU")
+                .unwrap()
+        );
+    }
+
+    #[test]
     fn desktop_entry() {
         let entry = glib::KeyFile::new();
         let path = Path::new("/usr/share/applications/Editor.desktop");
@@ -419,9 +476,9 @@ mod tests {
         entry
             .load_from_data(data, glib::KeyFileFlags::NONE)
             .unwrap();
-        assert!(!rewrite(&entry, path, &[], false));
+        assert!(!rewrite(&entry, path, &[], false, true));
         let env = vec!["DRI_PRIME=pci-0000_01_00_0".into()];
-        assert!(rewrite(&entry, path, &env, false));
+        assert!(rewrite(&entry, path, &env, false, false));
         assert_eq!(
             entry.string("Desktop Entry", "Exec").unwrap().as_str(),
             "/usr/bin/env DRI_PRIME=pci-0000_01_00_0 editor --open %U"
@@ -438,7 +495,7 @@ mod tests {
             "Exec",
             "/usr/bin/flatpak run --branch=beta --arch=x86_64 org.test.App @@u %U @@",
         );
-        assert!(rewrite(&entry, path, &env, true));
+        assert!(rewrite(&entry, path, &env, true, false));
         assert_eq!(
             entry.string("Desktop Entry", "Exec").unwrap().as_str(),
             "/usr/bin/flatpak run --env=DRI_PRIME=pci-0000_01_00_0 --branch=beta --arch=x86_64 org.test.App @@u %U @@"
@@ -457,7 +514,8 @@ mod tests {
             &entry,
             &path,
             &["DRI_PRIME=pci-0000_01_00_0".into()],
-            true
+            true,
+            false
         ));
         assert_eq!(
             entry.string("Desktop Entry", "Exec").unwrap().as_str(),

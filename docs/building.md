@@ -25,9 +25,13 @@ Image builds verify the signed `Packages.adb` and filter it to application origi
 This keeps the staged OS packages and exact kernel release authoritative during assembly.
 The temporary application index is signed using a disposable build key.
 Publish new applications before raising minimum desktop dependency versions.
-For the oo7 rollout, publish Hylki with its virtual Secret Service dependency
-before building the image. Publish the revised Chromium-based UFLinux Web
-Browser for x86_64 and aarch64 before assembling the release images.
+Fresh images and new installations use `uflinux-desktop-base`. The previous
+`uflinux` and `uflinux-desktop-meta` names remain in the signed repository as
+compatibility packages. Both retain Hylki on existing systems. New users can
+download it with `--suite email-client` or install it later. The app feed must
+still provide Hylki with its virtual Secret Service dependency. Publish the
+revised Chromium-based UFLinux Web Browser for x86_64 and aarch64 before
+assembling the release images.
 
 Kernel packages are fetched from the [kernel releases](https://github.com/UFlinux-project/kernel/releases)
 and are not pinned by tag either: a build resolves the newest release and checks
@@ -124,41 +128,21 @@ remain distinct for concurrent builds. Shards support only `packages`/`bootstrap
 and never receive release keys. The ordinary `--stage all` command retains its
 existing sequential local-build behavior.
 
-New desktop images and installations include `uflinux-ananicy`, which bundles
-Ananicy C++, the OpenRC service, and both rule sets. The build selects the latest
-stable releases of Ananicy C++ and the CachyOS rules. All jobs use the same
-source bundle. The APK version contains both release numbers, and package reuse
-also checks the signed record of both commits and archive checksums.
+New images use [native workload priorities](compositor.md#preferences-and-priorities).
+The OS feed omits Ananicy, including from retained package snapshots.
+Upgrading leaves existing installations and their service configuration alone.
+The old daemon can still apply nice values alongside the native policy. To
+retire it manually, save any local rules you want to keep and run the following
+on an installed machine that has the package.
 
-To share a source selection between independent local builds, run
-`python3 scripts/ananicy_sources.py --output /path/to/ananicy-sources` once and pass
-`--ananicy-inputs /path/to/ananicy-sources` to the build, reuse, merge, and clean
-rebuild commands. The Actions run retains this bundle as the `ananicy-sources`
-artifact. Keep the bundle to rebuild with the same upstream sources later.
+```sh
+doas apk del uflinux-ananicy
+```
 
-Existing desktop installations can opt in with `doas apk add uflinux-ananicy`.
-Place local overrides under `/etc/ananicy.d/90-local/` and apply changes with
-`doas rc-service ananicy-cpp restart`. First installation enables the service
-for the next boot. Use `doas rc-update del ananicy-cpp default` to disable it at
-boot.
-
-Ananicy uses eBPF process events when available on x86_64, aarch64 and riscv64.
-It falls back to Netlink events and then to a process scan every two seconds.
-Rules can use PCRE2, explicit CPU affinity, and latency hints on kernels that
-support them. UFLinux controls cgroup placement and OOM behavior.
-
-| Processes | Nice |
-| --- | ---: |
-| [UFlinux compositor](compositor.md) | -5 |
-| Lockscreen | -4 |
-| Desktop shell | -3 |
-| Desktop apps, Files provider, RDP session, Wolf, and VA-API encoder | -2 |
-| Greetd and desktop portals | 0 |
-| Bulk file indexing and software catalog refresh | +5 |
-
-Bulk indexing and catalog refresh also use best-effort I/O priority 6. The
-Files and RDS packages give the index worker and VA-API encoder distinct
-process names so their rules target those workers.
+The old package's removal script stops its running service and removes the
+OpenRC runlevel entry. Sign out and back in for a fresh session. Publish the
+updated Files, Store and RDS packages from the apps repository before building
+the desktop images.
 
 The [compositor](compositor.md), ConnMan and GPU Screen Recorder aports use
 Clang 23 with `-O3` and full LTO. On x86_64 and aarch64 every package build
@@ -217,8 +201,7 @@ An origin is reusable only when the published release history
 `name-version-rN` the current sources describe. Since the version comes from the tag
 or `config/sources.lock.json`, the signal for "this origin changed" is the `pkgrel`
 in `aports/ORIGIN/APKBUILD`: bumping it makes the origin ineligible until the new
-build is published. The `uflinux-ananicy` version comes from the build's source
-bundle. Its APK also carries both selected upstream source identities.
+build is published.
 
 The download is checked before it is kept: the APK must carry the expected origin,
 version and architecture, its embedded signature must verify against the published
@@ -482,7 +465,9 @@ supplies the unchanged Alpine files from the pinned aports archive. The signed
 repository publishes the package set with a `99.`
 version prefix so APK selects it during normal installs and upgrades. The loader
 reports the original musl version. The shared and static libraries use mimalloc
-3.7.0 with `MI_SECURE=0` on all four targets. The builder fetches the pinned
+3.7.0 with `MI_SECURE=0` on all four targets. Free arena ranges of at least
+1 MiB are purged immediately (`MI_DEFAULT_ARENA_PURGE_IMMEDIATE_SIZE=1024`
+in KiB). Smaller ranges keep the upstream purge delay. The builder fetches the pinned
 mimalloc Git commit in `config/sources.lock.json`, verifies the generated archive's
 checksum, and includes it in the offline rebuild inputs. UFLinux package PGO
 and BOLT runs are limited to x86_64 and aarch64. The riscv64 and ppc64le builds

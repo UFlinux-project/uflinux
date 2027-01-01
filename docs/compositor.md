@@ -32,8 +32,13 @@ profile files stay outside the installed package.
 ## Starting a session
 
 Use the normal `uflinux-session` launcher. It starts a private bus and runs
-`/usr/libexec/uflinux-compositor`, the session launcher. The desktop uses native Wayland with
-Xwayland available. If backend startup fails before the session client runs,
+`/usr/libexec/uflinux-compositor`, the session launcher. Local and remote desktops use
+native Wayland. Mutter advertises the X display at login and starts Xwayland
+and its frame helper on the first X11 connection. For legacy software that
+requires an X server at login, set `UFLINUX_XWAYLAND=mandatory` in the
+session launch environment. An explicit `--no-x11` always takes precedence.
+
+If backend startup fails before the session client runs,
 the launcher can retry Zink and software rendering. A failed or ended desktop
 does not start a second session. UFlinux no longer packages Pila or Cage.
 Old compositor configuration files are ignored. Settings stores user choices
@@ -206,14 +211,46 @@ The Desktop page controls animations, priority, shortcuts, dynamic workspaces
 and new-window rules. Pointing Devices supports individual mouse overrides. GTK uses Cairo
 by default on software rendering. An explicit GSK renderer takes precedence.
 
-The optional greetd PAM module creates a bounded cgroup v2 hierarchy for
-eligible local logins. The menu and panel move newly spawned processes there
-when GIO supplies a PID. Native Wayland windows can also be grouped on focus.
-After 150 ms of stable focus the app gets CPU weight 400. On loss of focus
-the weight returns to 100. A focused fullscreen group requests soft protection
-via `dmem.low` for 90 percent of each reported DRM VRAM region. This is a
-reclaim preference. It cannot reserve memory or move previously charged
-allocations. No per-app boost applies without delegation.
+The optional PAM hook creates a bounded cgroup v2 subtree for each eligible
+local, RDP or Moonlight login. It keeps the login under its elogind session.
+The privileged remote host stays outside the user's delegated subtree. Only
+the authenticated desktop child enters the user's neutral group before exec.
+Without delegation, the desktop still starts. No scheduler daemon, process
+scan or third-party rule database is required.
+
+CPU weights are relative shares among siblings under contention. They do
+not limit an idle machine. The session has these groups.
+
+| Group | CPU weight |
+| --- | ---: |
+| Compositor | 600 |
+| Shell, lock screen and apps parent, each | 400 |
+| Streaming | 300 |
+| Neutral services | 100 |
+| Unattended Store refresh | 20 |
+| Bulk file indexing | 10 |
+
+The two background workers request best-effort I/O priority 6 and fall back
+to nice +5 without CPU delegation. Interactive searches, manual refreshes
+and normal apps get no permanent boost. The streaming host, its VA-API
+encoder and Wolf use separate root-managed streaming groups.
+
+The shell, Files and Store use the same transient desktop entries for direct
+launches. The unprivileged `uflinux-workload` launcher enters an app group
+and replaces itself with the program. Children inherit the group, including
+allocations made before the first window. Bus activation stays with GIO.
+The compositor can group an unassigned native Wayland client on first focus.
+X11 clients can use an existing app group. The apps subtree allows 256 groups
+at one level. The launcher retries after removing empty groups on exhaustion
+or PID reuse. PAM also cleans up on logout.
+
+With **Prioritize the active app** enabled, 150 ms of stable focus raises the
+app's weight from 100 to 400 within the apps parent. All interactive apps
+use this policy, including Settings, Files and Store. Losing focus, minimizing,
+locking or turning the preference off drops the boost. Fullscreen focus also
+requests `dmem.low` protection for 90 percent of each reported DRM VRAM
+region. This is a soft reclaim preference. It cannot reserve memory, transfer
+existing charges or configure VRAM swap.
 
 The sibling kernel build enables the device memory controller when available
 and records `dmem` and `ttm_vram_protection` in build metadata. The latter
@@ -265,6 +302,8 @@ desktop, locker, gtk4-demo and swayidle installed, run the session smoke test.
 ```sh
 python3 scripts/check.py
 sh tests/mutter-session-smoke.sh
+# Requires xdpyinfo and xmessage.
+python3 tests/xwayland-smoke.py
 ```
 
 The smoke test uses a private bus, two virtual displays and an isolated home.

@@ -180,7 +180,7 @@ class DeviceRootfsTests(unittest.TestCase):
 
     def test_shared_desktop_and_boot_tools_are_installed(self):
         packages = device_packages(DEVICES["vm"], "x86_64")
-        for required in ("uflinux-desktop-meta", "uflinux-device", "uflinux-oobe", "alpine-base", "zstd",
+        for required in ("uflinux-desktop-base", "uflinux-device", "uflinux-oobe", "alpine-base", "zstd",
                          "e2fsprogs-extra", "cloud-utils-growpart", "linux-uflinux-virt-x86_64=7.3.6-r14",
                          "linux-uflinux-virt-x86_64-modules=7.3.6-r14",
                          "musl-locales", "uflinux-webbrowser", "vulkan-loader"):

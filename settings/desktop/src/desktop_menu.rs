@@ -81,14 +81,10 @@ impl Selection {
                 }
             }
             "appearance" | "displays" => {
-                if let Err(e) = gio::Subprocess::newv(
-                    &[
-                        "uflinux-settings".as_ref(),
-                        "--page".as_ref(),
-                        action.as_ref(),
-                    ],
-                    gio::SubprocessFlags::NONE,
-                ) {
+                let mut argv = crate::graphics::app_argv("uflinux-settings");
+                argv.extend(["--page", action]);
+                let argv = argv.iter().map(std::ffi::OsStr::new).collect::<Vec<_>>();
+                if let Err(e) = gio::Subprocess::newv(&argv, gio::SubprocessFlags::NONE) {
                     eprintln!("desktop settings: {e}")
                 }
             }

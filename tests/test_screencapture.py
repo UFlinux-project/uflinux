@@ -15,9 +15,9 @@ def read(path):
 class KeybindTests(unittest.TestCase):
     def test_print_bindings(self):
         bindings = read(ROOT / 'aports/uflinux-compositor/uflinux.c')
-        self.assertIn('{"Print", "uflinux-screencapture"}', bindings)
+        self.assertIn('{"Print", "uflinux-screencapture", .app = TRUE}', bindings)
         for key in ('<Shift>Print', '<Control>Print'):
-            self.assertIn('{"' + key + '", "uflinux-screencapture --record"}', bindings)
+            self.assertIn('{"' + key + '", "uflinux-screencapture --record", .app = TRUE}', bindings)
 
 
 class PortalTests(unittest.TestCase):

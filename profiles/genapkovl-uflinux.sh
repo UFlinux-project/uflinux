@@ -24,7 +24,7 @@ EOF
 # Select the full desktop and browser explicitly. uflinux-live owns the
 # installer environment independently of the desktop selection.
 {
-	printf '%s\n' alpine-base musl musl-utils uflinux uflinux-ananicy uflinux-live uflinux-grub uflinux-install musl-locales musl-locales-lang glib-lang gtk4.0-lang
+	printf '%s\n' alpine-base musl musl-utils uflinux-desktop-base uflinux-live uflinux-grub uflinux-install musl-locales musl-locales-lang glib-lang gtk4.0-lang
 	printf '%s\n' uflinux-webbrowser
 	grep -v '^#' /project/config/firmware-packages.txt
 } > "$tmp/etc/apk/world"

@@ -88,6 +88,7 @@ SUITES = {
     "video-animation-audio": ("filmcraft", "anicraft", "effectcraft", "soundcraft", "loopcraft"),
     "3d-cad-fabrication": ("cadcraft", "solidcraft", "stencilcraft", "texturecraft", "materialcraft"),
     "office-productivity": ("wordcraft", "gridcraft", "deckcraft", "notecraft"),
+    "email-client": ("hylki>=2.3.2-r1",),
     "development": ("gnome-builder", "git", "build-base"),
     "htpc": ("kodi-wayland",),
     "gaming": ("com.valvesoftware.Steam", "com.discordapp.Discord"),

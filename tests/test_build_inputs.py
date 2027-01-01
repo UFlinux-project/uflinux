@@ -152,9 +152,9 @@ class PublicationTests(unittest.TestCase):
                     builder.remove_tree(root)
             self.assertEqual(sentinel.read_text(), "keep")
 
-    def test_device_only_packages_are_published_but_not_required_in_the_iso(self):
+    def test_optional_and_compatibility_packages_are_published_but_not_required_in_the_iso(self):
         self.assertTrue(publisher.ISO_EXCLUDED_PACKAGES < publisher.ALLOWED)
-        for name in ("uflinux", "uflinux-live", "uflinux-release", "uflinux-settings-system", "uflinux-ai-service"):
+        for name in ("uflinux-desktop-base", "uflinux-live", "uflinux-release", "uflinux-settings-system", "uflinux-ai-service"):
             self.assertTrue(publisher.required_in_iso(name), name)
         for name in ("uflinux-dbg", "uflinux-doc", "uflinux-settings-dev"):
             self.assertFalse(publisher.required_in_iso(name), name)
@@ -162,7 +162,7 @@ class PublicationTests(unittest.TestCase):
             self.assertFalse(publisher.required_in_iso(name), name)
             present = any(name in builder.device_packages(device, arch)
                           for device in builder.DEVICES.values() for arch in device["arches"])
-            optional = builder.PACKAGE_NAMES["uflinux-nvidia"] | {"uflinux-ai-local"}
+            optional = builder.PACKAGE_NAMES["uflinux-nvidia"] | {"uflinux-ai-local", "uflinux", "uflinux-desktop-meta"}
             self.assertEqual(present, name not in optional, name)
             # ... and the live system must really not pull it in, or the exemption
             # would hide a missing ISO package.
@@ -211,6 +211,9 @@ class PublicationTests(unittest.TestCase):
         for name in sorted(publisher.ALLOWED):
             if name in edges and publisher.required_in_iso(name):
                 self.assertIn(name, reachable, f"{name} is published but never installed")
+        self.assertTrue({"uflinux", "uflinux-desktop-meta", "hylki"}.isdisjoint(reachable))
+        self.assertIn("hylki", edges["uflinux-desktop-meta"])
+        self.assertIn("uflinux-desktop-base", edges["uflinux-desktop-meta"])
         for name in DESKTOP_PACKAGES:
             self.assertNotIn(name, builder.ISO_EXCLUDED_PACKAGES)
             self.assertIn(name, reachable, f"The VM expects {name} but the live profile does not install it")
@@ -235,6 +238,14 @@ class PublicationTests(unittest.TestCase):
         releases = publisher.selection({"version": "0.4.0", "packages": packages}, history)
         self.assertEqual([r["version"] for r in releases], ["0.4.0", "0.3.0", "0.2.0"])
         self.assertTrue(all(r["packages"] == packages for r in releases))
+
+    def test_retired_package_is_not_republished_from_rollback_history(self):
+        packages = {arch: ["uflinux-0.1.0-r0.apk"] for arch in publisher.ARCHES}
+        previous = {arch: names + ["uflinux-ananicy-1.2.0-r1.apk"] for arch, names in packages.items()}
+        history = [{"version": "0.3.0", "packages": previous, "ananicy_sources": {}}]
+        _, retained = publisher.selection({"version": "0.4.0", "packages": packages}, history)
+        self.assertEqual(retained, {"version": "0.3.0", "packages": packages})
+        self.assertNotIn("uflinux-ananicy", builder.PACKAGE_NAMES)
 
     def test_rerun_does_not_duplicate_generation(self):
         packages = {arch: [] for arch in publisher.ARCHES}

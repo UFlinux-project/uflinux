@@ -866,7 +866,9 @@ impl App {
     }
     pub fn open_setting(&self, page: &str, target: &str) {
         self.dismiss_launcher();
-        let mut command = std::process::Command::new("uflinux-settings");
+        let argv = crate::graphics::app_argv("uflinux-settings");
+        let mut command = std::process::Command::new(argv[0]);
+        command.args(&argv[1..]);
         if !target.is_empty() {
             command.args(["--target", target]);
         }

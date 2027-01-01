@@ -903,15 +903,19 @@ mod tests {
         assert!(w.acknowledgement);
         w.update_software(Software::default());
         assert!(w.acknowledgement);
-        assert_eq!(suites("x86_64").count(), 9);
+        assert_eq!(suites("x86_64").count(), 10);
         for arch in ["aarch64", "ppc64le", "riscv64"] {
-            assert_eq!(suites(arch).count(), 8);
+            assert_eq!(suites(arch).count(), 9);
             assert!(validate_suites(&BTreeSet::from(["gaming".into()]), arch).is_err());
         }
         for id in ["office", "graphics"] {
             assert!(validate_suites(&BTreeSet::from([id.into()]), "x86_64").is_err());
         }
-        w.suites = BTreeSet::from(["office-productivity".into(), "gaming".into()]);
+        w.suites = BTreeSet::from([
+            "office-productivity".into(),
+            "gaming".into(),
+            "email-client".into(),
+        ]);
         assert_eq!(w.validate(5).unwrap_err(), OFFLINE);
         w.update_software(Software {
             connected: true,
@@ -949,6 +953,11 @@ mod tests {
             ("ppc64le", true),
             ("riscv64", false),
         ] {
+            let email = suites(arch)
+                .find(|suite| suite.id == "email-client")
+                .unwrap();
+            assert_eq!(email.name, "Email client");
+            assert!(email.icons(arch).eq(["hylki.png"]));
             for (id, extra, icon) in [
                 ("video-animation-audio", "OBS Studio", "obs-studio.svg"),
                 ("3d-cad-fabrication", "Blender", "blender.svg"),

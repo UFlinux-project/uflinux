@@ -168,6 +168,17 @@ class InstallerTests(unittest.TestCase):
         self.assertEqual(args.hostname, "uflinux")
         self.assertTrue(args.oem)
 
+    def test_cli_email_client_is_opt_in(self):
+        for selected in ([], ["email-client"]):
+            extra = ["--suite", *selected] if selected else []
+            with patch.object(installer, "preflight", return_value={}) as preflight, \
+                    patch("sys.stdout", io.StringIO()):
+                installer.main(["--target", "/mnt", "--user", "alice", "--dry-run", *extra])
+                self.assertEqual(preflight.call_args.args[0].suite, selected)
+        command = installer.suite_command("email-client", "x86_64")
+        self.assertEqual(command[0], "apk")
+        self.assertEqual(command[-2:], ["add", "hylki>=2.3.2-r1"])
+
     def test_cli_rejects_retired_suites(self):
         for suite in ("office", "graphics"):
             with self.subTest(suite=suite), patch("sys.stderr", io.StringIO()) as errors, \
@@ -197,6 +208,8 @@ class InstallerTests(unittest.TestCase):
                 installer.make_overlay(root, self.args("/mnt", oem=oem), "/media/apks\n")
                 world = (root / "etc/apk/world").read_text().splitlines()
                 self.assertEqual("uflinux-oobe" in world, oem)
+                self.assertIn("uflinux-desktop-base", world)
+                self.assertTrue({"hylki", "uflinux", "uflinux-desktop-meta"}.isdisjoint(world))
                 self.assertNotIn("uflinux-live", world)
                 self.assertNotIn("uflinux-install", world)
                 self.assertIn("root:!:", (root / "etc/shadow").read_text())
@@ -211,7 +224,7 @@ class InstallerTests(unittest.TestCase):
                 oobe.main([])
 
     def test_first_boot_can_retry_and_skip_individual_suites(self):
-        request = {"suites": ["office-productivity", "photography-design", "htpc"]}
+        request = {"suites": ["email-client", "photography-design", "htpc"]}
         state = {"installed": []}
         progress = oobe.Progress(dict(nvidia=False, suites=request["suites"]), True)
         with tempfile.TemporaryDirectory() as directory, patch("sys.stdout", io.StringIO()), \
@@ -221,8 +234,8 @@ class InstallerTests(unittest.TestCase):
             path = Path(directory) / "progress"
             oobe.setup_suites(request, "x86_64", state, path, progress)
             self.assertEqual([call.args[0] for call in retry.call_args_list],
-                             ["office-productivity", "photography-design"])
-            self.assertEqual(json.loads(path.read_text()), {"installed": ["office-productivity", "htpc"]})
+                             ["email-client", "photography-design"])
+            self.assertEqual(json.loads(path.read_text()), {"installed": ["email-client", "htpc"]})
 
     def test_setup_restores_normal_local_and_serial_login(self):
         normal = ("tty2::respawn:/sbin/getty 38400 tty2\n"
@@ -573,6 +586,7 @@ class SoftwareTests(unittest.TestCase):
             "video-animation-audio": ("filmcraft", "anicraft", "effectcraft", "soundcraft", "loopcraft"),
             "3d-cad-fabrication": ("cadcraft", "solidcraft", "stencilcraft", "texturecraft", "materialcraft"),
             "office-productivity": ("wordcraft", "gridcraft", "deckcraft", "notecraft"),
+            "email-client": ("hylki>=2.3.2-r1",),
             "htpc": ("kodi-wayland",),
         }
         for arch, emulator in [("x86_64", "x86_64"), ("aarch64", "aarch64"),

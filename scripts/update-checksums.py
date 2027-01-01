@@ -17,12 +17,6 @@ def refresh(path):
     sources = shlex.split(re.search(r'^source="([^"]+)"', text, re.M).group(1))
     # The builder supplies and hashes these sources when staging the recipes.
     staged_sources = {"uflinux-settings-$_workspace_version.tar"}
-    if path.parent.name == "uflinux-ananicy":
-        staged_sources.update({
-            "ananicy-cpp-$_daemonver.tar.gz",
-            "cachyos-ananicy-rules-$_rulesver.tar.gz",
-            "upstream.json",
-        })
     checksums = []
     for source in sources:
         if source in staged_sources:
@@ -48,6 +42,6 @@ def refresh(path):
         path.write_text(updated)
 
 
-for origin in ("uflinux", "oo7", "key-rack", "uflinux-ananicy", "uflinux-grub", "uflinux-install", "uflinux-compositor",
+for origin in ("uflinux", "oo7", "key-rack", "uflinux-grub", "uflinux-install", "uflinux-compositor",
                "uflinux-ai-local", "uflinux-rv2-powervr"):
     refresh(root / "aports" / origin / "APKBUILD")

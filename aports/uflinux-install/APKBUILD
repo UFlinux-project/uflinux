@@ -1,11 +1,11 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-install
 pkgver=0.1.0
-pkgrel=102
+pkgrel=104
 pkgdesc="UFlinux graphical, text and mounted-target installer"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
 arch="x86_64 aarch64 riscv64 ppc64le"
-license="GPL-3.0-only AND MIT"
+license="GPL-3.0-only AND MIT AND AGPL-3.0-or-later"
 makedepends="libmnl-dev linux-headers icu-dev libxkbcommon-dev gettext gettext-dev make cargo cargo-auditable gtk4.0-dev>=4.24 libadwaita-dev>=1.10 pkgconf"
 checkdepends="icu-data-full xkeyboard-config"
 options="net"
@@ -68,7 +68,7 @@ check() {
 }
 package() {
 	# The release and setup helpers are built by a separate package job.
-	depends="uflinux-grub uflinux-release uflinux-setup-common uflinux-settings-system>=0.1.0-r70 connman-vpn
+	depends="uflinux-grub uflinux-release uflinux-setup-common>=$pkgver-r126 uflinux-settings-system>=0.1.0-r70 connman-vpn
 		python3 doas alpine-conf util-linux util-linux-misc
 		sfdisk xfsprogs uflinux-device>=0.1.0-r117 e2fsprogs dosfstools shadow lsblk wipefs eudev
 		icu-data-full tzdata xkeyboard-config xkeyboard-config-lang gtk4.0>=4.24 libadwaita>=1.10"
@@ -88,6 +88,7 @@ package() {
 	install -Dm644 NOTICE "$pkgdir/usr/share/licenses/$pkgname/NOTICE"
 	install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 	install -Dm644 installer/icons/LICENSE-Craft "$pkgdir/usr/share/licenses/$pkgname/LICENSE-Craft"
+	install -Dm644 installer/icons/LICENSE-Hylki "$pkgdir/usr/share/licenses/$pkgname/LICENSE-Hylki"
 	# Also generates the localized desktop entry.
 	make -C po/installer DESTDIR="$pkgdir" install
 	for po in "$srcdir"/uflinux-install-*.po; do
@@ -100,7 +101,7 @@ package() {
 
 # The builder prepends the digest of the deterministic workspace archive.
 sha512sums="
-d7174682986595a167ca9b173c743e1ba22def0d130e1b7ddd41a7c09a96021da665daaba0ba9e9a2ae5bb42c71e2eaa55c89ec4360c9f3702bd4af6c7cdf174  uflinux-install
+cb2530400ba8618dca1cb8e99041d0f6620fe0f7fa9b6d7fb6d032ffd4e68a4dec14bb356577f27563dbfde1694abe64ef33c1ce37465a385a4d0a201ab32423  uflinux-install
 aa03bdb303256de50da6750a9b15b1163ef033f5f4133b70ec5de1bfaa0287c632b7315d4c0672d04fe5509d6058b97d58bb093583e7471f7cda87f6c3a9d233  uflinux-install-cs.po
 9979605bdb8b1e6d750c2343fae1309e5d79e8ed37f8d30b1f5e30f99dcb627aacfe65dd80d1cfbf4e6ea394a0d56e64d3d14faf7850825b5783784577e401ed  uflinux-install-af.po
 6bee7a94edd280090436dfa58c7e080a373af505bcaa09daec44a128f75cfb074d3b9e1000f1c3d196cd925689bfcb9447bbb40b64c84b82634263e17edc3815  uflinux-install-am.po

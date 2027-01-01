@@ -26,11 +26,6 @@ spec = importlib.util.spec_from_file_location('reuse_packages', builder.PROJECT 
 reuse = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reuse)
 
-ANANICY = {
-    'ananicy-cpp': {'version': '2.0.0', 'tag': 'v2.0.0', 'commit': 'a' * 40, 'sha512': 'a' * 128},
-    'cachyos-ananicy-rules': {'version': '3.0.0', 'tag': '3.0.0', 'commit': 'b' * 40, 'sha512': 'b' * 128},
-}
-
 
 class FixtureMixin:
     def fixture(self, out, arch='x86_64'):
@@ -39,7 +34,7 @@ class FixtureMixin:
             root = out / 'package-shards' / arch / origin
             packages = root / ('packages/' + arch)
             packages.mkdir(parents=True)
-            upstream = builder.package_version(origin, '0.1.0', ANANICY)
+            upstream = builder.package_version(origin, '0.1.0')
             revision = builder.package_revision(origin)
             version = upstream + '-r' + revision
             records, payloads = {}, {}
@@ -52,7 +47,7 @@ class FixtureMixin:
             (packages / builder.BUILD_KEY).write_text('test key for ' + origin)
             metadata = root / ('metadata/' + arch)
             metadata.mkdir(parents=True)
-            record = {'arch': arch, 'version': '0.1.0', 'package': origin, 'sources': builder.LOCK, 'ananicy_sources': ANANICY,
+            record = {'arch': arch, 'version': '0.1.0', 'package': origin, 'sources': builder.LOCK,
                       'source_commit': 'same-commit', 'source_date_epoch': 123, 'repository_url': 'https://example.org/apk', 'files': records}
             (metadata / 'compile.json').write_text(json.dumps(record))
             (metadata / 'reproducibility.json').write_text(json.dumps({'fresh_compiler_target': True, 'matched': True, 'baseline': payloads, 'rebuilt': payloads}))
@@ -150,21 +145,14 @@ class ShardTests(FixtureMixin, unittest.TestCase):
             self.fixture(out)
             for inputs in out.glob('package-shards/x86_64/*/inputs'):
                 shutil.rmtree(inputs)
-            for record_path in out.glob('package-shards/x86_64/*/metadata/x86_64/compile.json'):
-                record = json.loads(record_path.read_text())
-                if record['package'] != builder.ananicy_sources.PACKAGE:
-                    del record['ananicy_sources']
-                    record_path.write_text(json.dumps(record))
             merge.collect(out, 'x86_64', '0.1.0')
             self.assertFalse((out / 'inputs').exists())
-            compiled = json.loads((out / 'metadata/x86_64/compile.json').read_text())
-            self.assertEqual(compiled['ananicy_sources'], ANANICY)
             proof = json.loads((out / 'metadata/x86_64/reproducibility.json').read_text())
             self.assertTrue(proof['matched'])
             self.assertEqual(len(proof['baseline']), len(builder.allowed_packages('x86_64')))
 
     def test_invalid_inputs_never_replace_existing_signing_inputs(self):
-        for mode in ('missing-shard', 'missing-apk', 'tampered-apk', 'mixed-commit', 'mixed-ananicy', 'wrong-proof', 'missing-cache'):
+        for mode in ('missing-shard', 'missing-apk', 'tampered-apk', 'mixed-commit', 'wrong-proof', 'missing-cache'):
             with self.subTest(mode=mode), tempfile.TemporaryDirectory() as temporary:
                 out = Path(temporary)
                 self.fixture(out)
@@ -178,11 +166,6 @@ class ShardTests(FixtureMixin, unittest.TestCase):
                     path.write_bytes(path.read_bytes() + b'changed')
                 elif mode == 'missing-cache':
                     (shard / 'inputs/x86_64/cargo-sources.tar.gz').unlink()
-                elif mode == 'mixed-ananicy':
-                    path = shard / 'metadata/x86_64/compile.json'
-                    record = json.loads(path.read_text())
-                    record['ananicy_sources']['ananicy-cpp']['commit'] = 'c' * 40
-                    path.write_text(json.dumps(record))
                 else:
                     path = shard / 'metadata/x86_64' / ('compile.json' if mode == 'mixed-commit' else 'reproducibility.json')
                     record = json.loads(path.read_text())
@@ -267,35 +250,13 @@ class ReuseTests(ShardTests):
     def reuse_context(self, open_url):
         return patch.object(reuse.urllib.request, 'urlopen', side_effect=open_url)
 
-    def test_published_ananicy_must_match_the_selected_source(self):
-        origin = reuse.ananicy_sources.PACKAGE
-        version = builder.package_version(origin, self.VERSION, ANANICY) + '-r' + builder.package_revision(origin)
-
-        def extract(command, **_kwargs):
-            root = Path(command[command.index('--destination') + 1])
-            provenance = root / reuse.ananicy_sources.PROVENANCE
-            provenance.parent.mkdir(parents=True)
-            wrong_rules = {**ANANICY['cachyos-ananicy-rules'], 'commit': 'c' * 40}
-            provenance.write_text(json.dumps({**ANANICY, 'cachyos-ananicy-rules': wrong_rules}))
-
-        with tempfile.TemporaryDirectory() as temporary:
-            path = Path(temporary) / f'{origin}-{version}.apk'
-            info = f'pkgname = {origin}\npkgver = {version}\norigin = {origin}\narch = {self.ARCH}\n'.encode()
-            path.write_bytes(stream('.SIGN.' + builder.SIGN_STREAM + '.' + builder.APPS_KEY, b'sig')
-                             + stream('.PKGINFO', info) + stream('example', b'data'))
-            with (patch.object(reuse, 'verify_published'), patch.object(reuse.apk3, 'binary', return_value='apk.static'),
-                  patch.object(reuse.subprocess, 'run', side_effect=extract)):
-                with self.assertRaisesRegex(reuse.Unavailable, 'different upstream sources'):
-                    reuse.inspect(path, self.ARCH, origin, version, ANANICY)
-
     def run_reuse(self, out, origin, open_url, outputs=None):
         argv = ['reuse-packages.py', '--arch', self.ARCH, '--version', self.VERSION, '--outdir', str(out),
-                '--repository-url', self.REPOSITORY, '--package', origin, '--ananicy-inputs', str(out / 'sources')]
+                '--repository-url', self.REPOSITORY, '--package', origin]
         env = {'GITHUB_SHA': 'same-commit', 'SOURCE_DATE_EPOCH': '123'}
         if outputs is not None:
             env['GITHUB_OUTPUT'] = str(outputs)
         with (self.reuse_context(open_url), patch.object(reuse, 'verify_published'),
-              patch.object(reuse.ananicy_sources, 'read_bundle', return_value=ANANICY),
               patch('sys.argv', argv), patch.dict(os.environ, env)):
             reuse.main()
         return None if outputs is None else outputs.read_text()
@@ -497,6 +458,22 @@ class InputArchiveTests(unittest.TestCase):
 
 class EmulatedDependencyTests(unittest.TestCase):
     @patch.object(builder.platform, 'machine', return_value='x86_64')
+    def test_emulated_oo7_flag_is_scoped_to_the_unprivileged_build(self, _machine):
+        for arch in ('riscv64', 'ppc64le'):
+            with self.subTest(arch=arch):
+                host = SimpleNamespace(args=SimpleNamespace(arch=arch), chroot=Mock())
+                env = {'CARGO_BUILD_JOBS': '3'}
+                builder.Builder.build_origin(host, 'oo7', env)
+                calls = host.chroot.call_args_list
+                self.assertEqual([call.args[0] for call in calls],
+                                 ['sh', 'delgroup', 'su', 'addgroup', 'sh'])
+                self.assertEqual(calls[2].kwargs['extra_env'],
+                                 {'CARGO_BUILD_JOBS': '3', 'UFLINUX_OO7_EMULATED': '1'})
+                self.assertNotIn('UFLINUX_OO7_EMULATED', env)
+                for call in (calls[0], calls[-1]):
+                    self.assertNotIn('UFLINUX_OO7_EMULATED', call.kwargs['extra_env'])
+
+    @patch.object(builder.platform, 'machine', return_value='x86_64')
     def test_emulated_oo7_uses_one_group_and_restores_it_on_failure(self, _machine):
         for arch in ('riscv64', 'ppc64le'):
             with self.subTest(arch=arch):
@@ -511,12 +488,17 @@ class EmulatedDependencyTests(unittest.TestCase):
                 self.assertEqual(calls[3], ('addgroup', 'builder', 'abuild'))
                 self.assertTrue(calls[4][-1].endswith('abuild -F undeps'))
 
-    def test_native_oo7_keeps_build_groups(self):
-        host = SimpleNamespace(args=SimpleNamespace(arch=builder.platform.machine()), chroot=Mock())
-        builder.Builder.build_origin(host, 'oo7', {})
-        self.assertEqual([call.args[0] for call in host.chroot.call_args_list], ['sh', 'su', 'sh'])
+    def test_native_oo7_keeps_build_groups_and_upstream_timeout(self):
+        for arch in builder.ARCHES:
+            with self.subTest(arch=arch), patch.object(builder.platform, 'machine', return_value=arch):
+                host = SimpleNamespace(args=SimpleNamespace(arch=arch), chroot=Mock())
+                builder.Builder.build_origin(host, 'oo7', {})
+                calls = host.chroot.call_args_list
+                self.assertEqual([call.args[0] for call in calls], ['sh', 'su', 'sh'])
+                self.assertNotIn('UFLINUX_OO7_EMULATED', calls[1].kwargs['extra_env'])
 
-    def test_dependencies_use_root_and_compilation_remains_unprivileged(self):
+    @patch.object(builder.platform, 'machine', return_value='x86_64')
+    def test_dependencies_use_root_and_compilation_remains_unprivileged(self, _machine):
         instance = object.__new__(builder.Builder)
         instance.args = SimpleNamespace(arch='riscv64')
         instance.chroot = Mock()
@@ -527,6 +509,7 @@ class EmulatedDependencyTests(unittest.TestCase):
         self.assertEqual(calls[1].args, ('su', '-s', '/bin/sh', 'builder', '-c', 'cd /project/aports/connman && abuild'))
         self.assertNotIn('SUDO_APK', calls[1].kwargs['extra_env'])
         self.assertNotIn('UFLINUX_APORT_PROFILES', calls[1].kwargs['extra_env'])
+        self.assertNotIn('UFLINUX_OO7_EMULATED', calls[1].kwargs['extra_env'])
         self.assertTrue(calls[2].args[-1].endswith('abuild -F undeps'))
 
     def test_failed_compilation_still_cleans_dependencies_and_fails(self):

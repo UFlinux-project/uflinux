@@ -9,7 +9,7 @@ import time
 # The resident desktop provides org.uflinux.Settings1. The old daemon APK
 # exists for upgrades and is deliberately absent from fresh installations.
 DESKTOP_PACKAGES = (
-    "uflinux", "uflinux-desktop", "uflinux-compositor", "uflinux-settings", "uflinux-settings-system",
+    "uflinux-desktop-base", "uflinux-desktop", "uflinux-compositor", "uflinux-settings", "uflinux-settings-system",
     "connman", "iwd", "busybox-openrc", "uflinux-lockscreen",
 )
 

@@ -66,7 +66,9 @@ consoles. A process exit releases the lock.
 
 The [software suites](installing.md#software-suites) are shared with the live
 installer. Select any whole suite to download its apps or continue with all
-suites unchecked.
+suites unchecked. **Email client** downloads Hylki and adds **Email** and
+**Calendar** to the Start menu. If you skip it, install Hylki later in Software
+or run `doas apk add hylki`.
 
 ## Completion and recovery
 

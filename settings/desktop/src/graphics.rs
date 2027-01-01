@@ -31,8 +31,15 @@ pub fn launch_context(display: &gtk::gdk::Display) -> gtk::gdk::AppLaunchContext
     } else {
         context.unsetenv(ADWAITA_PORTAL_ENV);
     }
-    uflinux_settings_daemon::compositor::track_launch(&context);
     context
+}
+
+pub fn app_argv(program: &str) -> Vec<&str> {
+    if gpu::managed() {
+        vec![gpu::LAUNCHER, "app", program]
+    } else {
+        vec![program]
+    }
 }
 
 fn preferred_entry(info: &DesktopAppInfo) -> Option<DesktopAppInfo> {
@@ -41,14 +48,11 @@ fn preferred_entry(info: &DesktopAppInfo) -> Option<DesktopAppInfo> {
 }
 
 pub fn prepare(info: DesktopAppInfo) -> DesktopAppInfo {
-    if !gpu::path().exists() {
-        return info;
-    }
     preferred_entry(&info).unwrap_or(info)
 }
 
 pub async fn open_uri(uri: &str, context: &gtk::gdk::AppLaunchContext) -> Result<(), glib::Error> {
-    if gpu::path().exists()
+    if (gpu::managed() || gpu::path().exists())
         && let Ok(handler) = gio::File::for_uri(uri)
             .query_default_handler_future(glib::Priority::DEFAULT)
             .await

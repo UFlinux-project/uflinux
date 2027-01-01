@@ -11,6 +11,9 @@
 /* mlockall(MCL_CURRENT) faults in writable arena pages, including unused ones. */
 #define MI_DEFAULT_ARENA_EAGER_COMMIT 0
 
+/* In KiB. Return large ranges promptly, keep the normal delay for smaller ones. */
+#define MI_DEFAULT_ARENA_PURGE_IMMEDIATE_SIZE 1024
+
 #pragma GCC diagnostic push
 #pragma GCC diagnostic ignored "-Wunused-function"
 
