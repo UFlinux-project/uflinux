@@ -34,6 +34,9 @@ walkdir = "2"
 image = { version = "0.25", default-features = false, features = ["jpeg","png","webp","gif"] }
 ash = {version = "0.38",default-features = false,features=["loaded"]}
 age = {version = "0.12.1", default-features = false}
+# age embeds translations at compile time. Cargo may reuse that crate across
+# different SOURCE_DATE_EPOCH values, so omit timestamps from the assets.
+rust-embed = { version = "8.14", features = ["deterministic-timestamps"] }
 
 rmcp = { version = "=3.15.0", default-features = false, features = ["server","client","transport-async-rw"] }
 
