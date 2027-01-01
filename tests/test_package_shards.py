@@ -496,6 +496,26 @@ class InputArchiveTests(unittest.TestCase):
 
 
 class EmulatedDependencyTests(unittest.TestCase):
+    @patch.object(builder.platform, 'machine', return_value='x86_64')
+    def test_emulated_oo7_uses_one_group_and_restores_it_on_failure(self, _machine):
+        for arch in ('riscv64', 'ppc64le'):
+            with self.subTest(arch=arch):
+                host = SimpleNamespace(args=SimpleNamespace(arch=arch),
+                                       chroot=Mock(side_effect=[None, None, RuntimeError('failed'), None, None]))
+                with self.assertRaisesRegex(RuntimeError, 'failed'):
+                    builder.Builder.build_origin(host, 'oo7', {})
+                calls = [call.args for call in host.chroot.call_args_list]
+                self.assertEqual(calls[1], ('delgroup', 'builder', 'abuild'))
+                self.assertEqual(calls[2], ('su', '-s', '/bin/sh', 'builder', '-c',
+                                            'cd /project/aports/oo7 && abuild'))
+                self.assertEqual(calls[3], ('addgroup', 'builder', 'abuild'))
+                self.assertTrue(calls[4][-1].endswith('abuild -F undeps'))
+
+    def test_native_oo7_keeps_build_groups(self):
+        host = SimpleNamespace(args=SimpleNamespace(arch=builder.platform.machine()), chroot=Mock())
+        builder.Builder.build_origin(host, 'oo7', {})
+        self.assertEqual([call.args[0] for call in host.chroot.call_args_list], ['sh', 'su', 'sh'])
+
     def test_dependencies_use_root_and_compilation_remains_unprivileged(self):
         instance = object.__new__(builder.Builder)
         instance.args = SimpleNamespace(arch='riscv64')

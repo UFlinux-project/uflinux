@@ -1113,8 +1113,19 @@ class Builder:
                             directory + f"{relative}/lib/libc.bolt.so {relative}/allocator-test && abuild rootpkg",
                             extra_env=env)
             else:
-                self.chroot("su", "-s", "/bin/sh", "builder", "-c",
-                            directory + "abuild", extra_env=env)
+                # QEMU user 10.2 treats SO_PEERGROUPS as one integer. With
+                # both builder and abuild in the group list, zbus gets ERANGE
+                # while opening oo7's test socket pairs. Dependency handling
+                # is already outside the unprivileged build.
+                single_group = origin == "oo7" and self.args.arch != platform.machine()
+                if single_group:
+                    self.chroot("delgroup", "builder", "abuild")
+                try:
+                    self.chroot("su", "-s", "/bin/sh", "builder", "-c",
+                                directory + "abuild", extra_env=env)
+                finally:
+                    if single_group:
+                        self.chroot("addgroup", "builder", "abuild")
         finally:
             self.chroot("sh", "-ec", directory + "abuild -F undeps", extra_env=dependency_env)
 
