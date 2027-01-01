@@ -9,7 +9,16 @@ import subprocess
 import sys
 
 import ananicy_sources
+import apk3
 from builder import ARCHES, CLANG_APORT_PROFILES, CLANG_APORTS, PROFILE_ARCHES, PROJECT, unsigned_digest, remove_tree, PACKAGE_NAMES, package_output
+
+
+def file_records(package):
+    data = json.loads(subprocess.check_output(
+        [apk3.binary(), "--allow-untrusted", "adbdump", "--format", "json", package]))
+    return {str(Path(directory.get("name", "")) / entry["name"]): entry
+            for directory in data.get("paths", []) for entry in directory.get("files", [])}
+
 
 parser = argparse.ArgumentParser(description=__doc__)
 parser.add_argument("--arch", choices=ARCHES, required=True)
@@ -68,12 +77,24 @@ try:
                     "--version", args.version, "--outdir", str(repeat), "--cache", str(cache),
                     "--workdir", str(work), "--stage", "packages",
                     *(["--package", args.package] if args.package else []), *optimization_args, *source_args], check=True)
-    rebuilt = {p.name: unsigned_digest(p) for p in (package_output(repeat, args.arch, args.package) / "packages" / args.arch).glob("*.apk")}
+    rebuilt_dir = package_output(repeat, args.arch, args.package) / "packages" / args.arch
+    rebuilt = {p.name: unsigned_digest(p) for p in rebuilt_dir.glob("*.apk")}
     report = {"arch": args.arch, "version": args.version, "fresh_compiler_target": True,
               "signature_streams_excluded": True, "baseline": baseline, "rebuilt": rebuilt,
               "matched": baseline == rebuilt}
     (out / "metadata" / args.arch / "reproducibility.json").write_text(json.dumps(report, indent=2) + "\n")
     if baseline != rebuilt:
+        # The repeat tree is removed below even on failure. Leave the actual
+        # differences in the job log so a failed shard can be diagnosed.
+        for name in sorted(baseline.keys() | rebuilt.keys()):
+            if baseline.get(name) == rebuilt.get(name):
+                continue
+            print(f"{name}: {baseline.get(name)} -> {rebuilt.get(name)}", flush=True)
+            if name in baseline and name in rebuilt:
+                before = file_records(out / "packages" / args.arch / name)
+                after = file_records(rebuilt_dir / name)
+                changes = sorted(p for p in before.keys() | after.keys() if before.get(p) != after.get(p))
+                print("Changed files:", ", ".join(changes[:30]) or "none (metadata only)", flush=True)
         raise RuntimeError("Clean compiler rebuild changed unsigned APK contents; inspect reproducibility.json")
 finally:
     # No child builds remain when builder.py returns, and its mounts are released.

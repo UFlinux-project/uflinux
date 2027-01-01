@@ -7,8 +7,9 @@ base=${CARGO_TARGET_DIR:?}
 work=$base/settings-pgo
 profiles=$base/settings-training
 replay=${UFLINUX_SETTINGS_PGO_REPLAY:-0}
+# A previous interrupted training run may have left instrumented objects.
+rm -rf "$work"
 mkdir -p "$work/wrapper"
-rm -rf "$work/pgo-profiles" "$work/bolt-profiles"
 export UFLINUX_SETTINGS_CARGO
 UFLINUX_SETTINGS_CARGO=$(command -v cargo)
 cat > "$work/wrapper/cargo" <<'WRAPPER'
@@ -30,16 +31,17 @@ chmod +x "$work/wrapper/cargo"
 # aarch64 build rather than only the one that failed first. The real path is resolved
 # before the wrapper directory goes on PATH and written into the wrapper itself, so the
 # wrapper cannot recurse.
+# Keep the order of BOLT's function passes independent of thread scheduling.
+bolt=$(command -v llvm-bolt)
 case "$target" in
-    aarch64-*)
-        bolt=$(command -v llvm-bolt)
-        cat > "$work/wrapper/llvm-bolt" <<BOLTWRAPPER
-#!/bin/sh
-exec "$bolt" --drop-cortex-a53-843419-veneers "\$@"
-BOLTWRAPPER
-        chmod +x "$work/wrapper/llvm-bolt"
-        ;;
+    aarch64-*) layout=--drop-cortex-a53-843419-veneers ;;
+    *) layout= ;;
 esac
+cat > "$work/wrapper/llvm-bolt" <<BOLTWRAPPER
+#!/bin/sh
+exec "$bolt" --no-threads $layout "\$@"
+BOLTWRAPPER
+chmod +x "$work/wrapper/llvm-bolt"
 PATH="$work/wrapper:$PATH"
 export PATH CARGO_PROFILE_RELEASE_OPT_LEVEL=3 CARGO_PROFILE_RELEASE_LTO=fat CARGO_PROFILE_RELEASE_STRIP=none
 RUSTFLAGS="${RUSTFLAGS:-} -Clink-arg=-Wl,-z,nopack-relative-relocs -Csymbol-mangling-version=v0"
@@ -122,18 +124,6 @@ cargo pgo info
 if [ "$replay" = 1 ]; then
     cp -R "$profiles/pgo-profiles" "$profiles/bolt-profiles" "$work/"
 else
-    # The clean keeps a reused build cache from handing cargo-pgo workspace
-    # artifacts built without instrumentation. cargo 1.100, Alpine 3.25's rust,
-    # will not clean a directory that does not carry the marker file that says it
-    # is a target directory, and it writes that marker only when it builds: $work
-    # exists by now because the wrapper above lives in it, so on a cold cache the
-    # clean was told to clean something that has never been built. There is
-    # nothing to reuse in that case, which is all the clean is for.
-    if [ -f "$work/CACHEDIR.TAG" ]; then
-        cargo clean --release --target "$target" --target-dir "$work" \
-            -p settings-core -p uflinux-settings -p uflinux-desktop \
-            -p uflinux-screencapture -p uflinux-settings-daemon -p uflinux-settings-system
-    fi
     cargo pgo build -- "$@"
     mkdir -p "$work/pgo-profiles"
     # shellcheck disable=SC2086
@@ -151,6 +141,9 @@ for name in $binaries; do
 done
 if [ "$replay" = 0 ]; then
     cp -R "$work/pgo-profiles" "$work/bolt-profiles" "$profiles/"
+    # cargo-pgo uses the same Rust flags for BOLT training and optimization.
+    # Start the final link from the same empty Cargo target as profile replay.
+    rm -rf "$release" "$work/release"
 fi
 cargo pgo bolt optimize --with-pgo -- "$@"
 # shellcheck disable=SC2086
