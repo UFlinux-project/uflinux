@@ -46,7 +46,7 @@ def main():
     recipe_path = ROOT / "aports/uflinux-settings/APKBUILD"
     lock = json.loads(lock_path.read_text())
     recipe = recipe_path.read_text()
-    consumers = [ROOT / "aports" / name / "APKBUILD" for name in ("uflinux-install", "uflinux-oobe", "uflinux-lockscreen")]
+    consumers = [ROOT / "aports" / name / "APKBUILD" for name in ("uflinux-install", "uflinux-oobe", "uflinux-lockscreen", "uflinux-ai-service")]
     if args.update:
         lock["settings"] = {"version": version}
         lock_path.write_text(json.dumps(lock, indent=2) + "\n")

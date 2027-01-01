@@ -359,7 +359,7 @@ check(glibc_string["sha512"] in musl, "musl must verify the locked glibc-string 
 check(glibc_string["url"].replace(lock["musl"]["glibc_string_version"], "$_glibc_stringver") in musl, (
     "musl glibc-string source URL differs from the source lock"
 ))
-for origin in ("uflinux-grub", "musl", "connman", "gpu-screen-recorder", "oo7", "key-rack", "uflinux-lockscreen", "uflinux-compositor", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
+for origin in ("uflinux-grub", "musl", "connman", "gpu-screen-recorder", "oo7", "key-rack", "uflinux-ai-service", "uflinux-lockscreen", "uflinux-compositor", "uflinux-settings", "uflinux-install", "uflinux-oobe"):
     recipe_arches = re.search(r'^arch="([^"]+)"$', (ROOT / "aports" / origin / "APKBUILD").read_text(), re.M)
     check(recipe_arches and set(recipe_arches.group(1).split()) == set(arches), f"{origin} architecture list differs from build matrix")
 for name, digest in lock["image"]["patches"].items():
@@ -371,7 +371,7 @@ for setting in ("codegen-units", "panic"):
     check(f"export {variable}={profile[setting]}" in recipe, f"abuild must enforce {variable}")
 check("export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in recipe, "Settings must build with -Os")
 check(re.search(r"^export CARGO_PROFILE_RELEASE_LTO=\S+", recipe, re.M), "abuild must set LTO")
-for origin in ("uflinux-lockscreen",):
+for origin in ("uflinux-lockscreen", "uflinux-ai-service"):
     check("export CARGO_PROFILE_RELEASE_OPT_LEVEL=s" in (ROOT / "aports" / origin / "APKBUILD").read_text(), \
         f"{origin} must build with -Os")
 for origin in ("connman", "gpu-screen-recorder", "uflinux-compositor"):
@@ -379,7 +379,7 @@ for origin in ("connman", "gpu-screen-recorder", "uflinux-compositor"):
     for flag in ("clang-23", "-O3", "-flto=full", "-fprofile-generate", "-fprofile-use=", "llvm-bolt"):
         check(flag in recipe, f"{origin} recipe is missing {flag}")
 check("debug" not in profile, "Settings release profile must use Cargo's default debug level")
-for origin in ("uflinux-settings", "uflinux-install", "uflinux-oobe"):
+for origin in ("uflinux-settings", "uflinux-install", "uflinux-oobe", "uflinux-ai-service"):
     recipe = (ROOT / "aports" / origin / "APKBUILD").read_text()
     check("unset CARGO_PROFILE_RELEASE_DEBUG" in recipe, f"{origin} must clear abuild's debug override")
 # Every boot entry is rendered by the one generator, and it has to append the

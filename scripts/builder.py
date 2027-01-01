@@ -447,6 +447,7 @@ PROFILE_ARCHES = {"x86_64", "aarch64"}
 CLANG_APORTS = {"connman", "gpu-screen-recorder", "uflinux-compositor"}
 CLANG_APORT_PROFILES = "clang-aport-profiles.tar.gz"
 PACKAGE_NAMES = {
+    "uflinux-ai-service": {"uflinux-ai-service"},
     "uflinux-ai-local": {"uflinux-ai-local"},
     "oo7": {"oo7", "oo7-cli", "oo7-pam", "oo7-portal", "oo7-server"},
     "key-rack": {"key-rack"},
@@ -474,9 +475,9 @@ PACKAGE_NAMES = {
     "uflinux-nvidia": {"uflinux-nvidia", "uflinux-nvidia-libs", "uflinux-nvidia-utils",
                        "uflinux-nvidia-firmware", "uflinux-nvidia-opencl"},
 }
-WORKSPACE_ORIGINS = {"uflinux-settings", "uflinux-install", "uflinux-oobe", "uflinux-lockscreen"}
+WORKSPACE_ORIGINS = {"uflinux-settings", "uflinux-install", "uflinux-oobe", "uflinux-lockscreen", "uflinux-ai-service"}
 CARGO_ORIGINS = WORKSPACE_ORIGINS | {"oo7", "key-rack"}
-DISTRIBUTION_ORIGINS = ("uflinux", "uflinux-install", "uflinux-oobe", "uflinux-lockscreen")
+DISTRIBUTION_ORIGINS = ("uflinux", "uflinux-install", "uflinux-oobe", "uflinux-lockscreen", "uflinux-ai-service")
 # Origins that exist on some architectures only. The NVIDIA driver is published for
 # x86_64 alone because the open kernel modules the kernel repository builds for the
 # "nvidia" flavour are x86_64-only, so no other architecture may compile, merge,
@@ -2102,7 +2103,7 @@ class Builder:
         for relative in ("usr/bin/uflinux-lockscreen", "usr/bin/uflinux-oobe", "usr/bin/uflinux-oobe-tui", "usr/libexec/uflinux-oobe-backend",
                          "usr/bin/uflinux-installer", "usr/bin/uflinux-installer-tui",
                          "usr/libexec/uflinux-installer-backend", "usr/bin/uflinux-settings", "usr/bin/uflinux-settingsctl",
-                         "usr/libexec/uflinux-settings-system", "usr/sbin/connmand",
+                         "usr/libexec/uflinux-settings-system", "usr/libexec/uflinux-ai-service", "usr/sbin/connmand",
                          "usr/sbin/connman-vpnd"):
             path = self.root / relative
             data = path.read_bytes()[:64]

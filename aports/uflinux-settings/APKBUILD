@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-settings
 pkgver=0.1.0
-pkgrel=145
+pkgrel=146
 pkgdesc="UFlinux Settings, quick controls and resident Start menu"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="x86_64 aarch64 ppc64le riscv64"
@@ -48,7 +48,7 @@ prepare() {
 	# Every crate the recipe compiles belongs here, workspace dependencies
 	# included: a crate left out keeps the bytes a cache saved for it however far
 	# its source has moved, and only the cleaned crates are recompiled.
-	local packages="-p uflinux-supervisor -p uflinux-desktop -p settings-core -p uflinux-haptics -p haptics-hardware -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture -p uflinux-ai -p uflinux-ai-client -p uflinux-locale"
+	local packages="-p uflinux-supervisor -p uflinux-desktop -p settings-core -p uflinux-haptics -p haptics-hardware -p settings-ui -p uflinux-settings -p uflinux-settings-daemon -p uflinux-portal -p uflinux-settings-system -p uflinux-screencapture -p uflinux-ai-client -p uflinux-locale"
 	cargo clean $packages
 	cargo clean --release $packages
 }
@@ -61,11 +61,10 @@ build() {
 		PATH="$srcdir/pgo-tools/bin:/usr/lib/llvm23/bin:$PATH" \
 		RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-settings" \
 			sh scripts/pgo-build.sh "$CTARGET"
-		cargo auditable build -p uflinux-ai --release --frozen
 		return
 	fi
 	RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-settings" \
-		cargo auditable build --workspace --exclude uflinux-lockscreen --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --release --frozen
+		cargo auditable build --workspace --exclude uflinux-ai --exclude uflinux-lockscreen --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --release --frozen
 }
 check() {
 	local helper deps
@@ -75,17 +74,16 @@ check() {
 			""|*libgtk*|*libadwaita*) echo "Unexpected dependencies for $helper $deps" >&2; return 1 ;;
 		esac
 	done
-	cargo test --workspace --exclude uflinux-lockscreen --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --frozen
+	cargo test --workspace --exclude uflinux-ai --exclude uflinux-lockscreen --exclude uflinux-oobe --exclude uflinux-installer --exclude uflinux-installer-core --exclude uflinux-installer-tui --frozen
 }
 package() {
-	# The wallpaper files are a runtime dependency built in another package shard.
-	depends="$depends uflinux-defaults"
+	# Build the AI service separately to keep emulated builds within the job limit.
+	depends="$depends uflinux-defaults uflinux-ai-service"
 	install -Dm755 libuflinux-format.so.1 "$pkgdir/usr/lib/libuflinux-format.so.1"
 	local target="${CARGO_TARGET_DIR:-target}/release"
 	install -Dm755 "$target/uflinux-supervisor" "$pkgdir/usr/bin/uflinux-supervisor"
 	install -Dm755 "$target/uflinux-desktop" "$pkgdir/usr/bin/uflinux-desktop"
 	install -Dm644 desktop/data/org.uflinux.Desktop.service "$pkgdir/usr/share/dbus-1/services/org.uflinux.Desktop.service"
-	install -Dm755 "$target/uflinux-ai-service" "$pkgdir/usr/libexec/uflinux-ai-service"
 	install -Dm644 data/tools-wizard.svg "$pkgdir/usr/share/icons/hicolor/scalable/actions/tools-wizard.svg"
 	install -Dm755 "$target/uflinux-settings" "$pkgdir/usr/bin/uflinux-settings"
 	install -Dm755 "$target/uflinux-settingsctl" "$pkgdir/usr/bin/uflinux-settingsctl"

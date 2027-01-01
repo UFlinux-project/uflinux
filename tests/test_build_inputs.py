@@ -154,7 +154,7 @@ class PublicationTests(unittest.TestCase):
 
     def test_device_only_packages_are_published_but_not_required_in_the_iso(self):
         self.assertTrue(publisher.ISO_EXCLUDED_PACKAGES < publisher.ALLOWED)
-        for name in ("uflinux", "uflinux-live", "uflinux-release", "uflinux-settings-system"):
+        for name in ("uflinux", "uflinux-live", "uflinux-release", "uflinux-settings-system", "uflinux-ai-service"):
             self.assertTrue(publisher.required_in_iso(name), name)
         for name in ("uflinux-dbg", "uflinux-doc", "uflinux-settings-dev"):
             self.assertFalse(publisher.required_in_iso(name), name)

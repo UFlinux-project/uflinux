@@ -1,0 +1,44 @@
+# Maintainer: UFLinux contributors <noreply@example.invalid>
+pkgname=uflinux-ai-service
+pkgver=0.1.0
+pkgrel=0
+pkgdesc="UFlinux AI service for the desktop and installer"
+url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
+arch="x86_64 aarch64 riscv64 ppc64le"
+license="GPL-3.0-only"
+depends="ca-certificates dbus libsecret dbus:org.freedesktop.Secrets"
+replaces="uflinux-settings<0.1.0-r146"
+makedepends="cargo cargo-auditable cmake perl git glib-dev icu-dev libxkbcommon-dev linux-headers pkgconf"
+checkdepends="icu-data-full xkeyboard-config"
+options="net"
+_workspace_version=0.1.0
+source="uflinux-settings-$_workspace_version.tar"
+builddir="$srcdir/uflinux-settings-$_workspace_version"
+export CARGO_INCREMENTAL=0
+export CARGO_PROFILE_TEST_DEBUG=0
+export CARGO_PROFILE_RELEASE_OPT_LEVEL=s
+export CARGO_PROFILE_RELEASE_LTO=fat
+export CARGO_PROFILE_RELEASE_CODEGEN_UNITS=8
+export CARGO_PROFILE_RELEASE_PANIC=abort
+
+prepare() {
+	default_prepare
+	cargo fetch --locked --target="$CTARGET"
+	# Normalized source timestamps can hide changed workspace crates.
+	local packages="-p uflinux-ai -p uflinux-ai-client -p settings-core -p uflinux-locale"
+	cargo clean $packages
+	cargo clean --release $packages
+}
+build() {
+	unset CARGO_PROFILE_RELEASE_DEBUG
+	RUSTFLAGS="$RUSTFLAGS --remap-path-prefix=$builddir=/usr/src/uflinux-settings" \
+		cargo auditable build -p uflinux-ai --release --frozen
+}
+check() {
+	cargo test -p uflinux-ai --frozen
+}
+package() {
+	install -Dm755 "${CARGO_TARGET_DIR:-target}/release/uflinux-ai-service" "$pkgdir/usr/libexec/uflinux-ai-service"
+}
+
+sha512sums=""
