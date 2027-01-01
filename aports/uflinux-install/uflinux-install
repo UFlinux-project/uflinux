@@ -355,7 +355,11 @@ def firmware_world():
 def serial_console(arch):
     if arch == "ppc64le":
         # Carry the live POWER console through both getty and the installed menu.
-        active = Path("/sys/class/tty/console/active").read_text().split()
+        try:
+            active = Path("/sys/class/tty/console/active").read_text().split()
+        except FileNotFoundError:
+            # Offline overlay builds can run without a mounted sysfs.
+            return "hvc0"
         return "hvc1" if "hvc1" in active else "hvc0"
     return "ttyAMA0" if arch == "aarch64" else "ttyS0"
 

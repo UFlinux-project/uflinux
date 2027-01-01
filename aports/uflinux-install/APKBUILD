@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux-install
 pkgver=0.1.0
-pkgrel=101
+pkgrel=102
 pkgdesc="UFlinux graphical, text and mounted-target installer"
 url="${UFLINUX_PROJECT_URL:-https://github.com/UFlinux-project/uflinux}"
 arch="x86_64 aarch64 riscv64 ppc64le"
@@ -100,7 +100,7 @@ package() {
 
 # The builder prepends the digest of the deterministic workspace archive.
 sha512sums="
-71e7966d0bfe38b82aac9d6fff5400147c36b833049c04989c5da137273a08f5dbb23325f7419b8c0a9d9ed01169af4667967396b1a6b409aadc79a5f46f70fd  uflinux-install
+d7174682986595a167ca9b173c743e1ba22def0d130e1b7ddd41a7c09a96021da665daaba0ba9e9a2ae5bb42c71e2eaa55c89ec4360c9f3702bd4af6c7cdf174  uflinux-install
 aa03bdb303256de50da6750a9b15b1163ef033f5f4133b70ec5de1bfaa0287c632b7315d4c0672d04fe5509d6058b97d58bb093583e7471f7cda87f6c3a9d233  uflinux-install-cs.po
 9979605bdb8b1e6d750c2343fae1309e5d79e8ed37f8d30b1f5e30f99dcb627aacfe65dd80d1cfbf4e6ea394a0d56e64d3d14faf7850825b5783784577e401ed  uflinux-install-af.po
 6bee7a94edd280090436dfa58c7e080a373af505bcaa09daec44a128f75cfb074d3b9e1000f1c3d196cd925689bfcb9447bbb40b64c84b82634263e17edc3815  uflinux-install-am.po

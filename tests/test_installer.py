@@ -33,6 +33,9 @@ class InstallerPackageTests(unittest.TestCase):
             with patch.object(Path, "read_text", return_value=active):
                 self.assertEqual(installer.serial_console("ppc64le"), expected)
 
+    def test_power_console_defaults_to_hvc0_without_sysfs(self):
+        with patch.object(Path, "read_text", side_effect=FileNotFoundError):
+            self.assertEqual(installer.serial_console("ppc64le"), "hvc0")
 
     def test_installer_is_a_single_distribution_package_with_legacy_names(self):
         old = {"uflinux-installer", "uflinux-installer-ui", "uflinux-installer-backend",
