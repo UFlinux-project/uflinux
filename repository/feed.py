@@ -107,7 +107,7 @@ def validate_bridge(architectures):
     versions = set()
     for arch in ARCHES:
         items = packages.get(arch, [])
-        expected = {'uflinux-bridge', 'uflinux-bridge-youki'}
+        expected = {'uflinux-bridge', 'uflinux-bridge-advisor', 'uflinux-bridge-youki'}
         expected.update('uflinux-bridge-' + name for name in BRIDGE_BACKENDS[arch])
         require(len(items) == len(expected) and {p['name'] for p in items} == expected
                 and all(p['arch'] == arch for p in items), f'{arch} invalid Bridge package set')

@@ -1,7 +1,7 @@
 # Maintainer: UFLinux contributors <noreply@example.invalid>
 pkgname=uflinux
 pkgver=0.1.0
-pkgrel=128
+pkgrel=130
 pkgdesc="UFlinux desktop with email (compatibility package)"
 url="${UFLINUX_PROJECT_URL:-https://github.com}"
 arch="all"
@@ -327,7 +327,8 @@ desktop() {
 		depends="$depends wireless-regdb"
 	fi
 	# Desktop applications from the apps repository that uflinux-release subscribes to.
-	depends="$depends uflinux-files>=0.1.0-r62 uflinux-files-desktop>=0.1.0-r62 uflinux-files-searchd>=0.1.0-r62 uflinux-software>=0.1.0-r37
+	depends="$depends uflinux-files>=0.1.0-r64 uflinux-files-desktop>=0.1.0-r64 uflinux-files-searchd>=0.1.0-r64 uflinux-software>=0.1.0-r38
+		uflinux-bridge-advisor>=0.1.0-r0
 		uflinux-hardinfo2 uflinux-hardinfo2-lang mission-center"
 	# Files shells out to these helpers for network mounts and document indexing.
 	# Hardinfo2 uses the firmware and Vulkan tools for its hardware reports.
@@ -487,7 +488,7 @@ d85eeb7acda02192b16c0585db81e3bba4e2357867fb8ac16c616bbac3c152649d8b44eeea216f67
 3559ca1587bde6df1fed33d49ffebb3712541b886e7ba3b0beb2efa49665fafacca8c0c777bf0a97ad928af3876200536cec28cefbb726ab6bfbe3a53fcb09c5  gtk-settings.ini
 752cdb2f0f4774ac6966033edc989456764cf8fe9a2a97918c75ecfd47b2dacb567e98ede00168f780a8fc97ae6e413bb550ebd2323cb4aefb578469d9338a4d  flathub.flatpakrepo
 a3a818c30f8b64e87ceaf6782c410cc0a64cab43bfd284614309c171729c87fbb2e8f3bea7efe8675819400c14a3e0ff7d6518519acb7ed330283ca6cc02a3a3  flatpark.flatpakrepo
-92a09d587e563892b8756e344db008e5fbf5a03f14e11ae01e61fc80c8fceb7c864473b8e3f8ff9d75b35ee2138d912bac599a63d54bcc8b3493005b1c175d3c  uflinux-mimeapps.list
+3619bfc86c862072dd7d0d5bd479147a33756cab4a5caf1f2b98e339d91d5e2c2bafaf1e83f220015bad0ac68dcf3fd4f4743a35bd23c680c4f950d00f0ed5ab  uflinux-mimeapps.list
 4df98903c55a8587047a267a2fed42ac0ab19eb30e265572417f9a7cca8428ebd34733dca756d0c14bcf6e770a97d33da6a25f9074663ea230f30363fb473a9b  uflinux-alpine-package.xml
 a8be21412137b65183355d94bd62103e1a0403b3f8d38705520dd03ff880f7bd083d735c20d1fb0686586502646e32bc490903dac7bf5229aeec0b6577c0474d  90-uflinux.gschema.override
 0233ac359f17c3ee19aa4cf6983216f821ab0f78660a0f3ff3f105139695cd10639163731ee99c2748d182daef1d6027e478e1587f639b5dfef05736e12c1a0a  45-uflinux-fonts.conf

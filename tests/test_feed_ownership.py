@@ -32,7 +32,7 @@ class BridgeOwnershipTests(unittest.TestCase):
     def setUp(self):
         self.items = {arch: [dict(name="uflinux-bridge" + suffix, origin="uflinux-bridge",
                                   version="0.1.0-r0", arch=arch)
-                             for suffix in ["", "-youki", *["-" + b for b in backends]]]
+                             for suffix in ["", "-advisor", "-youki", *["-" + b for b in backends]]]
                       for arch, backends in feed.BRIDGE_BACKENDS.items()}
 
     def test_legacy_and_full_release(self):
@@ -43,6 +43,17 @@ class BridgeOwnershipTests(unittest.TestCase):
             for item in entries:
                 self.assertEqual(feed.owner(item), "apps")
                 self.assertEqual(feed.owner(item, True), "apps")
+
+    def test_default_advisor_and_optional_runtime(self):
+        distro = Path(__file__).resolve().parents[1] / "aports/uflinux"
+        desktop = (distro / "APKBUILD").read_text().split("\ndesktop() {", 1)[1].split("\n}", 1)[0]
+        self.assertIn("uflinux-bridge-advisor>=", desktop)
+        self.assertNotRegex(desktop, r"\buflinux-bridge(?:[ >=]|$)")
+        associations = (distro / "uflinux-mimeapps.list").read_text()
+        for mime in ["x-msi", "vnd.microsoft.portable-executable", "x-ms-dos-executable", "x-msdownload"]:
+            self.assertIn(f"application/{mime}=org.uflinux.Bridge.Advisor.desktop;", associations)
+        for entries in self.items.values():
+            self.assertIn("uflinux-bridge-advisor", {item["name"] for item in entries})
 
     def test_no_partial_update(self):
         for arch in feed.ARCHES:
