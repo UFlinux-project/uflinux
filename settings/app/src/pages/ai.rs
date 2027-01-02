@@ -1,8 +1,20 @@
+use super::mark;
 use crate::ai_wizard;
 use crate::widgets::tr;
 use adw::prelude::*;
 use serde_json::json;
 use settings_core::{ai::*, assistant};
+
+// xgettext cannot see literals inside glib::clone! callbacks.
+const HISTORY_TITLE: &str = mark("Turn off chat history?");
+const HISTORY_DESCRIPTION: &str = mark(
+    "New conversations will be temporary. You can keep saved chats hidden until you enable history again or delete them permanently.",
+);
+const KEEP_CHATS: &str = mark("Keep chats");
+const DELETE_CHATS: &str = mark("Delete all chats");
+const FOLDER_LIMIT: &str = mark("Select a visible folder. Up to 64 folders are supported.");
+const DELETE_TITLE: &str = mark("Delete all saved chats?");
+const DELETE_WARNING: &str = mark("This cannot be undone.");
 
 fn action(title: &str, icon: &str) -> adw::ActionRow {
     let row = adw::ActionRow::builder()
@@ -172,25 +184,44 @@ pub fn page(root: &gtk::Box) {
                     1 => &mut p.images,
                     _ => &mut p.history,
                 } = row.is_active();
-                if i==2 && !row.is_active(){
-                    let win=root.root().and_downcast::<gtk::Window>();
+                if i == 2 && !row.is_active() {
+                    let win = root.root().and_downcast::<gtk::Window>();
                     row.set_sensitive(false);
-                    glib::spawn_future_local(glib::clone!(#[weak]root,async move{
-                        let dialog=adw::AlertDialog::builder().heading(tr("Turn off chat history?")).body(tr("New conversations will be temporary. You can keep saved chats hidden until you enable history again or delete them permanently.")).build();
-                        dialog.add_response("cancel",&tr("Cancel"));
-                        dialog.add_response("keep",&tr("Keep chats"));
-                        dialog.add_response("delete",&tr("Delete all chats"));
-                        dialog.set_response_appearance("delete",adw::ResponseAppearance::Destructive);
-                        dialog.set_close_response("cancel");
-                        match dialog.choose_future(win.as_ref()).await.as_str(){
-                            "keep"=>{},
-                            "delete"=>if let Err(e)=assistant::call(json!({"method":"clear-history"})).await{
-                               page(&root);root.append(&gtk::Label::new(Some(&e)));return
-                            },
-                            _=>{page(&root);return}
+                    glib::spawn_future_local(glib::clone!(
+                        #[weak]
+                        root,
+                        async move {
+                            let dialog = adw::AlertDialog::builder()
+                                .heading(tr(HISTORY_TITLE))
+                                .body(tr(HISTORY_DESCRIPTION))
+                                .build();
+                            dialog.add_response("cancel", &tr("Cancel"));
+                            dialog.add_response("keep", &tr(KEEP_CHATS));
+                            dialog.add_response("delete", &tr(DELETE_CHATS));
+                            dialog.set_response_appearance(
+                                "delete",
+                                adw::ResponseAppearance::Destructive,
+                            );
+                            dialog.set_close_response("cancel");
+                            match dialog.choose_future(win.as_ref()).await.as_str() {
+                                "keep" => {}
+                                "delete" => {
+                                    if let Err(e) =
+                                        assistant::call(json!({"method":"clear-history"})).await
+                                    {
+                                        page(&root);
+                                        root.append(&gtk::Label::new(Some(&e)));
+                                        return;
+                                    }
+                                }
+                                _ => {
+                                    page(&root);
+                                    return;
+                                }
+                            }
+                            commit(&root, c, false);
                         }
-                        commit(&root,c,false);
-                    }));
+                    ));
                     return;
                 }
                 commit(&root, c, i < 2);
@@ -240,9 +271,7 @@ pub fn page(root: &gtk::Box) {
                                         .any(|c| c.as_os_str().as_encoded_bytes().starts_with(b"."))
                                     || p.roots.len() >= 64
                                 {
-                                    row.set_subtitle(&tr(
-                                        "Select a visible folder. Up to 64 folders are supported.",
-                                    ));
+                                    row.set_subtitle(&tr(FOLDER_LIMIT));
                                     return;
                                 }
                                 if !p.roots.contains(&path) {
@@ -285,11 +314,11 @@ pub fn page(root: &gtk::Box) {
                     if method == "clear-history" {
                         let win = row.root().and_downcast::<gtk::Window>();
                         let alert = adw::AlertDialog::builder()
-                            .heading(tr("Delete all saved chats?"))
-                            .body(tr("This cannot be undone."))
+                            .heading(tr(DELETE_TITLE))
+                            .body(tr(DELETE_WARNING))
                             .build();
                         alert.add_response("cancel", &tr("Cancel"));
-                        alert.add_response("delete", &tr("Delete all chats"));
+                        alert.add_response("delete", &tr(DELETE_CHATS));
                         alert.set_response_appearance(
                             "delete",
                             adw::ResponseAppearance::Destructive,

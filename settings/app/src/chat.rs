@@ -8,6 +8,11 @@ use serde_json::{Value, json};
 use settings_core::{ai::*, assistant};
 use std::{cell::RefCell, rc::Rc};
 
+// Mark text translated inside glib::clone! callbacks for xgettext.
+const fn mark(text: &str) -> &str {
+    text
+}
+
 pub fn run() {
     // A standalone transient utility only needs GApplication's single-instance
     // activation. Keep window shortcuts local and initialize GTK in the owner.

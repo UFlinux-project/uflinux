@@ -3,6 +3,19 @@ const fn mark(s: &str) -> &str {
     s
 }
 
+// xgettext cannot see literals inside glib::clone! callbacks.
+const LOCAL_GPU: &str = mark("Run privately on this GPU with Vulkan");
+const LOCAL_REQUIREMENTS: &str = mark(
+    "This system doesn’t meet the hardware requirements for local AI. Vulkan and at least 4 GiB of GPU memory are required.",
+);
+const SIGN_IN_BROWSER: &str = mark("Finish signing in with ChatGPT in your browser…");
+const CHATGPT_PLAN: &str = mark("Using ChatGPT plan");
+const INVALID_PROFILE: &str = mark("Check the selected models and server addresses.");
+const REPLACE_TITLE: &str = mark("Replace this chat connection?");
+const REPLACE_DESCRIPTION: &str = mark(
+    "Changing the provider, account or chat model clears saved chats and resets folder permissions.",
+);
+
 use adw::prelude::*;
 use gtk::{gio, glib};
 use serde_json::json;
@@ -519,7 +532,7 @@ pub fn show(
                     let ok = helper("--probe", json!({})).await.is_ok();
                     f.ready.set(ok);
                     row.set_sensitive(ok);
-                    row.set_subtitle(&tr(if ok{mark("Run privately on this GPU with Vulkan")}else{mark("This system doesn’t meet the hardware requirements for local AI. Vulkan and at least 4 GiB of GPU memory are required.")}));
+                    row.set_subtitle(&tr(if ok { LOCAL_GPU } else { LOCAL_REQUIREMENTS }));
                     if f.chosen() == "Local" {
                         f.embedding()
                     }
@@ -547,8 +560,7 @@ pub fn show(
         move |_| {
             view.set_sensitive(false);
             next.set_can_pop(false);
-            f.status
-                .set_text(&tr("Finish signing in with ChatGPT in your browser…"));
+            f.status.set_text(&tr(SIGN_IN_BROWSER));
             glib::spawn_future_local(glib::clone!(
                 #[weak]
                 f,
@@ -570,7 +582,7 @@ pub fn show(
                                 .replace(choices.into_iter().map(|(s, _)| s).collect());
                             f.oauth
                                 .replace(r["key"].as_str().unwrap_or_default().into());
-                            f.status.set_text(&tr("Using ChatGPT plan"));
+                            f.status.set_text(&tr(CHATGPT_PLAN));
                             f.validate();
                         }
                         Err(e) => f.status.set_text(&e),
@@ -582,7 +594,7 @@ pub fn show(
     let done = Rc::new(done);
     f.button.connect_clicked(glib::clone!(#[weak]f,#[weak]dialog,#[weak]next,#[weak]page,move |_|{
         let profile=f.profile();
-        if !profile.valid(){f.status.set_text(&tr("Check the selected models and server addresses."));return}
+        if !profile.valid(){f.status.set_text(&tr(INVALID_PROFILE));return}
         let key=if profile.provider=="ChatGPT"{f.oauth.borrow().clone()}else{f.key.text().trim().to_owned()};
         let reuse=key.is_empty() && f.previous.as_ref().is_some_and(|p|p.provider==profile.provider && p.server==profile.server && p.chat==profile.chat);
         let input=json!({"profile":profile,"password":password.as_deref().unwrap_or(""),"key":key,"embedding_key":f.second.text().trim(),"reuse":reuse});
@@ -590,7 +602,7 @@ pub fn show(
         let win=dialog.root().and_downcast::<gtk::Window>();
         glib::spawn_future_local(glib::clone!(#[strong]done,#[strong]cancel,async move{
             if warn{
-                let alert=adw::AlertDialog::builder().heading(tr("Replace this chat connection?")).body(tr("Changing the provider, account or chat model clears saved chats and resets folder permissions.")).build();
+                let alert=adw::AlertDialog::builder().heading(tr(REPLACE_TITLE)).body(tr(REPLACE_DESCRIPTION)).build();
                 alert.add_response("cancel",&tr("Cancel"));
                 alert.add_response("continue",&tr("Continue"));
                 alert.set_response_appearance("continue",adw::ResponseAppearance::Destructive);

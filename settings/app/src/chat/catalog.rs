@@ -1,7 +1,16 @@
 //! Present the worker's allowlist without starting the worker or a model.
+use super::mark;
 use crate::widgets::tr;
 use adw::prelude::*;
 use settings_core::ai::tools::DOMAINS;
+
+// xgettext cannot see literals inside glib::clone! callbacks.
+const TOOLS_TITLE: &str = mark("AI tools");
+const TOOLS_DESCRIPTION: &str = mark(
+    "Changes need your approval. Files use shared folders only. Browser access requires a tab grant. Some tools need additional system services.",
+);
+const VISUAL_ANSWERS: &str = mark("Visual answers");
+const VISUAL_DESCRIPTION: &str = mark("Charts and guides from this message only. No tools.");
 
 fn example(name: &str) -> (&str, &str) {
     match name {
@@ -90,14 +99,14 @@ pub(super) fn button(win: &adw::Window, entry: &gtk::TextView) -> gtk::Button {
     let tools = gtk::Button::with_label(&tr("Tools"));
     tools.set_tooltip_text(Some(&tr("Browse AI tools")));
     tools.connect_clicked(glib::clone!(#[weak] win, #[weak] entry, move |_| {
-        let dialog=adw::Dialog::builder().title(tr("AI tools")).content_width(420).content_height(490).build();
+        let dialog=adw::Dialog::builder().title(tr(TOOLS_TITLE)).content_width(420).content_height(490).build();
         let view=adw::ToolbarView::new();
         view.add_top_bar(&adw::HeaderBar::new());
         let group=adw::PreferencesGroup::builder()
-            .description(tr("Changes need your approval. Files use shared folders only. Browser access requires a tab grant. Some tools need additional system services."))
+            .description(tr(TOOLS_DESCRIPTION))
             .margin_start(16).margin_end(16).margin_bottom(18).margin_top(8).build();
-        let visuals = adw::ExpanderRow::builder().title(tr("Visual answers"))
-            .subtitle(tr("Charts and guides from this message only. No tools.")).build();
+        let visuals = adw::ExpanderRow::builder().title(tr(VISUAL_ANSWERS))
+            .subtitle(tr(VISUAL_DESCRIPTION)).build();
         for (title,prompt) in [
             ("Bar chart", "Compare travel times in a bar chart. Walking takes 30 minutes, cycling 12 and driving 18."),
             ("Line chart", "Show a line chart of daily temperatures in °C from Monday to Friday using 12, 14, 11, 16 and 18."),

@@ -1,4 +1,7 @@
 use super::*;
+// xgettext cannot see literals inside glib::clone! callbacks.
+const CHAT_OPTIONS: &str = mark("Chat options");
+
 // Group headings are non-selectable list items and keep the first matching
 // summary for Enter in the search field.
 type Item = (Summary, Option<String>);
@@ -279,7 +282,7 @@ impl Chat {
                 row.append(&labels);
                 let menu = gtk::MenuButton::builder()
                     .icon_name("view-more-symbolic")
-                    .tooltip_text(tr("Chat options"))
+                    .tooltip_text(tr(CHAT_OPTIONS))
                     .css_classes(["flat", "circular"])
                     .build();
                 let actions = gtk::Box::new(gtk::Orientation::Vertical, 2);
