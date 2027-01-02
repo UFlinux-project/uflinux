@@ -137,7 +137,9 @@ pub const SUITES: &[Suite] = &[
     Suite {
         id: "compatibility",
         name: mark("Compatibility"),
-        description: mark("UFlinux Bridge for Windows apps and cross-architecture Debian containers"),
+        description: mark(
+            "UFlinux Bridge for Windows apps and cross-architecture Debian containers",
+        ),
         icons: &["application-x-addon"],
         extra: None,
     },
