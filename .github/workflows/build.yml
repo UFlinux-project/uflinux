@@ -182,8 +182,9 @@ jobs:
       - name: Check published applications and signing keys
         env:
           IMAGE_MATRIX: ${{ needs.checks.outputs.matrix }}
-          # Publish dependencies alongside long-running compiles. Keep PR checks immediate.
-          WAIT_SECONDS: ${{ needs.checks.outputs.release == 'true' && '10800' || (github.event_name == 'push' && github.ref == 'refs/heads/main' && '3600') || '0' }}
+          # Emulated builds plus signing and delivery can take over five hours.
+          # Reserve 45 minutes of the six-hour job for staging the verified snapshot.
+          WAIT_SECONDS: ${{ (needs.checks.outputs.release == 'true' || (github.event_name == 'push' && github.ref == 'refs/heads/main')) && '18900' || '0' }}
         run: python3 scripts/check-packages.py --stage apps --wait-for-apps "$WAIT_SECONDS" --snapshot out/app-snapshot
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
