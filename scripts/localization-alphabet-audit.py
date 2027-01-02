@@ -37,6 +37,7 @@ import argparse
 import collections
 import glob
 import importlib.util
+import re
 import sys
 import unicodedata
 from pathlib import Path
@@ -60,6 +61,30 @@ ALLOWED = {
     "af": "óö", "de": "é", "de_CH": "é", "eu": "ñ", "fr": "ë", "fy": "ö", "gd": "óí",
     "gl": "ã", "nl": "ö", "sr@ije": "čž", "uk": "é", "wa": "ï",
 }
+
+
+# These words contain legitimate infrequent letters. Match whole words so
+# a typo elsewhere in the same row still counts, even with the same letter.
+RARE_WORDS = {
+    "ast": {"güei"},  # today
+    "cy": {"hŷn"},  # older
+    "eo": {"teĥnikaj", "teĥnologioj"},  # technical, technologies
+    "et": {"šifri"},  # genitive of šiffer
+    "fr": {"sûres"},  # safe
+    "ie": {"comença"},  # begins
+    "nn": {"òg"},  # also
+    "pt": {"pôde"},  # past tense of poder
+    "pt_BR": {"pôde"},
+    "vi": {"phẳng", "hẳn", "kỹ"},  # flat, fully, technical
+    "wa": {"pârî", "hârs"},  # pairing and speaker labels
+}
+
+
+def unreviewed(locale: str, text: str) -> str:
+    words = RARE_WORDS.get(locale)
+    if not words:
+        return text
+    return re.sub(r"\w+", lambda m: " " if m[0].casefold() in words else m[0], text)
 
 
 def latin_letter(ch: str) -> bool:
@@ -100,7 +125,7 @@ def main(argv: list[str]) -> int:
         hits = []
         for path, msgid, text in entries:
             bare = "".join(text.replace(b, " ") for b in BRANDS)
-            bad = sorted({c for c in bare
+            bad = sorted({c for c in unreviewed(locale, bare)
                           if latin_letter(c) and c not in alphabet
                           and c.swapcase() not in alphabet
                           and c not in allowed and c.swapcase() not in allowed})
