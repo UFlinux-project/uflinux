@@ -357,10 +357,14 @@ pub(super) fn cards(ui: &Ui, page: &gtk::Box) {
             .line_spacing(5)
             .hexpand(true)
             .build();
-        for filename in suite.icons(&w.discovery.arch) {
-            let file =
-                gtk::gio::File::for_path(format!("/usr/share/uflinux/{icon_dir}-icons/{filename}"));
-            let icon = gtk::Image::from_gicon(&gtk::gio::FileIcon::new(&file));
+        for name in suite.icons(&w.discovery.arch) {
+            let icon = if name.ends_with(".svg") || name.ends_with(".png") {
+                let file =
+                    gtk::gio::File::for_path(format!("/usr/share/uflinux/{icon_dir}-icons/{name}"));
+                gtk::Image::from_gicon(&gtk::gio::FileIcon::new(&file))
+            } else {
+                gtk::Image::from_icon_name(name)
+            };
             icon.set_pixel_size(28);
             icon.add_css_class("suite-icon");
             icons.append(&icon);
