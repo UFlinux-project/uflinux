@@ -903,9 +903,10 @@ mod tests {
         assert!(w.acknowledgement);
         w.update_software(Software::default());
         assert!(w.acknowledgement);
-        assert_eq!(suites("x86_64").count(), 10);
+        assert_eq!(suites("x86_64").count(), 11);
         for arch in ["aarch64", "ppc64le", "riscv64"] {
-            assert_eq!(suites(arch).count(), 9);
+            assert_eq!(suites(arch).count(), 10);
+            assert!(validate_suites(&BTreeSet::from(["compatibility".into()]), arch).is_ok());
             assert!(validate_suites(&BTreeSet::from(["gaming".into()]), arch).is_err());
         }
         for id in ["office", "graphics"] {

@@ -14,7 +14,7 @@ from pathlib import Path
 from feed import (APP_PROJECTS, APPS_EXTRA, ARCHES, EXTRA_APP_ORIGINS, HORIZON_ORIGIN,
                   LEGACY_PROJECTS, PROJECTS, EXTRA, NAME, KEY, URL, DIGEST, catalog,
                   filename, horizon_paths, index, metadata, owner, require, sha,
-                  validate_extra_apps, validate_horizon, validate_horizon_upgrade, verify_manifest)
+                  validate_bridge, validate_extra_apps, validate_horizon, validate_horizon_upgrade, verify_manifest)
 
 
 def sftp(commands, optional=False):
@@ -98,6 +98,7 @@ def merge(root, keys, project, fresh, old):
             validate_horizon_upgrade(old, incoming)
     elif project == 'apps':
         validate_horizon(incoming)
+        validate_bridge(incoming)
 
 
 def sign(root, keys, private, project, old, revision, epoch):

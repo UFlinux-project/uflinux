@@ -28,7 +28,8 @@ EXTRA_APP_ORIGINS = {
 FFMPEG_ORIGINS = {'ffmpeg', 'libvmaf', 'openapv', 'zvbi', 'rockchip-mpp'}
 # Nouveau firmware first shipped after the original feed was seeded.
 # Accept it from apps without requiring it in previous snapshots.
-APP_ORIGINS = APPS | {HORIZON_ORIGIN, 'linux-firmware-nouveau'} | FFMPEG_ORIGINS
+# Bridge is optional in snapshots created before its first signed release.
+APP_ORIGINS = APPS | {'uflinux-bridge', HORIZON_ORIGIN, 'linux-firmware-nouveau'} | FFMPEG_ORIGINS
 KEY = 'uflinux-2026.ec384.pub'
 URL = 'https://repo.uflinux.org/apk/v3.25/uflinux'
 NAME = re.compile(r'[A-Za-z0-9][A-Za-z0-9_+.~-]*\.apk')
@@ -90,6 +91,28 @@ def owner(item, extras_active=False):
     if extras_active and origin in EXTRA_APP_ORIGINS:
         return APPS_EXTRA
     return 'apps' if origin in APP_ORIGINS else 'uflinux'
+
+
+BRIDGE_BACKENDS = {'x86_64': (), 'aarch64': ('box64', 'fex'),
+                   'riscv64': ('box64', 'felix86'), 'ppc64le': ('box64',)}
+
+
+def validate_bridge(architectures):
+    """Old snapshots may omit Bridge. Every new Bridge set must be complete."""
+    packages = {arch: [item for item in entries
+                       if item.get('origin', item['name']) == 'uflinux-bridge']
+                for arch, entries in architectures.items()}
+    if not any(packages.values()):
+        return
+    versions = set()
+    for arch in ARCHES:
+        items = packages.get(arch, [])
+        expected = {'uflinux-bridge', 'uflinux-bridge-advisor', 'uflinux-bridge-youki'}
+        expected.update('uflinux-bridge-' + name for name in BRIDGE_BACKENDS[arch])
+        require(len(items) == len(expected) and {p['name'] for p in items} == expected
+                and all(p['arch'] == arch for p in items), f'{arch} invalid Bridge package set')
+        versions.update(p['version'] for p in items)
+    require(len(versions) == 1, 'Bridge package version mismatch')
 
 
 def validate_horizon(architectures):
@@ -221,6 +244,7 @@ def catalog(root, keys, private=None, *, extras_active=False):
         if arch == 'x86_64':
             expected.add('linux-uflinux-nvidia-nvidia-open')
         require(kernels == expected, f'incorrect kernel set {arch}')
+    validate_bridge({arch: entries.values() for arch, entries in result.items()})
     validate_horizon({arch: entries.values() for arch, entries in result.items()})
     return result
 

@@ -36,6 +36,14 @@ class AppPreflightTests(unittest.TestCase):
         self.addCleanup(error.close)
         return error
 
+    def test_desktop_requires_advisor_without_requiring_bridge(self):
+        catalog = feed()["catalog"]
+        self.assertNotIn("uflinux-bridge", catalog["x86_64"])
+        checks.check_apps("x86_64", catalog)
+        del catalog["x86_64"]["uflinux-bridge-advisor"]
+        with self.assertRaisesRegex(checks.AppsPending, "uflinux-bridge-advisor"):
+            checks.check_apps("x86_64", catalog)
+
     def test_outage_and_late_publication_use_only_the_ready_snapshot(self):
         current = feed()
         responses = [self.http_error(523),

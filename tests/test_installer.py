@@ -588,6 +588,7 @@ class SoftwareTests(unittest.TestCase):
             "office-productivity": ("wordcraft", "gridcraft", "deckcraft", "notecraft"),
             "email-client": ("hylki>=2.3.2-r1",),
             "htpc": ("kodi-wayland",),
+            "compatibility": ("uflinux-bridge",),
         }
         for arch, emulator in [("x86_64", "x86_64"), ("aarch64", "aarch64"),
                                ("riscv64", "riscv64"), ("ppc64le", "ppc64")]:

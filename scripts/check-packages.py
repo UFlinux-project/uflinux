@@ -78,7 +78,7 @@ APPS_PACKAGES = {"uflinux-files", "uflinux-files-desktop", "uflinux-files-search
                  "uflinux-files-mount-helper", "uflinux-software", "uflinux-software-system",
                  "uflinux-software-data", "uflinux-hardinfo2", "mission-center", "hylki",
                  "uflinux-rds", "uflinux-rds-server", "uflinux-rds-web", "uflinux-rds-system",
-                 "uflinux-rds-vaapi", "uflinux-rds-moonlight"}
+                 "uflinux-rds-vaapi", "uflinux-rds-moonlight", "uflinux-bridge-advisor"}
 # The nouveau video firmware on the image's firmware list is an app too, for this
 # purpose: the apps repository publishes it, so it is the apps index that has to
 # have it, and Alpine's, which has never been allowed to carry it, must not be
