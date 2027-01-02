@@ -61,6 +61,23 @@ domain, including the translated and source message counts. Use repeated
 `--domain` options to check just the selected catalogs from this checkout.
 Use `--staged` with the package staging root to verify the catalogs that ship.
 
+Three audits look where a catalog cannot be compared with a template.
+`python3 scripts/localization-scope-audit.py` reads the sources and reports any
+user-facing literal no mechanism could translate: a call whose keyword no po Makefile
+lists, or whose argument never reaches a template.
+`python3 scripts/localization-resource-audit.py` checks desktop entries, AppStream
+bundles and polkit prompts, accepting either catalog translations or the inline
+`Name[de]=` and `<summary xml:lang="de">` fields some of those files carry, and
+requiring one of the two to cover every locale.
+`python3 scripts/localization-label-audit.py` reads the documentation next to these
+repositories: the headings, bold spans and link labels of the authored Czech pages, each
+checked against the Czech wording of these catalogs, because a page that names a button
+in one language while the application labels it in another sends the reader looking for
+a control that is not there. The labels that stay English on purpose, a product name or a
+boot menu entry the firmware renders, are listed in the script with their reason. All three
+take a checkout root, so they run over one repository or over all of them, and the
+Localization workflow runs each of them.
+
 Before releasing these Settings and installer translations, run the Localization
 workflow with `require_complete` enabled. Record fluent review of the installer
 and Settings deletion and authentication text for each locale against the

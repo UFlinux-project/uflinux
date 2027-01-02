@@ -84,6 +84,17 @@ jobs:
           # negotiated past. Repairing the 184 rows this checkout carried is what allowed the floor;
           # the same audit run over docs/, webpage/, store/ and uflinux-files/ is also at zero.
           python3 scripts/localization-script-audit.py --max-foreign 0
+      # The step above reads a row written in another script. This one reads a row that is in the
+      # right script and carries one letter that language never writes, which is how the same
+      # damage usually arrives: `huľańniaŭ` in a Belarusian Latin catalogue that writes `ł` and not
+      # `ľ`, an `é` in a Kabyle row, a Thai vowel inside a Lao word. `msgfmt`, `msgcmp` and the
+      # coverage tool all accept such a row. The audit measures each locale's alphabet from what
+      # that locale itself publishes rather than from a table of orthographies, and allows two
+      # things by name in its own source: a wallpaper brand and a dozen locales' genuinely rare
+      # letters, each with the word that needs it. Four rows written this round were the last to
+      # trip it, so the ceiling is zero.
+      - name: Reject a letter the locale's own alphabet does not have
+        run: python3 scripts/localization-alphabet-audit.py --max-foreign 0
       - name: Reject rows too short to be a translation
         run: |
           # A fill pass that truncates a row leaves the first letters of the sentence behind, and,
@@ -97,3 +108,38 @@ jobs:
           # a hardware acronym were answered with the locale's own wording for that term, so
           # nothing legitimate is short enough to trip this.
           python3 scripts/localization-truncation-audit.py --max-short 0 .
+      - name: Reject a user-facing string no extractor reaches
+        run: |
+          # Every gate above compares catalogs with templates, so a string that never reaches a
+          # template is invisible to all of them: no catalog can hold it and no locale can be
+          # missing it. Thirty-seven rows of interface wording hid behind `crate::widgets::tr`
+          # calls exactly that way. This audit reads the sources instead and asks whether some
+          # mechanism — a keyword in a po Makefile, the package site's two-language dictionary, a
+          # site generator's own extractor — can show each literal in the user's language. It joins
+          # C's adjacent literals, decodes octal escapes as the bytes they name, and ignores
+          # commented-out calls, logging macros and test fixtures, which are what a first version
+          # of the check mistakes for missing translations.
+          python3 scripts/localization-scope-audit.py .
+      - name: Reject a desktop or AppStream field no locale can read
+        run: |
+          # Launcher names and comments, the store's description of an application and the text of
+          # an authorization dialog are localized either through a catalog or inline, as
+          # `Name[de]=` or `<summary xml:lang="de">`. Either is fine; a field that is neither shows
+          # English in every language, and Chess's release notes were that field until its ITS file
+          # learned that release paragraphs are translatable. The audit asks only that one of the
+          # two mechanisms covers all 113 locales, and it knows the bundle's BCP 47 spellings, so
+          # `kk-Cyrl`, `yi-Hebr`, `ca-ES-valencia` and `sr-Latn` count as Kazakh, Yiddish,
+          # Valencian and Serbian Latin. The same script run from a checkout of all the
+          # repositories covers their resources too.
+          python3 scripts/localization-resource-audit.py .
+      - name: Reject documentation that names a control the applications translate
+        run: |
+          # The documentation describes these screens, and a page that names a button in one
+          # language while the application labels it in another sends the reader looking for a
+          # control that is not there. Generated pages take their wording from the catalogs, so
+          # only the authored Czech documentation can drift this way, and only from the Czech
+          # wording of the applications. The labels that stay English on purpose — a product name,
+          # a boot menu entry the firmware renders — are listed with their reason in the script.
+          # Here it sees no documentation checkout and says so; run from a checkout of all the
+          # repositories, it audits the Czech pages.
+          python3 scripts/localization-label-audit.py .
